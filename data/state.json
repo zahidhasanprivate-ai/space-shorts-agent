@@ -1,7 +1,45 @@
 {
   "telegram_offset": 0,
-  "next_job_id": 1,
-  "topics_done": [],
+  "next_job_id": 2,
+  "topics_done": [
+    "Rogue planets wandering alone in deep space"
+  ],
   "slots_done": {},
-  "jobs": {}
+  "jobs": {
+    "1": {
+      "id": "1",
+      "status": "waiting_voice",
+      "created": "2026-12-09T12:33:15+00:00",
+      "script": {
+        "topic": "Rogue planets wandering alone in deep space",
+        "title": "মহাকাশে ভেসে থাকা অভিভাবকহীন যাযাবর গ্রহ!",
+        "script": "ভেবে দেখুন তো, একটি গ্রহ কোনো নক্ষত্র বা সূর্যের চারপাশে ঘুরছে না, বরং মহাকাশের অন্ধকার গভীরে একা একা ভেসে বেড়াচ্ছে! বিজ্ঞানীরা এদের বলেন 'রোগ প্ল্যানেট' বা যাযাবর গ্রহ। আমাদের ছায়াপথ বা মিল্কিওয়েতেই এমন অভিভাবকহীন গ্রহের সংখ্যা কোটি কোটি। এরা সাধারণত নিজেদের তৈরি হওয়ার সময় অন্য কোনো বড় গ্রহের মহাকর্ষ বলের ধাক্কায় পরিবার থেকে ছিটকে বেরিয়ে যায়। এই গ্রহগুলোতে কখনো সূর্য ওঠে না, চারপাশ জমে থাকা চরম বরফ আর অন্ধকারে ঢাকা। তবে অবিশ্বাস্য হলেও সত্যি, বিজ্ঞানীরা মনে করেন এসব গ্রহের পুরু বরফের নিচে এখনো তরল পানি বা অণুজীবের অস্তিত্ব থাকতে পারে! আপনি কি এমন কোনো চিরঅন্ধকার ভেসে থাকা গ্রহে ভ্রমণের দুঃসাহস দেখাবেন? আপনার মতামত কমেন্টে জানান!",
+        "description": "মহাকাশের অন্ধকার গভীরে ভেসে থাকা যাযাবর গ্রহ বা Rogue Planet কীভাবে তৈরি হয়? সূর্য ছাড়া এসব বরফাবৃত গ্রহে কি প্রাণের অস্তিত্ব সম্ভব? বিস্তারিত জানুন এই শর্টসে।",
+        "tags": [
+          "Rogue Planet",
+          "যাযাবর গ্রহ",
+          "Space News Bangla",
+          "মহাকাশ বিজ্ঞান",
+          "Astronomy Bangla",
+          "Milky Way Secrets",
+          "Space Facts Bangla",
+          "Bangla Science Video",
+          "NASA Space Shorts",
+          "Exoplanet Discovery"
+        ],
+        "image_queries": [
+          "rogue planet drifting in deep space render",
+          "milky way galaxy billion stars",
+          "gravitational slingshot planet ejection concept",
+          "frozen dark ocean exoplanet surface",
+          "subsurface liquid ocean inside icy world concept",
+          "astronaut exploring dark icy alien planet render"
+        ]
+      },
+      "script_msg_id": 8,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null
+    }
+  }
 }
