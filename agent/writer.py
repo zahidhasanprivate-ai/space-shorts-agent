@@ -29,7 +29,7 @@ Return ONLY JSON with exactly these keys:
   "script": "the full Bangla narration, sentences ending with ।, ? or !",
   "description": "2-3 Bangla sentences describing the video",
   "tags": ["8-12 tags, mix of Bangla and English"],
-  "image_queries": ["{n_images} short English search phrases for NASA's image library, one per part of the story, in story order, e.g. 'black hole', 'Saturn rings Cassini'"]
+  "image_queries": ["{n_images} English search terms for NASA's image library (images.nasa.gov), one per part of the story, in story order. Use 1-3 plain words naming a real object or mission that NASA photographs or illustrates, e.g. 'black hole', 'Saturn rings', 'Europa', 'exoplanet', 'Milky Way'. No words like 'render', 'concept', 'drifting' or 'billion'."]
 }}
 """
 

@@ -46,6 +46,8 @@ def _download(url: str, dest: Path) -> bool:
     try:
         with requests.get(url, headers=HEADERS, stream=True, timeout=(10, 30)) as r:
             r.raise_for_status()
+            if int(r.headers.get("Content-Length") or 0) > 30_000_000:
+                return False  # some originals are huge; skip them
             with open(dest, "wb") as f:
                 for chunk in r.iter_content(1 << 16):
                     f.write(chunk)
@@ -65,7 +67,11 @@ def fetch_images(queries: list, count: int, folder: Path) -> list:
         if len(paths) >= count or time.time() > deadline:
             break
         items = _search(query)
-        print(f"  NASA search '{query}': {len(items)} results", flush=True)
+        words = query.split()
+        while not items and len(words) > 1:  # too specific: drop words from the end and retry
+            words = words[:-1]
+            items = _search(" ".join(words))
+        print(f"  NASA search '{query}' -> '{' '.join(words)}': {len(items)} results", flush=True)
         for item in items[:8]:
             if time.time() > deadline:
                 break
