@@ -32,7 +32,7 @@ def run(cmd: list, cwd: Path | None = None, timeout: int = 900) -> str:
 @lru_cache(maxsize=None)
 def has_subtitles_filter() -> bool:
     out = run(["ffmpeg", "-hide_banner", "-filters"])
-    return re.search(r"\ssubtitles\s", out) is not None
+    return re.search(r"\sass\s", out) is not None
 
 
 def duration(path: Path) -> float:
@@ -214,9 +214,10 @@ def build(voice: Path, images: list, script: str, title: str, workdir: Path) -> 
 
     if has_subtitles_filter():
         write_ass(script, title, total, workdir / "subs.ass")
-        filters.append(f"[{last}]subtitles=subs.ass[vout]")
+        # shaping=complex is needed for Bangla: without it the letters of conjuncts come apart
+        filters.append(f"[{last}]ass=subs.ass:shaping=complex[vout]")
     else:
-        print("WARNING: this ffmpeg has no 'subtitles' filter; building without subtitles")
+        print("WARNING: this ffmpeg has no 'ass' filter; building without subtitles")
         filters.append(f"[{last}]null[vout]")
 
     out = workdir / "final.mp4"
