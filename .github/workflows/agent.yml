@@ -13,6 +13,7 @@ on:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
           - test-video # build a sample video to check images and Bangla subtitles
+          - subtitle-check # render Bangla text a few ways and save the pictures
 
 permissions:
   contents: write # to save data/state.json back to the repo
@@ -59,13 +60,23 @@ jobs:
         if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0 > /dev/null
           fc-list | grep -i bengali | head -3
 
       - name: Run the agent
         timeout-minutes: 20
-        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
         run: python -m agent "$ACTION"
+
+      - name: Subtitle check
+        if: env.ACTION == 'subtitle-check'
+        run: python tools/subtitle_check.py
+
+      - uses: actions/upload-artifact@v4
+        if: env.ACTION == 'subtitle-check'
+        with:
+          name: subtitle-check
+          path: work/subcheck/*.png
 
       - name: Save the agent's memory
         if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')
