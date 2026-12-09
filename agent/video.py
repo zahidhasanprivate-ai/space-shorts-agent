@@ -45,16 +45,42 @@ def duration(path: Path) -> float:
 
 # ---------- audio ----------
 
+def speech_bounds(src: Path, pad: float = 0.15) -> tuple:
+    """Find where speech starts and ends, using silencedetect.
+
+    (The silenceremove filter hangs forever in ffmpeg 6.1, the version on GitHub's Ubuntu.)
+    """
+    total = duration(src)
+    proc = subprocess.run(
+        ["ffmpeg", "-nostdin", "-hide_banner", "-i", str(src),
+         "-af", "silencedetect=noise=-45dB:duration=0.3", "-f", "null", "-"],
+        capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL,
+    )
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", proc.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", proc.stderr)]
+    begin, finish = 0.0, total
+    if starts and starts[0] <= 0.05 and ends:  # silence at the very beginning
+        begin = max(0.0, ends[0] - pad)
+    # silence that runs to the very end (newer ffmpeg also prints a silence_end at the end of file)
+    if starts and (len(starts) > len(ends) or ends[-1] >= total - 0.1):
+        finish = min(total, starts[-1] + pad)
+    if finish - begin < 1.0:  # nothing sensible found: keep everything
+        return 0.0, total
+    return begin, finish
+
+
 def clean_voice(src: Path, dest: Path) -> Path:
     """Trim silence at both ends, cut rumble and hiss, and even out the loudness."""
-    trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15"
+    begin, finish = speech_bounds(src)
     af = ",".join([
+        f"atrim=start={begin:.3f}:end={finish:.3f}",
+        "asetpts=PTS-STARTPTS",
         "highpass=f=80",
         "afftdn=nf=-25",
-        trim, "areverse", trim, "areverse",
         "loudnorm=I=-14:TP=-1.5:LRA=11",
     ])
-    run(["ffmpeg", "-y", "-i", str(src), "-af", af, "-ar", "48000", "-ac", "2", str(dest)])
+    run(["ffmpeg", "-y", "-i", str(src), "-af", af, "-ar", "48000", "-ac", "2", str(dest)],
+        timeout=180)
     return dest
 
 
