@@ -1,14 +1,20 @@
 {
-  "telegram_offset": 0,
-  "next_job_id": 2,
+  "telegram_offset": 284818066,
+  "next_job_id": 3,
   "topics_done": [
-    "Rogue planets wandering alone in deep space"
+    "Rogue planets wandering alone in deep space",
+    "Diamond Rain on Neptune"
   ],
-  "slots_done": {},
+  "slots_done": {
+    "2026-12-09": [
+      "09:00",
+      "15:00"
+    ]
+  },
   "jobs": {
     "1": {
       "id": "1",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-09T12:33:15+00:00",
       "script": {
         "topic": "Rogue planets wandering alone in deep space",
@@ -37,6 +43,40 @@
         ]
       },
       "script_msg_id": 8,
+      "video_msg_id": 11,
+      "video_file_id": "BAACAgUAAxkDAAMLaxlQB16jkQQyRexCG8fF-_Thn_gAApokAAJ7l8lU_d-SQjrpcTY9BA",
+      "youtube_id": null
+    },
+    "2": {
+      "id": "2",
+      "status": "waiting_voice",
+      "created": "2026-12-09T12:58:57+00:00",
+      "script": {
+        "topic": "Diamond Rain on Neptune",
+        "title": "যে গ্রহে আকাশ থেকে বৃষ্টির মতো হীরা ঝরে পড়ে!",
+        "script": "ভাবুন তো এমন এক অদ্ভুত গ্রহের কথা, যেখানে মেঘ থেকে বৃষ্টির মতো ঝরে পড়ে আসল হীরা! আমাদের সৌরজগতের বরফ দৈত্য নেপচুন আর ইউরেনাসে ঠিক এই ঘটনাটিই ঘটে। এই গ্রহগুলোর বায়ুমণ্ডলের গভীরে রয়েছে প্রচণ্ড তাপ আর তীব্র মহাকর্ষীয় চাপ। সেখানে থাকা মিথেন গ্যাস ভেঙে কার্বন পরমাণুগুলো আলাদা হয়ে যায়। এরপর তীব্র চাপে সেই কার্বন পরমাণুগুলো জমাট বেঁধে তৈরি হয় খাঁটি হীরা। বিজ্ঞানীদের ধারণা, এই হীরার টুকরোগুলো শিলাবৃষ্টির মতো গ্রহের কেন্দ্রের দিকে অবিরাম পড়তে থাকে। যার কোনো কোনোটি হয়তো লাখ লাখ ক্যারেটেরও বড়! তবে সেখানে গিয়ে হীরা কুড়ানোর স্বপ্ন দেখা অসম্ভব, কারণ সেখানকার মারাত্মক চাপ মুহূর্তেই যে কাউকে পিষে ফেলবে। আপনি কি এমন এক হীরার বৃষ্টি নিজের চোখে দেখতে চান?",
+        "description": "আমাদের সৌরজগতের নেপচুন ও ইউরেনাস গ্রহে আকাশ থেকে পানির বদলে হীরার বৃষ্টি ঝরে। প্রচণ্ড চাপ ও তাপে মিথেন গ্যাস কীভাবে হীরায় পরিণত হয়, তা জানুন এই সংক্ষিপ্ত ভিডিওতে।",
+        "tags": [
+          "Neptune",
+          "Diamond Rain",
+          "Uranus",
+          "Space facts Bangla",
+          "নেপচুন",
+          "হীরার বৃষ্টি",
+          "মহাকাশ বিজ্ঞান",
+          "Solar System",
+          "Astronomy Bangla"
+        ],
+        "image_queries": [
+          "Neptune planet full disk Voyager",
+          "Uranus atmosphere Voyager 2",
+          "Methane gas ice giant atmosphere",
+          "High pressure diamond formation",
+          "Neptune interior mantle core illustration",
+          "Neptune deep space dark planet"
+        ]
+      },
+      "script_msg_id": 12,
       "video_msg_id": null,
       "video_file_id": null,
       "youtube_id": null
