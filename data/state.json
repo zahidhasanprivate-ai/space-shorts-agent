@@ -1,14 +1,16 @@
 {
   "telegram_offset": 284818068,
-  "next_job_id": 3,
+  "next_job_id": 4,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
-    "Diamond Rain on Neptune"
+    "Diamond Rain on Neptune",
+    "Density of a Neutron Star"
   ],
   "slots_done": {
     "2026-12-09": [
       "09:00",
-      "15:00"
+      "15:00",
+      "21:00"
     ]
   },
   "jobs": {
@@ -79,6 +81,41 @@
       "script_msg_id": 12,
       "video_msg_id": 18,
       "video_file_id": "BAACAgUAAxkDAAMSaxlX9lJIAxms16Xs8nE8z5xbdUgAAtAkAAJ7l8lUK7UXo44DPNk9BA",
+      "youtube_id": null
+    },
+    "3": {
+      "id": "3",
+      "status": "waiting_voice",
+      "created": "2026-12-09T16:49:00+00:00",
+      "script": {
+        "topic": "Density of a Neutron Star",
+        "title": "এক চা চামচ পদার্থের ওজন ৬০০ কোটি টন! 😱",
+        "script": "ভাবুন তো, মাত্র এক চা চামচ কোনো পদার্থের ওজন যদি পুরো একটি পর্বতের চেয়েও বেশি হয়, কেমন লাগবে? আমাদের মহাবিশ্বে এমন এক অদ্ভুত বস্তু সত্যিই আছে, যার নাম নিউট্রন স্টার। বিশাল কোনো নক্ষত্র যখন জীবনের শেষ মুহূর্তে ভয়ানক বিস্ফোরণে ধ্বংস হয়, তখন তার কেন্দ্র প্রচণ্ড শক্তিতে সংকুচিত হয়ে তৈরি হয় এই তারা। এটি আকারে মাত্র একটি ছোট শহরের মতো, কিন্তু এর ভর আমাদের সূর্যের চেয়েও বেশি! এর ঘনত্ব এতই অবিশ্বাস্য যে, নিউট্রন স্টারের মাত্র এক চা চামচ পদার্থের ওজন পৃথিবীতে প্রায় ৬০০ কোটি টন হবে। এর প্রচণ্ড মাধ্যাকর্ষণ শক্তি যেকোনো বস্তুকে নিমিষেই গুঁড়িয়ে দিতে পারে। এমন এক রহস্যময় তারায় ভ্রমণ করার সাহস কি আপনার আছে? কমেন্টে লিখুন!",
+        "description": "মহাবিশ্বের অন্যতম অবিশ্বাস্য ও রহস্যময় বস্তু হলো নিউট্রন স্টার। এর মাত্র এক চা চামচ পদার্থের ওজন কেন ৬০০ কোটি টন হয়, জানুন এই সংক্ষেপ ভিডিওতে। মহাকাশ নিয়ে এমন রোমাঞ্চকর তথ্য পেতে আমাদের সাথেই থাকুন।",
+        "tags": [
+          "space",
+          "neutron star",
+          "astronomy",
+          "bangla space video",
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "নিউট্রন স্টার",
+          "মহাবিশ্ব",
+          "space facts",
+          "shorts"
+        ],
+        "image_queries": [
+          "supernova",
+          "neutron star",
+          "crab nebula",
+          "sun",
+          "pulsar",
+          "milky way"
+        ]
+      },
+      "script_msg_id": 19,
+      "video_msg_id": null,
+      "video_file_id": null,
       "youtube_id": null
     }
   }
