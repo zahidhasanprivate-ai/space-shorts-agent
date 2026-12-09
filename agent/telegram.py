@@ -15,14 +15,14 @@ class TelegramError(RuntimeError):
     pass
 
 
-def _call(method: str, timeout: int = 60, files=None, **params):
+def _call(method: str, http_timeout: int = 60, files=None, **params):
     url = f"{API}/bot{config.TELEGRAM_BOT_TOKEN}/{method}"
     data = {}
     for k, v in params.items():
         if v is None:
             continue
         data[k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
-    resp = requests.post(url, data=data, files=files, timeout=timeout)
+    resp = requests.post(url, data=data, files=files, timeout=http_timeout)
     body = resp.json()
     if not body.get("ok"):
         raise TelegramError(f"{method} failed: {body.get('description')}")
@@ -63,7 +63,7 @@ def send_video(path: Path, caption: str, markup=None) -> dict:
     with open(path, "rb") as f:
         return _call(
             "sendVideo",
-            timeout=300,
+            http_timeout=300,
             files={"video": (path.name, f, "video/mp4")},
             chat_id=config.TELEGRAM_CHAT_ID,
             caption=caption[:1024],
@@ -78,7 +78,7 @@ def send_document(path: Path, caption: str = "") -> dict:
     with open(path, "rb") as f:
         return _call(
             "sendDocument",
-            timeout=300,
+            http_timeout=300,
             files={"document": (path.name, f, "video/mp4")},
             chat_id=config.TELEGRAM_CHAT_ID,
             caption=caption[:1024],
