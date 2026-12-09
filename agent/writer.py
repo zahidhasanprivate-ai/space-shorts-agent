@@ -47,13 +47,14 @@ def _version(name: str) -> tuple:
     return tuple(float(n) for n in nums[:1]) or (0.0,)
 
 
-def pick_model() -> str:
-    """Use GEMINI_MODEL if set, else the newest stable Flash model this key can use.
+def pick_models() -> list:
+    """GEMINI_MODEL if set, else stable Flash models this key can use, newest first.
 
-    Google retires old model names now and then; choosing automatically keeps the agent working.
+    Google retires old model names now and then, and the newest model is often overloaded,
+    so the agent tries them in order.
     """
     if config.GEMINI_MODEL:
-        return config.GEMINI_MODEL
+        return [config.GEMINI_MODEL]
     resp = requests.get(
         f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
     )
@@ -69,9 +70,8 @@ def pick_model() -> str:
     if not stable:
         raise WriterError(f"No Gemini Flash model available; models: {', '.join(names[:20])}")
     # newest version first; among equals prefer the plain name (fewest extra parts)
-    best = sorted(stable, key=lambda n: (_version(n), -len(n)), reverse=True)[0]
-    print(f"  using Gemini model {best}", flush=True)
-    return best
+    ordered = sorted(stable, key=lambda n: (_version(n), -len(n)), reverse=True)
+    return ordered[:4]
 
 
 def write_script(topics_done: list) -> dict:
@@ -81,33 +81,33 @@ def write_script(topics_done: list) -> dict:
     prompt = PROMPT.format(
         done=done, min_words=90, max_words=130, n_images=config.IMAGES_PER_VIDEO
     )
-    url = f"{API}/models/{pick_model()}:generateContent"
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
     }
-    last_error = None
-    for attempt in range(4):
-        try:
-            resp = requests.post(
-                url,
-                params={"key": config.GEMINI_API_KEY},
-                json=payload,
-                timeout=120,
-            )
-            if resp.status_code in (400, 401, 403, 404):  # retrying won't help
-                raise WriterError(f"Gemini error {resp.status_code}: {resp.text[:300]}")
-            if resp.status_code != 200:
-                raise RuntimeError(f"Gemini busy ({resp.status_code})")
-            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return _validate(json.loads(text))
-        except WriterError:
-            raise
-        except (RuntimeError, KeyError, ValueError, requests.RequestException) as e:
-            last_error = e
-            print(f"  Gemini attempt {attempt + 1} failed: {e}", flush=True)
-            time.sleep(10 * (attempt + 1))
-    raise WriterError(f"Could not write a script: {last_error}")
+    errors = []
+    for model in pick_models():
+        for attempt in range(2):
+            try:
+                resp = requests.post(
+                    f"{API}/models/{model}:generateContent",
+                    params={"key": config.GEMINI_API_KEY},
+                    json=payload,
+                    timeout=120,
+                )
+                if resp.status_code != 200:
+                    raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")
+                text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                data = _validate(json.loads(text))
+                print(f"  script written with {model}", flush=True)
+                return data
+            except (RuntimeError, WriterError, KeyError, ValueError, requests.RequestException) as e:
+                errors.append(f"{model}: {e}")
+                print(f"  {model} attempt {attempt + 1} failed: {e}", flush=True)
+                if "error 4" in str(e):  # 4xx: this model won't work, try the next one
+                    break
+                time.sleep(8)
+    raise WriterError("Could not write a script. " + " | ".join(errors[-3:]))
 
 
 def _validate(data: dict) -> dict:
