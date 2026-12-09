@@ -109,7 +109,7 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 |---|---|---|
 | `SLOTS` | কখন কখন স্ক্রিপ্ট আসবে | `09:00,15:00,21:00` |
 | `TIMEZONE` | সময় অঞ্চল | `Asia/Dhaka` |
-| `GEMINI_MODEL` | কোন Gemini মডেল দিয়ে লিখবে | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | কোন Gemini মডেল দিয়ে লিখবে | খালি রাখলে সবচেয়ে নতুন Flash মডেল নিজে বেছে নেয় |
 | `YT_PRIVACY` | `public`, `unlisted` বা `private` | `public` |
 
 ---
@@ -117,6 +117,6 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 ## সমস্যা হলে
 
 - **কিছুই আসছে না:** Actions ট্যাবে সর্বশেষ run খুলে লাল ❌ চিহ্ন দেওয়া ধাপটা দেখুন। Secrets-এর নাম আর মান ঠিক আছে কিনা মিলিয়ে নিন।
-- **"Gemini error 404":** মডেলের নাম পুরোনো হয়ে গেছে। `GEMINI_MODEL` variable-এ নতুন নাম দিন (aistudio.google.com-এ দেখা যায়)।
+- **"Gemini error 404":** `GEMINI_MODEL` variable-এ দেওয়া মডেলের নাম পুরোনো হয়ে গেছে। variable-টা মুছে দিন, এজেন্ট নিজেই নতুন মডেল বেছে নেবে।
 - **state.json push করতে পারছে না:** Settings → Actions → General → Workflow permissions → **Read and write permissions** বেছে Save করুন।
 - **GitHub ইমেইলে বলছে workflow বন্ধ হয়ে গেছে:** Actions ট্যাবে গিয়ে আবার **Enable** চাপুন।

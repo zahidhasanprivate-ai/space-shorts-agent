@@ -21,7 +21,8 @@ TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID")  # only this chat may control the age
 
 # --- Script writing (Google Gemini free tier) ---
 GEMINI_API_KEY = env("GEMINI_API_KEY")
-GEMINI_MODEL = env("GEMINI_MODEL", "gemini-2.5-flash")
+# Empty = pick the newest available "Flash" model automatically
+GEMINI_MODEL = env("GEMINI_MODEL", "")
 
 # --- YouTube upload (optional: without these the agent sends the file for manual upload) ---
 YT_CLIENT_ID = env("YT_CLIENT_ID")

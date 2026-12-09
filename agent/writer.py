@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 
 import requests
@@ -37,6 +38,42 @@ class WriterError(RuntimeError):
     pass
 
 
+API = "https://generativelanguage.googleapis.com/v1beta"
+SKIP_WORDS = ("lite", "image", "tts", "audio", "live", "embedding", "thinking", "exp", "8b", "robotics")
+
+
+def _version(name: str) -> tuple:
+    nums = re.findall(r"\d+(?:\.\d+)?", name)
+    return tuple(float(n) for n in nums[:1]) or (0.0,)
+
+
+def pick_model() -> str:
+    """Use GEMINI_MODEL if set, else the newest stable Flash model this key can use.
+
+    Google retires old model names now and then; choosing automatically keeps the agent working.
+    """
+    if config.GEMINI_MODEL:
+        return config.GEMINI_MODEL
+    resp = requests.get(
+        f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
+    )
+    if resp.status_code != 200:
+        raise WriterError(f"Could not list Gemini models ({resp.status_code}): {resp.text[:300]}")
+    names = [
+        m["name"].split("/", 1)[1]
+        for m in resp.json().get("models", [])
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+    ]
+    flash = [n for n in names if "flash" in n and not any(w in n for w in SKIP_WORDS)]
+    stable = [n for n in flash if "preview" not in n] or flash
+    if not stable:
+        raise WriterError(f"No Gemini Flash model available; models: {', '.join(names[:20])}")
+    # newest version first; among equals prefer the plain name (fewest extra parts)
+    best = sorted(stable, key=lambda n: (_version(n), -len(n)), reverse=True)[0]
+    print(f"  using Gemini model {best}", flush=True)
+    return best
+
+
 def write_script(topics_done: list) -> dict:
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
@@ -44,10 +81,7 @@ def write_script(topics_done: list) -> dict:
     prompt = PROMPT.format(
         done=done, min_words=90, max_words=130, n_images=config.IMAGES_PER_VIDEO
     )
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{config.GEMINI_MODEL}:generateContent"
-    )
+    url = f"{API}/models/{pick_model()}:generateContent"
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
@@ -61,13 +95,15 @@ def write_script(topics_done: list) -> dict:
                 json=payload,
                 timeout=120,
             )
-            if resp.status_code in (429, 500, 503):
-                raise WriterError(f"Gemini busy ({resp.status_code})")
-            if resp.status_code != 200:
+            if resp.status_code in (400, 401, 403, 404):  # retrying won't help
                 raise WriterError(f"Gemini error {resp.status_code}: {resp.text[:300]}")
+            if resp.status_code != 200:
+                raise RuntimeError(f"Gemini busy ({resp.status_code})")
             text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
             return _validate(json.loads(text))
-        except (WriterError, KeyError, ValueError, requests.RequestException) as e:
+        except WriterError:
+            raise
+        except (RuntimeError, KeyError, ValueError, requests.RequestException) as e:
             last_error = e
             print(f"  Gemini attempt {attempt + 1} failed: {e}", flush=True)
             time.sleep(10 * (attempt + 1))
