@@ -38,6 +38,7 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}
       ACTION: ${{ inputs.action || 'run' }}
+      PYTHONUNBUFFERED: "1" # show progress in the log as it happens
     steps:
       - uses: actions/checkout@v4
 
@@ -62,6 +63,7 @@ jobs:
           fc-list | grep -i bengali | head -3
 
       - name: Run the agent
+        timeout-minutes: 20
         if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
         run: python -m agent "$ACTION"
 

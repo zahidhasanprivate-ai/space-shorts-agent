@@ -16,8 +16,14 @@ FADE = 0.5  # seconds of cross-fade between images
 MAX_BYTES = 19_000_000  # Telegram bots can download at most 20 MB
 
 
-def run(cmd: list, cwd: Path | None = None) -> str:
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+def run(cmd: list, cwd: Path | None = None, timeout: int = 900) -> str:
+    if cmd[0] == "ffmpeg":
+        cmd = ["ffmpeg", "-nostdin", *cmd[1:]]  # never wait for keyboard input
+    print(f"  $ {' '.join(str(c) for c in cmd)[:200]}", flush=True)
+    proc = subprocess.run(
+        cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+        stdin=subprocess.DEVNULL,
+    )
     if proc.returncode != 0:
         raise RuntimeError(f"{cmd[0]} failed:\n{proc.stderr[-2000:]}")
     return proc.stdout

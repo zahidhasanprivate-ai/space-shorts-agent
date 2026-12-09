@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import time
 from pathlib import Path
 
 import requests
@@ -17,7 +18,7 @@ def _search(query: str) -> list:
             SEARCH,
             params={"q": query, "media_type": "image"},
             headers=HEADERS,
-            timeout=60,
+            timeout=(10, 20),
         )
         r.raise_for_status()
         return r.json()["collection"]["items"]
@@ -28,7 +29,7 @@ def _search(query: str) -> list:
 def _best_image_url(item: dict) -> str | None:
     """Prefer the ~large rendition (good size, not huge); fall back to medium/orig."""
     try:
-        r = requests.get(item["href"], headers=HEADERS, timeout=60)
+        r = requests.get(item["href"], headers=HEADERS, timeout=(10, 20))
         r.raise_for_status()
         urls = [u.replace("http://", "https://") for u in r.json()]
     except (requests.RequestException, KeyError, ValueError):
@@ -43,7 +44,7 @@ def _best_image_url(item: dict) -> str | None:
 
 def _download(url: str, dest: Path) -> bool:
     try:
-        with requests.get(url, headers=HEADERS, stream=True, timeout=120) as r:
+        with requests.get(url, headers=HEADERS, stream=True, timeout=(10, 30)) as r:
             r.raise_for_status()
             with open(dest, "wb") as f:
                 for chunk in r.iter_content(1 << 16):
@@ -59,10 +60,15 @@ def fetch_images(queries: list, count: int, folder: Path) -> list:
     used_ids = set()
     paths = []
     queries = list(queries) + random.sample(FALLBACK_QUERIES, len(FALLBACK_QUERIES))
+    deadline = time.time() + 300  # never spend more than 5 minutes looking for images
     for query in queries:
-        if len(paths) >= count:
+        if len(paths) >= count or time.time() > deadline:
             break
-        for item in _search(query)[:8]:
+        items = _search(query)
+        print(f"  NASA search '{query}': {len(items)} results", flush=True)
+        for item in items[:8]:
+            if time.time() > deadline:
+                break
             nasa_id = item.get("data", [{}])[0].get("nasa_id")
             if not nasa_id or nasa_id in used_ids:
                 continue
@@ -71,6 +77,7 @@ def fetch_images(queries: list, count: int, folder: Path) -> list:
                 continue
             dest = folder / f"img{len(paths):02d}{Path(url).suffix.lower()}"
             if _download(url, dest):
+                print(f"  downloaded {url}", flush=True)
                 used_ids.add(nasa_id)
                 paths.append(dest)
                 break
