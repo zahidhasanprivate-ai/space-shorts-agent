@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818067,
+  "telegram_offset": 284818068,
   "next_job_id": 3,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -49,7 +49,7 @@
     },
     "2": {
       "id": "2",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-09T12:58:57+00:00",
       "script": {
         "topic": "Diamond Rain on Neptune",
@@ -77,8 +77,8 @@
         ]
       },
       "script_msg_id": 12,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 18,
+      "video_file_id": "BAACAgUAAxkDAAMSaxlX9lJIAxms16Xs8nE8z5xbdUgAAtAkAAJ7l8lUK7UXo44DPNk9BA",
       "youtube_id": null
     }
   }
