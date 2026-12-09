@@ -1,0 +1,116 @@
+"""Minimal Telegram Bot API client."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import requests
+
+from . import config
+
+API = "https://api.telegram.org"
+
+
+class TelegramError(RuntimeError):
+    pass
+
+
+def _call(method: str, timeout: int = 60, files=None, **params):
+    url = f"{API}/bot{config.TELEGRAM_BOT_TOKEN}/{method}"
+    data = {}
+    for k, v in params.items():
+        if v is None:
+            continue
+        data[k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
+    resp = requests.post(url, data=data, files=files, timeout=timeout)
+    body = resp.json()
+    if not body.get("ok"):
+        raise TelegramError(f"{method} failed: {body.get('description')}")
+    return body["result"]
+
+
+def buttons(*rows):
+    """buttons([("✅ আপলোড", "approve:3"), ...], ...) -> inline keyboard markup."""
+    return {
+        "inline_keyboard": [
+            [{"text": text, "callback_data": data} for text, data in row] for row in rows
+        ]
+    }
+
+
+def get_updates(offset: int) -> list:
+    # Reading with an offset confirms (deletes) every update below it on Telegram's side.
+    return _call(
+        "getUpdates",
+        offset=offset,
+        timeout=0,
+        allowed_updates=["message", "callback_query"],
+    )
+
+
+def send_message(text: str, markup=None, reply_to: int | None = None) -> dict:
+    return _call(
+        "sendMessage",
+        chat_id=config.TELEGRAM_CHAT_ID,
+        text=text[:4096],
+        reply_markup=markup,
+        reply_to_message_id=reply_to,
+        allow_sending_without_reply=True,
+    )
+
+
+def send_video(path: Path, caption: str, markup=None) -> dict:
+    with open(path, "rb") as f:
+        return _call(
+            "sendVideo",
+            timeout=300,
+            files={"video": (path.name, f, "video/mp4")},
+            chat_id=config.TELEGRAM_CHAT_ID,
+            caption=caption[:1024],
+            supports_streaming="true",
+            width=config.WIDTH,
+            height=config.HEIGHT,
+            reply_markup=markup,
+        )
+
+
+def send_document(path: Path, caption: str = "") -> dict:
+    with open(path, "rb") as f:
+        return _call(
+            "sendDocument",
+            timeout=300,
+            files={"document": (path.name, f, "video/mp4")},
+            chat_id=config.TELEGRAM_CHAT_ID,
+            caption=caption[:1024],
+        )
+
+
+def answer_callback(callback_id: str, text: str = "") -> None:
+    try:
+        _call("answerCallbackQuery", callback_query_id=callback_id, text=text)
+    except TelegramError:
+        pass  # old button presses (older than ~15 min) can no longer be answered
+
+
+def remove_buttons(message_id: int) -> None:
+    try:
+        _call(
+            "editMessageReplyMarkup",
+            chat_id=config.TELEGRAM_CHAT_ID,
+            message_id=message_id,
+            reply_markup={"inline_keyboard": []},
+        )
+    except TelegramError:
+        pass
+
+
+def download_file(file_id: str, dest: Path) -> Path:
+    info = _call("getFile", file_id=file_id)
+    url = f"{API}/file/bot{config.TELEGRAM_BOT_TOKEN}/{info['file_path']}"
+    with requests.get(url, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with open(dest, "wb") as f:
+            for chunk in r.iter_content(1 << 16):
+                f.write(chunk)
+    return dest

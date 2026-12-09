@@ -1,0 +1,77 @@
+name: Space Shorts Agent
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # every 15 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: run
+        options:
+          - run # check Telegram and the schedule, like the automatic runs
+          - new # send a new script right now
+          - test-video # build a sample video to check images and Bangla subtitles
+
+permissions:
+  contents: write # to save data/state.json back to the repo
+
+concurrency:
+  group: space-shorts-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      # Optional settings: add them under Settings → Secrets and variables → Actions → Variables
+      SLOTS: ${{ vars.SLOTS }}
+      TIMEZONE: ${{ vars.TIMEZONE }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+      ACTION: ${{ inputs.action || 'run' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+
+      - name: Anything to do?
+        id: check
+        if: env.ACTION == 'run'
+        run: python -m agent check
+
+      - name: Install ffmpeg and Bangla font
+        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+          fc-list | grep -i bengali | head -3
+
+      - name: Run the agent
+        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        run: python -m agent "$ACTION"
+
+      - name: Save the agent's memory
+        if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')
+        run: |
+          git config user.name "space-shorts-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update agent state"
+            git push -q
+          fi

@@ -1,0 +1,226 @@
+"""What the agent does on each run: send scripts on schedule, react to your Telegram messages."""
+from __future__ import annotations
+
+import shutil
+import traceback
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from . import config, nasa, state as st, telegram as tg, video, writer
+
+HELP = (
+    "🚀 মহাকাশ Shorts এজেন্ট\n\n"
+    "/new — এখনই নতুন একটা স্ক্রিপ্ট পাঠাও\n"
+    "/status — কোন ভিডিও কোন অবস্থায় আছে\n\n"
+    "স্ক্রিপ্ট পেলে ওই মেসেজে reply করে voice message পাঠান।"
+)
+
+
+def _is_mine(chat: dict) -> bool:
+    return str(chat.get("id")) == str(config.TELEGRAM_CHAT_ID)
+
+
+# ---------- deciding whether there is anything to do (cheap, no installs needed) ----------
+
+def due_slot(state: dict) -> str | None:
+    now = datetime.now(ZoneInfo(config.TIMEZONE))
+    today = now.strftime("%Y-%m-%d")
+    done = state["slots_done"].get(today, [])
+    passed = [s for s in config.SLOTS if s <= now.strftime("%H:%M") and s not in done]
+    return passed[-1] if passed else None
+
+
+def has_work(state: dict) -> bool:
+    if due_slot(state):
+        return True
+    return bool(tg.get_updates(state["telegram_offset"]))
+
+
+# ---------- the main run ----------
+
+def run(state: dict) -> None:
+    for update in tg.get_updates(state["telegram_offset"]):
+        state["telegram_offset"] = update["update_id"] + 1
+        try:
+            if "callback_query" in update:
+                on_button(state, update["callback_query"])
+            elif "message" in update:
+                on_message(state, update["message"])
+        except Exception:
+            traceback.print_exc()
+            tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+        st.save(state)  # save after every update so nothing is handled twice
+
+    slot = due_slot(state)
+    if slot:
+        today = datetime.now(ZoneInfo(config.TIMEZONE)).strftime("%Y-%m-%d")
+        # mark every slot up to now as done, so a late run doesn't send a burst of scripts
+        state["slots_done"][today] = [s for s in config.SLOTS if s <= slot] + [
+            s for s in state["slots_done"].get(today, []) if s > slot
+        ]
+        if len(st.jobs_with(state, st.WAITING_VOICE)) < config.MAX_WAITING:
+            send_new_script(state)
+        st.save(state)
+
+
+def send_new_script(state: dict) -> None:
+    try:
+        script = writer.write_script(state["topics_done"])
+    except writer.WriterError as e:
+        tg.send_message(f"⚠️ স্ক্রিপ্ট লিখতে পারলাম না: {e}\nএকটু পরে /new লিখে আবার চেষ্টা করুন।")
+        return
+    job = st.new_job(state, script)
+    words = len(script["script"].split())
+    text = (
+        f"🎬 ভিডিও #{job['id']}: {script['title']}\n"
+        f"({words} শব্দ, পড়তে প্রায় {max(30, round(words / 2.3))} সেকেন্ড)\n\n"
+        f"{script['script']}\n\n"
+        "🎙️ এই মেসেজে reply করে স্ক্রিপ্টটা পড়ে voice message পাঠান।\n"
+        "৬০ সেকেন্ডের মধ্যে রাখার চেষ্টা করুন।"
+    )
+    msg = tg.send_message(
+        text,
+        markup=tg.buttons(
+            [("🔄 অন্য বিষয়", f"another:{job['id']}"), ("❌ বাদ দিন", f"skip:{job['id']}")]
+        ),
+    )
+    job["script_msg_id"] = msg["message_id"]
+
+
+def on_message(state: dict, msg: dict) -> None:
+    if not _is_mine(msg.get("chat", {})):
+        return  # ignore strangers
+    voice = msg.get("voice") or msg.get("audio")
+    if voice:
+        on_voice(state, msg, voice)
+        return
+    text = (msg.get("text") or "").strip().lower()
+    if text.startswith("/new"):
+        send_new_script(state)
+    elif text.startswith("/status"):
+        tg.send_message(status_text(state))
+    elif text.startswith(("/start", "/help")):
+        tg.send_message(HELP)
+
+
+def _job_for_voice(state: dict, msg: dict):
+    waiting = st.jobs_with(state, st.WAITING_VOICE)
+    reply_id = (msg.get("reply_to_message") or {}).get("message_id")
+    if reply_id:
+        for job in state["jobs"].values():
+            if job["script_msg_id"] == reply_id and job["status"] == st.WAITING_VOICE:
+                return job
+    if len(waiting) == 1:
+        return waiting[0]
+    return None
+
+
+def on_voice(state: dict, msg: dict, voice: dict) -> None:
+    job = _job_for_voice(state, msg)
+    if job is None:
+        tg.send_message(
+            "🤔 এই voice message কোন স্ক্রিপ্টের, বুঝতে পারিনি। "
+            "যে স্ক্রিপ্ট পড়েছেন, সেই মেসেজে reply করে আবার পাঠান।",
+            reply_to=msg["message_id"],
+        )
+        return
+    tg.send_message(f"⏳ ভিডিও #{job['id']} বানানো শুরু করলাম, কয়েক মিনিট লাগবে…",
+                    reply_to=msg["message_id"])
+    workdir = config.WORK_DIR / f"job{job['id']}"
+    shutil.rmtree(workdir, ignore_errors=True)
+    workdir.mkdir(parents=True)
+    voice_file = tg.download_file(voice["file_id"], workdir / "voice_in.ogg")
+    script = job["script"]
+    images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
+    out = video.build(voice_file, images, script["script"], script["title"], workdir)
+    sent = tg.send_video(
+        out,
+        caption=f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?",
+        markup=tg.buttons(
+            [("✅ আপলোড", f"approve:{job['id']}")],
+            [("🎙️ আবার রেকর্ড করব", f"rerecord:{job['id']}"), ("❌ বাতিল", f"reject:{job['id']}")],
+        ),
+    )
+    job["video_msg_id"] = sent["message_id"]
+    job["video_file_id"] = sent["video"]["file_id"]
+    job["status"] = st.WAITING_APPROVAL
+
+
+def on_button(state: dict, cb: dict) -> None:
+    msg = cb.get("message") or {}
+    if not _is_mine(msg.get("chat", {})):
+        return
+    action, _, job_id = (cb.get("data") or "").partition(":")
+    job = state["jobs"].get(job_id)
+    tg.remove_buttons(msg.get("message_id"))
+    if job is None:
+        tg.answer_callback(cb["id"], "এই ভিডিওটা আর নেই")
+        return
+    tg.answer_callback(cb["id"], "ঠিক আছে")
+
+    if action in ("skip", "another") and job["status"] == st.WAITING_VOICE:
+        job["status"] = st.REJECTED
+        tg.send_message(f"🗑️ ভিডিও #{job_id} বাদ দিলাম।")
+        if action == "another":
+            send_new_script(state)
+    elif action == "reject" and job["status"] == st.WAITING_APPROVAL:
+        job["status"] = st.REJECTED
+        tg.send_message(f"🗑️ ভিডিও #{job_id} বাতিল করলাম, আপলোড হবে না।")
+    elif action == "rerecord" and job["status"] == st.WAITING_APPROVAL:
+        job["status"] = st.WAITING_VOICE
+        again = tg.send_message(
+            f"🎙️ ভিডিও #{job_id}: এই মেসেজে reply করে নতুন voice message পাঠান।\n\n"
+            + job["script"]["script"],
+        )
+        job["script_msg_id"] = again["message_id"]
+    elif action == "approve" and job["status"] == st.WAITING_APPROVAL:
+        publish(job)
+
+
+def _description(script: dict) -> str:
+    tags = " ".join("#" + t.replace(" ", "") for t in script["tags"][:5])
+    lines = [script["description"], "", "ছবি: NASA (images.nasa.gov)", "", "#Shorts " + tags]
+    return "\n".join(lines)
+
+
+def publish(job: dict) -> None:
+    script = job["script"]
+    workdir = config.WORK_DIR / f"job{job['id']}"
+    workdir.mkdir(parents=True, exist_ok=True)
+    path = tg.download_file(job["video_file_id"], workdir / "upload.mp4")
+    title = script["title"]
+    description = _description(script)
+
+    if not config.youtube_enabled():
+        tg.send_document(path, caption=f"📤 ভিডিও #{job['id']}: নিজে আপলোড করার ফাইল")
+        tg.send_message(f"টাইটেল:\n{title}\n\nবর্ণনা:\n{description}")
+        job["status"] = st.SENT_FOR_MANUAL_UPLOAD
+        return
+
+    tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
+    video_id = youtube_upload(path, title, description, script["tags"])
+    job["youtube_id"] = video_id
+    job["status"] = st.UPLOADED
+    tg.send_message(f"✅ আপলোড হয়ে গেছে!\nhttps://youtube.com/shorts/{video_id}")
+
+
+def youtube_upload(path, title, description, tags) -> str:
+    from . import youtube  # imported only when needed
+
+    return youtube.upload(path, title, description, tags)
+
+
+def status_text(state: dict) -> str:
+    names = {
+        st.WAITING_VOICE: "🎙️ আপনার voice-এর অপেক্ষায়",
+        st.WAITING_APPROVAL: "👀 আপনার অনুমতির অপেক্ষায়",
+    }
+    open_jobs = [j for j in state["jobs"].values() if j["status"] in names]
+    uploaded = sum(1 for j in state["jobs"].values() if j["status"] == st.UPLOADED)
+    lines = [f"📊 এ পর্যন্ত বিষয়: {len(state['topics_done'])}, আপলোড: {uploaded}"]
+    for j in sorted(open_jobs, key=lambda j: int(j["id"])):
+        lines.append(f"#{j['id']} {j['script']['title']}: {names[j['status']]}")
+    if not open_jobs:
+        lines.append("এখন কোনো কাজ বাকি নেই।")
+    lines.append(f"পরের স্ক্রিপ্টের সময়: {', '.join(config.SLOTS)} ({config.TIMEZONE})")
+    return "\n".join(lines)
