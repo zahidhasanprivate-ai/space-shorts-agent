@@ -46,6 +46,10 @@ VIDEO_MAX_BITRATE = env("VIDEO_MAX_BITRATE", "2000k")
 SUBTITLE_FONT = env("SUBTITLE_FONT", "Noto Sans Bengali")
 CHANNEL_NAME = env("CHANNEL_NAME", "")
 
+# --- Background music (made by the agent itself) ---
+MUSIC = env("MUSIC", "on").lower() not in ("off", "no", "false", "0")
+MUSIC_DB = float(env("MUSIC_DB", "-6") or -6)  # louder: -3, quieter: -10
+
 
 def youtube_enabled() -> bool:
     return bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)

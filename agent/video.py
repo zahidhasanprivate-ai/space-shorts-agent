@@ -186,6 +186,11 @@ def build(voice: Path, images: list, script: str, title: str, workdir: Path) -> 
     workdir.mkdir(parents=True, exist_ok=True)
     audio = clean_voice(voice, workdir / "voice.wav")
     total = duration(audio)
+    if config.MUSIC:
+        from . import music
+
+        bed = music.make(total, workdir / "music.wav")
+        audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
 
     frames = [compose_frame(img, workdir / f"frame{i:02d}.jpg") for i, img in enumerate(images)]
     n = len(frames)

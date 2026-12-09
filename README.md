@@ -71,6 +71,8 @@ repo-তে **Settings → Secrets and variables → Actions → New repository 
 
 ⏱️ **মনে রাখবেন:** এজেন্ট প্রতি ১৫ মিনিটে একবার Telegram চেক করে (GitHub কখনো কখনো আরো কয়েক মিনিট দেরি করে)। তাই voice বা বোতাম চাপার পর সাড়া পেতে ১৫–২০ মিনিট লাগতে পারে।
 
+🎵 **Music:** এজেন্ট প্রতিটা ভিডিওর জন্য নিজেই মহাকাশের মতো একটা শান্ত music বানায় (কারো গান নয়, তাই copyright সমস্যা নেই)। আপনি কথা বললে music নিজে থেকে আস্তে হয়ে যায়।
+
 📝 **Subtitle:** এজেন্ট ধরে নেয় আপনি স্ক্রিপ্ট হুবহু পড়ছেন। সময়টা লেখার দৈর্ঘ্য দেখে ভাগ করা হয়, তাই সমান গতিতে পড়লে subtitle সবচেয়ে ভালো মিলবে।
 
 ---
@@ -111,6 +113,8 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 | `TIMEZONE` | সময় অঞ্চল | `Asia/Dhaka` |
 | `GEMINI_MODEL` | কোন Gemini মডেল দিয়ে লিখবে | খালি রাখলে সবচেয়ে নতুন Flash মডেল নিজে বেছে নেয় |
 | `YT_PRIVACY` | `public`, `unlisted` বা `private` | `public` |
+| `MUSIC` | পেছনের music বন্ধ করতে `off` লিখুন | চালু |
+| `MUSIC_DB` | music-এর জোর: জোরে `-3`, আস্তে `-10` | `-6` |
 
 ---
 
