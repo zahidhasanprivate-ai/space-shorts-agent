@@ -67,6 +67,7 @@ def send_new_script(state: dict) -> None:
     try:
         script = writer.write_script(state["topics_done"])
     except writer.WriterError as e:
+        print(f"Script writing failed: {e}", flush=True)
         tg.send_message(f"⚠️ স্ক্রিপ্ট লিখতে পারলাম না: {e}\nএকটু পরে /new লিখে আবার চেষ্টা করুন।")
         return
     job = st.new_job(state, script)

@@ -69,6 +69,7 @@ def write_script(topics_done: list) -> dict:
             return _validate(json.loads(text))
         except (WriterError, KeyError, ValueError, requests.RequestException) as e:
             last_error = e
+            print(f"  Gemini attempt {attempt + 1} failed: {e}", flush=True)
             time.sleep(10 * (attempt + 1))
     raise WriterError(f"Could not write a script: {last_error}")
 
