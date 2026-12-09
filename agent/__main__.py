@@ -22,8 +22,12 @@ def _require(*names: str) -> None:
 
 def check() -> None:
     """Tell the workflow whether this run has anything to do, so idle runs finish in seconds."""
-    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
-    work = flow.has_work(st.load())
+    if not (config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHAT_ID and config.GEMINI_API_KEY):
+        # not set up yet: finish quietly instead of failing (and emailing) every 15 minutes
+        print("Secrets are not set yet; nothing to do.")
+        work = False
+    else:
+        work = flow.has_work(st.load())
     print(f"work={'true' if work else 'false'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
