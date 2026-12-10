@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818090,
+  "telegram_offset": 284818092,
   "next_job_id": 8,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -433,7 +433,7 @@
     },
     "7": {
       "id": "7",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-10T15:02:05+00:00",
       "script": {
         "topic": "Saturn's rings are disappearing",
@@ -459,12 +459,85 @@
           "Saturn storm",
           "Saturn planet",
           "Voyager Saturn"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভেবে দেখুন তো, রাতের আকাশে যদি হঠাৎ শনি গ্রহের সেই সুন্দর বলয়গুলো আর দেখা না যায়? ঠিক এই ঘটনাটিই কিন্তু ঘটতে চলেছে!",
+            "text": "শনির বলয় কি হারিয়ে যাচ্ছে?",
+            "body": "saturn"
+          },
+          {
+            "type": "body",
+            "say": "নাসা নিশ্চিত করেছে যে শনির বলয়গুলো খুব দ্রুত বিলীন হয়ে যাচ্ছে। শনির প্রচণ্ড মাধ্যাকর্ষণ শক্তি আর শক্তিশালী চুম্বকক্ষেত্র এর বরফ ও পাথরের তৈরি বলয়গুলোকে নিজের দিকে টেনে নিচ্ছে।",
+            "heading": "শনির বলয় বিলীন হচ্ছে",
+            "body": "saturn",
+            "highlight": "বিলীন",
+            "label": "বরফ ও পাথর"
+          },
+          {
+            "type": "list",
+            "say": "একে বিজ্ঞানীরা বলছেন 'রিং রেইন' বা বলয় বৃষ্টি। প্রতি সেকেন্ডে হাজার হাজার কেজি বরফের টুকরো শনির বায়ুমণ্ডলে ঝরে পড়ছে।",
+            "heading": "রিং রেইন বা বলয় বৃষ্টি",
+            "items": [
+              "চুম্বকক্ষেত্রের তীব্র টান",
+              "ঝরে পড়া বরফের টুকরো"
+            ]
+          },
+          {
+            "type": "number",
+            "say": "বিজ্ঞানীদের ধারণা, আগামী ১০ থেকে ৩০ কোটি বছরের মধ্যে এই সুন্দর বলয়গুলো পুরোপুরি গায়েব হয়ে যাবে।",
+            "heading": "বলয় গায়েব হওয়ার সময়",
+            "value": 30.0,
+            "unit": "কোটি বছর",
+            "body": "saturn"
+          },
+          {
+            "type": "zoom",
+            "say": "ডাইনোসরদের যুগে হয়তো শনির এই বলয়গুলো ছিলই না, আবার সুদূর ভবিষ্যতে মানুষও আর এটি দেখতে পাবে না।",
+            "heading": "কালের চক্রে শনির বলয়",
+            "items": [
+              {
+                "body": "asteroid",
+                "label": "ডাইনোসর যুগ"
+              },
+              {
+                "body": "saturn",
+                "label": "বর্তমান সময়"
+              },
+              {
+                "body": "earth",
+                "label": "সুদূর ভবিষ্যৎ"
+              }
+            ]
+          },
+          {
+            "type": "body",
+            "say": "আমরা সত্যিই ভাগ্যবান যে এখন শনির এই রূপ দেখতে পাচ্ছি।",
+            "heading": "শনির বর্তমান অপরূপ রূপ",
+            "body": "saturn",
+            "label": "মহাজাগতিক সৌন্দর্য"
+          },
+          {
+            "type": "outro",
+            "say": "আপনি কি কখনো টেলিস্কোপ দিয়ে শনি গ্রহের বলয় দেখেছেন?",
+            "text": "আপনি কি শনির বলয় দেখেছেন?",
+            "sub": "কমেন্টে জানান",
+            "body": "saturn"
+          }
+        ],
+        "thumbnail": {
+          "text": "শনির বলয় হারিয়ে যাচ্ছে?",
+          "badge": "৩০ কোটি বছর!",
+          "body": "saturn"
+        }
       },
       "script_msg_id": 76,
-      "video_msg_id": null,
-      "video_file_id": null,
-      "youtube_id": null
+      "video_msg_id": 79,
+      "video_file_id": "BAACAgUAAxkDAANPaxrnRRfrmWwxCYvO7NH3ZyEqWlkAAhwlAAKK09lUFzofYBkedYs9BA",
+      "youtube_id": null,
+      "voice_file_id": "AwACAgUAAxkBAANNaxriEr-G7fvBIkDb6eUwcy6ZkqcAAhclAAKK09lUZuMgjbWv5CI9BA",
+      "thumb_file_id": "BQACAgUAAxkDAANQaxrnRyafBE5ci8HyJ2bf9eACw7oAAh0lAAKK09lUEuoyDaJjvxc9BA"
     }
   }
 }
