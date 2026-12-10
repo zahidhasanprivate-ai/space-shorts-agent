@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818080,
+  "telegram_offset": 284818082,
   "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -91,7 +91,7 @@
     },
     "3": {
       "id": "3",
-      "status": "waiting_approval",
+      "status": "sent_for_manual_upload",
       "created": "2026-12-09T16:49:00+00:00",
       "script": {
         "topic": "Density of a Neutron Star",
