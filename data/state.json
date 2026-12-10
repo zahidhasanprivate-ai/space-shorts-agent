@@ -1,11 +1,12 @@
 {
   "telegram_offset": 284818076,
-  "next_job_id": 5,
+  "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
     "Density of a Neutron Star",
-    "Olympus Mons: The giant volcano on Mars"
+    "Olympus Mons: The giant volcano on Mars",
+    "The Moon is slowly leaving Earth"
   ],
   "slots_done": {
     "2026-12-09": [
@@ -14,7 +15,8 @@
       "21:00"
     ],
     "2026-12-10": [
-      "09:00"
+      "09:00",
+      "15:00"
     ]
   },
   "jobs": {
@@ -154,6 +156,41 @@
       "script_msg_id": 20,
       "video_msg_id": 30,
       "video_file_id": "BAACAgUAAxkDAAMeaxpAejS2DdaTCkLJR-X8ZmX-IM0AAi4gAAKK09FUI_inTKD8Nks9BA",
+      "youtube_id": null
+    },
+    "5": {
+      "id": "5",
+      "status": "waiting_voice",
+      "created": "2026-12-10T09:02:26+00:00",
+      "script": {
+        "topic": "The Moon is slowly leaving Earth",
+        "title": "চাঁদ যদি চিরতরে হারিয়ে যায়? মহাকাশের এক অদ্ভুত সত্য!",
+        "script": "ভাবুন তো, আমাদের কাছের চাঁদটি যদি আস্তে আস্তে চিরতরে দূরে হারিয়ে যায়? সত্যি বলতে, প্রতি বছর চাঁদ আমাদের পৃথিবী থেকে প্রায় ৩.৮ সেন্টিমিটার দূরে সরে যাচ্ছে! শুনতে কম মনে হলেও, কোটি কোটি বছরে এই দূরত্ব অনেক বড় প্রভাব ফেলছে। চাঁদ যখন পৃথিবীর খুব কাছাকাছি ছিল, তখন সমুদ্রের জোয়ার-ভাটা হতো প্রকাণ্ড আর দিন হতো মাত্র পাঁচ ঘণ্টার! চাঁদ দূরে সরে যাওয়ার কারণে পৃথিবীর ঘূর্ণন ধীর হয়ে আমাদের দিন এখন ২৪ ঘণ্টার হয়েছে। কিন্তু চাঁদ যদি শেষ পর্যন্ত অনেক দূরে চলে যায়, তবে পৃথিবীর অক্ষ টলে যাবে এবং আবহাওয়া মারাত্মক ভারসাম্যহীন হয়ে পড়বে। রাতের আকাশও হয়ে যাবে একেবারেই অন্ধকার। আপনি কি চান চাঁদ সবসময় আমাদের সাথেই থাকুক?",
+        "description": "চাঁদ প্রতি বছর পৃথিবী থেকে ধীরে ধীরে দূরে সরে যাচ্ছে। এর ফলে আমাদের দিন, সমুদ্রের জোয়ার-ভাটা এবং আবহাওয়ায় কী বড় প্রভাব পড়ছে? জানুন মহাকাশের এই রোমাঞ্চকর তথ্যটি।",
+        "tags": [
+          "Moon",
+          "Earth",
+          "Space Bangla",
+          "Astronomy",
+          "চাঁদ",
+          "মহাকাশ",
+          "পৃথিবী",
+          "Space Facts Bangla",
+          "Moon Leaving Earth",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "Moon Earth",
+          "full moon",
+          "ocean tides",
+          "Earth rotation",
+          "night sky stars",
+          "Moon surface"
+        ]
+      },
+      "script_msg_id": 31,
+      "video_msg_id": null,
+      "video_file_id": null,
       "youtube_id": null
     }
   }
