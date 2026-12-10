@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818084,
+  "telegram_offset": 284818086,
   "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -215,12 +215,85 @@
           "Mars global view",
           "Mars horizon",
           "Curiosity rover"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "আপনি কি জানেন, আমাদের সৌরজগতের সবচেয়ে বড় আগ্নেয়গিরি মাউন্ট এভারেস্টের চেয়েও প্রায় তিন গুণ উঁচু?",
+            "text": "সৌরজগতের সবচেয়ে বড় আগ্নেয়গিরি!",
+            "body": "mars"
+          },
+          {
+            "type": "body",
+            "say": "এর নাম অলিম্পাস মনস, যা মঙ্গল গ্রহে অবস্থিত।",
+            "heading": "অলিম্পাস মনস",
+            "body": "mars",
+            "highlight": "মঙ্গল",
+            "label": "মঙ্গল গ্রহ"
+          },
+          {
+            "type": "number",
+            "say": "এই দানবীয় পর্বতের উচ্চতা প্রায় ২২ কিলোমিটার!",
+            "heading": "দানবীয় পর্বতের উচ্চতা",
+            "value": 22.0,
+            "unit": "কিলোমিটার",
+            "body": "mars"
+          },
+          {
+            "type": "list",
+            "say": "আর এর আয়তন এতই বিশাল যে, পুরো ফ্রান্স দেশকে এটি অনায়াসে ঢেকে ফেলতে পারবে।",
+            "heading": "বিশাল বিস্তার",
+            "items": [
+              "ইউরোপের দেশ ফ্রান্স",
+              "অনায়াসে ঢেকে যাবে"
+            ]
+          },
+          {
+            "type": "compare",
+            "say": "কিন্তু এটি এত বড় হলো কীভাবে? পৃথিবীর মতো মঙ্গল গ্রহে টেকটনিক প্লেট নড়াচড়া করে না।",
+            "heading": "টেকটনিক প্লেটের পার্থক্য",
+            "small": "earth",
+            "big": "mars",
+            "ratio": 1.8,
+            "small_label": "পৃথিবী",
+            "big_label": "মঙ্গল",
+            "text": "স্থির টেকটনিক প্লেট"
+          },
+          {
+            "type": "explosion",
+            "say": "ফলে কোটি কোটি বছর ধরে একই জায়গায় অগ্ন্যুৎপাত ঘটে লাভা জমে এই দৈত্যাকার পাহাড় তৈরি হয়েছে।",
+            "heading": "কোটি বছরের অগ্ন্যুৎপাত",
+            "body": "mars",
+            "text": "একই স্থানে লাভা সঞ্চয়"
+          },
+          {
+            "type": "body",
+            "say": "মজার বিষয় হলো, আপনি এর চূড়ায় দাঁড়ালে বুঝতেই পারবেন না যে পাহাড়ে আছেন, কারণ এর ঢাল মঙ্গলের দিগন্ত ছাড়িয়ে গেছে!",
+            "heading": "দিগন্ত জোড়া ঢাল",
+            "body": "mars",
+            "highlight": "দিগন্ত",
+            "label": "সীমাহীন পর্বতঢাল"
+          },
+          {
+            "type": "outro",
+            "say": "ভবিষ্যতে মানুষের পক্ষে কি এই পাহাড় জয় করা সম্ভব? আপনার মতামত কমেন্টে জানান!",
+            "text": "মানুষ কি পারবে এটি জয় করতে?",
+            "sub": "কমেন্টে জানান",
+            "body": "mars"
+          }
+        ],
+        "thumbnail": {
+          "text": "সৌরজগতের বৃহত্তম পাহাড়!",
+          "badge": "২২ কিমি উঁচু!",
+          "body": "mars"
+        }
       },
       "script_msg_id": 20,
-      "video_msg_id": 30,
-      "video_file_id": "BAACAgUAAxkDAAMeaxpAejS2DdaTCkLJR-X8ZmX-IM0AAi4gAAKK09FUI_inTKD8Nks9BA",
-      "youtube_id": null
+      "video_msg_id": 55,
+      "video_file_id": "BAACAgUAAxkDAAM3axqdFNUpAhRMnUmC4-fPfD1jOscAAi4kAAKK09lUlOG3gc537bM9BA",
+      "youtube_id": null,
+      "voice_file_id": "AwACAgUAAxkBAAMyaxqanPPVbZexRd2CNHK58PDTeJoAAiUkAAKK09lUEHMkJZCd1oI9BA",
+      "thumb_file_id": "BQACAgUAAxkDAAM4axqdFWBBq7yMtVYHygmdQ98svaQAAi8kAAKK09lUFbKStaex0H89BA"
     },
     "5": {
       "id": "5",
@@ -257,9 +330,5 @@
       "video_file_id": "BAACAgUAAxkDAAMiaxp4O98xDlxDh-18M7wDnybus-4AAn4jAAKK09lUWHuOX74WqMs9BA",
       "youtube_id": null
     }
-  },
-  "pending_voice": {
-    "file_id": "AwACAgUAAxkBAAMyaxqanPPVbZexRd2CNHK58PDTeJoAAiUkAAKK09lUEHMkJZCd1oI9BA",
-    "msg_id": 52
   }
 }
