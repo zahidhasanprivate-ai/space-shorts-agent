@@ -77,6 +77,18 @@ repo-তে **Settings → Secrets and variables → Actions → New repository 
 
 ---
 
+## ঠিক সময়ে চালানো: cron-job.org
+
+GitHub নিজের নির্ধারিত সময়ের কাজ অনেক সময় ঘণ্টাখানেক দেরিতে চালায়। তাই **cron-job.org** প্রতি ১৫ মিনিটে GitHub-কে এজেন্ট চালানোর নির্দেশ পাঠায়।
+- **কাজটা:** `POST https://api.github.com/repos/<USERNAME>/space-shorts-agent/actions/workflows/agent.yml/dispatches`
+- **Headers:** `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28`
+- **Body:** `{"ref":"main","inputs":{"action":"run"}}`
+- **token:** GitHub-এর fine-grained token, শুধু এই repo-র জন্য, শুধু **Actions: Read and write** অনুমতি।
+
+⏰ **token-এর মেয়াদ ১ ডিসেম্বর ২০২৭ পর্যন্ত।** তার আগে নতুন token বানিয়ে cron-job.org-এর Authorization header বদলে দিতে হবে। GitHub মেয়াদ শেষের আগে ইমেইলে জানিয়ে দেয়।
+
+---
+
 ## YouTube-এ সরাসরি আপলোড (পরের ধাপ)
 
 YouTube-এর key না দেওয়া পর্যন্ত ✅ চাপলে এজেন্ট ভিডিওর **ফাইল, টাইটেল আর বর্ণনা Telegram-এ পাঠাবে**। আপনি ফোনের YouTube অ্যাপ থেকে সেটা আপলোড করবেন (প্রায় ১ মিনিটের কাজ)।
