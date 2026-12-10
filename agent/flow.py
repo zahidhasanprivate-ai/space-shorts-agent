@@ -119,18 +119,32 @@ def _job_for_voice(state: dict, msg: dict):
 def on_voice(state: dict, msg: dict, voice: dict) -> None:
     job = _job_for_voice(state, msg)
     if job is None:
+        waiting = st.jobs_with(state, st.WAITING_VOICE)
+        if not waiting:
+            tg.send_message("🤔 এখন কোনো স্ক্রিপ্ট voice-এর অপেক্ষায় নেই। নতুন স্ক্রিপ্টের জন্য /new লিখুন।",
+                            reply_to=msg["message_id"])
+            return
+        # not a reply and several scripts are waiting: keep the voice and ask which one it is
+        state["pending_voice"] = {"file_id": voice["file_id"], "msg_id": msg["message_id"]}
         tg.send_message(
-            "🤔 এই voice message কোন স্ক্রিপ্টের, বুঝতে পারিনি। "
-            "যে স্ক্রিপ্ট পড়েছেন, সেই মেসেজে reply করে আবার পাঠান।",
+            "🤔 এই voice message কোন স্ক্রিপ্টের? নিচে বেছে দিন:",
+            markup=tg.buttons(*[
+                [(f"#{j['id']}: {j['script']['title'][:40]}", f"voicefor:{j['id']}")]
+                for j in waiting[-6:]
+            ]),
             reply_to=msg["message_id"],
         )
         return
+    build_video(job, voice["file_id"], msg["message_id"])
+
+
+def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     tg.send_message(f"⏳ ভিডিও #{job['id']} বানানো শুরু করলাম, কয়েক মিনিট লাগবে…",
-                    reply_to=msg["message_id"])
+                    reply_to=reply_to)
     workdir = config.WORK_DIR / f"job{job['id']}"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir(parents=True)
-    voice_file = tg.download_file(voice["file_id"], workdir / "voice_in.ogg")
+    voice_file = tg.download_file(voice_file_id, workdir / "voice_in.ogg")
     script = job["script"]
     images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
     out = video.build(voice_file, images, script["script"], script["title"], workdir)
@@ -159,7 +173,13 @@ def on_button(state: dict, cb: dict) -> None:
         return
     tg.answer_callback(cb["id"], "ঠিক আছে")
 
-    if action in ("skip", "another") and job["status"] == st.WAITING_VOICE:
+    if action == "voicefor" and job["status"] == st.WAITING_VOICE:
+        pending = state.pop("pending_voice", None)
+        if pending:
+            build_video(job, pending["file_id"], pending["msg_id"])
+        else:
+            tg.send_message("🤔 voice message-টা আর খুঁজে পাচ্ছি না। স্ক্রিপ্টের মেসেজে reply করে আবার পাঠান।")
+    elif action in ("skip", "another") and job["status"] == st.WAITING_VOICE:
         job["status"] = st.REJECTED
         tg.send_message(f"🗑️ ভিডিও #{job_id} বাদ দিলাম।")
         if action == "another":
