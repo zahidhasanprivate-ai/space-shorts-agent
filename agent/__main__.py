@@ -5,7 +5,7 @@ import os
 import shutil
 import sys
 
-from . import animate, config, flow, nasa, state as st, telegram as tg, video
+from . import animate, config, flow, nasa, state as st, telegram as tg, video, writer
 
 SAMPLE_SCRIPT = (
     "ভাবুন তো, সূর্য যদি হঠাৎ নিভে যায়, কী হবে? প্রথম আট মিনিট আপনি কিছুই টের পাবেন না। "
@@ -97,6 +97,30 @@ def voice_check() -> None:
     print(f"voice-check ok: {out} ({video.duration(out):.1f} s), RNNoise model: {voice.RNNOISE_FILE.exists()}")
 
 
+def make_thumbnail(job_id: str | None) -> None:
+    """Make and send the thumbnail of a video that was made before thumbnails existed."""
+    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+    state = st.load()
+    jobs = state["jobs"]
+    if not job_id:
+        made = [j for j in jobs.values() if j.get("video_file_id")]
+        if not made:
+            sys.exit("No video yet")
+        job_id = str(made[-1]["id"])
+    job = jobs[job_id]
+    script = job["script"]
+    if not script.get("thumbnail") and config.GEMINI_API_KEY:
+        try:
+            script["thumbnail"] = writer.storyboard(script)["thumbnail"]
+        except writer.WriterError as e:
+            print(f"Gemini failed, using the first scene: {e}", flush=True)
+    thumb = writer.thumbnail_from(script, script.get("scenes") or [])
+    print("Thumbnail:", thumb, flush=True)
+    out = animate.thumbnail(thumb, config.WORK_DIR / f"job{job_id}" / "thumbnail.jpg")
+    flow.send_thumbnail(job, out)
+    st.save(state)
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -111,6 +135,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "thumbnail":
+        make_thumbnail(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "voice-check":
         voice_check()
     elif cmd == "test-video":

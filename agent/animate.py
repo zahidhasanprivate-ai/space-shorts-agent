@@ -86,6 +86,39 @@ def timeline(plan: dict, total: float) -> dict:
 
 # ---------- rendering ----------
 
+def save_thumbnail(page, thumb: dict, dest: Path) -> Path:
+    url = page.evaluate(
+        "th => { thumbnail(th); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }",
+        thumb,
+    )
+    dest.write_bytes(base64.b64decode(url.split(",", 1)[1]))
+    print(f"  thumbnail saved ({dest.stat().st_size / 1e3:.0f} kB)", flush=True)
+    return dest
+
+
+def _logo_url() -> str | None:
+    if LOGO.exists():
+        return "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
+    return None
+
+
+def thumbnail(thumb: dict, dest: Path) -> Path:
+    """Draw only the thumbnail (for a video that was made earlier)."""
+    from playwright.sync_api import sync_playwright
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    data = {"duration": 10, "scenes": [], "captions": [], "brand": config.CHANNEL_NAME, "logo": _logo_url()}
+    with sync_playwright() as p:
+        browser = _launch(p)
+        try:
+            page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
+            page.goto(HTML.resolve().as_uri())
+            page.evaluate("d => setup(d)", data)
+            return save_thumbnail(page, thumb, dest)
+        finally:
+            browser.close()
+
+
 def _launch(p):
     try:
         return p.chromium.launch()
@@ -136,6 +169,8 @@ def render(data: dict, audio: Path, workdir: Path) -> Path:
                 if i and i % (config.FPS * 10) == 0:
                     print(f"  {i}/{frames} frames, {time.time() - started:.0f} s", flush=True)
             enc.stdin.close()
+            if data.get("thumbnail"):
+                save_thumbnail(page, data["thumbnail"], workdir / "thumbnail.jpg")
             err = enc.stderr.read().decode(errors="replace")
             if enc.wait(timeout=600) != 0:
                 raise RuntimeError(f"ffmpeg failed while encoding:\n{err[-2000:]}")
@@ -310,8 +345,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0) -> Path
     data["duration"] = total
     if end_card:
         data["end_card"] = total - end_card
-    if LOGO.exists():
-        data["logo"] = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
+    data["logo"] = _logo_url()
+    if plan.get("thumbnail"):
+        data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
     audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir)

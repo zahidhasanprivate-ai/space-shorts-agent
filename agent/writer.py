@@ -175,18 +175,24 @@ twice, and never the same type twice in a row; use numbers, distances, compariso
 explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
 text fields.
 
-Return ONLY JSON: {{"scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
+Also design the video's thumbnail (a vertical poster that makes people tap): "text" is 2-5
+punchy Bangla words that create curiosity without lying (at most 24 characters, no hashtags),
+"badge" is an optional very short shocking number or fact from the narration (e.g. "৬০০ কোটি টন!"),
+and "body" is the object to show big.
+
+Return ONLY JSON: {{"thumbnail": {{"text": "...", "badge": "...", "body": "..."}},
+"scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
 
 
-def storyboard(script: dict) -> list:
-    """Ask Gemini for the scenes of an animated video; returns the list of scenes."""
+def storyboard(script: dict) -> dict:
+    """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     prompt = STORYBOARD_PROMPT.format(
         title=script["title"], script=script["script"], bodies=", ".join(BODIES)
     )
-    return _ask_gemini(prompt, _validate_scenes, "storyboard")["scenes"]
+    return _ask_gemini(prompt, _validate_scenes, "storyboard")
 
 
 def _num(v, default=0.0) -> float:
@@ -245,7 +251,23 @@ def _validate_scenes(data: dict) -> dict:
         clean.append(s)
     if len(clean) < 3:
         raise WriterError("storyboard has too few usable scenes")
-    return {"scenes": clean}
+    thumb = data.get("thumbnail") if isinstance(data.get("thumbnail"), dict) else {}
+    hook = clean[0]
+    thumb = {
+        "text": str(thumb.get("text") or hook.get("text") or hook.get("heading") or "").strip()[:40],
+        "badge": str(thumb.get("badge") or "").strip()[:30],
+        "body": thumb.get("body") if thumb.get("body") in BODIES else hook.get("body", "galaxy"),
+    }
+    return {"scenes": clean, "thumbnail": thumb}
+
+
+def thumbnail_from(script: dict, scenes: list) -> dict:
+    """Thumbnail settings saved with the script, or ones taken from the first scene."""
+    if script.get("thumbnail"):
+        return script["thumbnail"]
+    hook = scenes[0] if scenes else {}
+    body = hook.get("body") if hook.get("body") in BODIES else "galaxy"
+    return {"text": hook.get("text") or script["title"][:40], "badge": "", "body": body}
 
 
 def simple_storyboard(script: dict) -> list:

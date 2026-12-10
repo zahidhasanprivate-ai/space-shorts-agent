@@ -1234,6 +1234,93 @@ function drawProgress(t) {
   X.fillRect(0, 0, W * k, 8);
 }
 
+// ---------- thumbnail: one still poster for the video ----------
+function thumbText(str, cy) {
+  let size = 150, ls;
+  for (;;) {
+    ls = wrapLines(str, 960, size, 800);
+    if (ls.length <= 3 || size <= 70) break;
+    size -= 8;
+  }
+  const lh = size * 1.18, y0 = cy - (ls.length - 1) * lh / 2;
+  X.save();
+  X.translate(W / 2, cy);
+  X.rotate(-0.035);
+  X.translate(-W / 2, -cy);
+  X.textAlign = "center"; X.textBaseline = "middle"; X.lineJoin = "round";
+  ls.forEach((line, i) => {
+    let s = size;
+    X.font = font(s, 800);
+    const w = X.measureText(line).width;
+    if (w > 980) { s = size * 980 / w; X.font = font(s, 800); }
+    const y = y0 + i * lh;
+    X.lineWidth = s * 0.26; X.strokeStyle = "#000";
+    X.shadowColor = "rgba(0,0,0,0.8)"; X.shadowBlur = 30; X.shadowOffsetY = 10;
+    X.strokeText(line, W / 2, y);
+    X.shadowOffsetY = 0;
+    const yellow = i % 2 === (ls.length > 1 ? 1 : 0);
+    X.fillStyle = yellow ? YELLOW : WHITE;
+    X.shadowColor = yellow ? "rgba(255,180,40,0.9)" : "rgba(120,190,255,0.8)"; X.shadowBlur = 40;
+    X.fillText(line, W / 2, y);
+    X.shadowBlur = 0;
+    X.fillText(line, W / 2, y);
+  });
+  X.restore();
+  return ls.length * lh;
+}
+
+window.thumbnail = function (th) {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.globalAlpha = 1;
+  X.globalCompositeOperation = "source-over";
+  const t = 4.0;
+  drawBackground(t);
+  const bx = W / 2, by = 1180, r = 420;
+  // light rays behind the object
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  X.translate(bx, by);
+  for (let i = 0; i < 20; i++) {
+    const a = i / 20 * Math.PI * 2;
+    const g = X.createRadialGradient(0, 0, r * 0.6, 0, 0, r * 3.4);
+    g.addColorStop(0, i % 2 ? "rgba(120,180,255,0.22)" : "rgba(255,200,90,0.18)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    X.fillStyle = g;
+    X.beginPath(); X.moveTo(0, 0); X.arc(0, 0, r * 3.4, a, a + 0.12); X.closePath(); X.fill();
+  }
+  X.restore();
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  glowCircle(bx, by, r * 0.7, r * 2.0, "90,150,255", 0.55);
+  X.restore();
+  drawBody(th.body || "galaxy", bx, by, r, t);
+  sparkles(bx, by, r, t, 31, 18);
+  // dark band at the top so the words stand out
+  const g = X.createLinearGradient(0, 0, 0, 980);
+  g.addColorStop(0, "rgba(0,0,0,0.65)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  X.fillStyle = g; X.fillRect(0, 0, W, 980);
+  if (LOGO) logoAt(W / 2, 170, 380, 1, 0.55);
+  const h = thumbText(th.text || "", 560);
+  if (th.badge) {
+    const size = 68, y = 560 + h / 2 + 90;
+    X.save();
+    X.translate(W / 2, y);
+    X.rotate(0.04);
+    X.font = font(size, 800);
+    const w = Math.min(980, X.measureText(th.badge).width + 90), hh = size * 1.7;
+    roundRect(-w / 2, -hh / 2, w, hh, 22);
+    X.fillStyle = "#e5243b"; X.shadowColor = "rgba(229,36,59,0.8)"; X.shadowBlur = 40; X.fill();
+    X.shadowBlur = 0; X.lineWidth = 6; X.strokeStyle = "#fff"; X.stroke();
+    X.restore();
+    X.save();
+    X.translate(W / 2, y + 2);
+    X.rotate(0.04);
+    text(th.badge, 0, 0, { size, weight: 800, color: WHITE, lines: 1, maxW: w - 50 });
+    X.restore();
+  }
+  return true;
+};
+
 // ---------- entry points ----------
 window.setup = async function (data) {
   D = data;

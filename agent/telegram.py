@@ -74,15 +74,20 @@ def send_video(path: Path, caption: str, markup=None) -> dict:
         )
 
 
-def send_document(path: Path, caption: str = "") -> dict:
+def send_document(path: Path, caption: str = "", mime: str = "video/mp4") -> dict:
     with open(path, "rb") as f:
         return _call(
             "sendDocument",
             http_timeout=300,
-            files={"document": (path.name, f, "video/mp4")},
+            files={"document": (path.name, f, mime)},
             chat_id=config.TELEGRAM_CHAT_ID,
             caption=caption[:1024],
         )
+
+
+def resend_document(file_id: str, caption: str = "") -> dict:
+    """Send a file Telegram already has again, by its file_id."""
+    return _call("sendDocument", chat_id=config.TELEGRAM_CHAT_ID, document=file_id, caption=caption[:1024])
 
 
 def send_audio(path: Path, title: str, caption: str = "", reply_to: int | None = None) -> dict:

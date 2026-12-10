@@ -163,8 +163,23 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
+    send_thumbnail(job, workdir / "thumbnail.jpg")
     if config.VOICE_COMPARE:
         send_voice_comparison(workdir, sent["message_id"])
+
+
+THUMB_CAPTION = ("🖼️ ভিডিও #{id}-এর থাম্বনেইল।\n"
+                 "YouTube অ্যাপে Short আপলোডের সময় ✏️ (edit) → Thumbnail → ফোন থেকে এই ছবিটা দিন।")
+
+
+def send_thumbnail(job: dict, path) -> None:
+    if not path.exists():
+        return
+    try:
+        doc = tg.send_document(path, caption=THUMB_CAPTION.format(id=job["id"]), mime="image/jpeg")
+        job["thumb_file_id"] = doc["document"]["file_id"]
+    except Exception as e:  # never block the video for it
+        print(f"Could not send the thumbnail: {e}", flush=True)
 
 
 def send_voice_comparison(workdir, reply_to: int) -> None:
@@ -185,7 +200,8 @@ def scenes_for(script: dict) -> list:
     """The storyboard saved with the script, or a new one; a plain one if Gemini fails."""
     if not script.get("scenes"):
         try:
-            script["scenes"] = writer.storyboard(script)
+            board = writer.storyboard(script)
+            script["scenes"], script["thumbnail"] = board["scenes"], board["thumbnail"]
         except writer.WriterError as e:
             print(f"Storyboard failed, using a simple one: {e}", flush=True)
             return writer.simple_storyboard(script)
@@ -200,7 +216,9 @@ def build_animated(script: dict, voice_file, workdir):
 
         bed = music.make(video.duration(audio), workdir / "music.wav")
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
-    plan = {"script": script["script"], "scenes": scenes_for(script)}
+    scenes = scenes_for(script)
+    plan = {"script": script["script"], "scenes": scenes,
+            "thumbnail": writer.thumbnail_from(script, scenes)}
     return animate.build(audio, plan, workdir, end_card=animate.END_CARD)
 
 
@@ -260,6 +278,8 @@ def publish(job: dict) -> None:
 
     if not config.youtube_enabled():
         tg.send_document(path, caption=f"📤 ভিডিও #{job['id']}: নিজে আপলোড করার ফাইল")
+        if job.get("thumb_file_id"):
+            tg.resend_document(job["thumb_file_id"], caption=f"🖼️ ভিডিও #{job['id']}-এর থাম্বনেইল")
         tg.send_message(f"টাইটেল:\n{title}\n\nবর্ণনা:\n{description}")
         job["status"] = st.SENT_FOR_MANUAL_UPLOAD
         return

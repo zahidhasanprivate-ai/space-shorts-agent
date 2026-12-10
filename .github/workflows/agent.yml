@@ -12,12 +12,13 @@ on:
         options:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
+          - thumbnail # make the thumbnail of an earlier video (job_id below)
           - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles
           - subtitle-check # render Bangla text a few ways and save the pictures
       job_id:
-        description: "For sample: which video number to remake (empty = the latest)"
+        description: "For sample / thumbnail: which video number (empty = the latest)"
         required: false
         default: ""
 
