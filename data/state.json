@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818089,
+  "telegram_offset": 284818090,
   "next_job_id": 7,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -333,7 +333,7 @@
     },
     "6": {
       "id": "6",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-10T13:02:16+00:00",
       "script": {
         "topic": "Spaghettification in a Black Hole",
@@ -359,12 +359,75 @@
           "event horizon",
           "star orbit",
           "supermassive black hole"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভাবুন তো, আপনি যদি কোনোদিন একটি ব্ল্যাক হোলে পড়ে যান, তাহলে আপনার সাথে কী ঘটবে?",
+            "text": "ব্ল্যাক হোলে পড়লে কী ঘটবে?",
+            "body": "black_hole"
+          },
+          {
+            "type": "body",
+            "say": "সাধারণ কোনো পতন নয়, ব্ল্যাক হোল আপনাকে যেন এক নুডলসের মতো লম্বা বানিয়ে ফেলবে!",
+            "heading": "নুডলসের মতো পতন",
+            "highlight": "নুডলসের",
+            "body": "black_hole",
+            "label": "প্রবল আকর্ষণ"
+          },
+          {
+            "type": "list",
+            "say": "বিজ্ঞানের ভাষায় এই অদ্ভুত প্রক্রিয়াটিকে বলা হয় 'স্প্যাগেটিফিকেশন'। ব্ল্যাক হোলের মহাকর্ষ বল এতই শক্তিশালী যে, আপনি যদি পায়ের দিক দিয়ে পড়তে থাকেন, তবে আপনার মাথায় যে বল কাজ করবে, পায়ের কাছে সেই টান থাকবে বহুগুণ বেশি।",
+            "heading": "স্প্যাগেটিফিকেশন প্রক্রিয়া",
+            "items": [
+              "প্রবল মহাকর্ষ বল",
+              "পায়ের নিচে অতিরিক্ত টান",
+              "অসমান বলের প্রভাব"
+            ]
+          },
+          {
+            "type": "zoom",
+            "say": "মাত্র কয়েক সেকেন্ডের ভগ্নাংশের মধ্যে এই পার্থক্যের কারণে আপনার শরীর ওপর-নিচে টেনে লম্বা এবং পাশে চ্যাপ্টা হয়ে যাবে।",
+            "heading": "মুহূর্তেই আকৃতির পরিবর্তন",
+            "items": [
+              {
+                "body": "earth",
+                "label": "স্বাভাবিক অবস্থান"
+              },
+              {
+                "body": "black_hole",
+                "label": "তীব্র টানে চ্যাপ্টা"
+              }
+            ]
+          },
+          {
+            "type": "explosion",
+            "say": "এমনকি ব্ল্যাক হোলের প্রধান সীমানা বা ইভেন্ট হরাইজনে পৌঁছানোর আগেই পরমাণুগুলো আলাদা হয়ে ছিঁড়ে যাবে।",
+            "heading": "ইভেন্ট হরাইজন",
+            "body": "black_hole",
+            "remnant": "black_hole",
+            "text": "পরমাণু ছিঁড়ে যাওয়া"
+          },
+          {
+            "type": "outro",
+            "say": "ব্ল্যাক হোল সম্পর্কে কোন তথ্যটি আপনার সবচেয়ে রহস্যময় লাগে? কমেন্টে লিখুন!",
+            "text": "কোন তথ্যটি রহস্যময় লাগে?",
+            "sub": "কমেন্টে লিখুন",
+            "body": "black_hole"
+          }
+        ],
+        "thumbnail": {
+          "text": "ব্ল্যাক হোলে পড়লে কী হবে?",
+          "badge": "স্প্যাগেটিফিকেশন!",
+          "body": "black_hole"
+        }
       },
       "script_msg_id": 62,
-      "video_msg_id": null,
-      "video_file_id": null,
-      "youtube_id": null
+      "video_msg_id": 65,
+      "video_file_id": "BAACAgUAAxkDAANBaxqmmd_nNkbCtOGLXcONppRItc4AAnIkAAKK09lUER8pTDdW2LI9BA",
+      "youtube_id": null,
+      "voice_file_id": "AwACAgUAAxkBAAM_axqkbHfsu2DU9ycodozHKHfuEMAAAmYkAAKK09lUXVjwbzu2Nrg9BA",
+      "thumb_file_id": "BQACAgUAAxkDAANCaxqmmvjZMfwjdHN-6-T8NHIZ824AAnMkAAKK09lUzyXgV2S9Xo89BA"
     }
   }
 }
