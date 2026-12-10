@@ -174,13 +174,19 @@
             "sub": "কমেন্টে লিখুন",
             "body": "neutron_star"
           }
-        ]
+        ],
+        "thumbnail": {
+          "text": "এক চামচে ৬০০ কোটি টন?",
+          "badge": "৬০০ কোটি টন!",
+          "body": "neutron_star"
+        }
       },
       "script_msg_id": 19,
       "video_msg_id": 44,
       "video_file_id": "BAACAgUAAxkDAAMsaxqWflIN-TE5tTb0DWLP5P9us5kAAgckAAKK09lUJUNo11YrcaY9BA",
       "youtube_id": null,
-      "voice_file_id": "AwACAgUAAxkBAAMqaxqVgwfg05PRUYjIAgI6C_NFAd8AAv4jAAKK09lUy5LKrY-P8Dk9BA"
+      "voice_file_id": "AwACAgUAAxkBAAMqaxqVgwfg05PRUYjIAgI6C_NFAd8AAv4jAAKK09lUy5LKrY-P8Dk9BA",
+      "thumb_file_id": "BQACAgUAAxkDAAMxaxqZog_WWlZ054VFJHEweuHtnBwAAiMkAAKK09lUxDscOwYf6sI9BA"
     },
     "4": {
       "id": "4",
