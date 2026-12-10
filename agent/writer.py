@@ -20,7 +20,7 @@ Pick ONE new topic yourself. It must be clearly different from every topic in th
 topics already made:
 {done}
 
-Length: {min_words}-{max_words} Bangla words (about 40-55 seconds when read aloud).
+Length: {min_words}-{max_words} Bangla words (about 45-65 seconds when read aloud).
 
 Return ONLY JSON with exactly these keys:
 {{
@@ -74,13 +74,7 @@ def pick_models() -> list:
     return ordered[:4]
 
 
-def write_script(topics_done: list) -> dict:
-    if not config.GEMINI_API_KEY:
-        raise WriterError("GEMINI_API_KEY is not set")
-    done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
-    prompt = PROMPT.format(
-        done=done, min_words=90, max_words=130, n_images=config.IMAGES_PER_VIDEO
-    )
+def _ask_gemini(prompt: str, validate, what: str) -> dict:
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
@@ -98,23 +92,158 @@ def write_script(topics_done: list) -> dict:
                 if resp.status_code != 200:
                     raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")
                 text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                data = _validate(json.loads(text))
-                print(f"  script written with {model}", flush=True)
+                data = validate(json.loads(text))
+                print(f"  {what} written with {model}", flush=True)
                 return data
-            except (RuntimeError, WriterError, KeyError, ValueError, requests.RequestException) as e:
+            except (RuntimeError, WriterError, KeyError, TypeError, ValueError, requests.RequestException) as e:
                 errors.append(f"{model}: {e}")
                 print(f"  {model} attempt {attempt + 1} failed: {e}", flush=True)
                 if "error 4" in str(e):  # 4xx: this model won't work, try the next one
                     break
                 time.sleep(8)
-    raise WriterError("Could not write a script. " + " | ".join(errors[-3:]))
+    raise WriterError(f"Could not write the {what}. " + " | ".join(errors[-3:]))
+
+
+def write_script(topics_done: list) -> dict:
+    if not config.GEMINI_API_KEY:
+        raise WriterError("GEMINI_API_KEY is not set")
+    done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
+    prompt = PROMPT.format(
+        done=done, min_words=100, max_words=150, n_images=config.IMAGES_PER_VIDEO
+    )
+    return _ask_gemini(prompt, _validate, "script")
 
 
 def _validate(data: dict) -> dict:
-    for key in ("topic", "title", "script", "description", "tags", "image_queries"):
+    for key in ("topic", "title", "script", "description", "tags"):
         if not data.get(key):
             raise WriterError(f"Gemini answer is missing '{key}'")
     data["title"] = data["title"].replace("#", "").strip()[:90]
     data["tags"] = [str(t).strip() for t in data["tags"] if str(t).strip()][:15]
-    data["image_queries"] = [str(q).strip() for q in data["image_queries"] if str(q).strip()]
+    data["image_queries"] = [str(q).strip() for q in data.get("image_queries") or [] if str(q).strip()]
+    if not data["image_queries"]:
+        data["image_queries"] = ["galaxy", "nebula", "Milky Way"]
     return data
+
+
+# ---------- storyboard: which animation goes with each part of the script ----------
+
+BODIES = (
+    "earth moon mercury venus mars jupiter saturn uranus neptune pluto asteroid comet exoplanet "
+    "sun red_star blue_star white_dwarf neutron_star black_hole galaxy nebula universe rocket"
+).split()
+SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "list", "outro")
+
+STORYBOARD_PROMPT = """You are the motion designer of a Bangla YouTube Shorts channel about space.
+Each video is an animated explainer: a dark starry background, one simple animated picture at a
+time, big glowing numbers and short Bangla labels. The narration is fixed (below). Split it, in
+order and word for word, into 5-9 scenes, and choose what is shown during each.
+
+Title: {title}
+Narration:
+{script}
+
+Scene types (use the fields listed; all text in Bangla, short: headings at most 6 words,
+labels/pills at most 5 words):
+- "hook": first scene. fields: text (the hook, at most 8 words), body.
+- "body": one object, big. fields: body, heading, highlight (optional, a key word in yellow),
+  and either measure (e.g. "১২,৭৪২ কিমি", shown with a yellow line across the object) or label.
+- "number": a big number counting up. fields: heading, value (a plain JSON number, at most 6
+  digits; put words like কোটি/লক্ষ/বিলিয়ন in unit), unit (e.g. "কিলোমিটার", "কোটি বছর"), body (optional).
+- "distance": two objects joined by a dotted line. fields: heading, from, to, from_label,
+  to_label, value (e.g. "৪.২৪ আলোকবর্ষ").
+- "compare": a small and a big object at true relative size. fields: heading, small, big,
+  ratio (big diameter / small diameter, a number), small_label, big_label, text (optional).
+- "bars": 2-4 quantities as growing bars, the biggest last. fields: heading, items: [{{"label",
+  "value" (plain number), "display" (Bangla text shown on the bar, e.g. "২২ কিমি")}}].
+- "travel": a rocket (or a beam of light) speeding through space. fields: heading, vehicle
+  ("rocket" or "light"), speed (e.g. "ঘণ্টায় ১০০ কিমি").
+- "list": 2-3 short points appearing one by one. fields: heading, items: ["...", "..."].
+- "outro": last scene, the closing question. fields: text (at most 8 words), sub (e.g.
+  "কমেন্টে জানান"), body.
+
+"body", "from", "to", "small", "big" must be one of: {bodies}.
+Use numbers only from the narration; never invent facts. Vary the scene types; use numbers,
+distances and comparisons whenever the narration has them. Write numbers with Bangla digits in
+text fields.
+
+Return ONLY JSON: {{"scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
+"""
+
+
+def storyboard(script: dict) -> list:
+    """Ask Gemini for the scenes of an animated video; returns the list of scenes."""
+    if not config.GEMINI_API_KEY:
+        raise WriterError("GEMINI_API_KEY is not set")
+    prompt = STORYBOARD_PROMPT.format(
+        title=script["title"], script=script["script"], bodies=", ".join(BODIES)
+    )
+    return _ask_gemini(prompt, _validate_scenes, "storyboard")["scenes"]
+
+
+def _num(v, default=0.0) -> float:
+    try:
+        return float(str(v).replace(",", "").strip())
+    except ValueError:
+        return default
+
+
+def _validate_scenes(data: dict) -> dict:
+    scenes = data.get("scenes") if isinstance(data, dict) else None
+    if not isinstance(scenes, list) or len(scenes) < 3:
+        raise WriterError("storyboard has too few scenes")
+    clean = []
+    for s in scenes[:12]:
+        if not isinstance(s, dict) or not str(s.get("say", "")).strip():
+            continue
+        s = {k: v for k, v in s.items() if v not in (None, "")}
+        if s.get("type") not in SCENE_TYPES:
+            s["type"] = "body"
+        for key in ("body", "from", "to", "small", "big"):
+            if key in s and s[key] not in BODIES:
+                s[key] = "galaxy"
+        if s["type"] == "body":
+            s.setdefault("body", "galaxy")
+        if s["type"] == "number":
+            s["value"] = _num(s.get("value"))
+            if s["value"] <= 0 or s["value"] >= 10_000_000:
+                s["type"] = "body"
+                s.setdefault("body", "galaxy")
+        if s["type"] == "compare":
+            s["ratio"] = max(1.0, min(1000.0, _num(s.get("ratio"), 2.0)))
+        if s["type"] == "bars":
+            items = [i for i in s.get("items") or [] if isinstance(i, dict)]
+            for i in items:
+                i["value"] = _num(i.get("value"))
+            items = [i for i in items if i["value"] > 0]
+            if len(items) < 2:
+                s["type"] = "body"
+                s.setdefault("body", "galaxy")
+            s["items"] = items[:4]
+        if s["type"] == "list":
+            s["items"] = [str(i) for i in s.get("items") or [] if str(i).strip()][:3]
+            if not s["items"]:
+                s["type"] = "body"
+                s.setdefault("body", "galaxy")
+        clean.append(s)
+    if len(clean) < 3:
+        raise WriterError("storyboard has too few usable scenes")
+    return {"scenes": clean}
+
+
+def simple_storyboard(script: dict) -> list:
+    """Used when Gemini can't make a storyboard: a plain sequence of pictures, sentence by sentence."""
+    sentences = [s for s in re.split(r"(?<=[।?!])\s+", script["script"].strip()) if s]
+    n = max(3, min(8, len(sentences)))
+    per = max(1, -(-len(sentences) // n))
+    parts = [" ".join(sentences[i:i + per]) for i in range(0, len(sentences), per)]
+    pictures = ["galaxy", "nebula", "earth", "sun", "black_hole", "saturn", "universe", "jupiter"]
+    scenes = []
+    for i, say in enumerate(parts):
+        if i == 0:
+            scenes.append({"type": "hook", "text": script["title"], "body": "galaxy", "say": say})
+        elif i == len(parts) - 1:
+            scenes.append({"type": "outro", "body": "galaxy", "say": say})
+        else:
+            scenes.append({"type": "body", "body": pictures[i % len(pictures)], "say": say})
+    return scenes

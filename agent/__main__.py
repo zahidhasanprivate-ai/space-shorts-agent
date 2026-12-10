@@ -1,11 +1,11 @@
-"""Command line: python -m agent <check|run|new|test-video>"""
+"""Command line: python -m agent <check|run|new|sample [job]|test-video>"""
 from __future__ import annotations
 
 import os
 import shutil
 import sys
 
-from . import config, flow, nasa, state as st, telegram as tg, video
+from . import animate, config, flow, nasa, state as st, telegram as tg, video
 
 SAMPLE_SCRIPT = (
     "ভাবুন তো, সূর্য যদি হঠাৎ নিভে যায়, কী হবে? প্রথম আট মিনিট আপনি কিছুই টের পাবেন না। "
@@ -50,6 +50,35 @@ def test_video() -> None:
         tg.send_video(out, caption="🧪 পরীক্ষার ভিডিও: বাংলা লেখা আর ছবি ঠিক দেখাচ্ছে কিনা দেখুন।")
 
 
+def sample(job_id: str | None) -> None:
+    """Remake an earlier video in the animated style, reusing its sound, and send it to Telegram.
+
+    Changes nothing in the agent's memory: it is only for looking at the new style.
+    """
+    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
+    jobs = st.load()["jobs"]
+    if not job_id:
+        made = [j for j in jobs.values() if j.get("video_file_id")]
+        if not made:
+            sys.exit("No earlier video to reuse")
+        job_id = str(made[-1]["id"])
+    job = jobs[job_id]
+    workdir = config.WORK_DIR / "sample"
+    shutil.rmtree(workdir, ignore_errors=True)
+    workdir.mkdir(parents=True)
+    old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
+    audio = workdir / "sound.wav"
+    video.run(["ffmpeg", "-y", "-i", str(old), "-vn", "-ar", "48000", "-ac", "2", str(audio)])
+    script = dict(job["script"])
+    script.pop("scenes", None)
+    plan = {"script": script["script"], "scenes": flow.scenes_for(script)}
+    print("Scenes:", *[f"  {s['type']}: {s.get('heading') or s.get('text') or ''}" for s in plan["scenes"]],
+          sep="\n", flush=True)
+    out = animate.build(audio, plan, workdir)
+    tg.send_video(out, caption=f"🧪 নমুনা: ভিডিও #{job_id} নতুন animated ধরনে।\n"
+                               "এটা শুধু দেখার জন্য, আপলোডের জন্য না।")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -62,6 +91,8 @@ def main() -> None:
         state = st.load()
         flow.send_new_script(state)
         st.save(state)
+    elif cmd == "sample":
+        sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "test-video":
         test_video()
     else:

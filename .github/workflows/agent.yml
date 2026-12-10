@@ -12,8 +12,13 @@ on:
         options:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
+          - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles
           - subtitle-check # render Bangla text a few ways and save the pictures
+      job_id:
+        description: "For sample: which video number to remake (empty = the latest)"
+        required: false
+        default: ""
 
 permissions:
   contents: write # to save data/state.json back to the repo
@@ -38,7 +43,10 @@ jobs:
       TIMEZONE: ${{ vars.TIMEZONE }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+      STYLE: ${{ vars.STYLE }}
+      CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
       ACTION: ${{ inputs.action || 'run' }}
+      JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +70,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           fc-list | grep -i bengali | head -3
+
+      - name: Install the browser that draws the animations
+        if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        run: python -m playwright install --with-deps chromium > /dev/null
 
       - name: Run the agent
         timeout-minutes: 20

@@ -127,6 +127,8 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 | `YT_PRIVACY` | `public`, `unlisted` বা `private` | `public` |
 | `MUSIC` | পেছনের music বন্ধ করতে `off` লিখুন | চালু |
 | `MUSIC_DB` | music-এর জোর: জোরে `-3`, আস্তে `-10` | `-6` |
+| `STYLE` | ভিডিওর ধরন: `animated` (আঁকা animation, বড় সংখ্যা, শব্দ ধরে সাবটাইটেল) বা `slideshow` (NASA-র ছবি) | `animated` |
+| `CHANNEL_NAME` | কোণের লোগোর পাশে চ্যানেলের নাম | (খালি) |
 
 ---
 

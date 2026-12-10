@@ -44,6 +44,9 @@ IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "6") or 6)
 # Telegram bots can only download files up to 20 MB, so keep the video below that
 VIDEO_MAX_BITRATE = env("VIDEO_MAX_BITRATE", "2000k")
 SUBTITLE_FONT = env("SUBTITLE_FONT", "Noto Sans Bengali")
+# animated style (default) or the older NASA-photo slideshow
+STYLE = env("STYLE", "animated").lower()
+CHANNEL_NAME = env("CHANNEL_NAME", "")  # shown next to the logo in the corner
 CHANNEL_NAME = env("CHANNEL_NAME", "")
 
 # --- Background music (made by the agent itself) ---

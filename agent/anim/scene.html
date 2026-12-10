@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Draws one frame of an animated space explainer at a given time.
+// Python calls setup(data) once, then frame(t) for every frame and grabs the canvas.
+"use strict";
+const C = document.getElementById("c");
+const X = C.getContext("2d");
+const W = 1080, H = 1920;
+const FONT = "'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', sans-serif";
+const YELLOW = "#ffd23f", WHITE = "#ffffff", CYAN = "#7fd8ff";
+const CY = 900; // vertical centre of the picture area
+
+let D = null;           // the timeline from Python
+let STARS = [], DUST = [];
+const CACHE = {};       // per-body precomputed particles
+
+// ---------- helpers ----------
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hash(s) {
+  let h = 2166136261;
+  for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const easeInOut = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const backOut = k => { k = clamp(k); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const BN = "০১২৩৪৫৬৭৮৯";
+const bnDigits = s => String(s).replace(/[0-9]/g, d => BN[d]);
+function fmtNum(v, dec) {
+  return bnDigits(v.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+}
+const font = (size, weight = 700) => `${weight} ${Math.round(size)}px ${FONT}`;
+
+function wrapLines(text, maxW, size, weight) {
+  X.font = font(size, weight);
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (cur && X.measureText(test).width > maxW) { lines.push(cur); cur = w; } else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+// Text with a dark outline and an optional glow, wrapped to at most `lines` lines.
+function text(str, x, y, o = {}) {
+  if (!str) return 0;
+  const weight = o.weight || 700, maxW = o.maxW || 940, maxLines = o.lines || 2;
+  let size = o.size || 70, ls;
+  for (;;) {
+    ls = wrapLines(str, maxW, size, weight);
+    if (ls.length <= maxLines || size <= 30) break;
+    size -= 4;
+  }
+  X.save();
+  X.globalAlpha *= (o.alpha == null ? 1 : o.alpha);
+  X.textAlign = o.align || "center";
+  X.textBaseline = "middle";
+  X.lineJoin = "round";
+  const lh = size * 1.32;
+  const y0 = y - (ls.length - 1) * lh / 2;
+  ls.forEach((line, i) => {
+    let s = size;
+    X.font = font(s, weight);
+    const w = X.measureText(line).width;
+    if (w > maxW) { s = size * maxW / w; X.font = font(s, weight); }
+    const yy = y0 + i * lh;
+    X.lineWidth = s * 0.16;
+    X.strokeStyle = "rgba(0,0,0,0.85)";
+    X.strokeText(line, x, yy);
+    X.fillStyle = o.color || WHITE;
+    if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = s * 0.55; }
+    X.fillText(line, x, yy);
+    if (o.glow) X.fillText(line, x, yy);
+    X.shadowBlur = 0;
+  });
+  X.restore();
+  return ls.length * lh;
+}
+
+function glowCircle(x, y, r0, r1, color, alpha) {
+  const g = X.createRadialGradient(x, y, r0, x, y, r1);
+  g.addColorStop(0, `rgba(${color},${alpha})`);
+  g.addColorStop(1, `rgba(${color},0)`);
+  X.fillStyle = g;
+  X.beginPath(); X.arc(x, y, r1, 0, Math.PI * 2); X.fill();
+}
+
+function roundRect(x, y, w, h, r) {
+  X.beginPath();
+  X.moveTo(x + r, y);
+  X.arcTo(x + w, y, x + w, y + h, r);
+  X.arcTo(x + w, y + h, x, y + h, r);
+  X.arcTo(x, y + h, x, y, r);
+  X.arcTo(x, y, x + w, y, r);
+  X.closePath();
+}
+
+// ---------- background: deep space with stars rushing towards the viewer ----------
+function initBackground() {
+  const r = rng(7);
+  STARS = [];
+  for (let i = 0; i < 650; i++) {
+    STARS.push({ x: (r() * 2 - 1), y: (r() * 2 - 1), z: r(), b: 0.35 + r() * 0.65 });
+  }
+  DUST = [];
+  for (let i = 0; i < 260; i++) {
+    DUST.push({ x: r() * W, y: r() * H, s: 0.6 + r() * 1.6, p: r() * 6.28 });
+  }
+}
+
+function warpDistance(t) {
+  // stars move steadily, and much faster during "travel" scenes
+  let d = 0.05 * t;
+  for (const s of D.scenes) {
+    if (s.type === "travel") d += 0.35 * Math.max(0, Math.min(t, s.end) - s.start);
+  }
+  return d;
+}
+
+function drawBackground(t) {
+  const g = X.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, H * 0.85);
+  g.addColorStop(0, "#0e1b3d");
+  g.addColorStop(0.45, "#070d24");
+  g.addColorStop(1, "#010208");
+  X.fillStyle = g;
+  X.fillRect(0, 0, W, H);
+
+  // slow-drifting coloured haze
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  const hz = [["80,60,200", 0.16, 0.2, 0.3], ["30,120,220", 0.12, 0.8, 0.65], ["160,40,140", 0.10, 0.35, 0.85]];
+  hz.forEach(([c, a, fx, fy], i) => {
+    const x = W * fx + Math.sin(t * 0.07 + i * 2) * 120;
+    const y = H * fy + Math.cos(t * 0.05 + i) * 140;
+    glowCircle(x, y, 0, 700, c, a);
+  });
+  X.restore();
+
+  // twinkling far stars
+  for (const s of DUST) {
+    const a = 0.35 + 0.35 * Math.sin(t * 1.7 + s.p);
+    X.fillStyle = `rgba(255,255,255,${a})`;
+    X.fillRect(s.x, s.y, s.s, s.s);
+  }
+
+  // near stars streaking out of the centre
+  const travel = warpDistance(t);
+  const speedNow = warpDistance(t + 0.05) - travel;
+  const cx = W / 2, cy = H * 0.46, F = W * 0.22;
+  X.lineCap = "round";
+  for (const s of STARS) {
+    const z = ((s.z - travel) % 1 + 1) % 1 * 0.97 + 0.03;
+    const z2 = Math.min(1, z + 0.004 + speedNow * 1.6);
+    const px = cx + s.x / z * F, py = cy + s.y / z * F;
+    if (px < -50 || px > W + 50 || py < -50 || py > H + 50) continue;
+    const qx = cx + s.x / z2 * F, qy = cy + s.y / z2 * F;
+    const near = 1 - z;
+    X.strokeStyle = `rgba(220,235,255,${(near * s.b).toFixed(3)})`;
+    X.lineWidth = 0.6 + near * 3.2;
+    X.beginPath(); X.moveTo(qx, qy); X.lineTo(px, py); X.stroke();
+  }
+
+  // vignette
+  const v = X.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
+  v.addColorStop(0, "rgba(0,0,0,0)");
+  v.addColorStop(1, "rgba(0,0,0,0.6)");
+  X.fillStyle = v;
+  X.fillRect(0, 0, W, H);
+}
+
+// ---------- celestial bodies ----------
+const BODIES = {
+  earth:   { kind: "earth", atm: "120,190,255" },
+  moon:    { kind: "rocky", base: ["#e4e4e4", "#7c7c7c"], spot: "rgba(95,95,95,0.45)" },
+  mercury: { kind: "rocky", base: ["#cdbba8", "#6b5c50"], spot: "rgba(85,70,60,0.45)" },
+  mars:    { kind: "rocky", base: ["#ea7a44", "#8a2f12"], spot: "rgba(110,40,15,0.42)", atm: "255,140,90", cap: true },
+  pluto:   { kind: "rocky", base: ["#eedbc6", "#8f7660"], spot: "rgba(125,90,70,0.40)" },
+  asteroid:{ kind: "asteroid" },
+  venus:   { kind: "gas", bands: ["#f5dca6", "#e6c27a", "#f8e6bf", "#dbb36e"], atm: "255,220,150" },
+  jupiter: { kind: "gas", bands: ["#ecd8b5", "#c98d5a", "#f2e4cb", "#b5774a", "#e3c79d", "#a8663d", "#efdcbc"], storm: true, atm: "255,220,180" },
+  saturn:  { kind: "gas", bands: ["#f3e2b5", "#d9bf88", "#f1e3bd", "#caa96f", "#e9d6a6"], rings: true, atm: "255,230,180" },
+  uranus:  { kind: "gas", bands: ["#aee6ec", "#98d8e0", "#bdf0f3"], atm: "160,240,255" },
+  neptune: { kind: "gas", bands: ["#4677e4", "#2d52ba", "#5d8af0", "#3460c9"], atm: "90,140,255" },
+  exoplanet:{ kind: "gas", bands: ["#8058da", "#5a37b0", "#a073f2", "#4b2d99"], atm: "170,120,255" },
+  sun:        { kind: "star", c: ["#fffbe6", "#ffd04d", "#ff7a00"], glow: "255,150,30" },
+  red_star:   { kind: "star", c: ["#ffe4cc", "#ff7a3a", "#c8250a"], glow: "255,70,20" },
+  blue_star:  { kind: "star", c: ["#ffffff", "#c4e2ff", "#4d8dff"], glow: "110,170,255" },
+  white_dwarf:{ kind: "star", c: ["#ffffff", "#eef6ff", "#a9c8ff"], glow: "200,225,255" },
+  neutron_star:{ kind: "neutron" },
+  black_hole: { kind: "blackhole" },
+  galaxy:     { kind: "galaxy" },
+  nebula:     { kind: "nebula" },
+  comet:      { kind: "comet" },
+  universe:   { kind: "universe" },
+  rocket:     { kind: "rocket" },
+};
+const bodyKind = name => BODIES[name] ? name : "galaxy";
+
+function shade(x, y, r) {
+  // light from the upper left: darken the far side and the edge
+  const g = X.createLinearGradient(x - r, y - r, x + r, y + r);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(0.55, "rgba(0,0,0,0.15)");
+  g.addColorStop(1, "rgba(0,0,0,0.82)");
+  X.fillStyle = g;
+  X.fillRect(x - r, y - r, 2 * r, 2 * r);
+  const l = X.createRadialGradient(x, y, r * 0.6, x, y, r);
+  l.addColorStop(0, "rgba(0,0,0,0)");
+  l.addColorStop(1, "rgba(0,0,0,0.45)");
+  X.fillStyle = l;
+  X.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+
+function atmosphere(x, y, r, rgb) {
+  if (!rgb) return;
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  const g = X.createRadialGradient(x, y, r * 0.92, x, y, r * 1.18);
+  g.addColorStop(0, `rgba(${rgb},0.55)`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  X.fillStyle = g;
+  X.beginPath(); X.arc(x, y, r * 1.18, 0, Math.PI * 2); X.fill();
+  X.restore();
+}
+
+function clipCircle(x, y, r) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.clip(); }
+
+function drawRocky(b, name, x, y, r, t) {
+  X.save();
+  clipCircle(x, y, r);
+  const g = X.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, b.base[0]); g.addColorStop(1, b.base[1]);
+  X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r);
+  const rand = rng(hash(name));
+  const shift = t * 0.025 * r;
+  for (let i = 0; i < 34; i++) {
+    const cx = ((rand() * 2.4 * r + shift) % (2.4 * r)) - 1.2 * r + x;
+    const cy = y + (rand() * 2 - 1) * r;
+    const cr = r * (0.03 + rand() * 0.12);
+    X.fillStyle = b.spot;
+    X.beginPath(); X.ellipse(cx, cy, cr, cr * 0.85, 0, 0, Math.PI * 2); X.fill();
+    X.strokeStyle = "rgba(255,255,255,0.12)"; X.lineWidth = cr * 0.15;
+    X.beginPath(); X.arc(cx - cr * 0.1, cy - cr * 0.1, cr, Math.PI, Math.PI * 1.6); X.stroke();
+  }
+  if (b.cap) {
+    X.fillStyle = "rgba(255,255,255,0.75)";
+    X.beginPath(); X.ellipse(x, y - r * 0.97, r * 0.35, r * 0.12, 0, 0, Math.PI * 2); X.fill();
+  }
+  shade(x, y, r);
+  X.restore();
+  atmosphere(x, y, r, b.atm);
+}
+
+function drawEarth(b, x, y, r, t) {
+  X.save();
+  clipCircle(x, y, r);
+  const g = X.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, "#3d9ae8"); g.addColorStop(1, "#0a2a66");
+  X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r);
+  const rand = rng(11);
+  const span = 2.6 * r;
+  const shift = t * 0.04 * r;
+  for (let c = 0; c < 7; c++) {
+    const bx = rand() * span, by = y + (rand() * 1.6 - 0.8) * r;
+    const col = rand() < 0.5 ? "#3f8f45" : "#7d8f48";
+    for (let k = 0; k < 9; k++) {
+      const ox = bx + (rand() - 0.5) * r * 0.5, oy = by + (rand() - 0.5) * r * 0.45;
+      const cr = r * (0.06 + rand() * 0.13);
+      const px = ((ox + shift) % span) - 1.3 * r + x;
+      X.fillStyle = col;
+      X.beginPath(); X.arc(px, oy, cr, 0, Math.PI * 2); X.fill();
+    }
+  }
+  X.fillStyle = "rgba(255,255,255,0.85)";
+  X.beginPath(); X.ellipse(x, y - r * 0.98, r * 0.5, r * 0.12, 0, 0, Math.PI * 2); X.fill();
+  X.beginPath(); X.ellipse(x, y + r * 0.98, r * 0.5, r * 0.12, 0, 0, Math.PI * 2); X.fill();
+  const cshift = t * 0.07 * r;
+  for (let i = 0; i < 16; i++) {
+    const ox = rand() * span, oy = y + (rand() * 1.8 - 0.9) * r;
+    const px = ((ox + cshift) % span) - 1.3 * r + x;
+    X.fillStyle = `rgba(255,255,255,${0.35 + rand() * 0.35})`;
+    X.beginPath(); X.ellipse(px, oy, r * (0.12 + rand() * 0.2), r * 0.035, 0, 0, Math.PI * 2); X.fill();
+  }
+  shade(x, y, r);
+  X.restore();
+  atmosphere(x, y, r, b.atm);
+}
+
+function drawGas(b, name, x, y, r, t) {
+  if (b.rings) drawRings(x, y, r, true);
+  X.save();
+  clipCircle(x, y, r);
+  const n = b.bands.length * 2;
+  for (let k = 0; k < n; k++) {
+    const top = y - r + (2 * r) * k / n;
+    X.fillStyle = b.bands[k % b.bands.length];
+    X.beginPath();
+    X.moveTo(x - r, y + r);
+    for (let i = 0; i <= 24; i++) {
+      const px = x - r + 2 * r * i / 24;
+      X.lineTo(px, top + r * 0.025 * Math.sin(i * 0.9 + k * 1.7 + t * 0.6));
+    }
+    X.lineTo(x + r, y + r);
+    X.closePath();
+    X.fill();
+  }
+  if (b.storm) {
+    const sx = x + r * 0.3 + Math.sin(t * 0.2) * r * 0.05;
+    X.fillStyle = "#c05a3c";
+    X.beginPath(); X.ellipse(sx, y + r * 0.35, r * 0.17, r * 0.09, 0, 0, Math.PI * 2); X.fill();
+  }
+  shade(x, y, r);
+  X.restore();
+  atmosphere(x, y, r, b.atm);
+  if (b.rings) drawRings(x, y, r, false);
+}
+
+function drawRings(x, y, r, back) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(-0.35);
+  const rings = [[1.25, "rgba(210,190,150,0.55)", 0.10], [1.45, "rgba(235,215,170,0.8)", 0.16], [1.72, "rgba(200,175,130,0.6)", 0.14], [1.95, "rgba(180,160,120,0.35)", 0.08]];
+  for (const [k, col, w] of rings) {
+    X.strokeStyle = col;
+    X.lineWidth = r * w;
+    X.beginPath();
+    if (back) X.ellipse(0, 0, r * k, r * k * 0.28, 0, Math.PI, Math.PI * 2);
+    else X.ellipse(0, 0, r * k, r * k * 0.28, 0, 0, Math.PI);
+    X.stroke();
+  }
+  X.restore();
+}
+
+function drawStar(b, name, x, y, r, t) {
+  const p = 1 + 0.015 * Math.sin(t * 3);
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  glowCircle(x, y, r * 0.8, r * 3.2 * p, b.glow, 0.45);
+  glowCircle(x, y, r * 0.9, r * 1.6 * p, b.glow, 0.6);
+  X.restore();
+  // corona rays
+  X.save();
+  X.translate(x, y);
+  X.rotate(t * 0.05);
+  X.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 24; i++) {
+    const a = i / 24 * Math.PI * 2;
+    const len = r * (1.5 + 0.35 * Math.sin(i * 3.1 + t * 1.5));
+    const gr = X.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+    gr.addColorStop(0.55, `rgba(${b.glow},0.35)`);
+    gr.addColorStop(1, `rgba(${b.glow},0)`);
+    X.strokeStyle = gr; X.lineWidth = r * 0.05;
+    X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.cos(a) * len, Math.sin(a) * len); X.stroke();
+  }
+  X.restore();
+  X.save();
+  clipCircle(x, y, r);
+  const g = X.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, b.c[0]); g.addColorStop(0.6, b.c[1]); g.addColorStop(1, b.c[2]);
+  X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r);
+  const rand = rng(hash(name) + Math.floor(t * 4));
+  X.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 40; i++) {
+    const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * r;
+    glowCircle(x + Math.cos(a) * d, y + Math.sin(a) * d, 0, r * (0.05 + rand() * 0.1), "255,240,200", 0.18);
+  }
+  X.restore();
+}
+
+function drawNeutron(x, y, r, t) {
+  const a = t * 1.8;
+  X.save();
+  X.translate(x, y);
+  X.rotate(a);
+  X.globalCompositeOperation = "lighter";
+  for (const dir of [-1, 1]) {
+    const g = X.createLinearGradient(0, 0, 0, dir * r * 3.2);
+    g.addColorStop(0, "rgba(160,210,255,0.85)");
+    g.addColorStop(1, "rgba(160,210,255,0)");
+    X.fillStyle = g;
+    X.beginPath(); X.moveTo(0, 0); X.lineTo(-r * 0.45, dir * r * 3.2); X.lineTo(r * 0.45, dir * r * 3.2); X.closePath(); X.fill();
+  }
+  X.restore();
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  glowCircle(x, y, 0, r * 1.4, "150,200,255", 0.7);
+  X.restore();
+  const g = X.createRadialGradient(x, y, 0, x, y, r * 0.4);
+  g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#9cc6ff");
+  X.fillStyle = g;
+  X.beginPath(); X.arc(x, y, r * 0.4, 0, Math.PI * 2); X.fill();
+}
+
+function diskArc(x, y, r, t, back) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(-0.12);
+  const n = 34;
+  for (let i = 0; i < n; i++) {
+    const k = i / n;
+    const rr = r * (1.35 + k * 1.25);
+    const hot = 1 - k;
+    const col = `rgba(255,${Math.round(150 + 100 * hot)},${Math.round(60 + 160 * hot * hot)},${(0.85 - 0.6 * k).toFixed(3)})`;
+    X.strokeStyle = col;
+    X.lineWidth = r * 0.05;
+    X.setLineDash([r * (0.2 + k * 0.6), r * 0.08]);
+    X.lineDashOffset = -t * r * (1.4 - k);
+    X.beginPath();
+    if (back) X.ellipse(0, 0, rr, rr * 0.22, 0, Math.PI, Math.PI * 2);
+    else X.ellipse(0, 0, rr, rr * 0.22, 0, 0, Math.PI);
+    X.stroke();
+  }
+  X.setLineDash([]);
+  X.restore();
+}
+
+function drawBlackHole(x, y, r, t) {
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  glowCircle(x, y, r, r * 3, "255,140,40", 0.35);
+  diskArc(x, y, r, t, true);
+  // light bent over the top and under the bottom of the hole
+  X.lineWidth = r * 0.22;
+  const g = X.createLinearGradient(x, y - r * 1.4, x, y + r * 1.4);
+  g.addColorStop(0, "rgba(255,200,120,0.9)");
+  g.addColorStop(0.5, "rgba(255,120,40,0.2)");
+  g.addColorStop(1, "rgba(255,190,110,0.7)");
+  X.strokeStyle = g;
+  X.beginPath(); X.arc(x, y, r * 1.22, 0, Math.PI * 2); X.stroke();
+  X.restore();
+  X.fillStyle = "#000";
+  X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.fill();
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  X.strokeStyle = "rgba(255,230,180,0.9)";
+  X.lineWidth = r * 0.03;
+  X.beginPath(); X.arc(x, y, r * 1.02, 0, Math.PI * 2); X.stroke();
+  diskArc(x, y, r, t, false);
+  X.restore();
+}
+
+function galaxyParticles() {
+  if (CACHE.galaxy) return CACHE.galaxy;
+  const rand = rng(42), pts = [];
+  for (let i = 0; i < 2600; i++) {
+    const arm = i % 2;
+    const d = Math.pow(rand(), 0.7);
+    const ang = arm * Math.PI + d * 4.6 + (rand() - 0.5) * (0.9 - d * 0.4);
+    const hue = d < 0.25 ? "255,230,180" : (rand() < 0.7 ? "170,200,255" : "255,160,220");
+    pts.push({ d, ang, hue, s: 1 + rand() * 2.2, a: 0.3 + rand() * 0.6 });
+  }
+  return (CACHE.galaxy = pts);
+}
+
+function drawGalaxy(x, y, r, t) {
+  X.save();
+  X.translate(x, y);
+  X.rotate(-0.45);
+  X.globalCompositeOperation = "lighter";
+  glowCircle(0, 0, 0, r * 0.5, "255,220,170", 0.75);
+  glowCircle(0, 0, 0, r * 1.1, "120,140,255", 0.18);
+  for (const p of galaxyParticles()) {
+    const a = p.ang + t * 0.25 / (p.d + 0.35);
+    const px = Math.cos(a) * p.d * r, py = Math.sin(a) * p.d * r * 0.5;
+    X.fillStyle = `rgba(${p.hue},${p.a})`;
+    X.fillRect(px, py, p.s, p.s);
+  }
+  X.restore();
+}
+
+function drawNebula(x, y, r, t) {
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  const rand = rng(5);
+  const cols = ["255,60,160", "60,200,255", "255,150,60", "140,80,255", "60,255,190"];
+  for (let i = 0; i < 14; i++) {
+    const a = rand() * Math.PI * 2, d = rand() * r * 0.8;
+    const px = x + Math.cos(a + t * 0.04) * d, py = y + Math.sin(a + t * 0.04) * d * 1.2;
+    glowCircle(px, py, 0, r * (0.35 + rand() * 0.45), cols[i % cols.length], 0.22);
+  }
+  for (let i = 0; i < 70; i++) {
+    const px = x + (rand() * 2 - 1) * r * 1.1, py = y + (rand() * 2 - 1) * r * 1.2;
+    X.fillStyle = `rgba(255,255,255,${0.4 + 0.5 * Math.sin(t * 2 + i)})`;
+    X.fillRect(px, py, 2.5, 2.5);
+  }
+  X.restore();
+}
+
+function drawComet(x, y, r, t) {
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  X.translate(x, y);
+  X.rotate(-0.6);
+  const g = X.createLinearGradient(0, 0, r * 4, 0);
+  g.addColorStop(0, "rgba(170,220,255,0.8)");
+  g.addColorStop(1, "rgba(170,220,255,0)");
+  X.fillStyle = g;
+  X.beginPath(); X.moveTo(0, -r * 0.25); X.quadraticCurveTo(r * 2, -r * 0.9, r * 4, -r * 0.6);
+  X.lineTo(r * 4, r * 0.6); X.quadraticCurveTo(r * 2, r * 0.9, 0, r * 0.25); X.closePath(); X.fill();
+  const rand = rng(3);
+  for (let i = 0; i < 80; i++) {
+    const k = ((rand() + t * 0.3) % 1);
+    X.fillStyle = `rgba(220,240,255,${(1 - k) * 0.8})`;
+    X.fillRect(k * r * 4, (rand() - 0.5) * r * 1.2 * k, 3, 3);
+  }
+  glowCircle(0, 0, 0, r * 0.5, "220,240,255", 0.9);
+  X.restore();
+}
+
+function drawAsteroid(x, y, r, t) {
+  const rand = rng(9);
+  const pts = [];
+  for (let i = 0; i < 20; i++) pts.push(0.72 + rand() * 0.28);
+  X.save();
+  X.translate(x, y);
+  X.rotate(t * 0.15);
+  X.beginPath();
+  pts.forEach((k, i) => {
+    const a = i / pts.length * Math.PI * 2;
+    X[i ? "lineTo" : "moveTo"](Math.cos(a) * r * k, Math.sin(a) * r * k * 0.8);
+  });
+  X.closePath();
+  const g = X.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+  g.addColorStop(0, "#a49a90"); g.addColorStop(1, "#3c3530");
+  X.fillStyle = g; X.fill();
+  X.clip();
+  for (let i = 0; i < 14; i++) {
+    X.fillStyle = "rgba(40,35,30,0.45)";
+    X.beginPath(); X.arc((rand() - 0.5) * r * 1.4, (rand() - 0.5) * r, r * (0.05 + rand() * 0.12), 0, Math.PI * 2); X.fill();
+  }
+  X.restore();
+}
+
+function universePoints() {
+  if (CACHE.universe) return CACHE.universe;
+  const rand = rng(21), pts = [];
+  for (let i = 0; i < 260; i++) {
+    const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * 0.95;
+    pts.push([Math.cos(a) * d, Math.sin(a) * d]);
+  }
+  const links = [];
+  for (let i = 0; i < pts.length; i++)
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+      if (dx * dx + dy * dy < 0.018) links.push([i, j]);
+    }
+  return (CACHE.universe = { pts, links });
+}
+
+function drawUniverse(x, y, r, t) {
+  const { pts, links } = universePoints();
+  const a = t * 0.08, ca = Math.cos(a), sa = Math.sin(a);
+  const P = pts.map(([px, py]) => [x + (px * ca - py * sa) * r, y + (px * sa + py * ca) * r]);
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  glowCircle(x, y, r * 0.2, r * 1.05, "40,90,200", 0.35);
+  X.strokeStyle = "rgba(140,190,255,0.35)";
+  X.lineWidth = 1.4;
+  X.beginPath();
+  for (const [i, j] of links) { X.moveTo(P[i][0], P[i][1]); X.lineTo(P[j][0], P[j][1]); }
+  X.stroke();
+  for (const [px, py] of P) glowCircle(px, py, 0, 7, "190,220,255", 0.8);
+  X.strokeStyle = "rgba(110,180,255,0.9)";
+  X.lineWidth = 6;
+  X.shadowColor = "rgba(80,160,255,1)"; X.shadowBlur = 40;
+  X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.stroke();
+  X.restore();
+}
+
+function drawRocket(x, y, r, t) {
+  X.save();
+  X.translate(x + Math.sin(t * 2.3) * r * 0.04, y + Math.sin(t * 3.1) * r * 0.03);
+  X.rotate(-Math.PI / 4);
+  X.globalCompositeOperation = "lighter";
+  const fl = 1 + 0.15 * Math.sin(t * 40);
+  const g = X.createLinearGradient(0, r * 0.7, 0, r * (2.2 * fl));
+  g.addColorStop(0, "rgba(255,240,180,0.95)");
+  g.addColorStop(0.4, "rgba(255,140,40,0.8)");
+  g.addColorStop(1, "rgba(255,60,20,0)");
+  X.fillStyle = g;
+  X.beginPath(); X.moveTo(-r * 0.2, r * 0.7); X.quadraticCurveTo(0, r * 2.4 * fl, r * 0.2, r * 0.7); X.fill();
+  X.globalCompositeOperation = "source-over";
+  X.fillStyle = "#e9eef5";
+  X.beginPath(); X.moveTo(0, -r); X.quadraticCurveTo(r * 0.38, -r * 0.4, r * 0.28, r * 0.7);
+  X.lineTo(-r * 0.28, r * 0.7); X.quadraticCurveTo(-r * 0.38, -r * 0.4, 0, -r); X.fill();
+  X.fillStyle = "#e5484d";
+  X.beginPath(); X.moveTo(-r * 0.28, r * 0.25); X.lineTo(-r * 0.55, r * 0.85); X.lineTo(-r * 0.25, r * 0.7); X.fill();
+  X.beginPath(); X.moveTo(r * 0.28, r * 0.25); X.lineTo(r * 0.55, r * 0.85); X.lineTo(r * 0.25, r * 0.7); X.fill();
+  X.beginPath(); X.moveTo(0, -r); X.quadraticCurveTo(r * 0.22, -r * 0.75, r * 0.25, -r * 0.55); X.lineTo(-r * 0.25, -r * 0.55); X.quadraticCurveTo(-r * 0.22, -r * 0.75, 0, -r); X.fill();
+  X.fillStyle = "#4aa3ff";
+  X.beginPath(); X.arc(0, -r * 0.2, r * 0.13, 0, Math.PI * 2); X.fill();
+  X.strokeStyle = "#9aa6b5"; X.lineWidth = r * 0.04; X.stroke();
+  X.restore();
+}
+
+function drawBody(name, x, y, r, t) {
+  if (r < 0.5) return;
+  const key = bodyKind(name);
+  const b = BODIES[key];
+  switch (b.kind) {
+    case "earth": return drawEarth(b, x, y, r, t);
+    case "rocky": return drawRocky(b, key, x, y, r, t);
+    case "gas": return drawGas(b, key, x, y, r, t);
+    case "star": return drawStar(b, key, x, y, r, t);
+    case "neutron": return drawNeutron(x, y, r, t);
+    case "blackhole": return drawBlackHole(x, y, r * 0.42, t);
+    case "galaxy": return drawGalaxy(x, y, r * 1.3, t);
+    case "nebula": return drawNebula(x, y, r, t);
+    case "comet": return drawComet(x - r, y + r * 0.6, r * 0.5, t);
+    case "asteroid": return drawAsteroid(x, y, r, t);
+    case "universe": return drawUniverse(x, y, r, t);
+    case "rocket": return drawRocket(x, y, r, t);
+  }
+}
+
+// a body that may be very small: draw it, and if tiny, circle it so it can be found
+function drawBodyMarked(name, x, y, r, t) {
+  drawBody(name, x, y, Math.max(r, 2), t);
+  if (r < 18) {
+    X.save();
+    X.strokeStyle = YELLOW; X.lineWidth = 4;
+    X.setLineDash([10, 8]); X.lineDashOffset = -t * 20;
+    X.beginPath(); X.arc(x, y, 40, 0, Math.PI * 2); X.stroke();
+    X.restore();
+  }
+}
+
+function arrowLine(x1, y1, x2, y2, k, color = YELLOW) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const ax = lerp(mx, x1, k), ay = lerp(my, y1, k), bx = lerp(mx, x2, k), by = lerp(my, y2, k);
+  X.save();
+  X.strokeStyle = color; X.fillStyle = color; X.lineWidth = 7;
+  X.shadowColor = color; X.shadowBlur = 14;
+  X.beginPath(); X.moveTo(ax, ay); X.lineTo(bx, by); X.stroke();
+  const ang = Math.atan2(by - ay, bx - ax);
+  for (const [px, py, a] of [[bx, by, ang], [ax, ay, ang + Math.PI]]) {
+    X.beginPath();
+    X.moveTo(px, py);
+    X.lineTo(px - 28 * Math.cos(a - 0.45), py - 28 * Math.sin(a - 0.45));
+    X.lineTo(px - 28 * Math.cos(a + 0.45), py - 28 * Math.sin(a + 0.45));
+    X.closePath(); X.fill();
+  }
+  X.restore();
+}
+
+function pill(str, x, y, o = {}) {
+  const size = o.size || 52;
+  X.font = font(size);
+  const w = Math.min(980, X.measureText(str).width + 70), h = size * 1.75;
+  X.save();
+  X.globalAlpha *= (o.alpha == null ? 1 : o.alpha);
+  roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+  X.fillStyle = "rgba(8,16,40,0.82)"; X.fill();
+  X.strokeStyle = o.border || CYAN; X.lineWidth = 4;
+  X.shadowColor = o.border || CYAN; X.shadowBlur = 18; X.stroke();
+  X.restore();
+  text(str, x, y + 2, { size, color: o.color || WHITE, maxW: w - 50, lines: 1, alpha: o.alpha });
+}
+
+// ---------- scenes ----------
+// Every scene gets: s (the scene), p (seconds since it started), d (its length), t (global time).
+function heading(s, p) {
+  const k = easeOut(p / 0.5);
+  if (s.heading) text(s.heading, W / 2, 330 - (1 - k) * 30, { size: 64, alpha: k, lines: 2 });
+  if (s.highlight) text(s.highlight, W / 2, s.heading ? 450 : 380, { size: 82, color: YELLOW, glow: "rgba(255,190,40,0.8)", alpha: easeOut((p - 0.15) / 0.5), lines: 2 });
+}
+
+const SCENES = {
+  hook(s, p, d, t) {
+    const k = backOut(p / 0.7);
+    drawBody(s.body || "galaxy", W / 2, CY + 120, 300 * (0.6 + 0.4 * k) * (1 + p * 0.01), t);
+    text(s.text || s.heading, W / 2, 470, { size: 96, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 3, alpha: clamp(p / 0.3) });
+    if (s.sub) text(s.sub, W / 2, 1300, { size: 58, alpha: easeOut((p - 0.4) / 0.5) });
+  },
+
+  number(s, p, d, t) {
+    if (s.heading) text(s.heading, W / 2, 330, { size: 62, alpha: easeOut(p / 0.4) });
+    const value = Number(s.value) || 0;
+    const dec = Number.isInteger(value) ? 0 : Math.min(2, (String(value).split(".")[1] || "").length);
+    const k = easeOut(p / 1.3);
+    const shown = dec ? value * k : Math.round(value * k);
+    const pop = backOut(p / 0.6);
+    X.save();
+    X.translate(W / 2, 600);
+    X.scale(pop, pop);
+    text(fmtNum(shown, dec), 0, 0, { size: 230, color: YELLOW, glow: "rgba(255,170,30,0.9)", lines: 1, maxW: 960 });
+    X.restore();
+    if (s.unit) text(s.unit, W / 2, 790, { size: 74, alpha: easeOut((p - 0.3) / 0.5), lines: 2 });
+    if (s.body) drawBody(s.body, W / 2, 1130, 190 * easeOut((p - 0.2) / 0.8), t);
+  },
+
+  body(s, p, d, t) {
+    heading(s, p);
+    const r = 290 * backOut(p / 0.8) * (1 + p * 0.008);
+    drawBody(s.body, W / 2, CY + 40, r, t);
+    if (s.measure) {
+      const k = easeInOut((p - 0.6) / 0.8);
+      if (k > 0) {
+        arrowLine(W / 2 - r, CY + 40, W / 2 + r, CY + 40, k);
+        pill(s.measure, W / 2, CY + 40 + r + 90, { alpha: k, color: YELLOW, border: YELLOW });
+      }
+    } else if (s.label) {
+      pill(s.label, W / 2, CY + 40 + r + 90, { alpha: easeOut((p - 0.5) / 0.5) });
+    }
+  },
+
+  distance(s, p, d, t) {
+    heading(s, p);
+    const ax = 230, ay = 1180, bx = 850, by = 660;
+    drawBody(s.from || "earth", ax, ay, 110 * easeOut(p / 0.6), t);
+    drawBody(s.to || "sun", bx, by, 130 * easeOut((p - 0.2) / 0.6), t);
+    const k = easeInOut((p - 0.5) / 1.2);
+    if (k > 0) {
+      X.save();
+      X.strokeStyle = "rgba(255,210,63,0.9)"; X.lineWidth = 6;
+      X.setLineDash([4, 18]); X.lineCap = "round";
+      X.beginPath(); X.moveTo(ax, ay); X.lineTo(lerp(ax, bx, k), lerp(ay, by, k)); X.stroke();
+      X.restore();
+      const m = ((p - 0.5) * 0.35) % 1;
+      if (k >= 1) {
+        X.save(); X.globalCompositeOperation = "lighter";
+        glowCircle(lerp(ax, bx, m), lerp(ay, by, m), 0, 30, "255,230,150", 0.9);
+        X.restore();
+      }
+    }
+    if (s.from_label) text(s.from_label, ax, ay + 170, { size: 46, alpha: easeOut(p / 0.6), maxW: 420 });
+    if (s.to_label) text(s.to_label, bx, by - 200, { size: 46, alpha: easeOut((p - 0.2) / 0.6), maxW: 420 });
+    if (s.value) pill(s.value, W / 2, 930, { size: 58, color: YELLOW, border: YELLOW, alpha: easeOut((p - 1.2) / 0.5) });
+  },
+
+  compare(s, p, d, t) {
+    heading(s, p);
+    const ratio = Math.max(1, Number(s.ratio) || 2);
+    const big = 280, small = big / ratio;
+    const k1 = backOut(p / 0.7), k2 = backOut((p - 0.8) / 0.9);
+    const bx = W / 2 + 150, sx = Math.max(110, W / 2 - 150 - big - 30 + small);
+    const cy = CY - 10;
+    drawBodyMarked(s.small || "earth", sx, cy, small * k1, t);
+    if (k2 > 0) drawBody(s.big || "jupiter", bx, cy, big * k2, t);
+    if (s.small_label) text(s.small_label, sx, cy + Math.max(small, 40) + 55, { size: 44, maxW: 360, alpha: easeOut(p / 0.6) });
+    if (s.big_label) text(s.big_label, bx, cy + big + 55, { size: 48, maxW: 520, alpha: easeOut((p - 0.8) / 0.6) });
+    if (s.text) pill(s.text, W / 2, 1370, { size: 54, color: YELLOW, border: YELLOW, alpha: easeOut((p - 1.4) / 0.5) });
+  },
+
+  bars(s, p, d, t) {
+    heading(s, p);
+    const items = (s.items || []).slice(0, 4);
+    if (!items.length) return;
+    const max = Math.max(...items.map(i => Number(i.value) || 0), 1);
+    const n = items.length, gap = 40, bw = Math.min(220, (900 - gap * (n - 1)) / n);
+    const x0 = W / 2 - (n * bw + (n - 1) * gap) / 2, base = 1240, top = 640;
+    items.forEach((it, i) => {
+      const k = easeOut((p - 0.3 - i * 0.45) / 1.0);
+      const h = (base - top) * (Number(it.value) || 0) / max * k;
+      const x = x0 + i * (bw + gap);
+      const g = X.createLinearGradient(0, base - h, 0, base);
+      const last = i === n - 1;
+      g.addColorStop(0, last ? "#ffd23f" : "#7fd8ff");
+      g.addColorStop(1, last ? "#ff7a00" : "#2b6fd6");
+      X.save();
+      X.shadowColor = last ? "rgba(255,180,40,0.8)" : "rgba(80,170,255,0.7)"; X.shadowBlur = 25;
+      roundRect(x, base - h, bw, Math.max(h, 1), 14);
+      X.fillStyle = g; X.fill();
+      X.restore();
+      if (k > 0.05) {
+        text(it.display || fmtNum(Number(it.value) || 0, 0), x + bw / 2, base - h - 50, { size: 52, color: last ? YELLOW : WHITE, maxW: bw + 40, lines: 1, alpha: k });
+        text(it.label || "", x + bw / 2, base + 70, { size: 42, maxW: bw + 40, lines: 2, alpha: k });
+      }
+    });
+    X.fillStyle = "rgba(255,255,255,0.5)";
+    X.fillRect(x0 - 20, base, n * bw + (n - 1) * gap + 40, 4);
+  },
+
+  travel(s, p, d, t) {
+    heading(s, p);
+    const v = s.vehicle === "light" ? null : "rocket";
+    if (v) drawBody("rocket", W / 2, CY + 80, 210 * backOut(p / 0.8), t);
+    else {
+      X.save(); X.globalCompositeOperation = "lighter";
+      const x = lerp(-100, W + 300, (p * 0.6) % 1);
+      const g = X.createLinearGradient(x - 600, 0, x, 0);
+      g.addColorStop(0, "rgba(255,250,210,0)"); g.addColorStop(1, "rgba(255,250,210,0.95)");
+      X.fillStyle = g; X.fillRect(x - 600, CY + 70, 600, 20);
+      glowCircle(x, CY + 80, 0, 60, "255,250,220", 0.9);
+      X.restore();
+    }
+    if (s.speed) pill(s.speed, W / 2, 1330, { size: 58, color: YELLOW, border: YELLOW, alpha: easeOut((p - 0.5) / 0.5) });
+  },
+
+  list(s, p, d, t) {
+    heading(s, p);
+    const items = (s.items || []).slice(0, 3);
+    const span = Math.max(0.8, (d - 0.8) / Math.max(1, items.length));
+    items.forEach((it, i) => {
+      const k = easeOut((p - 0.4 - i * span) / 0.5);
+      if (k <= 0) return;
+      const y = 680 + i * 220;
+      X.save();
+      X.globalAlpha = k;
+      X.translate((1 - k) * 120, 0);
+      roundRect(90, y - 85, 900, 170, 30);
+      X.fillStyle = "rgba(10,20,50,0.78)"; X.fill();
+      X.strokeStyle = CYAN; X.lineWidth = 3; X.shadowColor = CYAN; X.shadowBlur = 16; X.stroke();
+      X.shadowBlur = 0;
+      X.fillStyle = YELLOW;
+      X.beginPath(); X.arc(170, y, 38, 0, Math.PI * 2); X.fill();
+      X.restore();
+      text(bnDigits(i + 1), 170 + (1 - k) * 120, y + 2, { size: 46, color: "#1a1a1a", lines: 1, alpha: k });
+      text(it, 590 + (1 - k) * 120, y, { size: 48, maxW: 740, lines: 2, alpha: k });
+    });
+  },
+
+  outro(s, p, d, t) {
+    drawBody(s.body || "galaxy", W / 2, CY + 60, 300 * easeOut(p / 1.0), t);
+    text(s.text || "পরের পর্বে আরও অজানা গল্প", W / 2, 420, { size: 84, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 2, alpha: easeOut(p / 0.5) });
+    const pulse = 1 + 0.05 * Math.sin(p * 5);
+    X.save();
+    X.translate(W / 2, 1330);
+    X.scale(pulse, pulse);
+    pill(s.sub || "ফলো করে সাথেই থাকুন", 0, 0, { size: 56, color: WHITE, border: YELLOW, alpha: easeOut((p - 0.5) / 0.5) });
+    X.restore();
+  },
+};
+
+// ---------- captions: the words being spoken, the current one in yellow ----------
+function drawCaptions(t) {
+  const groups = D.captions;
+  let g = null;
+  for (const c of groups) { if (t >= c.s && t < c.e) { g = c; break; } }
+  if (!g) return;
+  const size0 = 74, y = 1480;
+  X.font = font(size0);
+  const space = X.measureText(" ").width * 1.8;
+  const widths = g.words.map(w => X.measureText(w.w).width);
+  let total = widths.reduce((a, b) => a + b, 0) + space * (g.words.length - 1);
+  const scale = Math.min(1, 960 / total);
+  const size = size0 * scale;
+  total *= scale;
+  const pop = backOut((t - g.s) / 0.25);
+  let x = W / 2 - total / 2;
+  X.save();
+  X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
+  g.words.forEach((w, i) => {
+    const ww = widths[i] * scale;
+    const current = t >= w.s && t < w.e + 0.05;
+    const said = t >= w.s;
+    const s = size * (current ? 1.1 : 1) * (0.85 + 0.15 * pop);
+    X.font = font(s);
+    const cx = x + ww / 2;
+    const realW = X.measureText(w.w).width;
+    X.lineWidth = s * 0.18;
+    X.strokeStyle = "rgba(0,0,0,0.9)";
+    X.strokeText(w.w, cx - realW / 2, y);
+    X.fillStyle = current ? YELLOW : (said ? WHITE : "rgba(255,255,255,0.8)");
+    if (current) { X.shadowColor = "rgba(255,180,40,0.9)"; X.shadowBlur = 24; }
+    X.fillText(w.w, cx - realW / 2, y);
+    X.shadowBlur = 0;
+    x += ww + space * scale;
+  });
+  X.restore();
+}
+
+// ---------- brand mark in the corner ----------
+function drawBrand(t) {
+  X.save();
+  X.globalAlpha = 0.9;
+  const x = 80, y = 90;
+  const g = X.createRadialGradient(x - 8, y - 8, 2, x, y, 26);
+  g.addColorStop(0, "#ffe9a8"); g.addColorStop(1, "#ff8a00");
+  X.fillStyle = g;
+  X.beginPath(); X.arc(x, y, 24, 0, Math.PI * 2); X.fill();
+  X.strokeStyle = "rgba(255,255,255,0.85)"; X.lineWidth = 4;
+  X.beginPath(); X.ellipse(x, y, 44, 12, -0.4, 0, Math.PI * 2); X.stroke();
+  X.restore();
+  if (D.brand) text(D.brand, x + 64, y + 2, { size: 40, align: "left", lines: 1, maxW: 600, alpha: 0.9 });
+}
+
+function drawProgress(t) {
+  const k = clamp(t / D.duration);
+  X.fillStyle = "rgba(255,255,255,0.15)";
+  X.fillRect(0, 0, W, 8);
+  X.fillStyle = YELLOW;
+  X.fillRect(0, 0, W * k, 8);
+}
+
+// ---------- entry points ----------
+window.setup = async function (data) {
+  D = data;
+  initBackground();
+  await document.fonts.load(font(70));
+  await document.fonts.ready;
+  return true;
+};
+
+window.frame = function (t) {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.globalAlpha = 1;
+  X.globalCompositeOperation = "source-over";
+  drawBackground(t);
+  const scenes = D.scenes;
+  for (let i = 0; i < scenes.length; i++) {
+    const s = scenes[i];
+    if (t < s.start - 0.001 || t >= s.end + 0.35) continue;
+    const fn = SCENES[s.type] || SCENES.body;
+    const p = t - s.start, d = s.end - s.start;
+    const last = i === scenes.length - 1;
+    const fadeIn = i === 0 ? 1 : easeOut(p / 0.35);
+    const fadeOut = last ? 1 : 1 - clamp((t - s.end) / 0.35);
+    const a = Math.min(fadeIn, fadeOut);
+    if (a <= 0) continue;
+    X.save();
+    X.globalAlpha = a;
+    const z = 0.94 + 0.06 * fadeIn + 0.08 * (1 - fadeOut);
+    X.translate(W / 2, CY); X.scale(z, z); X.translate(-W / 2, -CY);
+    fn(s, p, d, t);
+    X.restore();
+  }
+  drawCaptions(t);
+  drawBrand(t);
+  drawProgress(t);
+  return true;
+};
+</script>
+</body>
+</html>

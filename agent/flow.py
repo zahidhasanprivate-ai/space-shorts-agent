@@ -6,7 +6,7 @@ import traceback
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import config, nasa, state as st, telegram as tg, video, writer
+from . import animate, config, nasa, state as st, telegram as tg, video, writer
 
 HELP = (
     "🚀 মহাকাশ Shorts এজেন্ট\n\n"
@@ -77,7 +77,7 @@ def send_new_script(state: dict) -> None:
         f"({words} শব্দ, পড়তে প্রায় {max(30, round(words / 2.3))} সেকেন্ড)\n\n"
         f"{script['script']}\n\n"
         "🎙️ এই মেসেজে reply করে স্ক্রিপ্টটা পড়ে voice message পাঠান।\n"
-        "৬০ সেকেন্ডের মধ্যে রাখার চেষ্টা করুন।"
+        "৯০ সেকেন্ডের মধ্যে রাখার চেষ্টা করুন।"
     )
     msg = tg.send_message(
         text,
@@ -146,8 +146,11 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     workdir.mkdir(parents=True)
     voice_file = tg.download_file(voice_file_id, workdir / "voice_in.ogg")
     script = job["script"]
-    images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
-    out = video.build(voice_file, images, script["script"], script["title"], workdir)
+    if config.STYLE == "slideshow":
+        images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
+        out = video.build(voice_file, images, script["script"], script["title"], workdir)
+    else:
+        out = build_animated(script, voice_file, workdir)
     sent = tg.send_video(
         out,
         caption=f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?",
@@ -159,6 +162,28 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
+
+
+def scenes_for(script: dict) -> list:
+    """The storyboard saved with the script, or a new one; a plain one if Gemini fails."""
+    if not script.get("scenes"):
+        try:
+            script["scenes"] = writer.storyboard(script)
+        except writer.WriterError as e:
+            print(f"Storyboard failed, using a simple one: {e}", flush=True)
+            return writer.simple_storyboard(script)
+    return script["scenes"]
+
+
+def build_animated(script: dict, voice_file, workdir):
+    audio = video.clean_voice(voice_file, workdir / "voice.wav")
+    if config.MUSIC:
+        from . import music
+
+        bed = music.make(video.duration(audio), workdir / "music.wav")
+        audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
+    plan = {"script": script["script"], "scenes": scenes_for(script)}
+    return animate.build(audio, plan, workdir)
 
 
 def on_button(state: dict, cb: dict) -> None:
@@ -200,7 +225,10 @@ def on_button(state: dict, cb: dict) -> None:
 
 def _description(script: dict) -> str:
     tags = " ".join("#" + t.replace(" ", "") for t in script["tags"][:5])
-    lines = [script["description"], "", "ছবি: NASA (images.nasa.gov)", "", "#Shorts " + tags]
+    lines = [script["description"], ""]
+    if config.STYLE == "slideshow":
+        lines += ["ছবি: NASA (images.nasa.gov)", ""]
+    lines.append("#Shorts " + tags)
     return "\n".join(lines)
 
 
