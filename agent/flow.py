@@ -111,6 +111,10 @@ def _job_for_voice(state: dict, msg: dict):
         for job in state["jobs"].values():
             if job["script_msg_id"] == reply_id and job["status"] == st.WAITING_VOICE:
                 return job
+            # a reply to a finished video (or its script) that isn't approved yet: make it again
+            if (reply_id in (job["script_msg_id"], job.get("video_msg_id"))
+                    and job["status"] == st.WAITING_APPROVAL):
+                return job
     if len(waiting) == 1:
         return waiting[0]
     return None
@@ -121,8 +125,21 @@ def on_voice(state: dict, msg: dict, voice: dict) -> None:
     if job is None:
         waiting = st.jobs_with(state, st.WAITING_VOICE)
         if not waiting:
-            tg.send_message("🤔 এখন কোনো স্ক্রিপ্ট voice-এর অপেক্ষায় নেই। নতুন স্ক্রিপ্টের জন্য /new লিখুন।",
-                            reply_to=msg["message_id"])
+            remakes = st.jobs_with(state, st.WAITING_APPROVAL)
+            if not remakes:
+                tg.send_message("🤔 এখন কোনো স্ক্রিপ্ট voice-এর অপেক্ষায় নেই। নতুন স্ক্রিপ্টের জন্য /new লিখুন।",
+                                reply_to=msg["message_id"])
+                return
+            # no script is waiting, but some videos are: offer to make one of them again
+            state["pending_voice"] = {"file_id": voice["file_id"], "msg_id": msg["message_id"]}
+            tg.send_message(
+                "🤔 এখন কোনো স্ক্রিপ্ট voice-এর অপেক্ষায় নেই। এই voice দিয়ে কোন ভিডিওটা আবার বানাব?",
+                markup=tg.buttons(*[
+                    [(f"🔁 #{j['id']}: {j['script']['title'][:40]}", f"voicefor:{j['id']}")]
+                    for j in remakes[-6:]
+                ]),
+                reply_to=msg["message_id"],
+            )
             return
         # not a reply and several scripts are waiting: keep the voice and ask which one it is
         state["pending_voice"] = {"file_id": voice["file_id"], "msg_id": msg["message_id"]}
@@ -234,7 +251,7 @@ def on_button(state: dict, cb: dict) -> None:
         return
     tg.answer_callback(cb["id"], "ঠিক আছে")
 
-    if action == "voicefor" and job["status"] == st.WAITING_VOICE:
+    if action == "voicefor" and job["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL):
         pending = state.pop("pending_voice", None)
         if pending:
             build_video(job, pending["file_id"], pending["msg_id"])
