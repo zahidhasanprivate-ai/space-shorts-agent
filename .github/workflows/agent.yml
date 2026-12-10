@@ -45,6 +45,7 @@ jobs:
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}
       STYLE: ${{ vars.STYLE }}
       CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
+      SFX_DB: ${{ vars.SFX_DB }}
       ACTION: ${{ inputs.action || 'run' }}
       JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens

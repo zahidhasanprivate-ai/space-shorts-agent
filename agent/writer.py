@@ -132,7 +132,8 @@ BODIES = (
     "earth moon mercury venus mars jupiter saturn uranus neptune pluto asteroid comet exoplanet "
     "sun red_star blue_star white_dwarf neutron_star black_hole galaxy nebula universe rocket"
 ).split()
-SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "list", "outro")
+SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
+               "zoom", "list", "outro")
 
 STORYBOARD_PROMPT = """You are the motion designer of a Bangla YouTube Shorts channel about space.
 Each video is an animated explainer: a dark starry background, one simple animated picture at a
@@ -158,13 +159,20 @@ labels/pills at most 5 words):
   "value" (plain number), "display" (Bangla text shown on the bar, e.g. "২২ কিমি")}}].
 - "travel": a rocket (or a beam of light) speeding through space. fields: heading, vehicle
   ("rocket" or "light"), speed (e.g. "ঘণ্টায় ১০০ কিমি").
+- "orbit": one object going round another, with its orbit drawn. fields: heading, center,
+  orbiter, label (optional pill).
+- "explosion": a star swells and explodes (supernova, impact, collision). fields: heading, body
+  (what explodes), remnant (optional: neutron_star or black_hole left behind), text (optional).
+- "zoom": a journey of scale, 2-4 objects from small to big, each replaced by the next bigger one.
+  fields: heading, items: [{{"body", "label"}}].
 - "list": 2-3 short points appearing one by one. fields: heading, items: ["...", "..."].
 - "outro": last scene, the closing question. fields: text (at most 8 words), sub (e.g.
   "কমেন্টে জানান"), body.
 
 "body", "from", "to", "small", "big" must be one of: {bodies}.
-Use numbers only from the narration; never invent facts. Vary the scene types; use numbers,
-distances and comparisons whenever the narration has them. Write numbers with Bangla digits in
+Use numbers only from the narration; never invent facts. Vary the scene types: no type more than
+twice, and never the same type twice in a row; use numbers, distances, comparisons, orbits,
+explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
 text fields.
 
 Return ONLY JSON: {{"scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
@@ -199,7 +207,7 @@ def _validate_scenes(data: dict) -> dict:
         s = {k: v for k, v in s.items() if v not in (None, "")}
         if s.get("type") not in SCENE_TYPES:
             s["type"] = "body"
-        for key in ("body", "from", "to", "small", "big"):
+        for key in ("body", "from", "to", "small", "big", "center", "orbiter", "remnant"):
             if key in s and s[key] not in BODIES:
                 s[key] = "galaxy"
         if s["type"] == "body":
@@ -219,6 +227,15 @@ def _validate_scenes(data: dict) -> dict:
             if len(items) < 2:
                 s["type"] = "body"
                 s.setdefault("body", "galaxy")
+            s["items"] = items[:4]
+        if s["type"] == "zoom":
+            items = [i for i in s.get("items") or [] if isinstance(i, dict)]
+            for i in items:
+                if i.get("body") not in BODIES:
+                    i["body"] = "galaxy"
+            if len(items) < 2:
+                s["type"] = "body"
+                s.setdefault("body", items[0]["body"] if items else "galaxy")
             s["items"] = items[:4]
         if s["type"] == "list":
             s["items"] = [str(i) for i in s.get("items") or [] if str(i).strip()][:3]

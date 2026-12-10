@@ -134,9 +134,10 @@ function initBackground() {
 function warpDistance(t) {
   // stars move steadily, and much faster during "travel" scenes
   let d = 0.05 * t;
-  for (const s of D.scenes) {
+  D.scenes.forEach((s, i) => {
     if (s.type === "travel") d += 0.35 * Math.max(0, Math.min(t, s.end) - s.start);
-  }
+    if (i > 0) d += 0.16 * easeInOut((t - s.start + 0.25) / 0.7);  // a rush at every scene change
+  });
   return d;
 }
 
@@ -397,11 +398,11 @@ function drawNeutron(x, y, r, t) {
   X.rotate(a);
   X.globalCompositeOperation = "lighter";
   for (const dir of [-1, 1]) {
-    const g = X.createLinearGradient(0, 0, 0, dir * r * 3.2);
+    const g = X.createLinearGradient(0, 0, 0, dir * r * 2.4);
     g.addColorStop(0, "rgba(160,210,255,0.85)");
     g.addColorStop(1, "rgba(160,210,255,0)");
     X.fillStyle = g;
-    X.beginPath(); X.moveTo(0, 0); X.lineTo(-r * 0.45, dir * r * 3.2); X.lineTo(r * 0.45, dir * r * 3.2); X.closePath(); X.fill();
+    X.beginPath(); X.moveTo(0, 0); X.lineTo(-r * 0.4, dir * r * 2.4); X.lineTo(r * 0.4, dir * r * 2.4); X.closePath(); X.fill();
   }
   X.restore();
   X.save();
@@ -680,89 +681,280 @@ function pill(str, x, y, o = {}) {
   text(str, x, y + 2, { size, color: o.color || WHITE, maxW: w - 50, lines: 1, alpha: o.alpha });
 }
 
+// ---------- motion helpers ----------
+// Words of a line pop in one after another, springing up from below.
+function kinetic(str, x, y, o, p) {
+  if (!str) return;
+  const maxW = o.maxW || 940, maxLines = o.lines || 2;
+  let size = o.size || 70, ls;
+  for (;;) {
+    ls = wrapLines(str, maxW, size, 700);
+    if (ls.length <= maxLines || size <= 30) break;
+    size -= 4;
+  }
+  const lh = size * 1.32, y0 = y - (ls.length - 1) * lh / 2;
+  const delay = o.delay || 0, step = o.step || 0.09;
+  let idx = 0;
+  X.save();
+  X.textBaseline = "middle"; X.textAlign = "left"; X.lineJoin = "round";
+  ls.forEach((line, li) => {
+    let s = size;
+    X.font = font(s);
+    let lw = X.measureText(line).width;
+    if (lw > maxW) { s = size * maxW / lw; X.font = font(s); lw = maxW; }
+    const space = X.measureText(" ").width;
+    let cx = x - lw / 2;
+    const yy = y0 + li * lh;
+    for (const w of line.split(" ")) {
+      X.font = font(s);
+      const ww = X.measureText(w).width;
+      const k = clamp((p - delay - idx * step) / 0.45);
+      if (k > 0) {
+        const sc = backOut(k);
+        X.save();
+        X.globalAlpha *= Math.min(1, k * 2.5) * (o.alpha == null ? 1 : o.alpha);
+        X.translate(cx + ww / 2, yy + (1 - easeOut(k)) * 60);
+        X.scale(sc, sc);
+        X.lineWidth = s * 0.16; X.strokeStyle = "rgba(0,0,0,0.85)";
+        X.strokeText(w, -ww / 2, 0);
+        X.fillStyle = o.color || WHITE;
+        if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = s * (0.45 + 0.2 * Math.sin(p * 4 + idx)); }
+        X.fillText(w, -ww / 2, 0);
+        X.restore();
+      }
+      cx += ww + space;
+      idx++;
+    }
+  });
+  X.restore();
+}
+
+function burst(x, y, p0, p, o = {}) {
+  const k = p - p0;
+  if (k < 0 || k > 2.2) return;
+  const rand = rng(o.seed || 1), n = o.n || 40, sp = o.speed || 520;
+  const cols = o.colors || ["255,210,90", "255,150,60", "255,250,220"];
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) {
+    const a = rand() * Math.PI * 2, v = sp * (0.3 + rand() * 0.7);
+    const dist = v * easeOut(k / 1.4);
+    const al = clamp(1 - k / 2.2) * (0.5 + rand() * 0.5);
+    glowCircle(x + Math.cos(a) * dist, y + Math.sin(a) * dist + k * k * 40, 0, 5 + rand() * 12, cols[i % cols.length], al);
+  }
+  X.restore();
+}
+
+function shockwave(x, y, p0, p, maxR, color = "255,220,150", dur = 1.0) {
+  const k = (p - p0) / dur;
+  if (k < 0 || k > 1) return;
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  X.strokeStyle = `rgba(${color},${(1 - k) * 0.9})`;
+  X.lineWidth = 24 * (1 - k) + 2;
+  X.beginPath(); X.arc(x, y, maxR * easeOut(k), 0, Math.PI * 2); X.stroke();
+  X.restore();
+}
+
+function sparkles(x, y, r, t, seed = 1, n = 12) {
+  const rand = rng(seed);
+  X.save();
+  X.globalCompositeOperation = "lighter";
+  for (let i = 0; i < n; i++) {
+    const a = rand() * Math.PI * 2, d = r * (1.15 + rand() * 0.6);
+    const ph = rand() * 6.28, sp = 1.5 + rand() * 2;
+    const k = Math.max(0, Math.sin(t * sp + ph));
+    if (k < 0.05) continue;
+    const px = x + Math.cos(a + t * 0.12) * d, py = y + Math.sin(a + t * 0.12) * d;
+    const L = 6 + 18 * k;
+    X.strokeStyle = `rgba(255,250,220,${(k * 0.9).toFixed(3)})`;
+    X.lineWidth = 2.5;
+    X.beginPath(); X.moveTo(px - L, py); X.lineTo(px + L, py); X.moveTo(px, py - L); X.lineTo(px, py + L); X.stroke();
+    glowCircle(px, py, 0, 7, "255,250,220", k);
+  }
+  X.restore();
+}
+
+const bob = (t, ph = 0) => Math.sin(t * 1.3 + ph) * 14;
+
+// enter from far away, spinning slightly, and settle with a spring
+function flyIn(p, delay = 0, fromX = 380, fromY = 520) {
+  const k = clamp((p - delay) / 0.9);
+  return { dx: (1 - easeOut(k)) * fromX, dy: (1 - easeOut(k)) * fromY, s: backOut(k), on: k > 0 };
+}
+
+function shake(p, p0, amp = 22) {
+  const k = p - p0;
+  if (k < 0 || k > 0.5) return;
+  const f = amp * (1 - k / 0.5);
+  X.translate(Math.sin(k * 90) * f, Math.cos(k * 77) * f);
+}
+
+const PLANETS = ["earth", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "exoplanet"];
+
+// a small moon going round, hidden behind the planet for half the orbit
+function orbitPos(x, y, rx, ry, a) {
+  const tilt = -0.22;
+  const ox = Math.cos(a) * rx, oy = Math.sin(a) * ry;
+  return [x + ox * Math.cos(tilt) - oy * Math.sin(tilt), y + ox * Math.sin(tilt) + oy * Math.cos(tilt), Math.sin(a)];
+}
+
+function drawOrbiter(name, x, y, rx, ry, r, a, t, front, trail = true) {
+  const [px, py, depth] = orbitPos(x, y, rx, ry, a);
+  if ((depth > 0) !== front) return;
+  if (trail) {
+    X.save();
+    X.globalCompositeOperation = "lighter";
+    for (let i = 1; i < 26; i++) {
+      const [qx, qy, qd] = orbitPos(x, y, rx, ry, a - i * 0.06);
+      if ((qd > 0) !== front) continue;
+      glowCircle(qx, qy, 0, r * 0.35, "160,210,255", 0.35 * (1 - i / 26));
+    }
+    X.restore();
+  }
+  drawBody(name, px, py, r * (0.85 + 0.15 * (depth + 1) / 2), t);
+}
+
+function orbitPath(x, y, rx, ry, alpha) {
+  X.save();
+  X.strokeStyle = `rgba(160,210,255,${0.35 * alpha})`;
+  X.lineWidth = 3;
+  X.setLineDash([6, 12]);
+  X.translate(x, y); X.rotate(-0.22);
+  X.beginPath(); X.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); X.stroke();
+  X.restore();
+}
+
+function popPill(str, x, y, p, delay, o = {}) {
+  const k = clamp((p - delay) / 0.5);
+  if (k <= 0) return;
+  X.save();
+  X.translate(x, y + (1 - easeOut(k)) * 80);
+  const sc = backOut(k);
+  X.scale(sc, sc);
+  pill(str, 0, 0, Object.assign({ alpha: Math.min(1, k * 2) }, o));
+  X.restore();
+}
+
 // ---------- scenes ----------
 // Every scene gets: s (the scene), p (seconds since it started), d (its length), t (global time).
 function heading(s, p) {
-  const k = easeOut(p / 0.5);
-  if (s.heading) text(s.heading, W / 2, 330 - (1 - k) * 30, { size: 64, alpha: k, lines: 2 });
-  if (s.highlight) text(s.highlight, W / 2, s.heading ? 450 : 380, { size: 82, color: YELLOW, glow: "rgba(255,190,40,0.8)", alpha: easeOut((p - 0.15) / 0.5), lines: 2 });
+  if (s.heading) kinetic(s.heading, W / 2, 330, { size: 64, lines: 2 }, p);
+  if (s.highlight) kinetic(s.highlight, W / 2, s.heading ? 455 : 380, { size: 84, color: YELLOW, glow: "rgba(255,190,40,0.85)", delay: 0.3, lines: 2 }, p);
+}
+
+function hero(name, x, y, r, p, t, seed) {
+  const f = flyIn(p, 0, 420, 560);
+  if (!f.on) return;
+  const yy = y + f.dy + bob(t, seed);
+  const xx = x + f.dx;
+  const rr = r * f.s * (1 + Math.min(p, 10) * 0.006);
+  const planet = PLANETS.includes(name);
+  if (planet) drawOrbiter("moon", xx, yy, rr * 1.65, rr * 0.38, rr * 0.13, t * 0.9 + seed, t, false);
+  drawBody(name, xx, yy, rr, t);
+  if (planet) drawOrbiter("moon", xx, yy, rr * 1.65, rr * 0.38, rr * 0.13, t * 0.9 + seed, t, true);
+  sparkles(xx, yy, rr, t, seed + 3, 10);
+  return [xx, yy, rr];
 }
 
 const SCENES = {
   hook(s, p, d, t) {
-    const k = backOut(p / 0.7);
-    drawBody(s.body || "galaxy", W / 2, CY + 120, 300 * (0.6 + 0.4 * k) * (1 + p * 0.01), t);
-    text(s.text || s.heading, W / 2, 470, { size: 96, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 3, alpha: clamp(p / 0.3) });
-    if (s.sub) text(s.sub, W / 2, 1300, { size: 58, alpha: easeOut((p - 0.4) / 0.5) });
+    shockwave(W / 2, CY + 120, 0.15, p, 700, "120,190,255", 1.2);
+    hero(s.body || "galaxy", W / 2, CY + 120, 300, p, t, 1);
+    kinetic(s.text || s.heading, W / 2, 470, { size: 96, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 3, step: 0.12 }, p);
+    if (s.sub) kinetic(s.sub, W / 2, 1300, { size: 58, delay: 0.6 }, p);
   },
 
   number(s, p, d, t) {
-    if (s.heading) text(s.heading, W / 2, 330, { size: 62, alpha: easeOut(p / 0.4) });
+    const land = 1.3;
+    X.save();
+    shake(p, land);
+    if (s.heading) kinetic(s.heading, W / 2, 330, { size: 62 }, p);
     const value = Number(s.value) || 0;
     const dec = Number.isInteger(value) ? 0 : Math.min(2, (String(value).split(".")[1] || "").length);
-    const k = easeOut(p / 1.3);
+    const k = easeOut(p / land);
     const shown = dec ? value * k : Math.round(value * k);
-    const pop = backOut(p / 0.6);
+    const punch = p > land ? 0.18 * Math.exp(-(p - land) * 7) : 0;
+    const sc = backOut(p / 0.6) * (1 + punch) * (1 + 0.02 * Math.sin(p * 3));
+    shockwave(W / 2, 600, land, p, 560);
+    burst(W / 2, 600, land, p, { n: 46, seed: 4 });
     X.save();
     X.translate(W / 2, 600);
-    X.scale(pop, pop);
-    text(fmtNum(shown, dec), 0, 0, { size: 230, color: YELLOW, glow: "rgba(255,170,30,0.9)", lines: 1, maxW: 960 });
+    X.scale(sc, sc);
+    text(fmtNum(shown, dec), 0, 0, { size: 230, color: p > land ? YELLOW : "#fff3c4", glow: "rgba(255,170,30,0.9)", lines: 1, maxW: 960 });
     X.restore();
-    if (s.unit) text(s.unit, W / 2, 790, { size: 74, alpha: easeOut((p - 0.3) / 0.5), lines: 2 });
-    if (s.body) drawBody(s.body, W / 2, 1130, 190 * easeOut((p - 0.2) / 0.8), t);
+    if (s.unit) kinetic(s.unit, W / 2, 800, { size: 74, delay: 0.35 }, p);
+    if (s.body) hero(s.body, W / 2, 1150, 160, p - 0.3, t, 2);
+    X.restore();
   },
 
   body(s, p, d, t) {
     heading(s, p);
-    const r = 290 * backOut(p / 0.8) * (1 + p * 0.008);
-    drawBody(s.body, W / 2, CY + 40, r, t);
+    const h = hero(s.body, W / 2, CY + 40, 280, p, t, 5);
+    if (!h) return;
+    const [x, y, r] = h;
     if (s.measure) {
-      const k = easeInOut((p - 0.6) / 0.8);
-      if (k > 0) {
-        arrowLine(W / 2 - r, CY + 40, W / 2 + r, CY + 40, k);
-        pill(s.measure, W / 2, CY + 40 + r + 90, { alpha: k, color: YELLOW, border: YELLOW });
-      }
+      const k = easeInOut((p - 0.9) / 0.8);
+      if (k > 0) arrowLine(x - r, y, x + r, y, k);
+      popPill(s.measure, W / 2, CY + 40 + 280 + 95, p, 1.3, { color: YELLOW, border: YELLOW });
     } else if (s.label) {
-      pill(s.label, W / 2, CY + 40 + r + 90, { alpha: easeOut((p - 0.5) / 0.5) });
+      popPill(s.label, W / 2, CY + 40 + 280 + 95, p, 0.8);
     }
   },
 
   distance(s, p, d, t) {
     heading(s, p);
-    const ax = 230, ay = 1180, bx = 850, by = 660;
-    drawBody(s.from || "earth", ax, ay, 110 * easeOut(p / 0.6), t);
-    drawBody(s.to || "sun", bx, by, 130 * easeOut((p - 0.2) / 0.6), t);
-    const k = easeInOut((p - 0.5) / 1.2);
+    const ax = 230, ay = 1180 + bob(t, 1) * 0.5, bx = 850, by = 660 + bob(t, 2) * 0.5;
+    const fa = flyIn(p, 0, -400, 300), fb = flyIn(p, 0.2, 400, -300);
+    if (fa.on) drawBody(s.from || "earth", ax + fa.dx, ay + fa.dy, 110 * fa.s, t);
+    if (fb.on) drawBody(s.to || "sun", bx + fb.dx, by + fb.dy, 130 * fb.s, t);
+    const k = easeInOut((p - 0.7) / 1.1);
     if (k > 0) {
       X.save();
       X.strokeStyle = "rgba(255,210,63,0.9)"; X.lineWidth = 6;
-      X.setLineDash([4, 18]); X.lineCap = "round";
+      X.setLineDash([4, 18]); X.lineDashOffset = -p * 40; X.lineCap = "round";
       X.beginPath(); X.moveTo(ax, ay); X.lineTo(lerp(ax, bx, k), lerp(ay, by, k)); X.stroke();
       X.restore();
-      const m = ((p - 0.5) * 0.35) % 1;
-      if (k >= 1) {
-        X.save(); X.globalCompositeOperation = "lighter";
-        glowCircle(lerp(ax, bx, m), lerp(ay, by, m), 0, 30, "255,230,150", 0.9);
-        X.restore();
-      }
     }
-    if (s.from_label) text(s.from_label, ax, ay + 170, { size: 46, alpha: easeOut(p / 0.6), maxW: 420 });
-    if (s.to_label) text(s.to_label, bx, by - 200, { size: 46, alpha: easeOut((p - 0.2) / 0.6), maxW: 420 });
-    if (s.value) pill(s.value, W / 2, 930, { size: 58, color: YELLOW, border: YELLOW, alpha: easeOut((p - 1.2) / 0.5) });
+    if (k >= 1) {  // a little rocket keeps making the trip
+      const m = ((p - 1.8) * 0.3) % 1;
+      const rx = lerp(ax, bx, m), ry = lerp(ay, by, m);
+      X.save();
+      X.globalCompositeOperation = "lighter";
+      for (let i = 1; i < 14; i++) glowCircle(lerp(ax, bx, Math.max(0, m - i * 0.012)), lerp(ay, by, Math.max(0, m - i * 0.012)), 0, 16, "255,180,80", 0.5 * (1 - i / 14));
+      X.restore();
+      X.save();
+      X.translate(rx, ry);
+      X.rotate(Math.atan2(by - ay, bx - ax) + Math.PI / 2 + Math.PI / 4);
+      drawRocket(0, 0, 42, t);
+      X.restore();
+    }
+    if (s.from_label) kinetic(s.from_label, ax, ay + 170, { size: 46, maxW: 420, delay: 0.5 }, p);
+    if (s.to_label) kinetic(s.to_label, bx, by - 200, { size: 46, maxW: 420, delay: 0.7 }, p);
+    if (s.value) popPill(s.value, W / 2, 930, p, 1.5, { size: 58, color: YELLOW, border: YELLOW });
   },
 
   compare(s, p, d, t) {
     heading(s, p);
     const ratio = Math.max(1, Number(s.ratio) || 2);
-    const big = 280, small = big / ratio;
-    const k1 = backOut(p / 0.7), k2 = backOut((p - 0.8) / 0.9);
+    const big = 280, small = big / ratio, cy = CY - 10;
     const bx = W / 2 + 150, sx = Math.max(110, W / 2 - 150 - big - 30 + small);
-    const cy = CY - 10;
-    drawBodyMarked(s.small || "earth", sx, cy, small * k1, t);
-    if (k2 > 0) drawBody(s.big || "jupiter", bx, cy, big * k2, t);
-    if (s.small_label) text(s.small_label, sx, cy + Math.max(small, 40) + 55, { size: 44, maxW: 360, alpha: easeOut(p / 0.6) });
-    if (s.big_label) text(s.big_label, bx, cy + big + 55, { size: 48, maxW: 520, alpha: easeOut((p - 0.8) / 0.6) });
-    if (s.text) pill(s.text, W / 2, 1370, { size: 54, color: YELLOW, border: YELLOW, alpha: easeOut((p - 1.4) / 0.5) });
+    const land = 1.7;
+    X.save();
+    shake(p, land, 16);
+    const k1 = backOut(p / 0.7);
+    drawBodyMarked(s.small || "earth", sx, cy + bob(t) * 0.5, small * k1, t);
+    const k2 = easeOut((p - 0.8) / (land - 0.8));
+    if (k2 > 0) {
+      const x = lerp(W + big + 80, bx, k2);
+      drawBody(s.big || "jupiter", x, cy + bob(t, 2) * 0.5, big, t);
+      sparkles(x, cy, big, t, 8, 8);
+    }
+    shockwave(bx, cy, land, p, 520, "160,210,255");
+    if (s.small_label) kinetic(s.small_label, sx, cy + Math.max(small, 40) + 55, { size: 44, maxW: 360, delay: 0.3 }, p);
+    if (s.big_label) kinetic(s.big_label, bx, cy + big + 55, { size: 48, maxW: 520, delay: land }, p);
+    if (s.text) popPill(s.text, W / 2, 1370, p, land + 0.3, { size: 54, color: YELLOW, border: YELLOW });
+    X.restore();
   },
 
   bars(s, p, d, t) {
@@ -772,42 +964,68 @@ const SCENES = {
     const max = Math.max(...items.map(i => Number(i.value) || 0), 1);
     const n = items.length, gap = 40, bw = Math.min(220, (900 - gap * (n - 1)) / n);
     const x0 = W / 2 - (n * bw + (n - 1) * gap) / 2, base = 1240, top = 640;
+    X.fillStyle = "rgba(255,255,255,0.5)";
+    X.fillRect(x0 - 20, base, n * bw + (n - 1) * gap + 40, 4);
     items.forEach((it, i) => {
-      const k = easeOut((p - 0.3 - i * 0.45) / 1.0);
+      const start = 0.4 + i * 0.6;
+      const k = backOut((p - start) / 1.0);
+      if (k <= 0) return;
       const h = (base - top) * (Number(it.value) || 0) / max * k;
       const x = x0 + i * (bw + gap);
-      const g = X.createLinearGradient(0, base - h, 0, base);
       const last = i === n - 1;
+      const g = X.createLinearGradient(0, base - h, 0, base);
       g.addColorStop(0, last ? "#ffd23f" : "#7fd8ff");
       g.addColorStop(1, last ? "#ff7a00" : "#2b6fd6");
       X.save();
-      X.shadowColor = last ? "rgba(255,180,40,0.8)" : "rgba(80,170,255,0.7)"; X.shadowBlur = 25;
+      X.shadowColor = last ? "rgba(255,180,40,0.8)" : "rgba(80,170,255,0.7)";
+      X.shadowBlur = 25 + 10 * Math.sin(t * 4 + i);
       roundRect(x, base - h, bw, Math.max(h, 1), 14);
       X.fillStyle = g; X.fill();
+      // a shine that runs up the bar
+      X.clip();
+      const sy = base - ((p * 300 + i * 200) % (h + 200));
+      const sh = X.createLinearGradient(0, sy - 60, 0, sy + 60);
+      sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,0.35)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+      X.fillStyle = sh; X.fillRect(x, sy - 60, bw, 120);
       X.restore();
-      if (k > 0.05) {
-        text(it.display || fmtNum(Number(it.value) || 0, 0), x + bw / 2, base - h - 50, { size: 52, color: last ? YELLOW : WHITE, maxW: bw + 40, lines: 1, alpha: k });
-        text(it.label || "", x + bw / 2, base + 70, { size: 42, maxW: bw + 40, lines: 2, alpha: k });
-      }
+      if (last) burst(x + bw / 2, base - h, start + 0.9, p, { n: 30, seed: 6, speed: 300 });
+      const lk = clamp((p - start) / 0.4);
+      text(it.display || fmtNum(Number(it.value) || 0, 0), x + bw / 2, base - h - 50, { size: 52, color: last ? YELLOW : WHITE, maxW: bw + 40, lines: 1, alpha: lk });
+      text(it.label || "", x + bw / 2, base + 70, { size: 42, maxW: bw + 40, lines: 2, alpha: lk });
     });
-    X.fillStyle = "rgba(255,255,255,0.5)";
-    X.fillRect(x0 - 20, base, n * bw + (n - 1) * gap + 40, 4);
   },
 
   travel(s, p, d, t) {
     heading(s, p);
-    const v = s.vehicle === "light" ? null : "rocket";
-    if (v) drawBody("rocket", W / 2, CY + 80, 210 * backOut(p / 0.8), t);
-    else {
+    if (s.vehicle === "light") {
       X.save(); X.globalCompositeOperation = "lighter";
-      const x = lerp(-100, W + 300, (p * 0.6) % 1);
-      const g = X.createLinearGradient(x - 600, 0, x, 0);
-      g.addColorStop(0, "rgba(255,250,210,0)"); g.addColorStop(1, "rgba(255,250,210,0.95)");
-      X.fillStyle = g; X.fillRect(x - 600, CY + 70, 600, 20);
-      glowCircle(x, CY + 80, 0, 60, "255,250,220", 0.9);
+      for (let j = 0; j < 3; j++) {
+        const x = lerp(-200, W + 600, ((p * 0.7) + j / 3) % 1);
+        const y = CY + 80 + (j - 1) * 140;
+        const g = X.createLinearGradient(x - 600, 0, x, 0);
+        g.addColorStop(0, "rgba(255,250,210,0)"); g.addColorStop(1, "rgba(255,250,210,0.95)");
+        X.fillStyle = g; X.fillRect(x - 600, y - 10, 600, 20);
+        glowCircle(x, y, 0, 60, "255,250,220", 0.9);
+      }
       X.restore();
+    } else {
+      // speed lines rushing past
+      const rand = rng(12);
+      X.save();
+      X.strokeStyle = "rgba(200,225,255,0.5)"; X.lineWidth = 3;
+      for (let i = 0; i < 26; i++) {
+        const y = rand() * H, len = 120 + rand() * 260, sp = 900 + rand() * 900;
+        const x = W - ((p * sp + rand() * W * 2) % (W * 2));
+        X.beginPath(); X.moveTo(x, y); X.lineTo(x + len, y - len); X.stroke();
+      }
+      X.restore();
+      const f = flyIn(p, 0, -500, 500);
+      if (f.on) {
+        burst(W / 2 - 110 + f.dx, CY + 190 + f.dy, 0, (p % 0.8), { n: 16, seed: Math.floor(p / 0.8), speed: 260, colors: ["255,160,60", "255,230,150"] });
+        drawBody("rocket", W / 2 + f.dx, CY + 80 + f.dy, 210 * f.s, t);
+      }
     }
-    if (s.speed) pill(s.speed, W / 2, 1330, { size: 58, color: YELLOW, border: YELLOW, alpha: easeOut((p - 0.5) / 0.5) });
+    if (s.speed) popPill(s.speed, W / 2, 1330, p, 0.6, { size: 58, color: YELLOW, border: YELLOW });
   },
 
   list(s, p, d, t) {
@@ -815,32 +1033,96 @@ const SCENES = {
     const items = (s.items || []).slice(0, 3);
     const span = Math.max(0.8, (d - 0.8) / Math.max(1, items.length));
     items.forEach((it, i) => {
-      const k = easeOut((p - 0.4 - i * span) / 0.5);
+      const k = clamp((p - 0.4 - i * span) / 0.6);
       if (k <= 0) return;
       const y = 680 + i * 220;
+      const off = (1 - backOut(k)) * 700;
       X.save();
-      X.globalAlpha = k;
-      X.translate((1 - k) * 120, 0);
+      X.globalAlpha *= Math.min(1, k * 2);
+      X.translate(off, 0);
       roundRect(90, y - 85, 900, 170, 30);
       X.fillStyle = "rgba(10,20,50,0.78)"; X.fill();
-      X.strokeStyle = CYAN; X.lineWidth = 3; X.shadowColor = CYAN; X.shadowBlur = 16; X.stroke();
+      X.strokeStyle = CYAN; X.lineWidth = 3; X.shadowColor = CYAN; X.shadowBlur = 16 + 8 * Math.sin(t * 3 + i); X.stroke();
       X.shadowBlur = 0;
+      const pulse = 1 + 0.08 * Math.sin(t * 4 + i);
       X.fillStyle = YELLOW;
-      X.beginPath(); X.arc(170, y, 38, 0, Math.PI * 2); X.fill();
+      X.beginPath(); X.arc(170, y, 38 * pulse, 0, Math.PI * 2); X.fill();
       X.restore();
-      text(bnDigits(i + 1), 170 + (1 - k) * 120, y + 2, { size: 46, color: "#1a1a1a", lines: 1, alpha: k });
-      text(it, 590 + (1 - k) * 120, y, { size: 48, maxW: 740, lines: 2, alpha: k });
+      text(bnDigits(i + 1), 170 + off, y + 2, { size: 46, color: "#1a1a1a", lines: 1, alpha: Math.min(1, k * 2) });
+      text(it, 590 + off, y, { size: 48, maxW: 740, lines: 2, alpha: Math.min(1, k * 2) });
     });
   },
 
+  orbit(s, p, d, t) {
+    heading(s, p);
+    const x = W / 2, y = CY + 40, k = backOut(p / 0.8);
+    const R = 170 * k, rx = 390 * easeOut(p / 1.0), ry = 130 * easeOut(p / 1.0);
+    const a = p * 1.3 + 2;
+    orbitPath(x, y, rx, ry, clamp(p / 1));
+    if (p > 0.4) drawOrbiter(s.orbiter || "earth", x, y, rx, ry, 52, a, t, false);
+    drawBody(s.center || "sun", x, y, R, t);
+    if (p > 0.4) drawOrbiter(s.orbiter || "earth", x, y, rx, ry, 52, a, t, true);
+    if (s.label) popPill(s.label, W / 2, CY + 40 + 300, p, 1.0, { color: YELLOW, border: YELLOW });
+  },
+
+  explosion(s, p, d, t) {
+    heading(s, p);
+    const x = W / 2, y = CY + 40, boom = 1.4;
+    X.save();
+    shake(p, boom, 30);
+    if (p < boom) {
+      const swell = 1 + 0.35 * (p / boom) + 0.06 * Math.sin(p * 40) * (p / boom);
+      drawBody(s.body || "red_star", x, y, 170 * backOut(p / 0.6) * swell, t);
+    } else {
+      const q = p - boom;
+      drawNebula(x, y, 120 + 260 * easeOut(q / 2.5), t);
+      if (s.remnant) drawBody(s.remnant, x, y, 70 * easeOut(q / 1.2), t);
+      shockwave(x, y, boom, p, 900, "255,220,160", 1.2);
+      shockwave(x, y, boom + 0.25, p, 700, "140,200,255", 1.2);
+      burst(x, y, boom, p, { n: 110, seed: 9, speed: 900, colors: ["255,200,90", "255,90,60", "140,200,255", "255,255,230"] });
+      const fl = clamp(1 - q / 0.5);
+      if (fl > 0) { X.fillStyle = `rgba(255,250,235,${fl * 0.85})`; X.fillRect(-200, -200, W + 400, H + 400); }
+    }
+    X.restore();
+    if (s.text) popPill(s.text, W / 2, 1330, p, boom + 0.6, { size: 54, color: YELLOW, border: YELLOW });
+  },
+
+  zoom(s, p, d, t) {
+    heading(s, p);
+    const items = (s.items || []).slice(0, 4);
+    if (!items.length) return;
+    const n = items.length, seg = d / n;
+    const i = Math.min(n - 1, Math.floor(p / seg));
+    const q = (p - i * seg) / seg;
+    const k = i < n - 1 ? easeInOut((q - 0.62) / 0.38) : 0;
+    const x = W / 2, y = CY + 40;
+    const cur = items[i], next = items[i + 1];
+    const enter = i === 0 ? backOut(p / 0.7) : 1;
+    // the next, bigger thing arrives from "outside" the screen while the current one shrinks away
+    drawBodyMarked(cur.body || "earth", x, y + bob(t) * (1 - k), 280 * enter * (1 - 0.95 * k), t);
+    if (next && k > 0) {
+      X.save();
+      X.globalAlpha *= Math.min(1, k * 1.6);
+      drawBody(next.body || "sun", x, y, 280 * (4 - 3 * k), t);
+      X.restore();
+    }
+    if (k < 0.5 && cur.label) popPill(cur.label, W / 2, CY + 40 + 380, p - i * seg, 0.3, { color: YELLOW, border: YELLOW });
+    // little dots: which step of the journey this is
+    for (let j = 0; j < n; j++) {
+      X.fillStyle = j <= i ? YELLOW : "rgba(255,255,255,0.3)";
+      X.beginPath(); X.arc(W / 2 + (j - (n - 1) / 2) * 44, 560, j === i ? 12 : 8, 0, Math.PI * 2); X.fill();
+    }
+  },
+
   outro(s, p, d, t) {
-    drawBody(s.body || "galaxy", W / 2, CY + 60, 300 * easeOut(p / 1.0), t);
-    text(s.text || "পরের পর্বে আরও অজানা গল্প", W / 2, 420, { size: 84, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 2, alpha: easeOut(p / 0.5) });
-    const pulse = 1 + 0.05 * Math.sin(p * 5);
+    burst(W / 2, CY + 60, 0.1, p, { n: 50, seed: 3, speed: 700, colors: ["255,210,90", "140,200,255", "255,140,220"] });
+    hero(s.body || "galaxy", W / 2, CY + 60, 300, p, t, 7);
+    kinetic(s.text || "পরের পর্বে আরও অজানা গল্প", W / 2, 420, { size: 84, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 2, step: 0.12 }, p);
+    const pulse = 1 + 0.06 * Math.sin(p * 5);
     X.save();
     X.translate(W / 2, 1330);
     X.scale(pulse, pulse);
-    pill(s.sub || "ফলো করে সাথেই থাকুন", 0, 0, { size: 56, color: WHITE, border: YELLOW, alpha: easeOut((p - 0.5) / 0.5) });
+    popPill(s.sub || "ফলো করে সাথেই থাকুন", 0, 0, p, 0.8, { size: 56, color: WHITE, border: YELLOW });
     X.restore();
   },
 };
@@ -867,7 +1149,8 @@ function drawCaptions(t) {
     const ww = widths[i] * scale;
     const current = t >= w.s && t < w.e + 0.05;
     const said = t >= w.s;
-    const s = size * (current ? 1.1 : 1) * (0.85 + 0.15 * pop);
+    const jump = current ? backOut((t - w.s) / 0.22) : 1;
+    const s = size * (current ? 1.04 + 0.1 * jump : 1) * (0.85 + 0.15 * pop);
     X.font = font(s);
     const cx = x + ww / 2;
     const realW = X.measureText(w.w).width;
@@ -923,20 +1206,30 @@ window.frame = function (t) {
   const scenes = D.scenes;
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i];
-    if (t < s.start - 0.001 || t >= s.end + 0.35) continue;
+    if (t < s.start - 0.001 || t >= s.end + 0.4) continue;
     const fn = SCENES[s.type] || SCENES.body;
     const p = t - s.start, d = s.end - s.start;
     const last = i === scenes.length - 1;
-    const fadeIn = i === 0 ? 1 : easeOut(p / 0.35);
-    const fadeOut = last ? 1 : 1 - clamp((t - s.end) / 0.35);
-    const a = Math.min(fadeIn, fadeOut);
+    const kIn = i === 0 ? 1 : easeOut(p / 0.55);
+    const kOut = last ? 0 : clamp((t - s.end) / 0.4);
+    const a = Math.min(i === 0 ? 1 : clamp(p / 0.3), 1 - kOut);
     if (a <= 0) continue;
     X.save();
     X.globalAlpha = a;
-    const z = 0.94 + 0.06 * fadeIn + 0.08 * (1 - fadeOut);
-    X.translate(W / 2, CY); X.scale(z, z); X.translate(-W / 2, -CY);
+    // zoom through: the new scene comes from far away, the old one rushes past the viewer
+    const z = (0.55 + 0.45 * kIn) * (1 + 0.7 * kOut * kOut) * (1 + Math.min(p, 10) * 0.005);
+    X.translate(W / 2 + Math.sin(p * 0.6) * 10, CY + Math.cos(p * 0.5) * 10);
+    X.rotate((1 - kIn) * 0.12);
+    X.scale(z, z);
+    X.translate(-W / 2, -CY);
     fn(s, p, d, t);
     X.restore();
+    if (i > 0 && p < 0.4) {  // a soft flash as the scene changes
+      X.save();
+      X.globalCompositeOperation = "lighter";
+      glowCircle(W / 2, CY, 0, 1100, "190,215,255", 0.32 * (1 - p / 0.4));
+      X.restore();
+    }
   }
   drawCaptions(t);
   drawBrand(t);

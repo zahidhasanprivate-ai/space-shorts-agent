@@ -154,7 +154,66 @@ def render(data: dict, audio: Path, workdir: Path) -> Path:
     return out
 
 
+# ---------- sound effects ----------
+
+def sound_events(data: dict) -> list:
+    """(time, kind): a whoosh at every scene change, a boom when a number lands or a star explodes."""
+    events = []
+    for i, s in enumerate(data["scenes"]):
+        if i > 0:
+            events.append((max(0.0, s["start"] - 0.25), "whoosh"))
+        if s["type"] == "number":
+            events.append((s["start"] + 1.3, "boom"))
+        elif s["type"] == "explosion":
+            events.append((s["start"] + 1.4, "boom"))
+        elif s["type"] == "compare":
+            events.append((s["start"] + 1.7, "boom"))
+    return [(t, k) for t, k in events if t < data["duration"] - 0.3]
+
+
+def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
+    events = sound_events(data)
+    if not events or config.SFX_DB <= -60:
+        return audio
+    whoosh, boom = workdir / "whoosh.wav", workdir / "boom.wav"
+    # filtered noise that swells and fades: a whoosh
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.9:amplitude=0.9:seed=3",
+         "-af", "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.45:curve=exp,afade=t=out:st=0.45:d=0.45,"
+                "aecho=0.6:0.5:40:0.3,volume=0.9", "-ar", "48000", "-ac", "2", str(whoosh)])
+    # a low thump that dies away: a boom
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+         "aevalsrc='0.9*sin(2*PI*(55+70*exp(-12*t))*t)*exp(-4*t)+0.25*(random(0)-0.5)*exp(-14*t)':s=48000:d=1.4",
+         "-af", "lowpass=f=900,volume=1.6", "-ac", "2", str(boom)])
+    inputs = ["-i", str(audio), "-i", str(whoosh), "-i", str(boom)]
+    n_w = sum(1 for _, k in events if k == "whoosh")
+    n_b = len(events) - n_w
+    parts, labels = [], []
+    if n_w:
+        parts.append(f"[1:a]asplit={n_w}" + "".join(f"[w{i}]" for i in range(n_w)) if n_w > 1 else "[1:a]anull[w0]")
+    if n_b:
+        parts.append(f"[2:a]asplit={n_b}" + "".join(f"[b{i}]" for i in range(n_b)) if n_b > 1 else "[2:a]anull[b0]")
+    wi = bi = 0
+    for j, (t, kind) in enumerate(events):
+        ms = int(t * 1000)
+        src = f"w{wi}" if kind == "whoosh" else f"b{bi}"
+        if kind == "whoosh":
+            wi += 1
+        else:
+            bi += 1
+        parts.append(f"[{src}]adelay={ms}|{ms}[e{j}]")
+        labels.append(f"[e{j}]")
+    gain = 10 ** (config.SFX_DB / 20)
+    parts.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,volume={gain:.3f}[fx]")
+    parts.append("[0:a][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[out]")
+    out = workdir / "with_effects.wav"
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[out]",
+         "-ar", "48000", "-ac", "2", str(out)], timeout=300)
+    return out
+
+
 def build(audio: Path, plan: dict, workdir: Path) -> Path:
     """audio: the finished soundtrack (voice, already cleaned, with music)."""
     data = timeline(plan, duration(audio))
+    workdir.mkdir(parents=True, exist_ok=True)
+    audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir)
