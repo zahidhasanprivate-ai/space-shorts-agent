@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818076,
+  "telegram_offset": 284818078,
   "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -160,7 +160,7 @@
     },
     "5": {
       "id": "5",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-10T09:02:26+00:00",
       "script": {
         "topic": "The Moon is slowly leaving Earth",
@@ -189,8 +189,8 @@
         ]
       },
       "script_msg_id": 31,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 34,
+      "video_file_id": "BAACAgUAAxkDAAMiaxp4O98xDlxDh-18M7wDnybus-4AAn4jAAKK09lUWHuOX74WqMs9BA",
       "youtube_id": null
     }
   }
