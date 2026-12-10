@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818078,
+  "telegram_offset": 284818080,
   "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -91,7 +91,7 @@
     },
     "3": {
       "id": "3",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-09T16:49:00+00:00",
       "script": {
         "topic": "Density of a Neutron Star",
@@ -117,12 +117,70 @@
           "sun",
           "pulsar",
           "milky way"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভাবুন তো, মাত্র এক চা চামচ কোনো পদার্থের ওজন যদি পুরো একটি পর্বতের চেয়েও বেশি হয়, কেমন লাগবে?",
+            "text": "এক চা চামচ পদার্থের চরম ওজন!",
+            "body": "neutron_star"
+          },
+          {
+            "type": "body",
+            "say": "আমাদের মহাবিশ্বে এমন এক অদ্ভুত বস্তু সত্যিই আছে, যার নাম নিউট্রন স্টার।",
+            "heading": "মহাবিশ্বের এক অদ্ভুত সৃষ্টি",
+            "body": "neutron_star",
+            "highlight": "নিউট্রন স্টার",
+            "label": "অদ্ভুত বস্তু"
+          },
+          {
+            "type": "explosion",
+            "say": "বিশাল কোনো নক্ষত্র যখন জীবনের শেষ মুহূর্তে ভয়ানক বিস্ফোরণে ধ্বংস হয়, তখন তার কেন্দ্র প্রচণ্ড শক্তিতে সংকুচিত হয়ে তৈরি হয় এই তারা।",
+            "heading": "বিশাল নক্ষত্রের ভয়ানক বিস্ফোরণ",
+            "body": "red_star",
+            "remnant": "neutron_star",
+            "text": "সুপারনোভা বিস্ফোরণ"
+          },
+          {
+            "type": "compare",
+            "say": "এটি আকারে মাত্র একটি ছোট শহরের মতো, কিন্তু এর ভর আমাদের সূর্যের চেয়েও বেশি!",
+            "heading": "ছোট আকার অথচ অসীম ভর",
+            "small": "neutron_star",
+            "big": "sun",
+            "ratio": 100.0,
+            "small_label": "ছোট শহর",
+            "big_label": "আমাদের সূর্য"
+          },
+          {
+            "type": "number",
+            "say": "এর ঘনত্ব এতই অবিশ্বাস্য যে, নিউট্রন স্টারের মাত্র এক চা চামচ পদার্থের ওজন পৃথিবীতে প্রায় ৬০০ কোটি টন হবে।",
+            "heading": "এক চা চামচের ওজন",
+            "value": 600.0,
+            "unit": "কোটি টন",
+            "body": "earth"
+          },
+          {
+            "type": "orbit",
+            "say": "এর প্রচণ্ড মাধ্যাকর্ষণ শক্তি যেকোনো বস্তুকে নিমিষেই গুঁড়িয়ে দিতে পারে।",
+            "heading": "প্রচণ্ড মাধ্যাকর্ষণ শক্তি",
+            "center": "neutron_star",
+            "orbiter": "asteroid",
+            "label": "ভয়ানক আকর্ষণ"
+          },
+          {
+            "type": "outro",
+            "say": "এমন এক রহস্যময় তারায় ভ্রমণ করার সাহস কি আপনার আছে? কমেন্টে লিখুন!",
+            "text": "এমন তারায় ভ্রমণ করবেন?",
+            "sub": "কমেন্টে লিখুন",
+            "body": "neutron_star"
+          }
         ]
       },
       "script_msg_id": 19,
-      "video_msg_id": null,
-      "video_file_id": null,
-      "youtube_id": null
+      "video_msg_id": 44,
+      "video_file_id": "BAACAgUAAxkDAAMsaxqWflIN-TE5tTb0DWLP5P9us5kAAgckAAKK09lUJUNo11YrcaY9BA",
+      "youtube_id": null,
+      "voice_file_id": "AwACAgUAAxkBAAMqaxqVgwfg05PRUYjIAgI6C_NFAd8AAv4jAAKK09lUy5LKrY-P8Dk9BA"
     },
     "4": {
       "id": "4",
