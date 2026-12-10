@@ -69,12 +69,13 @@ def sample(job_id: str | None) -> None:
     old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
     audio = workdir / "sound.wav"
     video.run(["ffmpeg", "-y", "-i", str(old), "-vn", "-ar", "48000", "-ac", "2", str(audio)])
+    audio = animate.pad(audio, workdir / "sound_padded.wav")
     script = dict(job["script"])
     script.pop("scenes", None)
     plan = {"script": script["script"], "scenes": flow.scenes_for(script)}
     print("Scenes:", *[f"  {s['type']}: {s.get('heading') or s.get('text') or ''}" for s in plan["scenes"]],
           sep="\n", flush=True)
-    out = animate.build(audio, plan, workdir)
+    out = animate.build(audio, plan, workdir, end_card=animate.END_CARD)
     tg.send_video(out, caption=f"🧪 নমুনা: ভিডিও #{job_id} নতুন animated ধরনে।\n"
                                "এটা শুধু দেখার জন্য, আপলোডের জন্য না।")
 

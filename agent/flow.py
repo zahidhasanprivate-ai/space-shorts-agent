@@ -177,13 +177,14 @@ def scenes_for(script: dict) -> list:
 
 def build_animated(script: dict, voice_file, workdir):
     audio = video.clean_voice(voice_file, workdir / "voice.wav")
+    audio = animate.pad(audio, workdir / "voice_padded.wav")  # room for the end card
     if config.MUSIC:
         from . import music
 
         bed = music.make(video.duration(audio), workdir / "music.wav")
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     plan = {"script": script["script"], "scenes": scenes_for(script)}
-    return animate.build(audio, plan, workdir)
+    return animate.build(audio, plan, workdir, end_card=animate.END_CARD)
 
 
 def on_button(state: dict, cb: dict) -> None:

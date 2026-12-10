@@ -129,7 +129,7 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 | `MUSIC_DB` | music-এর জোর: জোরে `-3`, আস্তে `-10` | `-6` |
 | `STYLE` | ভিডিওর ধরন: `animated` (আঁকা animation, বড় সংখ্যা, শব্দ ধরে সাবটাইটেল) বা `slideshow` (NASA-র ছবি) | `animated` |
 | `CHANNEL_NAME` | কোণের লোগোর পাশে চ্যানেলের নাম | (খালি) |
-| `SFX_DB` | whoosh/boom sound effect-এর জোর: জোরে `-4`, আস্তে `-14`, বন্ধ `-60` | `-8` |
+| `SFX_DB` | sound effect-এর জোর: জোরে `-2`, আস্তে `-12`, বন্ধ `-60` | `-5` |
 
 ---
 

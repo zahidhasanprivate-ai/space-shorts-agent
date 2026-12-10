@@ -15,6 +15,7 @@ from . import config
 from .video import MAX_BYTES, duration, run
 
 HTML = Path(__file__).with_name("anim") / "scene.html"
+LOGO = HTML.with_name("logo.png")  # the channel logo, with a transparent background
 SENTENCE_END = "।?!"
 
 
@@ -155,52 +156,133 @@ def render(data: dict, audio: Path, workdir: Path) -> Path:
 
 
 # ---------- sound effects ----------
+# Each effect is made by ffmpeg from sine waves and noise, so there is nothing to download.
+SOUNDS = {
+    # filtered noise that swells and fades
+    "whoosh": ("anoisesrc=color=pink:duration=0.9:amplitude=0.9:seed=3",
+               "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.45:curve=exp,afade=t=out:st=0.45:d=0.45,"
+               "aecho=0.6:0.5:40:0.3"),
+    # a low thump that dies away
+    "boom": ("aevalsrc='0.9*sin(2*PI*(55+70*exp(-12*t))*t)*exp(-4*t)+0.25*(random(0)-0.5)*exp(-14*t)':s=48000:d=1.4",
+             "lowpass=f=900,volume=1.6"),
+    # a long rumbling blast for explosions
+    "blast": ("aevalsrc='0.9*sin(2*PI*(45+90*exp(-8*t))*t)*exp(-2.2*t)+0.6*(random(0)-0.5)*exp(-3*t)':s=48000:d=3",
+              "lowpass=f=1400,aecho=0.7:0.6:120|260:0.4|0.25,volume=1.6"),
+    # a bubbly pop when a label or card appears
+    "pop": ("aevalsrc='0.8*sin(2*PI*(500*t+2600*t*t))*exp(-28*t)':s=48000:d=0.25", "volume=1.0"),
+    # a short tick (counting numbers, bars)
+    "tick": ("aevalsrc='0.6*sin(2*PI*1900*t)*exp(-90*t)':s=48000:d=0.06", "volume=0.9"),
+    # a bright chime when something arrives
+    "chime": ("aevalsrc='0.35*(sin(2*PI*1318*t)+0.7*sin(2*PI*1760*t)+0.5*sin(2*PI*2637*t))*exp(-3.5*t)':s=48000:d=1.6",
+              "aecho=0.7:0.6:90|180:0.3|0.2,volume=0.9"),
+    # a rising zip (things flying in, rockets)
+    "zip": ("aevalsrc='0.5*sin(2*PI*(250*t+1800*t*t))*(1-exp(-30*t))*exp(-5*t)':s=48000:d=0.5",
+            "highpass=f=200,volume=0.9"),
+    # a rising tone before the big moments
+    "riser": ("aevalsrc='0.35*sin(2*PI*(200*t+300*t*t))*t/1.2':s=48000:d=1.2",
+              "afade=t=out:st=1.05:d=0.15,volume=0.8"),
+    # engine rumble during travel scenes
+    "rumble": ("anoisesrc=color=brown:duration=6:amplitude=0.9:seed=5",
+               "lowpass=f=180,tremolo=f=9:d=0.3,afade=t=in:d=0.6,afade=t=out:st=5:d=1,volume=1.3"),
+}
+
 
 def sound_events(data: dict) -> list:
-    """(time, kind): a whoosh at every scene change, a boom when a number lands or a star explodes."""
-    events = []
+    """(time, sound, gain in dB) for everything that happens on screen."""
+    ev = []
+
+    def add(t, name, db=0.0):
+        ev.append((t, name, db))
+
+    add(0.0, "chime", -2)   # the logo pops up
+    add(0.05, "boom", -6)
+    add(0.55, "zip", -6)    # and flies to the corner
     for i, s in enumerate(data["scenes"]):
+        t0, d, kind = s["start"], s["end"] - s["start"], s["type"]
         if i > 0:
-            events.append((max(0.0, s["start"] - 0.25), "whoosh"))
-        if s["type"] == "number":
-            events.append((s["start"] + 1.3, "boom"))
-        elif s["type"] == "explosion":
-            events.append((s["start"] + 1.4, "boom"))
-        elif s["type"] == "compare":
-            events.append((s["start"] + 1.7, "boom"))
-    return [(t, k) for t, k in events if t < data["duration"] - 0.3]
+            add(max(0.0, t0 - 0.25), "whoosh")
+        if kind == "hook":
+            add(t0 + 0.15, "boom", -4)
+            add(t0 + 0.8, "chime", -6)
+        elif kind in ("body", "outro"):
+            add(t0 + 0.1, "zip", -4)
+            add(t0 + 0.85, "chime", -8)
+            if kind == "body":
+                add(t0 + (1.3 if s.get("measure") else 0.8), "pop")
+            else:
+                add(t0 + 0.8, "pop")
+        elif kind == "number":
+            for k in range(10):
+                add(t0 + 0.1 + k * 0.12, "tick", -4)
+            add(t0 + 1.3, "boom")
+            add(t0 + 1.3, "chime", -6)
+        elif kind == "distance":
+            add(t0, "zip", -4)
+            add(t0 + 1.5, "pop")
+            add(t0 + 1.8, "zip", -6)
+        elif kind == "compare":
+            add(t0 + 0.8, "riser", -4)
+            add(t0 + 1.7, "boom")
+            add(t0 + 2.0, "pop")
+        elif kind == "bars":
+            for k in range(len(s.get("items") or [])):
+                add(t0 + 0.4 + k * 0.6, "zip", -6)
+                add(t0 + 1.0 + k * 0.6, "pop", -2)
+        elif kind == "travel":
+            add(t0, "rumble", -2)
+            add(t0 + 0.6, "pop")
+        elif kind == "list":
+            items = s.get("items") or []
+            span = max(0.8, (d - 0.8) / max(1, len(items)))
+            for k in range(len(items)):
+                add(t0 + 0.4 + k * span, "whoosh", -8)
+                add(t0 + 0.5 + k * span, "pop")
+        elif kind == "orbit":
+            add(t0 + 0.4, "zip", -4)
+            add(t0 + 1.0, "pop")
+        elif kind == "explosion":
+            add(t0 + 0.2, "riser")
+            add(t0 + 1.4, "blast")
+            add(t0 + 2.0, "pop")
+        elif kind == "zoom":
+            n = max(1, len(s.get("items") or []))
+            for k in range(n - 1):
+                add(t0 + d / n * (k + 0.62), "whoosh", -3)
+            add(t0 + 0.3, "pop")
+    if data.get("end_card"):
+        e = data["end_card"]
+        add(e - 0.3, "whoosh")
+        add(e + 0.15, "boom", -3)
+        add(e + 0.2, "chime")
+        add(e + 1.1, "pop")
+    return sorted((t, n, db) for t, n, db in ev if 0 <= t < data["duration"] - 0.2)
 
 
 def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
     events = sound_events(data)
     if not events or config.SFX_DB <= -60:
         return audio
-    whoosh, boom = workdir / "whoosh.wav", workdir / "boom.wav"
-    # filtered noise that swells and fades: a whoosh
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.9:amplitude=0.9:seed=3",
-         "-af", "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.45:curve=exp,afade=t=out:st=0.45:d=0.45,"
-                "aecho=0.6:0.5:40:0.3,volume=0.9", "-ar", "48000", "-ac", "2", str(whoosh)])
-    # a low thump that dies away: a boom
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i",
-         "aevalsrc='0.9*sin(2*PI*(55+70*exp(-12*t))*t)*exp(-4*t)+0.25*(random(0)-0.5)*exp(-14*t)':s=48000:d=1.4",
-         "-af", "lowpass=f=900,volume=1.6", "-ac", "2", str(boom)])
-    inputs = ["-i", str(audio), "-i", str(whoosh), "-i", str(boom)]
-    n_w = sum(1 for _, k in events if k == "whoosh")
-    n_b = len(events) - n_w
-    parts, labels = [], []
-    if n_w:
-        parts.append(f"[1:a]asplit={n_w}" + "".join(f"[w{i}]" for i in range(n_w)) if n_w > 1 else "[1:a]anull[w0]")
-    if n_b:
-        parts.append(f"[2:a]asplit={n_b}" + "".join(f"[b{i}]" for i in range(n_b)) if n_b > 1 else "[2:a]anull[b0]")
-    wi = bi = 0
-    for j, (t, kind) in enumerate(events):
+    files = {}
+    for name in sorted({n for _, n, _ in events}):
+        src, af = SOUNDS[name]
+        files[name] = workdir / f"sfx_{name}.wav"
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i", src, "-af", af, "-ar", "48000", "-ac", "2",
+             str(files[name])])
+    names = list(files)
+    inputs = ["-i", str(audio)]
+    for name in names:
+        inputs += ["-i", str(files[name])]
+    counts = {n: sum(1 for _, x, _ in events if x == n) for n in names}
+    parts = []
+    for i, name in enumerate(names, start=1):
+        outs = "".join(f"[{name}{k}]" for k in range(counts[name]))
+        parts.append(f"[{i}:a]asplit={counts[name]}{outs}" if counts[name] > 1 else f"[{i}:a]anull{outs}")
+    used = {n: 0 for n in names}
+    labels = []
+    for j, (t, name, db) in enumerate(events):
         ms = int(t * 1000)
-        src = f"w{wi}" if kind == "whoosh" else f"b{bi}"
-        if kind == "whoosh":
-            wi += 1
-        else:
-            bi += 1
-        parts.append(f"[{src}]adelay={ms}|{ms}[e{j}]")
+        parts.append(f"[{name}{used[name]}]adelay={ms}|{ms},volume={db}dB[e{j}]")
+        used[name] += 1
         labels.append(f"[e{j}]")
     gain = 10 ** (config.SFX_DB / 20)
     parts.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,volume={gain:.3f}[fx]")
@@ -211,9 +293,25 @@ def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
     return out
 
 
-def build(audio: Path, plan: dict, workdir: Path) -> Path:
-    """audio: the finished soundtrack (voice, already cleaned, with music)."""
-    data = timeline(plan, duration(audio))
+END_CARD = 2.6  # seconds of logo at the end, after the voice
+
+
+def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
+    """Add silence after the voice, for the end card."""
+    run(["ffmpeg", "-y", "-i", str(audio), "-af", f"apad=pad_dur={seconds}", "-ar", "48000",
+         "-ac", "2", str(dest)])
+    return dest
+
+
+def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0) -> Path:
+    """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice."""
+    total = duration(audio)
+    data = timeline(plan, total - end_card)
+    data["duration"] = total
+    if end_card:
+        data["end_card"] = total - end_card
+    if LOGO.exists():
+        data["logo"] = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
     workdir.mkdir(parents=True, exist_ok=True)
     audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir)
