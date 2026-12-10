@@ -1,13 +1,14 @@
 {
   "telegram_offset": 284818090,
-  "next_job_id": 7,
+  "next_job_id": 8,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
     "Density of a Neutron Star",
     "Olympus Mons: The giant volcano on Mars",
     "The Moon is slowly leaving Earth",
-    "Spaghettification in a Black Hole"
+    "Spaghettification in a Black Hole",
+    "Saturn's rings are disappearing"
   ],
   "slots_done": {
     "2026-12-09": [
@@ -17,7 +18,8 @@
     ],
     "2026-12-10": [
       "09:00",
-      "15:00"
+      "15:00",
+      "21:00"
     ]
   },
   "jobs": {
@@ -428,6 +430,41 @@
       "youtube_id": null,
       "voice_file_id": "AwACAgUAAxkBAAM_axqkbHfsu2DU9ycodozHKHfuEMAAAmYkAAKK09lUXVjwbzu2Nrg9BA",
       "thumb_file_id": "BQACAgUAAxkDAANCaxqmmvjZMfwjdHN-6-T8NHIZ824AAnMkAAKK09lUzyXgV2S9Xo89BA"
+    },
+    "7": {
+      "id": "7",
+      "status": "waiting_voice",
+      "created": "2026-12-10T15:02:05+00:00",
+      "script": {
+        "topic": "Saturn's rings are disappearing",
+        "title": "শনি গ্রহের বলয় কি সত্যিই হারিয়ে যাচ্ছে?",
+        "script": "ভেবে দেখুন তো, রাতের আকাশে যদি হঠাৎ শনি গ্রহের সেই সুন্দর বলয়গুলো আর দেখা না যায়? ঠিক এই ঘটনাটিই কিন্তু ঘটতে চলেছে! নাসা নিশ্চিত করেছে যে শনির বলয়গুলো খুব দ্রুত বিলীন হয়ে যাচ্ছে। শনির প্রচণ্ড মাধ্যাকর্ষণ শক্তি আর শক্তিশালী চুম্বকক্ষেত্র এর বরফ ও পাথরের তৈরি বলয়গুলোকে নিজের দিকে টেনে নিচ্ছে। একে বিজ্ঞানীরা বলছেন 'রিং রেইন' বা বলয় বৃষ্টি। প্রতি সেকেন্ডে হাজার হাজার কেজি বরফের টুকরো শনির বায়ুমণ্ডলে ঝরে পড়ছে। বিজ্ঞানীদের ধারণা, আগামী ১০ থেকে ৩০ কোটি বছরের মধ্যে এই সুন্দর বলয়গুলো পুরোপুরি গায়েব হয়ে যাবে। ডাইনোসরদের যুগে হয়তো শনির এই বলয়গুলো ছিলই না, আবার সুদূর ভবিষ্যতে মানুষও আর এটি দেখতে পাবে না। আমরা সত্যিই ভাগ্যবান যে এখন শনির এই রূপ দেখতে পাচ্ছি। আপনি কি কখনো টেলিস্কোপ দিয়ে শনি গ্রহের বলয় দেখেছেন?",
+        "description": "শনির অপরূপ সুন্দর বলয়গুলো চিরকাল থাকবে না। মহাজাগতিক মাধ্যাকর্ষণের টানে এই বলয়গুলো বরফের বৃষ্টি হয়ে শনি গ্রহের বুকে ঝরে পড়ছে। কীভাবে এবং কতদিনের মধ্যে বিলীন হয়ে যাবে শনির এই বলয়, জানুন এই ভিডিওতে।",
+        "tags": [
+          "Saturn rings",
+          "space facts",
+          "astronomy Bangla",
+          "মহাকাশ",
+          "শনি গ্রহ",
+          "NASA",
+          "Saturn ring rain",
+          "space science",
+          "Bangla space video",
+          "মহাজাগতিক তথ্য"
+        ],
+        "image_queries": [
+          "Saturn rings",
+          "Cassini Saturn",
+          "Saturn atmosphere",
+          "Saturn storm",
+          "Saturn planet",
+          "Voyager Saturn"
+        ]
+      },
+      "script_msg_id": 76,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null
     }
   }
 }
