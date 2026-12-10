@@ -1,12 +1,13 @@
 {
-  "telegram_offset": 284818086,
-  "next_job_id": 6,
+  "telegram_offset": 284818089,
+  "next_job_id": 7,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
     "Density of a Neutron Star",
     "Olympus Mons: The giant volcano on Mars",
-    "The Moon is slowly leaving Earth"
+    "The Moon is slowly leaving Earth",
+    "Spaghettification in a Black Hole"
   ],
   "slots_done": {
     "2026-12-09": [
@@ -328,6 +329,41 @@
       "script_msg_id": 31,
       "video_msg_id": 34,
       "video_file_id": "BAACAgUAAxkDAAMiaxp4O98xDlxDh-18M7wDnybus-4AAn4jAAKK09lUWHuOX74WqMs9BA",
+      "youtube_id": null
+    },
+    "6": {
+      "id": "6",
+      "status": "waiting_voice",
+      "created": "2026-12-10T13:02:16+00:00",
+      "script": {
+        "topic": "Spaghettification in a Black Hole",
+        "title": "ব্ল্যাক হোলে পড়ে গেলে আপনার কী হবে? | Spaghettification",
+        "script": "ভাবুন তো, আপনি যদি কোনোদিন একটি ব্ল্যাক হোলে পড়ে যান, তাহলে আপনার সাথে কী ঘটবে? সাধারণ কোনো পতন নয়, ব্ল্যাক হোল আপনাকে যেন এক নুডলসের মতো লম্বা বানিয়ে ফেলবে! বিজ্ঞানের ভাষায় এই অদ্ভুত প্রক্রিয়াটিকে বলা হয় 'স্প্যাগেটিফিকেশন'। ব্ল্যাক হোলের মহাকর্ষ বল এতই শক্তিশালী যে, আপনি যদি পায়ের দিক দিয়ে পড়তে থাকেন, তবে আপনার মাথায় যে বল কাজ করবে, পায়ের কাছে সেই টান থাকবে বহুগুণ বেশি। মাত্র কয়েক সেকেন্ডের ভগ্নাংশের মধ্যে এই পার্থক্যের কারণে আপনার শরীর ওপর-নিচে টেনে লম্বা এবং পাশে চ্যাপ্টা হয়ে যাবে। এমনকি ব্ল্যাক হোলের প্রধান সীমানা বা ইভেন্ট হরাইজনে পৌঁছানোর আগেই পরমাণুগুলো আলাদা হয়ে ছিঁড়ে যাবে। ব্ল্যাক হোল সম্পর্কে কোন তথ্যটি আপনার সবচেয়ে রহস্যময় লাগে? কমেন্টে লিখুন!",
+        "description": "ব্ল্যাক হোলের প্রচণ্ড মহাকর্ষ বলের কারণে স্প্যাগেটিফিকেশন কীভাবে ঘটে তা জানুন। মহাকাশের এই তীব্র মহাকর্ষীয় টানের ফলে মানবদেহের কী পরিবর্তন হতে পারে? মহাবিশ্বের সবচেয়ে ভয়ংকর এবং আশ্চর্যজনক ঘটনাগুলোর একটি নিয়ে এই ভিডিও।",
+        "tags": [
+          "ব্ল্যাক হোল",
+          "Black Hole",
+          "Spaghettification",
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "Space Bangla",
+          "Astronomy Bangla",
+          "Event Horizon",
+          "মহাকর্ষ বল",
+          "Space Science"
+        ],
+        "image_queries": [
+          "black hole",
+          "galaxy cluster",
+          "gravity probe",
+          "event horizon",
+          "star orbit",
+          "supermassive black hole"
+        ]
+      },
+      "script_msg_id": 62,
+      "video_msg_id": null,
+      "video_file_id": null,
       "youtube_id": null
     }
   }
