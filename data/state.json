@@ -1,16 +1,20 @@
 {
   "telegram_offset": 284818068,
-  "next_job_id": 4,
+  "next_job_id": 5,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
-    "Density of a Neutron Star"
+    "Density of a Neutron Star",
+    "Olympus Mons: The giant volcano on Mars"
   ],
   "slots_done": {
     "2026-12-09": [
       "09:00",
       "15:00",
       "21:00"
+    ],
+    "2026-12-10": [
+      "09:00"
     ]
   },
   "jobs": {
@@ -114,6 +118,40 @@
         ]
       },
       "script_msg_id": 19,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null
+    },
+    "4": {
+      "id": "4",
+      "status": "waiting_voice",
+      "created": "2026-12-10T04:12:39+00:00",
+      "script": {
+        "topic": "Olympus Mons: The giant volcano on Mars",
+        "title": "সৌরজগতের সবচেয়ে বড় পর্বত! মাউন্ট এভারেস্টের তিন গুণ?",
+        "script": "আপনি কি জানেন, আমাদের সৌরজগতের সবচেয়ে বড় আগ্নেয়গিরি মাউন্ট এভারেস্টের চেয়েও প্রায় তিন গুণ উঁচু? এর নাম অলিম্পাস মনস, যা মঙ্গল গ্রহে অবস্থিত। এই দানবীয় পর্বতের উচ্চতা প্রায় ২২ কিলোমিটার! আর এর আয়তন এতই বিশাল যে, পুরো ফ্রান্স দেশকে এটি অনায়াসে ঢেকে ফেলতে পারবে। কিন্তু এটি এত বড় হলো কীভাবে? পৃথিবীর মতো মঙ্গল গ্রহে টেকটনিক প্লেট নড়াচড়া করে না। ফলে কোটি কোটি বছর ধরে একই জায়গায় অগ্ন্যুৎপাত ঘটে লাভা জমে এই দৈত্যাকার পাহাড় তৈরি হয়েছে। মজার বিষয় হলো, আপনি এর চূড়ায় দাঁড়ালে বুঝতেই পারবেন না যে পাহাড়ে আছেন, কারণ এর ঢাল মঙ্গলের দিগন্ত ছাড়িয়ে গেছে! ভবিষ্যতে মানুষের পক্ষে কি এই পাহাড় জয় করা সম্ভব? আপনার মতামত কমেন্টে জানান!",
+        "description": "মঙ্গল গ্রহের অলিম্পাস মনস সৌরজগতের সবচেয়ে বড় আগ্নেয়গিরি। এটি কীভাবে মাউন্ট এভারেস্টের চেয়ে তিন গুণ উঁচু হলো, জানুন এই সংক্ষিপ্ত ভিডিওতে।",
+        "tags": [
+          "Olympus Mons",
+          "Mars",
+          "Solar System",
+          "Space facts Bangla",
+          "মঙ্গল গ্রহ",
+          "মহাকাশ বিজ্ঞান",
+          "অলিম্পাস মনস",
+          "Astronomy Bangla",
+          "Science Shorts"
+        ],
+        "image_queries": [
+          "Mars",
+          "Olympus Mons",
+          "Mars volcano",
+          "Mars global view",
+          "Mars horizon",
+          "Curiosity rover"
+        ]
+      },
+      "script_msg_id": 20,
       "video_msg_id": null,
       "video_file_id": null,
       "youtube_id": null
