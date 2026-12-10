@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818083,
+  "telegram_offset": 284818084,
   "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -257,5 +257,9 @@
       "video_file_id": "BAACAgUAAxkDAAMiaxp4O98xDlxDh-18M7wDnybus-4AAn4jAAKK09lUWHuOX74WqMs9BA",
       "youtube_id": null
     }
+  },
+  "pending_voice": {
+    "file_id": "AwACAgUAAxkBAAMyaxqanPPVbZexRd2CNHK58PDTeJoAAiUkAAKK09lUEHMkJZCd1oI9BA",
+    "msg_id": 52
   }
 }
