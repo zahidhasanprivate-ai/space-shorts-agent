@@ -85,6 +85,19 @@ def send_document(path: Path, caption: str = "") -> dict:
         )
 
 
+def send_audio(path: Path, title: str, caption: str = "", reply_to: int | None = None) -> dict:
+    with open(path, "rb") as f:
+        return _call(
+            "sendAudio",
+            http_timeout=300,
+            files={"audio": (path.name, f, "audio/mp4")},
+            chat_id=config.TELEGRAM_CHAT_ID,
+            title=title,
+            caption=caption[:1024],
+            reply_to_message_id=reply_to,
+        )
+
+
 def answer_callback(callback_id: str, text: str = "") -> None:
     try:
         _call("answerCallbackQuery", callback_query_id=callback_id, text=text)

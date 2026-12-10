@@ -80,6 +80,23 @@ def sample(job_id: str | None) -> None:
                                "এটা শুধু দেখার জন্য, আপলোডের জন্য না।")
 
 
+def voice_check() -> None:
+    """Run the voice clean-up on a made-up noisy recording, to check every filter works here."""
+    from . import voice
+
+    workdir = config.WORK_DIR / "voicecheck"
+    shutil.rmtree(workdir, ignore_errors=True)
+    workdir.mkdir(parents=True)
+    raw = workdir / "raw.wav"
+    # "speech": a wobbling tone in bursts with gaps, plus fan-like noise
+    video.run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+               "aevalsrc='0.5*sin(2*PI*(180+40*sin(2*PI*3*t))*t)*gt(sin(2*PI*0.35*t),-0.2)':s=48000:d=12",
+               "-f", "lavfi", "-i", "anoisesrc=color=pink:amplitude=0.05:d=12",
+               "-filter_complex", "[0][1]amix=inputs=2:normalize=0", str(raw)])
+    out = voice.enhance(raw, workdir / "clean.wav")
+    print(f"voice-check ok: {out} ({video.duration(out):.1f} s), RNNoise model: {voice.RNNOISE_FILE.exists()}")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -94,6 +111,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "voice-check":
+        voice_check()
     elif cmd == "test-video":
         test_video()
     else:

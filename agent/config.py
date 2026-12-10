@@ -52,6 +52,9 @@ CHANNEL_NAME = env("CHANNEL_NAME", "")
 # --- Background music (made by the agent itself) ---
 MUSIC = env("MUSIC", "on").lower() not in ("off", "no", "false", "0")
 MUSIC_DB = float(env("MUSIC_DB", "-6") or -6)  # louder: -3, quieter: -10
+VOICE_ROOM = env("VOICE_ROOM", "on").lower() not in ("off", "no", "false", "0")
+# send the raw and the cleaned voice with each video, to compare
+VOICE_COMPARE = env("VOICE_COMPARE", "on").lower() not in ("off", "no", "false", "0")
 SFX_DB = float(env("SFX_DB", "-5") or -5)  # whoosh/boom loudness; -60 turns them off
 
 

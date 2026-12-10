@@ -130,6 +130,8 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 | `STYLE` | ভিডিওর ধরন: `animated` (আঁকা animation, বড় সংখ্যা, শব্দ ধরে সাবটাইটেল) বা `slideshow` (NASA-র ছবি) | `animated` |
 | `CHANNEL_NAME` | কোণের লোগোর পাশে চ্যানেলের নাম | (খালি) |
 | `SFX_DB` | sound effect-এর জোর: জোরে `-2`, আস্তে `-12`, বন্ধ `-60` | `-5` |
+| `VOICE_ROOM` | voice-এ খুব হালকা প্রতিধ্বনি; বন্ধ করতে `off` | `on` |
+| `VOICE_COMPARE` | প্রতিটা ভিডিওর সাথে voice-এর আগে/পরে অডিও পাঠানো; বন্ধ করতে `off` | `on` |
 
 ---
 

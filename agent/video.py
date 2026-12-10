@@ -70,18 +70,10 @@ def speech_bounds(src: Path, pad: float = 0.15) -> tuple:
 
 
 def clean_voice(src: Path, dest: Path) -> Path:
-    """Trim silence at both ends, cut rumble and hiss, and even out the loudness."""
-    begin, finish = speech_bounds(src)
-    af = ",".join([
-        f"atrim=start={begin:.3f}:end={finish:.3f}",
-        "asetpts=PTS-STARTPTS",
-        "highpass=f=80",
-        "afftdn=nf=-25",
-        "loudnorm=I=-14:TP=-1.5:LRA=11",
-    ])
-    run(["ffmpeg", "-y", "-i", str(src), "-af", af, "-ar", "48000", "-ac", "2", str(dest)],
-        timeout=180)
-    return dest
+    """Trim, de-noise, polish and level the voice (see agent/voice.py)."""
+    from .voice import enhance
+
+    return enhance(src, dest)
 
 
 # ---------- images ----------

@@ -12,6 +12,7 @@ on:
         options:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
+          - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles
           - subtitle-check # render Bangla text a few ways and save the pictures
@@ -46,6 +47,8 @@ jobs:
       STYLE: ${{ vars.STYLE }}
       CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
       SFX_DB: ${{ vars.SFX_DB }}
+      VOICE_ROOM: ${{ vars.VOICE_ROOM }}
+      VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
       ACTION: ${{ inputs.action || 'run' }}
       JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens

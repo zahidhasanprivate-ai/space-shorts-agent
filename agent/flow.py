@@ -144,6 +144,7 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     workdir = config.WORK_DIR / f"job{job['id']}"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir(parents=True)
+    job["voice_file_id"] = voice_file_id
     voice_file = tg.download_file(voice_file_id, workdir / "voice_in.ogg")
     script = job["script"]
     if config.STYLE == "slideshow":
@@ -162,6 +163,22 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
+    if config.VOICE_COMPARE:
+        send_voice_comparison(workdir, sent["message_id"])
+
+
+def send_voice_comparison(workdir, reply_to: int) -> None:
+    """The raw recording and the cleaned voice, to hear the difference."""
+    try:
+        from . import voice
+
+        before = voice.for_telegram(workdir / "voice_in.ogg", workdir / "before.m4a")
+        after = voice.for_telegram(workdir / "voice.wav", workdir / "after.m4a")
+        tg.send_audio(before, "আগে (আপনার রেকর্ড)", reply_to=reply_to)
+        tg.send_audio(after, "পরে (পরিষ্কার করা)",
+                      caption="🎧 আপনার voice আগে আর পরে। শুনে মিলিয়ে দেখুন।", reply_to=reply_to)
+    except Exception as e:  # only a sample; never block the video for it
+        print(f"Could not send the voice comparison: {e}", flush=True)
 
 
 def scenes_for(script: dict) -> list:
