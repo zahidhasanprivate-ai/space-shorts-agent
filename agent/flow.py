@@ -169,11 +169,18 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
         out = video.build(voice_file, images, script["script"], script["title"], workdir)
     else:
         out = build_animated(script, voice_file, workdir)
+    if config.youtube_enabled():
+        caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?"
+        approve = "✅ আপলোড"
+    else:
+        caption = (f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n"
+                   "নিচে থাম্বনেইল আর টাইটেল-বর্ণনা আছে। YouTube-এ আপলোড করে ✅ চাপুন।")
+        approve = "✅ আপলোড করেছি"
     sent = tg.send_video(
         out,
-        caption=f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?",
+        caption=caption,
         markup=tg.buttons(
-            [("✅ আপলোড", f"approve:{job['id']}")],
+            [(approve, f"approve:{job['id']}")],
             [("🎙️ আবার রেকর্ড করব", f"rerecord:{job['id']}"), ("❌ বাতিল", f"reject:{job['id']}")],
         ),
     )
@@ -181,12 +188,27 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
     send_thumbnail(job, workdir / "thumbnail.jpg")
+    if not config.youtube_enabled():
+        send_upload_text(job)
     if config.VOICE_COMPARE:
         send_voice_comparison(workdir, sent["message_id"])
 
 
 THUMB_CAPTION = ("🖼️ ভিডিও #{id}-এর থাম্বনেইল।\n"
                  "YouTube অ্যাপে Short আপলোডের সময় ✏️ (edit) → Thumbnail → ফোন থেকে এই ছবিটা দিন।")
+
+
+def send_upload_text(job: dict) -> None:
+    """Title and description, each in a box that copies itself when tapped."""
+    from html import escape
+
+    script = job["script"]
+    tg.send_message(
+        f"📋 ভিডিও #{job['id']}: ট্যাপ করলেই কপি হবে\n\n"
+        f"<b>টাইটেল:</b>\n<code>{escape(script['title'])}</code>\n\n"
+        f"<b>বর্ণনা:</b>\n<code>{escape(_description(script))}</code>",
+        html=True,
+    )
 
 
 def send_thumbnail(job: dict, path) -> None:
@@ -287,19 +309,17 @@ def _description(script: dict) -> str:
 
 def publish(job: dict) -> None:
     script = job["script"]
+    if not config.youtube_enabled():
+        # you uploaded it yourself; video, thumbnail and text were sent with the video
+        job["status"] = st.SENT_FOR_MANUAL_UPLOAD
+        tg.send_message(f"👍 ভিডিও #{job['id']} আপলোড হয়েছে বলে লিখে রাখলাম।")
+        return
+
     workdir = config.WORK_DIR / f"job{job['id']}"
     workdir.mkdir(parents=True, exist_ok=True)
     path = tg.download_file(job["video_file_id"], workdir / "upload.mp4")
     title = script["title"]
     description = _description(script)
-
-    if not config.youtube_enabled():
-        tg.send_document(path, caption=f"📤 ভিডিও #{job['id']}: নিজে আপলোড করার ফাইল")
-        if job.get("thumb_file_id"):
-            tg.resend_document(job["thumb_file_id"], caption=f"🖼️ ভিডিও #{job['id']}-এর থাম্বনেইল")
-        tg.send_message(f"টাইটেল:\n{title}\n\nবর্ণনা:\n{description}")
-        job["status"] = st.SENT_FOR_MANUAL_UPLOAD
-        return
 
     tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
     video_id = youtube_upload(path, title, description, script["tags"])

@@ -121,6 +121,18 @@ def make_thumbnail(job_id: str | None) -> None:
     st.save(state)
 
 
+def details(job_id: str | None) -> None:
+    """Send a video's thumbnail and copyable title/description again."""
+    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+    jobs = st.load()["jobs"]
+    if not job_id:
+        job_id = str([j for j in jobs.values() if j.get("video_file_id")][-1]["id"])
+    job = jobs[job_id]
+    if job.get("thumb_file_id"):
+        tg.resend_document(job["thumb_file_id"], caption=f"🖼️ ভিডিও #{job_id}-এর থাম্বনেইল")
+    flow.send_upload_text(job)
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -135,6 +147,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "details":
+        details(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "thumbnail":
         make_thumbnail(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "voice-check":

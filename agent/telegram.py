@@ -48,7 +48,7 @@ def get_updates(offset: int) -> list:
     )
 
 
-def send_message(text: str, markup=None, reply_to: int | None = None) -> dict:
+def send_message(text: str, markup=None, reply_to: int | None = None, html: bool = False) -> dict:
     return _call(
         "sendMessage",
         chat_id=config.TELEGRAM_CHAT_ID,
@@ -56,6 +56,7 @@ def send_message(text: str, markup=None, reply_to: int | None = None) -> dict:
         reply_markup=markup,
         reply_to_message_id=reply_to,
         allow_sending_without_reply=True,
+        parse_mode="HTML" if html else None,
     )
 
 

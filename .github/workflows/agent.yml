@@ -12,6 +12,7 @@ on:
         options:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
+          - details # send a video's thumbnail and title/description again (job_id below)
           - thumbnail # make the thumbnail of an earlier video (job_id below)
           - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
