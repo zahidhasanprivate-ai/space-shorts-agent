@@ -14,6 +14,7 @@ on:
           - new # send a new script right now
           - details # send a video's thumbnail and title/description again (job_id below)
           - thumbnail # make the thumbnail of an earlier video (job_id below)
+          - align-check # show how the subtitles line up with a recorded voice (job_id below)
           - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles

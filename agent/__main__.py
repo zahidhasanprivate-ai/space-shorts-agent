@@ -141,6 +141,22 @@ def details(job_id: str | None) -> None:
     flow.send_upload_text(job)
 
 
+def align_check(job_id: str | None) -> None:
+    """Show what Whisper hears in a job's voice and how well it matches the script."""
+    from . import align, voice
+
+    jobs = st.load()["jobs"]
+    job = jobs[job_id or str([j for j in jobs.values() if j.get("voice_file_id")][-1]["id"])]
+    workdir = config.WORK_DIR / "aligncheck"
+    shutil.rmtree(workdir, ignore_errors=True)
+    workdir.mkdir(parents=True)
+    raw = tg.download_file(job["voice_file_id"], workdir / "voice_in.ogg")
+    clean = voice.enhance(raw, workdir / "voice.wav")
+    words = align.word_times(clean, job["script"]["script"], video.duration(clean))
+    for w in (words or [])[:40]:
+        print(f"  {w['s']:6.2f} {w['e']:6.2f}  {w['w']}")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -155,6 +171,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "align-check":
+        align_check(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "details":
         details(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "thumbnail":
