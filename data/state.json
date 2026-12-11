@@ -330,12 +330,120 @@
           "Earth rotation",
           "night sky stars",
           "Moon surface"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভাবুন তো, আমাদের কাছের চাঁদটি যদি আস্তে আস্তে চিরতরে দূরে হারিয়ে যায়?",
+            "text": "চাঁদ হারিয়ে গেলে কী হবে?",
+            "body": "moon"
+          },
+          {
+            "type": "distance",
+            "say": "সত্যি বলতে, প্রতি বছর চাঁদ আমাদের পৃথিবী থেকে প্রায় ৩.৮ সেন্টিমিটার দূরে সরে যাচ্ছে!",
+            "heading": "প্রতি বছর দূরত্ব বৃদ্ধি",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "পৃথিবী",
+            "to_label": "চাঁদ",
+            "value": "৩.৮ সেমি"
+          },
+          {
+            "type": "timeline",
+            "say": "শুনতে কম মনে হলেও, কোটি কোটি বছরে এই দূরত্ব অনেক বড় প্রভাব ফেলছে।",
+            "heading": "সময়ের সাথে মহাজাগতিক পরিবর্তন",
+            "items": [
+              {
+                "when": "প্রতি বছর",
+                "text": "৩.৮ সেমি সরে যায়"
+              },
+              {
+                "when": "কোটি কোটি বছর",
+                "text": "বিশাল প্রভাব সৃষ্টি"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "চাঁদ যখন পৃথিবীর খুব কাছাকাছি ছিল,",
+            "query": "Moon",
+            "heading": "অতীতে পৃথিবীর কাছের চাঁদ",
+            "label": "নিকটবর্তী চাঁদ",
+            "body": "moon"
+          },
+          {
+            "type": "number",
+            "say": "তখন সমুদ্রের জোয়ার-ভাটা হতো প্রকাণ্ড আর দিন হতো মাত্র পাঁচ ঘণ্টার!",
+            "heading": "অতীতের একদিনের দৈর্ঘ্য",
+            "value": 5.0,
+            "unit": "ঘণ্টা",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "চাঁদ দূরে সরে যাওয়ার কারণে পৃথিবীর ঘূর্ণন ধীর হয়ে আমাদের দিন এখন ২৪ ঘণ্টার হয়েছে।",
+            "heading": "দিনের দৈর্ঘ্য বৃদ্ধির কারণ",
+            "steps": [
+              {
+                "text": "চাঁদ দূরে সরে যাওয়া",
+                "body": "moon"
+              },
+              {
+                "text": "পৃথিবীর ঘূর্ণন ধীর হওয়া",
+                "body": "earth"
+              },
+              {
+                "text": "২৪ ঘণ্টার দিন তৈরি",
+                "body": "earth"
+              }
+            ]
+          },
+          {
+            "type": "orbit",
+            "say": "কিন্তু চাঁদ যদি শেষ পর্যন্ত অনেক দূরে চলে যায়,",
+            "heading": "চাঁদের কক্ষপথ বিস্তার",
+            "center": "earth",
+            "orbiter": "moon",
+            "label": "দূরে যাওয়া চাঁদ"
+          },
+          {
+            "type": "diagram",
+            "say": "তবে পৃথিবীর অক্ষ টলে যাবে এবং আবহাওয়া মারাত্মক ভারসাম্যহীন হয়ে পড়বে।",
+            "heading": "ভারসাম্যহীন পৃথিবী",
+            "body": "earth",
+            "labels": [
+              "অক্ষ হেলে পড়া",
+              "চরম আবহাওয়া"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "রাতের আকাশও হয়ে যাবে একেবারেই অন্ধকার।",
+            "query": "Earth from space",
+            "heading": "অন্ধকার রাতের আকাশ",
+            "label": "চাঁদহীন রাত্রি",
+            "body": "earth"
+          },
+          {
+            "type": "outro",
+            "say": "আপনি কি চান চাঁদ সবসময় আমাদের সাথেই থাকুক?",
+            "text": "চাঁদ কি দূরে যাওয়া উচিত?",
+            "sub": "কমেন্টে জানান",
+            "body": "moon"
+          }
+        ],
+        "thumbnail": {
+          "text": "চাঁদ হারিয়ে গেলে কী হবে?",
+          "badge": "৩.৮ সেমি/বছর",
+          "body": "moon"
+        }
       },
       "script_msg_id": 31,
-      "video_msg_id": 34,
-      "video_file_id": "BAACAgUAAxkDAAMiaxp4O98xDlxDh-18M7wDnybus-4AAn4jAAKK09lUWHuOX74WqMs9BA",
-      "youtube_id": null
+      "video_msg_id": 103,
+      "video_file_id": "BAACAgUAAxkDAANnaxuYpd5iarf6Av_1wb138_xM0YwAArQhAAKK0-FUrscoT9wIGqI9BA",
+      "youtube_id": null,
+      "voice_file_id": "AwACAgUAAxkBAAMgaxp2dSvv7g_B1_gqbvEYoYVqjjkAAnEjAAKK09lUmELxgZ_Aqb89BA",
+      "thumb_file_id": "BQACAgUAAxkDAANoaxuYpkBAYtkmvPIBsNG6-_lQM14AArUhAAKK0-FUK69HsIF893k9BA"
     },
     "6": {
       "id": "6",
