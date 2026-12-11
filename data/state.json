@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818092,
-  "next_job_id": 8,
+  "next_job_id": 9,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -8,7 +8,8 @@
     "Olympus Mons: The giant volcano on Mars",
     "The Moon is slowly leaving Earth",
     "Spaghettification in a Black Hole",
-    "Saturn's rings are disappearing"
+    "Saturn's rings are disappearing",
+    "Why Venus is hotter than Mercury"
   ],
   "slots_done": {
     "2026-12-09": [
@@ -20,6 +21,9 @@
       "09:00",
       "15:00",
       "21:00"
+    ],
+    "2026-12-11": [
+      "09:00"
     ]
   },
   "jobs": {
@@ -538,6 +542,41 @@
       "youtube_id": null,
       "voice_file_id": "AwACAgUAAxkBAANNaxriEr-G7fvBIkDb6eUwcy6ZkqcAAhclAAKK09lUZuMgjbWv5CI9BA",
       "thumb_file_id": "BQACAgUAAxkDAANQaxrnRyafBE5ci8HyJ2bf9eACw7oAAh0lAAKK09lUEuoyDaJjvxc9BA"
+    },
+    "8": {
+      "id": "8",
+      "status": "waiting_voice",
+      "created": "2026-12-11T03:03:04+00:00",
+      "script": {
+        "topic": "Why Venus is hotter than Mercury",
+        "title": "সূর্যের কাছে না হয়েও শুক্র গ্রহ কেন সবচেয়ে উত্তপ্ত?",
+        "script": "আপনি কি জানেন, আমাদের সৌরজগতের সবচেয়ে উত্তপ্ত গ্রহ কিন্তু সূর্যের সবচেয়ে কাছের গ্রহ বুধ নয়? বুধ সূর্যের সবচেয়ে কাছে থাকা সত্ত্বেও, সৌরজগতের সবচেয়ে উত্তপ্ত গ্রহ হলো শুক্র! এর পৃষ্ঠের তাপমাত্রা প্রায় ৪৬৫ ডিগ্রি সেলসিয়াস, যা অনায়াসেই সিসা গলিয়ে দিতে পারে। কিন্তু সূর্যের থেকে দূরে হয়েও শুক্র কেন এত গরম? বিজ্ঞানীদের ধারণা, কোটি কোটি বছর আগে শুক্র গ্রহেও হয়তো তরল পানির সাগর ছিল। কিন্তু সময়ের সাথে সাথে এর বায়ুমণ্ডলে কার্বন ডাই-অক্সাইড জমা হতে থাকে। বর্তমানে শুক্রের বায়ুমণ্ডলের শতকরা ৯৬ ভাগের বেশিই কার্বন ডাই-অক্সাইড, আর এর ওপর রয়েছে সালফিউরিক অ্যাসিডের ঘন মেঘ। এই বিষাক্ত মেঘ সূর্যের তাপকে আটকে ফেলে, যাকে বলা হয় চরম গ্রিনহাউস এফেক্ট। ফলে পুরো গ্রহটি একটি জ্বলন্ত চুল্লিতে পরিণত হয়েছে। আমাদের সুন্দর পৃথিবীও কি অতিরিক্ত দূষণের কারণে কখনো শুক্রের মতো হয়ে যেতে পারে? আপনার মতামত কমেন্টে জানান!",
+        "description": "সৌরজগতের সবচেয়ে উত্তপ্ত গ্রহ বুধ নয়, বরং শুক্র গ্রহ। চরম গ্রিনহাউস এফেক্টের কারণে কীভাবে শুক্র গ্রহ এক ফুটন্ত নরকে পরিণত হলো, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "Venus",
+          "শুক্র গ্রহ",
+          "Solar System",
+          "Space Bangla",
+          "মহাকাশ বিজ্ঞান",
+          "Greenhouse Effect",
+          "Astronomy Bangla",
+          "মহাবিশ্ব",
+          "Venus Temperature",
+          "বিজ্ঞান তথ্য"
+        ],
+        "image_queries": [
+          "Mercury planet",
+          "Venus planet",
+          "Venus surface",
+          "Venus atmosphere",
+          "Magellan spacecraft",
+          "Earth atmosphere"
+        ]
+      },
+      "script_msg_id": 84,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null
     }
   }
 }
