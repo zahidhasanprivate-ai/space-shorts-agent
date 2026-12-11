@@ -205,6 +205,27 @@ def rebuild(job_id: str) -> None:
     st.save(state)
 
 
+def inspect(span: str) -> None:
+    """What the chat messages first-last are (forwarded to look at, then the copies deleted)."""
+    first, last = (int(x) for x in span.split("-"))
+    for mid in range(first, last + 1):
+        try:
+            msg = tg._call("forwardMessage", chat_id=config.TELEGRAM_CHAT_ID,
+                           from_chat_id=config.TELEGRAM_CHAT_ID, message_id=mid, disable_notification=True)
+        except Exception as e:
+            print(f"  {mid}: -- ({str(e)[:60]})")
+            continue
+        try:
+            tg._call("deleteMessage", chat_id=config.TELEGRAM_CHAT_ID, message_id=msg["message_id"])
+        except Exception:
+            pass
+        origin = msg.get("forward_origin", {})
+        who = "bot" if (origin.get("sender_user") or {}).get("is_bot") else "you"
+        media = msg.get("voice") or msg.get("audio")
+        what = (f"VOICE {media.get('duration')} s" if media else (msg.get("text") or msg.get("caption") or "?")[:70])
+        print(f"  {mid}: {who}: {what}".replace("\n", " "), flush=True)
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -219,6 +240,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "inspect":
+        inspect(os.environ["JOB_ID"].strip())
     elif cmd == "rebuild":
         rebuild(sys.argv[2] if len(sys.argv) > 2 else os.environ["JOB_ID"].strip())
     elif cmd == "align-check":
