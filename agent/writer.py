@@ -133,12 +133,14 @@ BODIES = (
     "sun red_star blue_star white_dwarf neutron_star black_hole galaxy nebula universe rocket"
 ).split()
 SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
-               "zoom", "list", "outro")
+               "zoom", "list", "footage", "diagram", "steps", "timeline", "outro")
 
 STORYBOARD_PROMPT = """You are the motion designer of a Bangla YouTube Shorts channel about space.
 Each video is an animated explainer: a dark starry background, one simple animated picture at a
 time, big glowing numbers and short Bangla labels. The narration is fixed (below). Split it, in
-order and word for word, into 5-9 scenes, and choose what is shown during each.
+order and word for word, into 9-13 short scenes (one idea each, about 3-6 seconds of speech),
+and choose what is shown during each. Viewers should always see something that explains what they
+hear: prefer diagrams, steps, comparisons and numbers over plain pictures.
 
 Title: {title}
 Narration:
@@ -146,6 +148,16 @@ Narration:
 
 Scene types (use the fields listed; all text in Bangla, short: headings at most 6 words,
 labels/pills at most 5 words):
+- "footage": a real NASA video clip (animation or visualization) shown in a frame. fields:
+  query (1-3 plain English words for NASA's video archive, naming a real object or event, e.g.
+  "black hole", "supernova", "Mars", "solar flare", "Saturn rings", "rocket launch", "galaxy
+  collision"), heading, label (optional), body (a fallback picture if no clip is found).
+- "diagram": one object with 2-3 labelled callouts pointing at it (parts, features, layers).
+  fields: heading, body, labels: ["...", "..."] (each at most 4 words).
+- "steps": a cause-and-effect chain of 2-3 steps with arrows. fields: heading,
+  steps: [{{"text": "at most 7 words", "body": "..."}}].
+- "timeline": 2-4 moments in time on a line. fields: heading, items: [{{"when": "e.g. ৪৫০ কোটি বছর আগে",
+  "text": "at most 6 words"}}].
 - "hook": first scene. fields: text (the hook, at most 8 words), body.
 - "body": one object, big. fields: body, heading, highlight (optional, a key word in yellow),
   and either measure (e.g. "১২,৭৪২ কিমি", shown with a yellow line across the object) or label.
@@ -170,9 +182,10 @@ labels/pills at most 5 words):
   "কমেন্টে জানান"), body.
 
 "body", "from", "to", "small", "big" must be one of: {bodies}.
-Use numbers only from the narration; never invent facts. Vary the scene types: no type more than
-twice, and never the same type twice in a row; use numbers, distances, comparisons, orbits,
-explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
+Use numbers only from the narration; never invent facts. Use 2-4 "footage" scenes spread through
+the video (not first or last). Vary the scene types: no type more than three times (footage) or
+twice (others), and never the same type twice in a row; use numbers, distances, comparisons,
+diagrams, steps, timelines, orbits, explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
 text fields.
 
 Also design the video's thumbnail (a vertical poster that makes people tap): "text" is 2-5
@@ -207,7 +220,7 @@ def _validate_scenes(data: dict) -> dict:
     if not isinstance(scenes, list) or len(scenes) < 3:
         raise WriterError("storyboard has too few scenes")
     clean = []
-    for s in scenes[:12]:
+    for s in scenes[:15]:
         if not isinstance(s, dict) or not str(s.get("say", "")).strip():
             continue
         s = {k: v for k, v in s.items() if v not in (None, "")}
@@ -243,6 +256,31 @@ def _validate_scenes(data: dict) -> dict:
                 s["type"] = "body"
                 s.setdefault("body", items[0]["body"] if items else "galaxy")
             s["items"] = items[:4]
+        if s["type"] == "footage":
+            s["query"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("query", ""))).strip()[:40]
+            s.setdefault("body", "galaxy")
+            if not s["query"]:
+                s["type"] = "body"
+        if s["type"] == "diagram":
+            s["labels"] = [str(x).strip() for x in s.get("labels") or [] if str(x).strip()][:3]
+            s.setdefault("body", "earth")
+            if not s["labels"]:
+                s["type"] = "body"
+        if s["type"] == "steps":
+            steps = [x for x in s.get("steps") or [] if isinstance(x, dict) and str(x.get("text", "")).strip()]
+            for x in steps:
+                if x.get("body") not in BODIES:
+                    x["body"] = "galaxy"
+            s["steps"] = steps[:3]
+            if len(steps) < 2:
+                s["type"] = "body"
+                s.setdefault("body", "galaxy")
+        if s["type"] == "timeline":
+            items = [x for x in s.get("items") or [] if isinstance(x, dict) and (x.get("when") or x.get("text"))]
+            s["items"] = items[:4]
+            if len(items) < 2:
+                s["type"] = "body"
+                s.setdefault("body", "galaxy")
         if s["type"] == "list":
             s["items"] = [str(i) for i in s.get("items") or [] if str(i).strip()][:3]
             if not s["items"]:

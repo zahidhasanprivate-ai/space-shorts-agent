@@ -258,7 +258,7 @@ def build_animated(script: dict, voice_file, workdir):
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes,
             "thumbnail": writer.thumbnail_from(script, scenes)}
-    return animate.build(audio, plan, workdir, end_card=animate.END_CARD)
+    return animate.build(audio, plan, workdir, end_card=animate.END_CARD, voice=workdir / "voice.wav")
 
 
 def on_button(state: dict, cb: dict) -> None:
@@ -303,6 +303,8 @@ def _description(script: dict) -> str:
     lines = [script["description"], ""]
     if config.STYLE == "slideshow":
         lines += ["ছবি: NASA (images.nasa.gov)", ""]
+    elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
+        lines += ["ফুটেজ: NASA (svs.gsfc.nasa.gov, images.nasa.gov)", ""]
     lines.append("#Shorts " + tags)
     return "\n".join(lines)
 

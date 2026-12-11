@@ -51,6 +51,7 @@ jobs:
       SFX_DB: ${{ vars.SFX_DB }}
       VOICE_ROOM: ${{ vars.VOICE_ROOM }}
       VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
+      WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
       ACTION: ${{ inputs.action || 'run' }}
       JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens
@@ -77,9 +78,18 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           fc-list | grep -i bengali | head -3
 
-      - name: Install the browser that draws the animations
+      - name: Install the browser that draws the animations, and Whisper
         if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
-        run: python -m playwright install --with-deps chromium > /dev/null
+        run: |
+          python -m playwright install --with-deps chromium > /dev/null
+          pip install -q faster-whisper
+
+      - name: Keep the Whisper model between runs
+        if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ vars.WHISPER_MODEL || 'small' }}
 
       - name: Run the agent
         timeout-minutes: 20

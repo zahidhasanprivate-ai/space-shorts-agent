@@ -66,18 +66,26 @@ def sample(job_id: str | None) -> None:
     workdir = config.WORK_DIR / "sample"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir(parents=True)
-    old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
-    audio = workdir / "sound.wav"
-    video.run(["ffmpeg", "-y", "-i", str(old), "-vn", "-ar", "48000", "-ac", "2", str(audio)])
-    audio = animate.pad(audio, workdir / "sound_padded.wav")
     script = dict(job["script"])
     script.pop("scenes", None)
-    plan = {"script": script["script"], "scenes": flow.scenes_for(script)}
-    print("Scenes:", *[f"  {s['type']}: {s.get('heading') or s.get('text') or ''}" for s in plan["scenes"]],
-          sep="\n", flush=True)
-    out = animate.build(audio, plan, workdir, end_card=animate.END_CARD)
-    tg.send_video(out, caption=f"🧪 নমুনা: ভিডিও #{job_id} নতুন animated ধরনে।\n"
+    script.pop("thumbnail", None)
+    if job.get("voice_file_id"):  # the original recording: run the whole pipeline on it
+        voice_file = tg.download_file(job["voice_file_id"], workdir / "voice_in.ogg")
+        out = flow.build_animated(script, voice_file, workdir)
+    else:  # only the finished video is left: reuse its sound
+        old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
+        audio = workdir / "sound.wav"
+        video.run(["ffmpeg", "-y", "-i", str(old), "-vn", "-ar", "48000", "-ac", "2", str(audio)])
+        audio = animate.pad(audio, workdir / "sound_padded.wav")
+        plan = {"script": script["script"], "scenes": flow.scenes_for(script)}
+        out = animate.build(audio, plan, workdir, end_card=animate.END_CARD)
+    print("Scenes:", *[f"  {s['type']}: {s.get('heading') or s.get('text') or s.get('query') or ''}"
+                       for s in script.get("scenes") or []], sep="\n", flush=True)
+    tg.send_video(out, caption=f"🧪 নমুনা: ভিডিও #{job_id} নতুন করে।\n"
                                "এটা শুধু দেখার জন্য, আপলোডের জন্য না।")
+    thumb = workdir / "thumbnail.jpg"
+    if thumb.exists():
+        tg.send_document(thumb, caption="🖼️ নমুনার থাম্বনেইল", mime="image/jpeg")
 
 
 def voice_check() -> None:

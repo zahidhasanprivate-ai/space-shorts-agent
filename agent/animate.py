@@ -64,8 +64,8 @@ def caption_groups(words: list, max_words: int = 3, max_chars: int = 22) -> list
 def timeline(plan: dict, total: float) -> dict:
     """Place every scene at the moment its part of the script is spoken."""
     script = plan["script"]
-    words = word_times(script, total)
-    scenes = [dict(s) for s in plan["scenes"]]
+    words = plan.get("words") or word_times(script, total)
+    scenes = [dict(s, idx=i) for i, s in enumerate(plan["scenes"])]
     counts = [max(1, len(str(s.get("say", "")).split())) for s in scenes]
     n = len(words)
     starts, cum = [], 0
@@ -133,7 +133,23 @@ def _video_kbps(total: float) -> int:
     return int(max(600, min(3000, kbps)))
 
 
-def render(data: dict, audio: Path, workdir: Path) -> Path:
+def _footage_now(data: dict, clips: dict, t: float) -> dict:
+    """Data URLs of the footage frames to show at time t, by scene index."""
+    out = {}
+    for idx, frames in clips.items():
+        s = data["scenes"][idx]
+        if not frames or not (s["start"] - 0.001 <= t < s["end"] + 0.6):
+            continue
+        k = int((t - s["start"]) * config.FPS)
+        period = max(1, 2 * len(frames) - 2)  # play forwards, then backwards, if the clip is short
+        k %= period
+        if k >= len(frames):
+            k = period - k
+        out[str(idx)] = "data:image/jpeg;base64," + base64.b64encode(frames[k].read_bytes()).decode()
+    return out
+
+
+def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) -> Path:
     from playwright.sync_api import sync_playwright
 
     workdir.mkdir(parents=True, exist_ok=True)
@@ -161,9 +177,11 @@ def render(data: dict, audio: Path, workdir: Path) -> Path:
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             for i in range(frames):
+                t = i / config.FPS
                 url = page.evaluate(
-                    "t => { frame(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92); }",
-                    i / config.FPS,
+                    "async ([t, m]) => { await setFootage(m); frame(t);"
+                    " return document.getElementById('c').toDataURL('image/jpeg', 0.92); }",
+                    [t, _footage_now(data, clips or {}, t)],
                 )
                 enc.stdin.write(base64.b64decode(url.split(",", 1)[1]))
                 if i and i % (config.FPS * 10) == 0:
@@ -279,6 +297,32 @@ def sound_events(data: dict) -> list:
             add(t0 + 0.2, "riser")
             add(t0 + 1.4, "blast")
             add(t0 + 2.0, "pop")
+        elif kind == "footage":
+            add(t0 + 0.05, "zip", -4)
+            add(t0 + 0.4, "chime", -10)
+            if s.get("label"):
+                add(t0 + 0.7, "pop")
+        elif kind == "diagram":
+            add(t0 + 0.1, "zip", -4)
+            labels = s.get("labels") or []
+            span = max(0.8, (d - 1.2) / max(1, len(labels)))
+            for k in range(len(labels)):
+                add(t0 + 0.8 + k * span, "zip", -8)
+                add(t0 + 1.4 + k * span, "pop")
+        elif kind == "steps":
+            steps = s.get("steps") or []
+            span = max(0.9, (d - 0.8) / max(1, len(steps)))
+            for k in range(len(steps)):
+                add(t0 + 0.4 + k * span, "pop")
+                if k:
+                    add(t0 + 0.1 + k * span, "whoosh", -10)
+        elif kind == "timeline":
+            add(t0, "riser", -8)
+            items = s.get("items") or []
+            span = max(0.7, (d - 1.0) / max(1, len(items)))
+            for k in range(len(items)):
+                add(t0 + 0.5 + k * span, "tick", -2)
+                add(t0 + 0.55 + k * span, "pop", -3)
         elif kind == "zoom":
             n = max(1, len(s.get("items") or []))
             for k in range(n - 1):
@@ -338,9 +382,14 @@ def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
     return dest
 
 
-def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0) -> Path:
-    """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice."""
+def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
+    """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
+    voice: the cleaned voice alone, to time the subtitles by listening to it."""
+    from . import align, footage
+
     total = duration(audio)
+    if voice and not plan.get("words"):
+        plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
     data = timeline(plan, total - end_card)
     data["duration"] = total
     if end_card:
@@ -349,5 +398,6 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0) -> Path
     if plan.get("thumbnail"):
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
+    clips = footage.prepare(data["scenes"], workdir)
     audio = add_effects(audio, data, workdir)
-    return render(data, audio, workdir)
+    return render(data, audio, workdir, clips)
