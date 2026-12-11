@@ -71,7 +71,7 @@ def sample(job_id: str | None) -> None:
     script.pop("thumbnail", None)
     if job.get("voice_file_id"):  # the original recording: run the whole pipeline on it
         voice_file = tg.download_file(job["voice_file_id"], workdir / "voice_in.ogg")
-        out = flow.build_animated(script, voice_file, workdir)
+        out = flow.build_animated(script, voice_file, workdir, variant=int(job_id))
     else:  # only the finished video is left: reuse its sound
         old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
         audio = workdir / "sound.wav"

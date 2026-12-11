@@ -25,7 +25,8 @@ NASA = "https://images-api.nasa.gov/search"
 BAD_WORDS = re.compile(
     r"interview|profile|live|talk|briefing|press|conference|webinar|lecture|panel|q&a|"
     r"podcast|town hall|update|science live|faces|meet |sound|audio|music|caption|subtitle|"
-    r"b-?roll|broll|team|engineer|scientist",
+    r"b-?roll|broll|team|engineer|scientist|instrument|hardware|assembly|install|clean ?room|"
+    r"composition explorer|\bNICER\b|mirror|testing|technician|spacecraft$|mock-?up",
     re.I,
 )
 FAKE = re.compile(r"illustrat|artist|concept|animat|simulat|render|cgi|model|diagram|graphic|chart|"

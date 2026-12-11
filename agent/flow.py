@@ -74,10 +74,10 @@ def send_new_script(state: dict) -> None:
     words = len(script["script"].split())
     text = (
         f"🎬 ভিডিও #{job['id']}: {script['title']}\n"
-        f"({words} শব্দ, পড়তে প্রায় {max(30, round(words / 2.3))} সেকেন্ড)\n\n"
+        f"({words} শব্দ, পড়তে প্রায় {_minutes(words / 2.3)})\n\n"
         f"{script['script']}\n\n"
         "🎙️ এই মেসেজে reply করে স্ক্রিপ্টটা পড়ে voice message পাঠান।\n"
-        "৯০ সেকেন্ডের মধ্যে রাখার চেষ্টা করুন।"
+        "৩ মিনিটের মধ্যে রাখার চেষ্টা করুন (Shorts-এর সীমা)। একটু বেশি হলে আমি নিজেই হালকা দ্রুত করে দেব।"
     )
     msg = tg.send_message(
         text,
@@ -168,7 +168,7 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
         images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
         out = video.build(voice_file, images, script["script"], script["title"], workdir)
     else:
-        out = build_animated(script, voice_file, workdir)
+        out = build_animated(script, voice_file, workdir, variant=int(job["id"]))
     if config.youtube_enabled():
         caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?"
         approve = "✅ আপলোড"
@@ -196,6 +196,12 @@ def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
 
 THUMB_CAPTION = ("🖼️ ভিডিও #{id}-এর থাম্বনেইল।\n"
                  "YouTube অ্যাপে Short আপলোডের সময় ✏️ (edit) → Thumbnail → ফোন থেকে এই ছবিটা দিন।")
+
+
+def _minutes(seconds: float) -> str:
+    m, s = divmod(int(round(seconds)), 60)
+    bn = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    return (f"{m} মিনিট {s} সেকেন্ড" if m else f"{s} সেকেন্ড").translate(bn)
 
 
 def send_upload_text(job: dict) -> None:
@@ -247,8 +253,29 @@ def scenes_for(script: dict) -> list:
     return script["scenes"]
 
 
-def build_animated(script: dict, voice_file, workdir):
+SHORTS_LIMIT = 179.0  # YouTube Shorts can be at most 3 minutes
+
+
+def _fit_shorts(voice):
+    """If the voice and end card would pass 3 minutes, speed the voice up a little (up to 12%)."""
+    room = SHORTS_LIMIT - animate.END_CARD
+    length = video.duration(voice)
+    if length <= room:
+        return voice
+    tempo = length / room
+    if tempo > 1.12:
+        print(f"  voice is {length:.0f} s: too long to fit 3 minutes even sped up; it stays long", flush=True)
+        tempo = 1.12
+    faster = voice.with_name("voice_fast.wav")
+    video.run(["ffmpeg", "-y", "-i", str(voice), "-af", f"atempo={tempo:.4f}", str(faster)])
+    faster.replace(voice)
+    print(f"  voice was {length:.1f} s: sped up {tempo:.3f}x to fit a Short", flush=True)
+    return voice
+
+
+def build_animated(script: dict, voice_file, workdir, variant: int = 0):
     audio = video.clean_voice(voice_file, workdir / "voice.wav")
+    audio = _fit_shorts(audio)
     audio = animate.pad(audio, workdir / "voice_padded.wav")  # room for the end card
     if config.MUSIC:
         from . import music
@@ -256,7 +283,7 @@ def build_animated(script: dict, voice_file, workdir):
         bed = music.make(video.duration(audio), workdir / "music.wav")
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     scenes = scenes_for(script)
-    plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"),
+    plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
             "thumbnail": writer.thumbnail_from(script, scenes)}
     return animate.build(audio, plan, workdir, end_card=animate.END_CARD, voice=workdir / "voice.wav")
 

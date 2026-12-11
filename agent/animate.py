@@ -129,9 +129,15 @@ def _launch(p):
         return p.chromium.launch(channel="chrome")
 
 
+def _max_bytes() -> int:
+    """Telegram bots may send 50 MB, but can only download 20 MB back; the agent downloads the
+    video again only to upload it to YouTube itself, so only then does it need the 20 MB limit."""
+    return MAX_BYTES if config.youtube_enabled() else 48_000_000
+
+
 def _video_kbps(total: float) -> int:
-    """Highest video bitrate that keeps the file under Telegram's 20 MB limit."""
-    kbps = MAX_BYTES * 8 / max(total, 1) / 1000 * 0.9 - 128
+    """Highest video bitrate that keeps the file under the size limit."""
+    kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.9 - 128
     return int(max(600, min(3000, kbps)))
 
 
@@ -200,7 +206,7 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
             browser.close()
     print(f"  rendered in {time.time() - started:.0f} s, {out.stat().st_size / 1e6:.1f} MB", flush=True)
 
-    while out.stat().st_size > MAX_BYTES and kbps > 600:  # rare: shrink further
+    while out.stat().st_size > _max_bytes() and kbps > 600:  # rare: shrink further
         kbps = int(kbps * 0.7)
         smaller = workdir / "smaller.mp4"
         run(["ffmpeg", "-y", "-i", str(out), "-c:v", "libx264", "-b:v", f"{kbps}k",
@@ -249,9 +255,9 @@ def sound_events(data: dict) -> list:
     def add(t, name, db=0.0):
         ev.append((t, name, db))
 
-    add(0.0, "chime", -2)   # the logo pops up
-    add(0.05, "boom", -6)
-    add(0.55, "zip", -6)    # and flies to the corner
+    # the logo arrives in its corner, each video in its own way
+    for at, name, db in LOGO_SOUNDS[data.get("logo_style", 0) % LOGO_STYLES]:
+        add(at, name, db)
     for i, s in enumerate(data["scenes"]):
         t0, d, kind = s["start"], s["end"] - s["start"], s["type"]
         if i > 0:
@@ -374,7 +380,19 @@ def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
     return out
 
 
-END_CARD = 2.6  # seconds of logo at the end, after the voice
+END_CARD = 2.6
+THUMB_LAYOUTS = 6
+LOGO_STYLES = 8
+LOGO_SOUNDS = [  # one list per logo entrance in scene.html (drawBrand)
+    [(0.1, "whoosh", -4), (0.6, "pop", -4)],          # slides in from the left
+    [(0.05, "zip", -6), (0.45, "boom", -8)],           # drops from the top and bounces
+    [(0.0, "riser", -10), (0.7, "chime", -4)],         # spins in
+    [(0.2, "zip", -4), (0.6, "pop", -6)],              # flips like a card
+    [(0.3, "chime", -2), (0.35, "boom", -10)],         # flash of light
+    [(0.0, "whoosh", -6), (0.55, "boom", -6)],         # shrinks down from big
+    [(0.1, "tick", -4), (0.35, "tick", -4), (0.6, "tick", -4), (0.8, "chime", -6)],  # wipes in
+    [(0.1, "zip", -8), (0.3, "zip", -8), (0.75, "pop", -4)],  # glitches in
+]  # seconds of logo at the end, after the voice
 
 
 def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
@@ -400,12 +418,18 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if plan.get("thumbnail"):
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
-    clips = footage.prepare(data["scenes"], workdir)
+    data["logo_style"] = int(plan.get("variant") or 0) % LOGO_STYLES
+    clips = footage.prepare(data["scenes"], workdir, budget=420)
     # real photos for the planets on screen, and a background photo of its own for this video
     used = json.dumps([data["scenes"], data.get("thumbnail")])
     data["photos"] = imagery.planet_photos({b for b in imagery.BODY_PHOTOS if f'"{b}"' in used})
+    # the video's number picks its looks, so neighbouring videos never look alike
     key = plan.get("title") or plan["script"]
-    data["seed"] = int(hashlib.sha1(key.encode()).hexdigest()[:6], 16)
-    data["backdrop"] = imagery.backdrop(key)
+    variant = int(plan.get("variant") or int(hashlib.sha1(key.encode()).hexdigest()[:6], 16))
+    data["seed"] = variant * 7919 + 13
+    data["palette"] = variant % 5
+    data["backdrop"] = imagery.backdrop(variant)
+    if data.get("thumbnail"):
+        data["thumbnail"] = dict(data["thumbnail"], layout=variant % THUMB_LAYOUTS)
     audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir, clips)

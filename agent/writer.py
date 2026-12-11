@@ -10,8 +10,11 @@ import requests
 from . import config
 
 PROMPT = """You write scripts for a Bangla-language YouTube Shorts channel about space and astronomy.
-Style: a short, gripping story that explains one idea. Start with a hook in the first sentence
-(a surprising fact, a "what if", or a question). Speak to the viewer as "আপনি". Use simple,
+Style: a gripping story of about 3 minutes that explains one idea in depth. Start with a hook in
+the first sentence (a surprising fact, a "what if", or a question). Then build it up step by step:
+what it is, how we know, how big / far / old it is with comparisons people can picture, how it
+works, a surprising twist or two, and what it means for us. Keep every sentence short and keep the
+curiosity going until the end, so viewers watch to the last second. Speak to the viewer as "আপনি". Use simple,
 natural Bangladeshi Bangla that is easy to read aloud; write numbers in Bangla words or digits that
 are easy to pronounce. Keep the science accurate: no made-up numbers, no myths stated as fact.
 End with one short line that invites a comment (a question to the viewer).
@@ -20,7 +23,7 @@ Pick ONE new topic yourself. It must be clearly different from every topic in th
 topics already made:
 {done}
 
-Length: {min_words}-{max_words} Bangla words (about 45-65 seconds when read aloud).
+Length: {min_words}-{max_words} Bangla words (about 2.5-3 minutes when read aloud; never longer).
 
 Return ONLY JSON with exactly these keys:
 {{
@@ -109,7 +112,7 @@ def write_script(topics_done: list) -> dict:
         raise WriterError("GEMINI_API_KEY is not set")
     done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
     prompt = PROMPT.format(
-        done=done, min_words=100, max_words=150, n_images=config.IMAGES_PER_VIDEO
+        done=done, min_words=330, max_words=390, n_images=config.IMAGES_PER_VIDEO
     )
     return _ask_gemini(prompt, _validate, "script")
 
@@ -138,7 +141,7 @@ SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel"
 STORYBOARD_PROMPT = """You are the motion designer of a Bangla YouTube Shorts channel about space.
 Each video is an animated explainer: a dark starry background, one simple animated picture at a
 time, big glowing numbers and short Bangla labels. The narration is fixed (below). Split it, in
-order and word for word, into 9-13 short scenes (one idea each, about 3-6 seconds of speech),
+order and word for word, into {n_scenes} short scenes (one idea each, about 4-7 seconds of speech),
 and choose what is shown during each. Viewers should always see something that explains what they
 hear: prefer diagrams, steps, comparisons and numbers over plain pictures.
 
@@ -183,9 +186,9 @@ labels/pills at most 5 words):
   "কমেন্টে জানান"), body.
 
 "body", "from", "to", "small", "big" must be one of: {bodies}.
-Use numbers only from the narration; never invent facts. Use 2-4 "footage" scenes spread through
-the video (not first or last). Vary the scene types: no type more than three times (footage) or
-twice (others), and never the same type twice in a row; use numbers, distances, comparisons,
+Use numbers only from the narration; never invent facts. Use {n_footage} "footage" scenes spread through
+the video (not first or last). Vary the scene types: use as many different types as fit, never
+the same type twice in a row, and no non-footage type more than {max_same} times; use numbers, distances, comparisons,
 diagrams, steps, timelines, orbits, explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
 text fields.
 
@@ -203,8 +206,12 @@ def storyboard(script: dict) -> dict:
     """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
+    words = len(script["script"].split())
+    lo = max(8, round(words / 16))  # about one scene per 6 seconds of speech
     prompt = STORYBOARD_PROMPT.format(
-        title=script["title"], script=script["script"], bodies=", ".join(BODIES)
+        title=script["title"], script=script["script"], bodies=", ".join(BODIES),
+        n_scenes=f"{lo}-{lo + 6}", n_footage=f"{max(2, lo // 4)}-{max(4, lo // 3)}",
+        max_same=max(2, lo // 8),
     )
     return _ask_gemini(prompt, _validate_scenes, "storyboard")
 
@@ -221,7 +228,7 @@ def _validate_scenes(data: dict) -> dict:
     if not isinstance(scenes, list) or len(scenes) < 3:
         raise WriterError("storyboard has too few scenes")
     clean = []
-    for s in scenes[:15]:
+    for s in scenes[:45]:
         if not isinstance(s, dict) or not str(s.get("say", "")).strip():
             continue
         s = {k: v for k, v in s.items() if v not in (None, "")}

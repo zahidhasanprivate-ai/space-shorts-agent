@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import base64
-import hashlib
 import io
 
 import requests
@@ -112,9 +111,9 @@ def planet_photos(names: set) -> dict:
     return out
 
 
-def backdrop(key: str) -> str | None:
-    """A real deep-space photo as a JPEG data URL, chosen by the video's title (different per video)."""
-    start = int(hashlib.sha1(key.encode()).hexdigest(), 16) % len(BACKDROPS)
+def backdrop(variant: int) -> str | None:
+    """A real deep-space photo as a JPEG data URL; consecutive video numbers never share one."""
+    start = (variant * 7) % len(BACKDROPS)
     for k in range(4):
         nasa_id = BACKDROPS[(start + k) % len(BACKDROPS)]
         img = _download(nasa_id)
