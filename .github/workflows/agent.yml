@@ -12,6 +12,7 @@ on:
         options:
           - run # check Telegram and the schedule, like the automatic runs
           - new # send a new script right now
+          - rebuild # make a video again in the new style from its voice, for approval (job_id below)
           - details # send a video's thumbnail and title/description again (job_id below)
           - thumbnail # make the thumbnail of an earlier video (job_id below)
           - align-check # show how the subtitles line up with a recorded voice (job_id below)

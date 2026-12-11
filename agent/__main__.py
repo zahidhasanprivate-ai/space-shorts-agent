@@ -157,6 +157,54 @@ def align_check(job_id: str | None) -> None:
         print(f"  {w['s']:6.2f} {w['e']:6.2f}  {w['w']}")
 
 
+def _find_voice(job: dict) -> str | None:
+    """The voice you sent for a job, found in the Telegram chat between the script and the video.
+
+    The Bot API cannot read old messages, so each one is forwarded (to see what it is) and the
+    copy is deleted straight away.
+    """
+    first, last = job.get("script_msg_id"), job.get("video_msg_id")
+    if not first or not last:
+        return None
+    for mid in range(last - 1, first, -1):
+        try:
+            msg = tg._call("forwardMessage", chat_id=config.TELEGRAM_CHAT_ID,
+                           from_chat_id=config.TELEGRAM_CHAT_ID, message_id=mid, disable_notification=True)
+        except Exception:
+            continue
+        try:
+            tg._call("deleteMessage", chat_id=config.TELEGRAM_CHAT_ID, message_id=msg["message_id"])
+        except Exception:
+            pass
+        media = msg.get("voice") or msg.get("audio")
+        if media:
+            print(f"  found the voice in message {mid}", flush=True)
+            return media["file_id"]
+    return None
+
+
+def rebuild(job_id: str) -> None:
+    """Make a job's video again in the current style, from its original voice, for approval."""
+    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
+    state = st.load()
+    job = state["jobs"][job_id]
+    voice_id = job.get("voice_file_id") or _find_voice(job)
+    if not voice_id:
+        tg.send_message(f"⚠️ ভিডিও #{job_id}-এর voice খুঁজে পেলাম না। "
+                        "ভিডিওটার reply হিসেবে voice আবার পাঠান, নতুন করে বানিয়ে দেব।")
+        sys.exit(f"No voice found for job {job_id}")
+    old = job.get("video_msg_id")
+    job["script"].pop("scenes", None)
+    job["script"].pop("thumbnail", None)
+    flow.build_video(job, voice_id, reply_to=old)
+    if old:
+        try:
+            tg.remove_buttons(old)
+        except Exception:
+            pass
+    st.save(state)
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -171,6 +219,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "rebuild":
+        rebuild(sys.argv[2] if len(sys.argv) > 2 else os.environ["JOB_ID"].strip())
     elif cmd == "align-check":
         align_check(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
     elif cmd == "details":
