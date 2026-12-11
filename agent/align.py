@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import difflib
 import re
+import subprocess
 import time
 from pathlib import Path
 
@@ -29,7 +30,15 @@ def transcribe(audio: Path) -> list:
         return []
     started = time.time()
     model = WhisperModel(config.WHISPER_MODEL, device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(audio), language="bn", word_timestamps=True,
+    # decode with ffmpeg ourselves (faster-whisper's own decoder breaks with some PyAV versions)
+    import numpy as np
+
+    raw = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", str(audio), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+        capture_output=True, timeout=120, check=True,
+    ).stdout
+    samples = np.frombuffer(raw, dtype=np.float32)
+    segments, _ = model.transcribe(samples, language="bn", word_timestamps=True,
                                    vad_filter=False, beam_size=1, condition_on_previous_text=False)
     words = [(w.word.strip(), w.start, w.end) for seg in segments for w in (seg.words or [])]
     print(f"  whisper heard {len(words)} words in {time.time() - started:.0f} s", flush=True)
