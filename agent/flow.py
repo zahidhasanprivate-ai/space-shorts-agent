@@ -368,7 +368,8 @@ def send_voice_comparison(workdir, reply_to: int) -> None:
     try:
         from . import voice
 
-        before = voice.for_telegram(workdir / "voice_in.ogg", workdir / "before.m4a")
+        raw = workdir / "voice_in.ogg" if (workdir / "voice_in.ogg").exists() else workdir / "voice_in.wav"
+        before = voice.for_telegram(raw, workdir / "before.m4a")
         after = voice.for_telegram(workdir / "voice.wav", workdir / "after.m4a")
         tg.send_audio(before, "আগে (আপনার রেকর্ড)", reply_to=reply_to)
         tg.send_audio(after, "পরে (পরিষ্কার করা)",
