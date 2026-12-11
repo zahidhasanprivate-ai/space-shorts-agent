@@ -36,7 +36,7 @@ TIMEZONE = env("TIMEZONE", "Asia/Dhaka")
 # Times of day when the agent sends a new script, e.g. "09:00,15:00,21:00"
 SLOTS = [s.strip() for s in env("SLOTS", "09:00,15:00,21:00").split(",") if s.strip()]
 # Don't send more scripts while this many are still waiting for your voice
-MAX_WAITING = int(env("MAX_WAITING", "3") or 3)
+MAX_WAITING = int(env("MAX_WAITING", "1") or 1)
 
 # --- Video ---
 WIDTH, HEIGHT, FPS = 1080, 1920, 30

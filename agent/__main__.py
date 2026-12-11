@@ -226,6 +226,69 @@ def inspect(span: str) -> None:
         print(f"  {mid}: {who}: {what}".replace("\n", " "), flush=True)
 
 
+def _forwarded(mid: int) -> dict:
+    msg = tg._call("forwardMessage", chat_id=config.TELEGRAM_CHAT_ID,
+                   from_chat_id=config.TELEGRAM_CHAT_ID, message_id=mid, disable_notification=True)
+    try:
+        tg._call("deleteMessage", chat_id=config.TELEGRAM_CHAT_ID, message_id=msg["message_id"])
+    except Exception:
+        pass
+    return msg
+
+
+def adopt(spec: str) -> None:
+    """Repair: make a job from a script message the agent sent but lost, and the voices read for it.
+
+    spec: "<job> <script message> <first voice>-<last voice> [<first>-<last> messages to unbutton]"
+    """
+    import re
+
+    _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
+    bits = spec.split()
+    job_id, script_mid = bits[0], int(bits[1])
+    v1, v2 = (int(x) for x in bits[2].split("-"))
+    state = st.load()
+    job = state["jobs"][job_id]
+    head = _forwarded(script_mid)["text"]
+    title = head.split("\n", 1)[0].split(":", 1)[1].strip()
+    first_part = _forwarded(script_mid + 1)["text"]
+    n = int(re.search(r"ভাগ \S+/(\S+)", first_part).group(1).translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")))
+    parts = []
+    for k in range(n):
+        text = first_part if k == 0 else _forwarded(script_mid + 1 + k)["text"]
+        body = text.split("\n\n", 1)[1].rsplit("\n\n↩️", 1)[0].strip()
+        parts.append({"text": body, "msg_id": script_mid + 1 + k})
+    voices = []
+    for mid in range(v1, v2 + 1):
+        m = _forwarded(mid)
+        media = m.get("voice") or m.get("audio")
+        if media:
+            voices.append(media["file_id"])
+    print(f"  adopting '{title}': {n} parts, {len(voices)} voices", flush=True)
+    job["script"]["title"] = title
+    job["script"]["script"] = " ".join(p["text"] for p in parts)
+    job["script"].pop("scenes", None)
+    job["script"].pop("thumbnail", None)
+    job["script_msg_id"] = script_mid
+    job["parts"] = parts
+    job["part_voices"] = {str(i): fid for i, fid in enumerate(voices[:n])}
+    state.pop("pending_voice", None)
+    state.pop("pending_voices", None)
+    if len(bits) > 3:
+        b1, b2 = (int(x) for x in bits[3].split("-"))
+        for mid in range(b1, b2 + 1):
+            tg.remove_buttons(mid)
+    st.save(state)
+    if len(voices) >= n:
+        tg.send_message(f"✅ ভিডিও #{job_id}: আপনার পাঠানো {_bn(n)} ভাগ খুঁজে পেয়েছি, জোড়া দিয়ে বানাচ্ছি।")
+        flow.build_video(job, voices[:n], v2)
+        st.save(state)
+
+
+def _bn(n) -> str:
+    return str(n).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "check":
@@ -240,6 +303,8 @@ def main() -> None:
         st.save(state)
     elif cmd == "sample":
         sample(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("JOB_ID", "").strip() or None)
+    elif cmd == "adopt":
+        adopt(os.environ["JOB_ID"].strip())
     elif cmd == "inspect":
         inspect(os.environ["JOB_ID"].strip())
     elif cmd == "rebuild":

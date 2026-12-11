@@ -226,7 +226,8 @@ def on_voice(state: dict, msg: dict, voice: dict) -> None:
                                 reply_to=msg["message_id"])
                 return
             # no script is waiting, but some videos are: offer to make one of them again
-            state["pending_voice"] = {"file_id": voice["file_id"], "msg_id": msg["message_id"]}
+            state["pending_voices"] = [{"file_id": voice["file_id"], "msg_id": msg["message_id"],
+                                        "duration": voice.get("duration")}]
             tg.send_message(
                 "🤔 এখন কোনো স্ক্রিপ্ট voice-এর অপেক্ষায় নেই। এই voice দিয়ে কোন ভিডিওটা আবার বানাব?",
                 markup=tg.buttons(*[
@@ -236,10 +237,17 @@ def on_voice(state: dict, msg: dict, voice: dict) -> None:
                 reply_to=msg["message_id"],
             )
             return
-        # not a reply and several scripts are waiting: keep the voice and ask which one it is
-        state["pending_voice"] = {"file_id": voice["file_id"], "msg_id": msg["message_id"]}
+        # not a reply and several scripts are waiting: keep the voice (and any sent just before it)
+        # and ask which script they are for
+        pending = state.get("pending_voices") or []
+        pending.append({"file_id": voice["file_id"], "msg_id": msg["message_id"],
+                        "duration": voice.get("duration")})
+        state["pending_voices"] = pending
+        state.pop("pending_voice", None)
+        if len(pending) > 1:
+            return  # already asked; the answer covers all of them
         tg.send_message(
-            "🤔 এই voice message কোন স্ক্রিপ্টের? নিচে বেছে দিন:",
+            "🤔 এই voice message কোন স্ক্রিপ্টের? নিচে বেছে দিন (কয়েক ভাগে পাঠালে সব ভাগ পাঠিয়ে তারপর বাছুন):",
             markup=tg.buttons(*[
                 [(f"#{j['id']}: {j['script']['title'][:40]}", f"voicefor:{j['id']}")]
                 for j in waiting[-6:]
@@ -429,9 +437,23 @@ def on_button(state: dict, cb: dict) -> None:
     tg.answer_callback(cb["id"], "ঠিক আছে")
 
     if action == "voicefor" and job["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL):
-        pending = state.pop("pending_voice", None)
-        if pending:
-            build_video(job, pending["file_id"], pending["msg_id"])
+        pending = state.pop("pending_voices", None) or (
+            [state["pending_voice"]] if state.get("pending_voice") else [])
+        state.pop("pending_voice", None)
+        if len(pending) > 1 and job.get("parts"):  # several voices: the parts, in the order sent
+            for p in pending:
+                missing = [i for i in range(len(job["parts"])) if str(i) not in job["part_voices"]]
+                if missing:
+                    job["part_voices"][str(missing[0])] = p["file_id"]
+            got = len(job["part_voices"])
+            if got >= len(job["parts"]):
+                build_video(job, [job["part_voices"][str(i)] for i in range(len(job["parts"]))],
+                            pending[-1]["msg_id"])
+            else:
+                tg.send_message(f"✅ ভিডিও #{job_id}: {_bn(got)}/{_bn(len(job['parts']))} ভাগ পেয়েছি, "
+                                "বাকিগুলো পাঠান।")
+        elif pending:
+            build_video(job, pending[-1]["file_id"], pending[-1]["msg_id"])
         else:
             tg.send_message("🤔 voice message-টা আর খুঁজে পাচ্ছি না। স্ক্রিপ্টের মেসেজে reply করে আবার পাঠান।")
     elif action in ("skip", "another") and job["status"] == st.WAITING_VOICE:
