@@ -69,8 +69,8 @@ def sample(job_id: str | None) -> None:
     script = dict(job["script"])
     script.pop("scenes", None)
     script.pop("thumbnail", None)
-    if job.get("voice_file_id"):  # the original recording: run the whole pipeline on it
-        voice_file = tg.download_file(job["voice_file_id"], workdir / "voice_in.ogg")
+    if job.get("voice_parts") or job.get("voice_file_id"):  # the original recording: whole pipeline
+        voice_file = flow.download_voice(job.get("voice_parts") or job["voice_file_id"], workdir)
         out = flow.build_animated(script, voice_file, workdir, variant=int(job_id))
     else:  # only the finished video is left: reuse its sound
         old = tg.download_file(job["video_file_id"], workdir / "old.mp4")
@@ -188,7 +188,7 @@ def rebuild(job_id: str) -> None:
     _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
     state = st.load()
     job = state["jobs"][job_id]
-    voice_id = job.get("voice_file_id") or _find_voice(job)
+    voice_id = job.get("voice_parts") or job.get("voice_file_id") or _find_voice(job)
     if not voice_id:
         tg.send_message(f"⚠️ ভিডিও #{job_id}-এর voice খুঁজে পেলাম না। "
                         "ভিডিওটার reply হিসেবে voice আবার পাঠান, নতুন করে বানিয়ে দেব।")

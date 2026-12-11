@@ -12,7 +12,8 @@ HELP = (
     "🚀 মহাকাশ Shorts এজেন্ট\n\n"
     "/new — এখনই নতুন একটা স্ক্রিপ্ট পাঠাও\n"
     "/status — কোন ভিডিও কোন অবস্থায় আছে\n\n"
-    "স্ক্রিপ্ট পেলে ওই মেসেজে reply করে voice message পাঠান।"
+    "স্ক্রিপ্ট পেলে ওই মেসেজে reply করে voice message পাঠান, অথবা ভাগে ভাগে: "
+    "প্রতিটা ভাগের মেসেজে reply করে সেই ভাগটা।"
 )
 
 
@@ -76,9 +77,14 @@ def send_new_script(state: dict) -> None:
         f"🎬 ভিডিও #{job['id']}: {script['title']}\n"
         f"({words} শব্দ, পড়তে প্রায় {_minutes(words / 2.3)})\n\n"
         f"{script['script']}\n\n"
-        "🎙️ এই মেসেজে reply করে স্ক্রিপ্টটা পড়ে voice message পাঠান।\n"
+        "🎙️ পুরোটা একবারে পড়তে চাইলে এই মেসেজে reply করে voice message পাঠান।\n"
         "৩ মিনিটের মধ্যে রাখার চেষ্টা করুন (Shorts-এর সীমা)। একটু বেশি হলে আমি নিজেই হালকা দ্রুত করে দেব।"
     )
+    parts = split_script(script["script"])
+    if len(parts) > 1:
+        text += (f"\n\n✂️ অথবা কয়েক ধাপে: নিচে স্ক্রিপ্টটা {_bn(len(parts))} ভাগে আছে। প্রতিটা ভাগের মেসেজে "
+                 "reply করে সেই ভাগটা পড়ে পাঠান, যেকোনো ক্রমে। কোনো ভাগ খারাপ হলে ওই ভাগেই আবার reply করুন, "
+                 "আগেরটা বদলে যাবে। সব ভাগ পেলে আমি জোড়া দিয়ে ভিডিও বানাব।")
     msg = tg.send_message(
         text,
         markup=tg.buttons(
@@ -86,6 +92,46 @@ def send_new_script(state: dict) -> None:
         ),
     )
     job["script_msg_id"] = msg["message_id"]
+    send_parts(job, parts)
+
+
+def _bn(n) -> str:
+    return str(n).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+
+
+def split_script(script: str, part_words: int = 95) -> list:
+    """The script cut at sentence ends into parts of about 40 seconds each."""
+    import re
+
+    sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s+", script.strip()) if x.strip()]
+    words = len(script.split())
+    n = max(1, round(words / part_words))
+    if n == 1:
+        return [script.strip()]
+    target = words / n
+    parts, cur, count = [], [], 0
+    for sent in sentences:
+        w = len(sent.split())
+        # close the part when adding this sentence would overshoot more than stopping short
+        if cur and len(parts) < n - 1 and abs(count + w - target) > abs(count - target):
+            parts.append(" ".join(cur))
+            cur, count = [], 0
+        cur.append(sent)
+        count += w
+    if cur:
+        parts.append(" ".join(cur))
+    return parts
+
+
+def send_parts(job: dict, parts: list) -> None:
+    job["parts"] = []
+    job["part_voices"] = {}
+    if len(parts) < 2:
+        return
+    for i, text in enumerate(parts):
+        m = tg.send_message(f"🎙️ ভিডিও #{job['id']} · ভাগ {_bn(i + 1)}/{_bn(len(parts))}\n\n{text}\n\n"
+                            "↩️ এই মেসেজে reply করে শুধু এই ভাগটা পড়ে পাঠান।")
+        job["parts"].append({"text": text, "msg_id": m["message_id"]})
 
 
 def on_message(state: dict, msg: dict) -> None:
@@ -120,7 +166,56 @@ def _job_for_voice(state: dict, msg: dict):
     return None
 
 
+def _part_for(state: dict, msg: dict, voice: dict):
+    """(job, part index) if this voice is one part of a script read in parts, else None."""
+    reply_id = (msg.get("reply_to_message") or {}).get("message_id")
+    open_jobs = [j for j in state["jobs"].values()
+                 if j["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL) and j.get("parts")]
+    if reply_id:
+        for job in open_jobs:
+            for i, part in enumerate(job["parts"]):
+                if part["msg_id"] == reply_id:
+                    return job, i
+        return None
+    # not a reply: if exactly one script is being read in parts, it is its next missing part
+    started = [j for j in open_jobs if j["status"] == st.WAITING_VOICE and j.get("part_voices")]
+    if len(started) == 1:
+        job = started[0]
+        missing = [i for i in range(len(job["parts"])) if str(i) not in job["part_voices"]]
+        if missing:
+            return job, missing[0]
+    # a short voice for the only waiting script, when that script has parts: its first missing part
+    waiting = st.jobs_with(state, st.WAITING_VOICE)
+    if len(waiting) == 1 and waiting[0].get("parts"):
+        job = waiting[0]
+        expected = len(job["script"]["script"].split()) / 2.3
+        if voice.get("duration", expected) < expected * 0.6:
+            missing = [i for i in range(len(job["parts"])) if str(i) not in job["part_voices"]]
+            if missing:
+                return job, missing[0]
+    return None
+
+
+def on_part(job: dict, index: int, file_id: str, msg_id: int) -> None:
+    n = len(job["parts"])
+    replaced = str(index) in job["part_voices"]
+    job["part_voices"][str(index)] = file_id
+    missing = [i for i in range(n) if str(i) not in job["part_voices"]]
+    if missing:
+        left = ", ".join(_bn(i + 1) for i in missing)
+        tg.send_message(f"✅ ভিডিও #{job['id']}: ভাগ {_bn(index + 1)}/{_bn(n)} "
+                        f"{'বদলে নিলাম' if replaced else 'পেয়েছি'}। বাকি ভাগ: {left}",
+                        reply_to=msg_id)
+        return
+    tg.send_message(f"✅ ভিডিও #{job['id']}: সব {_bn(n)} ভাগ পেয়েছি, জোড়া দিচ্ছি।", reply_to=msg_id)
+    build_video(job, [job["part_voices"][str(i)] for i in range(n)], msg_id)
+
+
 def on_voice(state: dict, msg: dict, voice: dict) -> None:
+    part = _part_for(state, msg, voice)
+    if part:
+        on_part(part[0], part[1], voice["file_id"], msg["message_id"])
+        return
     job = _job_for_voice(state, msg)
     if job is None:
         waiting = st.jobs_with(state, st.WAITING_VOICE)
@@ -155,14 +250,47 @@ def on_voice(state: dict, msg: dict, voice: dict) -> None:
     build_video(job, voice["file_id"], msg["message_id"])
 
 
-def build_video(job: dict, voice_file_id: str, reply_to: int | None) -> None:
+def join_parts(files: list, dest):
+    """Several recordings into one, each brought to the same loudness first."""
+    wavs = []
+    for i, f in enumerate(files):
+        w = dest.with_name(f"part{i}.wav")
+        video.run(["ffmpeg", "-y", "-i", str(f), "-af", "loudnorm=I=-18:TP=-2:LRA=11",
+                   "-ar", "48000", "-ac", "1", str(w)])
+        wavs.append(w)
+    gap = dest.with_name("gap.wav")
+    video.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "0.5", str(gap)])
+    listing = dest.with_name("parts.txt")
+    seq = []
+    for w in wavs:
+        seq += [w, gap]
+    listing.write_text("".join(f"file '{p.resolve()}'\n" for p in seq[:-1]))
+    video.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "pcm_s16le", str(dest)])
+    print(f"  joined {len(files)} recorded parts", flush=True)
+    return dest
+
+
+def download_voice(voice, workdir):
+    """voice: one Telegram file id, or a list of them (the parts, in order)."""
+    if isinstance(voice, str):
+        return tg.download_file(voice, workdir / "voice_in.ogg")
+    files = [tg.download_file(fid, workdir / f"voice_part{i}.ogg") for i, fid in enumerate(voice)]
+    return join_parts(files, workdir / "voice_in.wav")
+
+
+def build_video(job: dict, voice_file_id, reply_to: int | None) -> None:
     tg.send_message(f"⏳ ভিডিও #{job['id']} বানানো শুরু করলাম, কয়েক মিনিট লাগবে…",
                     reply_to=reply_to)
     workdir = config.WORK_DIR / f"job{job['id']}"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir(parents=True)
-    job["voice_file_id"] = voice_file_id
-    voice_file = tg.download_file(voice_file_id, workdir / "voice_in.ogg")
+    if isinstance(voice_file_id, str):
+        job["voice_file_id"] = voice_file_id
+        job.pop("voice_parts", None)
+    else:
+        job["voice_parts"] = list(voice_file_id)
+        job.pop("voice_file_id", None)
+    voice_file = download_voice(voice_file_id, workdir)
     script = job["script"]
     if config.STYLE == "slideshow":
         images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
@@ -321,6 +449,9 @@ def on_button(state: dict, cb: dict) -> None:
             + job["script"]["script"],
         )
         job["script_msg_id"] = again["message_id"]
+        if job.get("parts"):
+            tg.send_message("✂️ শুধু কোনো একটা ভাগ বদলাতে চাইলে আগের ভাগের মেসেজেই reply করে নতুন করে পাঠান; "
+                            "বাকি ভাগগুলো যেমন আছে থাকবে।")
     elif action == "approve" and job["status"] == st.WAITING_APPROVAL:
         publish(job)
 
