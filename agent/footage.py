@@ -192,7 +192,7 @@ def _queries(query: str) -> list:
 
 def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | None:
     total = _length(url)
-    if total < 4:
+    if total < 4 or total > 240:  # long ones are raw camera feeds: who knows what is on screen
         return None
     need = min(seconds + 1.0, 14.0)
     start = max(0.0, min(total * 0.3, total - need - 0.5))
@@ -216,8 +216,11 @@ def _video_looks(path: Path) -> bool:
 
     frame = path.with_suffix(".check.jpg")
     try:
-        run(["ffmpeg", "-y", "-ss", "1", "-i", str(path), "-frames:v", "1", str(frame)], timeout=60)
-        return _looks(Image.open(frame)) is not None
+        for at in ("0.5", "3", "6"):  # every part must show something
+            run(["ffmpeg", "-y", "-ss", at, "-i", str(path), "-frames:v", "1", str(frame)], timeout=60)
+            if frame.exists() and _looks(Image.open(frame)) is None:
+                return False
+        return True
     except (RuntimeError, OSError, subprocess.TimeoutExpired):
         return False
 
