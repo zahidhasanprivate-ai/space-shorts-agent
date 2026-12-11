@@ -116,9 +116,122 @@ def align(script: str, heard: list, total: float) -> list | None:
             for i, w in enumerate(words)]
 
 
+# ---------- timing by the pauses in your voice (no speech recognition needed) ----------
+
+PHRASE_END = ",;:—।?!."
+
+
+def speech_parts(audio: Path) -> list:
+    """Stretches of speech [(start, end)] between pauses of at least 0.18 s."""
+    from .video import duration
+
+    total = duration(audio)
+    proc = subprocess.run(
+        ["ffmpeg", "-nostdin", "-hide_banner", "-i", str(audio),
+         "-af", "silencedetect=noise=-34dB:duration=0.18", "-f", "null", "-"],
+        capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL,
+    )
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", proc.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", proc.stderr)]
+    parts, t = [], 0.0
+    for a, b in zip(starts, ends + [total] * (len(starts) - len(ends))):
+        if a - t > 0.12:
+            parts.append((t, a))
+        t = b
+    if total - t > 0.12:
+        parts.append((t, total))
+    return parts
+
+
+def by_pauses(script: str, parts: list) -> list | None:
+    """Match the script's phrases (split at punctuation) to the stretches of speech.
+
+    A phrase usually ends where you pause, so the subtitles can't drift: every pause resets them.
+    Dynamic programming finds the grouping of phrases and speech stretches whose lengths agree best.
+    """
+    import math
+
+    words = script.split()
+    if not words or not parts:
+        return None
+    weights = [len(_letters(w)) + 1.5 for w in words]
+    phrases, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if w[-1] in PHRASE_END:
+            phrases.append(cur)
+            cur = []
+    if cur:
+        phrases.append(cur)
+    pw = [sum(weights[i] for i in ph) for ph in phrases]
+    sd = [b - a for a, b in parts]
+    rate = sum(sd) / sum(pw)  # seconds of speech per unit of weight
+    K, M, MAXRUN = len(phrases), len(parts), 5
+    INF = float("inf")
+    cost = [[INF] * (M + 1) for _ in range(K + 1)]
+    back = [[None] * (M + 1) for _ in range(K + 1)]
+    cost[0][0] = 0.0
+    for i in range(1, K + 1):
+        for j in range(1, M + 1):
+            best, arg = INF, None
+            for di in range(1, min(MAXRUN, i) + 1):
+                want = sum(pw[i - di:i]) * rate
+                for dj in range(1, min(MAXRUN, j) + 1):
+                    prev = cost[i - di][j - dj]
+                    if prev == INF:
+                        continue
+                    have = parts[j - 1][1] - parts[j - dj][0]  # includes inner pauses
+                    speech = sum(sd[j - dj:j])
+                    c = prev + math.log(max(speech, 0.05) / max(want, 0.05)) ** 2 + 0.15 * (di - 1) + 0.15 * (dj - 1)
+                    if have > want * 3 + 2:
+                        c += 5
+                    if c < best:
+                        best, arg = c, (di, dj)
+            cost[i][j], back[i][j] = best, arg
+    if cost[K][M] == INF:
+        return None
+    groups, i, j = [], K, M
+    while i > 0:
+        di, dj = back[i][j]
+        groups.append((list(range(i - di, i)), list(range(j - dj, j))))
+        i, j = i - di, j - dj
+    groups.reverse()
+    out = [None] * len(words)
+    for ph_ids, part_ids in groups:
+        idx = [w for p in ph_ids for w in phrases[p]]
+        spans = [parts[k] for k in part_ids]
+        speech = sum(b - a for a, b in spans)
+        wsum = sum(weights[w] for w in idx)
+
+        def at(x):  # x seconds into the speech of this group -> clock time (skips the pauses)
+            for a, b in spans:
+                if x <= b - a:
+                    return a + x
+                x -= b - a
+            return spans[-1][1]
+
+        acc = 0.0
+        for w in idx:
+            start = at(acc * speech / wsum)
+            acc += weights[w]
+            end = at(acc * speech / wsum)
+            out[w] = {"w": words[w], "s": round(max(0.0, start - 0.08), 3), "e": round(end, 3)}
+    print(f"  subtitle timing: {K} phrases matched to {M} stretches of speech", flush=True)
+    return out
+
+
 def word_times(audio: Path, script: str, total: float) -> list | None:
+    """Word timings from the voice: Whisper if WHISPER_MODEL is set and it understands the voice,
+    otherwise from the pauses."""
+    if config.WHISPER_MODEL:
+        try:
+            words = align(script, transcribe(audio), total)
+            if words:
+                return words
+        except Exception as e:  # never block the video
+            print(f"  could not time the subtitles with whisper: {e}", flush=True)
     try:
-        return align(script, transcribe(audio), total)
-    except Exception as e:  # never block the video: fall back to timing by length
-        print(f"  could not time the subtitles with whisper: {e}", flush=True)
+        return by_pauses(script, speech_parts(audio))
+    except Exception as e:
+        print(f"  could not time the subtitles by pauses: {e}", flush=True)
         return None

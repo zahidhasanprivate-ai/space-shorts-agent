@@ -83,14 +83,14 @@ jobs:
         if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
         run: |
           python -m playwright install --with-deps chromium > /dev/null
-          pip install -q faster-whisper
+          if [ -n "$WHISPER_MODEL" ]; then pip install -q faster-whisper; fi
 
       - name: Keep the Whisper model between runs
-        if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        if: vars.WHISPER_MODEL != '' && (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-${{ vars.WHISPER_MODEL || 'small' }}
+          key: whisper-${{ vars.WHISPER_MODEL }}
 
       - name: Run the agent
         timeout-minutes: 20
