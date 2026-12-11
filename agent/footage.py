@@ -1,10 +1,12 @@
 """Real space footage from NASA (public domain), cut into short clips for the animated video.
 
-Sources, in order:
-1. NASA's Scientific Visualization Studio (svs.gsfc.nasa.gov): animations and data visualizations
-   without narration.
-2. The NASA Image and Video Library (images.nasa.gov): b-roll, launches, mission animations.
-Interviews, talks and press events are skipped. Only the seconds that are needed are read
+Only real imagery, no artist's animations (they look like cartoons). Sources, in order:
+1. Real video from the NASA Image and Video Library (images.nasa.gov): time-lapses, views from
+   space, launches, telescope and spacecraft movies.
+2. Real photographs from the same library (Hubble, Webb, spacecraft), moved slowly on screen.
+3. Data visualizations from NASA's Scientific Visualization Studio made from real observations
+   (SDO, Hubble, satellites).
+Interviews, talks, illustrations, artist's concepts and simulations are skipped. Only the seconds that are needed are read
 (ffmpeg asks the server for byte ranges), so a 100 MB source costs a few MB.
 """
 from __future__ import annotations
@@ -26,8 +28,14 @@ BAD_WORDS = re.compile(
     r"b-?roll|broll|team|engineer|scientist",
     re.I,
 )
-GOOD_NASA = re.compile(r"animation|visuali[sz]ation|simulation|launch|flyover|fly-over|time-?lapse|"
-                       r"hubble|webb|rover|sunrise|from space|view of", re.I)
+FAKE = re.compile(r"illustrat|artist|concept|animat|simulat|render|cgi|model|diagram|graphic|chart|"
+                  r"infographic|map\b|mapping|false[- ]colou?r|spectr|occultation|radar|plot\b|poster|logo|patch|"
+                  r"art\b|depiction|imagined|what if", re.I)
+REAL_VIS = re.compile(r"\bSDO\b|hubble|webb|observ|imag|time-?lapse|satellite|from space|captured|"
+                      r"sees|spots|views|juno|cassini|voyager|new horizons|perseverance|curiosity", re.I)
+GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubble|webb|rover|sunrise|"
+                       r"sunset|from space|view of|views|space station|\bISS\b|SDO|eclipse|aurora|"
+                       r"captures|sees|footage|movie|landing", re.I)
 TIMEOUT = (10, 30)
 
 
@@ -42,8 +50,9 @@ def _svs_movies(query: str) -> list:
     resp.raise_for_status()
     pages = [
         r for r in resp.json().get("results", [])
-        if r.get("result_type") in ("Animation", "Visualization", "Hyperwall Visual")
-        and not BAD_WORDS.search(r.get("title", ""))
+        if r.get("result_type") == "Visualization"
+        and not BAD_WORDS.search(r.get("title", "")) and not FAKE.search(r.get("title", ""))
+        and REAL_VIS.search(r.get("title", ""))
     ]
     pages.sort(key=lambda r: -_score(r["title"], query))
     urls = []
@@ -71,10 +80,14 @@ def _nasa_movies(query: str) -> list:
     resp = requests.get(NASA, params={"q": query, "media_type": "video"}, timeout=TIMEOUT)
     resp.raise_for_status()
     urls = []
-    for item in resp.json()["collection"]["items"][:15]:
+    need = len([w for w in query.split() if len(w) > 2])
+    for item in resp.json()["collection"]["items"][:20]:
         title = item["data"][0].get("title", "")
+        if _score(title, query) < need:
+            continue
         # only clips that are pictures of space, not people talking about it
-        if BAD_WORDS.search(title) or _score(title, query) == 0 or not GOOD_NASA.search(title):
+        if (BAD_WORDS.search(title) or FAKE.search(title) or _score(title, query) == 0
+                or not GOOD_NASA.search(title)):
             continue
         try:
             files = requests.get(item["href"], timeout=TIMEOUT).json()
@@ -89,6 +102,66 @@ def _nasa_movies(query: str) -> list:
         if len(urls) >= 3:
             break
     return urls
+
+
+def _nasa_photos(query: str) -> list:
+    """Real photographs (no illustrations) matching the query: [(nasa_id, title)]."""
+    resp = requests.get(NASA, params={"q": query, "media_type": "image", "page_size": 60}, timeout=TIMEOUT)
+    resp.raise_for_status()
+    out = []
+    for item in resp.json()["collection"]["items"]:
+        d = item["data"][0]
+        title = d.get("title", "")
+        words = title + " " + " ".join(d.get("keywords") or []) + " " + (d.get("description") or "")[:300]
+        if BAD_WORDS.search(title) or FAKE.search(words) or _score(title + " " + words, query) == 0:
+            continue
+        out.append((d["nasa_id"], title))
+    # titles that name the query first
+    out.sort(key=lambda x: -_score(x[1], query))
+    return out[:6]
+
+
+def _looks(img) -> float | None:
+    """How good a picture is to fill the screen: colourful, contrasty, not mostly black or flat.
+    None if it is not usable (a raw grey strip, an empty sky, a black frame)."""
+    from PIL import ImageStat
+
+    small = img.convert("RGB").resize((96, 96))
+    lum = small.convert("L")
+    dark = sum(1 for v in lum.getdata() if v < 14) / (96 * 96)
+    contrast = ImageStat.Stat(lum).stddev[0]
+    colour = ImageStat.Stat(small.convert("HSV").getchannel("S")).mean[0]
+    if dark > 0.55 or contrast < 18 or ImageStat.Stat(lum).mean[0] < 18:
+        return None
+    return min(colour, 90) * 0.6 + contrast - dark * 40
+
+
+def photo(query: str, dest: Path, used: set) -> Path | None:
+    """A real NASA photo for the query, saved as one big JPEG, or None."""
+    from PIL import Image
+
+    from .imagery import _download
+
+    ranked = []
+    for nasa_id, title in _nasa_photos(query):
+        if nasa_id in used:
+            continue
+        small = _download(nasa_id, ("~thumb.jpg", "~small.jpg", "~medium.jpg"))
+        if small is None:
+            continue
+        look = _looks(small)
+        if look is not None:
+            ranked.append((look, nasa_id, title))
+    for look, nasa_id, title in sorted(ranked, reverse=True)[:2]:
+        img = _download(nasa_id)
+        if not img or min(img.size) < 600:
+            continue
+        img.thumbnail((2200, 2200), Image.LANCZOS)
+        img.save(dest, "JPEG", quality=90)
+        used.add(nasa_id)
+        print(f"  photo for '{query}': NASA {nasa_id} ({title[:60]})", flush=True)
+        return dest
+    return None
 
 
 def _length(url: str) -> float:
@@ -112,12 +185,49 @@ def _brightness(path: Path) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def _queries(query: str) -> list:
+    words = query.split()
+    return [query] + ([" ".join(words[:-1])] if len(words) > 1 else [])
+
+
+def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | None:
+    total = _length(url)
+    if total < 4:
+        return None
+    need = min(seconds + 1.0, 14.0)
+    start = max(0.0, min(total * 0.3, total - need - 0.5))
+    try:
+        run(["ffmpeg", "-y", "-ss", f"{start:.2f}", "-i", url, "-t", f"{need:.2f}", "-an",
+             "-vf", "scale=1280:-2:flags=bicubic,fps=30", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "20", str(dest)], timeout=180)
+    except (RuntimeError, subprocess.TimeoutExpired) as e:
+        print(f"  could not cut footage from {url}: {str(e)[:200]}", flush=True)
+        return None
+    if dest.exists() and dest.stat().st_size > 50_000 and _brightness(dest) >= 18 and _video_looks(dest):
+        used.add(url)
+        print(f"  video for '{query}': {url}", flush=True)
+        return dest
+    print(f"  skipped video {url}: it doesn't show enough", flush=True)
+    return None
+
+
+def _video_looks(path: Path) -> bool:
+    from PIL import Image
+
+    frame = path.with_suffix(".check.jpg")
+    try:
+        run(["ffmpeg", "-y", "-ss", "1", "-i", str(path), "-frames:v", "1", str(frame)], timeout=60)
+        return _looks(Image.open(frame)) is not None
+    except (RuntimeError, OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
     """A silent clip of about `seconds` from footage that matches the query, or None."""
     words = query.split()
     candidates = []
     for q in [query] + ([" ".join(words[:-1])] if len(words) > 1 else []):
-        for search in (_svs_movies, _nasa_movies):
+        for search in (_svs_movies,):
             try:
                 candidates += [u for u in search(q) if u not in used and u not in candidates]
             except (requests.RequestException, ValueError, KeyError) as e:
@@ -164,6 +274,29 @@ def prepare(scenes: list, workdir: Path, budget: float = 240.0) -> dict:
             print("  footage time budget used up; the rest are drawn instead", flush=True)
             break
         seconds = s["end"] - s["start"] + 0.6
+        # real video of the thing itself first; then a real photo; then a real-data visualization
+        path = None
+        try:
+            for q in _queries(s["query"])[:1]:  # the full query only: a video must be about it
+                for url in _nasa_movies(q):
+                    if url not in used and (path := _cut(url, seconds, workdir / f"footage{i}.mp4", used, q)):
+                        break
+                if path:
+                    break
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  video search '{s['query']}' failed: {e}", flush=True)
+        if path:
+            out[i] = frames(path, workdir / f"footage{i}")
+            continue
+        try:
+            for q in _queries(s["query"]):
+                if (still := photo(q, workdir / f"photo{i}.jpg", used)):
+                    out[i] = [still]
+                    break
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  photo search '{s['query']}' failed: {e}", flush=True)
+        if i in out:
+            continue
         path = clip(s["query"], seconds, workdir / f"footage{i}.mp4", used)
         if path:
             out[i] = frames(path, workdir / f"footage{i}")

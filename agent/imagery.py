@@ -1,0 +1,125 @@
+"""Real NASA photographs (public domain) for the animated videos.
+
+- planet_photos: a real photo for each planet/star/galaxy that appears, with the black sky made
+  transparent, so the drawn planets are replaced by the real ones.
+- backdrop: a real deep-space photo (Hubble / Webb / Spitzer) behind the whole video, a different
+  one for every video.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import io
+
+import requests
+from PIL import Image
+
+ASSET = "https://images-api.nasa.gov/asset/{}"
+TIMEOUT = (10, 40)
+
+# hand-picked full-disk photos (checked by eye); the first that downloads is used
+BODY_PHOTOS = {
+    "earth": ["GSFC_20171208_Archive_e002131", "GSFC_20171208_Archive_e001386"],
+    "moon": ["PIA00405", "S90-55757"],
+    "mars": ["PIA00407", "PIA01249"],
+    "jupiter": ["PIA22946", "PIA01262"],
+    "saturn": ["PIA05982", "PIA01464"],
+    "sun": ["PIA03149", "GSFC_20171208_Archive_e000759"],
+    "uranus": ["PIA18182"],
+    "neptune": ["PIA02210"],
+    "venus": ["PIA00271"],
+    "mercury": ["PIA15162"],
+    "pluto": ["PIA19952"],
+    "nebula": ["PIA03606"],
+}
+
+# real deep-space photos for the background; each video gets a different one
+BACKDROPS = [
+    "carina_nebula", "GSFC_20171208_Archive_e000842", "PIA03096", "GSFC_20171208_Archive_e002074",
+    "PIA25433", "hubble-sees-a-legion-of-galaxies_25608651281_o", "GSFC_20171208_Archive_e001651",
+    "PIA01322", "GSFC_20171208_Archive_e002105", "GSFC_20171208_Archive_e000118", "PIA14415",
+    "PIA13118", "GSFC_20171208_Archive_e002020", "PIA23646", "PIA14728", "PIA13453",
+    "GSFC_20171208_Archive_e000687", "GSFC_20171208_Archive_e000877", "PIA09108", "PIA15260",
+    "PIA09107", "GSFC_20171208_Archive_e000191", "GSFC_20171208_Archive_e001677",
+    "GSFC_20171208_Archive_e000282", "PIA12348", "PIA17563",
+]
+
+
+def _download(nasa_id: str, sizes=("~large.jpg", "~medium.jpg", "~orig.jpg")) -> Image.Image | None:
+    try:
+        files = requests.get(ASSET.format(nasa_id), timeout=TIMEOUT).json()["collection"]["items"]
+        hrefs = [f["href"] for f in files]
+        for size in sizes:
+            pick = [h for h in hrefs if h.lower().endswith(size)]
+            if pick:
+                data = requests.get(pick[0].replace("http://", "https://").replace(" ", "%20"),
+                                    timeout=TIMEOUT).content
+                return Image.open(io.BytesIO(data)).convert("RGB")
+    except (requests.RequestException, ValueError, KeyError, OSError) as e:
+        print(f"  could not get NASA photo {nasa_id}: {e}", flush=True)
+    return None
+
+
+def _data_url(img: Image.Image, fmt: str = "JPEG") -> str:
+    buf = io.BytesIO()
+    if fmt == "PNG":
+        img.save(buf, "PNG", optimize=True)
+    else:
+        img.save(buf, "JPEG", quality=88)
+    return f"data:image/{fmt.lower()};base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def cutout(img: Image.Image, size: int = 720) -> Image.Image:
+    """Crop to the object, square, with the black sky turned transparent."""
+    lum = img.convert("L")
+    box = lum.point(lambda v: 255 if v > 28 else 0).getbbox()
+    if box:
+        img = img.crop(box)
+    w, h = img.size
+    side = max(w, h)
+    square = Image.new("RGB", (side, side))
+    square.paste(img, ((side - w) // 2, (side - h) // 2))
+    square = square.resize((size, size), Image.LANCZOS)
+    alpha = square.convert("L").point(lambda v: min(255, max(0, (v - 6) * 9)))
+    out = square.convert("RGBA")
+    out.putalpha(alpha)
+    return out
+
+
+def _round_fade(img: Image.Image, inner: float = 0.78) -> Image.Image:
+    """Fade the corners out in a circle (for the Sun's glow and nebulae)."""
+    size = img.size[0]
+    mask = Image.radial_gradient("L").resize((size, size))  # 0 in the middle, 255 at the corners
+    edge = mask.point(lambda v: 255 if v < 128 * inner else max(0, int(255 - (v - 128 * inner) * 255 / (128 * (1 - inner) + 1))))
+    from PIL import ImageChops
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), edge))
+    return img
+
+
+def planet_photos(names: set) -> dict:
+    """{body name: PNG data URL} for the bodies that have a real photo."""
+    out = {}
+    for name in sorted(names):
+        for nasa_id in BODY_PHOTOS.get(name, []):
+            img = _download(nasa_id, ("~medium.jpg", "~large.jpg", "~orig.jpg"))
+            if img and min(img.size) >= 300:
+                cut = cutout(img)
+                if name in ("sun", "nebula"):
+                    cut = _round_fade(cut)
+                out[name] = _data_url(cut, "PNG")
+                print(f"  real photo for {name}: NASA {nasa_id}", flush=True)
+                break
+    return out
+
+
+def backdrop(key: str) -> str | None:
+    """A real deep-space photo as a JPEG data URL, chosen by the video's title (different per video)."""
+    start = int(hashlib.sha1(key.encode()).hexdigest(), 16) % len(BACKDROPS)
+    for k in range(4):
+        nasa_id = BACKDROPS[(start + k) % len(BACKDROPS)]
+        img = _download(nasa_id)
+        if img and min(img.size) >= 500:
+            img.thumbnail((1600, 1600))
+            print(f"  background photo: NASA {nasa_id}", flush=True)
+            return _data_url(img)
+    return None

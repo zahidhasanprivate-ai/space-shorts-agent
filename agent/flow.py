@@ -256,7 +256,7 @@ def build_animated(script: dict, voice_file, workdir):
         bed = music.make(video.duration(audio), workdir / "music.wav")
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     scenes = scenes_for(script)
-    plan = {"script": script["script"], "scenes": scenes,
+    plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"),
             "thumbnail": writer.thumbnail_from(script, scenes)}
     return animate.build(audio, plan, workdir, end_card=animate.END_CARD, voice=workdir / "voice.wav")
 

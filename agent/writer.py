@@ -148,10 +148,11 @@ Narration:
 
 Scene types (use the fields listed; all text in Bangla, short: headings at most 6 words,
 labels/pills at most 5 words):
-- "footage": a real NASA video clip (animation or visualization) shown in a frame. fields:
-  query (1-3 plain English words for NASA's video archive, naming a real object or event, e.g.
-  "black hole", "supernova", "Mars", "solar flare", "Saturn rings", "rocket launch", "galaxy
-  collision"), heading, label (optional), body (a fallback picture if no clip is found).
+- "footage": real NASA imagery filling the screen (a real video or photograph of the actual
+  object, never an illustration). fields: query (1-3 plain English words naming a real object or
+  real event that NASA has photographed, e.g. "Olympus Mons", "Jupiter Great Red Spot", "Saturn
+  rings", "solar flare", "Crab Nebula", "Andromeda galaxy", "Earth from space", "rocket launch",
+  "Mars surface", "Pillars of Creation"), heading, label (optional), body (a fallback picture).
 - "diagram": one object with 2-3 labelled callouts pointing at it (parts, features, layers).
   fields: heading, body, labels: ["...", "..."] (each at most 4 words).
 - "steps": a cause-and-effect chain of 2-3 steps with arrows. fields: heading,

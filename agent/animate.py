@@ -6,6 +6,8 @@ writer.storyboard(). The drawing code is agent/anim/scene.html.
 from __future__ import annotations
 
 import base64
+import hashlib
+import json
 import re
 import subprocess
 import time
@@ -385,7 +387,7 @@ def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
 def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
     """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
     voice: the cleaned voice alone, to time the subtitles by listening to it."""
-    from . import align, footage
+    from . import align, footage, imagery
 
     total = duration(audio)
     if voice and not plan.get("words"):
@@ -399,5 +401,11 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
     clips = footage.prepare(data["scenes"], workdir)
+    # real photos for the planets on screen, and a background photo of its own for this video
+    used = json.dumps([data["scenes"], data.get("thumbnail")])
+    data["photos"] = imagery.planet_photos({b for b in imagery.BODY_PHOTOS if f'"{b}"' in used})
+    key = plan.get("title") or plan["script"]
+    data["seed"] = int(hashlib.sha1(key.encode()).hexdigest()[:6], 16)
+    data["backdrop"] = imagery.backdrop(key)
     audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir, clips)
