@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818098,
+  "telegram_offset": 284818111,
   "next_job_id": 12,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -31,7 +31,8 @@
       "21:00"
     ],
     "2026-12-12": [
-      "09:00"
+      "09:00",
+      "15:00"
     ]
   },
   "jobs": {
@@ -1055,7 +1056,7 @@
     },
     "10": {
       "id": "10",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-11T08:47:03+00:00",
       "script": {
         "topic": "The Great Attractor pulling our galaxy",
@@ -1080,11 +1081,282 @@
           "Chandra X-ray",
           "supercluster",
           "deep field"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "আপনি কি জানেন, এই মুহূর্তে আমরা সবাই মহাকাশের এক অদৃশ্য দানবের দিকে অবিশ্বাস্য গতিতে ছুটে চলেছি?",
+            "text": "মহাকাশের অদৃশ্য দানবের টান!",
+            "body": "galaxy"
+          },
+          {
+            "type": "zoom",
+            "say": "আমাদের পৃথিবী, সূর্য, এমনকি পুরো মিল্কিওয়ে গ্যালাক্সি প্রতি সেকেন্ডে প্রায় ছয়শত কিলোমিটার গতিতে মহাকাশের এক নির্দিষ্ট বিন্দুর দিকে ধেয়ে যাচ্ছে।",
+            "heading": "ছুটে চলা মহাজাগতিক কাফেলা",
+            "items": [
+              {
+                "body": "earth",
+                "label": "আমাদের পৃথিবী"
+              },
+              {
+                "body": "sun",
+                "label": "সূর্য"
+              },
+              {
+                "body": "galaxy",
+                "label": "মিল্কিওয়ে গ্যালাক্সি"
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "say": "প্রতি ঘণ্টায় এই গতি প্রায় বাইশ লাখ কিলোমিটার!",
+            "heading": "ছুটে চলার অবিশ্বাস্য গতি",
+            "value": 22.0,
+            "unit": "লাখ কিমি প্রতি ঘণ্টা",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কেন? কী টানছে আমাদের?",
+            "query": "Milky Way galaxy",
+            "heading": "মহাজাগতিক টান",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "বিজ্ঞানীরা এই মহাজাগতিক রহস্যের নাম দিয়েছেন ‘দ্য গ্রেট অ্যাট্রাক্টর’। এটি কোনো একক বস্তু নয়।",
+            "body": "galaxy",
+            "heading": "দ্য গ্রেট অ্যাট্রাক্টর",
+            "highlight": "রহস্যময় অঞ্চল"
+          },
+          {
+            "type": "diagram",
+            "say": "এটি মহাবিশ্বের এমন এক শক্তিশালী মহাকর্ষীয় অঞ্চল, যা আমাদের ছায়াপথসহ আশপাশের লাখ লাখ গ্যালাক্সিকে নিজের দিকে টেনে নিচ্ছে।",
+            "heading": "মহাকর্ষের প্রবল টান",
+            "body": "galaxy",
+            "labels": [
+              "আমাদের মিল্কিওয়ে",
+              "লাখ লাখ গ্যালাক্সি"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সবচেয়ে অদ্ভুত বিষয় কী জানেন? আমরা আজ পর্যন্ত এটিকে সরাসরি সাধারণ চোখে দেখতেই পারিনি!",
+            "query": "Hubble deep field",
+            "heading": "দৃষ্টির আড়ালে লুকিয়ে",
+            "body": "universe"
+          },
+          {
+            "type": "list",
+            "say": "কারণ এই দৈত্যটি নিখুঁতভাবে লুকিয়ে আছে আমাদের নিজেদের মিল্কিওয়ে ছায়াপথের ঠিক পেছনের অংশে।",
+            "heading": "লুকিয়ে থাকার কারণ",
+            "items": [
+              "ছায়াপথের পেছনের অংশ",
+              "সাধারণ দৃষ্টির আড়ালে"
+            ]
+          },
+          {
+            "type": "steps",
+            "say": "জ্যোতির্বিজ্ঞানীরা এই অন্ধকার অঞ্চলটিকে বলেন ‘জোন অব অ্যাভয়ডেন্স’।",
+            "heading": "জোন অব অ্যাভয়ডেন্স",
+            "steps": [
+              {
+                "text": "আমাদের ছায়াপথ",
+                "body": "galaxy"
+              },
+              {
+                "text": "অন্ধকার অঞ্চল সৃষ্টি",
+                "body": "nebula"
+              }
+            ]
+          },
+          {
+            "type": "diagram",
+            "say": "আমাদের ছায়াপথের কেন্দ্রস্থলে থাকা শত কোটি তারা, গ্যাস আর ঘন মহাজাগতিক ধূলিকণা এক দুর্ভেদ্য দেয়াল তৈরি করে রেখেছে।",
+            "heading": "গ্যালাক্সির কেন্দ্রস্থল",
+            "body": "galaxy",
+            "labels": [
+              "শত কোটি তারা",
+              "ঘন মহাজাগতিক ধূলিকণা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সাধারণ অপটিক্যাল টেলিস্কোপের আলো সেই দেয়াল ভেদ করতে পারে না।",
+            "query": "interstellar dust",
+            "heading": "দুর্ভেদ্য মহাজাগতিক দেয়াল",
+            "body": "nebula"
+          },
+          {
+            "type": "body",
+            "say": "সত্তরের দশকে বিজ্ঞানীরা লক্ষ্য করেন, মহাবিশ্ব চারিদিকে সমানভাবে ছড়িয়ে পড়ার কথা থাকলেও, মিল্কিওয়ের গতি একমুখী।",
+            "heading": "রহস্যের প্রথম সূত্র",
+            "items": [
+              {
+                "when": "১৯৭০ এর দশক",
+                "text": "মিল্কিওয়ের অদ্ভুত একমুখী গতি"
+              }
+            ],
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "মনে হচ্ছিল, কেউ যেন এক অদৃশ্য সুতো দিয়ে পুরো গ্যালাক্সিকেই টেনে নিয়ে যাচ্ছে।",
+            "body": "galaxy",
+            "heading": "অদৃশ্য সুতোর টান",
+            "highlight": "মহাকর্ষীয় টান"
+          },
+          {
+            "type": "steps",
+            "say": "পরবর্তীতে এক্স-রে ও ইনফ্রারেড তরঙ্গ ব্যবহার করে সেই ধূলিকণার পর্দা সরানো সম্ভব হয়।",
+            "heading": "পর্দা সরানোর প্রযুক্তি",
+            "steps": [
+              {
+                "text": "ইনফ্রারেড ও এক্স-রে তরঙ্গ",
+                "body": "black_hole"
+              },
+              {
+                "text": "ধূলিকণার পর্দা ভেদ",
+                "body": "nebula"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে দেখা মিলল ‘নরমা ক্লাস্টার’ নামের এক সুবিশাল গ্যালাক্সি স্তূপের।",
+            "query": "galaxy cluster",
+            "heading": "নরমা ক্লাস্টার উন্মোচন",
+            "body": "galaxy"
+          },
+          {
+            "type": "distance",
+            "say": "এটি পৃথিবী থেকে প্রায় বাইশ কোটি আলোকবর্ষ দূরে।",
+            "heading": "বিশাল মহাজাগতিক দূরত্ব",
+            "from": "earth",
+            "to": "galaxy",
+            "from_label": "আমাদের পৃথিবী",
+            "to_label": "নরমা ক্লাস্টার",
+            "value": "২২ কোটি আলোকবর্ষ"
+          },
+          {
+            "type": "number",
+            "say": "এর ভর আমাদের সূর্যের তুলনায় প্রায় দশ হাজার ট্রিলিয়ন গুণ বেশি!",
+            "heading": "দানবীয় ভর",
+            "value": 10000.0,
+            "unit": "ট্রিলিয়ন গুণ সূর্যের ভর",
+            "body": "sun"
+          },
+          {
+            "type": "compare",
+            "say": "ভাবুন একবার, কতটা দানবীয় মহাকর্ষ থাকলে পুরো মহাবিশ্বের এক বিশাল অংশকে এভাবে নাড়িয়ে দেওয়া যায়!",
+            "heading": "দানবীয় মহাকর্ষ শক্তি",
+            "small": "galaxy",
+            "big": "universe",
+            "ratio": 1000.0,
+            "small_label": "আমাদের ছায়াপথ",
+            "big_label": "মহাবিশ্ব"
+          },
+          {
+            "type": "bars",
+            "say": "কিন্তু আসল চমক অপেক্ষা করছিল আরও গভীরে। বিজ্ঞানীরা হিসাব কষে দেখলেন, নরমা ক্লাস্টারের যে ভর, তা আমাদের এত জোরে টানার জন্য যথেষ্ট নয়।",
+            "heading": "টানের শক্তির হিসাব",
+            "items": [
+              {
+                "label": "নরমা ক্লাস্টারের ভর",
+                "value": 30.0,
+                "display": "অপ্রতুল ভর"
+              },
+              {
+                "label": "প্রয়োজনীয় ভর",
+                "value": 100.0,
+                "display": "বিশাল শক্তি"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তাহলে পেছনের আসল চালিকাশক্তি কে? আরও দূরে চোখ ফেলে তারা খুঁজে পেলেন ‘শ্যাপলি সুপারক্লাস্টার’।",
+            "query": "Shapley supercluster",
+            "heading": "শ্যাপলি সুপারক্লাস্টার",
+            "body": "universe"
+          },
+          {
+            "type": "zoom",
+            "say": "এটি মহাবিশ্বের অন্যতম বৃহৎ দৃশ্যমান মহাকর্ষীয় কাঠামো, যেখানে একসঙ্গে আট হাজারের বেশি গ্যালাক্সি জড়ো হয়ে আছে!",
+            "heading": "দানবীয় মহাজাগতিক কাঠামো",
+            "items": [
+              {
+                "body": "galaxy",
+                "label": "৮০০০+ গ্যালাক্সি"
+              },
+              {
+                "body": "universe",
+                "label": "শ্যাপলি সুপারক্লাস্টার"
+              }
+            ]
+          },
+          {
+            "type": "orbit",
+            "say": "আসলে গ্রেট অ্যাট্রাক্টর নিজেও এই মহাপরাক্রমশালী শ্যাপলি সুপারক্লাস্টারের টানে ছুটে চলেছে।",
+            "heading": "মহা আকর্ষণের চক্র",
+            "center": "universe",
+            "orbiter": "galaxy",
+            "label": "শ্যাপলির প্রবল টান"
+          },
+          {
+            "type": "footage",
+            "say": "এখন প্রশ্ন হলো, এই অন্ধ গতির পরিণতি কী? আমরা কি কোনোদিন ওই মহাজাগতিক দানবের ভেতরে আছড়ে পড়ব?",
+            "query": "colliding galaxies",
+            "heading": "ভবিষ্যতের মহাজাগতিক পরিণতি",
+            "body": "galaxy"
+          },
+          {
+            "type": "list",
+            "say": "স্বস্তির খবর হলো, তা কখনো ঘটবে না।",
+            "heading": "সংঘর্ষ ঘটবে না",
+            "items": [
+              "গতি থামবে না",
+              "কিন্তু পৌঁছানো অসম্ভব"
+            ]
+          },
+          {
+            "type": "compare",
+            "say": "কারণ আমাদের এগিয়ে চলার চেয়েও, ডার্ক এনার্জির প্রভাবে মহাবিশ্বের সম্প্রসারণের গতি অনেক বেশি।",
+            "heading": "গতির অসম লড়াই",
+            "small": "galaxy",
+            "big": "universe",
+            "ratio": 100.0,
+            "small_label": "ছুটে চলার গতি",
+            "big_label": "মহাবিশ্বের বিস্তার"
+          },
+          {
+            "type": "distance",
+            "say": "স্থান নিজেই এত দ্রুত প্রসারিত হচ্ছে যে, আমরা কখনোই সেই চরম বিন্দুতে পৌঁছাতে পারব না।",
+            "heading": "অনন্ত বিস্তার",
+            "from": "earth",
+            "to": "galaxy",
+            "from_label": "মিল্কিওয়ে গ্যালাক্সি",
+            "to_label": "গ্রেট অ্যাট্রাক্টর",
+            "value": "ক্রমপ্রসারমান দূরত্ব"
+          },
+          {
+            "type": "outro",
+            "say": "মহাবিশ্বের এই অনন্ত টান আর অজানা রহস্য নিয়ে আপনার কী মতামত? কমেন্টে জানান!",
+            "text": "আপনার মতামত কী?",
+            "sub": "কমেন্টে জানান!",
+            "body": "universe"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাবিশ্বের অদৃশ্য দানব",
+          "badge": "২২ লাখ কিমি গতি!",
+          "body": "galaxy"
+        }
       },
       "script_msg_id": 131,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 203,
+      "video_file_id": "BAACAgUAAxkDAAPLax0RTDcsHyxX9upXfU9HAZ7on_AAAismAAK5QuhU94IxBnDY3W89BA",
       "youtube_id": null,
       "parts": [
         {
@@ -1104,7 +1376,19 @@
           "msg_id": 135
         }
       ],
-      "part_voices": {}
+      "part_voices": {
+        "0": "AwACAgUAAxkBAAO6ax0LN5TN6kprwxHOkeMhUHqycs4AAhsmAAK5QuhUaBshwvxzIrg9BA",
+        "1": "AwACAgUAAxkBAAO7ax0LkaOJ9swojNlkzYFqQSvynskAAhwmAAK5QuhUuKljByo9oCE9BA",
+        "2": "AwACAgUAAxkBAAO8ax0L0pXz4HJgM-RIuTS77Mzk3WUAAh4mAAK5QuhUyAEzcqschwQ9BA",
+        "3": "AwACAgUAAxkBAAO-ax0MpgJUyRsqkIyG82T19yjTVlUAAiEmAAK5QuhUNr4BWDCNCTA9BA"
+      },
+      "voice_parts": [
+        "AwACAgUAAxkBAAO6ax0LN5TN6kprwxHOkeMhUHqycs4AAhsmAAK5QuhUaBshwvxzIrg9BA",
+        "AwACAgUAAxkBAAO7ax0LkaOJ9swojNlkzYFqQSvynskAAhwmAAK5QuhUuKljByo9oCE9BA",
+        "AwACAgUAAxkBAAO8ax0L0pXz4HJgM-RIuTS77Mzk3WUAAh4mAAK5QuhUyAEzcqschwQ9BA",
+        "AwACAgUAAxkBAAO-ax0MpgJUyRsqkIyG82T19yjTVlUAAiEmAAK5QuhUNr4BWDCNCTA9BA"
+      ],
+      "thumb_file_id": "BQACAgUAAxkDAAPMax0RTRTzZ-LTBzUf2dY55EdnpscAAiwmAAK5QuhUjXb89pV7Sak9BA"
     },
     "11": {
       "id": "11",
