@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818113,
+  "telegram_offset": 284818117,
   "next_job_id": 13,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -1447,7 +1447,7 @@
     },
     "12": {
       "id": "12",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-13T16:17:31+00:00",
       "script": {
         "topic": "Voyager 1: The Farthest Human Object",
@@ -1473,11 +1473,274 @@
           "Golden Record",
           "Pale Blue Dot",
           "Deep Space Network"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "কল্পনা করুন, সম্পূর্ণ নিঃসীম অন্ধকারের মধ্যে মানুষের তৈরি একটি ছোট যন্ত্র পৃথিবী থেকে দুই হাজার চারশো কোটি কিলোমিটার দূরে একা একা ছুটে চলেছে!",
+            "text": "অন্ধকারে একা ছুটছে মহাকাশযান!",
+            "body": "rocket"
+          },
+          {
+            "type": "distance",
+            "say": "এর নাম ভয়েজার-১। এটি মানব ইতিহাসের সবচেয়ে দূরবর্তী বস্তু।",
+            "heading": "মানব ইতিহাসের সবচেয়ে দূরবর্তী বস্তু",
+            "from": "earth",
+            "to": "rocket",
+            "from_label": "পৃথিবী",
+            "to_label": "ভয়েজার-১",
+            "value": "২,৪০০ কোটি কিমি"
+          },
+          {
+            "type": "travel",
+            "say": "এই দূরত্বটি আসলে কতটা বিশাল? আলো এক সেকেন্ডে তিন লাখ কিলোমিটার যায়।",
+            "heading": "আলোর অবিশ্বাস্য তীব্র গতি",
+            "vehicle": "light",
+            "speed": "সেকেন্ডে ৩ লাখ কিমি"
+          },
+          {
+            "type": "number",
+            "say": "সেই আলো পৃথিবী থেকে ভয়েজার-১ এ পৌঁছাতে সময় নেয় বাইশ ঘণ্টারও বেশি!",
+            "heading": "আলোর পৌঁছাতে লাগা সময়",
+            "value": 22.0,
+            "unit": "ঘণ্টার বেশি",
+            "body": "rocket"
+          },
+          {
+            "type": "bars",
+            "say": "সাধারণ জেট বিমানে চড়ে এই দূরত্ব পার হতে আপনার সময় লাগবে প্রায় তিন হাজার বছর।",
+            "heading": "জেট বিমানে এই পথ পাড়ি দিতে সময়",
+            "items": [
+              {
+                "label": "আলোর গতি",
+                "value": 22.0,
+                "display": "২২ ঘণ্টা"
+              },
+              {
+                "label": "জেট বিমান",
+                "value": 3000.0,
+                "display": "৩,০০০ বছর"
+              }
+            ]
+          },
+          {
+            "type": "body",
+            "say": "অথচ এই মহাকাশযানটি তৈরি হয়েছিল ১৯৭৭ সালে।",
+            "heading": "ভয়েজারের মহাজাগতিক যাত্রা শুরু",
+            "items": [
+              {
+                "when": "১৯৭৭ সাল",
+                "text": "ভয়েজার-১ উৎক্ষেপণ"
+              }
+            ],
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "উদ্দেশ্য ছিল মাত্র পাঁচ বছরের এক অভিযান—বৃহস্পতি আর শনি গ্রহকে কাছ থেকে দেখা।",
+            "query": "Jupiter Great Red Spot",
+            "heading": "বৃহস্পতি ও শনি পর্যবেক্ষণ মিশন",
+            "label": "বৃহস্পতি গ্রহ",
+            "body": "jupiter"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু বিজ্ঞানীদের তাক লাগিয়ে এটি এখনও বেঁচে আছে।",
+            "query": "Saturn rings",
+            "heading": "শনি গ্রহের বলয় পার হয়ে চলা",
+            "label": "শনি গ্রহ",
+            "body": "saturn"
+          },
+          {
+            "type": "zoom",
+            "say": "২০১২ সালে এটি আমাদের সৌরজগতের সীমানা পার হয়ে প্রবেশ করে আন্তঃনাক্ষত্রিক মহাকাশে, যেখানে সূর্যের কোনো প্রভাব নেই।",
+            "heading": "সৌরজগত পেরিয়ে মহাশূন্যে",
+            "items": [
+              {
+                "body": "sun",
+                "label": "সৌরজগত"
+              },
+              {
+                "body": "galaxy",
+                "label": "আন্তঃনাক্ষত্রিক মহাকাশ"
+              }
+            ]
+          },
+          {
+            "type": "diagram",
+            "say": "সবচেয়ে অবিশ্বাস্য ব্যাপার হলো এর প্রযুক্তি। ভয়েজার-১ এর কম্পিউটারের মেমরি আপনার গাড়ির ডিজিটাল চাবির চেয়েও কম!",
+            "heading": "পুরোনো প্রযুক্তির আশ্চর্য কীর্তি",
+            "body": "rocket",
+            "labels": [
+              "কম্পিউটার মেমরি অতি সামান্য",
+              "গাড়ির চাবির চেয়েও কম"
+            ]
+          },
+          {
+            "type": "number",
+            "say": "এটি পৃথিবীতে যে সংকেত পাঠায়, তার শক্তি মাত্র কুড়ি ওয়াট—একটি সাধারণ ফ্রিজের বাল্বের সমান।",
+            "heading": "সংকেত পাঠানোর সামান্য শক্তি",
+            "value": 20.0,
+            "unit": "ওয়াট",
+            "body": "rocket"
+          },
+          {
+            "type": "body",
+            "say": "মহাকাশের ভয়াবহ ঠান্ডা আর বিকিরণ সহ্য করেও এটি আজও তথ্য পাঠিয়ে যাচ্ছে।",
+            "body": "rocket",
+            "heading": "আজও টিকে থাকা মহাজাগতিক দূত",
+            "highlight": "তথ্য প্রেরণ"
+          },
+          {
+            "type": "diagram",
+            "say": "এই মহাকাশযানের বুকে বিজ্ঞানীরা জুড়ে দিয়েছেন সোনার তৈরি একটি ডিস্ক বা 'গোল্ডেন রেকর্ড'।",
+            "heading": "ভয়েজারের বুকে গোল্ডেন রেকর্ড",
+            "body": "rocket",
+            "labels": [
+              "সোনার প্রলেপযুক্ত ডিস্ক",
+              "পৃথিবীর চিরন্তন বার্তা"
+            ]
+          },
+          {
+            "type": "list",
+            "say": "এতে রয়েছে পৃথিবীর ১১৫টি ছবি, নানা প্রাকৃতিক শব্দ আর পঞ্চান্নটি ভাষার শুভেচ্ছা বার্তা।",
+            "heading": "গোল্ডেন রেকর্ডের ভেতরে কী আছে?",
+            "items": [
+              "১১৫টি ঐতিহাসিক ছবি",
+              "নানা প্রাকৃতিক শব্দ",
+              "৫৫টি ভাষার শুভেচ্ছা বার্তা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি শুনলে অবাক হবেন, এর মধ্যে আমাদের বাংলা ভাষাও রয়েছে! সেখানে বলা আছে, 'নমস্কার, বিশ্বের শান্তি হোক।'",
+            "query": "Earth from space",
+            "heading": "মহাশূন্যে বাংলা ভাষার কণ্ঠ",
+            "label": "নমস্কার, বিশ্বের শান্তি হোক",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "১৯৯০ সালে বিজ্ঞানী কার্ল সাগানের অনুরোধে ভয়েজার তার ক্যামেরা ঘুরিয়ে পৃথিবীর শেষ ছবি তুলেছিল।",
+            "heading": "ক্যামেরা ঘুরিয়ে পৃথিবীর শেষ ছবি",
+            "items": [
+              {
+                "when": "১৯৯০ সাল",
+                "text": "পৃথিবীর শেষ ছবি গ্রহণ"
+              }
+            ],
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "সেই ঐতিহাসিক ছবির নাম 'পেল ব্লু ডট'।",
+            "query": "Earth from space",
+            "heading": "ঐতিহাসিক পেল ব্লু ডট",
+            "label": "পেল ব্লু ডট",
+            "body": "earth"
+          },
+          {
+            "type": "compare",
+            "say": "সুবিশাল মহাশূন্যের একফালি আলোর রশ্মিতে আমাদের পুরো পৃথিবীটি সেখানে কেবল একটি ক্ষুদ্র নীল ধূলিকণার মতো ফুটে উঠেছিল।",
+            "heading": "মহাশূন্যের বুকে আমাদের পৃথিবী",
+            "small": "earth",
+            "big": "sun",
+            "ratio": 109.0,
+            "small_label": "ক্ষুদ্র নীল বিন্দু পৃথিবী",
+            "big_label": "সুবিশাল সূর্য"
+          },
+          {
+            "type": "body",
+            "say": "কিন্তু মানুষের এই মহাকাব্যিক দূতের শেষ সময় এখন খুব কাছে।",
+            "body": "rocket",
+            "heading": "শেষ সময়ের মুখোমুখি ভয়েজার",
+            "highlight": "বিদায়বেলা"
+          },
+          {
+            "type": "steps",
+            "say": "এর প্লুটোনিয়াম চালিত পারমাণবিক ব্যাটারির শক্তি দ্রুত ফুরিয়ে আসছে।",
+            "heading": "ব্যাটারির শক্তি ক্ষয়",
+            "steps": [
+              {
+                "text": "প্লুটোনিয়াম ব্যাটারির ক্ষয়",
+                "body": "rocket"
+              },
+              {
+                "text": "বিদ্যুৎ উৎপাদন হ্রাস",
+                "body": "rocket"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "say": "বিজ্ঞানীরা শক্তি বাঁচাতে একে একে এর বৈজ্ঞানিক যন্ত্রপাতি বন্ধ করে দিচ্ছেন।",
+            "heading": "যন্ত্রপাতি ক্রমান্বয়ে বন্ধের সিদ্ধান্ত",
+            "steps": [
+              {
+                "text": "বিদ্যুৎ সঞ্চয় চেষ্টা",
+                "body": "rocket"
+              },
+              {
+                "text": "বৈজ্ঞানিক সেন্সর বন্ধ",
+                "body": "rocket"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "খুব শীঘ্রই ভয়েজার-১ চিরতরে নীরব হয়ে যাবে।",
+            "query": "Pillars of Creation",
+            "heading": "চিরতরে স্তব্ধ হওয়ার পথে",
+            "label": "মহাশূন্যের নীরবতা",
+            "body": "nebula"
+          },
+          {
+            "type": "travel",
+            "say": "তবে যোগাযোগ বন্ধ হলেও এর অনন্ত যাত্রা কখনো থামবে না। মহাকাশের শূন্যতায় কোনো বাধা না থাকায় প্রতি সেকেন্ডে প্রায় সতেরো কিলোমিটার গতিতে এটি এগিয়ে চলবে।",
+            "heading": "অনন্ত যাত্রায় ছুটছে ভয়েজার",
+            "vehicle": "rocket",
+            "speed": "সেকেন্ডে ১৭ কিমি"
+          },
+          {
+            "type": "number",
+            "say": "আজ থেকে প্রায় চল্লিশ হাজার বছর পর এটি অন্য একটি তারার কাছাকাছি পৌঁছাবে।",
+            "heading": "অন্য তারার কাছে পৌঁছানোর সময়",
+            "value": 40000.0,
+            "unit": "বছর পর",
+            "body": "red_star"
+          },
+          {
+            "type": "zoom",
+            "say": "এমনকি লাখ লাখ বছর পর যখন হয়তো পৃথিবীতে কোনো মানুষই থাকবে না, তখনও গ্যালাক্সির বুকে ভাসতে থাকবে এই যানটি—আমাদের অস্তিত্বের এক চিরন্তন স্মৃতিচিহ্ন হিসেবে।",
+            "heading": "গ্যালাক্সির বুকে চিরন্তন স্মৃতিচিহ্ন",
+            "items": [
+              {
+                "body": "rocket",
+                "label": "ভয়েজার-১"
+              },
+              {
+                "body": "galaxy",
+                "label": "মিল্কিওয়ে গ্যালাক্সি"
+              }
+            ]
+          },
+          {
+            "type": "outro",
+            "say": "ভয়েজারের এই গোল্ডেন রেকর্ডটি যদি কোনোদিন কোনো এলিয়েন খুঁজে পায়, তারা মানবজাতি সম্পর্কে কী ভাববে বলে আপনি মনে করেন?",
+            "text": "এলিয়েনরা কী ভাববে মানবজাতি সম্পর্কে?",
+            "sub": "আপনার মতামত কমেন্টে জানান",
+            "body": "rocket"
+          }
+        ],
+        "thumbnail": {
+          "text": "মানুষের তৈরি সবচেয়ে দূরের যান!",
+          "badge": "২৪০০ কোটি কিমি!",
+          "body": "rocket"
+        }
       },
       "script_msg_id": 209,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 223,
+      "video_file_id": "BAACAgUAAxkDAAPfax7KeqMNdZUOLr5k6bNKUrYck-4AAgsmAAJqFPBUIIue9DhO9RE9BA",
       "youtube_id": null,
       "parts": [
         {
@@ -1497,7 +1760,19 @@
           "msg_id": 213
         }
       ],
-      "part_voices": {}
+      "part_voices": {
+        "0": "AwACAgUAAxkBAAPWax7GYuOHKU4BTzAvrtYYF8ewe0YAAgImAAJqFPBU2cCi52dopvk9BA",
+        "1": "AwACAgUAAxkBAAPXax7GqbECYiUp3H_H15FbwSwJ2rMAAgMmAAJqFPBU_hT9oo4pazk9BA",
+        "2": "AwACAgUAAxkBAAPYax7HFharA3p-RVcIW7BI5mtFBxAAAgcmAAJqFPBUEigE4s7MOSY9BA",
+        "3": "AwACAgUAAxkBAAPZax7Hyl8gzNnc5LMSmptQicynYk4AAgkmAAJqFPBUiedJrqnJHZw9BA"
+      },
+      "voice_parts": [
+        "AwACAgUAAxkBAAPWax7GYuOHKU4BTzAvrtYYF8ewe0YAAgImAAJqFPBU2cCi52dopvk9BA",
+        "AwACAgUAAxkBAAPXax7GqbECYiUp3H_H15FbwSwJ2rMAAgMmAAJqFPBU_hT9oo4pazk9BA",
+        "AwACAgUAAxkBAAPYax7HFharA3p-RVcIW7BI5mtFBxAAAgcmAAJqFPBUEigE4s7MOSY9BA",
+        "AwACAgUAAxkBAAPZax7Hyl8gzNnc5LMSmptQicynYk4AAgkmAAJqFPBUiedJrqnJHZw9BA"
+      ],
+      "thumb_file_id": "BQACAgUAAxkDAAPgax7KfNoiHnYrdSwKpAKlm6mmWskAAgwmAAJqFPBUKumgMJMGZUw9BA"
     }
   }
 }
