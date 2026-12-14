@@ -1,0 +1,138 @@
+name: Voice clone (parallel)
+
+# Narration in your own voice: Gemini reads the text, then many machines change short pieces of it
+# into your voice at the same time (one machine alone would take far too long without a GPU).
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text to read (empty = a test paragraph)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-clone
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  CLONE_TEXT: ${{ inputs.text }}
+  PYTHONUNBUFFERED: "1"
+  SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
+  ENHANCER_COMMIT: 8e978149bfe8abab3eb77d965d579a111afdb0ff
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      pieces: ${{ steps.prep.outputs.pieces }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
+          pip install -q -r requirements.txt librosa soundfile
+          python -m venv /tmp/re
+          /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+            "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
+          /tmp/re/bin/pip install -q --no-deps \
+            "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"
+      - id: prep
+        run: python -m agent.clonejob prepare work/clone_in
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clone-in
+          path: work/clone_in
+          retention-days: 2
+
+  piece:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        index: ${{ fromJSON(needs.prepare.outputs.pieces) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
+          pip install -q -r requirements.txt
+          pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          git clone -q https://github.com/Plachtaa/seed-vc.git /tmp/seed-vc
+          git -C /tmp/seed-vc checkout -q "$SEED_VC_COMMIT"
+          pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
+            transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
+            accelerate scipy "numpy<2"
+      - uses: actions/download-artifact@v4
+        with:
+          name: clone-in
+          path: work/clone_in
+      - run: python -m agent.clonejob piece ${{ matrix.index }} work/clone_in work/clone_out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clone-out-${{ matrix.index }}
+          path: work/clone_out/out*.wav
+          retention-days: 2
+
+  finish:
+    needs: piece
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
+          pip install -q -r requirements.txt
+          python -m venv /tmp/re
+          /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+            "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
+          /tmp/re/bin/pip install -q --no-deps \
+            "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: clone-in
+          path: work/clone_in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clone-out-*
+          path: work/clone_out
+      - run: python -m agent.clonejob finish work/clone_in work/clone_out
