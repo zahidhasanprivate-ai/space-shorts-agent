@@ -139,7 +139,7 @@ def _commons_movies(query: str) -> list:
                 or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
                 or not re.search(r"public domain|cc0|cc by", licence, re.I)):
             continue
-        url = info.get("url", "")
+        url = info.get("url", "").split("?", 1)[0]
         if not url:
             continue
         if "public domain" not in licence.lower() and "cc0" not in licence.lower():
@@ -213,7 +213,8 @@ def photo(query: str, dest: Path, used: set) -> Path | None:
 
 def _length(url: str) -> float:
     proc = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", url],
+        ["ffprobe", "-v", "error", "-user_agent", UA["User-Agent"], "-show_entries", "format=duration",
+         "-of", "csv=p=0", url],
         capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL,
     )
     try:
@@ -237,6 +238,15 @@ def _queries(query: str) -> list:
     return [query] + ([" ".join(words[:-1])] if len(words) > 1 else [])
 
 
+def _seek(url: str, start: float) -> list:
+    """ffmpeg input arguments starting at `start`. WebM/Ogg files on Commons often have no seek
+    index, so for them ffmpeg reads from the start and drops what comes before."""
+    agent = ["-user_agent", UA["User-Agent"]]
+    if re.search(r"\.(webm|ogv|ogg)$", url, re.I):
+        return [*agent, "-i", url, "-ss", f"{start:.2f}"]
+    return [*agent, "-ss", f"{start:.2f}", "-i", url]
+
+
 def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | None:
     total = _length(url)
     if total < 4 or total > 240:  # long ones are raw camera feeds: who knows what is on screen
@@ -244,7 +254,7 @@ def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | 
     need = min(seconds + 0.3, MAX_PIECE)
     start = max(0.0, min(total * 0.3, total - need - 0.5))
     try:
-        run(["ffmpeg", "-y", "-ss", f"{start:.2f}", "-i", url, "-t", f"{need:.2f}", "-an",
+        run(["ffmpeg", "-y", *_seek(url, start), "-t", f"{need:.2f}", "-an",
              "-vf", "scale=1280:-2:flags=bicubic,fps=30", "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "20", str(dest)], timeout=180)
     except (RuntimeError, subprocess.TimeoutExpired) as e:
@@ -292,7 +302,7 @@ def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
         # skip title cards at the start: take a stretch from the middle
         start = max(0.0, min(total * 0.3, total - need - 0.5))
         try:
-            run(["ffmpeg", "-y", "-ss", f"{start:.2f}", "-i", url, "-t", f"{need:.2f}", "-an",
+            run(["ffmpeg", "-y", *_seek(url, start), "-t", f"{need:.2f}", "-an",
                  "-vf", "scale=1280:-2:flags=bicubic,fps=30", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "20", str(dest)], timeout=180)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
@@ -340,6 +350,7 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
     A scene is filled with pieces of different videos (each at most MAX_PIECE seconds), then real
     photos if there aren't enough videos."""
     started, used, out = time.time(), set(), {}
+    workdir.mkdir(parents=True, exist_ok=True)
     for i, s in enumerate(scenes):
         if s.get("type") != "footage" or not s.get("query"):
             continue
