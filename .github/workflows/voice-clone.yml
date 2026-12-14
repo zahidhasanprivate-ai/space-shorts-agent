@@ -1,5 +1,5 @@
 name: Voice clone (parallel)
-run-name: "Voice clone #${{ inputs.job_id || 'test' }} (${{ inputs.voice || 'Fenrir' }})"
+run-name: "Voice clone #${{ inputs.job_id || 'test' }} (${{ inputs.voice || 'Fenrir' }}) ${{ inputs.model }}"
 
 # Narration in your own voice: Gemini reads the text, then many machines change short pieces of it
 # into your voice at the same time (one machine alone would take far too long without a GPU).
@@ -19,12 +19,16 @@ on:
         description: "Text to read (empty = a test paragraph)"
         required: false
         default: ""
+      model:
+        description: "Voice changer: ft (taught your voice), base, or empty = the one you chose in Telegram"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: voice-clone-${{ inputs.job_id || 'test' }}
+  group: voice-clone-${{ inputs.job_id || 'test' }}-${{ inputs.model }}
   cancel-in-progress: true
 
 env:
@@ -34,6 +38,7 @@ env:
   CLONE_TEXT: ${{ inputs.text }}
   CLONE_JOB: ${{ inputs.job_id }}
   TTS_VOICE: ${{ inputs.voice }}
+  CLONE_MODEL: ${{ inputs.model }}
   PYTHONUNBUFFERED: "1"
   SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
   ENHANCER_COMMIT: 8e978149bfe8abab3eb77d965d579a111afdb0ff
@@ -114,6 +119,22 @@ jobs:
         with:
           name: clone-in
           path: work/clone_in
+      - name: Your fine-tuned voice model (if there is one)
+        uses: actions/cache/restore@v4
+        with:
+          path: work/voice-model
+          key: voice-model-none
+          restore-keys: voice-model-
+      - name: Open the model
+        run: |
+          if [ -f work/voice-model/ft_model.enc ]; then
+            mkdir -p /tmp/ft
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:TELEGRAM_BOT_TOKEN \
+              -in work/voice-model/ft_model.enc -out /tmp/ft/ft_model.pth
+            cp work/voice-model/config.yml /tmp/ft/config.yml
+          else
+            echo "no fine-tuned model yet"
+          fi
       - run: python -m agent.clonejob piece ${{ matrix.index }} work/clone_in work/clone_out
       - uses: actions/upload-artifact@v4
         with:

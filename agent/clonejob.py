@@ -21,6 +21,13 @@ from .video import duration, run
 
 PIECE = float(os.environ.get("CLONE_PIECE_SECONDS", "8"))
 VOICE = os.environ.get("TTS_VOICE") or "Fenrir"
+FT_MODEL = Path(os.environ.get("FT_MODEL_DIR", "/tmp/ft"))  # your fine-tuned model (voice-train.yml)
+
+
+def _model(state: dict) -> str:
+    """'ft' (the voice changer taught your voice) or 'base'."""
+    want = os.environ.get("CLONE_MODEL", "").strip()
+    return want or (state.get("settings") or {}).get("voice_model", "base")
 MAX_SOURCE = 170.0  # seconds of reading that still fit a Short with the end card
 
 
@@ -107,7 +114,7 @@ def prepare(outdir: Path) -> None:
     shift = round(12 * math.log2(ct._pitch(ref) / ct._pitch(src)))
     files = _pieces(src, outdir)
     meta = {"text": text, "pieces": len(files), "shift": shift, "source_seconds": duration(src),
-            "job": target, "voice": VOICE}
+            "job": target, "voice": VOICE, "model": _model(state)}
     (outdir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
     print(f"  {len(files)} pieces, pitch shift {shift} semitones", flush=True)
     out = os.environ.get("GITHUB_OUTPUT")
@@ -123,11 +130,18 @@ def piece(index: int, indir: Path, outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     tmp = outdir / f"tmp{index:02d}"
     ct._patch_seed_vc()
+    model = []
+    if meta.get("model") == "ft":
+        if (FT_MODEL / "ft_model.pth").exists():
+            model = ["--checkpoint", str(FT_MODEL / "ft_model.pth"), "--config", str(FT_MODEL / "config.yml")]
+            print("  using the voice changer taught your voice", flush=True)
+        else:
+            print("  your fine-tuned model is missing: using the general one", flush=True)
     subprocess.run(
         [sys.executable, "inference.py", "--source", str(src), "--target", str(indir / "ref.wav"),
          "--output", str(tmp), "--diffusion-steps", os.environ.get("CLONE_STEPS", "40"),
          "--length-adjust", "1.0", "--inference-cfg-rate", "0.7", "--f0-condition", "True",
-         "--auto-f0-adjust", "False", "--semi-tone-shift", str(meta["shift"]), "--fp16", "False"],
+         "--auto-f0-adjust", "False", "--semi-tone-shift", str(meta["shift"]), "--fp16", "False", *model],
         cwd=ct.SEED_VC, check=True, timeout=3600,
     )
     made = sorted(tmp.glob("*.wav"))[-1]
@@ -155,11 +169,14 @@ def finish(indir: Path, piecedir: Path) -> None:
     final = ct.studio(final, work / "final.wav")
     if meta.get("job"):
         return _deliver(meta, final, work)
-    tg.send_message("🎙️ ১ নম্বর কণ্ঠের পড়া, আপনার গলায় বদলানো (পরিষ্কার রাখার পুরো ব্যবস্থাসহ)।\n\n"
-                    + meta["text"])
-    ct._send(indir / "source.wav", "বদলের আগে: ১ নম্বর কণ্ঠ", "👆 Gemini-র কণ্ঠ, বদলানোর আগে")
-    ct._send(final, "আপনার গলায় (১ নম্বরের আবেগ)", "👆 একই পড়া, আপনার গলায়: ভিডিওতে এমনই যাবে।")
-    tg.send_message("🎧 শুনে বলুন: আবেগ আর পরিষ্কার ভাব কি বদলের আগের মতোই আছে?")
+    if meta.get("model") == "ft":
+        ct._send(final, "খ: নতুন (আপনার গলায় শেখানো)",
+                 "👆 খ: নতুন পদ্ধতি: আপনার সব রেকর্ডিং থেকে আপনার গলা শিখে বানানো।")
+        tg.send_message("🎧 ক আর খ শুনে বলুন, কোনটা আপনার গলার মতো বেশি লাগছে? এখন থেকে সেটাই ব্যবহার হবে।",
+                        markup=tg.buttons([("ক: আগের মতো", "vmodel:base"), ("খ: নতুন", "vmodel:ft")]))
+    else:
+        tg.send_message("🎙️ আপনার গলার দুইটা সংস্করণ আসছে (একই লেখা):\n\n" + meta["text"])
+        ct._send(final, "ক: আগের পদ্ধতি", "👆 ক: এখন ভিডিওতে যেমন যাচ্ছে।")
 
 
 def _deliver(meta: dict, final: Path, work: Path) -> None:

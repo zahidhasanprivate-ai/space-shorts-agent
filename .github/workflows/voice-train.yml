@@ -1,0 +1,78 @@
+name: Voice train (teach the voice changer your voice)
+run-name: "Voice train"
+
+# Seed-VC copies a voice from one short sample, so it only sounds roughly like you. This teaches it
+# your voice from every recording you have sent (on the CPU: it takes a few hours), keeps the result
+# encrypted in this repo's Actions cache (never published: a model of your voice must not be public),
+# and sends you the old and the new way side by side in Telegram.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes of training at most"
+        required: false
+        default: "200"
+
+permissions:
+  contents: read
+  actions: write # to keep the model in the Actions cache and start the comparison runs
+
+concurrency:
+  group: voice-train
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: "1"
+  SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
+  TRAIN_MINUTES: ${{ inputs.minutes }}
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: The old way first, for comparison (runs alongside)
+        run: gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f model=base
+      - name: Install
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sleep 20
+          done
+          pip install -q -r requirements.txt
+          pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          git clone -q https://github.com/Plachtaa/seed-vc.git /tmp/seed-vc
+          git -C /tmp/seed-vc checkout -q "$SEED_VC_COMMIT"
+          pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
+            transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
+            accelerate scipy "numpy<2" tqdm
+      - name: Model folder
+        run: mkdir -p work/voice-model
+      - name: Your recordings
+        run: python -m agent.voicetrain data work/train/clips
+      - name: Train
+        run: python -m agent.voicetrain train work/train/clips work/train/model
+      - name: Encrypt the model (only this repo's workflows can open it)
+        run: |
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:TELEGRAM_BOT_TOKEN \
+            -in work/train/model/ft_model.pth -out work/voice-model/ft_model.enc
+          cp work/train/model/config.yml work/voice-model/config.yml
+          rm -rf work/train
+      - name: Keep the model (Actions cache, not public)
+        uses: actions/cache/save@v4
+        with:
+          path: work/voice-model
+          key: voice-model-${{ github.run_id }}
+      - name: The new way, for comparison
+        run: gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f model=ft

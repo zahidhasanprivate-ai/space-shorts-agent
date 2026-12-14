@@ -587,6 +587,13 @@ def on_button(state: dict, cb: dict) -> None:
         return
     action, _, rest = (cb.get("data") or "").partition(":")
     job_id, _, arg = rest.partition(":")
+    if action == "vmodel":  # which voice changer to use from now on
+        tg.remove_buttons(msg.get("message_id"))
+        tg.answer_callback(cb["id"], "ঠিক আছে")
+        state.setdefault("settings", {})["voice_model"] = "ft" if job_id == "ft" else "base"
+        tg.send_message("✅ এখন থেকে " + ("নতুন (আপনার গলায় শেখানো) পদ্ধতিতে" if job_id == "ft" else "আগের পদ্ধতিতে")
+                        + " ভয়েস বানাব।")
+        return
     job = state["jobs"].get(job_id)
     tg.remove_buttons(msg.get("message_id"))
     if job is None:
