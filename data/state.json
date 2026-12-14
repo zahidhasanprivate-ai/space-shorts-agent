@@ -2124,12 +2124,13 @@
       "thumb_file_id": "BQACAgUAAxkDAAIBQmsf6-AktkXrbARzxMHWRLXNLuewAAIdJQACahT4VLfF5qZTziFtPQQ",
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-14T14:51:17+00:00"
+        "requested": "2026-12-14T16:38:29+00:00",
+        "tries": 1
       }
     },
     "15": {
       "id": "15",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-14T15:18:41+00:00",
       "script": {
         "topic": "Parker Solar Probe Touching the Sun",
@@ -2155,18 +2156,243 @@
           "solar corona",
           "solar flare",
           "solar storm"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভাবুন তো, এমন এক নরকের কথা যেখানে তাপমাত্রা লাখ লাখ ডিগ্রি সেলসিয়াস।",
+            "text": "লাখ লাখ ডিগ্রির নরক!",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "লোহা বা পাথর তো দূরের কথা, যেকোনো জিনিস সেখানে মুহূর্তেই বাষ্প হয়ে যাবে।",
+            "query": "solar flare",
+            "heading": "মুহূর্তেই বাষ্পীভূত লোহা পাথর",
+            "body": "sun"
+          },
+          {
+            "type": "body",
+            "say": "কিন্তু সেই ভয়ংকর আগুনে যদি মানুষের তৈরি একটি যান সরাসরি প্রবেশ করে, তাহলে কেমন হবে?",
+            "heading": "আগুনের মুখে মানুষের যান",
+            "highlight": "সরাসরি প্রবেশ",
+            "body": "rocket",
+            "label": "পার্কার সোলার প্রোব"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা ঠিক এই অসম্ভব কাজটিই সত্যি করে দেখিয়েছেন।",
+            "query": "control room",
+            "heading": "অসম্ভবকে সম্ভব করলেন বিজ্ঞানীরা",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নাসা ২০১৮ সালে মহাকাশে পাঠায় একটি বিশেষ যান, যার নাম পার্কার সোলার প্রোব।",
+            "query": "rocket launch",
+            "heading": "পার্কার সোলার প্রোবের যাত্রা",
+            "body": "rocket"
+          },
+          {
+            "type": "footage",
+            "say": "এটিই নাসার একমাত্র মহাকাশযান, যার নাম একজন জীবিত বিজ্ঞানীর সম্মানে রাখা হয়েছিল।",
+            "query": "eugene parker",
+            "heading": "বিজ্ঞানী ইউজিন পার্কারের সম্মান",
+            "body": "rocket"
+          },
+          {
+            "type": "orbit",
+            "say": "মানব ইতিহাসের এটিই প্রথম কোনো মিশন, যা আক্ষরিক অর্থেই সূর্যকে স্পর্শ করেছে।",
+            "heading": "সূর্যকে স্পর্শ করার মিশন",
+            "center": "sun",
+            "orbiter": "rocket",
+            "label": "করোনা অঞ্চলের ভেতর"
+          },
+          {
+            "type": "footage",
+            "say": "এখন প্রশ্ন হলো, এটি কত দ্রুত ছুটছে?",
+            "query": "sun corona",
+            "heading": "কত দ্রুত ছুটছে এই প্রোব?",
+            "body": "sun"
+          },
+          {
+            "type": "travel",
+            "say": "পার্কার সোলার প্রোব মানুষের তৈরি ইতিহাসের সবচেয়ে দ্রুতগতির বস্তু।",
+            "heading": "ইতিহাসের দ্রুততম মহাকাশযান",
+            "vehicle": "rocket",
+            "speed": "৭,০০,০০০ কিমি/ঘণ্টা"
+          },
+          {
+            "type": "number",
+            "say": "এর গতিবেগ ঘণ্টায় প্রায় সাত লাখ কিলোমিটার!",
+            "heading": "সর্বোচ্চ গতিবেগ",
+            "value": 700000.0,
+            "unit": "কিমি/ঘণ্টা",
+            "body": "rocket"
+          },
+          {
+            "type": "distance",
+            "say": "এই অবিশ্বাস্য গতি দিয়ে ঢাকা থেকে চাঁদে পৌঁছে যাওয়া সম্ভব মাত্র আধা ঘণ্টারও কম সময়ে।",
+            "heading": "চাঁদে পৌঁছানোর সময়",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "ঢাকা",
+            "to_label": "চাঁদ",
+            "value": "৩০ মিনিটেরও কম"
+          },
+          {
+            "type": "number",
+            "say": "২০২৫ সালের মধ্যে এটি সূর্যের পৃষ্ঠের মাত্র ষাট লাখ কিলোমিটার কাছে পৌঁছাবে, যা মহাজাগতিক স্কেলে সূর্যের একদম গা ঘেঁষে যাওয়া।",
+            "heading": "সূর্যপৃষ্ঠ থেকে নিকটতম দূরত্ব",
+            "value": 60.0,
+            "unit": "লাখ কিমি",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সূর্যের এত কাছে গিয়েও যানটি গলে যাচ্ছে না কেন?",
+            "query": "solar prominence",
+            "heading": "কেন গলে যাচ্ছে না পার্কার?",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "এর পেছনে রয়েছে এক দুর্দান্ত বৈজ্ঞানিক কৌশল।",
+            "query": "spacecraft cleanroom",
+            "heading": "অত্যাধুনিক বৈজ্ঞানিক কৌশল",
+            "body": "rocket"
+          },
+          {
+            "type": "diagram",
+            "say": "যানটির সামনে বসানো হয়েছে মাত্র সাড়ে এগারো সেন্টিমিটার পুরু একটি বিশেষ কার্বন শিল্ড।",
+            "heading": "কার্বন কম্পোজিট হিট শিল্ড",
+            "body": "rocket",
+            "labels": [
+              "কার্বন শিল্ড",
+              "১১.৫ সেমি পুরু",
+              "বিশেষ প্রতিফলন প্রলেপ"
+            ]
+          },
+          {
+            "type": "bars",
+            "say": "সূর্যের দিকে মুখ করে থাকা এই ঢালটির তাপমাত্রা প্রায় চৌদ্দশ ডিগ্রি সেলসিয়াস পর্যন্ত পৌঁছে যায়।",
+            "heading": "চরম তাপমাত্রার ব্যবধান",
+            "items": [
+              {
+                "label": "যন্ত্রপাতি",
+                "value": 30.0,
+                "display": "৩০° সে."
+              },
+              {
+                "label": "কার্বন শিল্ড",
+                "value": 1400.0,
+                "display": "১৪০০° সে."
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "অথচ অবাক করা বিষয় হলো, ঢালের ঠিক পেছনে থাকা বৈজ্ঞানিক যন্ত্রপাতিগুলো থাকে মাত্র ত্রিশ ডিগ্রি সেলসিয়াস স্বাভাবিক তাপমাত্রায়!",
+            "query": "parker solar probe",
+            "heading": "সুরক্ষিত বৈজ্ঞানিক যন্ত্রপাতি",
+            "body": "rocket"
+          },
+          {
+            "type": "footage",
+            "say": "এখানে একটি দারুণ বিজ্ঞান কাজ করে।",
+            "query": "sun magnetic field",
+            "heading": "তাপমাত্রার পেছনের বিজ্ঞান",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের করোনা অঞ্চলের তাপমাত্রা লাখ লাখ ডিগ্রি হলেও, সেখানকার উত্তপ্ত কণাগুলো মহাশূন্যে অনেক দূরে দূরে ছড়ানো থাকে।",
+            "query": "solar atmosphere",
+            "heading": "করোনা অঞ্চলের বিরল কণা",
+            "body": "sun"
+          },
+          {
+            "type": "steps",
+            "say": "তাই উচ্চ তাপমাত্রা থাকা সত্ত্বেও বাস্তবে তাপ স্থানান্তরের পরিমাণ অনেক কম হয়।",
+            "heading": "কেন যানটি গলে না",
+            "steps": [
+              {
+                "text": "লাখ লাখ ডিগ্রি তাপমাত্রা",
+                "body": "sun"
+              },
+              {
+                "text": "কণার ঘনত্ব অতি কম",
+                "body": "sun"
+              },
+              {
+                "text": "নগণ্য তাপ স্থানান্তর",
+                "body": "rocket"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন একটি গরম ওভেনের ভেতর হাত দিলে সাথে সাথে হাত পুড়ে যায় না, কিন্তু ফুটন্ত পানিতে হাত দিলে সেকেন্ডেই পুড়ে যায়।",
+            "query": "boiling water",
+            "heading": "ঘনত্ব ও তাপমাত্রার পার্থক্য",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের এত কাছে গিয়ে পার্কার এমন কিছু আবিষ্কার করেছে যা বিজ্ঞানীদের চোখ খুলে দিয়েছে।",
+            "query": "sun solar probe view",
+            "heading": "পার্কারের চোখ ধাঁধানো আবিষ্কার",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "যেমন সূর্যের চৌম্বক ক্ষেত্র হঠাৎ নিজের দিক বদলে উল্টো হয়ে যায়, যাকে বলে সুইচব্যাক।",
+            "query": "solar switchbacks",
+            "heading": "রহস্যময় চৌম্বকীয় সুইচব্যাক",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "এছাড়া এটি সৌরঝড়ের রহস্য ভেদ করতে সাহায্য করছে, যা যেকোনো সময় পৃথিবীর সব স্যাটেলাইট ও বিদ্যুৎ ব্যবস্থা অচল করে দিতে পারে।",
+            "query": "coronal mass ejection",
+            "heading": "বিধ্বংসী সৌরঝড়ের পূর্বাভাস",
+            "body": "earth"
+          },
+          {
+            "type": "outro",
+            "say": "আপনি কি সুযোগ পেলে পার্কার সোলার প্রোবে চড়ে সূর্যের এত কাছে যাওয়ার সাহস করতেন? কমেন্টে অবশ্যই জানান!",
+            "text": "সূর্যের আগুনে কি যেতেন?",
+            "sub": "কমেন্টে জানান",
+            "body": "sun"
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্যের আগুনে মহাকাশযান!",
+          "badge": "৭ লক্ষ কিমি গতি!",
+          "body": "sun"
+        },
+        "credits": [
+          "European Space Agency (CC BY-SA 3.0 igo), The Sun’s fluffy corona in exquisite detail - unannotated version ESA4",
+          "Sertion (CC BY-SA 1.0), Boiling water - close up (short shutter speed).ogv",
+          "Nesnad (CC BY 4.0), Boiling water - 2025 jan 9.webm",
+          "https://www.youtube.com/user/SDOmission2009 (CC BY 3.0), Large Flare and Coronal Mass Ejection (CME).webm",
+          "Hinode XRT (CC BY 3.0), Coronal Mass Ejection (CME) on the Limb -Hinode XRT-.webm"
         ]
       },
       "script_msg_id": 489,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 494,
+      "video_file_id": "BAACAgUAAxkDAAIB7msgHnK5ViScBJYwUx8mmJayjD_KAAImJwACAj8AAVUx6SCoASEyNz0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-14T15:18:43+00:00"
-      }
+        "requested": "2026-12-14T15:18:43+00:00",
+        "file_id": "CQACAgUAAxkDAAIB62sgEy46zghhuBA41sDIVw5XDHY7AAIbJwACAj8AAVXRxRzRJ0fmFT0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB62sgEy46zghhuBA41sDIVw5XDHY7AAIbJwACAj8AAVXRxRzRJ0fmFT0E",
+      "thumb_file_id": "BQACAgUAAxkDAAIB72sgHnOfymOzNvUpbGF4xeomHgX6AAInJwACAj8AAVVYvSRtwUd6ez0E"
     }
   }
 }
