@@ -164,12 +164,40 @@ def _patch_seed_vc() -> None:
         script.write_text(fixed)
 
 
-TTS_STYLE = ("Read this Bangla (Bangladeshi) narration aloud for a YouTube Short about space, "
-             "like a gripping storyteller: excited and full of wonder, building suspense, with clear "
-             "pronunciation and natural pauses at the commas and full stops.\n\n")
+DRAMATIC = """# AUDIO PROFILE
+A passionate Bangladeshi science storyteller who hosts a hugely popular YouTube Shorts channel about space.
+
+## SCENE
+He is in a studio, leaning into the microphone, telling his audience the most amazing thing he has
+ever learned. He is truly thrilled and a little awed by it himself.
+
+### DIRECTOR'S NOTES
+Style: very expressive and dramatic, never flat. Real wonder and excitement on the amazing facts;
+a hushed, slow, suspenseful voice just before a reveal, then a burst of energy on the reveal itself;
+a warm, playful smile in the voice when asking the listener a question. Change speed and loudness a
+lot from sentence to sentence. Stress the key words (numbers, names, "অবিশ্বাস্য", "ভয়ংকর").
+Take dramatic pauses before surprising facts.
+Accent: clear, natural Bangladeshi Bangla.
+
+#### TRANSCRIPT
+"""
 
 
-def gemini_tts(text: str, female: bool, dest: Path) -> Path:
+def tts_models() -> list:
+    """Gemini's speech models this key can use: Flash first, newest first."""
+    import requests
+
+    from .writer import API, _version
+
+    names = [m["name"].split("/", 1)[1] for m in requests.get(
+        f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
+    ).json().get("models", []) if "tts" in m["name"] and "lite" not in m["name"]]
+    names.sort(key=lambda n: ("flash" not in n, [-x for x in _version(n)]))
+    print(f"  Gemini speech models: {names}", flush=True)
+    return names
+
+
+def gemini_speak(text: str, voice: str, dest: Path, style: str = DRAMATIC, models=None) -> Path:
     """Expressive Bangla speech from Gemini's text-to-speech (same free API key as the scripts)."""
     import base64
 
@@ -177,25 +205,30 @@ def gemini_tts(text: str, female: bool, dest: Path) -> Path:
 
     from .writer import API
 
-    names = [m["name"].split("/", 1)[1] for m in requests.get(
-        f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
-    ).json().get("models", []) if "tts" in m["name"]]
-    names.sort(key=lambda n: ("flash" not in n, n), reverse=False)
-    print(f"  Gemini speech models: {names}", flush=True)
-    voice = "Aoede" if female else "Fenrir"
     errors = []
-    for model in names:
-        resp = requests.post(
-            f"{API}/models/{model}:generateContent", params={"key": config.GEMINI_API_KEY}, timeout=300,
-            json={"contents": [{"parts": [{"text": TTS_STYLE + text}]}],
-                  "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
-                      "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
-        )
-        if resp.status_code != 200:
+    for model in models or tts_models():
+        for attempt in range(2):
+            resp = requests.post(
+                f"{API}/models/{model}:generateContent", params={"key": config.GEMINI_API_KEY},
+                timeout=300,
+                json={"contents": [{"parts": [{"text": style + text}]}],
+                      "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                          "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
+            )
+            if resp.status_code == 200:
+                break
             errors.append(f"{model}: {resp.status_code} {resp.text[:150]}")
             print(f"  {errors[-1]}", flush=True)
+            if resp.status_code < 500:
+                break
+            time.sleep(10)
+        if resp.status_code != 200:
             continue
-        part = resp.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+        try:
+            part = resp.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+        except (KeyError, IndexError) as e:
+            errors.append(f"{model}: no audio ({e})")
+            continue
         raw = dest.with_suffix(".pcm")
         raw.write_bytes(base64.b64decode(part["data"]))
         run(["ffmpeg", "-nostdin", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(raw),
@@ -203,6 +236,42 @@ def gemini_tts(text: str, female: bool, dest: Path) -> Path:
         print(f"  Gemini speech from {model} ({voice}): {duration(dest):.1f} s", flush=True)
         return dest
     raise RuntimeError("Gemini text-to-speech failed: " + " | ".join(errors[-2:]))
+
+
+def gemini_tts(text: str, female: bool, dest: Path) -> Path:
+    return gemini_speak(text, os.environ.get("TTS_VOICE") or ("Aoede" if female else "Fenrir"), dest)
+
+
+# male voices Google describes as lively / excitable / upbeat / breathy-soft
+STYLE_VOICES = [("Fenrir", "উত্তেজিত"), ("Puck", "প্রাণবন্ত"), ("Sadachbia", "চঞ্চল"), ("Enceladus", "রহস্যময়, ফিসফিসে")]
+
+
+def styles() -> None:
+    """Quick: the same lines read by several Gemini voices with dramatic directions, not yet in
+    your voice, to choose the most emotional reading (changing it to your voice keeps the emotion)."""
+    state = st.load()
+    workdir = config.WORK_DIR / "styles"
+    workdir.mkdir(parents=True, exist_ok=True)
+    text = _test_text(state, words=50)
+    models = tts_models()
+    tg.send_message("🎭 আবেগের পরীক্ষা: একই লেখা ৪টা কণ্ঠে, নাটকীয়ভাবে পড়ানো। এগুলো এখনো আপনার গলায় "
+                    "বদলানো হয়নি, শুধু পড়ার ধরন আর আবেগ শুনুন। যেটা বাছবেন, সেটাকে আপনার গলায় বদলাব "
+                    "(বদলালেও পড়ার ধরন একই থাকে)।\n\n" + text)
+    sent = 0
+    for i, (voice, mood) in enumerate(STYLE_VOICES, 1):
+        try:
+            wav = gemini_speak(text, voice, workdir / f"style{i}.wav", models=models)
+            _send(wav, f"{_bn_digit(i)}. {voice} ({mood})", f"👆 কণ্ঠ {_bn_digit(i)}: {mood}")
+            sent += 1
+        except Exception as e:
+            print(f"  {voice} failed: {e!r}", flush=True)
+    if not sent:
+        raise SystemExit("no voice worked")
+    tg.send_message("🎧 কোন নম্বরের পড়ার ধরন আর আবেগ সবচেয়ে ভালো লাগল? নম্বরটা লিখে জানান।")
+
+
+def _bn_digit(n: int) -> str:
+    return str(n).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
 
 
 def way_b(text: str, ref: Path, workdir: Path) -> tuple[Path, Path]:

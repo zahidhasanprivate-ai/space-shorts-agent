@@ -19,6 +19,7 @@ on:
           - thumbnail # make the thumbnail of an earlier video (job_id below)
           - align-check # show how the subtitles line up with a recorded voice (job_id below)
           - voice-clone-test # try making the narration in your own voice from your old recordings
+          - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
           - resend # send the latest voice test again (job_id = message range to search, optional)
           - delete # delete the bot's own messages, job_id = first-last (cleaning up mistakes)
           - voice-check # test the voice clean-up filters

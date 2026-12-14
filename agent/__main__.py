@@ -363,6 +363,10 @@ def main() -> None:
         delete(os.environ["JOB_ID"].strip())
     elif cmd == "resend":
         resend(os.environ.get("JOB_ID", "").strip())
+    elif cmd == "voice-styles":
+        from . import clonetest
+
+        clonetest.styles()
     elif cmd == "voice-clone-test":
         from . import clonetest
 
