@@ -104,6 +104,16 @@ def way_a(text: str, ref: Path, ref_text: str, workdir: Path) -> Path:
     return out
 
 
+def _patch_seed_vc() -> None:
+    """New torchaudio saves files only through torchcodec: write the result with soundfile."""
+    script = SEED_VC / "inference.py"
+    code = script.read_text()
+    fixed = re.sub(r"torchaudio\.save\((.+), vc_wave\.cpu\(\), sr\)",
+                   r'__import__("soundfile").write(\1, vc_wave.cpu().numpy().T, sr)', code)
+    if fixed != code:
+        script.write_text(fixed)
+
+
 def way_b(text: str, ref: Path, workdir: Path) -> tuple[Path, Path]:
     hz = _pitch(ref)
     voice = "bn-BD-NabanitaNeural" if hz > 165 else "bn-BD-PradeepNeural"
@@ -114,6 +124,7 @@ def way_b(text: str, ref: Path, workdir: Path) -> tuple[Path, Path]:
     src = workdir / "tts.wav"
     run(["ffmpeg", "-nostdin", "-y", "-i", str(tts), "-ar", "22050", "-ac", "1", str(src)])
     outdir = workdir / "seedvc"
+    _patch_seed_vc()
     t = time.time()
     subprocess.run(
         [sys.executable, "inference.py", "--source", str(src), "--target", str(ref),
