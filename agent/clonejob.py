@@ -72,6 +72,7 @@ def prepare(outdir: Path) -> None:
 
 
 def piece(index: int, indir: Path, outdir: Path) -> None:
+    indir, outdir = indir.resolve(), outdir.resolve()  # Seed-VC runs in its own folder
     meta = json.loads((indir / "meta.json").read_text())
     src = indir / f"piece{index:02d}.wav"
     outdir.mkdir(parents=True, exist_ok=True)
