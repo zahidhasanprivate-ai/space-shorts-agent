@@ -30,7 +30,15 @@ BODY_PHOTOS = {
     "mercury": ["PIA15162"],
     "pluto": ["PIA19952"],
     "nebula": ["PIA03606"],
+    "galaxy": ["PIA10200", "PIA15226"],
+    "asteroid": ["PIA14894"],
+    "rocket": ["NHQ202211160009"],
+    "neutron_star": ["GSFC_20171208_Archive_e002159"],
+    "universe": ["GSFC_20171208_Archive_e001061"],
+    "red_star": ["PIA16680"],
 }
+# photos whose edges should fade out in a circle (glows, clouds, fields of stars)
+ROUND_FADE = {"sun", "nebula", "galaxy", "neutron_star", "universe", "red_star"}
 
 # real deep-space photos for the background; each video gets a different one
 BACKDROPS = [
@@ -103,7 +111,7 @@ def planet_photos(names: set) -> dict:
             img = _download(nasa_id, ("~medium.jpg", "~large.jpg", "~orig.jpg"))
             if img and min(img.size) >= 300:
                 cut = cutout(img)
-                if name in ("sun", "nebula"):
+                if name in ROUND_FADE:
                     cut = _round_fade(cut)
                 out[name] = _data_url(cut, "PNG")
                 print(f"  real photo for {name}: NASA {nasa_id}", flush=True)

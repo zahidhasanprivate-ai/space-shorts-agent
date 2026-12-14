@@ -1,4 +1,5 @@
 name: Voice clone (parallel)
+run-name: "Voice clone #${{ inputs.job_id || 'test' }} (${{ inputs.voice || 'Fenrir' }})"
 
 # Narration in your own voice: Gemini reads the text, then many machines change short pieces of it
 # into your voice at the same time (one machine alone would take far too long without a GPU).
@@ -6,6 +7,14 @@ name: Voice clone (parallel)
 on:
   workflow_dispatch:
     inputs:
+      job_id:
+        description: "Video number whose script to read (empty = a test paragraph)"
+        required: false
+        default: ""
+      voice:
+        description: "Gemini voice that reads it (Fenrir, Puck, Sadachbia, Enceladus)"
+        required: false
+        default: "Fenrir"
       text:
         description: "Text to read (empty = a test paragraph)"
         required: false
@@ -15,14 +24,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: voice-clone
-  cancel-in-progress: false
+  group: voice-clone-${{ inputs.job_id || 'test' }}
+  cancel-in-progress: true
 
 env:
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   CLONE_TEXT: ${{ inputs.text }}
+  CLONE_JOB: ${{ inputs.job_id }}
+  TTS_VOICE: ${{ inputs.voice }}
   PYTHONUNBUFFERED: "1"
   SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
   ENHANCER_COMMIT: 8e978149bfe8abab3eb77d965d579a111afdb0ff
@@ -91,6 +102,14 @@ jobs:
           pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
             transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
             accelerate scipy "numpy<2"
+          ( python -m venv /tmp/re \
+            && /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
+                 --index-url https://download.pytorch.org/whl/cpu \
+            && DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+                 "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate \
+            && /tmp/re/bin/pip install -q --no-deps \
+                 "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT" \
+          ) || echo "AI enhancer could not be installed"
       - uses: actions/download-artifact@v4
         with:
           name: clone-in
@@ -99,7 +118,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clone-out-${{ matrix.index }}
-          path: work/clone_out/out*.wav
+          path: |
+            work/clone_out/out*.wav
+            work/clone_out/out*.enhanced
           retention-days: 2
 
   finish:
@@ -136,3 +157,9 @@ jobs:
           pattern: clone-out-*
           path: work/clone_out
       - run: python -m agent.clonejob finish work/clone_in work/clone_out
+      - uses: actions/upload-artifact@v4
+        if: inputs.job_id != ''
+        with:
+          name: voice-${{ inputs.job_id }}
+          path: work/clone_result/voice.json
+          retention-days: 7

@@ -419,10 +419,17 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
     data["logo_style"] = int(plan.get("variant") or 0) % LOGO_STYLES
-    clips = footage.prepare(data["scenes"], workdir, budget=420)
+    clips = footage.prepare(data["scenes"], workdir, budget=900,
+                            shuffle=int(plan.get("variant") or 0) // 1000)
+    import json as _json
+
+    (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))
     # real photos for the planets on screen, and a background photo of its own for this video
     used = json.dumps([data["scenes"], data.get("thumbnail")])
-    data["photos"] = imagery.planet_photos({b for b in imagery.BODY_PHOTOS if f'"{b}"' in used})
+    wanted = {b for b in imagery.BODY_PHOTOS if f'"{b}"' in used}
+    if any(f'"{b}"' in used for b in ("blue_star", "white_dwarf")):
+        wanted.add("sun")  # the real Sun, tinted, stands in for other stars
+    data["photos"] = imagery.planet_photos(wanted)
     # the video's number picks its looks, so neighbouring videos never look alike
     key = plan.get("title") or plan["script"]
     variant = int(plan.get("variant") or int(hashlib.sha1(key.encode()).hexdigest()[:6], 16))

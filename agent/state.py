@@ -8,12 +8,13 @@ from . import config
 
 # Job statuses
 WAITING_VOICE = "waiting_voice"
+CLONING = "cloning"  # the agent is making the voice itself
 WAITING_APPROVAL = "waiting_approval"
 UPLOADED = "uploaded"
 SENT_FOR_MANUAL_UPLOAD = "sent_for_manual_upload"
 REJECTED = "rejected"
 
-OPEN_STATUSES = (WAITING_VOICE, WAITING_APPROVAL)
+OPEN_STATUSES = (WAITING_VOICE, CLONING, WAITING_APPROVAL)
 
 
 def now_iso() -> str:

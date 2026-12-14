@@ -176,7 +176,8 @@ Style: very expressive and dramatic, never flat. Real wonder and excitement on t
 a hushed, slow, suspenseful voice just before a reveal, then a burst of energy on the reveal itself;
 a warm, playful smile in the voice when asking the listener a question. Change speed and loudness a
 lot from sentence to sentence. Stress the key words (numbers, names, "অবিশ্বাস্য", "ভয়ংকর").
-Take dramatic pauses before surprising facts.
+Take short dramatic pauses before surprising facts.
+Pace: brisk and energetic, like a top YouTube Shorts narrator; never slow or sleepy.
 Accent: clear, natural Bangladeshi Bangla.
 
 #### TRANSCRIPT

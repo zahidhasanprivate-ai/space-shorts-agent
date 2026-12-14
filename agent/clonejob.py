@@ -20,7 +20,8 @@ from . import align, clonetest as ct, config, state as st, telegram as tg
 from .video import duration, run
 
 PIECE = float(os.environ.get("CLONE_PIECE_SECONDS", "8"))
-VOICE = os.environ.get("TTS_VOICE", "Fenrir")
+VOICE = os.environ.get("TTS_VOICE") or "Fenrir"
+MAX_SOURCE = 170.0  # seconds of reading that still fit a Short with the end card
 
 
 def _pieces(wav: Path, outdir: Path) -> list:
@@ -45,6 +46,23 @@ def _pieces(wav: Path, outdir: Path) -> list:
     return files
 
 
+def _state_with(job_id: str) -> dict:
+    """The agent's saved state once it holds this job (the run that made the job may still be
+    saving it when this starts)."""
+    import time
+
+    for _ in range(40):
+        state = st.load()
+        if job_id in state["jobs"]:
+            return state
+        print(f"  waiting for job #{job_id} to be saved…", flush=True)
+        time.sleep(30)
+        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", os.environ.get("GITHUB_REF_NAME", "main")],
+                       check=False)
+        subprocess.run(["git", "checkout", "-q", "FETCH_HEAD", "--", "data/state.json"], check=False)
+    raise SystemExit(f"job #{job_id} never appeared in the saved state")
+
+
 def prepare(outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     state = st.load()
@@ -57,12 +75,39 @@ def prepare(outdir: Path) -> None:
     ref = ct.ai_enhance(ref, work / "ref_studio.wav") or ref
     shutil.copy(ref, outdir / "ref.wav")
 
-    text = os.environ.get("CLONE_TEXT") or ct._test_text(state, words=50)
-    src = ct.gemini_speak(text, VOICE, outdir / "source.wav")
+    target = os.environ.get("CLONE_JOB", "").strip()
+    if target:
+        state = _state_with(target)  # a real video: its whole script, read part by part, joined with short breaths
+        from .flow import split_script
+
+        text = state["jobs"][target]["script"]["script"]
+        models = ct.tts_models()
+        parts = []
+        for i, chunk in enumerate(split_script(text)):
+            parts.append(ct.gemini_speak(chunk, VOICE, work / f"tts{i}.wav", models=models))
+        gap = work / "gap.wav"
+        run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
+        lst = work / "tts.txt"
+        lst.write_text("".join(f"file '{p.resolve()}'\nfile '{gap.resolve()}'\n" for p in parts))
+        joined = run_concat(lst, work / "tts_joined.wav")
+        # a Short is at most 3 minutes: speed up the reading itself if it is too long (cleaner than later)
+        length = duration(joined)
+        if length > MAX_SOURCE:
+            factor = min(1.35, length / MAX_SOURCE)
+            run(["ffmpeg", "-nostdin", "-y", "-i", str(joined), "-af", f"atempo={factor:.4f}",
+                 str(outdir / "source.wav")])
+            print(f"  reading was {length:.1f} s: sped up {factor:.3f}x", flush=True)
+        else:
+            shutil.copy(joined, outdir / "source.wav")
+        src = outdir / "source.wav"
+    else:
+        text = os.environ.get("CLONE_TEXT") or ct._test_text(state, words=50)
+        src = ct.gemini_speak(text, VOICE, outdir / "source.wav")
     # one pitch shift for every piece (from the source's pitch to yours), so all pieces match
     shift = round(12 * math.log2(ct._pitch(ref) / ct._pitch(src)))
     files = _pieces(src, outdir)
-    meta = {"text": text, "pieces": len(files), "shift": shift, "source_seconds": duration(src)}
+    meta = {"text": text, "pieces": len(files), "shift": shift, "source_seconds": duration(src),
+            "job": target, "voice": VOICE}
     (outdir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
     print(f"  {len(files)} pieces, pitch shift {shift} semitones", flush=True)
     out = os.environ.get("GITHUB_OUTPUT")
@@ -86,7 +131,11 @@ def piece(index: int, indir: Path, outdir: Path) -> None:
         cwd=ct.SEED_VC, check=True, timeout=3600,
     )
     made = sorted(tmp.glob("*.wav"))[-1]
-    shutil.move(str(made), outdir / f"out{index:02d}.wav")
+    # the AI enhancer per piece (in parallel too): studio-clean, the lost high frequencies back
+    better = ct.ai_enhance(made, outdir / f"ai{index:02d}.wav")
+    shutil.move(str(better or made), outdir / f"out{index:02d}.wav")
+    if better:
+        (outdir / f"out{index:02d}.enhanced").write_text("1")
     shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -101,13 +150,32 @@ def finish(indir: Path, piecedir: Path) -> None:
     lst = work / "pieces.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in outs))
     joined = run_concat(lst, work / "joined.wav")
-    final = ct.ai_enhance(joined, work / "joined_ai.wav") or joined
+    enhanced = all(next(piecedir.glob(f"**/out{i:02d}.enhanced"), None) for i in range(meta["pieces"]))
+    final = joined if enhanced else (ct.ai_enhance(joined, work / "joined_ai.wav") or joined)
     final = ct.studio(final, work / "final.wav")
+    if meta.get("job"):
+        return _deliver(meta, final, work)
     tg.send_message("🎙️ ১ নম্বর কণ্ঠের পড়া, আপনার গলায় বদলানো (পরিষ্কার রাখার পুরো ব্যবস্থাসহ)।\n\n"
                     + meta["text"])
     ct._send(indir / "source.wav", "বদলের আগে: ১ নম্বর কণ্ঠ", "👆 Gemini-র কণ্ঠ, বদলানোর আগে")
     ct._send(final, "আপনার গলায় (১ নম্বরের আবেগ)", "👆 একই পড়া, আপনার গলায়: ভিডিওতে এমনই যাবে।")
     tg.send_message("🎧 শুনে বলুন: আবেগ আর পরিষ্কার ভাব কি বদলের আগের মতোই আছে?")
+
+
+def _deliver(meta: dict, final: Path, work: Path) -> None:
+    """Keep the finished voice in Telegram (so the agent can use it any time) and tell the agent
+    where it is, in a small file the agent's run picks up."""
+    m4a = work / "voice_clone.m4a"
+    run(["ffmpeg", "-nostdin", "-y", "-i", str(final), "-c:a", "aac", "-b:a", "192k", str(m4a)])
+    msg = tg.send_audio(m4a, f"ভিডিও #{meta['job']}-এর ভয়েস (আপনার গলায়)",
+                        caption=f"🎙️ ভিডিও #{meta['job']}-এর ভয়েস তৈরি ({meta['voice']} কণ্ঠের পড়া, আপনার গলায়)। "
+                                "এখন ভিডিও বানাচ্ছি…")
+    info = {"job": meta["job"], "voice": meta["voice"], "file_id": msg["audio"]["file_id"],
+            "message_id": msg["message_id"], "seconds": duration(final)}
+    out = config.ROOT / "work" / "clone_result"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "voice.json").write_text(json.dumps(info))
+    print(f"  voice for #{meta['job']} sent to Telegram: {info['seconds']:.1f} s", flush=True)
 
 
 def run_concat(lst: Path, dest: Path) -> Path:

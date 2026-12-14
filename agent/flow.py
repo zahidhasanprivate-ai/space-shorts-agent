@@ -34,6 +34,8 @@ def due_slot(state: dict) -> str | None:
 def has_work(state: dict) -> bool:
     if due_slot(state) or any(j.get("queued_build") for j in state["jobs"].values()):
         return True
+    if any(clone_done(j) for j in st.jobs_with(state, st.CLONING)):
+        return True
     return bool(tg.get_updates(state["telegram_offset"]))
 
 
@@ -60,6 +62,8 @@ def run(state: dict) -> None:
                 traceback.print_exc()
                 tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
             st.save(state)  # save after every update so nothing is handled twice
+        check_clones(state)
+        st.save(state)
     finally:
         _defer_builds = False
     build_queued(state)
@@ -85,6 +89,17 @@ def send_new_script(state: dict) -> None:
         return
     job = st.new_job(state, script)
     words = len(script["script"].split())
+    if config.VOICE_MODE == "clone":
+        msg = tg.send_message(
+            f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n{script['script']}\n\n"
+            "🤖 আপনার গলায় ভয়েস আমি নিজেই বানাচ্ছি, তারপর ভিডিও বানিয়ে পাঠাব (প্রায় ১ ঘণ্টা)।\n"
+            "🎙️ নিজে পড়তে চাইলে এই মেসেজে reply করে voice পাঠান, সেটাই ব্যবহার হবে।",
+            markup=tg.buttons([("🔄 অন্য বিষয়", f"another:{job['id']}"), ("❌ বাদ দিন", f"skip:{job['id']}")]),
+        )
+        job["script_msg_id"] = msg["message_id"]
+        job["parts"], job["part_voices"] = [], {}
+        start_clone(job, config.CLONE_VOICE)
+        return
     text = (
         f"🎬 ভিডিও #{job['id']}: {script['title']}\n"
         f"({words} শব্দ, পড়তে প্রায় {_minutes(words / 2.3)})\n\n"
@@ -167,7 +182,7 @@ def _job_for_voice(state: dict, msg: dict):
     reply_id = (msg.get("reply_to_message") or {}).get("message_id")
     if reply_id:
         for job in state["jobs"].values():
-            if job["script_msg_id"] == reply_id and job["status"] == st.WAITING_VOICE:
+            if job["script_msg_id"] == reply_id and job["status"] in (st.WAITING_VOICE, st.CLONING):
                 return job
             # a reply to a finished video (or its script) that isn't approved yet: make it again
             if (reply_id in (job["script_msg_id"], job.get("video_msg_id"))
@@ -302,6 +317,84 @@ def download_voice(voice, workdir):
     return join_parts(files, workdir / "voice_in.wav")
 
 
+CLONE_WAIT_MINUTES = 150  # after this the voice run is counted as lost
+
+
+def start_clone(job: dict, voice: str) -> None:
+    """Have the voice clone workflow read this job's script in your voice (it takes about an hour)."""
+    from . import github
+
+    try:
+        github.dispatch(job["id"], voice)
+    except Exception as e:
+        print(f"could not start the voice clone: {e}", flush=True)
+        job["status"] = st.WAITING_VOICE
+        tg.send_message(f"⚠️ ভিডিও #{job['id']}: আপনার গলায় ভয়েস বানানো শুরু করতে পারলাম না ({str(e)[:150]})।",
+                        markup=tg.buttons([("🔁 আবার চেষ্টা", f"clone:{job['id']}")]))
+        return
+    job["clone"] = {"voice": voice, "requested": st.now_iso()}
+    job["status"] = st.CLONING
+    tg.send_message(f"🤖 ভিডিও #{job['id']}: {voice} কণ্ঠের পড়ার ধরনে আপনার গলায় ভয়েস বানানো শুরু হলো "
+                    "(প্রায় ১ ঘণ্টা)। তৈরি হলে ভিডিও বানিয়ে পাঠাব।")
+
+
+def _clone_run(job: dict):
+    from . import github
+
+    try:
+        return github.find_run(job["id"], job["clone"]["requested"])
+    except Exception as e:
+        print(f"could not check the voice clone of #{job['id']}: {e}", flush=True)
+        return None
+
+
+def _minutes_since(iso: str) -> float:
+    return (datetime.now(ZoneInfo("UTC")) - datetime.fromisoformat(iso)).total_seconds() / 60
+
+
+def clone_done(job: dict) -> bool:
+    """True when this job's voice run has finished (or is lost), so a run has work to do."""
+    if not job.get("clone") or _minutes_since(job["clone"]["requested"]) < 20:
+        return False
+    run = _clone_run(job)
+    if run is None:
+        return _minutes_since(job["clone"]["requested"]) > 30
+    return run.get("status") == "completed" or _minutes_since(job["clone"]["requested"]) > CLONE_WAIT_MINUTES
+
+
+def check_clones(state: dict) -> None:
+    from . import github
+
+    for job in st.jobs_with(state, st.CLONING):
+        if not clone_done(job):
+            continue
+        run = _clone_run(job)
+        info = None
+        if run and run.get("conclusion") == "success":
+            try:
+                info = github.artifact_json(run["id"], f"voice-{job['id']}")
+            except Exception as e:
+                print(f"could not read the voice of #{job['id']}: {e}", flush=True)
+        if info and info.get("file_id"):
+            job["clone"]["file_id"] = info["file_id"]
+            job["voice_cloned"] = True
+            job["status"] = st.WAITING_VOICE  # until the video is made
+            build_video(job, info["file_id"], info.get("message_id"))
+            continue
+        tries = int(job["clone"].get("tries", 0))
+        if tries < 1:  # one more try on its own
+            voice = job["clone"]["voice"]
+            start_clone(job, voice)
+            job["clone"]["tries"] = tries + 1
+            continue
+        job["status"] = st.WAITING_VOICE
+        tg.send_message(
+            f"⚠️ ভিডিও #{job['id']}: আপনার গলায় ভয়েস বানাতে পারলাম না। আবার চেষ্টা করব, নাকি নিজে রেকর্ড করবেন?",
+            markup=tg.buttons([("🔁 আবার চেষ্টা", f"clone:{job['id']}"),
+                               ("🎙️ নিজে রেকর্ড করব", f"rerecord:{job['id']}")]),
+        )
+
+
 def build_video(job: dict, voice_file_id, reply_to: int | None) -> None:
     """Make the video now, or (while a run is still reading messages) once they are all read."""
     if _defer_builds:
@@ -341,18 +434,22 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir(parents=True)
     if isinstance(voice_file_id, str):
+        if voice_file_id != job.get("voice_file_id"):
+            job["voice_cloned"] = voice_file_id == job.get("clone", {}).get("file_id")
         job["voice_file_id"] = voice_file_id
         job.pop("voice_parts", None)
     else:
         job["voice_parts"] = list(voice_file_id)
         job.pop("voice_file_id", None)
+        job["voice_cloned"] = False
     voice_file = download_voice(voice_file_id, workdir)
     script = job["script"]
     if config.STYLE == "slideshow":
         images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
         out = video.build(voice_file, images, script["script"], script["title"], workdir)
     else:
-        out = build_animated(script, voice_file, workdir, variant=int(job["id"]))
+        out = build_animated(script, voice_file, workdir, variant=int(job["id"]) + 1000 * int(job.get("look", 0)),
+                             cloned=bool(job.get("voice_cloned")))
     if config.youtube_enabled():
         caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?"
         approve = "✅ আপলোড"
@@ -365,16 +462,22 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
         caption=caption,
         markup=tg.buttons(
             [(approve, f"approve:{job['id']}")],
-            [("🎙️ আবার রেকর্ড করব", f"rerecord:{job['id']}"), ("❌ বাতিল", f"reject:{job['id']}")],
+            [("🎭 অন্য কণ্ঠে", f"voices:{job['id']}"), ("🎬 নতুন ফুটেজে", f"refootage:{job['id']}")],
+            [("🎙️ নিজে রেকর্ড করব", f"rerecord:{job['id']}"), ("❌ বাতিল", f"reject:{job['id']}")],
         ),
     )
+    credits = workdir / "credits.json"
+    if credits.exists():
+        import json as _json
+
+        script["credits"] = _json.loads(credits.read_text())
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
     send_thumbnail(job, workdir / "thumbnail.jpg")
     if not config.youtube_enabled():
         send_upload_text(job)
-    if config.VOICE_COMPARE:
+    if config.VOICE_COMPARE and not job.get("voice_cloned"):
         send_voice_comparison(workdir, sent["message_id"])
 
 
@@ -458,8 +561,13 @@ def _fit_shorts(voice):
     return voice
 
 
-def build_animated(script: dict, voice_file, workdir, variant: int = 0):
-    audio = video.clean_voice(voice_file, workdir / "voice.wav")
+def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: bool = False):
+    if cloned:  # already studio-clean: only level it
+        audio = workdir / "voice.wav"
+        video.run(["ffmpeg", "-y", "-i", str(voice_file), "-af", "loudnorm=I=-16:TP=-1.5:LRA=9",
+                   "-ar", "48000", "-ac", "1", str(audio)])
+    else:
+        audio = video.clean_voice(voice_file, workdir / "voice.wav")
     audio = _fit_shorts(audio)
     audio = animate.pad(audio, workdir / "voice_padded.wav")  # room for the end card
     if config.MUSIC:
@@ -477,7 +585,8 @@ def on_button(state: dict, cb: dict) -> None:
     msg = cb.get("message") or {}
     if not _is_mine(msg.get("chat", {})):
         return
-    action, _, job_id = (cb.get("data") or "").partition(":")
+    action, _, rest = (cb.get("data") or "").partition(":")
+    job_id, _, arg = rest.partition(":")
     job = state["jobs"].get(job_id)
     tg.remove_buttons(msg.get("message_id"))
     if job is None:
@@ -505,7 +614,7 @@ def on_button(state: dict, cb: dict) -> None:
             build_video(job, pending[-1]["file_id"], pending[-1]["msg_id"])
         else:
             tg.send_message("🤔 voice message-টা আর খুঁজে পাচ্ছি না। স্ক্রিপ্টের মেসেজে reply করে আবার পাঠান।")
-    elif action in ("skip", "another") and job["status"] == st.WAITING_VOICE:
+    elif action in ("skip", "another") and job["status"] in (st.WAITING_VOICE, st.CLONING):
         job["status"] = st.REJECTED
         tg.send_message(f"🗑️ ভিডিও #{job_id} বাদ দিলাম।")
         if action == "another":
@@ -513,7 +622,7 @@ def on_button(state: dict, cb: dict) -> None:
     elif action == "reject" and job["status"] == st.WAITING_APPROVAL:
         job["status"] = st.REJECTED
         tg.send_message(f"🗑️ ভিডিও #{job_id} বাতিল করলাম, আপলোড হবে না।")
-    elif action == "rerecord" and job["status"] == st.WAITING_APPROVAL:
+    elif action == "rerecord" and job["status"] in (st.WAITING_APPROVAL, st.WAITING_VOICE, st.CLONING):
         job["status"] = st.WAITING_VOICE
         again = tg.send_message(
             f"🎙️ ভিডিও #{job_id}: এই মেসেজে reply করে নতুন voice message পাঠান।\n\n"
@@ -523,8 +632,30 @@ def on_button(state: dict, cb: dict) -> None:
         if job.get("parts"):
             tg.send_message("✂️ শুধু কোনো একটা ভাগ বদলাতে চাইলে আগের ভাগের মেসেজেই reply করে নতুন করে পাঠান; "
                             "বাকি ভাগগুলো যেমন আছে থাকবে।")
+        else:
+            send_parts(job, split_script(job["script"]["script"]))
     elif action == "approve" and job["status"] == st.WAITING_APPROVAL:
         publish(job)
+    elif action == "voices" and job["status"] == st.WAITING_APPROVAL:
+        tg.send_message(
+            f"🎭 ভিডিও #{job_id}: কোন কণ্ঠের পড়ার ধরনে (আপনার গলায়) আবার বানাব?",
+            markup=tg.buttons(*[[(f"{name} ({mood})", f"clonevoice:{job_id}:{name}")]
+                                for name, mood in config.CLONE_VOICES]),
+        )
+    elif action == "clonevoice" and job["status"] in (st.WAITING_APPROVAL, st.WAITING_VOICE):
+        start_clone(job, arg or config.CLONE_VOICE)
+    elif action == "refootage" and job["status"] == st.WAITING_APPROVAL:
+        voice = job.get("voice_file_id") or job.get("voice_parts")
+        if not voice:
+            tg.send_message("🤔 এই ভিডিওর ভয়েস খুঁজে পাচ্ছি না।")
+            return
+        job["look"] = int(job.get("look", 0)) + 1  # a new storyboard and other footage
+        job["script"].pop("scenes", None)
+        job["script"].pop("thumbnail", None)
+        tg.send_message(f"🎬 ভিডিও #{job_id}: একই ভয়েসে নতুন দৃশ্য আর অন্য ফুটেজ দিয়ে আবার বানাচ্ছি।")
+        build_video(job, voice, msg.get("message_id"))
+    elif action == "clone" and job["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL, st.CLONING):
+        start_clone(job, job.get("clone", {}).get("voice") or config.CLONE_VOICE)
 
 
 def _description(script: dict) -> str:
@@ -533,7 +664,9 @@ def _description(script: dict) -> str:
     if config.STYLE == "slideshow":
         lines += ["ছবি: NASA (images.nasa.gov)", ""]
     elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
-        lines += ["ফুটেজ: NASA (svs.gsfc.nasa.gov, images.nasa.gov)", ""]
+        lines += ["ফুটেজ: NASA (images.nasa.gov), Wikimedia Commons"]
+        lines += [f"• {c}" for c in script.get("credits") or []]
+        lines.append("")
     lines.append("#Shorts " + tags)
     return "\n".join(lines)
 
@@ -568,6 +701,7 @@ def youtube_upload(path, title, description, tags) -> str:
 def status_text(state: dict) -> str:
     names = {
         st.WAITING_VOICE: "🎙️ আপনার voice-এর অপেক্ষায়",
+        st.CLONING: "🤖 আপনার গলায় ভয়েস তৈরি হচ্ছে",
         st.WAITING_APPROVAL: "👀 আপনার অনুমতির অপেক্ষায়",
     }
     open_jobs = [j for j in state["jobs"].values() if j["status"] in names]

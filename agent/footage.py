@@ -1,4 +1,8 @@
-"""Real space footage from NASA (public domain), cut into short clips for the animated video.
+"""Real space footage, cut into short clips for the animated video.
+
+Sources: NASA (public domain) and Wikimedia Commons (free videos from NASA, ESA, ESO and others;
+the ones that need credit are listed in the video's description). No piece of any one source
+video is longer than MAX_PIECE seconds: a long scene is made of several different videos.
 
 Only real imagery, no artist's animations (they look like cartoons). Sources, in order:
 1. Real video from the NASA Image and Video Library (images.nasa.gov): time-lapses, views from
@@ -36,8 +40,13 @@ REAL_VIS = re.compile(r"\bSDO\b|hubble|webb|observ|imag|time-?lapse|satellite|fr
                       r"sees|spots|views|juno|cassini|voyager|new horizons|perseverance|curiosity", re.I)
 GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubble|webb|rover|sunrise|"
                        r"sunset|from space|view of|views|space station|\bISS\b|SDO|eclipse|aurora|"
-                       r"captures|sees|footage|movie|landing", re.I)
+                       r"captures|sees|footage|movie|landing|zoom|pan\b|tour|close-?up|surface|nebula|"
+                       r"galaxy|aurora|storm|flare|eruption|journey|orbit|moon|mars|jupiter|saturn|earth", re.I)
 TIMEOUT = (10, 30)
+MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
+CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
 
 
 def _score(title: str, query: str) -> int:
@@ -82,7 +91,8 @@ def _nasa_movies(query: str) -> list:
     resp.raise_for_status()
     urls = []
     need = len([w for w in query.split() if len(w) > 2])
-    for item in resp.json()["collection"]["items"][:20]:
+    need = need - 1 if need >= 3 else need
+    for item in resp.json()["collection"]["items"][:30]:
         title = item["data"][0].get("title", "")
         if _score(title, query) < need:
             continue
@@ -100,9 +110,45 @@ def _nasa_movies(query: str) -> list:
             if pick:
                 urls.append(pick[0].replace("http://", "https://").replace(" ", "%20"))
                 break
-        if len(urls) >= 3:
+        if len(urls) >= 5:
             break
     return urls
+
+
+def _commons_movies(query: str) -> list:
+    """Free real videos on Wikimedia Commons (no animations or simulations)."""
+    params = {"action": "query", "format": "json", "generator": "search",
+              "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6, "gsrlimit": 25,
+              "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+              "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|Credit"}
+    data = {}
+    for attempt in range(3):
+        data = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT).json()
+        if "error" not in data:
+            break
+        time.sleep(4)  # "search is too busy": try again
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    out = []
+    for page in pages:
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        title = page.get("title", "")
+        desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
+        licence = (meta.get("LicenseShortName") or {}).get("value", "")
+        if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or _score(title + " " + desc, query) == 0
+                or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
+                or not re.search(r"public domain|cc0|cc by", licence, re.I)):
+            continue
+        url = info.get("url", "")
+        if not url:
+            continue
+        if "public domain" not in licence.lower() and "cc0" not in licence.lower():
+            artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:80]
+            CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {page.get('title', '')[5:][:70]}"
+        out.append(url)
+        if len(out) >= 5:
+            break
+    return out
 
 
 def _nasa_photos(query: str) -> list:
@@ -195,7 +241,7 @@ def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | 
     total = _length(url)
     if total < 4 or total > 240:  # long ones are raw camera feeds: who knows what is on screen
         return None
-    need = min(seconds + 1.0, 14.0)
+    need = min(seconds + 0.3, MAX_PIECE)
     start = max(0.0, min(total * 0.3, total - need - 0.5))
     try:
         run(["ffmpeg", "-y", "-ss", f"{start:.2f}", "-i", url, "-t", f"{need:.2f}", "-an",
@@ -242,7 +288,7 @@ def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
         total = _length(url)
         if total < 4:
             continue
-        need = min(seconds + 1.0, 14.0)
+        need = min(seconds + 0.3, MAX_PIECE)
         # skip title cards at the start: take a stretch from the middle
         start = max(0.0, min(total * 0.3, total - need - 0.5))
         try:
@@ -268,8 +314,31 @@ def frames(clip_path: Path, out_dir: Path) -> list:
     return sorted(out_dir.glob("*.jpg"))
 
 
-def prepare(scenes: list, workdir: Path, budget: float = 240.0) -> dict:
-    """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}."""
+def _videos(query: str) -> list:
+    """Candidate real videos for the query, NASA first, then Wikimedia Commons."""
+    urls = []
+    for q in _queries(query)[:1]:  # the full query only: a video must be about it
+        for search in (_nasa_movies, _commons_movies):
+            try:
+                urls += [u for u in search(q) if u not in urls]
+            except (requests.RequestException, ValueError, KeyError) as e:
+                print(f"  video search '{q}' ({search.__name__}) failed: {e}", flush=True)
+    return urls
+
+
+def used_credits() -> list:
+    """Credit lines for the videos used in this build that ask to be credited."""
+    return [CREDITS[u] for u in USED_URLS if u in CREDITS]
+
+
+USED_URLS: list = []
+
+
+def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0) -> dict:
+    """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}.
+
+    A scene is filled with pieces of different videos (each at most MAX_PIECE seconds), then real
+    photos if there aren't enough videos."""
     started, used, out = time.time(), set(), {}
     for i, s in enumerate(scenes):
         if s.get("type") != "footage" or not s.get("query"):
@@ -278,30 +347,44 @@ def prepare(scenes: list, workdir: Path, budget: float = 240.0) -> dict:
             print("  footage time budget used up; the rest are drawn instead", flush=True)
             break
         seconds = s["end"] - s["start"] + 0.6
-        # real video of the thing itself first; then a real photo; then a real-data visualization
-        path = None
-        try:
-            for q in _queries(s["query"])[:1]:  # the full query only: a video must be about it
-                for url in _nasa_movies(q):
-                    if url not in used and (path := _cut(url, seconds, workdir / f"footage{i}.mp4", used, q)):
-                        break
-                if path:
-                    break
-        except (requests.RequestException, ValueError, KeyError) as e:
-            print(f"  video search '{s['query']}' failed: {e}", flush=True)
-        if path:
-            out[i] = frames(path, workdir / f"footage{i}")
+        frames_all, k, pool, photos_tried = [], 0, None, False
+        while seconds - len(frames_all) / 30 > 0.4 and time.time() - started < budget:
+            left = seconds - len(frames_all) / 30
+            if pool is None:
+                pool = _videos(s["query"])
+                if shuffle:  # "new footage": other videos than last time
+                    import random
+
+                    random.Random(shuffle * 31 + i).shuffle(pool)
+            path = None
+            while pool and not path:
+                url = pool.pop(0)
+                if url not in used:
+                    path = _cut(url, min(left, MAX_PIECE), workdir / f"footage{i}_{k}.mp4", used, s["query"])
+            if path:
+                USED_URLS.append(url)
+                got = frames(path, workdir / f"footage{i}_{k}")
+                frames_all += got[: int(min(left, MAX_PIECE) * 30) + 1]
+                k += 1
+                continue
+            if photos_tried:
+                break
+            # no more videos: real photos, a few seconds each
+            photos_tried = True
+            try:
+                for q in _queries(s["query"]):
+                    while seconds - len(frames_all) / 30 > 0.4:
+                        still = photo(q, workdir / f"photo{i}_{k}.jpg", used)
+                        if not still:
+                            break
+                        frames_all += [still] * int(min(seconds - len(frames_all) / 30, 5.0) * 30 + 1)
+                        k += 1
+            except (requests.RequestException, ValueError, KeyError) as e:
+                print(f"  photo search '{s['query']}' failed: {e}", flush=True)
+        if frames_all:
+            out[i] = frames_all
             continue
-        try:
-            for q in _queries(s["query"]):
-                if (still := photo(q, workdir / f"photo{i}.jpg", used)):
-                    out[i] = [still]
-                    break
-        except (requests.RequestException, ValueError, KeyError) as e:
-            print(f"  photo search '{s['query']}' failed: {e}", flush=True)
-        if i in out:
-            continue
-        path = clip(s["query"], seconds, workdir / f"footage{i}.mp4", used)
+        path = clip(s["query"], min(seconds, MAX_PIECE), workdir / f"footage{i}.mp4", used)
         if path:
             out[i] = frames(path, workdir / f"footage{i}")
     return out

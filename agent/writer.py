@@ -139,11 +139,13 @@ SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel"
                "zoom", "list", "footage", "diagram", "steps", "timeline", "outro")
 
 STORYBOARD_PROMPT = """You are the motion designer of a Bangla YouTube Shorts channel about space.
-Each video is an animated explainer: a dark starry background, one simple animated picture at a
-time, big glowing numbers and short Bangla labels. The narration is fixed (below). Split it, in
+Each video should feel like a real space documentary: MOST of it is real footage (real videos
+and photographs from NASA, ESA and observatories), with a few animated explainers in between
+(big glowing numbers, comparisons, diagrams) only where they explain something footage can't. The narration is fixed (below). Split it, in
 order and word for word, into {n_scenes} short scenes (one idea each, about 4-7 seconds of speech),
 and choose what is shown during each. Viewers should always see something that explains what they
-hear: prefer diagrams, steps, comparisons and numbers over plain pictures.
+hear: real footage of the thing being talked about first; an animated explainer when the
+narration gives a number, a comparison or a process.
 
 Title: {title}
 Narration:
@@ -151,11 +153,13 @@ Narration:
 
 Scene types (use the fields listed; all text in Bangla, short: headings at most 6 words,
 labels/pills at most 5 words):
-- "footage": real NASA imagery filling the screen (a real video or photograph of the actual
-  object, never an illustration). fields: query (1-3 plain English words naming a real object or
-  real event that NASA has photographed, e.g. "Olympus Mons", "Jupiter Great Red Spot", "Saturn
-  rings", "solar flare", "Crab Nebula", "Andromeda galaxy", "Earth from space", "rocket launch",
-  "Mars surface", "Pillars of Creation"), heading, label (optional), body (a fallback picture).
+- "footage": real video or photographs filling the screen (the actual object or event, never an
+  illustration). fields: query (1-3 plain English words naming a real object or real event that
+  has been filmed or photographed, e.g. "Olympus Mons", "Jupiter Great Red Spot", "Saturn rings",
+  "solar flare", "Crab Nebula", "Andromeda galaxy", "Earth from space", "rocket launch", "Mars
+  surface", "Pillars of Creation", "aurora from space", "Milky Way time-lapse", "telescope"),
+  heading, label (optional), body (a fallback picture). Every footage scene gets a DIFFERENT
+  query, as concrete as possible, so every scene shows new footage.
 - "diagram": one object with 2-3 labelled callouts pointing at it (parts, features, layers).
   fields: heading, body, labels: ["...", "..."] (each at most 4 words).
 - "steps": a cause-and-effect chain of 2-3 steps with arrows. fields: heading,
@@ -187,8 +191,8 @@ labels/pills at most 5 words):
 
 "body", "from", "to", "small", "big" must be one of: {bodies}.
 Use numbers only from the narration; never invent facts. Use {n_footage} "footage" scenes spread through
-the video (not first or last). Vary the scene types: use as many different types as fit, never
-the same type twice in a row, and no non-footage type more than {max_same} times; use numbers, distances, comparisons,
+the video (not first or last); footage scenes may follow each other. Vary the other scene types:
+never the same non-footage type twice in a row, and no non-footage type more than {max_same} times; use numbers, distances, comparisons,
 diagrams, steps, timelines, orbits, explosions and scale journeys whenever the narration fits them. Write numbers with Bangla digits in
 text fields.
 
@@ -210,7 +214,7 @@ def storyboard(script: dict) -> dict:
     lo = max(8, round(words / 16))  # about one scene per 6 seconds of speech
     prompt = STORYBOARD_PROMPT.format(
         title=script["title"], script=script["script"], bodies=", ".join(BODIES),
-        n_scenes=f"{lo}-{lo + 6}", n_footage=f"{max(2, lo // 4)}-{max(4, lo // 3)}",
+        n_scenes=f"{lo}-{lo + 6}", n_footage=f"{max(3, lo // 2)}-{max(5, (lo * 2) // 3)}",
         max_same=max(2, lo // 8),
     )
     return _ask_gemini(prompt, _validate_scenes, "storyboard")

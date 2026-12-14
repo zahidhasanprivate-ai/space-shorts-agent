@@ -20,6 +20,7 @@ on:
           - align-check # show how the subtitles line up with a recorded voice (job_id below)
           - voice-clone-test # try making the narration in your own voice from your old recordings
           - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
+          - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
           - resend # send the latest voice test again (job_id = message range to search, optional)
           - delete # delete the bot's own messages, job_id = first-last (cleaning up mistakes)
           - voice-check # test the voice clean-up filters
@@ -33,6 +34,7 @@ on:
 
 permissions:
   contents: write # to save data/state.json back to the repo
+  actions: write # to start the voice clone workflow and read its result
 
 concurrency:
   group: space-shorts-agent
@@ -61,6 +63,7 @@ jobs:
       VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
       WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }} # optional: lets voice-clone-test try IndicF5
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # starts the voice clone workflow, reads its result
       ACTION: ${{ inputs.action || 'run' }}
       JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens

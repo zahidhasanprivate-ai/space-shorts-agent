@@ -363,6 +363,14 @@ def main() -> None:
         delete(os.environ["JOB_ID"].strip())
     elif cmd == "resend":
         resend(os.environ.get("JOB_ID", "").strip())
+    elif cmd == "clone-job":
+        _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
+        state = st.load()
+        job = state["jobs"][os.environ["JOB_ID"].strip()]
+        job["script"].pop("scenes", None)  # a new storyboard: more real footage
+        job["script"].pop("thumbnail", None)
+        flow.start_clone(job, os.environ.get("CLONE_VOICE") or "Fenrir")
+        st.save(state)
     elif cmd == "voice-styles":
         from . import clonetest
 

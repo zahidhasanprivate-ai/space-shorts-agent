@@ -1,0 +1,68 @@
+"""Start the voice clone workflow and pick up its result (GitHub Actions REST API, GITHUB_TOKEN)."""
+from __future__ import annotations
+
+import io
+import json
+import os
+import zipfile
+from datetime import datetime
+
+import requests
+
+API = "https://api.github.com"
+CLONE_WORKFLOW = "voice-clone.yml"
+
+
+def _repo() -> str:
+    return os.environ.get("GITHUB_REPOSITORY", "zahidhasanprivate-ai/space-shorts-agent")
+
+
+def _headers() -> dict:
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        raise RuntimeError("GH_TOKEN is not set")
+    return {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"}
+
+
+def dispatch(job_id: str, voice: str) -> None:
+    resp = requests.post(
+        f"{API}/repos/{_repo()}/actions/workflows/{CLONE_WORKFLOW}/dispatches", headers=_headers(),
+        json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+              "inputs": {"job_id": str(job_id), "voice": voice}},
+        timeout=30,
+    )
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"could not start the voice workflow ({resp.status_code}): {resp.text[:200]}")
+
+
+def _time(s: str) -> float:
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def find_run(job_id: str, since_iso: str) -> dict | None:
+    """The latest voice clone run for this job started after since_iso (minus a little)."""
+    resp = requests.get(
+        f"{API}/repos/{_repo()}/actions/workflows/{CLONE_WORKFLOW}/runs", headers=_headers(),
+        params={"per_page": 40}, timeout=30,
+    )
+    resp.raise_for_status()
+    since = _time(since_iso) - 30
+    runs = [r for r in resp.json().get("workflow_runs", [])
+            if f"#{job_id} " in (r.get("display_title") or "") and _time(r["created_at"]) >= since]
+    return max(runs, key=lambda r: r["created_at"]) if runs else None
+
+
+def artifact_json(run_id: int, name: str) -> dict | None:
+    """The JSON file inside a run's artifact."""
+    resp = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run_id}/artifacts", headers=_headers(),
+                        timeout=30)
+    resp.raise_for_status()
+    for art in resp.json().get("artifacts", []):
+        if art["name"] == name and not art.get("expired"):
+            data = requests.get(art["archive_download_url"], headers=_headers(), timeout=120).content
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for member in z.namelist():
+                    if member.endswith(".json"):
+                        return json.loads(z.read(member))
+    return None

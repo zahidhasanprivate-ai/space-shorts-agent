@@ -38,6 +38,13 @@ SLOTS = [s.strip() for s in env("SLOTS", "09:00,15:00,21:00").split(",") if s.st
 # Don't send more scripts while this many are still waiting for your voice
 MAX_WAITING = int(env("MAX_WAITING", "1") or 1)
 
+# --- Voice ---
+# clone: the agent makes the narration in your voice by itself (Gemini reads, Seed-VC changes it
+# to your voice); record: you record every script yourself
+VOICE_MODE = env("VOICE_MODE", "clone").lower()
+CLONE_VOICE = env("CLONE_VOICE", "Fenrir")  # the Gemini voice whose reading is changed to yours
+CLONE_VOICES = [("Fenrir", "উত্তেজিত"), ("Puck", "প্রাণবন্ত"), ("Sadachbia", "চঞ্চল"), ("Enceladus", "রহস্যময়")]
+
 # --- Video ---
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "6") or 6)
