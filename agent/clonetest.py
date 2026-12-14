@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -46,9 +47,58 @@ def _test_text(state: dict, words: int = 38) -> str:
     return " ".join(out)
 
 
+ENHANCER = Path(os.environ.get("ENHANCER", "/tmp/re/bin/resemble-enhance"))
+
+
 def _clean(src: Path, dest: Path) -> Path:
+    from .voice import _rnnoise_model
+
+    model = _rnnoise_model()
+    denoise = f"arnndn=m='{model}':mix=0.9," if model else ""
     run(["ffmpeg", "-nostdin", "-y", "-i", str(src), "-af",
-         "highpass=f=80,afftdn=nf=-25,loudnorm=I=-18:TP=-2:LRA=11", "-ar", "24000", "-ac", "1", str(dest)])
+         f"highpass=f=80,{denoise}afftdn=nf=-28,loudnorm=I=-18:TP=-2:LRA=11", "-ar", "44100", "-ac", "1",
+         str(dest)])
+    return dest
+
+
+def ai_enhance(src: Path, dest: Path) -> Path | None:
+    """Resemble Enhance: an AI model that removes noise and rebuilds the high frequencies a phone
+    recording (and Telegram's voice compression) lose, so a voice sounds like a studio microphone."""
+    if not ENHANCER.exists():
+        print("  AI enhancer is not installed", flush=True)
+        return None
+    indir, outdir = dest.parent / f"{dest.stem}_in", dest.parent / f"{dest.stem}_out"
+    shutil.rmtree(indir, ignore_errors=True)
+    shutil.rmtree(outdir, ignore_errors=True)
+    indir.mkdir(parents=True)
+    shutil.copy(src, indir / "a.wav")
+    t = time.time()
+    try:
+        subprocess.run([str(ENHANCER), str(indir), str(outdir), "--device", "cpu", "--nfe", "32",
+                        "--lambd", "0.9", "--tau", "0.5"], check=True, timeout=1200)
+    except (subprocess.SubprocessError, OSError) as e:
+        print(f"  AI enhancer failed: {e!r}", flush=True)
+        return None
+    found = list(outdir.glob("**/*.wav"))
+    if not found:
+        return None
+    shutil.move(str(found[0]), dest)
+    print(f"  AI enhancer cleaned {duration(dest):.1f} s in {time.time() - t:.0f} s", flush=True)
+    return dest
+
+
+def studio(src: Path, dest: Path) -> Path:
+    """A radio/studio voice chain: cut rumble and mud, add presence and air, soften harsh s-sounds,
+    even out the loudness."""
+    run(["ffmpeg", "-nostdin", "-y", "-i", str(src), "-af", ",".join([
+        "highpass=f=75",
+        "equalizer=f=250:t=q:w=1.2:g=-3",     # less boxy / muddy
+        "equalizer=f=3500:t=q:w=1.0:g=3",     # presence: words come forward
+        "highshelf=f=9000:g=3",               # air: the 'expensive microphone' brightness
+        "deesser=i=0.4",
+        "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2",
+        "loudnorm=I=-16:TP=-1.5:LRA=9",
+    ]), "-ar", "48000", "-ac", "1", str(dest)])
     return dest
 
 
@@ -176,7 +226,7 @@ def way_b(text: str, ref: Path, workdir: Path) -> tuple[Path, Path]:
     # downs (the emotion) of the expressive source voice, moved to your voice's pitch
     subprocess.run(
         [sys.executable, "inference.py", "--source", str(src), "--target", str(ref),
-         "--output", str(outdir), "--diffusion-steps", "25", "--length-adjust", "1.0",
+         "--output", str(outdir), "--diffusion-steps", "30", "--length-adjust", "1.0",
          "--inference-cfg-rate", "0.7", "--f0-condition", "True", "--auto-f0-adjust", "True",
          "--fp16", "False"],
         cwd=SEED_VC, check=True, timeout=2400,
@@ -206,8 +256,8 @@ def main() -> None:
     tg.send_message(
         "🧪 আপনার গলায় ভয়েস বানানোর পরীক্ষা\n\n"
         f"ভিডিও #{job['id']}-এর জন্য আপনার পাঠানো রেকর্ড থেকে আপনার গলা শিখে, নিচের লেখাটা "
-        "(যেটা আপনি কখনো পড়েননি) আপনার গলায় বানানোর চেষ্টা করেছি। এবার আরও পরিষ্কার "
-        "আর আবেগ দিয়ে:\n\n" + text
+        "(যেটা আপনি কখনো পড়েননি) আপনার গলায় বানানোর চেষ্টা করেছি। এবার আরও পরিষ্কার, "
+        "স্টুডিও মাইকের মতো করার চেষ্টা:\n\n" + text
     )
     if os.environ.get("SEND_REAL", "0") == "1":
         real, _ = reference(second, job["parts"][1]["text"], workdir, longest=25)
@@ -225,19 +275,23 @@ def main() -> None:
             tg.send_message(f"⚠️ উপায় ১ (IndicF5) কাজ করেনি: {str(e)[:300]}")
     try:
         ref, _ = reference(first, job["parts"][0]["text"], workdir, longest=25)
+        # the voice model copies everything in the reference, the phone microphone's dullness too:
+        # give it a studio-quality version of your voice to copy
+        ref = ai_enhance(ref, workdir / "ref_studio.wav") or ref
         src, out = way_b(text, ref, workdir)
-        from . import voice
-
-        clean = voice.enhance(out, workdir / "way_b_clean.wav", workdir)
-        _send(src, "কম্পিউটার-ভয়েস (বদলের আগে)", "👆 শুরুর ভয়েস: আবেগ দিয়ে পড়া কম্পিউটার-ভয়েস।")
-        _send(clean, "আপনার গলায় বদলানো (নতুন)",
-              "👆 ওই ভয়েসটাকে আপনার গলায় বদলানো, পরিষ্কার করার পর: ভিডিওতে এটাই যাবে।")
+        plain = studio(out, workdir / "way_b_studio.wav")
+        _send(plain, "ক. আপনার গলা (স্টুডিও সাউন্ড)",
+              "👆 ক: পরিষ্কার করা নমুনা থেকে বদলানো, তারপর স্টুডিও-মাইকের মতো সাউন্ড।")
         sent += 1
+        ai = ai_enhance(out, workdir / "way_b_ai.wav")
+        if ai:
+            _send(studio(ai, workdir / "way_b_ai_studio.wav"), "খ. আপনার গলা (AI দিয়ে স্টুডিও মান)",
+                  "👆 খ: একই, কিন্তু শেষে AI দিয়ে আরও পরিষ্কার করা (হারানো উঁচু শব্দ ফিরিয়ে আনা)।")
     except Exception as e:
         print(f"  way B failed: {e!r}", flush=True)
         tg.send_message(f"⚠️ উপায় ২ কাজ করেনি: {str(e)[:300]}")
     if sent:
-        tg.send_message("🎧 শুনে বলুন কোনটা আপনার গলার সবচেয়ে কাছাকাছি লাগছে।")
+        tg.send_message("🎧 শুনে বলুন কোনটা বেশি পরিষ্কার লাগছে।")
     else:
         raise SystemExit("no way worked")
 

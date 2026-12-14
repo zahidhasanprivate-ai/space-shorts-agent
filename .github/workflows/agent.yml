@@ -117,6 +117,15 @@ jobs:
           if [ -n "$HF_TOKEN" ]; then
             pip install -q git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7
           fi
+          # the AI voice enhancer, in its own environment so its packages can't clash with the others
+          ( python -m venv /tmp/re \
+            && /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
+                 --index-url https://download.pytorch.org/whl/cpu \
+            && DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+                 "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate \
+            && /tmp/re/bin/pip install -q --no-deps \
+                 git+https://github.com/resemble-ai/resemble-enhance.git@8e978149bfe8abab3eb77d965d579a111afdb0ff \
+          ) || echo "AI enhancer could not be installed"
 
       - name: Run the agent
         timeout-minutes: 45
