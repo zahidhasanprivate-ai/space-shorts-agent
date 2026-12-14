@@ -2063,7 +2063,7 @@
     },
     "14": {
       "id": "14",
-      "status": "waiting_approval",
+      "status": "cloning",
       "created": "2026-12-14T09:12:59+00:00",
       "script": {
         "topic": "Collision of Milky Way and Andromeda Galaxies",
@@ -2119,7 +2119,11 @@
         "AwACAgUAAxkBAAIBO2sf5spOqkQgQuilTpUpyXnbyShNAAIRJQACahT4VLG_4-QScPJcPQQ",
         "AwACAgUAAxkBAAIBPGsf50avblbwyghCYkGicRuNvTwiAAIUJQACahT4VEhCkoUly4JtPQQ"
       ],
-      "thumb_file_id": "BQACAgUAAxkDAAIBQmsf6-AktkXrbARzxMHWRLXNLuewAAIdJQACahT4VLfF5qZTziFtPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIBQmsf6-AktkXrbARzxMHWRLXNLuewAAIdJQACahT4VLfF5qZTziFtPQQ",
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-14T14:51:17+00:00"
+      }
     }
   }
 }
