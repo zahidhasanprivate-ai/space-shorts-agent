@@ -226,6 +226,30 @@ def inspect(span: str) -> None:
         print(f"  {mid}: {who}: {what}".replace("\n", " "), flush=True)
 
 
+def resend(span: str) -> None:
+    """Send again the bot's latest voice test (from its last 🧪 message on) found in messages first-last."""
+    first, last = (int(x) for x in (span or "240-420").split("-"))
+    found, misses = [], 0
+    for mid in range(first, last + 1):
+        try:
+            msg = _forwarded(mid)
+        except Exception:
+            misses += 1
+            if misses > 25 and found:
+                break  # past the end of the chat
+            continue
+        misses = 0
+        if (msg.get("forward_origin", {}).get("sender_user") or {}).get("is_bot"):
+            found.append((mid, msg.get("text") or msg.get("caption") or ""))
+    starts = [i for i, (_, text) in enumerate(found) if text.startswith("🧪")]
+    if not starts:
+        sys.exit("no voice test found in those messages")
+    for mid, _ in found[starts[-1]:]:
+        tg._call("copyMessage", chat_id=config.TELEGRAM_CHAT_ID, from_chat_id=config.TELEGRAM_CHAT_ID,
+                 message_id=mid)
+        print(f"  sent message {mid} again", flush=True)
+
+
 def _forwarded(mid: int) -> dict:
     msg = tg._call("forwardMessage", chat_id=config.TELEGRAM_CHAT_ID,
                    from_chat_id=config.TELEGRAM_CHAT_ID, message_id=mid, disable_notification=True)
@@ -319,6 +343,8 @@ def main() -> None:
         voice_check()
     elif cmd == "test-video":
         test_video()
+    elif cmd == "resend":
+        resend(os.environ.get("JOB_ID", "").strip())
     elif cmd == "voice-clone-test":
         from . import clonetest
 
