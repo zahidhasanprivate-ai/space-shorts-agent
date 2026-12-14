@@ -319,6 +319,10 @@ def main() -> None:
         voice_check()
     elif cmd == "test-video":
         test_video()
+    elif cmd == "voice-clone-test":
+        from . import clonetest
+
+        clonetest.main()
     else:
         sys.exit(f"Unknown command: {cmd}")
 

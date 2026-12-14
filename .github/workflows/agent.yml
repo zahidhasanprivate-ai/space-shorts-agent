@@ -18,6 +18,7 @@ on:
           - details # send a video's thumbnail and title/description again (job_id below)
           - thumbnail # make the thumbnail of an earlier video (job_id below)
           - align-check # show how the subtitles line up with a recorded voice (job_id below)
+          - voice-clone-test # try making the narration in your own voice from your old recordings
           - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles
@@ -56,6 +57,7 @@ jobs:
       VOICE_ROOM: ${{ vars.VOICE_ROOM }}
       VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
       WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }} # optional: lets voice-clone-test try IndicF5
       ACTION: ${{ inputs.action || 'run' }}
       JOB_ID: ${{ inputs.job_id }}
       PYTHONUNBUFFERED: "1" # show progress in the log as it happens
@@ -102,6 +104,19 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-${{ vars.WHISPER_MODEL }}
+
+      - name: Install the voice cloning tools
+        if: env.ACTION == 'voice-clone-test'
+        run: |
+          pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          git clone -q https://github.com/Plachtaa/seed-vc.git /tmp/seed-vc
+          git -C /tmp/seed-vc checkout -q 51383efd921027683c89e5348211d93ff12ac2a8
+          pip install -q edge-tts librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
+            transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
+            accelerate scipy "numpy<2"
+          if [ -n "$HF_TOKEN" ]; then
+            pip install -q git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7
+          fi
 
       - name: Run the agent
         timeout-minutes: 45
