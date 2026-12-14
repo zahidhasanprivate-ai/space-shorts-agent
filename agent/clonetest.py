@@ -35,7 +35,7 @@ def _source_job(state: dict) -> dict:
     return max(jobs, key=lambda j: int(j["id"]))
 
 
-def _test_text(state: dict, words: int = 60) -> str:
+def _test_text(state: dict, words: int = 38) -> str:
     """About 25-30 seconds of a script the owner never recorded, ending at a sentence."""
     job = state["jobs"].get("11") or max(state["jobs"].values(), key=lambda j: int(j["id"]))
     out = []
@@ -114,22 +114,70 @@ def _patch_seed_vc() -> None:
         script.write_text(fixed)
 
 
+TTS_STYLE = ("Read this Bangla (Bangladeshi) narration aloud for a YouTube Short about space, "
+             "like a gripping storyteller: excited and full of wonder, building suspense, with clear "
+             "pronunciation and natural pauses at the commas and full stops.\n\n")
+
+
+def gemini_tts(text: str, female: bool, dest: Path) -> Path:
+    """Expressive Bangla speech from Gemini's text-to-speech (same free API key as the scripts)."""
+    import base64
+
+    import requests
+
+    from .writer import API
+
+    names = [m["name"].split("/", 1)[1] for m in requests.get(
+        f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
+    ).json().get("models", []) if "tts" in m["name"]]
+    names.sort(key=lambda n: ("flash" not in n, n), reverse=False)
+    print(f"  Gemini speech models: {names}", flush=True)
+    voice = "Aoede" if female else "Fenrir"
+    errors = []
+    for model in names:
+        resp = requests.post(
+            f"{API}/models/{model}:generateContent", params={"key": config.GEMINI_API_KEY}, timeout=300,
+            json={"contents": [{"parts": [{"text": TTS_STYLE + text}]}],
+                  "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                      "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}},
+        )
+        if resp.status_code != 200:
+            errors.append(f"{model}: {resp.status_code} {resp.text[:150]}")
+            print(f"  {errors[-1]}", flush=True)
+            continue
+        part = resp.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+        raw = dest.with_suffix(".pcm")
+        raw.write_bytes(base64.b64decode(part["data"]))
+        run(["ffmpeg", "-nostdin", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(raw),
+             "-ar", "44100", str(dest)])
+        print(f"  Gemini speech from {model} ({voice}): {duration(dest):.1f} s", flush=True)
+        return dest
+    raise RuntimeError("Gemini text-to-speech failed: " + " | ".join(errors[-2:]))
+
+
 def way_b(text: str, ref: Path, workdir: Path) -> tuple[Path, Path]:
     hz = _pitch(ref)
-    voice = "bn-BD-NabanitaNeural" if hz > 165 else "bn-BD-PradeepNeural"
-    print(f"  your voice's pitch is about {hz:.0f} Hz: starting from {voice}", flush=True)
-    tts = workdir / "tts.mp3"
-    run([sys.executable, "-m", "edge_tts", "--voice", voice, "--rate=-5%", "--text", text,
-         "--write-media", str(tts)])
+    female = hz > 165
+    print(f"  your voice's pitch is about {hz:.0f} Hz", flush=True)
     src = workdir / "tts.wav"
-    run(["ffmpeg", "-nostdin", "-y", "-i", str(tts), "-ar", "22050", "-ac", "1", str(src)])
+    try:
+        gemini_tts(text, female, src)
+    except Exception as e:
+        print(f"  {e}; using Edge's voice instead", flush=True)
+        voice = "bn-BD-NabanitaNeural" if female else "bn-BD-PradeepNeural"
+        tts = workdir / "tts.mp3"
+        run([sys.executable, "-m", "edge_tts", "--voice", voice, "--rate=-5%", "--text", text,
+             "--write-media", str(tts)])
+        run(["ffmpeg", "-nostdin", "-y", "-i", str(tts), "-ar", "44100", "-ac", "1", str(src)])
     outdir = workdir / "seedvc"
     _patch_seed_vc()
     t = time.time()
+    # the 44.1 kHz model that follows the source's pitch: clearer sound, and it keeps the ups and
+    # downs (the emotion) of the expressive source voice, moved to your voice's pitch
     subprocess.run(
         [sys.executable, "inference.py", "--source", str(src), "--target", str(ref),
-         "--output", str(outdir), "--diffusion-steps", "30", "--length-adjust", "1.0",
-         "--inference-cfg-rate", "0.7", "--f0-condition", "False", "--auto-f0-adjust", "False",
+         "--output", str(outdir), "--diffusion-steps", "25", "--length-adjust", "1.0",
+         "--inference-cfg-rate", "0.7", "--f0-condition", "True", "--auto-f0-adjust", "True",
          "--fp16", "False"],
         cwd=SEED_VC, check=True, timeout=2400,
     )
@@ -158,10 +206,12 @@ def main() -> None:
     tg.send_message(
         "🧪 আপনার গলায় ভয়েস বানানোর পরীক্ষা\n\n"
         f"ভিডিও #{job['id']}-এর জন্য আপনার পাঠানো রেকর্ড থেকে আপনার গলা শিখে, নিচের লেখাটা "
-        "(যেটা আপনি কখনো পড়েননি) আপনার গলায় বানানোর চেষ্টা করেছি:\n\n" + text
+        "(যেটা আপনি কখনো পড়েননি) আপনার গলায় বানানোর চেষ্টা করেছি। এবার আরও পরিষ্কার "
+        "আর আবেগ দিয়ে:\n\n" + text
     )
-    real, _ = reference(second, job["parts"][1]["text"], workdir, longest=25)
-    _send(real, "১. আপনার আসল গলা", "👆 মিলিয়ে দেখার জন্য: আপনার আসল রেকর্ড থেকে একটু অংশ।")
+    if os.environ.get("SEND_REAL", "0") == "1":
+        real, _ = reference(second, job["parts"][1]["text"], workdir, longest=25)
+        _send(real, "১. আপনার আসল গলা", "👆 মিলিয়ে দেখার জন্য: আপনার আসল রেকর্ড থেকে একটু অংশ।")
 
     sent = 0
     if os.environ.get("HF_TOKEN"):
@@ -176,9 +226,12 @@ def main() -> None:
     try:
         ref, _ = reference(first, job["parts"][0]["text"], workdir, longest=25)
         src, out = way_b(text, ref, workdir)
-        _send(src, "৩. কম্পিউটার-ভয়েস (বদলের আগে)", "👆 উপায় ২-এর শুরু: Microsoft-এর বাংলা কম্পিউটার-ভয়েস।")
-        _send(out, "৪. উপায় ২ (আপনার গলায় বদলানো)",
-              "👆 উপায় ২: ওই কম্পিউটার-ভয়েসটাকেই আপনার গলায় বদলানো।")
+        from . import voice
+
+        clean = voice.enhance(out, workdir / "way_b_clean.wav", workdir)
+        _send(src, "কম্পিউটার-ভয়েস (বদলের আগে)", "👆 শুরুর ভয়েস: আবেগ দিয়ে পড়া কম্পিউটার-ভয়েস।")
+        _send(clean, "আপনার গলায় বদলানো (নতুন)",
+              "👆 ওই ভয়েসটাকে আপনার গলায় বদলানো, পরিষ্কার করার পর: ভিডিওতে এটাই যাবে।")
         sent += 1
     except Exception as e:
         print(f"  way B failed: {e!r}", flush=True)
