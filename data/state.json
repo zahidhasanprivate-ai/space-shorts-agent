@@ -2065,7 +2065,7 @@
     },
     "14": {
       "id": "14",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-14T09:12:59+00:00",
       "script": {
         "topic": "Collision of Milky Way and Andromeda Galaxies",
@@ -2091,11 +2091,233 @@
           "colliding galaxies",
           "supermassive black hole",
           "galaxy merger"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "কল্পনা করুন, রাতের আকাশে তাকালে চাঁদ নয়, আস্ত একটা দানব গ্যালাক্সি আপনার মাথার ওপর আছড়ে পড়ছে!",
+            "text": "মাথার ওপর গ্যালাক্সির আছড়ে পড়া!",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এটা কোনো কল্পবিজ্ঞান সিনেমার দৃশ্য নয়।",
+            "query": "night sky stars",
+            "heading": "বাস্তব মহাজাগতিক ঘটনা",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "আমাদের ছায়াপথ আকাশগঙ্গা বা মিল্কিওয়ে এখন এক ভয়ংকর মহাজাগতিক সংঘর্ষের দিকে এগিয়ে চলেছে।",
+            "body": "galaxy",
+            "heading": "আমাদের ছায়াপথ মিল্কিওয়ে",
+            "highlight": "মহাজাগতিক সংঘর্ষ",
+            "label": "মিল্কিওয়ে ছায়াপথ"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের আরেক দানব গ্যালাক্সি অ্যান্ড্রোমিডা তীব্র গতিতে ছুটে আসছে আমাদের দিকে।",
+            "query": "Andromeda galaxy",
+            "heading": "ছুটে আসা অ্যান্ড্রোমিডা",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "জ্যোতির্বিজ্ঞানীরা হাবল স্পেস টেলিস্কোপ দিয়ে পরীক্ষা করে দেখেছেন,",
+            "query": "Hubble space telescope",
+            "heading": "হাবল টেলিস্কোপের পর্যবেক্ষণ",
+            "body": "universe"
+          },
+          {
+            "type": "number",
+            "say": "অ্যান্ড্রোমিডা প্রতি সেকেন্ডে প্রায় ১১০ কিলোমিটার গতিতে আমাদের দিকে ধেয়ে আসছে।",
+            "heading": "অ্যান্ড্রোমিডার ধেয়ে আসার গতি",
+            "value": 110.0,
+            "unit": "কিমি/সেকেন্ড",
+            "body": "galaxy"
+          },
+          {
+            "type": "travel",
+            "say": "এই অবিশ্বাস্য গতিতে চললে ঢাকা থেকে চট্টগ্রাম যেতে আপনার মাত্র দুই থেকে তিন সেকেন্ড সময় লাগবে!",
+            "heading": "ঢাকা থেকে চট্টগ্রাম",
+            "vehicle": "rocket",
+            "speed": "১১০ কিমি/সেকেন্ড"
+          },
+          {
+            "type": "compare",
+            "say": "অ্যান্ড্রোমিডা গ্যালাক্সিটি আকারে আমাদের মিল্কিওয়ের চেয়ে অনেক বড়",
+            "heading": "দুই গ্যালাক্সির আকারের তুলনা",
+            "small": "galaxy",
+            "big": "galaxy",
+            "ratio": 1.5,
+            "small_label": "মিল্কিওয়ে",
+            "big_label": "অ্যান্ড্রোমিডা",
+            "text": "আকারে অ্যান্ড্রোমিডা তুলনামূলক বড়"
+          },
+          {
+            "type": "footage",
+            "say": "এবং এতে রয়েছে প্রায় এক ট্রিলিয়ন নক্ষত্র।",
+            "query": "star cluster",
+            "heading": "এক ট্রিলিয়ন নক্ষত্র",
+            "body": "blue_star"
+          },
+          {
+            "type": "distance",
+            "say": "বর্তমানে এটি আমাদের কাছ থেকে প্রায় ২৫ লাখ আলোকবর্ষ দূরে রয়েছে।",
+            "heading": "বর্তমান মহাজাগতিক দূরত্ব",
+            "from": "galaxy",
+            "to": "galaxy",
+            "from_label": "মিল্কিওয়ে",
+            "to_label": "অ্যান্ড্রোমিডা",
+            "value": "২৫ লাখ আলোকবর্ষ"
+          },
+          {
+            "type": "footage",
+            "say": "তাই এখনই ভয় পাওয়ার কোনো কারণ নেই।",
+            "query": "deep space",
+            "heading": "এখনই ভয়ের কারণ নেই",
+            "body": "galaxy"
+          },
+          {
+            "type": "timeline",
+            "say": "এই মুখোমুখি সংঘর্ষ ঘটতে এখনো প্রায় ৪০০ থেকে ৪৫০ কোটি বছর বাকি আছে।",
+            "heading": "সংঘর্ষের সময়রেখা",
+            "items": [
+              {
+                "when": "বর্তমান",
+                "text": "২৫ লাখ আলোকবর্ষ দূরে"
+              },
+              {
+                "when": "৪৫০ কোটি বছর পর",
+                "text": "মুখোমুখি মহাজাগতিক সংঘর্ষ"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু যখন এই সংঘর্ষ ঘটবে, তখন ঠিক কী হবে?",
+            "query": "colliding galaxies",
+            "heading": "সংঘর্ষের সময় কী ঘটবে?",
+            "body": "galaxy"
+          },
+          {
+            "type": "explosion",
+            "say": "আপনি হয়তো ভাবছেন, দুটি গ্যালাক্সির কোটি কোটি তারা একে অপরের সাথে সজোরে ধাক্কা খেয়ে চূর্ণবিচূর্ণ হয়ে যাবে?",
+            "heading": "তারার কি সংঘর্ষ ঘটবে?",
+            "body": "blue_star",
+            "text": "চূর্ণবিচূর্ণ হওয়ার আশঙ্কা"
+          },
+          {
+            "type": "footage",
+            "say": "আসল চমকটি হলো, তেমন কোনো ধ্বংসযজ্ঞই ঘটবে না!",
+            "query": "interstellar space",
+            "heading": "ধ্বংসযজ্ঞের সম্ভাবনা নেই",
+            "body": "universe"
+          },
+          {
+            "type": "diagram",
+            "say": "মহাবিশ্বের নক্ষত্রগুলোর মধ্যকার ফাঁকা জায়গা এতই বিশাল যে দুটি তারার মধ্যে সরাসরি ধাক্কা লাগার সম্ভাবনা প্রায় শূন্য।",
+            "heading": "নক্ষত্রের বিশাল দূরত্ব",
+            "body": "galaxy",
+            "labels": [
+              "নক্ষত্রসমূহ",
+              "বিশাল শূন্যস্থান"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তারারা কোনো ক্ষতি ছাড়াই বিশাল শূন্যস্থান দিয়ে একে অপরের পাশ কাটিয়ে চলে যাবে।",
+            "query": "binary star system",
+            "heading": "পাশ কাটিয়ে যাওয়া তারা",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "তবে দুই গ্যালাক্সির প্রচণ্ড মহাকর্ষীয় টান পুরো মহাকাশকে এলোমেলো করে দেবে।",
+            "query": "gravitational lensing",
+            "heading": "প্রচণ্ড মহাকর্ষীয় টান",
+            "body": "galaxy"
+          },
+          {
+            "type": "orbit",
+            "say": "গ্যালাক্সি দুটির কেন্দ্রস্থলে থাকা বিশালাকার ব্ল্যাকহোলগুলো একে অপরকে প্রদক্ষিণ করতে করতে একসময় মিলেমিশে একাকার হয়ে যাবে।",
+            "heading": "ব্ল্যাকহোলের মহাকর্ষীয় নৃত্য",
+            "center": "black_hole",
+            "orbiter": "black_hole",
+            "label": "ব্ল্যাকহোলের মিলন"
+          },
+          {
+            "type": "footage",
+            "say": "গ্যাস এবং ধূলিকণার বিশাল মেঘগুলো সংকুচিত হয়ে জন্ম দেবে কোটি কোটি নতুন তারার।",
+            "query": "nebula forming stars",
+            "heading": "নতুন তারার জন্ম",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "ধীরে ধীরে আকাশগঙ্গার পরিচিত সর্পিলাকার রূপটি চিরতরে হারিয়ে যাবে।",
+            "query": "spiral galaxy",
+            "heading": "হারিয়ে যাওয়া সর্পিলাকার রূপ",
+            "body": "galaxy"
+          },
+          {
+            "type": "steps",
+            "say": "দুটি গ্যালাক্সি একত্রিত হয়ে জন্ম নেবে এক অতিকায় উপবৃত্তাকার গ্যালাক্সি, যার নাম বিজ্ঞানীরা দিয়েছেন মিল্কোমিডা।",
+            "heading": "নতুন গ্যালাক্সির জন্ম",
+            "steps": [
+              {
+                "text": "দুই গ্যালাক্সির মহা মিলন",
+                "body": "galaxy"
+              },
+              {
+                "text": "উপবৃত্তাকার গ্যালাক্সি মিল্কোমিডা",
+                "body": "galaxy"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেসময় যদি পৃথিবী থেকে রাতের আকাশে তাকানো যেত, তবে দেখা যেত এক অবিশ্বাস্য চোখধাঁধানো দৃশ্য। আকাশজুড়ে ছড়িয়ে থাকত কোটি কোটি তারার আলো।",
+            "query": "night sky panorama",
+            "heading": "চোখধাঁধানো রাতের আকাশ",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "তবে আমাদের সূর্য ততদিনে বার্ধক্যে পৌঁছে তীব্র উত্তাপে পৃথিবীকে হয়তো বাসের অযোগ্য করে তুলবে।",
+            "body": "sun",
+            "heading": "সূর্যের তীব্র উত্তাপ",
+            "highlight": "বাসের অযোগ্য",
+            "label": "বার্ধক্যে পৌঁছানো সূর্য"
+          },
+          {
+            "type": "footage",
+            "say": "এই মহাজাগতিক মিলন আমাদের মনে করিয়ে দেয়, মহাবিশ্বের কোনো কিছুই চিরস্থায়ী নয়।",
+            "query": "cosmic web universe",
+            "heading": "মহাবিশ্বে কিছুই চিরস্থায়ী নয়",
+            "body": "universe"
+          },
+          {
+            "type": "outro",
+            "say": "এই অভূতপূর্ব মহাজাগতিক দৃশ্য যদি দেখার সুযোগ থাকত, আপনি কি তা দেখতে চাইতেন?",
+            "text": "এই দৃশ্য দেখতে চাইতেন কি?",
+            "sub": "কমেন্টে জানান",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "আকাশগঙ্গার মহা সংঘর্ষ!",
+          "badge": "১১০ কিমি/সেকেন্ড",
+          "body": "galaxy"
+        },
+        "credits": [
+          "NASA Goddard Space Flight Center  from Greenbelt, MD, USA (CC BY 2.0), Hubble Carina Nebula Video.ogv",
+          "Sihaam Shahid Naik for the Wikimedia Foundation (CC BY-SA 4.0), Cosmic Latte by Sihaam Shahid Naik for the Wikimedia Foundation.webm"
         ]
       },
       "script_msg_id": 310,
-      "video_msg_id": 321,
-      "video_file_id": "BAACAgUAAxkDAAIBQWsf699Lv5iA6zIFAAEb8SWtRFDizgACHCUAAmoU-FSG2-Y49Wzx4z0E",
+      "video_msg_id": 499,
+      "video_file_id": "BAACAgUAAxkDAAIB82sgKpjZRViINDHidmanCBX04xkNAAIqJwACAj8AAVXH5InSQo3fkD0E",
       "youtube_id": null,
       "parts": [
         {
@@ -2116,17 +2338,15 @@
         "1": "AwACAgUAAxkBAAIBO2sf5spOqkQgQuilTpUpyXnbyShNAAIRJQACahT4VLG_4-QScPJcPQQ",
         "2": "AwACAgUAAxkBAAIBPGsf50avblbwyghCYkGicRuNvTwiAAIUJQACahT4VEhCkoUly4JtPQQ"
       },
-      "voice_parts": [
-        "AwACAgUAAxkBAAIBOmsf5oPEcBN2k0xMxtGoH7DZP5apAAIMJQACahT4VDUHlHXxgrl5PQQ",
-        "AwACAgUAAxkBAAIBO2sf5spOqkQgQuilTpUpyXnbyShNAAIRJQACahT4VLG_4-QScPJcPQQ",
-        "AwACAgUAAxkBAAIBPGsf50avblbwyghCYkGicRuNvTwiAAIUJQACahT4VEhCkoUly4JtPQQ"
-      ],
-      "thumb_file_id": "BQACAgUAAxkDAAIBQmsf6-AktkXrbARzxMHWRLXNLuewAAIdJQACahT4VLfF5qZTziFtPQQ",
+      "thumb_file_id": "BQACAgUAAxkDAAIB9GsgKpnXrxa0NaaE0LnckXJt442XAAIrJwACAj8AAVXRk-Z4hSdOHT0E",
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-14T16:38:29+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIB8WsgJPMgrvTkTloTWy0PnZEYyDj8AAIoJwACAj8AAVWVVv61B3GeXz0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB8WsgJPMgrvTkTloTWy0PnZEYyDj8AAIoJwACAj8AAVWVVv61B3GeXz0E"
     },
     "15": {
       "id": "15",
