@@ -84,13 +84,13 @@ def _ask_gemini(prompt: str, validate, what: str) -> dict:
     }
     errors = []
     for model in pick_models():
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 resp = requests.post(
                     f"{API}/models/{model}:generateContent",
                     params={"key": config.GEMINI_API_KEY},
                     json=payload,
-                    timeout=120,
+                    timeout=300,
                 )
                 if resp.status_code != 200:
                     raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")
@@ -103,7 +103,7 @@ def _ask_gemini(prompt: str, validate, what: str) -> dict:
                 print(f"  {model} attempt {attempt + 1} failed: {e}", flush=True)
                 if "error 4" in str(e):  # 4xx: this model won't work, try the next one
                     break
-                time.sleep(8)
+                time.sleep(20 * (attempt + 1))
     raise WriterError(f"Could not write the {what}. " + " | ".join(errors[-3:]))
 
 
@@ -323,16 +323,22 @@ def thumbnail_from(script: dict, scenes: list) -> dict:
 def simple_storyboard(script: dict) -> list:
     """Used when Gemini can't make a storyboard: a plain sequence of pictures, sentence by sentence."""
     sentences = [s for s in re.split(r"(?<=[।?!])\s+", script["script"].strip()) if s]
-    n = max(3, min(8, len(sentences)))
+    n = max(3, min(14, len(sentences)))
     per = max(1, -(-len(sentences) // n))
     parts = [" ".join(sentences[i:i + per]) for i in range(0, len(sentences), per)]
     pictures = ["galaxy", "nebula", "earth", "sun", "black_hole", "saturn", "universe", "jupiter"]
+    queries = [q for q in script.get("image_queries") or [] if q] + [script.get("topic", "")[:40]]
+    queries = [re.sub(r"[^A-Za-z0-9 \-]", "", q).strip() for q in queries if q]
+    queries = [q for q in queries if q]
     scenes = []
     for i, say in enumerate(parts):
         if i == 0:
             scenes.append({"type": "hook", "text": script["title"], "body": "galaxy", "say": say})
         elif i == len(parts) - 1:
             scenes.append({"type": "outro", "body": "galaxy", "say": say})
+        elif queries and i % 3:  # mostly real footage, about what the video is about
+            scenes.append({"type": "footage", "query": queries[i % len(queries)], "heading": "",
+                           "body": pictures[i % len(pictures)], "say": say})
         else:
             scenes.append({"type": "body", "body": pictures[i % len(pictures)], "say": say})
     return scenes
