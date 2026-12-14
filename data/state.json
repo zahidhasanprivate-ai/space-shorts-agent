@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818122,
+  "telegram_offset": 284818125,
   "next_job_id": 15,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -2063,7 +2063,7 @@
     },
     "14": {
       "id": "14",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-14T09:12:59+00:00",
       "script": {
         "topic": "Collision of Milky Way and Andromeda Galaxies",
@@ -2092,8 +2092,8 @@
         ]
       },
       "script_msg_id": 310,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 321,
+      "video_file_id": "BAACAgUAAxkDAAIBQWsf699Lv5iA6zIFAAEb8SWtRFDizgACHCUAAmoU-FSG2-Y49Wzx4z0E",
       "youtube_id": null,
       "parts": [
         {
@@ -2109,7 +2109,17 @@
           "msg_id": 313
         }
       ],
-      "part_voices": {}
+      "part_voices": {
+        "0": "AwACAgUAAxkBAAIBOmsf5oPEcBN2k0xMxtGoH7DZP5apAAIMJQACahT4VDUHlHXxgrl5PQQ",
+        "1": "AwACAgUAAxkBAAIBO2sf5spOqkQgQuilTpUpyXnbyShNAAIRJQACahT4VLG_4-QScPJcPQQ",
+        "2": "AwACAgUAAxkBAAIBPGsf50avblbwyghCYkGicRuNvTwiAAIUJQACahT4VEhCkoUly4JtPQQ"
+      },
+      "voice_parts": [
+        "AwACAgUAAxkBAAIBOmsf5oPEcBN2k0xMxtGoH7DZP5apAAIMJQACahT4VDUHlHXxgrl5PQQ",
+        "AwACAgUAAxkBAAIBO2sf5spOqkQgQuilTpUpyXnbyShNAAIRJQACahT4VLG_4-QScPJcPQQ",
+        "AwACAgUAAxkBAAIBPGsf50avblbwyghCYkGicRuNvTwiAAIUJQACahT4VEhCkoUly4JtPQQ"
+      ],
+      "thumb_file_id": "BQACAgUAAxkDAAIBQmsf6-AktkXrbARzxMHWRLXNLuewAAIdJQACahT4VLfF5qZTziFtPQQ"
     }
   }
 }
