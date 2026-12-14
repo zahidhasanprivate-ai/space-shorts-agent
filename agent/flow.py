@@ -32,25 +32,37 @@ def due_slot(state: dict) -> str | None:
 
 
 def has_work(state: dict) -> bool:
-    if due_slot(state):
+    if due_slot(state) or any(j.get("queued_build") for j in state["jobs"].values()):
         return True
     return bool(tg.get_updates(state["telegram_offset"]))
 
 
 # ---------- the main run ----------
 
+_defer_builds = False
+BUILD_TRIES = 2
+
+
 def run(state: dict) -> None:
-    for update in tg.get_updates(state["telegram_offset"]):
-        state["telegram_offset"] = update["update_id"] + 1
-        try:
-            if "callback_query" in update:
-                on_button(state, update["callback_query"])
-            elif "message" in update:
-                on_message(state, update["message"])
-        except Exception:
-            traceback.print_exc()
-            tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
-        st.save(state)  # save after every update so nothing is handled twice
+    global _defer_builds
+    # read every new message first and only then make the videos, so a part that is sent again
+    # (or a voice that comes right after another) doesn't make the same video twice
+    _defer_builds = True
+    try:
+        for update in tg.get_updates(state["telegram_offset"]):
+            state["telegram_offset"] = update["update_id"] + 1
+            try:
+                if "callback_query" in update:
+                    on_button(state, update["callback_query"])
+                elif "message" in update:
+                    on_message(state, update["message"])
+            except Exception:
+                traceback.print_exc()
+                tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+            st.save(state)  # save after every update so nothing is handled twice
+    finally:
+        _defer_builds = False
+    build_queued(state)
 
     slot = due_slot(state)
     if slot:
@@ -207,7 +219,11 @@ def on_part(job: dict, index: int, file_id: str, msg_id: int) -> None:
                         f"{'বদলে নিলাম' if replaced else 'পেয়েছি'}। বাকি ভাগ: {left}",
                         reply_to=msg_id)
         return
-    tg.send_message(f"✅ ভিডিও #{job['id']}: সব {_bn(n)} ভাগ পেয়েছি, জোড়া দিচ্ছি।", reply_to=msg_id)
+    if replaced:
+        tg.send_message(f"✅ ভিডিও #{job['id']}: ভাগ {_bn(index + 1)}/{_bn(n)} বদলে নিলাম, "
+                        "নতুন ভাগ দিয়ে ভিডিওটা আবার বানাচ্ছি।", reply_to=msg_id)
+    else:
+        tg.send_message(f"✅ ভিডিও #{job['id']}: সব {_bn(n)} ভাগ পেয়েছি, জোড়া দিচ্ছি।", reply_to=msg_id)
     build_video(job, [job["part_voices"][str(i)] for i in range(n)], msg_id)
 
 
@@ -287,6 +303,38 @@ def download_voice(voice, workdir):
 
 
 def build_video(job: dict, voice_file_id, reply_to: int | None) -> None:
+    """Make the video now, or (while a run is still reading messages) once they are all read."""
+    if _defer_builds:
+        job["queued_build"] = {"voice": voice_file_id, "reply_to": reply_to, "tries": 0}
+        return
+    _build_now(job, voice_file_id, reply_to)
+
+
+def build_queued(state: dict) -> None:
+    """Make every video whose voice came in. A queued build stays saved until it is done, so a run
+    that is cut off (time limit) tries again next time, at most BUILD_TRIES times."""
+    for job in list(state["jobs"].values()):
+        queued = job.get("queued_build")
+        if not queued:
+            continue
+        if queued.get("tries", 0) >= BUILD_TRIES:
+            job.pop("queued_build")
+            tg.send_message(f"⚠️ ভিডিও #{job['id']} {_bn(BUILD_TRIES)} বার চেষ্টা করেও বানাতে পারিনি। "
+                            "voice আবার পাঠিয়ে দেখুন।")
+            st.save(state)
+            continue
+        queued["tries"] = queued.get("tries", 0) + 1
+        st.save(state)
+        try:
+            _build_now(job, queued["voice"], queued.get("reply_to"))
+        except Exception:
+            traceback.print_exc()
+            tg.send_message(f"⚠️ ভিডিও #{job['id']} বানাতে সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+        job.pop("queued_build", None)
+        st.save(state)
+
+
+def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     tg.send_message(f"⏳ ভিডিও #{job['id']} বানানো শুরু করলাম, কয়েক মিনিট লাগবে…",
                     reply_to=reply_to)
     workdir = config.WORK_DIR / f"job{job['id']}"
