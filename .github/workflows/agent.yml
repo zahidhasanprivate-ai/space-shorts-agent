@@ -20,6 +20,7 @@ on:
           - align-check # show how the subtitles line up with a recorded voice (job_id below)
           - voice-clone-test # try making the narration in your own voice from your old recordings
           - resend # send the latest voice test again (job_id = message range to search, optional)
+          - delete # delete the bot's own messages, job_id = first-last (cleaning up mistakes)
           - voice-check # test the voice clean-up filters
           - sample # remake an earlier video in the animated style and send it to Telegram
           - test-video # build a sample video to check images and Bangla subtitles

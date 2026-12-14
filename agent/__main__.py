@@ -244,10 +244,26 @@ def resend(span: str) -> None:
     starts = [i for i, (_, text) in enumerate(found) if text.startswith("🧪")]
     if not starts:
         sys.exit("no voice test found in those messages")
-    for mid, _ in found[starts[-1]:]:
+    test = []
+    for mid, text in found[starts[-1]:]:
+        test.append(mid)
+        if text.startswith("🎧"):
+            break  # the test ends with its question
+    for mid in test:
         tg._call("copyMessage", chat_id=config.TELEGRAM_CHAT_ID, from_chat_id=config.TELEGRAM_CHAT_ID,
                  message_id=mid)
         print(f"  sent message {mid} again", flush=True)
+
+
+def delete(span: str) -> None:
+    """Delete the bot's own messages first-last (for cleaning up mistakes; Telegram allows 48 h)."""
+    first, last = (int(x) for x in span.split("-"))
+    for mid in range(first, last + 1):
+        try:
+            tg._call("deleteMessage", chat_id=config.TELEGRAM_CHAT_ID, message_id=mid)
+            print(f"  deleted {mid}", flush=True)
+        except Exception as e:
+            print(f"  {mid}: {str(e)[:80]}", flush=True)
 
 
 def _forwarded(mid: int) -> dict:
@@ -343,6 +359,8 @@ def main() -> None:
         voice_check()
     elif cmd == "test-video":
         test_video()
+    elif cmd == "delete":
+        delete(os.environ["JOB_ID"].strip())
     elif cmd == "resend":
         resend(os.environ.get("JOB_ID", "").strip())
     elif cmd == "voice-clone-test":
