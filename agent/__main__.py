@@ -37,6 +37,21 @@ def check() -> None:
             f.write(f"work={'true' if work else 'false'}\n")
 
 
+def bot_check() -> None:
+    """Can this channel's bot reach you, and does it receive your messages? Sends nothing; the log
+    is public, so it prints only yes/no and counts."""
+    tg._call("getMe")
+    print("  token works: yes")
+    try:
+        tg._call("getChat", chat_id=config.TELEGRAM_CHAT_ID)
+        tg._call("sendChatAction", chat_id=config.TELEGRAM_CHAT_ID, action="typing")
+        print("  can message you: yes")
+    except tg.TelegramError as e:
+        print(f"  can message you: NO ({e})")
+    hook = tg._call("getWebhookInfo")
+    print(f"  webhook set: {'YES' if hook.get('url') else 'no'}, messages waiting: {hook.get('pending_update_count')}")
+
+
 def test_video() -> None:
     """Build a sample video with a test tone instead of a voice, to check images and Bangla subtitles."""
     workdir = config.WORK_DIR / "test"
@@ -400,6 +415,9 @@ def main() -> None:
         delete(os.environ["JOB_ID"].strip())
     elif cmd == "resend":
         resend(os.environ.get("JOB_ID", "").strip())
+    elif cmd == "bot-check":
+        _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+        bot_check()
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
     elif cmd == "clone-job":

@@ -21,6 +21,7 @@ on:
           - voice-clone-test # try making the narration in your own voice from your old recordings
           - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
           - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
+          - bot-check # can the channel's bot reach you and hear you (sends nothing)
           - footage-check # new storyboard for a job and the footage it would get (sends nothing)
           - resend # send the latest voice test again (job_id = message range to search, optional)
           - delete # delete the bot's own messages, job_id = first-last (cleaning up mistakes)
