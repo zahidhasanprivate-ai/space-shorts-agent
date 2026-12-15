@@ -1,0 +1,55 @@
+{
+  "telegram_offset": 0,
+  "next_job_id": 2,
+  "topics_done": [
+    "Rogue planets wandering deep space"
+  ],
+  "slots_done": {
+    "2026-12-15": [
+      "11:00"
+    ]
+  },
+  "jobs": {
+    "1": {
+      "id": "1",
+      "status": "cloning",
+      "created": "2026-12-15T06:35:33+00:00",
+      "script": {
+        "topic": "Rogue planets wandering deep space",
+        "title": "The Dark Planets Wandering Space Without a Sun",
+        "script": "What if a giant planet was sneaking through the dark right now without a sun? This is not sci-fi. It is a rogue planet. A world completely cut off from any star, wandering alone through the endless void.\n\nWe used to think planets only lived around stars. But gravitational lensing proved us wrong. When a dark planet passes in front of a distant star, its gravity bends the star's light like a magnifying glass. For a brief moment, the background star flares brighter. That tiny spike in light reveals the invisible giant.\n\nScientists estimate there are billions of these orphan worlds in our Milky Way galaxy alone. In fact, rogue planets might outnumber the stars. Imagine a cosmic ocean of pitch-black worlds drifting between the constellations.\n\nHow does a world lose its sun? It starts in absolute chaos. Young solar systems are cosmic demolition derbies. Newly formed planets pull on each other with tremendous gravitational force. Sometimes, a massive gas giant slingshots a smaller neighbor entirely out of the system. The kicked-out world is catapulted into deep space at thousands of miles per hour, never to return.\n\nYou might assume these sunless worlds are completely frozen and dead. But here is the mind-blowing twist. Some rogue planets might actually hide liquid oceans. A thick blanket of hydrogen gas or ice can trap internal heat. Radioactive elements inside the core decay, keeping the core boiling hot. That internal warmth can keep subsurface oceans liquid for billions of years.\n\nSome rogue worlds even keep their moons. The moon's gravity squeezes the planet, creating heat through tidal friction. Life could potentially survive in these dark oceans without ever seeing a single ray of sunlight. Entire alien ecosystems thriving in total darkness under miles of solid ice.\n\nRight now, one of these dark wanderers could be quietly sliding past the edge of our solar system. We are only beginning to find them, hidden in the shadows between the stars.\n\nWould you jump on a spaceship to explore a dark ocean on a sunless world?",
+        "description": "Discover rogue planets, the dark worlds wandering deep space without orbiting any star. Learn how these orphan planets get thrown out of solar systems and why some might hide secret oceans beneath the ice. Could life exist on a world with no sun?",
+        "tags": [
+          "rogue planets",
+          "astronomy",
+          "space exploration",
+          "outer space",
+          "Milky Way",
+          "exoplanets",
+          "alien life",
+          "astrophysics",
+          "universe facts",
+          "space facts"
+        ],
+        "image_queries": [
+          "deep space stars",
+          "gravitational lensing",
+          "Milky Way galaxy",
+          "Jupiter planet",
+          "frozen ice surface",
+          "space telescope"
+        ]
+      },
+      "script_msg_id": 2,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-15T06:35:35+00:00"
+      }
+    }
+  }
+}
