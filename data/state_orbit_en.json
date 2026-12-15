@@ -12,7 +12,7 @@
   "jobs": {
     "1": {
       "id": "1",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T06:35:33+00:00",
       "script": {
         "topic": "Rogue planets wandering deep space",
@@ -40,23 +40,249 @@
           "space telescope"
         ],
         "credits": [
-          "null, null, null, null (CC BY 4.0), Site hydrothermal profond dans la ZEE de Wallis et Futuna (Ifremer 007"
-        ]
+          "ALMA (NRAO/ESO/NAOJ)/Luis Calçada (ESO) (CC BY 4.0), Gravitational lensing of distant star-forming galaxies (schematic) -vi",
+          "Greg Brown (CC BY 3.0), Time-lapse of lighthouse and Milky Way.webm",
+          "APOD Videos (CC BY 3.0), Pluto Flyover from New Horizons.webm",
+          "Christoph Strässler (CC BY-SA 2.0), Flowing Lava at Kilauea, Hawaii.webm",
+          "Nakamura K, Watanabe H, Miyazaki J, Takai K, Kawagucci S, Noguchi T, Nemoto S, W (CC BY 2.5), Discovery-of-New-Hydrothermal-Activity-and-Chemosynthetic-Fauna-on-the"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "What if a giant planet was sneaking through the dark right now without a sun?",
+            "text": "Dark Planets Without a Sun",
+            "body": "exoplanet"
+          },
+          {
+            "type": "body",
+            "say": "This is not sci-fi. It is a rogue planet.",
+            "heading": "A Free-Floating Rogue World",
+            "highlight": "rogue planet",
+            "label": "Untethered Planet",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "A world completely cut off from any star, wandering alone through the endless void.",
+            "query": "Hubble Deep Field",
+            "heading": "Lost in the Endless Void",
+            "label": "Deep Space",
+            "body": "galaxy"
+          },
+          {
+            "type": "orbit",
+            "say": "We used to think planets only lived around stars. But gravitational lensing proved us wrong.",
+            "heading": "Bound to a Star",
+            "center": "sun",
+            "orbiter": "earth",
+            "label": "Standard Orbit"
+          },
+          {
+            "type": "footage",
+            "say": "When a dark planet passes in front of a distant star, its gravity bends the star's light like a magnifying glass.",
+            "query": "gravitational lensing",
+            "heading": "Light Bends Around Mass",
+            "label": "Gravitational Lens",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "For a brief moment, the background star flares brighter. That tiny spike in light reveals the invisible giant.",
+            "query": "solar flare",
+            "heading": "Sudden Spike in Brightness",
+            "label": "Microlensing Flare",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists estimate there are billions of these orphan worlds in our Milky Way galaxy alone.",
+            "query": "Milky Way time-lapse",
+            "heading": "Billions in Our Galaxy",
+            "label": "Milky Way Survey",
+            "body": "galaxy"
+          },
+          {
+            "type": "compare",
+            "say": "In fact, rogue planets might outnumber the stars.",
+            "heading": "Outnumbering the Stars",
+            "small": "red_star",
+            "big": "exoplanet",
+            "ratio": 2.0,
+            "small_label": "Stars",
+            "big_label": "Rogue Worlds"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine a cosmic ocean of pitch-black worlds drifting between the constellations.",
+            "query": "Pillars of Creation",
+            "heading": "Drifting in Total Darkness",
+            "label": "Interstellar Space",
+            "body": "nebula"
+          },
+          {
+            "type": "explosion",
+            "say": "How does a world lose its sun? It starts in absolute chaos.",
+            "heading": "Born in Solar Chaos",
+            "body": "exoplanet",
+            "text": "Violent Planetary Collisions"
+          },
+          {
+            "type": "footage",
+            "say": "Young solar systems are cosmic demolition derbies. Newly formed planets pull on each other with tremendous gravitational force.",
+            "query": "Orion Nebula",
+            "heading": "Cosmic Demolition Derby",
+            "label": "Stellar Nursery",
+            "body": "nebula"
+          },
+          {
+            "type": "steps",
+            "say": "Sometimes, a massive gas giant slingshots a smaller neighbor entirely out of the system.",
+            "heading": "The Great Slingshot",
+            "steps": [
+              {
+                "text": "Gas giants pull inward",
+                "body": "jupiter"
+              },
+              {
+                "text": "Smaller orbit is disrupted",
+                "body": "uranus"
+              },
+              {
+                "text": "World ejected into space",
+                "body": "exoplanet"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The kicked-out world is catapulted into deep space at thousands of miles per hour, never to return.",
+            "query": "Pluto",
+            "heading": "Cast Out Forever",
+            "label": "Exiled World",
+            "body": "pluto"
+          },
+          {
+            "type": "body",
+            "say": "You might assume these sunless worlds are completely frozen and dead.",
+            "heading": "Frozen Outer Shell",
+            "label": "Miles of Ice",
+            "body": "pluto"
+          },
+          {
+            "type": "footage",
+            "say": "But here is the mind-blowing twist. Some rogue planets might actually hide liquid oceans.",
+            "query": "Europa moon",
+            "heading": "Oceans Hidden Below",
+            "label": "Subsurface Ocean",
+            "body": "moon"
+          },
+          {
+            "type": "diagram",
+            "say": "A thick blanket of hydrogen gas or ice can trap internal heat.",
+            "heading": "Trapping the Internal Heat",
+            "body": "exoplanet",
+            "labels": [
+              "Hydrogen Atmosphere",
+              "Insulating Ice",
+              "Liquid Water"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Radioactive elements inside the core decay, keeping the core boiling hot.",
+            "query": "Kilauea lava",
+            "heading": "Boiling Radioactive Core",
+            "label": "Internal Heating",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "That internal warmth can keep subsurface oceans liquid for billions of years.",
+            "query": "Enceladus geysers",
+            "heading": "Liquid for Billions of Years",
+            "label": "Cryovolcanic Vents",
+            "body": "moon"
+          },
+          {
+            "type": "orbit",
+            "say": "Some rogue worlds even keep their moons.",
+            "heading": "Retaining Captive Moons",
+            "center": "exoplanet",
+            "orbiter": "moon",
+            "label": "Tidal Lock"
+          },
+          {
+            "type": "diagram",
+            "say": "The moon's gravity squeezes the planet, creating heat through tidal friction.",
+            "heading": "Tidal Friction Mechanism",
+            "body": "exoplanet",
+            "labels": [
+              "Gravitational Pull",
+              "Tidal Friction",
+              "Internal Heat"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Life could potentially survive in these dark oceans without ever seeing a single ray of sunlight.",
+            "query": "hydrothermal vents",
+            "heading": "Life Without Sunlight",
+            "label": "Geothermal Oasis",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Entire alien ecosystems thriving in total darkness under miles of solid ice.",
+            "query": "Antarctic ice sheet",
+            "heading": "Thriving Under Miles of Ice",
+            "label": "Dark Ecosystem",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Right now, one of these dark wanderers could be quietly sliding past the edge of our solar system.",
+            "query": "Arrokoth",
+            "heading": "Edge of Our System",
+            "label": "Outer Boundary",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "We are only beginning to find them, hidden in the shadows between the stars.",
+            "query": "James Webb telescope",
+            "heading": "Searching the Shadows",
+            "label": "Infrared Telescope",
+            "body": "galaxy"
+          },
+          {
+            "type": "outro",
+            "say": "Would you jump on a spaceship to explore a dark ocean on a sunless world?",
+            "text": "Would You Explore Dark Oceans?",
+            "sub": "Tell us in the comments",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "Planets Without Suns",
+          "badge": "Billions of Worlds",
+          "body": "exoplanet"
+        }
       },
       "script_msg_id": 2,
-      "video_msg_id": 8,
-      "video_file_id": "BAACAgUAAxkDAAMIayDqw9YLH01H3OoYAAE2EmMOlFQyAALqKwACrtUJVfywz97sgP0IPQQ",
+      "video_msg_id": 14,
+      "video_file_id": "BAACAgUAAxkDAAMOayD9chegStTDbc7r2ptkHzFgoNEAAiosAAKu1QlVGr1sOyp_2x09BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-15T08:00:06+00:00"
+        "requested": "2026-12-15T08:00:06+00:00",
+        "file_id": "CQACAgUAAxkDAAMMayD6AhSwIi9Ivin_IbL_pShMzssAAiMsAAKu1QlVTj_DdvJn4HA9BA"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAMGayDn9nwkT_3Tn-hSDRSMwyQq_hMAAuMrAAKu1QlVjiZooUm6boU9BA",
+      "voice_file_id": "CQACAgUAAxkDAAMMayD6AhSwIi9Ivin_IbL_pShMzssAAiMsAAKu1QlVTj_DdvJn4HA9BA",
       "auto_upload": false,
-      "thumb_file_id": "BQACAgUAAxkDAAMJayDqxFBvUbZMIRrbW6Vc5XjeJKgAAusrAAKu1QlVAAFvfOJxnXevPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAMPayD9c46GyJ_Z5ivCVaGHi_5v3a4AAissAAKu1QlV0sNf5PgMvWs9BA"
     }
   }
 }
