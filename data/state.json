@@ -2620,7 +2620,7 @@
     },
     "16": {
       "id": "16",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T03:01:56+00:00",
       "script": {
         "topic": "Gamma-Ray Bursts: The Most Powerful Explosions in the Universe",
@@ -2646,18 +2646,230 @@
           "black hole jet",
           "Earth atmosphere",
           "Milky Way"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "কল্পনা করুন এমন এক মহাজাগতিক অস্ত্রের কথা, যা মাত্র কয়েক সেকেন্ডে পুরো একটি গ্রহের প্রাণ ধ্বংস করে দিতে পারে!",
+            "text": "মহাজাগতিক চরম ধ্বংসলীলা!",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি কোনো বৈজ্ঞানিক কল্পকাহিনী নয়। মহাবিশ্বে সত্যিই এমন একটি শক্তি রয়েছে, যার নাম গামা-রে বার্স্ট বা সংক্ষেপে জিআরবি।",
+            "query": "Crab Nebula",
+            "heading": "মহাজাগতিক দানব জিআরবি",
+            "label": "গামা-রে বার্স্ট",
+            "body": "nebula"
+          },
+          {
+            "type": "explosion",
+            "say": "বিজ্ঞানের দৃষ্টিতে, এটি বিগ ব্যাং বা মহাবিশ্ব সৃষ্টির পর সবচেয়ে শক্তিশালী এবং উজ্জ্বলতম বিস্ফোরণ।",
+            "heading": "মহাবিশ্বের সবচেয়ে শক্তিশালী বিস্ফোরণ",
+            "body": "universe",
+            "remnant": "black_hole",
+            "text": "সবচেয়ে উজ্জ্বল বিস্ফোরণ"
+          },
+          {
+            "type": "footage",
+            "say": "এই অদ্ভুত দানবের খোঁজ কিন্তু বিজ্ঞানীরা স্বেচ্ছায় পাননি।",
+            "query": "deep space",
+            "heading": "অদ্ভুত দানবের অনুসন্ধান",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "১৯৬৭ সালে স্নায়ুযুদ্ধের সময়ে আমেরিকা ‘ভেলা’ নামের কিছু গোয়েন্দা স্যাটেলাইট মহাকাশে পাঠায়।",
+            "query": "rocket launch",
+            "heading": "ভেলা স্যাটেলাইট অভিযান",
+            "label": "১৯৬৭ সালের স্নায়ুযুদ্ধ",
+            "body": "rocket"
+          },
+          {
+            "type": "footage",
+            "say": "তাদের উদ্দেশ্য ছিল সোভিয়েত ইউনিয়ন গোপনে পারমাণবিক পরীক্ষা চালাচ্ছে কিনা তা নজরদারি করা।",
+            "query": "nuclear explosion",
+            "heading": "পারমাণবিক নজরদারি",
+            "label": "গোপন পরীক্ষার খোঁজ",
+            "body": "earth"
+          },
+          {
+            "type": "diagram",
+            "say": "কিন্তু স্যাটেলাইটের যন্ত্রে ধরা পড়ল চরম শক্তিশালী গামা রশ্মির ঝলক, যা পৃথিবী থেকে নয়, আসছিল গভীর মহাকাশ থেকে!",
+            "heading": "মহাকাশ থেকে আসা সংকেত",
+            "body": "earth",
+            "labels": [
+              "গামা রশ্মির ঝলক",
+              "মহাকাশের উৎস"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা তা দেখে হতবাক হয়ে যান।",
+            "query": "astronomer observatory",
+            "heading": "বিজ্ঞানীদের বিস্ময়",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এভাবেই মানুষ প্রথম জানতে পারে মহাবিশ্বের এই চরম শক্তির কথা।",
+            "query": "Milky Way time-lapse",
+            "heading": "চরম শক্তির আবিষ্কার",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিস্ফোরণ আসলে কতটা ভয়ংকর? সহজ একটি তুলনা দিলেই আপনি বুঝতে পারবেন।",
+            "query": "solar flare",
+            "heading": "ভয়ংকর শক্তির তুলনা",
+            "body": "sun"
+          },
+          {
+            "type": "compare",
+            "say": "আমাদের সূর্য তার পুরো দশ বিলিয়ন বছরের জীবনে যে পরিমাণ শক্তি তৈরি করবে, একটি গামা-রে বার্স্ট মাত্র কয়েক সেকেন্ডে তার চেয়েও বেশি শক্তি ছড়িয়ে দেয়!",
+            "heading": "সূর্য বনাম গামা-রে বার্স্ট",
+            "small": "sun",
+            "big": "black_hole",
+            "ratio": 1000.0,
+            "small_label": "সূর্যের দশ বিলিয়ন বছর",
+            "big_label": "জিআরবির কয়েক সেকেন্ড",
+            "text": "অকল্পনীয় শক্তির নির্গমন"
+          },
+          {
+            "type": "footage",
+            "say": "বিস্ফোরণের সময় এটি পুরো একটি গ্যালাক্সির সব তারার মিলিত আলোর চেয়েও কোটি গুণ বেশি উজ্জ্বল হয়ে ওঠে।",
+            "query": "Andromeda galaxy",
+            "heading": "কোটি তারার চেয়ে উজ্জ্বল",
+            "label": "গ্যালাক্সির চেয়েও উজ্জ্বল",
+            "body": "galaxy"
+          },
+          {
+            "type": "list",
+            "say": "কিন্তু এই অবিশ্বাস্য শক্তি কীভাবে তৈরি হয়? মহাবিশ্বে এটি মূলত দুইভাবে ঘটে।",
+            "heading": "জিআরবি সৃষ্টির দুই উপায়",
+            "items": [
+              "দানব তারার পতন",
+              "নিউট্রন তারার সংঘর্ষ"
+            ]
+          },
+          {
+            "type": "steps",
+            "say": "প্রথমত, সূর্যের চেয়ে বিশ-ত্রিশ গুণ বড় কোনো বিশাল তারা যখন জ্বালানি ফুরিয়ে ব্ল্যাক হোলে পরিণত হয়।",
+            "heading": "দানব তারার মৃত্যু",
+            "steps": [
+              {
+                "text": "বিশাল তারার জ্বালানি নিঃশেষ",
+                "body": "blue_star"
+              },
+              {
+                "text": "ধসে ব্ল্যাক হোলে রূপান্তর",
+                "body": "black_hole"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তারার কেন্দ্র ধসে পড়ার সময় দুই মেরু দিয়ে আলোর প্রায় সমান গতিতে ছুটে বের হয় তীব্র শক্তির স্রোত।",
+            "query": "relativistic jet",
+            "heading": "তীব্র শক্তির স্রোত",
+            "label": "আলোর গতির মহাজাগতিক জেট",
+            "body": "black_hole"
+          },
+          {
+            "type": "explosion",
+            "say": "দ্বিতীয়ত, যখন দুটি অতি-ঘন মৃত তারা বা নিউট্রন নক্ষত্রের মাঝে প্রলয়ংকর সংঘর্ষ হয়, তখনও এই দানবীয় বিস্ফোরণ ঘটে।",
+            "heading": "নিউট্রন তারার প্রলয়ংকর সংঘাত",
+            "body": "neutron_star",
+            "remnant": "black_hole",
+            "text": "মৃত তারার দানবীয় বিস্ফোরণ"
+          },
+          {
+            "type": "travel",
+            "say": "এখানেই লুকিয়ে আছে সবচেয়ে অদ্ভুত রহস্য। এই শক্তি চারদিকে সমানভাবে ছড়ায় না, বরং মহাজাগতিক লেজার রশ্মির মতো একটি নির্দিষ্ট রেখা ধরে ছুটে চলে।",
+            "heading": "মহাজাগতিক লেজার রশ্মি",
+            "vehicle": "light",
+            "speed": "আলোর গতি"
+          },
+          {
+            "type": "distance",
+            "say": "যদি কয়েক হাজার আলোকবর্ষ দূরের কোনো রশ্মির মুখ সরাসরি পৃথিবীর দিকে থাকে, তবে ফলাফল হবে ভয়াবহ!",
+            "heading": "পৃথিবীর দিকে তাক করা রশ্মি",
+            "from": "black_hole",
+            "to": "earth",
+            "from_label": "গামা-রে বার্স্ট",
+            "to_label": "আমাদের পৃথিবী",
+            "value": "কয়েক হাজার আলোকবর্ষ"
+          },
+          {
+            "type": "diagram",
+            "say": "পলকের মধ্যে এটি আমাদের ওজোন স্তরকে তছনছ করে দিতে পারে।",
+            "heading": "বায়ুমণ্ডলের চরম ক্ষতি",
+            "body": "earth",
+            "labels": [
+              "ওজোন স্তর ধ্বংস",
+              "ঘাতক রশ্মির প্রবেশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের অতিবেগুনি রশ্মি সরাসরি মাটিতে নেমে এসে ধ্বংস করে দেবে আমাদের পুরো জীবজগৎ।",
+            "query": "Earth from space",
+            "heading": "জীবজগতের মহাবিপদ",
+            "label": "অতিবেগুনি রশ্মির আঘাত",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "বিজ্ঞানীদের ধারণা, প্রায় পঁয়তাল্লিশ কোটি বছর আগের এক গণবিলুপ্তির কারণও ছিল এমন একটি বিস্ফোরণ।",
+            "heading": "ইতিহাসের মহাজাগতিক আঘাত",
+            "items": [
+              {
+                "when": "৪৫ কোটি বছর আগে",
+                "text": "পৃথিবীতে গণবিলুপ্তির ঘটনা"
+              }
+            ],
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "তবে আপনি ভয় পাবেন না! আমাদের কাছেপিঠে এমন কোনো বিপজ্জনক তারা নেই, যার মরণরশ্মি পৃথিবীর দিকে তাক করা।",
+            "query": "star cluster",
+            "heading": "নিরাপদ দূরত্বের পৃথিবী",
+            "label": "কাছে কোনো ঝুঁকি নেই",
+            "body": "galaxy"
+          },
+          {
+            "type": "outro",
+            "say": "মহাবিশ্বের এই চরমতম শক্তি সম্পর্কে জেনে আপনার কেমন লাগছে, কমেন্টে অবশ্যই জানান!",
+            "text": "মহাবিশ্বের এই দানব কেমন লাগলো?",
+            "sub": "কমেন্টে অবশ্যই জানান",
+            "body": "black_hole"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাবিশ্বের চরম বিস্ফোরণ!",
+          "badge": "কোটি গুণ আলো!",
+          "body": "black_hole"
+        },
+        "credits": [
+          "University of Innsbruck (CC BY-SA 4.0), Blinkkomparator erklaert von Konstanze Zwintz von der Universitaet Inn",
+          "Greg Brown (CC BY 3.0), Time-lapse of lighthouse and Milky Way.webm"
         ]
       },
       "script_msg_id": 506,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 510,
+      "video_file_id": "BAACAgUAAxkDAAIB_msguraMQS1V5uncOmYwjELghmbmAALhJQACAj8IVfDYRUFea5PbPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-15T03:01:58+00:00"
-      }
+        "requested": "2026-12-15T03:01:58+00:00",
+        "file_id": "CQACAgUAAxkDAAIB_GsgteBF-hN4_dLM5PBeJ0gLDwa5AALWJQACAj8IVVThUfxAXVbIPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB_GsgteBF-hN4_dLM5PBeJ0gLDwa5AALWJQACAj8IVVThUfxAXVbIPQQ",
+      "thumb_file_id": "BQACAgUAAxkDAAIB_2sguriNNidsSOzw35xrWMKchdi_AALiJQACAj8IVT5aTvt7F_hzPQQ"
     }
   }
 }
