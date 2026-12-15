@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182602,
+  "telegram_offset": 265182620,
   "next_job_id": 2,
   "topics_done": [
     "Rogue planets wandering deep space"
@@ -306,6 +306,25 @@
       "34": 16,
       "35": 17
     },
-    "files": {}
+    "files": {
+      "0": "AwACAgUAAxkBAAMkayGMK8IGRM7OlGG5BuZGPFBtRnUAAl0uAAKu1QlVZLWujfgEc-I9BA",
+      "1": "AwACAgUAAxkBAAMlayGMWx0_ZKF_YlW6STRCn-LoH2sAAl8uAAKu1QlVwys8BpddymQ9BA",
+      "2": "AwACAgUAAxkBAAMmayGMoEWfrsLQz9yuRwhdjs9zEv0AAmAuAAKu1QlVbmUgbp6q7vs9BA",
+      "3": "AwACAgUAAxkBAAMnayGMzUlT_Y3DaY8uCS5yuJUaWmYAAmEuAAKu1QlVjBk9hHWH4_Y9BA",
+      "4": "AwACAgUAAxkBAAMoayGM-vo9q1PTKPbV1BzVaohKM3AAAmIuAAKu1QlVoUHEunNyRFU9BA",
+      "5": "AwACAgUAAxkBAAMpayGNNElH28l8-Lz-h2Z0MuwHzK0AAmUuAAKu1QlVHyeZQ7w3QxI9BA",
+      "6": "AwACAgUAAxkBAAMqayGNYItTDIp9MXH5fmf8-GbePBIAAmYuAAKu1QlV46I43xrYfZI9BA",
+      "7": "AwACAgUAAxkBAAMrayGNkKoSwCBSKc4fybEqAsbLGTIAAmcuAAKu1QlVdUkk-pbZxnE9BA",
+      "8": "AwACAgUAAxkBAAMsayGNxc0Ls3np4y6GL7pn9qFpNckAAmguAAKu1QlViKrMgJRbSms9BA",
+      "9": "AwACAgUAAxkBAAMtayGN8M_KM-edFtxw1kLLeF2EE5QAAmkuAAKu1QlV2x7XcS5ORTM9BA",
+      "10": "AwACAgUAAxkBAAMuayGOFKcnYpGx8d79xAz9OA8WmB8AAmouAAKu1QlVeKSGOvDNYKg9BA",
+      "11": "AwACAgUAAxkBAAMvayGOOi3edMGtH_F36NTgVx8mpyAAAmsuAAKu1QlVPXW2EEkSy2g9BA",
+      "12": "AwACAgUAAxkBAAMwayGObZteWebNI_TzVpADtdrmcS4AAmwuAAKu1QlVatu2PhzF5Mw9BA",
+      "13": "AwACAgUAAxkBAAMxayGOmSO9x4O94O977-Yhyc-_FzIAAm0uAAKu1QlVrhpsRe4-QDE9BA",
+      "14": "AwACAgUAAxkBAAMyayGO4H92DuVq5KKKY-YX-bB90wUAAm4uAAKu1QlVYTK51UGCZVQ9BA",
+      "15": "AwACAgUAAxkBAAMzayGPDqUOX67EEQSTR_HqN5vyrwwAAm8uAAKu1QlVuu-bmoEMF6s9BA",
+      "16": "AwACAgUAAxkBAAM0ayGPPSL23SnkN5FR7Z6m_A2L4pEAAnAuAAKu1QlVdNBPRm3XuHU9BA",
+      "17": "AwACAgUAAxkBAAM1ayGPaItxbm4bgVMN7rfLhyvI30sAAnEuAAKu1QlV9ZtFMkelRFY9BA"
+    }
   }
 }
