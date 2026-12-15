@@ -12,7 +12,7 @@
   "jobs": {
     "1": {
       "id": "1",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T07:10:02+00:00",
       "script": {
         "topic": "The Sealed Ecosystem of Movile Cave",
@@ -38,18 +38,257 @@
           "water scorpion",
           "blind spider",
           "cave scientist"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "What if you opened a cave sealed for five million years and found a hidden world living completely without sunlight?",
+            "text": "Sealed for 5 Million Years",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "In nineteen eighty-six, workers in Romania drilled into the ground near the Black Sea and accidentally stumbled upon Movile Cave.",
+            "query": "Black Sea Romania",
+            "heading": "Accidental Discovery",
+            "label": "Romania 1986",
+            "body": "earth"
+          },
+          {
+            "type": "timeline",
+            "say": "This place was totally cut off from the surface long before early humans even walked the Earth.",
+            "heading": "Cut Off From Earth",
+            "items": [
+              {
+                "when": "5.5M years ago",
+                "text": "Cave isolated from surface"
+              },
+              {
+                "when": "300,000 years ago",
+                "text": "First humans evolve"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "For five point five million years, not a single ray of sunlight entered this underground realm.",
+            "query": "pitch black cave",
+            "heading": "Total Underground Darkness",
+            "body": "earth"
+          },
+          {
+            "type": "number",
+            "say": "The air inside is thick with toxic hydrogen sulfide and methane gas, with less than half the oxygen you are breathing right now.",
+            "heading": "Sealed Underground",
+            "value": 5.5,
+            "unit": "million years",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It sounds like a dead zone, but it is actually bursting with life.",
+            "query": "underground sulfur cave",
+            "heading": "Thriving Underground World",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "Almost all life on Earth relies on the sun.",
+            "heading": "Oxygen Level Comparison",
+            "items": [
+              {
+                "label": "Movile Cave",
+                "value": 10.0,
+                "display": "10% Oxygen"
+              },
+              {
+                "label": "Surface Air",
+                "value": 21.0,
+                "display": "21% Oxygen"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Plants use sunlight to create energy, and animals eat those plants.",
+            "query": "sunlit forest canopy",
+            "heading": "Solar Powered Life",
+            "body": "earth"
+          },
+          {
+            "type": "diagram",
+            "say": "But inside Movile Cave, life flips that rule upside down.",
+            "heading": "Surface Life Rule",
+            "body": "earth",
+            "labels": [
+              "Sunlight Energy",
+              "Green Plants",
+              "Plant Feeders"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Floating on top of warm, sulfur-rich water is a thick layer of bacteria.",
+            "query": "floating cave bacteria",
+            "heading": "Bacterial Mat",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "These microscopic organisms feed directly on toxic gases, turning lethal chemicals into food through a process called chemosynthesis.",
+            "heading": "Chemosynthesis Process",
+            "steps": [
+              {
+                "text": "Bacteria absorb toxic gas",
+                "body": "earth"
+              },
+              {
+                "text": "Chemicals convert to nutrients",
+                "body": "earth"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That floating slime fuels a whole hidden ecosystem.",
+            "query": "cave biofilm slime",
+            "heading": "Ecosystem Foundation",
+            "body": "earth"
+          },
+          {
+            "type": "number",
+            "say": "Researchers have found forty-eight species living in the dark.",
+            "heading": "Discovered Species",
+            "value": 48.0,
+            "unit": "species found",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Thirty-three of them are totally unique and exist nowhere else on Earth.",
+            "query": "unique cave species",
+            "heading": "Endemic Organisms",
+            "label": "33 unique species",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Because they evolved in total darkness, these creatures look like something from a science fiction movie.",
+            "query": "strange cave creature",
+            "heading": "Subterranean Evolution",
+            "body": "earth"
+          },
+          {
+            "type": "list",
+            "say": "You will find blind water scorpions, translucent spiders, pale centipedes, and ghostly white isopods.",
+            "heading": "Alien-Like Inhabitants",
+            "items": [
+              "Blind Water Scorpions",
+              "Translucent Spiders",
+              "Ghostly Isopods"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "None of them have eyes or natural colors.",
+            "query": "endemic cave spider",
+            "heading": "Loss of Eyes and Color",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, they grew extra-long antennae and sensitive body hairs to feel every small movement around them.",
+            "query": "blind cave isopod",
+            "heading": "Enhanced Tactile Senses",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the wild twist.",
+            "query": "toxic gas cave",
+            "heading": "Extremely Lethal Air",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The air inside is so toxic that it would make a human dizzy in minutes.",
+            "query": "cave explorer crawling",
+            "heading": "Lethal Environment",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists must crawl through narrow tunnels, wear full breathing gear, and dive into pitch-black waters just to study it.",
+            "query": "cave scuba diver",
+            "heading": "Extreme Exploration",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Yet, for these tiny creatures, this toxic nightmare is absolute paradise.",
+            "query": "microscopic sulfur bacteria",
+            "heading": "Toxic Paradise",
+            "body": "earth"
+          },
+          {
+            "type": "list",
+            "say": "Movile Cave changes how we define life.",
+            "heading": "Redefining Life",
+            "items": [
+              "No Sunlight Needed",
+              "No Green Plants",
+              "No Clean Air"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It proves that living things do not need sunshine, green plants, or clean air to survive.",
+            "query": "subterranean limestone cave",
+            "heading": "Surviving In Darkness",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If life can thrive in pitch-black poison right under our feet, whole ecosystems might be hiding in the deepest, undiscovered corners of Earth.",
+            "query": "deep sea vent",
+            "heading": "Hidden Ecosystems",
+            "body": "earth"
+          },
+          {
+            "type": "outro",
+            "say": "Would you ever dare to explore a subterranean world like Movile Cave?",
+            "text": "Dare to Explore Movile Cave?",
+            "sub": "Tell us in the comments",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "5 Million Year Cave",
+          "badge": "33 Unique Species!",
+          "body": "earth"
+        },
+        "credits": [
+          "Türk Deniz Araştırmaları Vakfı (TÜDAV) / Turkish Marine Research Foundation (TUD (CC BY 3.0), Black Sea Mouth of the Danube River.webm",
+          "Kevonrare (CC BY-SA 4.0), Sunlit forest canopy - wildlife habitat at Uganda Wildlife Conservatio",
+          "null, null   null, null (CC BY 4.0), Cheminées hydrothermales sur le site Lucky Strike durant la campagne M",
+          "null, null   null, null (CC BY 4.0), Cheminées hydrothermales sur le site Lucky Strike durant la campagne M"
         ]
       },
       "script_msg_id": 4,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 8,
+      "video_file_id": "BAACAgUAAxkDAAMIayDyp4l_J6Cnla8lIxpORG2N-rgAAqkiAAJsbwhVw5_MXAhDCRE9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-15T07:10:04+00:00"
-      }
+        "requested": "2026-12-15T07:10:04+00:00",
+        "file_id": "CQACAgUAAxkDAAMGayDuz-j7P_x4d6RGO55x7VXD5B8AAp4iAAJsbwhVsW1Uf-3MQjY9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMGayDuz-j7P_x4d6RGO55x7VXD5B8AAp4iAAJsbwhVsW1Uf-3MQjY9BA",
+      "auto_upload": false,
+      "thumb_file_id": "BQACAgUAAxkDAAMJayDyqW0MeX-iwKCWn7HRgMngubAAAqoiAAJsbwhV10OVVkGA8u09BA"
     }
   }
 }
