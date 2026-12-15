@@ -6,7 +6,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-STATE_FILE = DATA_DIR / "state.json"
 WORK_DIR = ROOT / "work"  # temporary files, never committed
 
 
@@ -15,8 +14,29 @@ def env(name: str, default: str = "") -> str:
     return os.environ.get(name, "").strip() or default
 
 
+# --- Channel: one code base runs every channel; CHANNEL picks the language and the subject ---
+CHANNELS = {
+    "orbit_bn": {"lang": "bn", "topic": "space", "name": "Orbit Tales"},
+    "orbit_en": {"lang": "en", "topic": "space", "name": "Orbit Tales English"},
+    "terra_en": {"lang": "en", "topic": "earth", "name": "Terra Tales"},
+    "terra_bn": {"lang": "bn", "topic": "earth", "name": "Terra Tales Bangla"},
+}
+CHANNEL = env("CHANNEL", "orbit_bn")
+if CHANNEL not in CHANNELS:
+    raise SystemExit(f"unknown CHANNEL {CHANNEL!r}; one of {', '.join(CHANNELS)}")
+LANG = CHANNELS[CHANNEL]["lang"]  # language of the videos (messages to you stay in Bangla)
+TOPIC = CHANNELS[CHANNEL]["topic"]
+# each channel keeps its own jobs; the first channel keeps the old file name
+STATE_FILE = DATA_DIR / ("state.json" if CHANNEL == "orbit_bn" else f"state_{CHANNEL}.json")
+OWNER_STATE_FILE = DATA_DIR / "state.json"  # Orbit Tales: where your own recordings are
+
+
 # --- Telegram ---
-TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN")
+# every channel has its own bot, so their messages and buttons never mix: TELEGRAM_BOT_TOKEN is
+# Orbit Tales' bot (it also opens your voice model and your old recordings), the others are
+# TELEGRAM_BOT_TOKEN_ORBIT_EN, TELEGRAM_BOT_TOKEN_TERRA_EN and TELEGRAM_BOT_TOKEN_TERRA_BN
+OWNER_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN")
+TELEGRAM_BOT_TOKEN = OWNER_BOT_TOKEN if CHANNEL == "orbit_bn" else env(f"TELEGRAM_BOT_TOKEN_{CHANNEL.upper()}")
 TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID")  # only this chat may control the agent
 
 # --- Script writing (Google Gemini free tier) ---
@@ -34,7 +54,10 @@ YT_CATEGORY_ID = env("YT_CATEGORY_ID", "28")  # 28 = Science & Technology
 # --- Schedule ---
 TIMEZONE = env("TIMEZONE", "Asia/Dhaka")
 # Times of day when the agent sends a new script, e.g. "09:00,15:00,21:00"
-SLOTS = [s.strip() for s in env("SLOTS", "09:00,15:00,21:00").split(",") if s.strip()]
+# the new channels start with one script a day each (the free Gemini voice has a daily limit)
+DEFAULT_SLOTS = {"orbit_bn": "09:00,15:00,21:00", "orbit_en": "11:00", "terra_en": "13:00", "terra_bn": "17:00"}
+SLOTS = [s.strip() for s in env(f"SLOTS_{CHANNEL.upper()}", env("SLOTS", "") if CHANNEL == "orbit_bn" else "")
+         .split(",") if s.strip()] or DEFAULT_SLOTS[CHANNEL].split(",")
 # Don't send more scripts while this many are still waiting for your voice
 MAX_WAITING = int(env("MAX_WAITING", "1") or 1)
 
@@ -50,11 +73,10 @@ WIDTH, HEIGHT, FPS = 1080, 1920, 30
 IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "6") or 6)
 # Telegram bots can only download files up to 20 MB, so keep the video below that
 VIDEO_MAX_BITRATE = env("VIDEO_MAX_BITRATE", "2000k")
-SUBTITLE_FONT = env("SUBTITLE_FONT", "Noto Sans Bengali")
+SUBTITLE_FONT = env("SUBTITLE_FONT", "Noto Sans Bengali" if LANG == "bn" else "Noto Sans")
 # animated style (default) or the older NASA-photo slideshow
 STYLE = env("STYLE", "animated").lower()
-CHANNEL_NAME = env("CHANNEL_NAME", "")  # shown next to the logo in the corner
-CHANNEL_NAME = env("CHANNEL_NAME", "")
+CHANNEL_NAME = env("CHANNEL_NAME", "" if CHANNEL == "orbit_bn" else CHANNELS[CHANNEL]["name"])  # shown next to the logo in the corner
 
 # --- Background music (made by the agent itself) ---
 MUSIC = env("MUSIC", "on").lower() not in ("off", "no", "false", "0")
@@ -68,4 +90,5 @@ SFX_DB = float(env("SFX_DB", "-5") or -5)  # whoosh/boom loudness; -60 turns the
 
 
 def youtube_enabled() -> bool:
-    return bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)
+    # the YouTube keys belong to Orbit Tales; the other channels are uploaded by hand
+    return CHANNEL == "orbit_bn" and bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)

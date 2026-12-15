@@ -38,7 +38,7 @@ def transcribe(audio: Path) -> list:
         capture_output=True, timeout=120, check=True,
     ).stdout
     samples = np.frombuffer(raw, dtype=np.float32)
-    segments, _ = model.transcribe(samples, language="bn", word_timestamps=True,
+    segments, _ = model.transcribe(samples, language=config.LANG, word_timestamps=True,
                                    vad_filter=False, beam_size=1, condition_on_previous_text=False)
     words = [(w.word.strip(), w.start, w.end) for seg in segments for w in (seg.words or [])]
     print(f"  whisper heard {len(words)} words in {time.time() - started:.0f} s: "

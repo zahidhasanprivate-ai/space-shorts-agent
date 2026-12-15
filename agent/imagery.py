@@ -119,8 +119,37 @@ def planet_photos(names: set) -> dict:
     return out
 
 
+# Earth channels: real photos of Earth taken from orbit instead of deep space
+EARTH_BACKDROPS = ["Earth at night from ISS", "aurora from space station", "Sahara desert from space",
+                   "Himalayas from space", "ocean from space station", "Earth limb sunrise",
+                   "hurricane from space station", "Amazon river from space"]
+
+
+def _earth_backdrop(variant: int) -> str | None:
+    q = EARTH_BACKDROPS[variant % len(EARTH_BACKDROPS)]
+    try:
+        items = requests.get("https://images-api.nasa.gov/search", params={"q": q, "media_type": "image"},
+                             timeout=TIMEOUT).json()["collection"]["items"][:20]
+    except (requests.RequestException, ValueError, KeyError):
+        return None
+    for item in items[(variant // len(EARTH_BACKDROPS)) % 5:]:
+        img = _download(item["data"][0]["nasa_id"])
+        if img and min(img.size) >= 700:
+            img.thumbnail((1600, 1600))
+            print(f"  background photo: NASA {item['data'][0]['nasa_id']} ({q})", flush=True)
+            return _data_url(img)
+    return None
+
+
 def backdrop(variant: int) -> str | None:
-    """A real deep-space photo as a JPEG data URL; consecutive video numbers never share one."""
+    """A real deep-space photo (Earth channels: Earth from orbit) as a JPEG data URL; consecutive
+    video numbers never share one."""
+    from . import config
+
+    if config.TOPIC == "earth":
+        found = _earth_backdrop(variant)
+        if found:
+            return found
     start = (variant * 7) % len(BACKDROPS)
     for k in range(4):
         nasa_id = BACKDROPS[(start + k) % len(BACKDROPS)]

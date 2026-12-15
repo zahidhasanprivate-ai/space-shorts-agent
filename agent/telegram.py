@@ -15,8 +15,8 @@ class TelegramError(RuntimeError):
     pass
 
 
-def _call(method: str, http_timeout: int = 60, files=None, **params):
-    url = f"{API}/bot{config.TELEGRAM_BOT_TOKEN}/{method}"
+def _call(method: str, http_timeout: int = 60, files=None, token: str | None = None, **params):
+    url = f"{API}/bot{token or config.TELEGRAM_BOT_TOKEN}/{method}"
     data = {}
     for k, v in params.items():
         if v is None:
@@ -123,9 +123,11 @@ def remove_buttons(message_id: int) -> None:
         pass
 
 
-def download_file(file_id: str, dest: Path) -> Path:
-    info = _call("getFile", file_id=file_id)
-    url = f"{API}/file/bot{config.TELEGRAM_BOT_TOKEN}/{info['file_path']}"
+def download_file(file_id: str, dest: Path, token: str | None = None) -> Path:
+    """token: the bot that received the file (a file id works only with its own bot)."""
+    token = token or config.TELEGRAM_BOT_TOKEN
+    info = _call("getFile", file_id=file_id, token=token)
+    url = f"{API}/file/bot{token}/{info['file_path']}"
     with requests.get(url, stream=True, timeout=300) as r:
         r.raise_for_status()
         dest.parent.mkdir(parents=True, exist_ok=True)

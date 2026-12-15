@@ -1,5 +1,5 @@
 name: Voice clone (parallel)
-run-name: "Voice clone #${{ inputs.job_id || 'test' }} (${{ inputs.voice || 'Fenrir' }}) ${{ inputs.model }}"
+run-name: "Voice clone ${{ inputs.channel || 'orbit_bn' }} #${{ inputs.job_id || 'test' }} (${{ inputs.voice || 'Fenrir' }}) ${{ inputs.model }}"
 
 # Narration in your own voice: Gemini reads the text, then many machines change short pieces of it
 # into your voice at the same time (one machine alone would take far too long without a GPU).
@@ -23,16 +23,24 @@ on:
         description: "Voice changer: ft (taught your voice), base, or empty = the one you chose in Telegram"
         required: false
         default: ""
+      channel:
+        description: "Which channel the video is for (orbit_bn, orbit_en, terra_en, terra_bn)"
+        required: false
+        default: "orbit_bn"
 
 permissions:
   contents: read
 
 concurrency:
-  group: voice-clone-${{ inputs.job_id || 'test' }}-${{ inputs.model }}
+  group: voice-clone-${{ inputs.channel || 'orbit_bn' }}-${{ inputs.job_id || 'test' }}-${{ inputs.model }}
   cancel-in-progress: true
 
 env:
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_BOT_TOKEN_ORBIT_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_ORBIT_EN }}
+  TELEGRAM_BOT_TOKEN_TERRA_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_EN }}
+  TELEGRAM_BOT_TOKEN_TERRA_BN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_BN }}
+  CHANNEL: ${{ inputs.channel || 'orbit_bn' }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   CLONE_TEXT: ${{ inputs.text }}
@@ -181,6 +189,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: inputs.job_id != ''
         with:
-          name: voice-${{ inputs.job_id }}
+          name: voice-${{ inputs.channel || 'orbit_bn' }}-${{ inputs.job_id }}
           path: work/clone_result/voice.json
           retention-days: 7

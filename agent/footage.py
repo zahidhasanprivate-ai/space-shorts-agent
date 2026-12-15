@@ -43,7 +43,9 @@ REAL_VIS = re.compile(r"\bSDO\b|hubble|webb|observ|imag|time-?lapse|satellite|fr
 GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubble|webb|rover|sunrise|"
                        r"sunset|from space|view of|views|space station|\bISS\b|SDO|eclipse|aurora|"
                        r"captures|sees|footage|movie|landing|zoom|pan\b|tour|close-?up|surface|nebula|"
-                       r"galaxy|aurora|storm|flare|eruption|journey|orbit|moon|mars|jupiter|saturn|earth", re.I)
+                       r"galaxy|aurora|storm|flare|eruption|journey|orbit|moon|mars|jupiter|saturn|earth|"
+                       r"volcano|lava|ocean|sea\b|wave|glacier|ice|iceberg|hurricane|tornado|lightning|desert|"
+                       r"dune|cave|forest|river|waterfall|reef|coral|whale|wildlife|aerial|drone|canyon|geyser", re.I)
 TIMEOUT = (10, 30)
 MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
 COMMONS = "https://commons.wikimedia.org/w/api.php"

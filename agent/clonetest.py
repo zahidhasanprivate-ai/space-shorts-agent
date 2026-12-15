@@ -42,7 +42,7 @@ def _test_text(state: dict, words: int = 38) -> str:
     out = []
     for w in job["script"]["script"].split():
         out.append(w)
-        if len(out) >= words and w[-1] in "।?!":
+        if len(out) >= words and w[-1] in "।?!.":
             break
     return " ".join(out)
 
@@ -182,6 +182,19 @@ Accent: clear, natural Bangladeshi Bangla.
 
 #### TRANSCRIPT
 """
+
+
+DRAMATIC_EN = (DRAMATIC.replace("A passionate Bangladeshi science storyteller", "A passionate science storyteller")
+               .replace('"অবিশ্বাস্য", "ভয়ংকর"', '"incredible", "terrifying"')
+               .replace("Accent: clear, natural Bangladeshi Bangla.", "Accent: clear, natural, neutral English."))
+
+
+def dramatic_style() -> str:
+    """The director's notes for the reading, in the channel's language and subject."""
+    s = DRAMATIC if config.LANG == "bn" else DRAMATIC_EN
+    if config.TOPIC == "earth":
+        s = s.replace("channel about space", "channel about the mysteries and wonders of planet Earth")
+    return s
 
 
 def tts_models() -> list:

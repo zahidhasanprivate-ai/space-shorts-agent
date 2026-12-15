@@ -31,10 +31,11 @@ def empty_state() -> dict:
     }
 
 
-def load() -> dict:
-    if not config.STATE_FILE.exists():
+def load(path=None) -> dict:
+    path = path or config.STATE_FILE
+    if not path.exists():
         return empty_state()
-    data = json.loads(config.STATE_FILE.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     base = empty_state()
     base.update(data)
     return base

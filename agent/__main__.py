@@ -1,9 +1,11 @@
 """Command line: python -m agent <check|run|new|sample [job]|test-video>"""
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import sys
+import time
 
 from . import animate, config, flow, nasa, state as st, telegram as tg, video, writer
 
@@ -271,9 +273,17 @@ def footage_check(job_id: str) -> None:
     from . import footage, imagery
 
     state = st.load()
-    script = dict(state["jobs"][job_id]["script"])
+    if job_id:
+        script = dict(state["jobs"][job_id]["script"])
+    else:  # no job yet (a new channel): write a new script just for this check
+        script = writer.write_script(state["topics_done"])
+        print(f"  new script: {script['title']}\n{script['script']}\n  tags: {script['tags']}", flush=True)
     script.pop("scenes", None)
     board = writer.storyboard(script)
+    print("  thumbnail:", board["thumbnail"], flush=True)
+    for s in board["scenes"]:
+        print("   ", json.dumps({k: v for k, v in s.items() if k != "say"}, ensure_ascii=False)[:160], flush=True)
+    print("  background:", bool(imagery.backdrop(int(time.time()) % 1000)), flush=True)
     scenes, t = board["scenes"], 0.0
     for s in scenes:
         s["start"], s["end"] = t, t + max(3.0, len(s.get("say", "").split()) / 2.4)

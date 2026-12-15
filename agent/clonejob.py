@@ -66,17 +66,19 @@ def _state_with(job_id: str) -> dict:
         time.sleep(30)
         subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", os.environ.get("GITHUB_REF_NAME", "main")],
                        check=False)
-        subprocess.run(["git", "checkout", "-q", "FETCH_HEAD", "--", "data/state.json"], check=False)
+        subprocess.run(["git", "checkout", "-q", "FETCH_HEAD", "--", str(config.STATE_FILE.relative_to(config.ROOT))],
+                       check=False)
     raise SystemExit(f"job #{job_id} never appeared in the saved state")
 
 
 def prepare(outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     state = st.load()
-    job = ct._source_job(state)
+    # your voice sample comes from Orbit Tales, whichever channel this narration is for
+    job = ct._source_job(st.load(config.OWNER_STATE_FILE))
     work = config.WORK_DIR / "clonejob"
     work.mkdir(parents=True, exist_ok=True)
-    part0 = tg.download_file(job["voice_parts"][0], work / "part0.ogg")
+    part0 = tg.download_file(job["voice_parts"][0], work / "part0.ogg", token=config.OWNER_BOT_TOKEN)
     clean = ct._clean(part0, work / "part0.wav")
     ref, _ = ct.reference(clean, job["parts"][0]["text"], work, longest=25)
     ref = ct.ai_enhance(ref, work / "ref_studio.wav") or ref
@@ -91,7 +93,8 @@ def prepare(outdir: Path) -> None:
         models = ct.tts_models()
         parts = []
         for i, chunk in enumerate(split_script(text)):
-            parts.append(ct.gemini_speak(chunk, VOICE, work / f"tts{i}.wav", models=models))
+            parts.append(ct.gemini_speak(chunk, VOICE, work / f"tts{i}.wav", style=ct.dramatic_style(),
+                                         models=models))
         gap = work / "gap.wav"
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"
@@ -109,7 +112,7 @@ def prepare(outdir: Path) -> None:
         src = outdir / "source.wav"
     else:
         text = os.environ.get("CLONE_TEXT") or ct._test_text(state, words=50)
-        src = ct.gemini_speak(text, VOICE, outdir / "source.wav")
+        src = ct.gemini_speak(text, VOICE, outdir / "source.wav", style=ct.dramatic_style())
     # one pitch shift for every piece (from the source's pitch to yours), so all pieces match
     shift = round(12 * math.log2(ct._pitch(ref) / ct._pitch(src)))
     files = _pieces(src, outdir)

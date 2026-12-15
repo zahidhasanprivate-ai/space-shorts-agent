@@ -32,21 +32,42 @@ on:
         description: "For sample / thumbnail: which video number (empty = the latest)"
         required: false
         default: ""
+      channel:
+        description: "Which channel (all = all four for run, Orbit Tales for the other actions)"
+        type: choice
+        default: all
+        options:
+          - all
+          - orbit_bn # Orbit Tales: space, Bangla
+          - orbit_en # Orbit Tales English: space, English
+          - terra_en # Terra Tales: Earth, English
+          - terra_bn # Terra Tales Bangla: Earth, Bangla
 
 permissions:
   contents: write # to save data/state.json back to the repo
   actions: write # to start the voice clone workflow and read its result
 
-concurrency:
-  group: space-shorts-agent
-  cancel-in-progress: false
-
 jobs:
   agent:
+    name: ${{ matrix.channel }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        # every channel is checked on each run; a manual run can pick one
+        channel: >-
+          ${{ fromJSON(inputs.channel && inputs.channel != 'all' && format('["{0}"]', inputs.channel) || ((inputs.action || 'run') == 'run' && '["orbit_bn","orbit_en","terra_en","terra_bn"]') || '["orbit_bn"]') }}
+    # one run at a time per channel, so two runs never handle the same messages
+    concurrency:
+      group: space-shorts-agent-${{ matrix.channel }}
+      cancel-in-progress: false
     env:
+      CHANNEL: ${{ matrix.channel }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN_ORBIT_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_ORBIT_EN }}
+      TELEGRAM_BOT_TOKEN_TERRA_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_EN }}
+      TELEGRAM_BOT_TOKEN_TERRA_BN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_BN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -54,11 +75,13 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       # Optional settings: add them under Settings → Secrets and variables → Actions → Variables
       SLOTS: ${{ vars.SLOTS }}
+      SLOTS_ORBIT_EN: ${{ vars.SLOTS_ORBIT_EN }}
+      SLOTS_TERRA_EN: ${{ vars.SLOTS_TERRA_EN }}
+      SLOTS_TERRA_BN: ${{ vars.SLOTS_TERRA_BN }}
       TIMEZONE: ${{ vars.TIMEZONE }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY }}
       STYLE: ${{ vars.STYLE }}
-      CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
       SFX_DB: ${{ vars.SFX_DB }}
       VOICE_ROOM: ${{ vars.VOICE_ROOM }}
       VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
@@ -154,7 +177,7 @@ jobs:
         run: |
           git config user.name "space-shorts-agent"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
+          git add data/state*.json
           if ! git diff --cached --quiet; then
             git commit -q -m "Update agent state"
             # someone may have pushed code meanwhile: put our state commit on top and retry

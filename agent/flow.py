@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from . import animate, config, nasa, state as st, telegram as tg, video, writer
 
 HELP = (
-    "🚀 মহাকাশ Shorts এজেন্ট\n\n"
+    f"🚀 {config.CHANNELS[config.CHANNEL]['name']}: Shorts এজেন্ট\n\n"
     "/new — এখনই নতুন একটা স্ক্রিপ্ট পাঠাও\n"
     "/status — কোন ভিডিও কোন অবস্থায় আছে\n\n"
     "স্ক্রিপ্ট পেলে ওই মেসেজে reply করে voice message পাঠান, অথবা ভাগে ভাগে: "
@@ -130,7 +130,7 @@ def split_script(script: str, part_words: int = 95) -> list:
     """The script cut at sentence ends into parts of about 40 seconds each."""
     import re
 
-    sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s+", script.strip()) if x.strip()]
+    sentences = [x.strip() for x in re.split(r"(?<=[।?!.])\s+", script.strip()) if x.strip()]
     words = len(script.split())
     n = max(1, round(words / part_words))
     if n == 1:
@@ -372,7 +372,7 @@ def check_clones(state: dict) -> None:
         info = None
         if run and run.get("conclusion") == "success":
             try:
-                info = github.artifact_json(run["id"], f"voice-{job['id']}")
+                info = github.artifact_json(run["id"], f"voice-{config.CHANNEL}-{job['id']}")
             except Exception as e:
                 print(f"could not read the voice of #{job['id']}: {e}", flush=True)
         if info and info.get("file_id"):
@@ -669,9 +669,9 @@ def _description(script: dict) -> str:
     tags = " ".join("#" + t.replace(" ", "") for t in script["tags"][:5])
     lines = [script["description"], ""]
     if config.STYLE == "slideshow":
-        lines += ["ছবি: NASA (images.nasa.gov)", ""]
+        lines += ["ছবি: NASA (images.nasa.gov)" if config.LANG == "bn" else "Images: NASA (images.nasa.gov)", ""]
     elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
-        lines += ["ফুটেজ: NASA (images.nasa.gov), Wikimedia Commons"]
+        lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": NASA (images.nasa.gov), Wikimedia Commons"]
         lines += [f"• {c}" for c in script.get("credits") or []]
         lines.append("")
     lines.append("#Shorts " + tags)

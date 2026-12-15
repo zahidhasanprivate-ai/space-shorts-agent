@@ -17,8 +17,11 @@ from . import config
 from .video import MAX_BYTES, duration, run
 
 HTML = Path(__file__).with_name("anim") / "scene.html"
-LOGO = HTML.with_name("logo.png")  # the channel logo, with a transparent background
-SENTENCE_END = "।?!"
+# the channel logo, with a transparent background: anim/logo.png for Orbit Tales, anim/logo_<channel>.png
+# for the others (no logo file: the channel name is shown in its place)
+LOGO = HTML.with_name("logo.png" if config.CHANNEL == "orbit_bn" else f"logo_{config.CHANNEL}.png")
+PAGE = HTML.resolve().as_uri() + f"?lang={config.LANG}"
+SENTENCE_END = "।?!."
 
 
 # ---------- timing ----------
@@ -114,7 +117,7 @@ def thumbnail(thumb: dict, dest: Path) -> Path:
         browser = _launch(p)
         try:
             page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
-            page.goto(HTML.resolve().as_uri())
+            page.goto(PAGE)
             page.evaluate("d => setup(d)", data)
             return save_thumbnail(page, thumb, dest)
         finally:
@@ -180,7 +183,7 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
     with sync_playwright() as p:
         browser = _launch(p)
         page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
-        page.goto(HTML.resolve().as_uri())
+        page.goto(PAGE)
         page.evaluate("d => setup(d)", data)
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         try:

@@ -16,7 +16,9 @@
 const C = document.getElementById("c");
 const X = C.getContext("2d");
 const W = 1080, H = 1920;
-const FONT = "'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', sans-serif";
+const LANG = new URLSearchParams(location.search).get("lang") || "bn";
+const FONT = LANG === "bn" ? "'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', sans-serif"
+                           : "'Noto Sans', 'Helvetica Neue', Arial, sans-serif";
 const YELLOW = "#ffd23f", WHITE = "#ffffff", CYAN = "#7fd8ff";
 const CY = 900; // vertical centre of the picture area
 
@@ -45,9 +47,9 @@ const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
 const easeInOut = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
 const backOut = k => { k = clamp(k); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 const BN = "০১২৩৪৫৬৭৮৯";
-const bnDigits = s => String(s).replace(/[0-9]/g, d => BN[d]);
+const bnDigits = s => LANG === "bn" ? String(s).replace(/[0-9]/g, d => BN[d]) : String(s);
 function fmtNum(v, dec) {
-  return bnDigits(v.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+  return bnDigits(v.toLocaleString(LANG === "bn" ? "en-IN" : "en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
 }
 const font = (size, weight = 700) => `${weight} ${Math.round(size)}px ${FONT}`;
 

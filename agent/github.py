@@ -9,6 +9,8 @@ from datetime import datetime
 
 import requests
 
+from . import config
+
 API = "https://api.github.com"
 CLONE_WORKFLOW = "voice-clone.yml"
 
@@ -29,7 +31,7 @@ def dispatch(job_id: str, voice: str) -> None:
     resp = requests.post(
         f"{API}/repos/{_repo()}/actions/workflows/{CLONE_WORKFLOW}/dispatches", headers=_headers(),
         json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
-              "inputs": {"job_id": str(job_id), "voice": voice}},
+              "inputs": {"job_id": str(job_id), "voice": voice, "channel": config.CHANNEL}},
         timeout=30,
     )
     if resp.status_code not in (200, 204):
@@ -49,7 +51,7 @@ def find_run(job_id: str, since_iso: str) -> dict | None:
     resp.raise_for_status()
     since = _time(since_iso) - 30
     runs = [r for r in resp.json().get("workflow_runs", [])
-            if f"#{job_id} " in (r.get("display_title") or "") and _time(r["created_at"]) >= since]
+            if f"{config.CHANNEL} #{job_id} " in (r.get("display_title") or "") and _time(r["created_at"]) >= since]
     return max(runs, key=lambda r: r["created_at"]) if runs else None
 
 
