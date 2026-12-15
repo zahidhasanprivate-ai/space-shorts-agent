@@ -78,7 +78,10 @@ jobs:
       - name: Model folder
         run: mkdir -p work/voice-model
       - name: Your recordings
-        run: python -m agent.voicetrain data work/train/clips
+        # the agent saves its state a moment after it starts this workflow: read the latest one
+        run: |
+          git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git checkout -q FETCH_HEAD -- data
+          python -m agent.voicetrain data work/train/clips
       - name: Train
         run: python -m agent.voicetrain train work/train/clips work/train/model
       - name: Encrypt the model (only this repo's workflows can open it)
@@ -101,3 +104,10 @@ jobs:
       - name: The new way, for comparison
         if: env.CHANNEL == 'orbit_bn'
         run: gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f model=ft
+      - name: Tell the owner if it failed
+        if: failure()
+        run: |
+          T="$TELEGRAM_BOT_TOKEN"; [ "$CHANNEL" = orbit_en ] && T="$TELEGRAM_BOT_TOKEN_ORBIT_EN"
+          curl -s -o /dev/null "https://api.telegram.org/bot$T/sendMessage" \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=⚠️ গলা শেখানোর কাজটা মাঝপথে থেমে গেছে। রেকর্ডিংগুলো ঠিক আছে, আবার পাঠাতে হবে না।"
