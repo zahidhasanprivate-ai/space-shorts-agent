@@ -184,9 +184,23 @@ Accent: clear, natural Bangladeshi Bangla.
 """
 
 
-DRAMATIC_EN = (DRAMATIC.replace("A passionate Bangladeshi science storyteller", "A passionate science storyteller")
-               .replace('"অবিশ্বাস্য", "ভয়ংকর"', '"incredible", "terrifying"')
-               .replace("Accent: clear, natural Bangladeshi Bangla.", "Accent: clear, natural, neutral English."))
+DRAMATIC_EN = """# AUDIO PROFILE
+The narrator of an award-winning documentary channel about space: a warm, confident male storyteller.
+
+## SCENE
+He sits close to the microphone in a quiet studio, telling one curious friend an amazing true story.
+
+### DIRECTOR'S NOTES
+Style: natural and human, like a real person talking, never like an announcer or an advert. Calm and
+intimate, with genuine wonder that grows toward the surprising facts. Let the pitch rise and fall
+naturally; stress only the one word that matters in a sentence. No shouting, no whispering, no
+exaggerated excitement, no sing-song.
+Keep the same voice, distance, energy and loudness from the first word to the last.
+Pace: steady and conversational, with a short pause at each full stop.
+Accent: clear, natural, neutral American English. Pronounce every word fully.
+
+#### TRANSCRIPT
+"""
 
 
 def dramatic_style() -> str:
@@ -211,6 +225,31 @@ def tts_models() -> list:
     return names
 
 
+def speak_all(chunks: list, voice: str, workdir: Path, style: str) -> list:
+    """Every part of a script read by one and the same Gemini model: two models in one video sound
+    like two different readers. A model that is only busy is waited for; if it can't read every part,
+    the next model reads them all from the start."""
+    errors = []
+    for model in tts_models():
+        parts = []
+        for i, chunk in enumerate(chunks):
+            for attempt in range(5):
+                try:
+                    parts.append(gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=style, models=[model]))
+                    break
+                except RuntimeError as e:
+                    errors.append(str(e))
+                    if attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
+                        break  # used up for today, or never free
+                    time.sleep(45)  # the free plan allows only a few readings a minute
+            if len(parts) <= i:
+                break
+        if len(parts) == len(chunks):
+            return parts
+        print(f"  {model} could not read the whole script; trying the next one", flush=True)
+    raise RuntimeError("no Gemini voice could read the whole script: " + " | ".join(errors[-2:])[:400])
+
+
 def gemini_speak(text: str, voice: str, dest: Path, style: str = DRAMATIC, models=None) -> Path:
     """Expressive Bangla speech from Gemini's text-to-speech (same free API key as the scripts)."""
     import base64
@@ -231,7 +270,8 @@ def gemini_speak(text: str, voice: str, dest: Path, style: str = DRAMATIC, model
             )
             if resp.status_code == 200:
                 break
-            errors.append(f"{model}: {resp.status_code} {resp.text[:150]}")
+            day = " PerDay" if "PerDay" in resp.text else ""
+            errors.append(f"{model}: {resp.status_code}{day} {resp.text[:150]}")
             print(f"  {errors[-1]}", flush=True)
             if resp.status_code < 500:
                 break

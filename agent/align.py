@@ -18,7 +18,7 @@ _STRIP = re.compile(r"[^\w]", re.UNICODE)
 
 
 def _letters(word: str) -> str:
-    return _STRIP.sub("", word).replace("_", "")
+    return _STRIP.sub("", word).replace("_", "").lower()
 
 
 def transcribe(audio: Path) -> list:

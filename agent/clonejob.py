@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,7 +28,13 @@ FT_MODEL = Path(os.environ.get("FT_MODEL_DIR", "/tmp/ft"))  # your fine-tuned mo
 def _model(state: dict) -> str:
     """'ft' (the voice changer taught your voice) or 'base'."""
     want = os.environ.get("CLONE_MODEL", "").strip()
-    return want or (state.get("settings") or {}).get("voice_model", "base")
+    if want:
+        return want
+    # your choice (the ক / খ buttons) is kept with Orbit Tales and counts for every channel
+    for s in (state, st.load(config.OWNER_STATE_FILE)):
+        if (s.get("settings") or {}).get("voice_model"):
+            return s["settings"]["voice_model"]
+    return "ft" if config.LANG == "en" else "base"
 MAX_SOURCE = 170.0  # seconds of reading that still fit a Short with the end card
 
 
@@ -90,11 +97,7 @@ def prepare(outdir: Path) -> None:
         from .flow import split_script
 
         text = state["jobs"][target]["script"]["script"]
-        models = ct.tts_models()
-        parts = []
-        for i, chunk in enumerate(split_script(text)):
-            parts.append(ct.gemini_speak(chunk, VOICE, work / f"tts{i}.wav", style=ct.dramatic_style(),
-                                         models=models))
+        parts = ct.speak_all(split_script(text), VOICE, work, ct.dramatic_style())
         gap = work / "gap.wav"
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"
@@ -156,6 +159,22 @@ def piece(index: int, indir: Path, outdir: Path) -> None:
     shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _loudness(wav: Path) -> float | None:
+    proc = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(wav), "-af", "ebur128=framelog=quiet",
+                           "-f", "null", "-"], capture_output=True, text=True, timeout=120)
+    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", proc.stderr)
+    return float(found[-1]) if found and float(found[-1]) > -60 else None
+
+
+def _level(made: Path, source: Path, dest: Path) -> Path:
+    """Give a converted piece the loudness its source had: each machine returns its piece louder or
+    quieter by itself (up to 8 dB apart), which sounds like the voice jumping every few seconds."""
+    a, b = _loudness(made), _loudness(source)
+    gain = max(-12.0, min(12.0, b - a)) if a is not None and b is not None else 0.0
+    run(["ffmpeg", "-nostdin", "-y", "-i", str(made), "-af", f"volume={gain:.2f}dB", "-c:a", "pcm_f32le", str(dest)])
+    return dest
+
+
 def finish(indir: Path, piecedir: Path) -> None:
     meta = json.loads((indir / "meta.json").read_text())
     work = config.WORK_DIR / "clonejob"
@@ -164,6 +183,7 @@ def finish(indir: Path, piecedir: Path) -> None:
     missing = [i for i, p in enumerate(outs) if p is None]
     if missing:
         raise SystemExit(f"pieces missing: {missing}")
+    outs = [_level(p, indir / f"piece{i:02d}.wav", work / f"level{i:02d}.wav") for i, p in enumerate(outs)]
     lst = work / "pieces.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in outs))
     joined = run_concat(lst, work / "joined.wav")

@@ -68,8 +68,9 @@ MAX_WAITING = int(env("MAX_WAITING", "1") or 1)
 # clone: the agent makes the narration in your voice by itself (Gemini reads, Seed-VC changes it
 # to your voice); record: you record every script yourself
 VOICE_MODE = env("VOICE_MODE", "clone").lower()
-CLONE_VOICE = env("CLONE_VOICE", "Fenrir")  # the Gemini voice whose reading is changed to yours
-CLONE_VOICES = [("Fenrir", "উত্তেজিত"), ("Puck", "প্রাণবন্ত"), ("Sadachbia", "চঞ্চল"), ("Enceladus", "রহস্যময়")]
+# the Gemini voice whose reading is changed to yours
+CLONE_VOICE = env("CLONE_VOICE", "Fenrir" if LANG == "bn" else "Charon")
+CLONE_VOICES = ([] if LANG == "bn" else [("Charon", "ডকুমেন্টারি")]) + [("Fenrir", "উত্তেজিত"), ("Puck", "প্রাণবন্ত"), ("Sadachbia", "চঞ্চল"), ("Enceladus", "রহস্যময়")]
 
 # --- Video ---
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
@@ -88,7 +89,8 @@ VOICE_ROOM = env("VOICE_ROOM", "on").lower() not in ("off", "no", "false", "0")
 # send the raw and the cleaned voice with each video, to compare
 VOICE_COMPARE = env("VOICE_COMPARE", "on").lower() not in ("off", "no", "false", "0")
 # optional speech recognition for subtitle timing (e.g. large-v3); empty: time them by the pauses
-WHISPER_MODEL = env("WHISPER_MODEL", "")
+# (it understands English very well, so the English channels always use it)
+WHISPER_MODEL = env("WHISPER_MODEL", "small.en" if LANG == "en" else "")
 SFX_DB = float(env("SFX_DB", "-5") or -5)  # whoosh/boom loudness; -60 turns them off
 
 

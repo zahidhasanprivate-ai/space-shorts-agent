@@ -91,7 +91,8 @@ jobs:
       SFX_DB: ${{ vars.SFX_DB }}
       VOICE_ROOM: ${{ vars.VOICE_ROOM }}
       VOICE_COMPARE: ${{ vars.VOICE_COMPARE }}
-      WHISPER_MODEL: ${{ vars.WHISPER_MODEL }}
+      # listens to the voice to time the subtitles; always on for the English channels
+      WHISPER_MODEL: ${{ vars.WHISPER_MODEL || (endsWith(matrix.channel, '_en') && 'small.en') || '' }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }} # optional: lets voice-clone-test try IndicF5
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # starts the voice clone workflow, reads its result
       ACTION: ${{ inputs.action || 'run' }}
@@ -135,11 +136,11 @@ jobs:
           if [ -n "$WHISPER_MODEL" ]; then pip install -q faster-whisper; fi
 
       - name: Keep the Whisper model between runs
-        if: vars.WHISPER_MODEL != '' && (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        if: env.WHISPER_MODEL != '' && (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-${{ vars.WHISPER_MODEL }}
+          key: whisper-${{ env.WHISPER_MODEL }}
 
       - name: Install the voice cloning tools
         if: env.ACTION == 'voice-clone-test'

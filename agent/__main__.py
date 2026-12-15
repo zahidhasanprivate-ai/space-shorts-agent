@@ -172,6 +172,12 @@ def align_check(job_id: str | None) -> None:
     words = align.word_times(clean, job["script"]["script"], video.duration(clean))
     for w in (words or [])[:40]:
         print(f"  {w['s']:6.2f} {w['e']:6.2f}  {w['w']}")
+    if config.WHISPER_MODEL and words:  # how far off timing by the pauses alone would be
+        guess = align.by_pauses(job["script"]["script"], align.speech_parts(clean)) or []
+        off = [abs(a["s"] - b["s"]) for a, b in zip(words, guess)]
+        if off:
+            print(f"  pauses alone: {sum(off) / len(off):.2f} s off on average, {max(off):.2f} s at worst, "
+                  f"{sum(o > 0.5 for o in off)} of {len(off)} words more than half a second off")
 
 
 def _find_voice(job: dict) -> str | None:
@@ -433,7 +439,7 @@ def main() -> None:
         job = state["jobs"][os.environ["JOB_ID"].strip()]
         job["script"].pop("scenes", None)  # a new storyboard: more real footage
         job["script"].pop("thumbnail", None)
-        flow.start_clone(job, os.environ.get("CLONE_VOICE") or "Fenrir")
+        flow.start_clone(job, config.CLONE_VOICE)
         st.save(state)
     elif cmd == "voice-styles":
         from . import clonetest
