@@ -1,18 +1,22 @@
-"""Uploads a video with the YouTube Data API v3."""
+"""Uploads a video and its thumbnail with the YouTube Data API v3."""
 from __future__ import annotations
 
+import time
 from pathlib import Path
-
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
 
 from . import config
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+
+
+class YouTubeError(RuntimeError):
+    pass
 
 
 def _client():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
     creds = Credentials(
         token=None,
         refresh_token=config.YT_REFRESH_TOKEN,
@@ -24,16 +28,38 @@ def _client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def check_channel(client) -> None:
+    """Stop unless the saved permission is for this agent's own channel."""
+    items = client.channels().list(part="id", mine=True).execute().get("items") or []
+    want = config.CHANNELS[config.CHANNEL]["youtube"]
+    if [i["id"] for i in items] != [want]:
+        raise YouTubeError(f"অনুমতিটা {config.CHANNELS[config.CHANNEL]['name']} চ্যানেলের না")
+
+
+def explain(e: Exception) -> str:
+    """A short reason to show in Telegram."""
+    text = str(e)
+    if "invalid_grant" in text:
+        return "YouTube-এর অনুমতির মেয়াদ শেষ বা বাতিল হয়েছে, নতুন করে অনুমতি দিতে হবে"
+    if "quotaExceeded" in text or "uploadLimitExceeded" in text:
+        return "আজকের আপলোডের সীমা শেষ, কাল আবার চেষ্টা করুন"
+    return text[:300]
+
+
 def upload(path: Path, title: str, description: str, tags: list) -> str:
     """Upload and return the new video's id."""
+    from googleapiclient.http import MediaFileUpload
+
+    client = _client()
+    check_channel(client)
     body = {
         "snippet": {
             "title": title[:100],
-            "description": description[:4900],
+            "description": description[:4900].replace("<", "").replace(">", ""),  # YouTube refuses < and >
             "tags": tags,
             "categoryId": config.YT_CATEGORY_ID,
-            "defaultLanguage": "bn",
-            "defaultAudioLanguage": "bn",
+            "defaultLanguage": config.LANG,
+            "defaultAudioLanguage": config.LANG,
         },
         "status": {
             "privacyStatus": config.YT_PRIVACY,
@@ -41,8 +67,27 @@ def upload(path: Path, title: str, description: str, tags: list) -> str:
         },
     }
     media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=-1, resumable=True)
-    request = _client().videos().insert(part="snippet,status", body=body, media_body=media)
+    request = client.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
     while response is None:
         _, response = request.next_chunk()
     return response["id"]
+
+
+def set_thumbnail(video_id: str, path: Path, wait: float = 480) -> None:
+    """A Short takes a custom thumbnail only once YouTube has finished processing the video."""
+    from googleapiclient.http import MediaFileUpload
+
+    client = _client()
+    end = time.time() + wait
+    while True:
+        items = client.videos().list(part="processingDetails", id=video_id).execute().get("items") or [{}]
+        status = (items[0].get("processingDetails") or {}).get("processingStatus")
+        if status == "succeeded":
+            break
+        if status in ("failed", "terminated"):
+            raise YouTubeError("YouTube ভিডিওটা প্রসেস করতে পারেনি")
+        if time.time() > end:
+            raise YouTubeError("ভিডিও প্রসেস হতে বেশি সময় লাগছে")
+        time.sleep(15)
+    client.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(path), mimetype="image/jpeg")).execute()

@@ -474,6 +474,8 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
+    # the button of a video sent before automatic uploads means "I uploaded it myself"
+    job["auto_upload"] = config.youtube_enabled()
     send_thumbnail(job, workdir / "thumbnail.jpg")
     if not config.youtube_enabled():
         send_upload_text(job)
@@ -508,7 +510,9 @@ def send_thumbnail(job: dict, path) -> None:
     if not path.exists():
         return
     try:
-        doc = tg.send_document(path, caption=THUMB_CAPTION.format(id=job["id"]), mime="image/jpeg")
+        caption = (f"🖼️ ভিডিও #{job['id']}-এর থাম্বনেইল। আপলোডের সময় এজেন্ট নিজেই এটা বসাবে।"
+                   if config.youtube_enabled() else THUMB_CAPTION.format(id=job["id"]))
+        doc = tg.send_document(path, caption=caption, mime="image/jpeg")
         job["thumb_file_id"] = doc["document"]["file_id"]
     except Exception as e:  # never block the video for it
         print(f"Could not send the thumbnail: {e}", flush=True)
@@ -643,6 +647,12 @@ def on_button(state: dict, cb: dict) -> None:
             send_parts(job, split_script(job["script"]["script"]))
     elif action == "approve" and job["status"] == st.WAITING_APPROVAL:
         publish(job)
+    elif action == "manual" and job["status"] == st.WAITING_APPROVAL:
+        _uploaded_by_hand(job)
+    elif action == "autoupload" and not job.get("youtube_id") and config.youtube_enabled() \
+            and job["status"] in (st.WAITING_APPROVAL, st.SENT_FOR_MANUAL_UPLOAD):
+        job["auto_upload"] = True
+        publish(job)
     elif action == "voices" and job["status"] == st.WAITING_APPROVAL:
         tg.send_message(
             f"🎭 ভিডিও #{job_id}: কোন কণ্ঠের পড়ার ধরনে (আপনার গলায়) আবার বানাব?",
@@ -679,31 +689,59 @@ def _description(script: dict) -> str:
     return "\n".join(lines)
 
 
+def _uploaded_by_hand(job: dict) -> None:
+    job["status"] = st.SENT_FOR_MANUAL_UPLOAD
+    offer = config.youtube_enabled() and not job.get("youtube_id")
+    tg.send_message(
+        f"👍 ভিডিও #{job['id']} আপলোড হয়েছে বলে লিখে রাখলাম।"
+        + ("\n\nএখনো আপলোড না করে থাকলে নিচের বাটনে চাপুন, আমি করে দেব।" if offer else ""),
+        markup=tg.buttons([("⏫ এজেন্ট আপলোড করুক", f"autoupload:{job['id']}")]) if offer else None,
+    )
+
+
 def publish(job: dict) -> None:
     script = job["script"]
-    if not config.youtube_enabled():
+    if not (config.youtube_enabled() and job.get("auto_upload")):
         # you uploaded it yourself; video, thumbnail and text were sent with the video
-        job["status"] = st.SENT_FOR_MANUAL_UPLOAD
-        tg.send_message(f"👍 ভিডিও #{job['id']} আপলোড হয়েছে বলে লিখে রাখলাম।")
+        _uploaded_by_hand(job)
         return
+
+    from . import youtube  # imported only when needed
 
     workdir = config.WORK_DIR / f"job{job['id']}"
     workdir.mkdir(parents=True, exist_ok=True)
-    path = tg.download_file(job["video_file_id"], workdir / "upload.mp4")
-    title = script["title"]
-    description = _description(script)
-
     tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
-    video_id = youtube_upload(path, title, description, script["tags"])
+    try:
+        path = tg.download_file(job["video_file_id"], workdir / "upload.mp4")
+        video_id = youtube.upload(path, script["title"], _description(script), script["tags"])
+    except Exception as e:
+        traceback.print_exc()
+        job["status"] = st.WAITING_APPROVAL
+        tg.send_message(
+            f"⚠️ ভিডিও #{job['id']} আপলোড হয়নি:\n{youtube.explain(e)}\n\n"
+            "আবার চেষ্টা করার আগে YouTube Studio-তে একবার দেখে নিন ভিডিওটা চলে গেছে কিনা। "
+            "চাইলে উপরের ভিডিও আর নিচের লেখা দিয়ে নিজেও আপলোড করতে পারেন।",
+            markup=tg.buttons([("🔁 আবার চেষ্টা", f"autoupload:{job['id']}"),
+                               ("✅ নিজে আপলোড করেছি", f"manual:{job['id']}")]),
+        )
+        send_upload_text(job)
+        return
+
     job["youtube_id"] = video_id
     job["status"] = st.UPLOADED
-    tg.send_message(f"✅ আপলোড হয়ে গেছে!\nhttps://youtube.com/shorts/{video_id}")
-
-
-def youtube_upload(path, title, description, tags) -> str:
-    from . import youtube  # imported only when needed
-
-    return youtube.upload(path, title, description, tags)
+    note = ""
+    if job.get("thumb_file_id"):
+        try:
+            youtube.set_thumbnail(video_id, tg.download_file(job["thumb_file_id"], workdir / "upload.jpg"))
+        except Exception as e:  # the video is up; a missing thumbnail is easy to add by hand
+            traceback.print_exc()
+            note = f"\n\n⚠️ থাম্বনেইল বসানো যায়নি ({youtube.explain(e)})। YouTube অ্যাপ থেকে দিয়ে দিন।"
+    if config.YT_PRIVACY == "public":
+        text = f"✅ আপলোড হয়ে গেছে!\nhttps://youtube.com/shorts/{video_id}"
+    else:
+        text = (f"✅ আপলোড হয়েছে, তবে এখন {config.YT_PRIVACY} হিসেবে আছে। দেখে নিয়ে এখান থেকে Public করুন:\n"
+                f"https://studio.youtube.com/video/{video_id}/edit")
+    tg.send_message(text + note)
 
 
 def status_text(state: dict) -> str:

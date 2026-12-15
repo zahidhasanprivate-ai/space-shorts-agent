@@ -22,6 +22,7 @@ on:
           - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
           - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
           - bot-check # can the channel's bot reach you and hear you (sends nothing)
+          - youtube-check # is the upload permission right for the channel (uploads nothing)
           - footage-check # new storyboard for a job and the footage it would get (sends nothing)
           - resend # send the latest voice test again (job_id = message range to search, optional)
           - delete # delete the bot's own messages, job_id = first-last (cleaning up mistakes)
@@ -74,7 +75,10 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }} # optional: real nature footage for the Earth channels
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REFRESH_TOKEN_ORBIT_BN: ${{ secrets.YT_REFRESH_TOKEN_ORBIT_BN }}
+      YT_REFRESH_TOKEN_ORBIT_EN: ${{ secrets.YT_REFRESH_TOKEN_ORBIT_EN }}
+      YT_REFRESH_TOKEN_TERRA_EN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_EN }}
+      YT_REFRESH_TOKEN_TERRA_BN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_BN }}
       # Optional settings: add them under Settings → Secrets and variables → Actions → Variables
       SLOTS: ${{ vars.SLOTS }}
       SLOTS_ORBIT_EN: ${{ vars.SLOTS_ORBIT_EN }}

@@ -418,6 +418,13 @@ def main() -> None:
     elif cmd == "bot-check":
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
         bot_check()
+    elif cmd == "youtube-check":
+        from . import youtube
+
+        if not config.youtube_enabled():
+            sys.exit("no YouTube permission saved for this channel yet")
+        youtube.check_channel(youtube._client())
+        print(f"  YouTube permission is right for {config.CHANNEL}; uploads are {config.YT_PRIVACY}")
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
     elif cmd == "clone-job":

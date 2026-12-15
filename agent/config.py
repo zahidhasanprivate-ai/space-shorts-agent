@@ -16,10 +16,11 @@ def env(name: str, default: str = "") -> str:
 
 # --- Channel: one code base runs every channel; CHANNEL picks the language and the subject ---
 CHANNELS = {
-    "orbit_bn": {"lang": "bn", "topic": "space", "name": "Orbit Tales"},
-    "orbit_en": {"lang": "en", "topic": "space", "name": "Orbit Tales English"},
-    "terra_en": {"lang": "en", "topic": "earth", "name": "Terra Tales"},
-    "terra_bn": {"lang": "bn", "topic": "earth", "name": "Terra Tales Bangla"},
+    # youtube: the channel's id, checked before every upload so a video never lands on another channel
+    "orbit_bn": {"lang": "bn", "topic": "space", "name": "Orbit Tales", "youtube": "UC6FK1-8f6K-3wV7RVtC39ng"},
+    "orbit_en": {"lang": "en", "topic": "space", "name": "Orbit Tales English", "youtube": "UC0TzEcVyh_IQoVNcE6ahn9g"},
+    "terra_en": {"lang": "en", "topic": "earth", "name": "Terra Tales", "youtube": "UCsSzvm8nHlJ8_BUEPlQRSmg"},
+    "terra_bn": {"lang": "bn", "topic": "earth", "name": "Terra Tales Bangla", "youtube": "UCze6naYBLjd9aa0YkGOJKQQ"},
 }
 CHANNEL = env("CHANNEL", "orbit_bn")
 if CHANNEL not in CHANNELS:
@@ -47,8 +48,10 @@ GEMINI_MODEL = env("GEMINI_MODEL", "")
 # --- YouTube upload (optional: without these the agent sends the file for manual upload) ---
 YT_CLIENT_ID = env("YT_CLIENT_ID")
 YT_CLIENT_SECRET = env("YT_CLIENT_SECRET")
-YT_REFRESH_TOKEN = env("YT_REFRESH_TOKEN")
-YT_PRIVACY = env("YT_PRIVACY", "public")  # public | unlisted | private
+# one permission per channel, saved by tools/get_youtube_token.py: YT_REFRESH_TOKEN_ORBIT_BN, ...
+YT_REFRESH_TOKEN = env(f"YT_REFRESH_TOKEN_{CHANNEL.upper()}")
+# private until the first uploads have been checked; then set the variable YT_PRIVACY to public
+YT_PRIVACY = env("YT_PRIVACY", "private")  # public | unlisted | private
 YT_CATEGORY_ID = env("YT_CATEGORY_ID", "28")  # 28 = Science & Technology
 
 # --- Schedule ---
@@ -90,5 +93,4 @@ SFX_DB = float(env("SFX_DB", "-5") or -5)  # whoosh/boom loudness; -60 turns the
 
 
 def youtube_enabled() -> bool:
-    # the YouTube keys belong to Orbit Tales; the other channels are uploaded by hand
-    return CHANNEL == "orbit_bn" and bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)
+    return bool(YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN)

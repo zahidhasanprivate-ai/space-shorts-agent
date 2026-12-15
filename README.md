@@ -89,29 +89,23 @@ GitHub নিজের নির্ধারিত সময়ের কাজ 
 
 ---
 
-## YouTube-এ সরাসরি আপলোড (পরের ধাপ)
+## YouTube-এ সরাসরি আপলোড
 
-YouTube-এর key না দেওয়া পর্যন্ত ✅ চাপলে এজেন্ট ভিডিওর **ফাইল, টাইটেল আর বর্ণনা Telegram-এ পাঠাবে**। আপনি ফোনের YouTube অ্যাপ থেকে সেটা আপলোড করবেন (প্রায় ১ মিনিটের কাজ)।
+যে চ্যানেলের অনুমতি দেওয়া আছে, সেখানে ✅ চাপলেই এজেন্ট নিজে ভিডিও, টাইটেল, বর্ণনা আর থাম্বনেইল আপলোড করে। অনুমতি না থাকলে আগের মতো নিজে আপলোড করতে হয়।
 
-⚠️ **জরুরি:** YouTube-এর নিয়ম অনুযায়ী, নতুন Google Cloud project থেকে API দিয়ে আপলোড করা ভিডিও **Private হয়ে আটকে থাকে**, যতক্ষণ না YouTube আপনার project "audit" করে অনুমোদন দেয়। audit ফ্রি, কিন্তু কয়েক সপ্তাহ লাগতে পারে। তাই:
+**Google Cloud সেটআপ (একবারই):**
 
-1. শুরুতে উপরের মতো নিজে আপলোড করুন।
-2. পাশাপাশি নিচের ধাপগুলো করে audit-এর আবেদন করুন।
-3. অনুমোদন পেলে তিনটা YouTube secret যোগ করুন। এর পর থেকে ✅ চাপলেই এজেন্ট নিজে আপলোড করবে।
-
-**Google Cloud সেটআপ:**
-
-1. <https://console.cloud.google.com> → নতুন project বানান (চ্যানেলের Google অ্যাকাউন্ট দিয়ে)।
-2. **APIs & Services → Library** → `YouTube Data API v3` খুঁজে **Enable** চাপুন।
-3. **OAuth consent screen**: User type **External** দিন, অ্যাপের নাম দিন, আপনার ইমেইল দিন। শেষে **Publish app** চেপে "In production" করে দিন। (না করলে প্রতি ৭ দিনে অনুমতি বাতিল হয়ে যায়।)
-4. **Credentials → Create credentials → OAuth client ID → Desktop app**। তারপর JSON ফাইলটা download করুন।
-5. এই ফোল্ডারে Terminal খুলে চালান:
+1. <https://console.cloud.google.com> → নতুন project বানান।
+2. **APIs & Services → Library** → `YouTube Data API v3` → **Enable**।
+3. **Google Auth Platform**: Audience **External** দিন, তারপর **Publish app** চেপে "In production" করুন। (না করলে অনুমতি ৭ দিনে শেষ হয়ে যায়।)
+4. **Clients → Create client → Desktop app**, তারপর JSON ফাইলটা download করুন।
+5. প্রতিটা চ্যানেলের জন্য একবার চালান (`orbit_bn`, `orbit_en`, `terra_en`, `terra_bn`):
    ```bash
-   pip3 install -r requirements.txt && python3 tools/get_youtube_token.py ~/Downloads/client_secret_XXXX.json
+   python3 tools/get_youtube_token.py orbit_bn
    ```
-   ব্রাউজার খুলবে। চ্যানেলের অ্যাকাউন্ট বেছে অনুমতি দিন ("Google hasn't verified this app" দেখালে **Advanced → Go to ... (unsafe)** চাপুন, কারণ অ্যাপটা আপনার নিজের)।
-6. যে তিনটা মান দেখাবে, সেগুলো GitHub Secret হিসেবে যোগ করুন: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`।
-7. audit-এর আবেদন: <https://support.google.com/youtube/contact/yt_api_form>
+   অনুমতিটা সরাসরি GitHub Secrets-এ চলে যায়।
+
+শুরুতে ভিডিও **private** হিসেবে যায়। সব ঠিক থাকলে `YT_PRIVACY` variable-এ `public` দিন।
 
 ---
 
@@ -124,7 +118,7 @@ repo-তে **Settings → Secrets and variables → Actions → Variables** ট
 | `SLOTS` | কখন কখন স্ক্রিপ্ট আসবে | `09:00,15:00,21:00` |
 | `TIMEZONE` | সময় অঞ্চল | `Asia/Dhaka` |
 | `GEMINI_MODEL` | কোন Gemini মডেল দিয়ে লিখবে | খালি রাখলে সবচেয়ে নতুন Flash মডেল নিজে বেছে নেয় |
-| `YT_PRIVACY` | `public`, `unlisted` বা `private` | `public` |
+| `YT_PRIVACY` | `public`, `unlisted` বা `private` | `private` |
 | `MUSIC` | পেছনের music বন্ধ করতে `off` লিখুন | চালু |
 | `MUSIC_DB` | music-এর জোর: জোরে `-3`, আস্তে `-10` | `-6` |
 | `STYLE` | ভিডিওর ধরন: `animated` (আঁকা animation, বড় সংখ্যা, শব্দ ধরে সাবটাইটেল) বা `slideshow` (NASA-র ছবি) | `animated` |
