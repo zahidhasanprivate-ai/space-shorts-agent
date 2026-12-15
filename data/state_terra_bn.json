@@ -12,7 +12,7 @@
   "jobs": {
     "1": {
       "id": "1",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T11:09:07+00:00",
       "script": {
         "topic": "Blood Falls of Antarctica",
@@ -38,18 +38,243 @@
           "salty red water",
           "rust oxidation process",
           "extremophile bacteria microscopic"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "চিন্তা করুন তো, বরফের সাদা চাদরের ওপর দিয়ে টকটকে লাল রক্তের মতো পানি গড়িয়ে পড়ছে—এমনটা কি সত্যিই সম্ভব?",
+            "text": "বরফের বুকে লাল রক্ত?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অ্যান্টার্কটিকার টেলর গ্লেসিয়ারে ঠিক এই অলৌকিক দৃশ্যটিই দেখা যায়।",
+            "query": "Blood Falls Antarctica",
+            "heading": "টেলর গ্লেসিয়ার",
+            "label": "অ্যান্টার্কটিকা",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এর নাম 'ব্লড ফলস' বা রক্তের জলপ্রপাত।",
+            "query": "red waterfall ice",
+            "heading": "ব্লাড ফলস",
+            "label": "রহস্যময় লাল ধারা",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "১৯১১ সালে অস্ট্রেলীয় ভূতত্ত্ববিদ গ্রিফিত টেলর প্রথম এই অদ্ভুত লাল রঙের ঝরনাটি দেখতে পান।",
+            "heading": "আবিষ্কারের ইতিহাস",
+            "items": [
+              {
+                "when": "১৯১১ সাল",
+                "text": "গ্রিফিত টেলরের আবিষ্কার"
+              }
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তখন গবেষকরা মনে করেছিলেন, এক বিশেষ ধরনের লাল শৈবালের কারণে পানি এমন লাল দেখায়।",
+            "query": "red algae microscope",
+            "heading": "প্রথম ধারণা",
+            "label": "লাল শৈবাল তত্ত্ব",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু আসল রহস্য উন্মোচিত হতে সময় লেগেছে এক শতাব্দীরও বেশি।",
+            "query": "antarctic ice sheet",
+            "heading": "এক শতাব্দীর রহস্য",
+            "body": "earth"
+          },
+          {
+            "type": "number",
+            "say": "বিজ্ঞানীরা পরীক্ষা করে জানতে পারেন, এই বরফের প্রায় ৪০০ মিটার নিচে চাপা পড়ে আছে একটি সুবিশাল প্রাচীন হ্রদ।",
+            "heading": "বরফের গভীরতা",
+            "value": 400.0,
+            "unit": "মিটার গভীরে",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "আজ থেকে প্রায় ২০ লাখ বছর আগে যখন অ্যান্টার্কটিকা মহাদেশ বরফে ঢেকে যেতে শুরু করে,",
+            "heading": "হিমবাহের সূচনা",
+            "items": [
+              {
+                "when": "২০ লাখ বছর আগে",
+                "text": "বরফে ঢেকে যায় হ্রদ"
+              }
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তখন সমুদ্রের কিছু লোনা পানি পাহাড়ের খাদে আটকা পড়ে যায়।",
+            "query": "antarctic mountains ocean",
+            "heading": "আটকে পড়া নোনাজল",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তার ওপর জমতে থাকে বরফের বিশাল আস্তরণ।",
+            "query": "glacier ice formation",
+            "heading": "বরফের পুরু চাদর",
+            "body": "earth"
+          },
+          {
+            "type": "diagram",
+            "say": "ফলে বাইরের আলো, বাতাস আর পৃথিবীর সমস্ত পরিবর্তনের ছোঁয়া থেকে পুরোপুরি বিচ্ছিন্ন হয়ে পড়ে এই হ্রদটি।",
+            "heading": "বিচ্ছিন্ন প্রাচীন হ্রদ",
+            "body": "earth",
+            "labels": [
+              "পুরু বরফের আস্তরণ",
+              "লবণাক্ত হ্রদ",
+              "সূর্যালোকহীন অন্ধকার"
+            ]
+          },
+          {
+            "type": "list",
+            "say": "হ্রদের এই পানি সাধারণ পানির মতো একেবারেই নয়। এতে মিশে আছে প্রচুর পরিমাণে লোহা আর মারাত্মক পরিমাণ লবণ।",
+            "heading": "হ্রদের পানির উপাদান",
+            "items": [
+              "উচ্চমাত্রার আয়রন বা লোহা",
+              "মারাত্মক পরিমাণ লবণাক্ততা"
+            ]
+          },
+          {
+            "type": "bars",
+            "say": "এই পানি সমুদ্রের স্বাভাবিক পানির চেয়েও প্রায় তিন গুণ বেশি লোনা!",
+            "heading": "লবণাক্ততার অনুপাত",
+            "items": [
+              {
+                "label": "সমুদ্রের পানি",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "ব্লাড ফলসের পানি",
+                "value": 3.0,
+                "display": "৩ গুণ বেশি লোনা"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "অতিরিক্ত লবণের কারণেই মাইনাস ১৭ ডিগ্রি সেলসিয়াস তাপমাত্রা হওয়া সত্ত্বেও এই পানি জমে বরফ হয়ে যায় না।",
+            "query": "salty water freezing",
+            "heading": "মাইনাস ১৭ ডিগ্রি সেলসিয়াস",
+            "label": "বরফ হয় না পানি",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু মূল প্রশ্ন হলো, পানি ফাটল দিয়ে বাইরে আসার পরেই কেন লাল হয়ে যায়?",
+            "query": "glacier crack water",
+            "heading": "বরফের ফাটলে রক্তিম জল",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "বরফের ফাঁক গলে হ্রদের লোহামিশ্রিত পানি যখন বাইরে বেরিয়ে আসে, তখন এটি পৃথিবীর বাতাসের মুক্ত অক্সিজেনের সংস্পর্শে আসে।",
+            "heading": "রাসায়নিক বিক্রিয়ার শুরু",
+            "steps": [
+              {
+                "text": "লোহামিশ্রিত জল বাইরে আসে",
+                "body": "earth"
+              },
+              {
+                "text": "বাতাসের অক্সিজেনের সংস্পর্শ",
+                "body": "earth"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আর তখনই ঘটে এক আশ্চর্য রাসায়নিক বিক্রিয়া। লোহা বাতাসের অক্সিজেনের সঙ্গে মিশে লোহায় মরচে তৈরি করে।",
+            "query": "rusting iron macro",
+            "heading": "মরচে ধরার প্রক্রিয়া",
+            "label": "অক্সিডেশন",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন পুরোনো লোহা বাতাসে লাল হয়ে যায়, তেমনি এই লোহামিশ্রিত পানি অক্সিজেনের ছোঁয়া পাওয়া মাত্র লাল রঙ ধারণ করে!",
+            "query": "blood falls flow",
+            "heading": "লাল রঙের ঝরনা",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এখানেই শেষ নয়, সবচেয়ে বড় চমক লুকিয়ে আছে পানির ভেতরে।",
+            "query": "antarctic ice cave",
+            "heading": "গভীর বরফের বিস্ময়",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তীব্র ঠান্ডা, তীব্র অন্ধকার আর অক্সিজেনের সম্পূর্ণ অভাব সত্ত্বেও এই গোপন হ্রদে শত কোটি অতিক্ষুদ্র জীবাণু বেঁচে আছে!",
+            "query": "extremophile bacteria microscope",
+            "heading": "চরমভাবাপন্ন জীবাণু",
+            "label": "অক্সিজেনহীন জীবন",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কোনো সূর্যালোক ছাড়া, তারা লোহার উপাদান ভাঙিয়ে শক্তি তৈরি করে কোটি কোটি বছর ধরে রাজত্ব করছে।",
+            "query": "microorganisms dark",
+            "heading": "লোহা ভেঙে শক্তি উৎপাদন",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই আবিষ্কার বিজ্ঞানের মোড় ঘুরিয়ে দিয়েছে।",
+            "query": "antarctic researchers ice core",
+            "heading": "যুগান্তকারী আবিষ্কার",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা এখন মনে করেন, মঙ্গল গ্রহ বা বৃহস্পতির বরফ ঢাকা উপগ্রহ 'ইউরোপা'র নিচে যদি প্রাণ টিকে থাকে, তবে তারা ঠিক এই রক্তের জলপ্রপাতের জীবাণুদের মতোই টিকে রয়েছে।",
+            "query": "europa icy surface",
+            "heading": "অন্য গ্রহে জীবনের সন্ধান",
+            "label": "ইউরোপার বরফের স্তর",
+            "body": "earth"
+          },
+          {
+            "type": "outro",
+            "say": "অ্যান্টার্কটিকার এই রহস্যময় লাল জলপ্রপাত কি আপনাকে অবাক করেছে? কমেন্টে লিখে জানান!",
+            "text": "আপনার মতামত কী?",
+            "sub": "কমেন্টে লিখে জানান",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "বরফে রক্তের ঝরনা!",
+          "badge": "৪০০ মিটার নিচে হ্রদ",
+          "body": "earth"
+        },
+        "credits": [
+          "Blagoj Klincharski (CC BY 3.0), Ross Ice Shelf, Antarctica 2.webm",
+          "Arctic Adventures Iceland (CC BY 3.0), Iceland- glacier hiking and ice climbing.webm"
         ]
       },
       "script_msg_id": 4,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 8,
+      "video_file_id": "BAACAgUAAxkDAAMIayEr115npbB3ioUiJp6euMWlGqYAAkwhAAKYUhFVeLGv5S8iyDo9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-15T11:09:09+00:00"
-      }
+        "requested": "2026-12-15T11:09:09+00:00",
+        "file_id": "CQACAgUAAxkDAAMGayEmpY2wHMsBI4z2-jWMXrG8_u4AAkMhAAKYUhFVYzyNHk1_GL49BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMGayEmpY2wHMsBI4z2-jWMXrG8_u4AAkMhAAKYUhFVYzyNHk1_GL49BA",
+      "auto_upload": false,
+      "thumb_file_id": "BQACAgUAAxkDAAMJayEr2Cwd8xaNartjl3e8OKtOxNwAAk0hAAKYUhFVJafgGBebwbo9BA"
     }
   }
 }
