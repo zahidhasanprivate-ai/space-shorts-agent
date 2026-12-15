@@ -1,7 +1,55 @@
 {
   "telegram_offset": 749235171,
-  "next_job_id": 1,
-  "topics_done": [],
-  "slots_done": {},
-  "jobs": {}
+  "next_job_id": 2,
+  "topics_done": [
+    "The Sealed Ecosystem of Movile Cave"
+  ],
+  "slots_done": {
+    "2026-12-15": [
+      "13:00"
+    ]
+  },
+  "jobs": {
+    "1": {
+      "id": "1",
+      "status": "cloning",
+      "created": "2026-12-15T07:10:02+00:00",
+      "script": {
+        "topic": "The Sealed Ecosystem of Movile Cave",
+        "title": "The Toxic Cave Sealed for 5 Million Years",
+        "script": "What if you opened a cave sealed for five million years and found a hidden world living completely without sunlight? In nineteen eighty-six, workers in Romania drilled into the ground near the Black Sea and accidentally stumbled upon Movile Cave. This place was totally cut off from the surface long before early humans even walked the Earth.\n\nFor five point five million years, not a single ray of sunlight entered this underground realm. The air inside is thick with toxic hydrogen sulfide and methane gas, with less than half the oxygen you are breathing right now. It sounds like a dead zone, but it is actually bursting with life.\n\nAlmost all life on Earth relies on the sun. Plants use sunlight to create energy, and animals eat those plants. But inside Movile Cave, life flips that rule upside down. Floating on top of warm, sulfur-rich water is a thick layer of bacteria. These microscopic organisms feed directly on toxic gases, turning lethal chemicals into food through a process called chemosynthesis.\n\nThat floating slime fuels a whole hidden ecosystem. Researchers have found forty-eight species living in the dark. Thirty-three of them are totally unique and exist nowhere else on Earth.\n\nBecause they evolved in total darkness, these creatures look like something from a science fiction movie. You will find blind water scorpions, translucent spiders, pale centipedes, and ghostly white isopods. None of them have eyes or natural colors. Instead, they grew extra-long antennae and sensitive body hairs to feel every small movement around them.\n\nHere is the wild twist. The air inside is so toxic that it would make a human dizzy in minutes. Scientists must crawl through narrow tunnels, wear full breathing gear, and dive into pitch-black waters just to study it. Yet, for these tiny creatures, this toxic nightmare is absolute paradise.\n\nMovile Cave changes how we define life. It proves that living things do not need sunshine, green plants, or clean air to survive. If life can thrive in pitch-black poison right under our feet, whole ecosystems might be hiding in the deepest, undiscovered corners of Earth.\n\nWould you ever dare to explore a subterranean world like Movile Cave?",
+        "description": "Deep beneath Romania lies Movile Cave, an isolated world sealed off from sunlight for over five million years. Discover how blind, ghostly creatures thrive in a toxic atmosphere completely without light or plant life.",
+        "tags": [
+          "Movile Cave",
+          "caves",
+          "weird nature",
+          "earth mysteries",
+          "chemosynthesis",
+          "extreme environment",
+          "strange animals",
+          "nature doc",
+          "biology",
+          "geology"
+        ],
+        "image_queries": [
+          "cave entrance",
+          "sulfur water",
+          "bacterial mat",
+          "water scorpion",
+          "blind spider",
+          "cave scientist"
+        ]
+      },
+      "script_msg_id": 4,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-15T07:10:04+00:00"
+      }
+    }
+  }
 }
