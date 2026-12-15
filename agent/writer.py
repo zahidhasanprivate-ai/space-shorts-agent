@@ -219,7 +219,8 @@ labels/pills at most 5 words):
   illustration). fields: query (1-3 plain English words naming a real object or real event that
   has been filmed or photographed, e.g. {footage_examples}),
   heading, label (optional), body (a fallback picture). Every footage scene gets a DIFFERENT
-  query, as concrete as possible, so every scene shows new footage.
+  query, as concrete as possible, so every scene shows new footage. Never a vague one like
+  "deep space void" or "frozen planet surface": name the real thing ("Andromeda galaxy", "Pluto").
 - "diagram": one object with 2-3 labelled callouts pointing at it (parts, features, layers).
   fields: heading, body, labels: ["...", "..."] (each at most 4 words).
 - "steps": a cause-and-effect chain of 2-3 steps with arrows. fields: heading,

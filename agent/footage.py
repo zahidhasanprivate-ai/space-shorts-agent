@@ -219,6 +219,9 @@ def _nasa_photos(query: str) -> list:
         words = title + " " + " ".join(d.get("keywords") or []) + " " + (d.get("description") or "")[:300]
         if BAD_WORDS.search(title) or FAKE.search(words) or not _fits(title, words, query):
             continue
+        # NHQ = NASA headquarters' event photos: people at ceremonies, unless it's a launch
+        if d["nasa_id"].upper().startswith("NHQ") and not ABOUT_LAUNCH.search(query):
+            continue
         if config.TOPIC == "earth" and NOT_NATURE.search(title + " " + (d.get("description") or "")[:300]):
             continue
         out.append((d["nasa_id"], title))
