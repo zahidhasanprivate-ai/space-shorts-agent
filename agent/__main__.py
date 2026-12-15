@@ -293,8 +293,8 @@ def footage_check(job_id: str) -> None:
     else:  # no job yet (a new channel): write a new script just for this check
         script = writer.write_script(state["topics_done"])
         print(f"  new script: {script['title']}\n{script['script']}\n  tags: {script['tags']}", flush=True)
-    script.pop("scenes", None)
-    board = writer.storyboard(script)
+    # a job's own scenes if it has them: shows what "new footage" would find, without asking Gemini
+    board = script if script.get("scenes") and script.get("thumbnail") else writer.storyboard(script)
     print("  thumbnail:", board["thumbnail"], flush=True)
     for s in board["scenes"]:
         print("   ", json.dumps({k: v for k, v in s.items() if k != "say"}, ensure_ascii=False)[:160], flush=True)

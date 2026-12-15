@@ -58,6 +58,27 @@ NOT_NATURE = re.compile(r"astronaut|crew|conduct|research|splashdown|spacecraft|
                         r"orion|capsule|shuttle|module|laborator|experiment|payload|hangar|facility", re.I)
 
 
+# real accidents people died in: never used as scenery
+TRAGEDY = re.compile(r"oceangate|titan (submersible|sub\b)|challenger|sts-?51-?l|sts-?107|columbia (disaster|accident)|"
+                     r"disaster|crash|accident|victim|wreck|casualt|fatal", re.I)
+LAUNCH = re.compile(r"launch|lift-?off|blast-?off|\bsts-?\d|roll-?out|countdown", re.I)
+ABOUT_LAUNCH = re.compile(r"launch|lift-?off|rocket|shuttle|mission|booster", re.I)
+# words that fit nearly any space or nature video, so matching only these means nothing
+GENERIC = {"space", "deep", "view", "views", "from", "real", "footage", "video", "dark", "bright", "surface",
+           "time-lapse", "timelapse", "close", "up", "aerial", "nature", "the", "of", "in"}
+
+
+def _fits(title: str, text: str, query: str) -> bool:
+    """Is this video or photo really about the query, and fit to be shown?"""
+    if TRAGEDY.search(title + " " + text) or (LAUNCH.search(title) and not ABOUT_LAUNCH.search(query)):
+        return False
+    words = [w for w in query.lower().split() if len(w) > 2]
+    core = [w for w in words if w not in GENERIC] or words
+    t = (title + " " + text).lower()
+    hits = sum(bool(re.search(r"\b" + re.escape(w.rstrip("s")), t)) for w in core)
+    return hits >= (len(core) if len(core) <= 2 else len(core) - 1)
+
+
 def _score(title: str, query: str) -> int:
     words = [w for w in query.lower().split() if len(w) > 2]
     t = title.lower()
@@ -107,6 +128,7 @@ def _nasa_movies(query: str) -> list:
             continue
         # only clips that are pictures of space, not people talking about it
         if (BAD_WORDS.search(title) or FAKE.search(title) or _score(title, query) == 0
+                or TRAGEDY.search(title) or (LAUNCH.search(title) and not ABOUT_LAUNCH.search(query))
                 or not GOOD_NASA.search(title)):
             continue
         try:
@@ -144,7 +166,7 @@ def _commons_movies(query: str) -> list:
         title = page.get("title", "")
         desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
         licence = (meta.get("LicenseShortName") or {}).get("value", "")
-        if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or _score(title + " " + desc, query) == 0
+        if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or not _fits(title, desc, query)
                 or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
                 or not re.search(r"public domain|cc0|cc by", licence, re.I)):
             continue
@@ -195,7 +217,7 @@ def _nasa_photos(query: str) -> list:
         d = item["data"][0]
         title = d.get("title", "")
         words = title + " " + " ".join(d.get("keywords") or []) + " " + (d.get("description") or "")[:300]
-        if BAD_WORDS.search(title) or FAKE.search(words) or _score(title + " " + words, query) == 0:
+        if BAD_WORDS.search(title) or FAKE.search(words) or not _fits(title, words, query):
             continue
         if config.TOPIC == "earth" and NOT_NATURE.search(title + " " + (d.get("description") or "")[:300]):
             continue
