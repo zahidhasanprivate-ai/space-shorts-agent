@@ -2875,7 +2875,7 @@
     },
     "17": {
       "id": "17",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T09:06:18+00:00",
       "script": {
         "topic": "Titan: The moon with liquid methane seas and rain",
@@ -2901,18 +2901,262 @@
           "Huygens probe",
           "Titan surface",
           "Kraken Mare"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "এমন একটি জগতের কথা কল্পনা করুন, যেখানে আকাশ থেকে বৃষ্টির মতো পানি নয়, ঝরে পড়ে জ্বালানি গ্যাস!",
+            "text": "যেখানে ঝরে পড়ে তরল গ্যাস!",
+            "body": "exoplanet"
+          },
+          {
+            "type": "orbit",
+            "say": "হ্যাঁ, আপনি ঠিকই শুনেছেন। আমাদের সৌরজগতের শনি গ্রহের সবচেয়ে বড় চাঁদ টাইটানে ঠিক এই অবিশ্বাস্য ঘটনাই ঘটে।",
+            "heading": "শনির সবচেয়ে বড় চাঁদ",
+            "center": "saturn",
+            "orbiter": "moon",
+            "label": "টাইটানের কক্ষপথ"
+          },
+          {
+            "type": "footage",
+            "say": "টাইটান পুরো মহাবিশ্বের অন্যতম অদ্ভুত এবং রহস্যময় এক জায়গা।",
+            "query": "Titan moon",
+            "heading": "রহস্যময় চাঁদ টাইটান",
+            "label": "ক্যাসিনির তোলা ছবি",
+            "body": "moon"
+          },
+          {
+            "type": "compare",
+            "say": "আমাদের চাঁদের চেয়ে এটি প্রায় পঞ্চাশ শতাংশ বড়,",
+            "heading": "চাঁদের চেয়েও বিশাল",
+            "small": "moon",
+            "big": "exoplanet",
+            "ratio": 1.5,
+            "small_label": "আমাদের চাঁদ",
+            "big_label": "টাইটান",
+            "text": "৫০% বড় আকারের চাঁদ"
+          },
+          {
+            "type": "compare",
+            "say": "এমনকি বুধ গ্রহের চেয়েও এটি আকারে বিশাল।",
+            "heading": "গ্রহের চেয়েও বড় চাঁদ",
+            "small": "mercury",
+            "big": "exoplanet",
+            "ratio": 1.06,
+            "small_label": "বুধ গ্রহ",
+            "big_label": "টাইটান",
+            "text": "বুধের চেয়ে বড় টাইটান"
+          },
+          {
+            "type": "footage",
+            "say": "সৌরজগতের শত শত চাঁদের মধ্যে একমাত্র টাইটানেরই রয়েছে নিজস্ব একটি ঘন বায়ুমণ্ডল।",
+            "query": "Saturn atmosphere",
+            "heading": "টাইটানের ঘন বায়ুমণ্ডল",
+            "label": "ঘন গ্যাসের স্তর",
+            "body": "saturn"
+          },
+          {
+            "type": "diagram",
+            "say": "কিন্তু সেই বায়ুমণ্ডল পৃথিবীর মতো অক্সিজেনে ভরা নয়, বরং প্রায় পঁচানব্বই ভাগ নাইট্রোজেন এবং বাকিটা মিথেন গ্যাসে তৈরি।",
+            "heading": "টাইটানের বায়ুমণ্ডলের উপাদান",
+            "body": "exoplanet",
+            "labels": [
+              "৯৫% নাইট্রোজেন গ্যাস",
+              "মিথেন ও ইথেন"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "২০০৪ সালে নাসা এবং ইউরোপীয় মহাকাশ সংস্থার ‘ক্যাসিনি-হুইগেনস’ মহাকাশযান যখন সেখানে পৌঁছায়,",
+            "query": "Cassini spacecraft",
+            "heading": "ক্যাসিনি-হুইগেনস মিশন",
+            "label": "ঐতিহাসিক মহাকাশ অভিযান",
+            "body": "rocket"
+          },
+          {
+            "type": "footage",
+            "say": "তখন বিজ্ঞানীরা যা দেখেছিলেন তা সবাইকে তাক লাগিয়ে দিয়েছিল।",
+            "query": "Saturn rings",
+            "heading": "শনির বলয় পেরিয়ে",
+            "label": "ক্যাসিনির চোখে টাইটান",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "say": "টাইটানের কমলা রঙের ঘন মেঘ ভেদ করে হুইগেনস প্রোব যখন নিচে নামে,",
+            "query": "Titan atmosphere",
+            "heading": "মেঘ ভেদ করে অবতরণ",
+            "label": "হুইগেনস প্রোব",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "তখন সেখানে আবিষ্কৃত হয় বিশাল বিশাল নদী, নালা এবং গভীর সমুদ্র!",
+            "query": "Titan surface",
+            "heading": "নদী ও হ্রদের সন্ধান",
+            "label": "টাইটানের ভূখণ্ড",
+            "body": "exoplanet"
+          },
+          {
+            "type": "body",
+            "say": "কিন্তু সবচেয়ে অবাক করা বিষয় হলো, সেই সমুদ্রে কোনো সাধারণ পানি নেই।",
+            "body": "exoplanet",
+            "heading": "পানিশূন্য অদ্ভুত সমুদ্র",
+            "highlight": "পানি নেই"
+          },
+          {
+            "type": "number",
+            "say": "টাইটানের তাপমাত্রা হিমাঙ্কের নিচে প্রায় একশ উনআশি ডিগ্রি সেলসিয়াস।",
+            "heading": "টাইটানের চরম শীতল তাপমাত্রা",
+            "value": 179.0,
+            "unit": "ডিগ্রি সেলসিয়াস নিচে",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "এতটা চরম ঠান্ডায় সাধারণ পানি পাথরের মতো শক্ত বরফ হয়ে পাহাড়ের রূপ নেয়।",
+            "query": "Mars south pole",
+            "heading": "পাথরের মতো শক্ত বরফ",
+            "label": "বরফের জমাট পাহাড়",
+            "body": "mars"
+          },
+          {
+            "type": "steps",
+            "say": "আর সেখানে মিথেন গ্যাস তরল রূপ নিয়ে আমাদের পানির ভূমিকা পালন করে।",
+            "heading": "মিথেন গ্যাসের রূপান্তর",
+            "steps": [
+              {
+                "text": "চরম হিমাঙ্কের শীতল তাপমাত্রা",
+                "body": "universe"
+              },
+              {
+                "text": "মিথেন গ্যাস তরলে রূপ নেয়",
+                "body": "exoplanet"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "অর্থাৎ, পৃথিবীতে যেভাবে পানি বাষ্প হয়ে আকাশে মেঘ তৈরি করে এবং বৃষ্টি হয়ে ঝরে পড়ে,",
+            "query": "Earth from space",
+            "heading": "পৃথিবীর জলচক্র",
+            "label": "বাষ্প থেকে মেঘ",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "টাইটানে সেই পুরো চক্রটাই তৈরি হয়েছে তরল মিথেন আর ইথেন দিয়ে।",
+            "heading": "টাইটানের মিথেন চক্র",
+            "steps": [
+              {
+                "text": "বাষ্পীভূত তরল হাইড্রোকার্বন",
+                "body": "exoplanet"
+              },
+              {
+                "text": "মিথেনের মেঘ ও বৃষ্টি",
+                "body": "saturn"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে নিয়মিত মেঘ থেকে মিথেনের বৃষ্টি ঝরে, আর সেই তরল গড়িয়ে গিয়ে বিশাল হ্রদ এবং সমুদ্রে জমা হয়।",
+            "query": "Titan lakes",
+            "heading": "তরল মিথেনের হ্রদ",
+            "label": "রাডারে ধরা পড়া সমুদ্র",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "টাইটানের সবচেয়ে বড় সমুদ্রটির নাম ‘ক্র্যাকেন মারে’, যা আমাদের পৃথিবীর ক্যাস্পিয়ান সাগরের চেয়েও অনেক বড়!",
+            "query": "Caspian Sea",
+            "heading": "ক্র্যাকেন মারে সমুদ্র",
+            "label": "ক্যাস্পিয়ান সাগরের চেয়েও বিশাল",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "আরেকটি রোমাঞ্চকর তথ্য শুনলে আপনি অবাক হবেন। টাইটানের বায়ুমণ্ডলের চাপ পৃথিবীর চেয়ে দেড় গুণ বেশি, কিন্তু এর মাধ্যাকর্ষণ শক্তি চাঁদের মতোই দুর্বল।",
+            "heading": "বায়ুমণ্ডলীয় চাপ তুলনা",
+            "items": [
+              {
+                "label": "পৃথিবী",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "টাইটান",
+                "value": 1.5,
+                "display": "১.৫ গুণ"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এর ফলে আপনি যদি কোনোদিন টাইটানে যান এবং পিঠে ছোট দুটি পাখা বেঁধে নেন, তবে শুধু নিজের হাতের জোরেই সেখানে পাখির মতো বাতাসে ডানা মেলে উড়তে পারবেন!",
+            "query": "spacewalk",
+            "heading": "ডানা মেলে ওড়ার জগৎ",
+            "label": "হালকা মাধ্যাকর্ষণ ও ঘন বাতাস",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা মনে করেন, চরম বৈরী এই জগতেও প্রাণের বিকাশ ঘটা অসম্ভব নয়।",
+            "query": "Mars rover",
+            "heading": "ভিনগ্রহে প্রাণের সম্ভাবনা",
+            "label": "অদ্ভুত জীবনের সন্ধান",
+            "body": "mars"
+          },
+          {
+            "type": "diagram",
+            "say": "শুধু তা-ই নয়, গবেষকদের ধারণা টাইটানের কঠিন বরফের স্তরের নিচে লুকিয়ে রয়েছে আসল তরল পানির এক সুবিশাল মহাসাগর।",
+            "heading": "বরফের নিচে পানির সমুদ্র",
+            "body": "moon",
+            "labels": [
+              "বাইরের বরফের কঠিন স্তর",
+              "ভেতরে তরল পানির মহাসাগর"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এই রহস্যের সমাধান খুঁজতে নাসা টাইটানে ‘ড্রাগনফ্লাই’ নামের একটি পারমাণবিক ড্রোন পাঠাতে যাচ্ছে।",
+            "query": "rocket launch",
+            "heading": "নাসার ড্রাগনফ্লাই মিশন",
+            "label": "পারমাণবিক ড্রোন অভিযাত্রা",
+            "body": "rocket"
+          },
+          {
+            "type": "outro",
+            "say": "টাইটানের এই তরল মিথেনের অদ্ভুত সমুদ্রে কি কোনো অজানা এলিয়েন প্রাণের অস্তিত্ব লুকিয়ে আছে বলে আপনার মনে হয়?",
+            "text": "টাইটানে কি এলিয়েন প্রাণ আছে?",
+            "sub": "আপনার মতামত কমেন্টে জানান",
+            "body": "saturn"
+          }
+        ],
+        "thumbnail": {
+          "text": "যেখানে গ্যাসের বৃষ্টি হয়!",
+          "badge": "টাইটানের রহস্য",
+          "body": "saturn"
+        },
+        "credits": [
+          "Kevin M. Gill (CC BY 2.0), Voyage of the Moons (44583965185).webm"
         ]
       },
       "script_msg_id": 513,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 517,
+      "video_file_id": "BAACAgUAAxkDAAICBWshDx1QAfPKPzSn-rItUhkLRBuHAAIpJwACAj8IVROL7orqLAlYPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-15T09:06:20+00:00"
-      }
+        "requested": "2026-12-15T09:06:20+00:00",
+        "file_id": "CQACAgUAAxkDAAICA2shCjKuWhIF_88YBFh1NN8kb7TSAAIlJwACAj8IVaVZLDctxDSHPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICA2shCjKuWhIF_88YBFh1NN8kb7TSAAIlJwACAj8IVaVZLDctxDSHPQQ",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICBmshDx_bqCZ6njzYIxDmbmdh4hTMAAIqJwACAj8IVRDeqFPEwhDVPQQ"
     }
   }
 }
