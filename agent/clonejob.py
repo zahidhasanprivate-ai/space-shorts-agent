@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import align, clonetest as ct, config, state as st, telegram as tg
+from . import align, clonetest as ct, config, reading, state as st, telegram as tg
 from .video import duration, run
 
 PIECE = float(os.environ.get("CLONE_PIECE_SECONDS", "8"))
@@ -30,11 +30,13 @@ def _model(state: dict) -> str:
     want = os.environ.get("CLONE_MODEL", "").strip()
     if want:
         return want
-    # your choice (the ক / খ buttons) is kept with Orbit Tales and counts for every channel
+    if config.LANG == "en":  # the English channels have their own taught voice
+        return (state.get("settings") or {}).get("voice_model") or "ft"
+    # your choice (the ক / খ buttons) is kept with Orbit Tales and counts for both Bangla channels
     for s in (state, st.load(config.OWNER_STATE_FILE)):
         if (s.get("settings") or {}).get("voice_model"):
             return s["settings"]["voice_model"]
-    return "ft" if config.LANG == "en" else "base"
+    return "base"
 MAX_SOURCE = 170.0  # seconds of reading that still fit a Short with the end card
 
 
@@ -81,13 +83,20 @@ def _state_with(job_id: str) -> dict:
 def prepare(outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     state = st.load()
-    # your voice sample comes from Orbit Tales, whichever channel this narration is for
-    job = ct._source_job(st.load(config.OWNER_STATE_FILE))
     work = config.WORK_DIR / "clonejob"
     work.mkdir(parents=True, exist_ok=True)
-    part0 = tg.download_file(job["voice_parts"][0], work / "part0.ogg", token=config.OWNER_BOT_TOKEN)
+    # the sample of your voice: an English reading for the English channels once there is one,
+    # otherwise an Orbit Tales recording, whichever channel this narration is for
+    english = reading.recordings() if config.LANG == "en" else []
+    if english:
+        said, fid = english[0]
+        token = reading.BOT_TOKEN
+    else:
+        job = ct._source_job(st.load(config.OWNER_STATE_FILE))
+        said, fid, token = job["parts"][0]["text"], job["voice_parts"][0], config.OWNER_BOT_TOKEN
+    part0 = tg.download_file(fid, work / "part0.ogg", token=token)
     clean = ct._clean(part0, work / "part0.wav")
-    ref, _ = ct.reference(clean, job["parts"][0]["text"], work, longest=25)
+    ref, _ = ct.reference(clean, said, work, longest=25)
     ref = ct.ai_enhance(ref, work / "ref_studio.wav") or ref
     shutil.copy(ref, outdir / "ref.wav")
 
@@ -192,7 +201,10 @@ def finish(indir: Path, piecedir: Path) -> None:
     final = ct.studio(final, work / "final.wav")
     if meta.get("job"):
         return _deliver(meta, final, work)
-    if meta.get("model") == "ft":
+    if config.LANG == "en":
+        ct._send(final, "আপনার ইংরেজি ভয়েস", "👆 আপনার গলায় ইংরেজি ভয়েসের নমুনা। এখন থেকে দুই ইংরেজি চ্যানেলের "
+                                             "ভিডিওতে এই ভয়েস যাবে। কেমন লাগলো জানাবেন।")
+    elif meta.get("model") == "ft":
         ct._send(final, "খ: নতুন (আপনার গলায় শেখানো)",
                  "👆 খ: নতুন পদ্ধতি: আপনার সব রেকর্ডিং থেকে আপনার গলা শিখে বানানো।")
         tg.send_message("🎧 ক আর খ শুনে বলুন, কোনটা আপনার গলার মতো বেশি লাগছে? এখন থেকে সেটাই ব্যবহার হবে।",

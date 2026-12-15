@@ -6,7 +6,7 @@ import traceback
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import animate, config, nasa, state as st, telegram as tg, video, writer
+from . import animate, config, nasa, reading, state as st, telegram as tg, video, writer
 
 HELP = (
     f"🚀 {config.CHANNELS[config.CHANNEL]['name']}: Shorts এজেন্ট\n\n"
@@ -62,6 +62,7 @@ def run(state: dict) -> None:
                 traceback.print_exc()
                 tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
             st.save(state)  # save after every update so nothing is handled twice
+        reading.report(state)
         check_clones(state)
         st.save(state)
     finally:
@@ -165,12 +166,17 @@ def on_message(state: dict, msg: dict) -> None:
     if not _is_mine(msg.get("chat", {})):
         return  # ignore strangers
     voice = msg.get("voice") or msg.get("audio")
+    document = msg.get("document") or {}
+    if (voice or (document.get("mime_type") or "").startswith("audio/")) and reading.take(state, msg):
+        return
     if voice:
         on_voice(state, msg, voice)
         return
     text = (msg.get("text") or "").strip().lower()
     if text.startswith("/new"):
         send_new_script(state)
+    elif text.startswith("/voice"):
+        reading.start(state)
     elif text.startswith("/status"):
         tg.send_message(status_text(state))
     elif text.startswith(("/start", "/help")):
@@ -591,6 +597,11 @@ def on_button(state: dict, cb: dict) -> None:
         return
     action, _, rest = (cb.get("data") or "").partition(":")
     job_id, _, arg = rest.partition(":")
+    if action == "vtrain":  # teach the English voice from the readings so far
+        tg.remove_buttons(msg.get("message_id"))
+        tg.answer_callback(cb["id"], "ঠিক আছে")
+        reading.train(state)
+        return
     if action == "vmodel":  # which voice changer to use from now on
         tg.remove_buttons(msg.get("message_id"))
         tg.answer_callback(cb["id"], "ঠিক আছে")

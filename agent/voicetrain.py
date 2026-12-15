@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import align, clonetest as ct, state as st, telegram as tg
+from . import align, clonetest as ct, config, reading, state as st, telegram as tg
 from .video import duration, run
 
 CONFIG = "configs/presets/config_dit_mel_seed_uvit_whisper_base_f0_44k.yml"
@@ -37,20 +37,40 @@ def _recordings(state: dict) -> list:
     return out
 
 
+def _sources() -> list:
+    """[(what, file id, the bot that has it, make it studio-clean first?)], the most useful first.
+
+    English voice: your English readings, made studio-clean so the clean sound itself is learned,
+    then Bangla ones to show more of your voice. Bangla voice: the Bangla recordings."""
+    bangla = [(f"#{job_id}", fid, config.OWNER_BOT_TOKEN, False)
+              for job_id, fid in _recordings(st.load(config.OWNER_STATE_FILE))]
+    if config.LANG != "en":
+        return bangla
+    english = [(f"reading {i + 1}", fid, reading.BOT_TOKEN, True) for i, (_, fid) in enumerate(reading.recordings())]
+    if len(english) < reading.ENOUGH:
+        raise SystemExit(f"only {len(english)} English readings so far; at least {reading.ENOUGH} are needed")
+    return english + bangla
+
+
 def data(outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     raw = outdir.parent / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     total, n = 0.0, 0
-    for k, (job_id, fid) in enumerate(_recordings(st.load())):
-        if total >= MAX_DATA:
+    main = 0.0  # seconds in this voice's own language
+    for k, (what, fid, token, studio) in enumerate(_sources()):
+        # Bangla only fills up: never more than the English it goes with
+        if total >= MAX_DATA or (config.LANG == "en" and not studio and total >= main * 2):
             break
         try:
-            got = tg.download_file(fid, raw / f"r{k:03d}.ogg")
+            got = tg.download_file(fid, raw / f"r{k:03d}.ogg", token=token)
         except Exception as e:  # an old file Telegram no longer has
-            print(f"  skipped a recording of #{job_id}: {e}", flush=True)
+            print(f"  skipped {what}: {e}", flush=True)
             continue
         wav = ct._clean(got, raw / f"r{k:03d}.wav")
+        if studio:
+            wav = ct.ai_enhance(wav, raw / f"s{k:03d}.wav") or wav
+        before = total
         speech = align.speech_parts(wav)
         # clips of about 6-14 s that start and end in a pause
         start = None
@@ -67,6 +87,10 @@ def data(outdir: Path) -> None:
                     total += e0 - s0
                     n += 1
                 start = None
+        if studio:
+            main += total - before
+    if config.LANG == "en":
+        print(f"  {main / 60:.1f} minutes of it English", flush=True)
     print(f"  {n} clips, {total / 60:.1f} minutes of your voice", flush=True)
     if n < 5:
         raise SystemExit("not enough of your recordings to learn from")

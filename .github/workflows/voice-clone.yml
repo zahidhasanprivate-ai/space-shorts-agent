@@ -132,7 +132,10 @@ jobs:
         with:
           path: work/voice-model
           key: voice-model-none
-          restore-keys: voice-model-
+          # the English channels use the voice taught from the English readings once it exists
+          restore-keys: |
+            ${{ endsWith(inputs.channel, '_en') && 'voice-en-model-' || 'voice-model-' }}
+            voice-model-
       - name: Open the model
         run: |
           if [ -f work/voice-model/ft_model.enc ]; then

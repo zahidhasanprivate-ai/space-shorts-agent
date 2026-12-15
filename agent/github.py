@@ -38,6 +38,16 @@ def dispatch(job_id: str, voice: str) -> None:
         raise RuntimeError(f"could not start the voice workflow ({resp.status_code}): {resp.text[:200]}")
 
 
+def start_training() -> None:
+    """Teach the voice changer this channel's language from your recordings (voice-train.yml)."""
+    resp = requests.post(
+        f"{API}/repos/{_repo()}/actions/workflows/voice-train.yml/dispatches", headers=_headers(),
+        json={"ref": os.environ.get("GITHUB_REF_NAME", "main"), "inputs": {"channel": config.CHANNEL}}, timeout=30,
+    )
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"could not start the training workflow ({resp.status_code}): {resp.text[:200]}")
+
+
 def _time(s: str) -> float:
     return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
 

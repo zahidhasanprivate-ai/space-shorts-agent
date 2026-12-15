@@ -433,6 +433,13 @@ def main() -> None:
         print(f"  YouTube permission is right for {config.CHANNEL}; uploads are {config.YT_PRIVACY}")
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
+    elif cmd == "voice-read":
+        _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+        from . import reading
+
+        state = st.load()
+        reading.start(state)
+        st.save(state)
     elif cmd == "clone-job":
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
         state = st.load()

@@ -1,5 +1,5 @@
 name: Voice train (teach the voice changer your voice)
-run-name: "Voice train"
+run-name: "Voice train ${{ inputs.channel || 'orbit_bn' }}"
 
 # Seed-VC copies a voice from one short sample, so it only sounds roughly like you. This teaches it
 # your voice from every recording you have sent (on the CPU: it takes a few hours), keeps the result
@@ -13,22 +13,29 @@ on:
         description: "Minutes of training at most"
         required: false
         default: "200"
+      channel:
+        description: "orbit_bn: the Bangla voice; orbit_en: the English voice, from the English readings"
+        required: false
+        default: "orbit_bn"
 
 permissions:
   contents: read
   actions: write # to keep the model in the Actions cache and start the comparison runs
 
 concurrency:
-  group: voice-train
+  group: voice-train-${{ inputs.channel || 'orbit_bn' }}
   cancel-in-progress: false
 
 env:
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_BOT_TOKEN_ORBIT_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_ORBIT_EN }}
+  CHANNEL: ${{ inputs.channel || 'orbit_bn' }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GH_TOKEN: ${{ github.token }}
   PYTHONUNBUFFERED: "1"
   SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
+  ENHANCER_COMMIT: 8e978149bfe8abab3eb77d965d579a111afdb0ff
   TRAIN_MINUTES: ${{ inputs.minutes }}
 
 jobs:
@@ -42,6 +49,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: The old way first, for comparison (runs alongside)
+        if: env.CHANNEL == 'orbit_bn'
         run: gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f model=base
       - name: Install
         run: |
@@ -57,6 +65,16 @@ jobs:
           pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
             transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
             accelerate scipy "numpy<2" tqdm
+      - name: Install the studio cleaner (for the English readings)
+        if: env.CHANNEL != 'orbit_bn'
+        run: |
+          python -m venv /tmp/re
+          /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+            "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
+          /tmp/re/bin/pip install -q --no-deps \
+            "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"
       - name: Model folder
         run: mkdir -p work/voice-model
       - name: Your recordings
@@ -73,6 +91,13 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: work/voice-model
-          key: voice-model-${{ github.run_id }}
+          key: ${{ env.CHANNEL == 'orbit_bn' && 'voice-model-' || 'voice-en-model-' }}${{ github.run_id }}
+      - name: A sample of the English voice
+        if: env.CHANNEL != 'orbit_bn'
+        run: >-
+          gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          -f model=ft -f channel="$CHANNEL" -f voice=Charon
+          -f text="Somewhere out there, a world is drifting through the dark without a sun. No sunrise. No seasons. Just endless night. And yet, beneath miles of ice, its oceans may still be warm. Could something be alive down there, right now, waiting to be found?"
       - name: The new way, for comparison
+        if: env.CHANNEL == 'orbit_bn'
         run: gh workflow run voice-clone.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f model=ft
