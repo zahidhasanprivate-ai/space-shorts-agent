@@ -22,6 +22,7 @@ from pathlib import Path
 
 import requests
 
+from . import config
 from .video import run
 
 SVS = "https://svs.gsfc.nasa.gov/api"
@@ -51,6 +52,10 @@ MAX_PIECE = 9.5  # never more than this many seconds in a row from one source vi
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
+PEXELS = "https://api.pexels.com/videos/search"
+# Earth channels: NASA photos of people and spacecraft don't belong in a nature story
+NOT_NATURE = re.compile(r"astronaut|crew|conduct|research|splashdown|spacecraft|launch|rocket|\bKSC\b|apollo|"
+                        r"orion|capsule|shuttle|module|laborator|experiment|payload|hangar|facility", re.I)
 
 
 def _score(title: str, query: str) -> int:
@@ -155,6 +160,32 @@ def _commons_movies(query: str) -> list:
     return out
 
 
+def _pexels_movies(query: str) -> list:
+    """Real nature footage from Pexels (free licence, no credit needed); only with PEXELS_API_KEY."""
+    key = config.env("PEXELS_API_KEY")
+    if not key:
+        return []
+    out = []
+    for orientation in ("portrait", "landscape"):
+        resp = requests.get(PEXELS, headers={"Authorization": key}, timeout=TIMEOUT,
+                            params={"query": query, "orientation": orientation, "per_page": 8, "size": "medium"})
+        resp.raise_for_status()
+        for v in resp.json().get("videos", []):
+            if not 4 <= (v.get("duration") or 0) <= 120:
+                continue
+            files = [f for f in v.get("video_files") or [] if f.get("file_type") == "video/mp4"
+                     and 700 <= min(f.get("width") or 0, f.get("height") or 0) <= 1440]
+            if not files:
+                continue
+            best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
+            url = best["link"]
+            CREDITS[url] = f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)"
+            out.append(url)
+        if len(out) >= 5:
+            break
+    return out[:6]
+
+
 def _nasa_photos(query: str) -> list:
     """Real photographs (no illustrations) matching the query: [(nasa_id, title)]."""
     resp = requests.get(NASA, params={"q": query, "media_type": "image", "page_size": 60}, timeout=TIMEOUT)
@@ -165,6 +196,8 @@ def _nasa_photos(query: str) -> list:
         title = d.get("title", "")
         words = title + " " + " ".join(d.get("keywords") or []) + " " + (d.get("description") or "")[:300]
         if BAD_WORDS.search(title) or FAKE.search(words) or _score(title + " " + words, query) == 0:
+            continue
+        if config.TOPIC == "earth" and NOT_NATURE.search(title + " " + (d.get("description") or "")[:300]):
             continue
         out.append((d["nasa_id"], title))
     # titles that name the query first
@@ -329,10 +362,12 @@ def frames(clip_path: Path, out_dir: Path) -> list:
 
 
 def _videos(query: str) -> list:
-    """Candidate real videos for the query, NASA first, then Wikimedia Commons."""
+    """Candidate real videos for the query: NASA, then Wikimedia Commons (Earth channels: Pexels
+    first, the biggest library of real nature footage)."""
     urls = []
+    sources = (_pexels_movies, _commons_movies, _nasa_movies) if config.TOPIC == "earth" else (_nasa_movies, _commons_movies)
     for q in _queries(query)[:1]:  # the full query only: a video must be about it
-        for search in (_nasa_movies, _commons_movies):
+        for search in sources:
             try:
                 urls += [u for u in search(q) if u not in urls]
             except (requests.RequestException, ValueError, KeyError) as e:

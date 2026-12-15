@@ -671,7 +671,8 @@ def _description(script: dict) -> str:
     if config.STYLE == "slideshow":
         lines += ["ছবি: NASA (images.nasa.gov)" if config.LANG == "bn" else "Images: NASA (images.nasa.gov)", ""]
     elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
-        lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": NASA (images.nasa.gov), Wikimedia Commons"]
+        where = "NASA (images.nasa.gov), Wikimedia Commons" + (", Pexels" if config.TOPIC == "earth" else "")
+        lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": " + where]
         lines += [f"• {c}" for c in script.get("credits") or []]
         lines.append("")
     lines.append("#Shorts " + tags)
