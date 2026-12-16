@@ -840,6 +840,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if cinema:  # no real picture fits: a 3D shot of what the story is about
         empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
         for s in empty:
+            for key in ("label", "mark"):  # they named what the missing picture showed
+                s.pop(key, None)
             if config.TOPIC != "earth" or not clips:
                 s.update(cinematic([dict(s, type="body", query=None)])[0])
         if empty:

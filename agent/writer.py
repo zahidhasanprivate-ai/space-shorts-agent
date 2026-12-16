@@ -347,7 +347,7 @@ def _tidy_shot(s: dict) -> None:
         s.pop("mark", None)
     if s.get("value") is not None:
         s["value"] = str(s["value"]).strip()[:22]
-        if not re.search(r"[0-9০-৯]", s["value"]):
+        if not re.search(r"[0-9০-৯]", s["value"]) or "^" in s["value"]:
             s.pop("value")
     if s.get("label"):
         s["label"] = str(s["label"]).strip()[:34]

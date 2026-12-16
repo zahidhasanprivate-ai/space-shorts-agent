@@ -284,19 +284,19 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   // They return the point(s) that labels and arrows belong to: {at, r, at2}.
   const go = (p, d, fast = .5) => fast * out3(p / Math.min(1.5, d * .5)) + (1 - fast) * cl(p / d);  // quick start, then a steady drift
   function arc(v, k, r0, r1, span = .9, at = [0, 0, 0], el = null) {
-    const side = v % 2 ? 1 : -1, az = side * (.75 - span * k) + (v % 3) * .25, e0 = el ? el[0] : [.12, .32, -.1, .22][v % 4], e1 = el ? el[1] : [.2, .08, .16, .36][v % 4];
+    const side = v % 2 ? 1 : -1, az = side * (.75 - span * k) - (v % 3) * .2 - .15, e0 = el ? el[0] : [.12, .32, -.1, .22][v % 4], e1 = el ? el[1] : [.2, .08, .16, .36][v % 4];
     look(add(at, polar(mix(r0, r1, k), az, mix(e0, e1, k))), at, 55, side * .06 * (1 - k));
   }
-  const SUN = [-30, 14, 26];
+  const SUN = [-30, 14, 26], DAY = Math.atan2(-30, 26);  // DAY: the side of a planet that is lit
   const PLAN = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"], PR = [1.5, 2.1, 2.8, 3.6, 5.2, 6.9, 8.4, 9.8], PS = [.09, .14, .15, .12, .38, .32, .24, .23];
   const SHOTS = {
     planet(s, p, d, t, v) {
       const b = s.body, k = go(p, d), star = isStar(b), near = v % 4 === 1 ? [3.2, 5.6] : v % 4 === 3 ? [6.6, 3.6] : [7.5, 4.9], z = BODY[b] && BODY[b].ring ? 1.75 : star ? 1.35 : 1;
       const cam = (s.cam || 0) % 4, side = v % 2 ? 1 : -1;
       if (cam === 1) {  // low over the surface, the horizon tilted
-        const a = side * (.2 + .5 * k) + v, e = polar(star ? 1.9 : mix(1.75, 1.5, k), a, .34), f = polar(1, a + side * .95, .12); look(e, mix3(f, [0, 0, 0], .12), 62, side * .2);
+        const a = DAY + side * (.15 + .3 * k), e = polar(star ? 1.9 : mix(1.75, 1.5, k), a, .34), f = polar(1, a + side * .95, .12); look(e, mix3(f, [0, 0, 0], .12), 62, side * .2);
       } else if (cam === 2) {  // far off, then rushing in
-        const q = inOut(p / Math.min(2.2, d * .6)); look(polar(mix(26, 5.2, q) * z - .05 * p, side * (1.5 - .9 * q), mix(.6, .1, q)), [0, 0, 0], 55, side * .3 * (1 - q));
+        const q = inOut(p / Math.min(2.2, d * .6)); look(polar(mix(26, 5.2, q) * z - .05 * p, DAY + side * (1.5 - .9 * q), mix(.6, .1, q)), [0, 0, 0], 55, side * .3 * (1 - q));
       } else arc(v, k, near[0] * z, near[1] * z);
       space(star ? .7 : 1); body(b, [0, 0, 0], b === "comet" ? .42 : 1, t, SUN, b === "comet" ? { amb: .2 } : {}); if (b === "comet") sprite([0, 0, 0], 1.5, [.5, .8, 1], .7, 2);
       if (b === "neutron_star") { const a = t * 2.2, ax = norm([Math.sin(a) * .5, 1, Math.cos(a) * .5]); for (const w of [70, 22]) { line([[0, 0, 0], mul(ax, 9)], w, q => [.5, .75, 1, .5 * (1 - q)]); line([[0, 0, 0], mul(ax, -9)], w, q => [.5, .75, 1, .5 * (1 - q)]); } lines(); }

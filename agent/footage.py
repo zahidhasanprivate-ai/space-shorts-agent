@@ -573,7 +573,8 @@ For every scene give the files that really show its subject, the best first, at 
 would be SEEN: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
 as well as a photo. You may use files found for another scene. Never choose: documents, letters, book pages,
 maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, or
-a file that only shares a word with the scene. An empty list is better than a wrong picture.
+a file that only shares a word with the scene. Where a scene has a label, the file must show exactly
+the thing the label names. An empty list is better than a wrong picture.
 
 Also give "any": up to 15 further good-looking files that would suit this story anywhere (its place, its
 animals, its subject), for scenes that end up without a picture.
@@ -592,7 +593,10 @@ story or the words, or if it shows: a document or text, a statue, nudity, a buil
 street or a person unrelated to the story, black bars, or next to nothing (too dark, too blurred). Don't reject
 a picture only because it shows a similar place or a related animal.
 
-Return ONLY JSON: {{"reject": [numbers]}}"""
+For each rejected picture give the reason: "text" (document or text), "statue", "nudity", "person",
+"building", "bars", "dark" or "unrelated".
+
+Return ONLY JSON: {{"reject": [{{"picture": 3, "reason": "statue"}}]}}"""
 
 
 def _candidates(s: dict) -> list:
@@ -636,7 +640,8 @@ def _choose(scenes: list, pools: dict, title: str) -> dict:
     return _ask_gemini(CHOOSE_PROMPT.format(
         title=title,
         scenes="\n".join(f'{i}. looking for "{scenes[i]["query"]}" (found: {", ".join(ids[f] for f in pools[i]) or "nothing"}), '
-                         f'narrator: "{scenes[i].get("say", "")}"' for i in pools),
+                         + (f'label "{scenes[i]["label"]}", ' if scenes[i].get("label") else "")
+                         + f'narrator: "{scenes[i].get("say", "")}"' for i in pools),
         files="\n".join(f"{name}: {about(ref)}" for name, (_, ref) in names.items())), check, "choice of footage", light=True)
 
 
@@ -663,9 +668,12 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
     sheet.save(data, "JPEG", quality=85)
     (workdir / "chosen.jpg").write_bytes(data.getvalue())
     lines = "\n".join(f'{n + 1}: "{scenes[p["scene"]].get("say", "")}"' for n, p in enumerate(pieces))
-    return _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines),
-                       lambda d: {int(x) - 1 for x in d["reject"]}, "check of the pictures",
-                       images=[data.getvalue()], light=True)
+    bad = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines),
+                      lambda d: {int(x["picture"]) - 1: str(x.get("reason", "")) for x in d["reject"]},
+                      "check of the pictures", images=[data.getvalue()], light=True)
+    if len(bad) > max(1, len(pieces) // 3):  # too strict to be true: only the plain cases count
+        bad = {n: why for n, why in bad.items() if why in ("text", "statue", "nudity", "bars")}
+    return set(bad)
 
 
 def _fetch_photo(ref: str, dest: Path) -> Path | None:
@@ -733,7 +741,9 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             random.Random(shuffle * 31 + i).shuffle(pool)
     print(f"  {sum(map(len, pools.values()))} files found for {len(wanted)} scenes "
           f"({late} without any) in {time.time() - started:.0f} s", flush=True)
+    asked = time.time()
     plan = _choose(scenes, pools, title)
+    started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
     pieces, count = {i: [] for i in wanted}, 0
     for turn in range(3):
@@ -745,6 +755,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                 left = seconds - sum(len(p["frames"]) for p in pieces[i]) / 30
                 if left <= 0.4:
                     break
+                general = not queue
                 kind, ref = (queue or spare).pop(0)
                 if ref in used:
                     continue
@@ -759,11 +770,15 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                 if got:
                     piece = {"scene": i, "ref": ref, "frames": got}
                     pieces[i].append(piece)
+                    if general:  # not the thing the label names
+                        scenes[i].pop("label", None)
                     new.append(piece)
         if not new:
             break
+        asked = time.time()
         try:
             bad = _reject(new, scenes, title, workdir)
+            started += time.time() - asked
         except Exception as e:  # chosen by description only: still far better than by title
             print(f"  the pictures could not be checked: {str(e)[:200]}", flush=True)
             break
