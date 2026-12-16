@@ -429,21 +429,278 @@
           "flamingo nesting colony"
         ],
         "mood": "mystery",
-        "setting": "desert",
-        "music": "Vanishing",
+        "setting": "fire",
+        "music": "Ossuary 7 - Resolve",
         "credits": [
-          "Matthew Dillon  from Hollywood, CA, USA (CC BY 2.0), Mono Lake - Flickr - RuggyBearLA",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Dawn near Lake Natron (1) (28553066816)",
-          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (7) (28558101556)",
-          "Shiv's fotografia (CC BY 4.0), Lesser flamingos courtship display dance.webm",
+          "G. Edward Johnson (CC BY 3.0), Mudpot west thumb 20190717 135010 VID.webm",
+          "Park Ranger (CC BY 2.0), Desert cottontail rabbit in Petrified Forest ",
+          "yrjö jyske  from Finland (CC BY 4.0), Pastel colored sunsetnight - Flickr - irio.jy",
+          "Charles Knowles  from Meridian Idaho, US (CC BY 2.0), Chuck Knowles - Dramatic sunrise over Little ",
+          "G. Edward Johnson (CC BY 4.0), Ledge Geyser 2019-07-15 15-02-58.webm",
+          "Khoshhat (CC BY-SA 4.0), Edmonton International Airport covered smoke.ogv",
+          "G. Edward Johnson (CC BY 4.0), Blesi Boiling hot spring Iceland 2026-02-06 0",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Flamingos at Lake Natron (9) (28551601446)",
-          "Parth Kansara (CC BY 4.0), Phoeniconaias minor and Phoenicopterus roseus",
+          "RuggyBearLA (CC BY 2.0), Mono Lake - 48824631867",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (4)",
+          "tarotastic on Flickr (CC BY 2.0), Volcanic Ash Dunes",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Flamingos at Lake Natron (4) (28300502420)",
+          "Дени Ингилизовски (CC BY-SA 4.0), 04. Антоцијани од храната како показатели на pH.ogg",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Remains of a kill (7513461062)",
+          "Frank Vassen  from Brussels, Belgium (CC BY 2.0), Greater Flamingos (Phoenicopterus ruber), Lak",
+          "Henk Monster (CC BY 3.0), Flamingos in springtime at the lake in South ",
+          "Shiv's fotografia (CC BY 4.0), Lesser flamingos courtship display dance.webm",
+          "gailhampshire (CC BY 2.0), Red Algae bloom on pond (51942054908)",
+          "Dimitry B.  from London (CC BY 2.0), James's flamingo, Laguna Colorada, Bolivia (1",
+          "Maoileann (CC BY-SA 4.0), Little Egret-1000519, Dingle Peninsula, Co. Kerry, Ireland.webm",
+          "joey zanotti  from Rancho Palos Verdes,  (CC BY 2.0), Birds Flying Above The Fiery Sunset, In Explo",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Another of those mysterious caves (3591029074",
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি শান্ত হ্রদ,",
+            "query": "Lake Natron",
+            "other": "alkali lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যার পানিতে পা দিলেই ত্বক ঝলসে পুড়ে যেতে পারে,",
+            "query": "boiling water",
+            "other": "hot spring",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর মৃত পাখিগুলো পাথরের মূর্তির মতো জমে থাকে।",
+            "query": "calcified bird Lake Natron",
+            "other": "petrified animal",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "তানজানিয়ার নাট্রোন হ্রদ যেন পৃথিবীর বুকেই অন্য কোনো বিষাক্ত গ্রহের টুকরো।",
+            "lat": -2.33,
+            "lon": 36.0,
+            "label": "Lake Natron",
+            "shot": "globe"
+          },
+          {
+            "type": "shot",
+            "say": "কিন্তু কোনো সরাসরি আগ্নেয়গিরির লাভা ছাড়াই এই সাধারণ হ্রদটি কীভাবে এমন এক রাসায়নিক ফাঁদে পরিণত হলো?",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "say": "হ্রদটি সাধারণ কোনো জলাশয়ের মতো নয়।",
+            "query": "red lake aerial",
+            "other": "saline lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দূর থেকে দেখলে মনে হবে এটি রক্তলাল রঙের এক বিশাল খেলার মাঠের মতো বিছানো রয়েছে।",
+            "query": "red colored lake",
+            "other": "pink lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কাছে গেলে বাতাসে ভেসে আসবে ঝাঁঝালো এক গন্ধ,",
+            "query": "steam rising water",
+            "other": "hot vapor",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা আপনার নাক ও চোখের পাতা তীব্রভাবে জ্বালিয়ে দেবে।",
+            "query": "toxic gas fumes",
+            "other": "smoke haze",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এর পানির তাপমাত্রা প্রায় ৬০ ডিগ্রি সেলসিয়াসে পৌঁছে যায়,",
+            "query": "hot boiling water",
+            "other": "thermometer hot",
+            "value": "৬০°",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা এক কাপ ফুটন্ত গরম চায়ের তাপমাত্রার সমান।",
+            "query": "hot tea cup steam",
+            "other": "boiling tea",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এর আসল বিপদ পানিতে থাকা ভয়ানক ক্ষারে।",
+            "query": "alkaline water crust",
+            "other": "salt mineral",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এই হ্রদের পাশেই রয়েছে ওল দোইনিও লেঙ্গাই নামের এক বিরল আগ্নেয়গিরি।",
+            "query": "Ol Doinyo Lengai volcano",
+            "other": "volcano mountain",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেই পাহাড় থেকে বের হওয়া বিশেষ সোডিয়াম কার্বনেটযুক্ত ছাই বছরের পর বছর ধরে বৃষ্টির পানিতে ধুয়ে হ্রদে এসে জমা হয়।",
+            "query": "volcanic ash dust",
+            "other": "grey ash",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই হ্রদ থেকে পানি বের হওয়ার কোনো নদী বা পথ নেই।",
+            "query": "isolated lake desert",
+            "other": "closed basin",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "তাই আফ্রিকার তীব্র রোদে কেবল বিশুদ্ধ পানি বাষ্প হয়ে উড়ে যায়,",
+            "shot": "desert"
+          },
+          {
+            "type": "footage",
+            "say": "আর হ্রদে পড়ে থাকে ঘন সোডা ও লবণের বিষাক্ত স্তর।",
+            "query": "salt crust lake bed",
+            "other": "mineral crust",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হ্রদের পানির পিএইচ মাত্রা সাড়ে দশের ওপরে,",
+            "query": "chemical test liquid",
+            "other": "ph indicator",
+            "value": "১০.৫+",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা আপনার ঘর পরিষ্কার করার কড়া ব্লিচিং রাসায়নিকের সমান তীব্র।",
+            "query": "bleach cleaner liquid",
+            "other": "chemical solution",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই কোনো সাধারণ প্রাণী ভুল করে এই পানিতে পড়ে মারা গেলে,",
+            "query": "dead animal remains",
+            "other": "skeleton bones",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "লবণের আস্তরণে তার শরীর মমির মতো শক্ত পাথর হয়ে শুকিয়ে যায়।",
+            "query": "petrified bird statue",
+            "other": "salt mummy",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এখানেই বিজ্ঞানীদের চমকে দেওয়া এক অবিশ্বাস্য মোড় আসে।",
+            "query": "flamingos flock lake",
+            "other": "birds flying",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যে পানি প্রায় প্রতিটি জীবের জন্য নিশ্চিত মৃত্যু,",
+            "query": "dead bones desert",
+            "other": "grim landscape",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক সেই বিষাক্ত পানিই বিশ লাখেরও বেশি ফ্লেমিংগো পাখির বেঁচে থাকার সবচেয়ে বড় ভরসা!",
+            "query": "flamingos colony flock",
+            "other": "pink flamingos",
+            "value": "২০ লাখ",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এই ভয়াবহ ক্ষারীয় পানিতে কোটি কোটি বিশেষ লাল শৈবাল জন্মায়,",
+            "query": "red algae water",
+            "other": "microscopic algae",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা এই পাখিদের প্রিয় খাবার।",
+            "query": "flamingo eating feeding",
+            "other": "birds eating",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাছাড়া ফ্লেমিংগো পাখির পায়ের ত্বক অত্যন্ত শক্ত ও চামড়ার মতো পুরু আঁশে ঢাকা,",
+            "query": "flamingo legs close up",
+            "other": "bird feet",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই হ্রদের তীব্র ক্ষার তাদের পা পোড়াতে পারে না।",
+            "query": "flamingos walking water",
+            "other": "birds wading",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কোনো হিংস্র হায়েনা বা শিকারি প্রাণী ত্বক পুড়ে যাওয়ার ভয়ে এই বিষাক্ত পানিতে নামার সাহস পায় না।",
+            "query": "hyena walking shore",
+            "other": "predator animal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই নিজেদের ডিম ও ছানাদের নিরাপদে বাঁচাতে পুরো আফ্রিকা থেকে লাখ লাখ ফ্লেমিংগো ঠিক এই মৃত্যুপুরীতেই দল বেঁধে ছুটে আসে।",
+            "query": "baby flamingos nest",
+            "other": "flamingo chicks",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সুতরাং প্রকৃতির এই চরম রহস্যে যা সাধারণের চোখে নরক,",
+            "query": "harsh landscape volcanic",
+            "other": "barren land",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিশেষ কোনো জীবের জন্য সেটাই জীবনের শ্রেষ্ঠ স্বর্গ!",
+            "query": "flamingos flying beautiful",
+            "other": "birds flying sunset",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো প্রকৃতির এমন এক অদ্ভুত মৃত্যুপুরী দেখার সাহস করবেন?",
+            "query": "mysterious lake sunset",
+            "other": "dark mysterious water",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাথর হয়ে যাওয়া পাখি!",
+          "badge": "৬০° সেঃ",
+          "body": "earth"
+        }
       },
       "script_msg_id": 20,
-      "video_msg_id": 28,
-      "video_file_id": "BAACAgUAAxkDAAMcayLL3P6TM92sqYvMpa2s1JaV9tAAAmApAAIO7xlVnTrLu_-hQm49BA",
+      "video_msg_id": 32,
+      "video_file_id": "BAACAgUAAxkDAAMgayLTkEd656yGuqk4DrYAAYVWzZ1IAAJkKQACDu8ZVd4-voFiPsrePQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -454,9 +711,9 @@
       },
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAMWayJ42cyU034Ts6mY5j0lXQOaMSMAAuUoAAIO7xlVDU__kzfoXyQ9BA",
-      "video_run": "49855895177",
+      "video_run": "49861200720",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMdayLL3VZlteLf3bTGrU56vbXoLU0AAmEpAAIO7xlVvjXQYsj-uzM9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMhayLTkZG8M4KLfeygLmzE9hmw94MAAmUpAAIO7xlVa2oyTnvZqY09BA"
     }
   }
 }
