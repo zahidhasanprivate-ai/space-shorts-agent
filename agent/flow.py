@@ -81,6 +81,19 @@ def run(state: dict) -> None:
         st.save(state)
 
 
+def send_greeting(state: dict, name: str) -> None:
+    """Start a greeting video (greetings.py): your voice, then the video for approval as usual."""
+    import copy
+
+    from .greetings import GREETINGS
+
+    job = st.new_job(state, copy.deepcopy(GREETINGS[name]))
+    msg = tg.send_message(f"🎬 ভিডিও #{job['id']}: {job['script']['title']}\n\n{job['script']['script']}")
+    job["script_msg_id"] = msg["message_id"]
+    job["parts"], job["part_voices"] = [], {}
+    start_clone(job, config.CLONE_VOICE)
+
+
 def send_new_script(state: dict) -> None:
     try:
         script = writer.write_script(state["topics_done"])
@@ -592,7 +605,7 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
-            "thumbnail": writer.thumbnail_from(script, scenes)}
+            "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note")}
     return animate.build(audio, plan, workdir, end_card=animate.END_CARD, voice=workdir / "voice.wav")
 
 
@@ -683,8 +696,9 @@ def on_button(state: dict, cb: dict) -> None:
             tg.send_message("🤔 এই ভিডিওর ভয়েস খুঁজে পাচ্ছি না।")
             return
         job["look"] = int(job.get("look", 0)) + 1  # a new storyboard and other footage
-        job["script"].pop("scenes", None)
-        job["script"].pop("thumbnail", None)
+        if not job["script"].get("fixed"):
+            job["script"].pop("scenes", None)
+            job["script"].pop("thumbnail", None)
         tg.send_message(f"🎬 ভিডিও #{job_id}: একই ভয়েসে নতুন দৃশ্য আর অন্য ফুটেজ দিয়ে আবার বানাচ্ছি।")
         build_video(job, voice, msg.get("message_id"))
     elif action == "clone" and job["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL, st.CLONING):

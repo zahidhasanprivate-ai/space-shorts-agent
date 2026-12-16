@@ -22,6 +22,7 @@ on:
           - voice-clone-test # try making the narration in your own voice from your old recordings
           - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
           - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
+          - greeting # make a greeting video (job_id = its name in agent/greetings.py, e.g. victory-day)
           - voice-read # send the English texts to read aloud, to teach your English voice (channel orbit_en)
           - bot-check # can the channel's bot reach you and hear you (sends nothing)
           - youtube-check # is the upload permission right for the channel (uploads nothing)

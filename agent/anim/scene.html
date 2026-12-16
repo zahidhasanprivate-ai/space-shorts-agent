@@ -913,6 +913,39 @@ function hero(name, x, y, r, p, t, seed) {
   return [xx, yy, rr];
 }
 
+// The flag of Bangladesh (10:6; the circle's radius is a fifth of the length, its centre at 9/20 of
+// the length from the pole), waving
+let FLAG = null;
+function flagShot(x, y, w, t, p, pole_ = 0.42) {
+  const h = w * 0.6;
+  if (!FLAG) {
+    FLAG = document.createElement("canvas"); FLAG.width = 1000; FLAG.height = 600;
+    const f = FLAG.getContext("2d");
+    f.fillStyle = "#006a4e"; f.fillRect(0, 0, 1000, 600);
+    f.fillStyle = "#f42a41"; f.beginPath(); f.arc(450, 300, 200, 0, Math.PI * 2); f.fill();
+  }
+  const k = easeOut(p / 0.8), x0 = x - w / 2, y0 = y - h / 2 + (1 - k) * 120;
+  X.save();
+  X.globalAlpha *= k;
+  X.globalCompositeOperation = "lighter";
+  glowCircle(x, y, 0, w * 0.75, "60,170,120", 0.28);
+  X.globalCompositeOperation = "source-over";
+  const pole = X.createLinearGradient(x0 - 18, 0, x0, 0);
+  pole.addColorStop(0, "#8a8f98"); pole.addColorStop(0.45, "#f3f5f8"); pole.addColorStop(1, "#767b85");
+  X.fillStyle = pole; roundRect(x0 - 18, y0 - 46, 18, h + 46 + w * pole_, 9); X.fill();
+  X.fillStyle = "#ffd86b"; X.beginPath(); X.arc(x0 - 9, y0 - 54, 17, 0, Math.PI * 2); X.fill();
+  const step = 3;
+  for (let i = 0; i < w; i += step) {
+    const u = i / w, a = u * 7.5 - t * 3.6;
+    const dy = Math.sin(a) * h * 0.075 * Math.pow(u, 0.7) + Math.sin(a * 0.55 + 1) * h * 0.03 * u;
+    const light = Math.cos(a) * Math.min(1, u * 4);
+    X.drawImage(FLAG, u * 1000, 0, Math.max(1, step / w * 1000), 600, x0 + i, y0 + dy, step + 0.8, h);
+    X.fillStyle = light > 0 ? `rgba(255,255,255,${0.16 * light})` : `rgba(0,0,0,${-0.26 * light})`;
+    X.fillRect(x0 + i, y0 + dy, step, h);
+  }
+  X.restore();
+}
+
 const SCENES = {
   hook(s, p, d, t) {
     shockwave(W / 2, CY + 120, 0.15, p, 700, "120,190,255", 1.2);
@@ -1188,9 +1221,60 @@ const SCENES = {
     g.addColorStop(0, "rgba(0,0,0,0.70)"); g.addColorStop(0.22, "rgba(0,0,0,0.05)");
     g.addColorStop(0.62, "rgba(0,0,0,0.05)"); g.addColorStop(1, "rgba(0,0,0,0.80)");
     X.fillStyle = g; X.fillRect(0, 0, W, H);
-    text("NASA", W - 90, 1800, { size: 26, alpha: 0.6, lines: 1 });
+    if (s.nasa) text("NASA", W - 90, 1800, { size: 26, alpha: 0.6, lines: 1 });
     heading(s, p);
     if (s.label) popPill(s.label, W / 2, 1330, p, 0.7, { color: YELLOW, border: YELLOW });
+  },
+
+  // Victory Day: a red sun rising over the Earth, the waving flag, the greeting
+  victory(s, p, d, t) {
+    if (s.shot === "dawn") {
+      const k = easeInOut(p / Math.max(d * 0.8, 1));
+      const sky = X.createLinearGradient(0, -200, 0, H + 200);
+      sky.addColorStop(0, `rgba(0,${Math.round(lerp(8, 58, k))},${Math.round(lerp(24, 44, k))},1)`);
+      sky.addColorStop(0.6, `rgba(${Math.round(lerp(4, 10, k))},${Math.round(lerp(14, 106, k))},${Math.round(lerp(34, 78, k))},1)`);
+      sky.addColorStop(1, "#001a12");
+      X.fillStyle = sky; X.fillRect(-400, -400, W + 800, H + 800);
+      X.save();  // stars fade as the light comes
+      X.globalAlpha *= 1 - 0.75 * k;
+      for (const q of DUST) { X.fillStyle = `rgba(255,255,255,${0.5 + 0.4 * Math.sin(t * 1.7 + q.p)})`; X.fillRect(q.x, q.y, q.s * 1.3, q.s * 1.3); }
+      X.restore();
+      const sx = W / 2, sy = lerp(1500, 760, k), sr = 235;
+      X.save(); X.globalCompositeOperation = "lighter";
+      glowCircle(sx, sy, sr * 0.6, 760, "255,70,50", 0.5 * (0.5 + 0.5 * k));
+      X.restore();
+      X.fillStyle = "#f42a41"; X.beginPath(); X.arc(sx, sy, sr, 0, Math.PI * 2); X.fill();
+      // the Earth's dark edge with its thin bright air
+      const R = 2300, ey = 1270 + R;
+      X.save(); X.shadowColor = "rgba(140,220,255,0.9)"; X.shadowBlur = 60;
+      X.fillStyle = "#02130f"; X.beginPath(); X.arc(W / 2, ey, R, 0, Math.PI * 2); X.fill(); X.restore();
+      X.strokeStyle = "rgba(170,235,255,0.75)"; X.lineWidth = 5;
+      X.beginPath(); X.arc(W / 2, ey, R, 0, Math.PI * 2); X.stroke();
+      heading(s, p);
+      return;
+    }
+    if (s.shot === "flag") { flagShot(W / 2, 800, 960, t, p); return; }
+    X.fillStyle = "rgba(0,26,18,0.55)"; X.fillRect(-400, -400, W + 800, H + 800);
+    X.save(); X.globalCompositeOperation = "lighter";
+    const cols = ["244,60,70", "40,200,130", "255,210,90"];
+    for (let i = 0; i < 7; i++) {  // quiet fireworks
+      const q = (p - 0.3 - i * 0.62) / 1.7;
+      if (q <= 0 || q >= 1) continue;
+      const r = rng(700 + i), fx = 130 + r() * 820, fy = 260 + r() * 330, e = easeOut(q) * (170 + r() * 110);
+      for (let j = 0; j < 34; j++) {
+        const a = j / 34 * Math.PI * 2, m = e * (0.75 + 0.25 * Math.sin(j * 7.3));
+        glowCircle(fx + Math.cos(a) * m, fy + Math.sin(a) * m + 60 * q * q, 0, 11, cols[i % 3], 0.95 * (1 - q));
+      }
+    }
+    X.restore();
+    flagShot(W / 2, 640, 620, t, p, 0.13);
+    const k = easeOut((p - 0.35) / 0.7);
+    if (k > 0) {
+      X.save(); X.globalAlpha *= k;
+      text(s.heading, W / 2, 1105 + (1 - k) * 50, { size: 112, maxW: 960, lines: 2, color: WHITE, glow: "rgba(244,42,65,0.9)" });
+      X.restore();
+    }
+    popPill("১৬ ডিসেম্বর", W / 2, 1320, p, 1.0, { size: 56, color: "#7dffb8", border: "#7dffb8" });
   },
 
   diagram(s, p, d, t) {
@@ -1425,7 +1509,7 @@ function drawEndCard(t) {
   X.restore();
   sparkles(W / 2, CY - 120, 330, t, 21, 16);
   if (k > 0) logoAt(W / 2, CY - 120 + (1 - k) * 80, 820 * k, clamp(p / 0.4), clamp((p - 0.7) / 0.9));
-  popPill("ফলো করুন, আরও গল্প আসছে!", W / 2, CY + 330, p, 0.8, { size: 58, color: YELLOW, border: YELLOW });
+  popPill(D.end_note || (LANG === "bn" ? "ফলো করুন, আরও গল্প আসছে!" : "Follow for more stories!"), W / 2, CY + 330, p, 0.8, { size: 58, color: YELLOW, border: YELLOW });
 }
 
 function drawProgress(t) {
@@ -1616,6 +1700,15 @@ window.thumbnail = function (th) {
   X.globalAlpha = 1;
   X.globalCompositeOperation = "source-over";
   drawBackground(4.0);
+  if (th.victory) {
+    X.fillStyle = "rgba(0,40,28,0.6)"; X.fillRect(0, 0, W, H);
+    flagShot(W / 2, 690, 900, 1.2, 9, 0.1);
+    shadeBand(1150, 1920, 0, 0.85);
+    if (LOGO) logoAt(W / 2, 170, 380);
+    thumbText(th.text || "", 1400, { colors: [WHITE, "#ff5a6a"], rot: 0 });
+    popPill(th.badge, W / 2, 1735, 9, 0, { size: 66, color: "#7dffb8", border: "#7dffb8" });
+    return true;
+  }
   THUMBS[(th.layout || 0) % THUMBS.length](th);
   return true;
 };

@@ -105,8 +105,9 @@ def prepare(outdir: Path) -> None:
         state = _state_with(target)  # a real video: its whole script, read part by part, joined with short breaths
         from .flow import split_script
 
-        text = state["jobs"][target]["script"]["script"]
-        parts = ct.speak_all(split_script(text), VOICE, work, ct.dramatic_style())
+        script = state["jobs"][target]["script"]
+        text = script["script"]
+        parts = ct.speak_all(split_script(text), VOICE, work, script.get("tts_style") or ct.dramatic_style())
         gap = work / "gap.wav"
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"

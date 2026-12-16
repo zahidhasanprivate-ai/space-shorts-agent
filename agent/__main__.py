@@ -445,12 +445,18 @@ def main() -> None:
         state = st.load()
         reading.start(state)
         st.save(state)
+    elif cmd == "greeting":
+        _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+        state = st.load()
+        flow.send_greeting(state, os.environ["JOB_ID"].strip())
+        st.save(state)
     elif cmd == "clone-job":
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
         state = st.load()
         job = state["jobs"][os.environ["JOB_ID"].strip()]
-        job["script"].pop("scenes", None)  # a new storyboard: more real footage
-        job["script"].pop("thumbnail", None)
+        if not job["script"].get("fixed"):
+            job["script"].pop("scenes", None)  # a new storyboard: more real footage
+            job["script"].pop("thumbnail", None)
         flow.start_clone(job, config.CLONE_VOICE)
         st.save(state)
     elif cmd == "voice-styles":

@@ -522,6 +522,31 @@ def used_credits() -> list:
 USED_URLS: list = []
 
 
+def _chosen_photo(p: dict, dest: Path) -> Path | None:
+    """A photo named in the scene itself: {"nasa": id} or {"url": ..., "credit": ...}."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    from .imagery import _download
+
+    if p.get("nasa"):
+        img = _download(p["nasa"], ("~orig.jpg", "~large.jpg", "~medium.jpg"))
+    else:
+        resp = requests.get(p["url"], headers=UA, timeout=(10, 60))
+        resp.raise_for_status()
+        img = Image.open(BytesIO(resp.content)).convert("RGB")
+        if p.get("credit"):
+            CREDITS[p["url"]] = p["credit"]
+        USED_URLS.append(p["url"])
+    if img is None:
+        return None
+    img.thumbnail((2200, 2200), Image.LANCZOS)
+    img.save(dest, "JPEG", quality=90)
+    print(f"  chosen photo: {p.get('nasa') or p['url']}", flush=True)
+    return dest
+
+
 def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0) -> dict:
     """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}.
 
@@ -537,6 +562,15 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
             break
         seconds = s["end"] - s["start"] + 0.6
         frames_all, k, pool, photos_tried = [], 0, None, False
+        if s.get("photos"):  # the scene says exactly which pictures to show, for equal times
+            for n, p in enumerate(s["photos"]):
+                still = _chosen_photo(p, workdir / f"photo{i}_{n}.jpg")
+                if still:
+                    frames_all += [still] * (int(seconds / len(s["photos"]) * 30) + 2)
+            s["nasa"] = any(p.get("nasa") for p in s["photos"])
+            if frames_all:
+                out[i] = frames_all
+                continue
         while seconds - len(frames_all) / 30 > 0.4 and time.time() - started < budget:
             left = seconds - len(frames_all) / 30
             if pool is None:
@@ -552,6 +586,7 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
                     path = _cut(url, min(left, MAX_PIECE), workdir / f"footage{i}_{k}.mp4", used, s["query"])
             if path:
                 USED_URLS.append(url)
+                s["nasa"] = s.get("nasa") or "nasa.gov" in url
                 got = frames(path, workdir / f"footage{i}_{k}")
                 frames_all += got[: int(min(left, MAX_PIECE) * 30) + 1]
                 k += 1
@@ -565,9 +600,11 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
                     if seconds - len(frames_all) / 30 <= 0.4:
                         break
                     while seconds - len(frames_all) / 30 > 0.4:
+                        before = set(used)
                         still = photo(q, workdir / f"photo{i}_{k}.jpg", used)
                         if not still:
                             break
+                        s["nasa"] = s.get("nasa") or any("//" not in u for u in used - before)  # a NASA id, not a Commons address
                         frames_all += [still] * int(min(seconds - len(frames_all) / 30, 5.0) * 30 + 1)
                         k += 1
             except (requests.RequestException, ValueError, KeyError) as e:
@@ -577,5 +614,6 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
             continue
         path = clip(s["query"], min(seconds, MAX_PIECE), workdir / f"footage{i}.mp4", used)
         if path:
+            s["nasa"] = True
             out[i] = frames(path, workdir / f"footage{i}")
     return out

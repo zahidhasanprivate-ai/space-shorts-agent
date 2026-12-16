@@ -308,6 +308,10 @@ def sound_events(data: dict) -> list:
             add(t0 + 0.2, "riser")
             add(t0 + 1.4, "blast")
             add(t0 + 2.0, "pop")
+        elif kind == "victory":
+            add(t0 + 0.4, "chime", -6)
+            if s.get("shot") == "greeting":
+                add(t0 + 1.0, "chime", -4)
         elif kind == "footage":
             add(t0 + 0.05, "zip", -4)
             add(t0 + 0.4, "chime", -10)
@@ -418,6 +422,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if end_card:
         data["end_card"] = total - end_card
     data["logo"] = _logo_url()
+    data["end_note"] = plan.get("end_note")
     if plan.get("thumbnail"):
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
