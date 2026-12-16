@@ -89,6 +89,8 @@ TRAGEDY = re.compile(r"oceangate|titan (submersible|sub\b)|challenger|sts-?51-?l
                      r"disaster|crash|accident|victim|wreck|casualt|fatal", re.I)
 LAUNCH = re.compile(r"launch|lift-?off|blast-?off|\bsts-?\d|roll-?out|countdown", re.I)
 ABOUT_LAUNCH = re.compile(r"launch|lift-?off|rocket|shuttle|mission|booster", re.I)
+# pictures out of scientific papers: several panels, letters and arrows drawn on them
+FIGURE = re.compile(r"\bfig(ure|s|\.)?\s*\d|\b10\.\d{4}\b|\bplate \d", re.I)
 # words that fit nearly any space or nature video, so matching only these means nothing
 GENERIC = {"space", "deep", "view", "views", "from", "real", "footage", "video", "dark", "bright", "surface",
            "time-lapse", "timelapse", "close", "up", "aerial", "nature", "the", "of", "in"}
@@ -290,7 +292,7 @@ def _commons_photos(query: str) -> list:
             if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
                     or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
                     or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
-                    or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
+                    or FIGURE.search(title + " " + desc) or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
                     or not _fits(title, desc, query)):
                 continue
             url = info.get("thumburl") or info.get("url", "")
@@ -589,11 +591,11 @@ What the narrator says while each picture is on screen:
 {lines}
 
 Which pictures must NOT be used? Reject a picture if a viewer would wonder what it has to do with the
-story or the words, or if it shows: a document or text, a statue, nudity, a building, an office, a
+story or the words, or if it shows: a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
 street or a person unrelated to the story, black bars, or next to nothing (too dark, too blurred). Don't reject
 a picture only because it shows a similar place or a related animal.
 
-For each rejected picture give the reason: "text" (document or text), "statue", "nudity", "person",
+For each rejected picture give the reason: "text" (document, text, several panels, things drawn on it), "statue", "nudity", "person",
 "building", "bars", "dark" or "unrelated".
 
 Return ONLY JSON: {{"reject": [{{"picture": 3, "reason": "statue"}}]}}"""
