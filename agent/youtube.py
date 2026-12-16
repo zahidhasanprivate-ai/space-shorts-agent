@@ -36,6 +36,12 @@ def check_channel(client) -> None:
         raise YouTubeError(f"অনুমতিটা {config.CHANNELS[config.CHANNEL]['name']} চ্যানেলের না")
 
 
+def long_uploads() -> str:
+    """"allowed" once the channel's phone number is verified, which custom thumbnails need too."""
+    items = _client().channels().list(part="status", mine=True).execute().get("items") or [{}]
+    return (items[0].get("status") or {}).get("longUploadsStatus", "unknown")
+
+
 def explain(e: Exception) -> str:
     """A short reason to show in Telegram."""
     text = str(e)

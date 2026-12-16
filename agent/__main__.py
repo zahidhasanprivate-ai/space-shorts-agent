@@ -436,6 +436,7 @@ def main() -> None:
             sys.exit("no YouTube permission saved for this channel yet")
         youtube.check_channel(youtube._client())
         print(f"  YouTube permission is right for {config.CHANNEL}; uploads are {config.YT_PRIVACY}")
+        print(f"  phone verified (long uploads): {youtube.long_uploads()}")
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
     elif cmd == "voice-read":
