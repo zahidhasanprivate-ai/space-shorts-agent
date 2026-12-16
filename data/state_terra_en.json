@@ -40,7 +40,23 @@
           "cave scientist"
         ],
         "credits": [
-          "Aomorikuma (CC BY-SA 4.0), A fumarole and sulfur movie.webm"
+          "Aomorikuma (CC BY-SA 4.0), A fumarole and sulfur movie.webm",
+          "Lebu Ayiga (CC BY 4.0), First cave interior at Kawaida Waterfall, Cia",
+          "Vyacheslav Argenberg (CC BY 4.0), Cave in Tepe Kermen, Shadow, Kacha Valley, Cr",
+          "null (CC BY 4.0), Campagne BIOZAIRE 2 - Tapis bactérien et biva",
+          "James St. John (CC BY 2.0), Pendant Spring (2 June 2019) 10",
+          "Clayman8392 (CC BY 4.0), Cave salamander with 10cm scale",
+          "Bouke ten Cate (CC BY 4.0), Italiaanse grottensalamander- Italian cave sa",
+          "Ltshears (CC BY 3.0), Cave Whip Spider 2",
+          "(c) Emily Roberts, some rights reserved  (CC BY 4.0), Nelson Cave Spider imported from iNaturalist ",
+          "James St. John (CC BY 2.0), Astyanax fasciatus (Mexican blind cavefish) 2",
+          "James St. John (CC BY 2.0), 11 Cave cricket on travertine splthm 2 (83142",
+          "James St. John (CC BY 2.0), 224 Mating cave crickets, Pohl-Smith ladder 3",
+          "Ajay Suresh  from New York, NY, USA (CC BY 2.0), Sulfur Springs - Hakone (40432445260)",
+          "Totty Miyakojima (CC BY 4.0), Toriike pond underwater Shimoji Island Miyako",
+          "Kris Mikael Krister (CC BY 3.0), St Johns Cave Systems (223127777)",
+          "U.S. Fish and Wildlife Service Northeast (CC BY 2.0), Antrolana lira",
+          "James St. John (CC BY 2.0), Native sulfur-encrusted geyserite margin of C"
         ],
         "scenes": [
           {
@@ -276,8 +292,8 @@
         }
       },
       "script_msg_id": 4,
-      "video_msg_id": 14,
-      "video_file_id": "BAACAgUAAxkDAAMOayIa0aeqeNGTLbP8jVaCK5Hc59IAAvEgAALcMxFVhV7DdpoBcPU9BA",
+      "video_msg_id": 18,
+      "video_file_id": "BAACAgUAAxkDAAMSayIncAgK3maHf2eEaJujOlgu_OoAAiAhAALcMxFVhnMyGhDdYs09BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -289,7 +305,7 @@
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAMMayIUYyXsT26s4JmR1cU3yP9670cAAuEgAALcMxFVfXyH4X9WtzE9BA",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMPayIa095jF1U1m1gcCCJHC6HcJcsAAvMgAALcMxFVWzznu07hdh89BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMTayIncvGXHRpQm1XAeBNTh5kNVh0AAiEhAALcMxFVxzYLIxJsVBM9BA"
     }
   }
 }
