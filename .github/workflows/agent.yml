@@ -16,6 +16,7 @@ on:
           - adopt # repair: give a job a script message and voices it lost (job_id = "9 122 127-130")
           - inspect # list what chat messages are, e.g. job_id = 120-140 (for fixing problems)
           - details # send a video's thumbnail and title/description again (job_id below)
+          - caption # send only a video's title/description again (job_id below)
           - thumbnail # make the thumbnail of an earlier video (job_id below)
           - align-check # show how the subtitles line up with a recorded voice (job_id below)
           - voice-clone-test # try making the narration in your own voice from your old recordings

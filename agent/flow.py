@@ -483,8 +483,7 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     # the button of a video sent before automatic uploads means "I uploaded it myself"
     job["auto_upload"] = config.youtube_enabled()
     send_thumbnail(job, workdir / "thumbnail.jpg")
-    if not config.youtube_enabled():
-        send_upload_text(job)
+    send_upload_text(job)  # always: you may want to post the video somewhere else yourself
     if config.VOICE_COMPARE and not job.get("voice_cloned"):
         send_voice_comparison(workdir, sent["message_id"])
 
