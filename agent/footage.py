@@ -91,6 +91,9 @@ LAUNCH = re.compile(r"launch|lift-?off|blast-?off|\bsts-?\d|roll-?out|countdown"
 ABOUT_LAUNCH = re.compile(r"launch|lift-?off|rocket|shuttle|mission|booster", re.I)
 # pictures out of scientific papers: several panels, letters and arrows drawn on them
 FIGURE = re.compile(r"\bfig(ure|s|\.)?\s*\d|\b10\.\d{4}\b|\bplate \d", re.I)
+# a show that only took place there: a concert in a cave is no picture of the cave
+SHOW = re.compile(r"\b(concerts?|festival|folk|music\w*|orchestra|choir|flut\w+|violin\w*|fiddl\w+|guitar\w*|"
+                  r"singers?|singing|dancers?|performance|performing|theat(re|er)|wedding|fashion|advert\w*|poster)\b", re.I)
 # words that fit nearly any space or nature video, so matching only these means nothing
 GENERIC = {"space", "deep", "view", "views", "from", "real", "footage", "video", "dark", "bright", "surface",
            "time-lapse", "timelapse", "close", "up", "aerial", "nature", "the", "of", "in"}
@@ -99,6 +102,8 @@ GENERIC = {"space", "deep", "view", "views", "from", "real", "footage", "video",
 def _fits(title: str, text: str, query: str) -> bool:
     """Is this video or photo really about the query, and fit to be shown?"""
     if TRAGEDY.search(title + " " + text) or (LAUNCH.search(title) and not ABOUT_LAUNCH.search(query)):
+        return False
+    if SHOW.search(title + " " + text) and not SHOW.search(query):
         return False
     words = [w for w in query.lower().split() if len(w) > 2]
     core = [w for w in words if w not in GENERIC] or words
@@ -587,16 +592,19 @@ LOOK_PROMPT = """This sheet shows numbered pictures chosen for a short documenta
 
 Story: {title}
 
-What the narrator says while each picture is on screen:
+For each picture: what its file's page says it is, the words written over it (label), if any, and what
+the narrator says meanwhile:
 {lines}
 
 Which pictures must NOT be used? Reject a picture if a viewer would wonder what it has to do with the
 story or the words, or if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
-street or a person unrelated to the story, black bars, or next to nothing (too dark, too blurred). Don't reject
+street or a person unrelated to the story (musicians, performers, tourists posing), black bars, or next to nothing (too dark, too blurred).
+A picture with a label must show exactly the thing the label names: a moon labelled "gold ring" is
+"mislabelled". A picture of an animal must be of the animal spoken of or a close relative. Don't reject
 a picture only because it shows a similar place or a related animal.
 
 For each rejected picture give the reason: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
-"building", "bars", "dark" or "unrelated".
+"building", "bars", "dark", "mislabelled" or "unrelated".
 
 Return ONLY JSON: {{"reject": [{{"picture": 3, "reason": "statue"}}]}}"""
 
@@ -669,12 +677,17 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
     data = BytesIO()
     sheet.save(data, "JPEG", quality=85)
     (workdir / "chosen.jpg").write_bytes(data.getvalue())
-    lines = "\n".join(f'{n + 1}: "{scenes[p["scene"]].get("say", "")}"' for n, p in enumerate(pieces))
+    lines = "\n".join(f'{n + 1}: file "{re.sub(chr(92) + "s+", " ", ABOUT.get(p["ref"], "?")).strip()[:140]}"; '
+                      + (f'label "{scenes[p["scene"]]["label"]}"; ' if scenes[p["scene"]].get("label") else "")
+                      + f'narrator "{scenes[p["scene"]].get("say", "")}"' for n, p in enumerate(pieces))
     bad = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines),
                       lambda d: {int(x["picture"]) - 1: str(x.get("reason", "")) for x in d["reject"]},
-                      "check of the pictures", images=[data.getvalue()], light=True)
+                      "check of the pictures", images=[data.getvalue()], light=True, sharp=True)
+    for n in [n for n, why in bad.items() if why == "mislabelled" and 0 <= n < len(pieces)]:
+        scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
     if len(bad) > max(1, len(pieces) // 3):  # too strict to be true: only the plain cases count
-        bad = {n: why for n, why in bad.items() if why in ("drawing", "text", "statue", "nudity", "bars")}
+        bad = {n: why for n, why in bad.items()
+               if why in ("drawing", "text", "statue", "nudity", "bars", "person", "mislabelled")}
     return set(bad)
 
 

@@ -107,12 +107,13 @@ def _version(name: str) -> tuple:
     return tuple(float(n) for n in nums[:1]) or (0.0,)
 
 
-def pick_models(light: bool = False) -> list:
+def pick_models(light: bool = False, sharp: bool = False) -> list:
     """GEMINI_MODEL if set, else stable Flash models this key can use, newest first.
 
     Google retires old model names now and then, and the newest model is often overloaded,
     so the agent tries them in order. Every model has its own free requests per day. light: for
     small jobs; the Lite models first, which leaves the better ones to the scripts and storyboards.
+    sharp: a small job that needs a good eye; the older full models first.
     """
     if config.GEMINI_MODEL:
         return [config.GEMINI_MODEL]
@@ -135,7 +136,7 @@ def pick_models(light: bool = False) -> list:
     lite = sorted((n for n in names if "flash-lite" in n and "preview" not in n
                    and not any(w in n for w in SKIP_WORDS[1:])), key=lambda n: (_version(n), -len(n)), reverse=True)
     if light:
-        return (lite[:2] + ordered[2:4]) or ordered[:1]
+        return (ordered[2:4] + lite[:2] if sharp else lite[:2] + ordered[2:4]) or ordered[:1]
     return ordered[:4] + lite[:2]  # a Lite model's work is still far better than none
 
 
@@ -145,7 +146,8 @@ def _limit(resp) -> tuple:
     return ("day" if "PerDay" in resp.text else "minute"), min(65, int(wait.group(1)) + 2 if wait else 30)
 
 
-def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False) -> dict:
+def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False,
+                sharp: bool = False) -> dict:
     """images: JPEG bytes Gemini should look at. light: a small job that can be done without."""
     import base64
 
@@ -155,7 +157,7 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light else 1.0},
     }
     errors = []
-    for model in pick_models(light):
+    for model in pick_models(light, sharp):
         for attempt in range(2 if light else 3):
             try:
                 resp = requests.post(
