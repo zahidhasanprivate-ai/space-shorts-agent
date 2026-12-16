@@ -445,6 +445,15 @@ def main() -> None:
         state = st.load()
         reading.start(state)
         st.save(state)
+    elif cmd == "upload":  # the owner asked for this upload in so many words
+        _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+        state = st.load()
+        job = state["jobs"][os.environ["JOB_ID"].strip()]
+        if job["status"] != st.WAITING_APPROVAL or job.get("youtube_id"):
+            sys.exit(f"#{job['id']} is not waiting to be uploaded")
+        tg.remove_buttons(job["video_msg_id"])
+        flow.publish(job)
+        st.save(state)
     elif cmd == "greeting":
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
         state = st.load()

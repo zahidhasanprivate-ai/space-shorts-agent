@@ -1274,7 +1274,7 @@ const SCENES = {
       text(s.heading, W / 2, 1105 + (1 - k) * 50, { size: 112, maxW: 960, lines: 2, color: WHITE, glow: "rgba(244,42,65,0.9)" });
       X.restore();
     }
-    popPill("১৬ ডিসেম্বর", W / 2, 1320, p, 1.0, { size: 56, color: "#7dffb8", border: "#7dffb8" });
+    popPill(s.date || "১৬ ডিসেম্বর", W / 2, 1320, p, 1.0, { size: 56, color: "#7dffb8", border: "#7dffb8" });
   },
 
   diagram(s, p, d, t) {
@@ -1509,6 +1509,7 @@ function drawEndCard(t) {
   X.restore();
   sparkles(W / 2, CY - 120, 330, t, 21, 16);
   if (k > 0) logoAt(W / 2, CY - 120 + (1 - k) * 80, 820 * k, clamp(p / 0.4), clamp((p - 0.7) / 0.9));
+  if (!LOGO) text(D.brand, W / 2, CY - 120, { size: 120, lines: 2, alpha: clamp(p / 0.4), glow: "rgba(110,180,255,0.9)" });
   popPill(D.end_note || (LANG === "bn" ? "ফলো করুন, আরও গল্প আসছে!" : "Follow for more stories!"), W / 2, CY + 330, p, 0.8, { size: 58, color: YELLOW, border: YELLOW });
 }
 
@@ -1704,7 +1705,7 @@ window.thumbnail = function (th) {
     X.fillStyle = "rgba(0,40,28,0.6)"; X.fillRect(0, 0, W, H);
     flagShot(W / 2, 690, 900, 1.2, 9, 0.1);
     shadeBand(1150, 1920, 0, 0.85);
-    if (LOGO) logoAt(W / 2, 170, 380);
+    if (LOGO) logoAt(W / 2, 170, 380); else text(D.brand, W / 2, 190, { size: 84, lines: 1 });
     thumbText(th.text || "", 1400, { colors: [WHITE, "#ff5a6a"], rot: 0 });
     popPill(th.badge, W / 2, 1735, 9, 0, { size: 66, color: "#7dffb8", border: "#7dffb8" });
     return true;

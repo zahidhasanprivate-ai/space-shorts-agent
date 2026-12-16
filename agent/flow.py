@@ -618,7 +618,16 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
             "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note")}
-    return animate.build(audio, plan, workdir, end_card=end_card, voice=workdir / "voice.wav")
+    out = animate.build(audio, plan, workdir, end_card=end_card, voice=workdir / "voice.wav")
+    if script.get("fixed"):  # a page of stills, kept with the run, to check it before it is uploaded
+        sheet = config.WORK_DIR / "sheet" / f"{config.CHANNEL}.jpg"
+        sheet.parent.mkdir(parents=True, exist_ok=True)
+        step = video.duration(out) / 12
+        video.run(["ffmpeg", "-y", "-ss", f"{step / 2:.2f}", "-i", str(out), "-vf",
+                   f"fps=1/{step:.3f},scale=300:-2,tile=6x2", "-frames:v", "1", str(sheet)])
+        if (workdir / "thumbnail.jpg").exists():
+            shutil.copy(workdir / "thumbnail.jpg", sheet.with_name(f"{config.CHANNEL}_thumbnail.jpg"))
+    return out
 
 
 def on_button(state: dict, cb: dict) -> None:
