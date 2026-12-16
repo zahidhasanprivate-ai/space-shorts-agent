@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import shutil
+import time
 import traceback
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -36,7 +37,59 @@ def has_work(state: dict) -> bool:
         return True
     if any(clone_done(j) for j in st.jobs_with(state, st.CLONING)):
         return True
+    if thumbnails_due(state):
+        return True
     return bool(tg.get_updates(state["telegram_offset"]))
+
+
+# ---------- thumbnails YouTube would not take yet ----------
+
+THUMB_TRIES = 6
+THUMB_GAP = 2 * 3600  # seconds between tries, once the channel is verified
+
+
+def _thumbs_waiting(state: dict) -> list:
+    now = time.time()
+    return [j for j in state["jobs"].values()
+            if j.get("thumb_pending") and j.get("youtube_id") and j.get("thumb_file_id")
+            and j.get("thumb_tries", 0) < THUMB_TRIES and now - j.get("thumb_tried", 0) > THUMB_GAP]
+
+
+def thumbnails_due(state: dict) -> bool:
+    """A refused thumbnail is worth another try only once the channel's phone number is verified."""
+    if not (_thumbs_waiting(state) and config.youtube_enabled()):
+        return False
+    from . import youtube
+
+    try:
+        return youtube.long_uploads() == "allowed"
+    except Exception as e:
+        print(f"could not ask YouTube about the channel: {str(e)[:200]}", flush=True)
+        return False
+
+
+def retry_thumbnails(state: dict) -> None:
+    if not thumbnails_due(state):
+        return
+    from . import youtube
+
+    for job in _thumbs_waiting(state):
+        workdir = config.WORK_DIR / f"job{job['id']}"
+        workdir.mkdir(parents=True, exist_ok=True)
+        job["thumb_tries"] = job.get("thumb_tries", 0) + 1
+        job["thumb_tried"] = int(time.time())
+        link = f"https://youtube.com/shorts/{job['youtube_id']}"
+        try:
+            youtube.set_thumbnail(job["youtube_id"], tg.download_file(job["thumb_file_id"], workdir / "thumb.jpg"))
+        except Exception as e:
+            traceback.print_exc()
+            if job["thumb_tries"] >= THUMB_TRIES:
+                tg.send_message(f"⚠️ ভিডিও #{job['id']}-এর থাম্বনেইল বারবার চেষ্টা করেও বসানো যায়নি "
+                                f"({youtube.explain(e)}).\n{link}")
+        else:
+            job.pop("thumb_pending", None)
+            tg.send_message(f"🖼️ ভিডিও #{job['id']}-এর থাম্বনেইল বসে গেছে!\n{link}")
+        st.save(state)
 
 
 # ---------- the main run ----------
@@ -68,6 +121,7 @@ def run(state: dict) -> None:
     finally:
         _defer_builds = False
     build_queued(state)
+    retry_thumbnails(state)
 
     slot = due_slot(state)
     if slot:
@@ -786,7 +840,13 @@ def publish(job: dict) -> None:
             youtube.set_thumbnail(video_id, tg.download_file(job["thumb_file_id"], workdir / "upload.jpg"))
         except Exception as e:  # the video is up; a missing thumbnail is easy to add by hand
             traceback.print_exc()
-            note = f"\n\n⚠️ থাম্বনেইল বসানো যায়নি ({youtube.explain(e)})। YouTube অ্যাপ থেকে দিয়ে দিন।"
+            job["thumb_pending"] = True  # tried again by itself, see retry_thumbnails
+            if "doesn't have permissions to upload and set custom video thumbnails" in str(e):
+                note = (f"\n\n⚠️ থাম্বনেইল এখনো বসেনি: {config.CHANNELS[config.CHANNEL]['name']} চ্যানেলের ফোন নম্বর "
+                        "যাচাই করা নেই। YouTube-এ এই চ্যানেলে ঢুকে https://www.youtube.com/verify খুলে যাচাই করুন। "
+                        "তারপর এজেন্ট নিজেই থাম্বনেইল বসিয়ে জানাবে।")
+            else:
+                note = f"\n\n⚠️ থাম্বনেইল বসানো যায়নি ({youtube.explain(e)})। এজেন্ট নিজেই আবার চেষ্টা করবে।"
     if config.YT_PRIVACY == "public":
         text = f"✅ আপলোড হয়ে গেছে!\nhttps://youtube.com/shorts/{video_id}"
     else:

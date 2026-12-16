@@ -393,7 +393,8 @@
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAMNayJBX-X6685Ir3zkZ69Sc8u5gVIAAlIoAAIO7xlV0nT76isyEfc9BA",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMQayJF8sUIRjsWr5VdDUl_AX6V4IUAAmsoAAIO7xlVLNcxqGS02AQ9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMQayJF8sUIRjsWr5VdDUl_AX6V4IUAAmsoAAIO7xlVLNcxqGS02AQ9BA",
+      "thumb_pending": true
     }
   }
 }
