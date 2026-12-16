@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818134,
+  "telegram_offset": 284818138,
   "next_job_id": 21,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -3547,7 +3547,7 @@
     },
     "20": {
       "id": "20",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T09:03:41+00:00",
       "script": {
         "topic": "Betelgeuse Supernova Explosion",
@@ -3835,7 +3835,7 @@
       "script_msg_id": 537,
       "video_msg_id": 543,
       "video_file_id": "BAACAgUAAxkDAAICH2siXzKYSGnfcabzmOiBia45puqUAALJPQACtNgQVWT9H_1BeVdFPQQ",
-      "youtube_id": null,
+      "youtube_id": "tuAemrswQy0",
       "parts": [],
       "part_voices": {},
       "clone": {
