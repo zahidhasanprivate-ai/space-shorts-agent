@@ -58,6 +58,28 @@ NOT_NATURE = re.compile(r"astronaut|crew|conduct|research|splashdown|spacecraft|
                         r"orion|capsule|shuttle|module|laborator|experiment|payload|hangar|facility", re.I)
 
 
+# Earth channels: pictures of other worlds and telescopes are only right if the story asks for them
+OFF_EARTH = re.compile(r"\b(mars|martian|moons?|lunar|europan?|enceladus|titan|callisto|ganymede|triton|pluto|"
+                       r"mercury|venus|jupiter|jovian|saturn|uranus|neptune|asteroids?|comets?|phobos|deimos|vesta|"
+                       r"ceres|nebulae?|galax\w+|stars?|stellar|black holes?|supernova\w*|herschel|spitzer|hubble|webb|"
+                       r"chandra|cassini|voyager|galileo|magellan|curiosity|perseverance|hirise|themis|solar system|"
+                       r"exoplanets?)\b", re.I)
+# things about the subject rather than the subject itself
+NOT_A_VIEW = re.compile(r"\b(coins?|stamps?|medals?|braille|signs?|signage|plaque|museum|statue|sculpture|book|page|"
+                        r"painting|drawing|engraving|lithograph|sketch|scan|herbarium|specimens?|skull|fossil|portrait|"
+                        r"camp|students?|school|workshop|ceremony|conference|hotel|restaurant|church|temple|flag|"
+                        r"director|staff|residencia|lodge|rescue|equip\w*|bait|tour|ajanta|ellora|chait\w*|buddh\w*|"
+                        r"monastery|rock-cut|carv\w*|consume|cover|screenshot|graph|plan|section|entrance fee|ticket|game)\b", re.I)
+
+
+def _off_topic(text: str, query: str) -> bool:
+    """On an Earth channel: another world, or a thing about the subject, that the query didn't ask for."""
+    if config.TOPIC != "earth":
+        return False
+    return any(m.group(0).lower().rstrip("s") not in query.lower()
+               for rule in (OFF_EARTH, NOT_A_VIEW) for m in rule.finditer(text))
+
+
 # real accidents people died in: never used as scenery
 TRAGEDY = re.compile(r"oceangate|titan (submersible|sub\b)|challenger|sts-?51-?l|sts-?107|columbia (disaster|accident)|"
                      r"disaster|crash|accident|victim|wreck|casualt|fatal", re.I)
@@ -128,6 +150,7 @@ def _nasa_movies(query: str) -> list:
             continue
         # only clips that are pictures of space, not people talking about it
         if (BAD_WORDS.search(title) or FAKE.search(title) or _score(title, query) == 0
+                or _off_topic(title + " " + item["data"][0].get("description", "")[:300], query)
                 or TRAGEDY.search(title) or (LAUNCH.search(title) and not ABOUT_LAUNCH.search(query))
                 or not GOOD_NASA.search(title)):
             continue
@@ -167,6 +190,7 @@ def _commons_movies(query: str) -> list:
         desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
         licence = (meta.get("LicenseShortName") or {}).get("value", "")
         if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or not _fits(title, desc, query)
+                or _off_topic(title + " " + desc, query)
                 or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
                 or not re.search(r"public domain|cc0|cc by", licence, re.I)):
             continue
@@ -222,12 +246,81 @@ def _nasa_photos(query: str) -> list:
         # NHQ = NASA headquarters' event photos: people at ceremonies, unless it's a launch
         if d["nasa_id"].upper().startswith("NHQ") and not ABOUT_LAUNCH.search(query):
             continue
-        if config.TOPIC == "earth" and NOT_NATURE.search(title + " " + (d.get("description") or "")[:300]):
+        if config.TOPIC == "earth" and (NOT_NATURE.search(title + " " + (d.get("description") or "")[:300])
+                                        or _off_topic(words, query) or not _score(title, query)):
             continue
         out.append((d["nasa_id"], title))
     # titles that name the query first
     out.sort(key=lambda x: -_score(x[1], query))
     return out[:6]
+
+
+def _commons_photos(query: str) -> list:
+    """Real photographs on Wikimedia Commons that may be used freely or with credit: [(url, title)].
+    By far the best free source for animals, caves, seas and places on Earth."""
+    out = []
+    for licence_kind in ("attribution", "unrestricted"):
+        params = {"action": "query", "format": "json", "generator": "search",
+                  "gsrsearch": f"{query} filetype:bitmap haslicense:{licence_kind}", "gsrnamespace": 6, "gsrlimit": 40,
+                  "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
+                  "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
+        data = {}
+        for _ in range(3):
+            data = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT).json()
+            if "error" not in data:
+                break
+            time.sleep(4)
+        pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for page in pages:
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata") or {}
+            title = re.sub(r"\.\w+$", "", page.get("title", "")[5:]).replace("_", " ")
+            desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:400]
+            licence = (meta.get("LicenseShortName") or {}).get("value", "")
+            if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
+                    or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
+                    or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
+                    or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
+                    or not _fits(title, desc, query)):
+                continue
+            url = info.get("thumburl") or info.get("url", "")
+            if licence.lower().startswith("cc by"):
+                artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:80]
+                CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:70]}"
+            out.append((url, title))
+    out.sort(key=lambda x: -_score(x[1], query))
+    kinds = {}  # one of each series ("Black Pit Spring 1", "... 2" look the same)
+    for url, title in out:
+        kinds.setdefault(re.sub(r"\(.*?\)|[\d_\-]+|photo", "", title).strip().lower()[:30], (url, title))
+    return list(kinds.values())[:6]
+
+
+def _commons_photo(query: str, dest: Path, used: set) -> Path | None:
+    from io import BytesIO
+
+    from PIL import Image
+
+    best = None
+    for url, title in _commons_photos(query):
+        if url in used:
+            continue
+        try:
+            resp = requests.get(url, headers=UA, timeout=TIMEOUT)
+            resp.raise_for_status()
+            img = Image.open(BytesIO(resp.content)).convert("RGB")
+        except (requests.RequestException, OSError):
+            continue
+        look = _looks(img)
+        if look is not None and (best is None or look > best[0]):
+            best = (look, url, title, img)
+    if best is None:
+        return None
+    _, url, title, img = best
+    img.save(dest, "JPEG", quality=90)
+    used.add(url)
+    USED_URLS.append(url)
+    print(f"  photo for '{query}': Commons ({title[:80]})", flush=True)
+    return dest
 
 
 def _looks(img) -> float | None:
@@ -246,8 +339,18 @@ def _looks(img) -> float | None:
 
 
 def photo(query: str, dest: Path, used: set) -> Path | None:
-    """A real NASA photo for the query, saved as one big JPEG, or None."""
+    """A real photo for the query, saved as one big JPEG, or None. NASA's library; on the Earth
+    channels Wikimedia Commons first."""
     from PIL import Image
+
+    if config.TOPIC == "earth":
+        try:
+            found = _commons_photo(query, dest, used)
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  Commons photo search '{query}' failed: {e}", flush=True)
+            found = None
+        if found:
+            return found
 
     from .imagery import _download
 
@@ -298,6 +401,17 @@ def _brightness(path: Path) -> float:
 def _queries(query: str) -> list:
     words = query.split()
     return [query] + ([" ".join(words[:-1])] if len(words) > 1 else [])
+
+
+def _photo_queries(query: str, others: list) -> list:
+    """What to look for, best first. Space: the query, then without its last word.
+    Earth: the thing itself is the last word ("blind cavefish" -> "cavefish", never "blind"), then
+    the video's other subjects, so a gap is filled with something from the same story."""
+    if config.TOPIC != "earth":
+        return _queries(query)
+    words = query.split()
+    shorter = [" ".join(words[1:])] if len(words) > 1 and len(words[-1]) > 4 else []
+    return list(dict.fromkeys([query] + shorter + [q for q in others if q != query]))
 
 
 def _seek(url: str, start: float) -> list:
@@ -447,7 +561,9 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
             # no more videos: real photos, a few seconds each
             photos_tried = True
             try:
-                for q in _queries(s["query"]):
+                for q in _photo_queries(s["query"], [x["query"] for x in scenes if x.get("query")]):
+                    if seconds - len(frames_all) / 30 <= 0.4:
+                        break
                     while seconds - len(frames_all) / 30 > 0.4:
                         still = photo(q, workdir / f"photo{i}_{k}.jpg", used)
                         if not still:
