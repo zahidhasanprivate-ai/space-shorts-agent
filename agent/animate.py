@@ -835,7 +835,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
-    clips = footage.prepare(data["scenes"], workdir, budget=600,
+    clips = footage.prepare(data["scenes"], workdir, budget=900,
                             shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "")
     if cinema:  # no real picture fits: a 3D shot of what the story is about
         empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]

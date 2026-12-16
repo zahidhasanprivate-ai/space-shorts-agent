@@ -156,7 +156,7 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
                     f"{API}/models/{model}:generateContent",
                     params={"key": config.GEMINI_API_KEY},
                     json=payload,
-                    timeout=120 if light else 300,
+                    timeout=240 if light else 300,
                 )
                 if resp.status_code != 200:
                     raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")

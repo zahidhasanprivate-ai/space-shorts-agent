@@ -54,6 +54,7 @@ MAX_PIECE = 9.5  # never more than this many seconds in a row from one source vi
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
+CHOOSING = {"on": False}
 ABOUT: dict = {}  # url or NASA id -> what its page says it shows
 PEXELS = "https://api.pexels.com/videos/search"
 # Earth channels: NASA photos of people and spacecraft don't belong in a nature story
@@ -101,6 +102,8 @@ def _fits(title: str, text: str, query: str) -> bool:
     core = [w for w in words if w not in GENERIC] or words
     t = (title + " " + text).lower()
     hits = sum(bool(re.search(r"\b" + re.escape(w.rstrip("s")), t)) for w in core)
+    if CHOOSING["on"]:  # Gemini judges what really fits: give it more to choose from
+        return hits >= 1
     return hits >= (len(core) if len(core) <= 2 else len(core) - 1)
 
 
@@ -572,7 +575,10 @@ as well as a photo. You may use files found for another scene. Never choose: doc
 maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, or
 a file that only shares a word with the scene. An empty list is better than a wrong picture.
 
-Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}]}}"""
+Also give "any": up to 15 further good-looking files that would suit this story anywhere (its place, its
+animals, its subject), for scenes that end up without a picture.
+
+Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}], "any": ["p7"]}}"""
 
 LOOK_PROMPT = """This sheet shows numbered pictures chosen for a short documentary.
 
@@ -624,6 +630,7 @@ def _choose(scenes: list, pools: dict, title: str) -> dict:
                 out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:4]
         if not any(out.values()):
             raise ValueError("no files chosen")
+        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:15]
         return out
 
     return _ask_gemini(CHOOSE_PROMPT.format(
@@ -709,23 +716,36 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     wanted = [i for i, s in enumerate(scenes) if s.get("type") == "footage" and s.get("query")]
     if not wanted:
         return {}
-    pools = {i: _candidates(scenes[i]) if time.time() - started < budget * 0.5 else [] for i in wanted}
+    from concurrent.futures import ThreadPoolExecutor
+
+    def find(i):  # three searches at a time; one scene takes about 25 seconds
+        return _candidates(scenes[i]) if time.time() - started < budget * 0.6 else []
+
+    CHOOSING["on"] = True
+    try:
+        with ThreadPoolExecutor(3) as pool:
+            pools = dict(zip(wanted, pool.map(find, wanted)))
+    finally:
+        CHOOSING["on"] = False
+    late = sum(not p for p in pools.values())
     if shuffle:  # "new footage": other files than last time
         for i, pool in pools.items():
             random.Random(shuffle * 31 + i).shuffle(pool)
-    print(f"  {sum(map(len, pools.values()))} files found for {len(wanted)} scenes", flush=True)
+    print(f"  {sum(map(len, pools.values()))} files found for {len(wanted)} scenes "
+          f"({late} without any) in {time.time() - started:.0f} s", flush=True)
     plan = _choose(scenes, pools, title)
+    spare = plan.pop("any", [])
     pieces, count = {i: [] for i in wanted}, 0
     for turn in range(3):
         new = []
         for i in wanted:
             seconds = scenes[i]["end"] - scenes[i]["start"] + 0.6
-            queue = plan.get(i) or []
-            while queue and time.time() - started < budget:
+            queue = plan.setdefault(i, [])
+            while (queue or (spare and not pieces[i])) and time.time() - started < budget:
                 left = seconds - sum(len(p["frames"]) for p in pieces[i]) / 30
                 if left <= 0.4:
                     break
-                kind, ref = queue.pop(0)
+                kind, ref = (queue or spare).pop(0)
                 if ref in used:
                     continue
                 count += 1
