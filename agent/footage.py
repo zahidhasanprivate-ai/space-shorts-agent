@@ -573,7 +573,7 @@ Files (v = video, p = photo):
 
 For every scene give the files that really show its subject, the best first, at most 4. Judge by what
 would be SEEN: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
-as well as a photo. You may use files found for another scene. Never choose: documents, letters, book pages,
+as well as a photo. You may use files found for another scene. Never choose: drawings, cartoons, concept art, animations, documents, letters, book pages,
 maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, or
 a file that only shares a word with the scene. Where a scene has a label, the file must show exactly
 the thing the label names. An empty list is better than a wrong picture.
@@ -591,11 +591,11 @@ What the narrator says while each picture is on screen:
 {lines}
 
 Which pictures must NOT be used? Reject a picture if a viewer would wonder what it has to do with the
-story or the words, or if it shows: a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
+story or the words, or if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
 street or a person unrelated to the story, black bars, or next to nothing (too dark, too blurred). Don't reject
 a picture only because it shows a similar place or a related animal.
 
-For each rejected picture give the reason: "text" (document, text, several panels, things drawn on it), "statue", "nudity", "person",
+For each rejected picture give the reason: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
 "building", "bars", "dark" or "unrelated".
 
 Return ONLY JSON: {{"reject": [{{"picture": 3, "reason": "statue"}}]}}"""
@@ -674,7 +674,7 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
                       lambda d: {int(x["picture"]) - 1: str(x.get("reason", "")) for x in d["reject"]},
                       "check of the pictures", images=[data.getvalue()], light=True)
     if len(bad) > max(1, len(pieces) // 3):  # too strict to be true: only the plain cases count
-        bad = {n: why for n, why in bad.items() if why in ("text", "statue", "nudity", "bars")}
+        bad = {n: why for n, why in bad.items() if why in ("drawing", "text", "statue", "nudity", "bars")}
     return set(bad)
 
 
