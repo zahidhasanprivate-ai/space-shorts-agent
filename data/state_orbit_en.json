@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182621,
+  "telegram_offset": 265182624,
   "next_job_id": 4,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -269,7 +269,7 @@
     },
     "2": {
       "id": "2",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T05:12:19+00:00",
       "script": {
         "topic": "Magnetars: The Universe's Deadliest Magnets",
@@ -580,7 +580,7 @@
       "script_msg_id": 63,
       "video_msg_id": 85,
       "video_file_id": "BAACAgUAAxkDAANVayJ8b4dTJ4puClPbkeP8CB6iEusAAjUnAAI1hRhVCynp8reMBOA9BA",
-      "youtube_id": null,
+      "youtube_id": "YOeLsoma_Cs",
       "parts": [],
       "part_voices": {},
       "clone": {
