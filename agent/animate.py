@@ -8,9 +8,11 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import queue
 import random
 import re
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -127,7 +129,8 @@ def thumbnail(thumb: dict, dest: Path) -> Path:
 
 # the 3D shots are drawn by WebGL; GitHub's machines have no graphics card, so in software
 GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
-RENDER_BUDGET = 1500  # seconds the drawing may take
+RENDER_BUDGET = 1080  # seconds the drawing may take
+WORKERS = 4  # browsers drawing at the same time, each its own pieces of the video
 
 
 def _launch(p):
@@ -150,25 +153,27 @@ def _video_kbps(total: float) -> int:
     return int(max(600, min(3000, kbps)))
 
 
-def _fit_detail(page, data: dict, frames: int) -> None:
-    """Draw a few frames of the 3D shots to see how long the video will take; less detail if too long."""
-    shots = [s for s in data["scenes"] if s["type"] == "shot"]
-    if not shots:
-        return
-    for scale in (0.75, 0.6, 0.48, 0.4):
+GRAB = ("async ([t, m]) => { await setFootage(m); frame(t);"
+        " return document.getElementById('c').toDataURL('image/jpeg', 0.93); }")
+
+
+def _fit_detail(page, data: dict, clips: dict, frames: int) -> float:
+    """Draw some frames to see how long the video will take; the sharpest 3D that fits the time."""
+    if not any(s["type"] == "shot" for s in data["scenes"]):
+        return 0.75
+    times = [data["duration"] * (i + 0.5) / 16 for i in range(16)]
+    for scale in (1.0, 0.85, 0.72, 0.6, 0.5):
         page.evaluate("k => S3.setup({scale: k})", scale)
-        step = max(1, len(shots) // 8)
-        times = [(s["start"] + s["end"]) / 2 for s in shots[::step]]
-        js = "ts => { for (const t of ts) { frame(t); document.getElementById('c').toDataURL('image/jpeg', 0.92).length; } }"
-        page.evaluate(js, times)  # the first time, the shaders are still being prepared
-        started = time.time()
-        page.evaluate(js, times)
+        for turn in range(2):  # the first time, the shaders are still being prepared
+            started = time.time()
+            for t in times:
+                page.evaluate(GRAB, [t, _footage_now(data, clips, t)])
         each = (time.time() - started) / len(times)
-        share = sum(s["end"] - s["start"] for s in shots) / data["duration"]
-        total = frames * (share * each + (1 - share) * 0.15)
+        total = frames * each / 2.2  # four browsers on four cores are a little over twice as fast as one
         print(f"  3D detail {scale}: {each:.2f} s per frame, about {total / 60:.0f} min", flush=True)
         if total <= RENDER_BUDGET:
-            return
+            break
+    return scale
 
 
 def _footage_now(data: dict, clips: dict, t: float) -> dict:
@@ -187,6 +192,26 @@ def _footage_now(data: dict, clips: dict, t: float) -> dict:
     return out
 
 
+def _draw_piece(page, data: dict, clips: dict, first: int, last: int, dest: Path) -> None:
+    """Frames first..last-1 as a nearly lossless piece of video."""
+    enc = subprocess.Popen(
+        ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(config.FPS),
+         "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", "-pix_fmt", "yuv420p",
+         "-threads", "1", str(dest)], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        for i in range(first, last):
+            t = i / config.FPS
+            url = page.evaluate(GRAB, [t, _footage_now(data, clips, t)])
+            enc.stdin.write(base64.b64decode(url.split(",", 1)[1]))
+        enc.stdin.close()
+        err = enc.stderr.read().decode(errors="replace")
+        if enc.wait(timeout=300) != 0:
+            raise RuntimeError(f"ffmpeg failed while encoding:\n{err[-2000:]}")
+    finally:
+        if enc.poll() is None:
+            enc.kill()
+
+
 def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) -> Path:
     from playwright.sync_api import sync_playwright
 
@@ -195,47 +220,68 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
     frames = int(total * config.FPS) + 1
     out = workdir / "final.mp4"
     kbps = _video_kbps(total)
-    cmd = [
-        "ffmpeg", "-nostdin", "-y", "-loglevel", "error",
-        "-f", "image2pipe", "-framerate", str(config.FPS), "-c:v", "mjpeg", "-i", "-",
-        "-i", str(audio),
-        "-map", "0:v", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-        "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "160k",
-        "-t", f"{total:.3f}", "-movflags", "+faststart", str(out),
-    ]
     print(f"  rendering {frames} frames ({total:.1f} s) at up to {kbps} kbps", flush=True)
     started = time.time()
-    with sync_playwright() as p:
+    clips = clips or {}
+
+    def open_page(p):
         browser = _launch(p)
         page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
-        page.goto(PAGE)
         page.on("console", lambda m: print(f"  page: {m.text[:300]}", flush=True))
+        page.goto(PAGE)
         page.evaluate("d => setup(d)", data)
-        _fit_detail(page, data, frames)
-        enc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+        return browser, page
+
+    with sync_playwright() as p:
+        browser, page = open_page(p)
         try:
-            for i in range(frames):
-                t = i / config.FPS
-                url = page.evaluate(
-                    "async ([t, m]) => { await setFootage(m); frame(t);"
-                    " return document.getElementById('c').toDataURL('image/jpeg', 0.92); }",
-                    [t, _footage_now(data, clips or {}, t)],
-                )
-                enc.stdin.write(base64.b64decode(url.split(",", 1)[1]))
-                if i and i % (config.FPS * 10) == 0:
-                    print(f"  {i}/{frames} frames, {time.time() - started:.0f} s", flush=True)
-            enc.stdin.close()
+            data["gl_scale"] = _fit_detail(page, data, clips, frames)
             if data.get("thumbnail"):
                 save_thumbnail(page, data["thumbnail"], workdir / "thumbnail.jpg")
-            err = enc.stderr.read().decode(errors="replace")
-            if enc.wait(timeout=600) != 0:
-                raise RuntimeError(f"ffmpeg failed while encoding:\n{err[-2000:]}")
         finally:
-            if enc.poll() is None:
-                enc.kill()
             browser.close()
+
+    # short pieces, so that no browser is left with all the slow scenes
+    size = config.FPS * 6
+    pieces = [(n, i, min(frames, i + size)) for n, i in enumerate(range(0, frames, size))]
+    todo, done, errors = queue.Queue(), [], []
+    for piece in pieces:
+        todo.put(piece)
+
+    def worker():
+        try:
+            with sync_playwright() as p:
+                browser, page = open_page(p)
+                try:
+                    while not errors:
+                        try:
+                            n, first, last = todo.get_nowait()
+                        except queue.Empty:
+                            return
+                        _draw_piece(page, data, clips, first, last, workdir / f"piece{n:03d}.mkv")
+                        done.append(last - first)
+                        print(f"  {sum(done)}/{frames} frames, {time.time() - started:.0f} s", flush=True)
+                finally:
+                    browser.close()
+        except Exception as e:
+            errors.append(e)
+
+    threads = [threading.Thread(target=worker, daemon=True) for _ in range(min(WORKERS, len(pieces)))]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    if errors:
+        raise RuntimeError(f"drawing the video failed: {errors[0]}") from errors[0]
+    print(f"  drawn in {time.time() - started:.0f} s", flush=True)
+    parts = workdir / "pieces.txt"
+    parts.write_text("".join(f"file 'piece{n:03d}.mkv'\n" for n, _, _ in pieces))
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(parts), "-i", str(audio),
+         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+         "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-r", str(config.FPS),
+         "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], timeout=1800)
+    for n, _, _ in pieces:
+        (workdir / f"piece{n:03d}.mkv").unlink(missing_ok=True)
     print(f"  rendered in {time.time() - started:.0f} s, {out.stat().st_size / 1e6:.1f} MB", flush=True)
 
     while out.stat().st_size > _max_bytes() and kbps > 600:  # rare: shrink further
@@ -648,16 +694,21 @@ SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", 
 
 def join_shots(scenes: list, style: int) -> None:
     """Neighbouring scenes with the same shot become one long take: g0-g1 is when it begins and ends."""
-    n, first = 0, None
+    n, first, seen = 0, None, {}
     for s in scenes:
         if s["type"] != "shot":
             first = None
             continue
-        if first and all(s.get(k) == first.get(k) for k in SAME_SHOT) and s["end"] - first["g0"] < 16:
-            s["g0"], s["v"] = first["g0"], first["v"]
+        if first and all(s.get(k) == (first["asked"] if k == "shot" else first.get(k)) for k in SAME_SHOT) and s["end"] - first["g0"] < 16:
+            s["g0"], s["v"], s["cam"] = first["g0"], first["v"], first["cam"]
+            s["shot"] = first["shot"]
         else:
             n += 1
-            first, s["g0"], s["v"] = s, s["start"], style + n
+            first, s["g0"], s["v"], s["asked"] = s, s["start"], style + n, s["shot"]
+            key = (s["shot"], s.get("body"))  # the same thing again: look at it in another way
+            s["cam"] = seen[key] = seen.get(key, -1) + 1
+            if s["shot"] == "planet" and s["cam"] and s["cam"] % 4 == 3 and s.get("body") == "neutron_star":
+                s["shot"] = "magnetic"
         for x in scenes:
             if x.get("g0") == s["g0"]:
                 x["g1"] = s["end"]
@@ -784,7 +835,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
-    clips = footage.prepare(data["scenes"], workdir, budget=900,
+    clips = footage.prepare(data["scenes"], workdir, budget=600,
                             shuffle=int(plan.get("variant") or 0) // 1000)
     import json as _json
 

@@ -31,7 +31,7 @@ vec3 tx(vec3 p){ return texture2D(tex, vec2(atan(p.z,-p.x)/6.2831853+.5, asin(cl
 void main(){ vec3 p=normalize(o), N=normalize(n), V=normalize(eye-w), l=normalize(L-w); vec3 c;
  if(cut>0. && p.x>0. && p.z>0.) discard;
  if(mode>2.5 && mode<3.5){ float f=fbm(p*5.+vec3(0,time*.12,0))*1.1+.5*fbm(p*14.-time*.2); float e=pow(1.-max(dot(N,V),0.),2.2);
-  c=mix(c2,c1,smoothstep(.45,1.,f)); if(hasTex>.5) c=mix(c,tx(p)*c1*1.5,.5); gl_FragColor=vec4(c*(1.05-.25*e)+c3*e*.8,1.); return; }
+  c=mix(c2,c1,smoothstep(.45,1.,f)); if(hasTex>.5) c=mix(c,tx(p)*c1*1.5,.5); c=c*(1.-.3*e)+c3*e*.7; gl_FragColor=vec4(c/(1.+max(0.,max(c.r,max(c.g,c.b))-.8)*.75),1.); return; }
  if(mode>4.5){ float f=fbm(p*7.+time*.1); gl_FragColor=vec4(mix(c2,c1,f)*(.55+.6*max(dot(N,V),0.)),1.); return; }
  if(hasTex>.5) c=tx(p);
  else if(mode<1.5){ float f=fbm(p*2.6+c1*9.), g=fbm(p*11.); c=mix(c2,c1,smoothstep(.32,.68,f)); c=mix(c,c3,smoothstep(.55,.75,g)*.6); c*=.65+.6*g; }
@@ -92,7 +92,23 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
  if(water>0.){ float up=d.y*.5+.5; vec3 c=mix(hor*.35,top,smoothstep(.2,1.,up)); float a=atan(d.x,d.z); float r=pow(noise(vec3(a*16.,time*.25,1.))*noise(vec3(a*31.,time*.4,5.)),1.2); c+=sunc*r*smoothstep(-.1,.9,d.y)*.9; c+=sunc*pow(s,24.)*.8; gl_FragColor=vec4(c,1.); return; }
  vec3 c=mix(hor,top,pow(clamp(d.y*1.5,0.,1.),.6)); c+=sunc*(pow(s,700.)*4.+pow(s,14.)*.35+pow(s,3.)*.12);
  if(cloud>0.&&d.y>.01){ vec3 p=vec3(d.xz/(d.y+.12)*1.1+time*.02,time*.015); float n=fbm(p+.6*fbm(p*2.)); float k=smoothstep(.62-.35*cloud,.95-.3*cloud,n)*smoothstep(0.,.18,d.y); c=mix(c,mix(hor*.75,sunc*1.02,smoothstep(.8,.45,n)),k*.85); } gl_FragColor=vec4(c,1.); }`],
+    // the finished picture, its jagged edges smoothed (much quicker in software than multisampling)
+    post: [`attribute vec2 a; uniform float fac; varying vec2 q; void main(){ q=(a*.5+.5)*fac; gl_Position=vec4(a,0.,1.); }`,
+`uniform sampler2D tex; uniform vec2 d; uniform float fac; varying vec2 q; vec3 g(vec2 o){ return texture2D(tex,clamp(q+o*d,d*.5,vec2(fac)-d*.5)).rgb; } float l(vec3 c){ return dot(min(c,1.),vec3(.3,.59,.11)); }
+void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1.,-1.))),c=l(g(vec2(-1.,1.))),e=l(g(vec2(1.,1.))); float lo=min(m,min(min(a,b),min(c,e))),hi=max(m,max(max(a,b),max(c,e)));
+ if(hi-lo<max(.04,hi*.1)){ gl_FragColor=vec4(M,1.); return; } vec2 v=vec2(-((a+b)-(c+e)),(a+c)-(b+e)); float r=max((a+b+c+e)*.03,.008); v=clamp(v/(min(abs(v.x),abs(v.y))+r),-6.,6.);
+ vec3 A=.5*(g(v*-.1667)+g(v*.1667)),B=A*.5+.25*(g(v*-.5)+g(v*.5)); float z=l(B); gl_FragColor=vec4(z<lo||z>hi?A:B,1.); }`],
   };
+  let FBO = null, FTEX = null, FDEP = null, FAC = 1;
+  const HEAVY = { black_hole: .62, hurricane: .8 };  // soft pictures that cost the most are drawn smaller
+  function target() {
+    if (FBO && FBO.w === GW) return;
+    FBO = FBO || gl.createFramebuffer(); FTEX = FTEX || gl.createTexture(); FDEP = FDEP || gl.createRenderbuffer(); FBO.w = GW;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, FTEX); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, GW, GH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, FDEP); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, GW, GH);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, FTEX, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, FDEP);
+  }
   function prog(name) {
     if (PROG[name]) return PROG[name];
     const p = gl.createProgram();
@@ -132,11 +148,11 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
   const SHIFT = 0.055;  // the subject sits a little above the middle, over the subtitles
   function look(eye, at, fov = 55, roll = 0) {
     const F = norm(sub(at, eye)); let Rt = norm(cross(F, [Math.sin(roll), Math.cos(roll), 0])); const U = cross(Rt, F);
-    const fy = Math.tan(fov * Math.PI / 360), fx = fy * GW / GH, n = 0.02, f = 900;
+    const fy = Math.tan(fov * Math.PI / 360), fx = fy * GW / GH, n = 0.1, f = 900;
     const V = [Rt[0], U[0], -F[0], 0, Rt[1], U[1], -F[1], 0, Rt[2], U[2], -F[2], 0, -dot(Rt, eye), -dot(U, eye), dot(F, eye), 1];
     const P = [1 / fx, 0, 0, 0, 0, 1 / fy, 0, 0, 0, -SHIFT, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0], VP = new Float32Array(16);
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += P[k * 4 + r] * V[c * 4 + k]; VP[c * 4 + r] = s; }
-    CAM = { eye, at, F: sub(F, mul(U, SHIFT * fy)), U, Rt, f: [fx, fy], VP, px: GH / fy };
+    CAM = { eye, at, F: sub(F, mul(U, SHIFT * fy)), U, Rt, f: [fx, fy], VP, px: GH * FAC / fy };
   }
   const clip = p => { const m = CAM.VP; return [0, 1, 2, 3].map(r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r]); };
   // where a point is on the 1080x1920 picture, and how many pixels one unit is there
@@ -157,8 +173,8 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
     exoplanet: { mode: 2, c: [[.2, .65, .62], [.1, .3, .45], [.75, .95, .8]], atm: [.3, .9, .8] }, asteroid: { mode: 1, c: [[.5, .45, .4], [.26, .23, .21], [.62, .56, .5]], rough: .55, bump: 10 },
     comet: { mode: 1, c: [[.6, .62, .66], [.3, .32, .36], [.85, .9, .95]], rough: .4, bump: 8 },
     sun: { mode: 3, c: [[1.25, .95, .55], [1, .42, .08], [1.2, .6, .2]], glow: [1, .55, .2], tex: "sun" }, red_star: { mode: 3, c: [[1.2, .5, .25], [.75, .12, .04], [1, .3, .12]], glow: [1, .25, .1] },
-    blue_star: { mode: 3, c: [[.95, 1.1, 1.3], [.3, .5, 1.1], [.5, .7, 1.2]], glow: [.35, .55, 1] }, white_dwarf: { mode: 3, c: [[1.2, 1.25, 1.3], [.8, .9, 1.1], [.9, 1, 1.2]], glow: [.7, .85, 1] },
-    neutron_star: { mode: 3, c: [[1.1, 1.25, 1.4], [.5, .7, 1.2], [.7, .9, 1.3]], glow: [.45, .7, 1] },
+    blue_star: { mode: 3, c: [[.95, 1.1, 1.3], [.3, .5, 1.1], [.5, .7, 1.2]], glow: [.35, .55, 1] }, white_dwarf: { mode: 3, c: [[1, 1.05, 1.15], [.5, .62, .85], [.9, 1, 1.2]], glow: [.7, .85, 1] },
+    neutron_star: { mode: 3, c: [[.75, .95, 1.2], [.1, .25, .75], [.45, .75, 1.2]], glow: [.45, .7, 1] },
   };
   const isStar = b => BODY[b] && BODY[b].mode === 3;
   function sprite(c, r, col, a, pw = 2, edge = 0, over = false) {
@@ -276,7 +292,13 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
   const SHOTS = {
     planet(s, p, d, t, v) {
       const b = s.body, k = go(p, d), star = isStar(b), near = v % 4 === 1 ? [3.2, 5.6] : v % 4 === 3 ? [6.6, 3.6] : [7.5, 4.9], z = BODY[b] && BODY[b].ring ? 1.75 : star ? 1.35 : 1;
-      arc(v, k, near[0] * z, near[1] * z); space(star ? .7 : 1); body(b, [0, 0, 0], b === "comet" ? .42 : 1, t, SUN, b === "comet" ? { amb: .2 } : {}); if (b === "comet") sprite([0, 0, 0], 1.5, [.5, .8, 1], .7, 2);
+      const cam = (s.cam || 0) % 4, side = v % 2 ? 1 : -1;
+      if (cam === 1) {  // low over the surface, the horizon tilted
+        const a = side * (.2 + .5 * k) + v, e = polar(star ? 1.9 : mix(1.75, 1.5, k), a, .34), f = polar(1, a + side * .95, .12); look(e, mix3(f, [0, 0, 0], .12), 62, side * .2);
+      } else if (cam === 2) {  // far off, then rushing in
+        const q = inOut(p / Math.min(2.2, d * .6)); look(polar(mix(26, 5.2, q) * z - .05 * p, side * (1.5 - .9 * q), mix(.6, .1, q)), [0, 0, 0], 55, side * .3 * (1 - q));
+      } else arc(v, k, near[0] * z, near[1] * z);
+      space(star ? .7 : 1); body(b, [0, 0, 0], b === "comet" ? .42 : 1, t, SUN, b === "comet" ? { amb: .2 } : {}); if (b === "comet") sprite([0, 0, 0], 1.5, [.5, .8, 1], .7, 2);
       if (b === "neutron_star") { const a = t * 2.2, ax = norm([Math.sin(a) * .5, 1, Math.cos(a) * .5]); for (const w of [70, 22]) { line([[0, 0, 0], mul(ax, 9)], w, q => [.5, .75, 1, .5 * (1 - q)]); line([[0, 0, 0], mul(ax, -9)], w, q => [.5, .75, 1, .5 * (1 - q)]); } lines(); }
       if (b === "comet") specks(2600, 8, (i, r) => { const q = (r() + t * .12) % 1, w = .18 + q * 1.5, a = r() * TAU, z2 = Math.sqrt(r()) * w; return [q * 9 + .3, q * 3.2 + Math.cos(a) * z2, -q * 3 + Math.sin(a) * z2, .5, .8, 1, .3 * (1 - q), .07]; });
       if (star) specks(500, 21, (i, r) => { const a = r() * TAU, z = r() * 2 - 1, q = (r() + t * (.06 + .1 * r())) % 1, m = Math.sqrt(1 - z * z), R = 1 + q * 1.6; return [Math.cos(a) * m * R, z * R, Math.sin(a) * m * R, ...BODY[b].glow, .7 * (1 - q), .03]; });
@@ -288,6 +310,11 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
       body(a, [0, 0, 0], a === "sun" || isStar(a) ? .85 : 1.05, t, SUN, {}); if (a === "black_hole") { blend(null); sprite([0, 0, 0], 1.6, GOLD, 1, 1.5, .5); }
       line(circle([0, 0, 0], R, [1, 0, 0], [0, 0, 1], A - TAU * .98 * out3(p / 1.6), A), 11, trail(BLUE, 1)); lines(); body(b, pos, a === "sun" || isStar(a) ? .42 : .34, t, L, { amb: .08 });
       return { at: pos, r: .42, at2: [0, 0, 0] };
+    },
+    magnetic(s, p, d, t, v) {  // the lines of force round a star or a planet
+      const b = BODY[s.body] ? s.body : "neutron_star", k = go(p, d, .3), on = out3((p - .2) / 1.8), ax = norm([.28, 1, .1]), A = norm(cross(ax, [0, 0, 1])), B = cross(ax, A); arc(v, k, 13, 10.5, 1, [0, 0, 0], [.18, .3]); space(.8); body(b, [0, 0, 0], 1, t, SUN);
+      for (let j = 0; j < 14; j++) { const w = j / 14 * TAU + t * (b === "neutron_star" ? .9 : .25), e = add(mul(A, Math.cos(w)), mul(B, Math.sin(w))); for (const L of [1.9, 3, 4.6]) line(Array.from({ length: 41 }, (_, i) => { const q = mix(.0, Math.PI, i / 40), r = L * Math.sin(q) ** 2; return add(mul(ax, r * Math.cos(q)), mul(e, r * Math.sin(q))); }), 6, q => { const f = (q * 2 - t * .9 + j * .37 + L) % 1, g = f < 0 ? f + 1 : f; return [.45, .75, 1, q <= on ? .22 + .85 * Math.pow(g, 6) : 0]; }); } lines();
+      if (b === "neutron_star") for (const g of [1, -1]) line([mul(ax, g), mul(ax, g * 10)], 46, q => [.5, .75, 1, .55 * on * (1 - q)]); lines(); return { at: [0, 0, 0], r: 1.1 };
     },
     system(s, p, d, t, v) {  // the solar system, from above and then from the side
       const k = go(p, d, .35), q = inOut(k); look(polar(mix(21, 27, q), v + .5 * q, mix(1.25, .33, q)), [0, 0, 0]); space(.8); body("sun", [0, 0, 0], .6, t, SUN);
@@ -392,7 +419,7 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
       if (gl && o.scale) { GW = cv.width = Math.round(1080 * o.scale); GH = cv.height = Math.round(1920 * o.scale); if (SKY) return true; }
       if (!gl) {
         cv = document.createElement("canvas"); GW = cv.width = Math.round(1080 * (o.scale || .75)); GH = cv.height = Math.round(1920 * (o.scale || .75));
-        gl = cv.getContext("webgl", { antialias: true, alpha: false, preserveDrawingBuffer: true }); if (!gl) throw new Error("no WebGL");
+        gl = cv.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: true }); if (!gl) throw new Error("no WebGL");
         const sph = n => { const v = [], P = (i, j) => { const a = j / n * TAU * 1, b = i / (n / 2) * Math.PI; return [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; }; for (let i = 0; i < n / 2; i++) for (let j = 0; j < n; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), d = P(i + 1, j + 1); v.push(...a, ...b, ...c, ...c, ...b, ...d); } return new Float32Array(v); };
         for (const [k, n] of [["big", 120], ["small", 36]]) { const v = sph(n); upload(k, v); BUF[k + "N"] = v.length / 3; } upload("quad", new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
       }
@@ -407,8 +434,10 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
   // Draws the shot; returns {canvas, anchors...} or null if 3D isn't possible
   function draw(s, p, d, t, v) {
     const f = SHOTS[s.shot]; if (!gl || failed || !f) return null;
-    gl.viewport(0, 0, GW, GH); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = [];
+    target(); FAC = HEAVY[s.shot] || 1; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = [];
     const a = f(s, Math.max(0, p), Math.max(.5, d), t, v), o = { canvas: cv, k: a.k };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, GW, GH); blend(null); depth(false, false);
+    const P = use("post", { tex: FTEX, d: [1 / GW, 1 / GH], fac: FAC }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     for (const [n, w] of [["at", a.r || 1], ["at2", a.r2 || a.r || 1]]) if (a[n]) { const q = at2d(a[n]); if (q) o[n] = { x: q.x, y: q.y, r: q.s * w }; }
     if (a.marks) o.marks = a.marks.map(at2d); return o;
   }

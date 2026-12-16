@@ -173,19 +173,25 @@ def planet_textures(names) -> dict:
     import base64
     import time
 
+    keep = config.ROOT / ".textures"  # kept between runs by the workflow: Wikimedia limits how often we may ask
+    keep.mkdir(exist_ok=True)
     out = {}
     for name in sorted(n for n in names if n in TEXTURES):
+        file = keep / f"{name}.jpg"
         url = f"https://commons.wikimedia.org/wiki/Special:FilePath/Solarsystemscope_texture_2k_{TEXTURES[name]}.jpg"
-        for attempt in range(3):
+        for attempt in range(4):
+            if file.exists():
+                break
             try:
+                time.sleep(2 + 12 * attempt)
                 resp = requests.get(url, headers={"User-Agent": "space-video-maker/1.0"}, timeout=60)
                 resp.raise_for_status()
                 if not resp.headers.get("content-type", "").startswith("image/"):
                     raise ValueError("not a picture")
-                out[name] = "data:image/jpeg;base64," + base64.b64encode(resp.content).decode()
-                break
+                file.write_bytes(resp.content)
             except (requests.RequestException, ValueError) as e:
                 print(f"  map of {name}: {str(e)[:120]}", flush=True)
-                time.sleep(3 * (attempt + 1))
+        if file.exists():
+            out[name] = "data:image/jpeg;base64," + base64.b64encode(file.read_bytes()).decode()
     print(f"  {len(out)} planet maps", flush=True)
     return out

@@ -217,6 +217,7 @@ SHOTS = {
         "collision": "two galaxies falling into each other. no fields",
         "black_hole": "a black hole with its glowing disk, bending light. fields: victim (optional body being swallowed)",
         "gravity": "space shown as a grid bending under something heavy. fields: body, orbiter",
+        "magnetic": "the lines of magnetic force round a star or planet, fields: body",
         "compare": "a small thing, then the camera pulls back to show the huge one beside it. fields: small, big, ratio (big diameter / small diameter), small_label, big_label",
         "distance": "a flight along the line between two bodies. fields: from, to, from_label, to_label",
         "travel": "rushing through space past worlds. fields: vehicle (light or ship)",
@@ -261,7 +262,7 @@ Scene types:
   object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
   the name of the place, animal or thing, only when viewers can't know it). Every footage scene gets
   a DIFFERENT, concrete query; never a vague one like "deep space void".
-- "bars": only when 2-4 amounts are compared: growing bars, the biggest last. fields: items:
+- "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
   [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
 
 Any shot or footage scene may also have:
@@ -275,7 +276,10 @@ Any shot or footage scene may also have:
 Cut often, but let a thought continue: two neighbouring scenes may use the same shot with the same
 fields (then the camera simply goes on, and only value or mark changes). Otherwise change the shot
 every time, and use as many different shots as the story allows. The first scene must be the most
-striking picture of the whole video; the last one a picture that stays in the mind.
+striking picture of the whole video; the last one a picture that stays in the mind. Show the same
+single object ("planet" with the same body) in at most four scenes: show what it DOES instead (its
+gravity, its magnetism, its inside, what it swallows or burns, how big it is next to something known).
+Labels under "compare" name the two bodies that are shown, nothing else.
 
 "body", "center", "orbiter", "victim", "from", "to", "small", "big" must be one of: {bodies}.
 All text in {language}. Never invent facts. {digits_rule}
@@ -388,7 +392,7 @@ def _validate_scenes(data: dict) -> dict:
             for i in items:
                 i["value"] = _num(i.get("value"))
             items = [i for i in items if i["value"] > 0]
-            if len(items) < 2:
+            if len(items) < 2 or max(i["value"] for i in items) < 1.2 * min(i["value"] for i in items):
                 s["type"] = "body"
                 s.setdefault("body", default_body())
             s["items"] = items[:4]

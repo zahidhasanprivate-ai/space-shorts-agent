@@ -57,7 +57,7 @@ jobs:
   agent:
     name: ${{ matrix.channel }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 85
     strategy:
       fail-fast: false
       matrix:
@@ -146,6 +146,14 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-${{ env.WHISPER_MODEL }}
 
+      - name: Keep the planet maps between runs
+        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .textures
+          key: planets-${{ github.run_id }}-${{ matrix.channel }}
+          restore-keys: planets-
+
       - name: Install the voice cloning tools
         if: env.ACTION == 'voice-clone-test'
         run: |
@@ -169,7 +177,7 @@ jobs:
           ) || echo "AI enhancer could not be installed"
 
       - name: Run the agent
-        timeout-minutes: 45
+        timeout-minutes: 70
         if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
         run: python -m agent "$ACTION"
 
