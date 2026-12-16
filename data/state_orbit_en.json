@@ -1,9 +1,10 @@
 {
   "telegram_offset": 265182621,
-  "next_job_id": 3,
+  "next_job_id": 4,
   "topics_done": [
     "Rogue planets wandering deep space",
-    "Magnetars: The Universe's Deadliest Magnets"
+    "Magnetars: The Universe's Deadliest Magnets",
+    "Victory Day of Bangladesh greeting 2026"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -557,6 +558,113 @@
       "voice_file_id": "CQACAgUAAxkDAANDayIm2DHVsByp89RlvebLxOKjAAQkJAACNYUQVX6Ywqxk9k9aPQQ",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANGayIsPd3ZestZARjsqicz_UK6ge8AAjokAAI1hRBVCOCTbMzMcoM9BA"
+    },
+    "3": {
+      "id": "3",
+      "status": "cloning",
+      "created": "2026-12-16T07:26:40+00:00",
+      "script": {
+        "topic": "Victory Day of Bangladesh greeting 2026",
+        "title": "Bangladesh From Space 🇧🇩 Happy Victory Day",
+        "description": "16 December is Victory Day in Bangladesh. With deep respect to the martyrs and the freedom fighters of 1971, warm Victory Day wishes from Orbit Tales English.\n\nMelody: Dhono Dhanne Pushpe Bhora (Dwijendralal Ray)",
+        "tags": [
+          "Victory Day",
+          "Bangladesh",
+          "16 December",
+          "Bijoy Dibosh",
+          "Bangladesh from space",
+          "1971",
+          "Orbit Tales English"
+        ],
+        "image_queries": [
+          "Ganges River Delta"
+        ],
+        "fixed": true,
+        "end_note": "Happy Victory Day",
+        "tune": "dhono-dhanne",
+        "end_card": 5.0,
+        "tts_style": "# AUDIO PROFILE\nA warm, dignified Bangladeshi narrator speaking English, with a deep love for his country.\n\n## SCENE\nVictory Day morning. He speaks softly and sincerely to viewers around the world.\n\n### DIRECTOR'S NOTES\nStyle: natural, heartfelt, calm and proud; solemn and slower when honouring the martyrs; warm, smiling\nand full of hope in the final greeting. Never shouting, never like an advert.\nKeep the same voice, distance and loudness from the first word to the last.\nPace: measured, with a real pause at each full stop.\nAccent: clear, neutral English. Pronounce every word fully.\n\n#### TRANSCRIPT\n",
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh.",
+            "heading": "Bangladesh from space",
+            "body": "earth",
+            "query": "Ganges River Delta",
+            "photos": [
+              {
+                "nasa": "sts066-92-013"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "dawn",
+            "heading": "16 December 1971",
+            "say": "Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land."
+          },
+          {
+            "type": "footage",
+            "say": "We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country.",
+            "heading": "With deep respect",
+            "body": "earth",
+            "query": "Jatiyo Smriti Soudho",
+            "photos": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jatiyo_Smriti_Soudho_%285963459115%29.jpg",
+                "credit": "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jatiyo_Smriti_Soudho_%287990697040%29.jpg",
+                "credit": "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "flag",
+            "say": "And gave us our pride, this flag of red and green.",
+            "heading": ""
+          },
+          {
+            "type": "footage",
+            "say": "The universe is endless, but the place dearest to our hearts has a single name. Bangladesh.",
+            "heading": "The place we call home",
+            "body": "earth",
+            "query": "Bangladesh sunrise",
+            "photos": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Sunrise_in_Dohokula%2C_Kushtia_Sadar_Upazila.jpg/1920px-Sunrise_in_Dohokula%2C_Kushtia_Sadar_Upazila.jpg",
+                "credit": "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "greeting",
+            "heading": "Happy Victory Day",
+            "say": "From all of us at Orbit Tales English, happy Victory Day.",
+            "date": "16 December"
+          }
+        ],
+        "thumbnail": {
+          "victory": true,
+          "text": "Happy Victory Day Bangladesh",
+          "badge": "16 December",
+          "body": "earth"
+        },
+        "script": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh. Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land. We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country. And gave us our pride, this flag of red and green. The universe is endless, but the place dearest to our hearts has a single name. Bangladesh. From all of us at Orbit Tales English, happy Victory Day."
+      },
+      "script_msg_id": 72,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-16T07:26:42+00:00"
+      }
     }
   },
   "reading": {
