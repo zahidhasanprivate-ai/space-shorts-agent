@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235175,
+  "telegram_offset": 749235176,
   "next_job_id": 4,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -571,7 +571,7 @@
     },
     "3": {
       "id": "3",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T07:26:33+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
@@ -673,7 +673,7 @@
       "script_msg_id": 23,
       "video_msg_id": 34,
       "video_file_id": "BAACAgUAAxkDAAMiayJGwoe5mwvavr2tNZTU4wc39f4AAochAALcMxFVQOd0HpkucRc9BA",
-      "youtube_id": null,
+      "youtube_id": "Z1qh-XGbg-w",
       "parts": [],
       "part_voices": {},
       "clone": {
