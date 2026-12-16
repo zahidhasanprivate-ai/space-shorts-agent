@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235171,
+  "telegram_offset": 749235175,
   "next_job_id": 4,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -314,7 +314,7 @@
     },
     "2": {
       "id": "2",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T07:02:45+00:00",
       "script": {
         "topic": "The Ocean Brinicle",
@@ -556,7 +556,7 @@
       "script_msg_id": 21,
       "video_msg_id": 28,
       "video_file_id": "BAACAgUAAxkDAAMcayJFkvCY5gYwXafU_wMLKHlZSb4AAoEhAALcMxFVlVQm1Hvvcg89BA",
-      "youtube_id": null,
+      "youtube_id": "PeayPB_W7U8",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -571,7 +571,7 @@
     },
     "3": {
       "id": "3",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T07:26:33+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
@@ -663,18 +663,28 @@
           "badge": "16 December",
           "body": "earth"
         },
-        "script": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh. Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land. We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country. And gave us our pride, this flag of red and green. This planet is full of beautiful places, but the place dearest to our hearts has a single name. Bangladesh. From all of us at Terra Tales, happy Victory Day."
+        "script": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh. Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land. We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country. And gave us our pride, this flag of red and green. This planet is full of beautiful places, but the place dearest to our hearts has a single name. Bangladesh. From all of us at Terra Tales, happy Victory Day.",
+        "credits": [
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+        ]
       },
       "script_msg_id": 23,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 34,
+      "video_file_id": "BAACAgUAAxkDAAMiayJGwoe5mwvavr2tNZTU4wc39f4AAochAALcMxFVQOd0HpkucRc9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-16T07:26:35+00:00"
-      }
+        "requested": "2026-12-16T07:26:35+00:00",
+        "file_id": "CQACAgUAAxkDAAMbayJEK7XMB8UztzY2SBLuHju-qicAAnkhAALcMxFVKRaqi6ar2YI9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMbayJEK7XMB8UztzY2SBLuHju-qicAAnkhAALcMxFVKRaqi6ar2YI9BA",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMjayJGw8UpfE2bCt76sl2MZ-TfWx4AAoghAALcMxFVMwXi9PC9GZQ9BA"
     }
   }
 }
