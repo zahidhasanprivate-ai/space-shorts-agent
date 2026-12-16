@@ -125,12 +125,17 @@ def thumbnail(thumb: dict, dest: Path) -> Path:
             browser.close()
 
 
+# the 3D shots are drawn by WebGL; GitHub's machines have no graphics card, so in software
+GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+RENDER_BUDGET = 1500  # seconds the drawing may take
+
+
 def _launch(p):
     try:
-        return p.chromium.launch()
+        return p.chromium.launch(args=GL_ARGS)
     except Exception as e:  # no bundled Chromium (e.g. on a laptop): use installed Chrome
         print(f"  bundled Chromium not available ({str(e)[:80]}); trying Chrome", flush=True)
-        return p.chromium.launch(channel="chrome")
+        return p.chromium.launch(channel="chrome", args=GL_ARGS)
 
 
 def _max_bytes() -> int:
@@ -143,6 +148,27 @@ def _video_kbps(total: float) -> int:
     """Highest video bitrate that keeps the file under the size limit."""
     kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.93 - 160
     return int(max(600, min(3000, kbps)))
+
+
+def _fit_detail(page, data: dict, frames: int) -> None:
+    """Draw a few frames of the 3D shots to see how long the video will take; less detail if too long."""
+    shots = [s for s in data["scenes"] if s["type"] == "shot"]
+    if not shots:
+        return
+    for scale in (0.75, 0.6, 0.48, 0.4):
+        page.evaluate("k => S3.setup({scale: k})", scale)
+        step = max(1, len(shots) // 8)
+        times = [(s["start"] + s["end"]) / 2 for s in shots[::step]]
+        js = "ts => { for (const t of ts) { frame(t); document.getElementById('c').toDataURL('image/jpeg', 0.92).length; } }"
+        page.evaluate(js, times)  # the first time, the shaders are still being prepared
+        started = time.time()
+        page.evaluate(js, times)
+        each = (time.time() - started) / len(times)
+        share = sum(s["end"] - s["start"] for s in shots) / data["duration"]
+        total = frames * (share * each + (1 - share) * 0.15)
+        print(f"  3D detail {scale}: {each:.2f} s per frame, about {total / 60:.0f} min", flush=True)
+        if total <= RENDER_BUDGET:
+            return
 
 
 def _footage_now(data: dict, clips: dict, t: float) -> dict:
@@ -185,7 +211,9 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
         browser = _launch(p)
         page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
         page.goto(PAGE)
+        page.on("console", lambda m: print(f"  page: {m.text[:300]}", flush=True))
         page.evaluate("d => setup(d)", data)
+        _fit_detail(page, data, frames)
         enc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             for i in range(frames):
@@ -329,7 +357,7 @@ AMBIENCE = {
 }
 
 TRANSITION_SOUNDS = {"push": ("whoosh", -3), "rise": ("whoosh", -4), "zoom": ("whoosh", -2), "whip": ("swish", -4),
-                     "wipe": ("whoosh", -4), "iris": ("air", 0), "blinds": ("swish", -8), "fade": ("air", -4), "dip": ("boom", -8)}
+                     "wipe": ("whoosh", -4), "iris": ("air", 0), "blinds": ("swish", -8), "cut": ("whoosh", -9), "fade": ("air", -4), "dip": ("boom", -8)}
 TRANSITION_SETS = [("push", "zoom"), ("whip", "wipe"), ("rise", "iris"), ("zoom", "rise"), ("push", "iris"),
                    ("whip", "rise"), ("wipe", "zoom")]
 
@@ -342,6 +370,12 @@ def transitions(scenes: list, variant: int, calm: bool = False) -> None:
     last = ""
     for i, s in enumerate(scenes):
         if i == 0:
+            continue
+        if not calm:  # like the best science Shorts: plain cuts, now and then a move that fits the story
+            if s.get("g0") is not None and s["g0"] == scenes[i - 1].get("g0"):
+                s["tr"] = "go_on"  # the same shot simply continues
+            else:
+                s["tr"] = last = rnd.choices(["cut", "fade", "zoom", "whip"], [10, 2, 2 if last != "zoom" else 0, 1 if last != "whip" else 0])[0]
             continue
         real = s["type"] == "footage" and scenes[i - 1]["type"] == "footage"
         if calm:
@@ -372,7 +406,35 @@ def sound_events(data: dict) -> list:
         if s.get("tr") in TRANSITION_SOUNDS:
             name, db = TRANSITION_SOUNDS[s["tr"]]
             add(max(0.0, t0 - 0.1), name, db)
-        if kind == "hook":
+        if s.get("value"):
+            for k in range(6):
+                add(t0 + 0.3 + k * 0.13, "tick", -6)
+            add(t0 + 1.25, "boom", -8)
+        if s.get("mark"):
+            add(t0 + 0.4, "pop", -2)
+        if kind == "shot":
+            if s["tr"] == "go_on" if "tr" in s else False:
+                continue
+            shot, g = s["shot"], s.get("g1", s["end"]) - t0
+            if shot == "explosion":
+                at = min(1.7, g * 0.4)
+                add(t0 + max(0, at - 1.2), "riser")
+                add(t0 + at, "blast")
+            elif shot == "impact":
+                at = min(2.6, g * 0.55)
+                add(t0 + max(0, at - 1.2), "riser", -2)
+                add(t0 + at, "blast", -2)
+            elif shot in ("travel", "volcano", "black_hole", "hurricane"):
+                add(t0, "rumble", -2 if shot == "travel" else -5)
+            elif shot == "globe":
+                add(t0 + min(2.6, g * 0.6) * 0.8, "pop")
+            elif shot in ("compare", "gravity", "layers"):
+                add(t0 + 0.4, "riser", -8)
+            elif shot in ("orbit", "system", "helix", "distance"):
+                add(t0 + 0.2, "zip", -6)
+            else:
+                add(t0 + 0.1, "air", -2)
+        elif kind == "hook":
             add(t0 + 0.15, "boom", -4)
             add(t0 + 0.8, "chime", -6)
         elif kind in ("body", "outro"):
@@ -420,10 +482,11 @@ def sound_events(data: dict) -> list:
             if s.get("shot") == "greeting":
                 add(t0 + 1.0, "chime", -4)
         elif kind == "footage":
-            add(t0 + 0.05, "zip", -4)
-            add(t0 + 0.4, "chime", -10)
+            if not data.get("cinema"):
+                add(t0 + 0.05, "zip", -4)
+                add(t0 + 0.4, "chime", -10)
             if s.get("label"):
-                add(t0 + 0.7, "pop")
+                add(t0 + 0.4, "pop", -6)
         elif kind == "diagram":
             add(t0 + 0.1, "zip", -4)
             labels = s.get("labels") or []
@@ -532,6 +595,74 @@ def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
     return dest
 
 
+SHOT_BODIES = {"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula", "universe": "universe", "rocket": "travel"}
+
+
+def cinematic(scenes: list) -> list:
+    """Turn scenes of the older kinds (pictures with titles) into moving 3D shots. Number cards, lists
+    and charts stay as they are. A journey of scale becomes one shot per object."""
+    out, earth = [], config.TOPIC == "earth"
+
+    def of(body):
+        body = body or ("earth" if earth else "galaxy")
+        if earth:
+            return {"shot": "globe", "body": "earth"}
+        return {"shot": SHOT_BODIES.get(body, "planet"), "body": body}
+
+    for s in scenes:
+        s, kind = dict(s), s["type"]
+        if kind == "footage" or kind == "shot":
+            pass
+        elif earth and kind in ("hook", "outro"):
+            if s.get("query"):
+                s["type"] = "footage"
+        elif kind in ("hook", "outro", "body"):
+            s.update(of(s.get("body")), type="shot")
+            if s.get("measure"):
+                s["value"] = s["measure"]
+        elif kind == "number" and s.get("body") and not earth:
+            num = f"{s.get('value', 0):g}" if s.get("value", 0) < 1000 else f"{s['value']:,.0f}"
+            s.update(of(s["body"]), type="shot", value=f"{num} {s.get('unit', '')}".strip())
+        elif kind in ("distance", "compare", "travel", "orbit", "explosion"):
+            s.update(type="shot", shot=kind)
+            if kind == "travel" and s.get("speed"):
+                s["value"] = s["speed"]
+        elif kind == "diagram":
+            s.update(of(s.get("body")), type="shot")
+            if s["shot"] in ("planet", "globe"):
+                s["shot"] = "layers"
+        elif kind == "zoom" and s.get("items"):
+            words, items = str(s.get("say", "")).split(), s["items"]
+            per = max(1, len(words) // len(items))
+            for i, it in enumerate(items):
+                say = words[i * per:(i + 1) * per] if i < len(items) - 1 else words[i * per:]
+                if say:
+                    out.append(dict(of(it.get("body")), type="shot", label=it.get("label"), say=" ".join(say)))
+            continue
+        out.append(s)
+    return out
+
+
+SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
+
+
+def join_shots(scenes: list, style: int) -> None:
+    """Neighbouring scenes with the same shot become one long take: g0-g1 is when it begins and ends."""
+    n, first = 0, None
+    for s in scenes:
+        if s["type"] != "shot":
+            first = None
+            continue
+        if first and all(s.get(k) == first.get(k) for k in SAME_SHOT) and s["end"] - first["g0"] < 16:
+            s["g0"], s["v"] = first["g0"], first["v"]
+        else:
+            n += 1
+            first, s["g0"], s["v"] = s, s["start"], style + n
+        for x in scenes:
+            if x.get("g0") == s["g0"]:
+                x["g1"] = s["end"]
+
+
 def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -> list:
     """Pictures for the scenes that aren't footage: s["bg"] behind the animation (blurred), s["pic"]
     filling the screen (sharp). On Earth channels they always come from the story's own footage; on
@@ -633,7 +764,11 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     total = duration(audio)
     if voice and not plan.get("words"):
         plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
+    cinema = not plan.get("end_note")  # greeting cards keep their own look
+    if cinema:
+        plan = dict(plan, scenes=cinematic(plan["scenes"]))
     data = timeline(plan, total - end_card)
+    data["cinema"] = cinema
     data["duration"] = total
     if end_card:
         data["end_card"] = total - end_card
@@ -647,6 +782,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["style"] = style
     data["topic"] = config.TOPIC
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
+    join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=900,
                             shuffle=int(plan.get("variant") or 0) // 1000)
@@ -659,6 +795,16 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if any(f'"{b}"' in used for b in ("blue_star", "white_dwarf")):
         wanted.add("sun")  # the real Sun, tinted, stands in for other stars
     data["photos"] = imagery.planet_photos(wanted)
+    shots = [s for s in data["scenes"] if s["type"] == "shot"]
+    if shots:
+        names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots)} | ({"earth"} if config.TOPIC == "earth" else set())
+        if any(s["shot"] in ("system", "helix", "travel") for s in shots):
+            names |= set(imagery.TEXTURES)
+        if any(s["shot"] in ("gravity", "orbit") for s in shots):
+            names |= {"sun", "earth"}
+        data["textures"] = imagery.planet_textures(names)
+        if data["textures"]:
+            (workdir / "credits.json").write_text(_json.dumps([*footage.used_credits(), imagery.TEXTURE_CREDIT], ensure_ascii=False))
     # the video's number picks its looks, so neighbouring videos never look alike
     key = plan.get("title") or plan["script"]
     variant = int(plan.get("variant") or int(hashlib.sha1(key.encode()).hexdigest()[:6], 16))

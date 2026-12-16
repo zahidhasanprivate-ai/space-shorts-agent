@@ -9,6 +9,7 @@
 </head>
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="space3d.js"></script>
 <script>
 // Draws one frame of an animated space explainer at a given time.
 // Python calls setup(data) once, then frame(t) for every frame and grabs the canvas.
@@ -1038,6 +1039,7 @@ function reveal(str, x, y, o, p) {
 }
 
 function heading(s, p) {
+  if (D.cinema) return;  // the picture and the subtitles tell the story
   if (KIT.title === 0) {
     if (s.heading) kinetic(s.heading, W / 2, 330, { size: 70, lines: 2 }, p);
     if (s.highlight) kinetic(s.highlight, W / 2, s.heading ? 455 : 380, { size: 84, color: YELLOW, glow: `rgba(${GLOW},0.6)`, delay: 0.3, lines: 2 }, p);
@@ -1132,7 +1134,65 @@ function photoCard(im, x, y, w, h, k, r = 36) {
   X.restore();
 }
 
+// ---------- what is drawn over a shot: the number being said, a sign, names ----------
+const CORALS = "#ff6a55";
+function glowText(str, x, y, size, color, a = 1, align = "center") {
+  X.save(); X.globalAlpha *= a; X.font = font(size); X.textAlign = align; X.textBaseline = "middle"; X.lineJoin = "round";
+  X.shadowColor = "rgba(0,0,0,0.75)"; X.shadowBlur = size * 0.25; X.fillStyle = color; X.fillText(str, x, y);
+  X.shadowColor = color; X.shadowBlur = size * 0.45; X.globalAlpha *= 0.55; X.fillText(str, x, y); X.restore();
+}
+function counting(v, k) {  // "387,000 km/h": the number runs up to its value
+  const m = String(v).match(/^([^0-9০-৯]*)([0-9০-৯][0-9০-৯,.]*)(.*)$/);
+  if (!m || k >= 1) return bnDigits(String(v));
+  const raw = m[2].replace(/[০-৯]/g, c => BN.indexOf(c)).replace(/,/g, ""), n = parseFloat(raw), dec = (raw.split(".")[1] || "").length;
+  if (!isFinite(n) || (n >= 1000 && n < 2200 && !m[2].includes(",") && !m[3].trim())) return bnDigits(String(v));  // a year
+  return bnDigits(m[1] + (n * k).toLocaleString(LANG === "bn" ? "en-IN" : "en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3]);
+}
+function sign(name, x, y, r, p, t) {
+  const k = backOut(p / 0.35); if (k <= 0) return;
+  X.save(); X.translate(x, y); X.scale(k, k); X.lineCap = X.lineJoin = "round"; X.strokeStyle = X.fillStyle = CORALS; X.shadowColor = CORALS; X.shadowBlur = 26; X.lineWidth = 15;
+  const chev = (dir, j) => { const o = ((t * 1.6 + j / 3) % 1); X.globalAlpha = Math.sin(o * Math.PI); X.beginPath(); X.moveTo(-34, dir * (o * 90 - 30)); X.lineTo(0, dir * (o * 90 + 4)); X.lineTo(34, dir * (o * 90 - 30)); X.stroke(); };
+  if (name === "up" || name === "down") { X.translate(0, name === "up" ? -r - 90 : r + 60); for (let j = 0; j < 3; j++) chev(name === "up" ? -1 : 1, j); }
+  else if (name === "lock") { X.translate(0, -r - 110); X.strokeStyle = X.fillStyle = YELLOW; X.shadowColor = YELLOW; const o = 22 * (1 - easeOut((p - 0.35) / 0.2)); X.beginPath(); X.arc(0, -30 - o, 32, Math.PI, 0); X.lineTo(32, -4); X.moveTo(-32, -30 - o); X.lineTo(-32, -4 - o); X.stroke(); roundRect(-54, -8, 108, 84, 14); X.fill(); X.shadowBlur = 0; X.fillStyle = "#1a1a22"; X.beginPath(); X.arc(0, 28, 11, 0, 7); X.fill(); X.fillRect(-5, 30, 10, 24); }
+  else if (name === "target") { const R = r * 1.25 + 26 + 8 * Math.sin(t * 5); X.lineWidth = 7; X.rotate(t * 0.5); for (let j = 0; j < 4; j++) { X.beginPath(); X.arc(0, 0, R, j * 1.571 + 0.25, j * 1.571 + 1.32); X.stroke(); } }
+  else if (name === "cross") { const q = 62, a = easeOut(p / 0.25), b = easeOut((p - 0.15) / 0.25); X.lineWidth = 24; X.beginPath(); X.moveTo(-q, -q); X.lineTo(-q + 2 * q * a, -q + 2 * q * a); if (b > 0) { X.moveTo(q, -q); X.lineTo(q - 2 * q * b, -q + 2 * q * b); } X.stroke(); }
+  else if (name === "check") { X.strokeStyle = X.shadowColor = "#6df2a4"; X.lineWidth = 24; X.beginPath(); X.moveTo(-58, 4); X.lineTo(-16, 46); X.lineTo(64, -48); X.stroke(); }
+  else if (name === "arrow") { const o = 14 * Math.sin(t * 6); X.translate(r * 0.75 + 40 + o, -r * 0.75 - 40 - o); X.lineWidth = 18; X.beginPath(); X.moveTo(150, -150); X.lineTo(8, -8); X.moveTo(8, -74); X.lineTo(8, -8); X.lineTo(74, -8); X.stroke(); }
+  else if (name === "question" || name === "warning") { X.translate(0, -r - 120); X.font = font(170); X.textAlign = "center"; X.textBaseline = "middle"; X.fillStyle = X.shadowColor = YELLOW; X.rotate(0.07 * Math.sin(t * 4)); X.fillText(name === "question" ? "?" : "!", 0, 0); }
+  X.restore();
+}
+function nameTag(str, q, r, p, delay, side = 1, below = false) {  // a thin line from the thing to its name
+  const k = easeOut((p - delay) / 0.45); if (k <= 0 || !q || !str) return;
+  let x = clamp(q.x, 90, W - 90), y = clamp(q.y, 260, 1330); const up = !below && y - r > 330, x2 = clamp(x + side * 60, 150, W - 150), y2 = up ? y - r - 70 : y + r + 70;
+  X.save(); X.globalAlpha *= k; X.strokeStyle = "rgba(255,255,255,0.85)"; X.lineWidth = 3; X.beginPath(); X.moveTo(x, up ? y - r : y + r); X.lineTo(lerp(x, x2, k), lerp(up ? y - r : y + r, y2, k)); X.stroke(); X.restore();
+  const w = (X.font = font(58), X.measureText(bnDigits(str)).width); glowText(bnDigits(str), clamp(x2, w / 2 + 50, W - w / 2 - 50), y2 + (up ? -44 : 44), 58, WHITE, k);
+}
+function overlay(s, p, d, a) {
+  const q = (a && a.at) || { x: W / 2, y: 820, r: 120 }, r = Math.min(q.r, 420), t = p;
+  if (s.mark) sign(s.mark, clamp(q.x, 140, W - 140), clamp(q.y, 420, 1150) + (s.value && /up|lock|question|warning/.test(s.mark) ? Math.min(2 * r, 420) + 190 : 0), a ? r : 60, p - 0.35, t);
+  if (a && a.marks && s.labels) s.labels.slice(0, 3).forEach((l, i) => {  // names down the right side, each with a line to its layer
+    const m = a.marks[Math.min(i, a.marks.length - 1)], k = easeOut((p - 0.9 - i * 0.6) / 0.5); if (!m || k <= 0) return;
+    const y = 1180 + i * 78 - 39 * (s.labels.length - 1), x = 560; X.save(); X.globalAlpha *= k; X.strokeStyle = YELLOW; X.fillStyle = YELLOW; X.lineWidth = 4;
+    X.beginPath(); X.arc(m.x, m.y, 10, 0, 7); X.fill(); X.beginPath(); X.moveTo(m.x, m.y); X.lineTo(lerp(m.x, 240 + i * 70, k), lerp(m.y, y, k)); X.lineTo(lerp(m.x, x - 20, k), lerp(m.y, y, k)); X.stroke(); X.restore();
+    glowText(bnDigits(l), x, y, 58, WHITE, k, "left");
+  });
+  else if (a && (s.from_label || s.small_label)) { nameTag(s.from_label || s.small_label, a.at, r, p, 0.3, -1, !!s.value); if (a.at2 && (a.k == null || a.k > 0.45)) nameTag(s.to_label || s.big_label, a.at2, Math.min(a.at2.r, 420), p, 0.3, 1, !!s.value); }
+  else if (s.label) { if (a && (s.shot === "globe" || s.place)) nameTag(s.label, a.at, 20, p, s.place ? 0.6 : Math.min(2, d * 0.45)); else { const k = easeOut((p - 0.3) / 0.5); X.save(); X.globalAlpha *= k; X.fillStyle = YELLOW; X.font = font(50); const w = X.measureText(bnDigits(s.label)).width; X.fillRect(W / 2 - w / 2 * k, 1352, w * k, 4); X.restore(); glowText(bnDigits(s.label), W / 2, 1312, 50, WHITE, k); } }
+  if (s.value) {
+    const k = backOut((p - 0.25) / 0.4), str = counting(s.value, easeOut((p - 0.25) / 1.1)); X.font = font(150);
+    const full = X.measureText(bnDigits(String(s.value))).width, size = Math.min(150, 150 * 930 / full), y = a ? clamp(q.y - r - 150, 330, 1150) : 470;
+    if (k > 0) glowText(str, W / 2, y, size * (0.7 + 0.3 * k), CORALS, clamp(k));
+  }
+}
+
 const SCENES = {
+  // a moving 3D shot (space3d.js); the same shot goes on over neighbouring scenes without a break
+  shot(s, p, d, t) {
+    const g0 = s.g0 ?? s.start, g1 = s.g1 ?? s.end, a = S3.draw(s, t - g0, g1 - g0, t, s.v || 0);
+    if (!a) return SCENES.body(Object.assign({}, s, { body: s.body || s.center || s.from || (D.topic === "earth" ? "earth" : "galaxy") }), p, d, t);
+    X.drawImage(a.canvas, 0, 0, W, H);
+    overlay(s, p, d, a);
+  },
   // the story's own picture filling the screen, with the words over it (hooks, objects and endings)
   picture(s, p, d, t) {
     const im = PICS[s.pic], k = clamp(p / Math.max(d, 1));
@@ -1411,6 +1471,7 @@ const SCENES = {
     readable();
     if (s.nasa) text("NASA", W - 90, 1800, { size: 26, alpha: 0.6, lines: 1 });
     heading(s, p);
+    if (D.cinema) return overlay(s, p, d, null);
     if (s.label) popPill(s.label, W / 2, 1330, p, 0.7, { color: YELLOW, border: YELLOW });
   },
 
@@ -1580,6 +1641,12 @@ function drawCaptions(t) {
   total *= scale;
   const pop = backOut((t - g.s) / 0.25);
   let x = W / 2 - total / 2;
+  if (D.cinema) {  // like a film: small, white, steady
+    const f = 62 * Math.min(1, 1 / Math.max(1, total / scale * 62 / 74 / 940)), a = easeOut((t - g.s) / 0.1), str = g.words.map(w => w.w).join(" ");
+    X.save(); X.globalAlpha = a; X.font = font(f); X.textAlign = "center"; X.textBaseline = "middle"; X.lineJoin = "round"; X.lineWidth = f * 0.16; X.strokeStyle = "rgba(0,0,0,0.8)";
+    X.shadowColor = "rgba(0,0,0,0.6)"; X.shadowBlur = 14; X.strokeText(str, W / 2, y); X.shadowBlur = 0; X.fillStyle = WHITE; X.fillText(str, W / 2, y); X.restore();
+    return;
+  }
   const look = KIT.caption;  // 0 coloured word, 1 word on a label, 2 growing underline, 3 soft fade
   X.save();
   X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
@@ -1965,7 +2032,11 @@ window.thumbnail = function (th) {
     return true;
   }
   if (D.topic === "earth" && PICS.length) PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, PICS[D.thumb_pic || 0]);
-  else THUMBS[(th.layout || 0) % THUMBS.length](th);
+  else {
+    const b = th.body || "galaxy", name = S3.SHOTS[b] ? b : "planet", shot = S3.ready() && (S3.SHOTS[b] || S3.BODY[b]) ? S3.draw({ shot: name, body: b }, 4, 5, 6, KIT.variant) : null;
+    if (shot) { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(shot.canvas, -W * 0.2, -H * 0.17, W * 1.4, H * 1.4); PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, c); }
+    else THUMBS[(th.layout || 0) % THUMBS.length](th);
+  }
   return true;
 };
 
@@ -1981,6 +2052,7 @@ window.setup = async function (data) {
   PICS = [];
   for (const url of data.pics || []) PICS.push(await loadImg(url));
   GRAIN = makeGrain();
+  if ((data.scenes || []).some(s => s.type === "shot") || data.thumb_shot) await S3.setup({ scale: data.gl_scale || 0.75, textures: data.textures, variant: v });
   BACKDROP = data.backdrop ? await loadImg(data.backdrop) : null;
   PHOTOS = {};
   for (const [k, url] of Object.entries(data.photos || {})) PHOTOS[k] = await loadImg(url);
@@ -2049,7 +2121,7 @@ window.frame = function (t) {
     if (next && t >= s.end) a *= transition(outName, (t - s.end) / TO, false, i + 1);
     if (a > 0.002) {
       X.globalAlpha = a;
-      if (fn !== SCENES.picture && !(s.type === "footage" && FOOTS[s.idx])) {
+      if (fn !== SCENES.picture && !(s.type === "footage" && FOOTS[s.idx]) && !(s.type === "shot" && S3.ready())) {
         drawSceneGround(s, p, d, t);
         X.translate(Math.sin(p * 0.6) * 8, Math.cos(p * 0.5) * 8);
       }

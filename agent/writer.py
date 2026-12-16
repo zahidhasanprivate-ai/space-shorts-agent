@@ -17,7 +17,8 @@ state the most surprising fact at once (no greeting, no "in this video"). In the
 two, raise the question the video will answer, and answer it only near the end. Build it up step by
 step: what it is, how we know, how it works, a twist that changes what the viewer thought, and what
 it means for them. Something new (a fact, a picture, a turn) must come every 8-10 seconds, and every
-sentence must lead to the next one with "but" or "so", not "and then". Make people feel it is about
+sentence must lead to the next one with "but" or "so", not "and then". Write for the eye: each sentence
+describes something that happens and can be shown (something moves, falls, grows, swallows, breaks). Make people feel it is about
 them: compare sizes, times and dangers with things from everyday life (a playing field, a bus ride,
 a cup of tea, the length of one sleep), say what they would see, hear or feel if they stood there.
 Keep every sentence short. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact.
@@ -203,70 +204,86 @@ def default_body() -> str:
 
 
 SETTINGS = ("ocean", "ice", "fire", "forest", "desert", "cave", "storm", "sky", "space")
-SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
+SCENE_TYPES = ("shot", "hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
                "zoom", "list", "footage", "diagram", "steps", "timeline", "outro")
 
-STORYBOARD_PROMPT = """You are the motion designer of a YouTube Shorts channel in {language} about {about}.
-Each video should feel like a real {doc} documentary: MOST of it is real footage (real videos
-and photographs from {sources}), with a few animated explainers in between
-(big glowing numbers, comparisons, diagrams) only where they explain something footage can't. The narration is fixed (below). Split it, in
-order and word for word, into {n_scenes} short scenes (one idea each, about 4-7 seconds of speech),
-and choose what is shown during each. Viewers should always see something that explains what they
-hear: real footage of the thing being talked about first; an animated explainer when the
-narration gives a number, a comparison or a process.
+SHOTS = {
+    "space": {
+        "planet": "one world, star, asteroid or comet, the camera gliding round it. fields: body",
+        "orbit": "one thing circling another, its path drawn in light. fields: center, orbiter",
+        "system": "the whole solar system, planets racing along their orbits. fields: body (optional planet meant)",
+        "helix": "the Sun rushing through space with the planets spiralling behind it. no fields",
+        "galaxy": "a spiral galaxy turning. fields: place (true to mark where we are in the Milky Way)",
+        "collision": "two galaxies falling into each other. no fields",
+        "black_hole": "a black hole with its glowing disk, bending light. fields: victim (optional body being swallowed)",
+        "gravity": "space shown as a grid bending under something heavy. fields: body, orbiter",
+        "compare": "a small thing, then the camera pulls back to show the huge one beside it. fields: small, big, ratio (big diameter / small diameter), small_label, big_label",
+        "distance": "a flight along the line between two bodies. fields: from, to, from_label, to_label",
+        "travel": "rushing through space past worlds. fields: vehicle (light or ship)",
+        "explosion": "a star swells and blows up. fields: body, remnant (neutron_star or black_hole, optional)",
+        "impact": "an asteroid hits a world, shock waves run round it. fields: body",
+        "belt": "flying through a field of asteroids. fields: body (optional, what is in the distance)",
+        "layers": "a world cut open to show its inside. fields: body, labels (2-3, from outside to inside)",
+        "nebula": "flying through a coloured cloud of gas. no fields",
+        "universe": "countless galaxies, the cosmic web. no fields",
+    },
+    "earth": {
+        "globe": "the Earth turns and the camera dives to a place that gets marked. fields: lat, lon (plain numbers, the true place), label (its name)",
+        "layers": "the Earth cut open to show crust, mantle and core. fields: labels (2-3, from outside to inside)",
+        "volcano": "an erupting volcano, lava running down. no fields",
+        "mountain": "flight over high mountains. no fields",
+        "ice": "flight over a frozen land in falling snow. no fields",
+        "desert": "flight over sand dunes. no fields",
+        "ocean": "low over the waves. fields: look (calm or storm)",
+        "underwater": "gliding under the sea. fields: look (clear, or deep for the dark deep sea with glowing life)",
+        "hurricane": "a giant storm turning, seen from above. no fields",
+    },
+}
+MARKS = ("up", "down", "lock", "target", "arrow", "cross", "check", "question", "warning")
+
+STORYBOARD_PROMPT = """You are the director of a YouTube Shorts channel in {language} about {about}.
+Work like the best animated science Shorts: there are no titles or text cards. The picture itself
+tells the story: while a phrase is spoken, exactly THAT is happening on screen. If the narration
+says "the Earth circles the Sun", the Earth circles the Sun; if it says "it is swallowed", it is
+swallowed. A viewer with the sound off should still follow the story.
+
+The narration is fixed (below). Split it, in order and word for word, into {n_scenes} scenes of about
+3-6 seconds of speech (one picture idea each) and choose what is shown during each.
 
 Title: {title}
 Narration:
 {script}
 
-Scene types (use the fields listed; all text in {language}, short: headings at most 6 words,
-labels/pills at most 5 words):
-- "footage": real video or photographs filling the screen (the actual object or event, never an
-  illustration). fields: query (1-3 plain English words naming a real object or real event that
-  has been filmed or photographed, e.g. {footage_examples}),
-  heading, label (optional), body (a fallback picture). Every footage scene gets a DIFFERENT
-  query, as concrete as possible, so every scene shows new footage. Never a vague one like
-  "deep space void" or "frozen planet surface": name the real thing ("Andromeda galaxy", "Pluto").
-- "diagram": one object with 2-3 labelled callouts pointing at it (parts, features, layers).
-  fields: heading, body, labels: ["...", "..."] (each at most 4 words).
-- "steps": a cause-and-effect chain of 2-3 steps with arrows. fields: heading,
-  steps: [{{"text": "at most 7 words", "body": "..."}}].
-- "timeline": 2-4 moments in time on a line. fields: heading, items: [{{"when": "e.g. {ex_when}",
-  "text": "at most 6 words"}}].
-- "hook": first scene. fields: text (the hook, at most 8 words), body.
-- "body": one object, big. fields: body, heading, highlight (optional, a key word in yellow),
-  and either measure (e.g. "{ex_measure}", shown with a yellow line across the object) or label.
-- "number": a big number counting up. fields: heading, value (a plain JSON number, at most 6
-  digits; put words like {ex_big_words} in unit), unit (e.g. {ex_units}), body (optional).
-- "distance": two objects joined by a dotted line. fields: heading, from, to, from_label,
-  to_label, value (e.g. "{ex_distance}").
-- "compare": a small and a big object at true relative size. fields: heading, small, big,
-  ratio (big diameter / small diameter, a number), small_label, big_label, text (optional).
-- "bars": 2-4 quantities as growing bars, the biggest last. fields: heading, items: [{{"label",
-  "value" (plain number), "display" (text shown on the bar, e.g. "{ex_bar}")}}].
-- "travel": a rocket (or a beam of light) speeding through space. fields: heading, vehicle
-  ("rocket" or "light"), speed (e.g. "{ex_speed}").
-- "orbit": one object going round another, with its orbit drawn. fields: heading, center,
-  orbiter, label (optional pill).
-- "explosion": a star swells and explodes (supernova, impact, collision). fields: heading, body
-  (what explodes), remnant (optional: neutron_star or black_hole left behind), text (optional).
-- "zoom": a journey of scale, 2-4 objects from small to big, each replaced by the next bigger one.
-  fields: heading, items: [{{"body", "label"}}].
-- "list": 2-3 short points appearing one by one. fields: heading, items: ["...", "..."].
-- "outro": last scene, the closing question. fields: text (at most 8 words), sub (e.g.
-  "{ex_sub}"), body.
+Scene types:
+- "shot": a moving 3D shot. fields: shot (one of the list below) and that shot's own fields.
+{shots}
+- "footage": real video filling the screen. fields: query (1-3 plain English words naming a real
+  object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
+  the name of the place, animal or thing, only when viewers can't know it). Every footage scene gets
+  a DIFFERENT, concrete query; never a vague one like "deep space void".
+- "bars": only when 2-4 amounts are compared: growing bars, the biggest last. fields: items:
+  [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
 
-"body", "from", "to", "small", "big" must be one of: {bodies}.
-Use numbers only from the narration; never invent facts. Use {n_footage} "footage" scenes spread through
-the video (not first or last); footage scenes may follow each other. Vary the other scene types:
-never the same non-footage type twice in a row, and no non-footage type more than {max_same} times; use numbers, distances, comparisons,
-diagrams, steps, timelines, orbits, explosions and scale journeys whenever the narration fits them. {digits_rule}
-{topic_rule}
+Any shot or footage scene may also have:
+- "value": the number being said in that scene, very short, with its unit ({ex_measure}, {ex_speed});
+  it appears glowing over the picture. At most 16 characters, only numbers from the narration.
+- "mark": one sign that shows what is said: up, down, lock (stuck, fixed), target (this one here),
+  arrow (look at this), cross (wrong, not so), check (true), question, warning. Use it in about one
+  scene in four, only where it really fits.
+
+{mix}
+Cut often, but let a thought continue: two neighbouring scenes may use the same shot with the same
+fields (then the camera simply goes on, and only value or mark changes). Otherwise change the shot
+every time, and use as many different shots as the story allows. The first scene must be the most
+striking picture of the whole video; the last one a picture that stays in the mind.
+
+"body", "center", "orbiter", "victim", "from", "to", "small", "big" must be one of: {bodies}.
+All text in {language}. Never invent facts. {digits_rule}
 
 Also choose the sound and look of the whole video from what the story is about:
 - "mood" (picks the background music), one of: mystery, wonder, epic, tense, sad, calm, hopeful.
   Choose the feeling of most of the story, not only of its hook.
-- "setting" (colours and what floats in the air), one of: ocean, ice, fire, forest, desert, cave,
+- "setting" (colours and the sound of the place), one of: ocean, ice, fire, forest, desert, cave,
   storm, sky, space.
 
 Also design the video's thumbnail (a vertical poster that makes people tap): "text" is 2-5
@@ -277,6 +294,14 @@ and "body" is the object to show big.
 Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "badge": "...", "body": "..."}},
 "scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
+MIX = {
+    "space": "Use 3D shots for about two thirds of the scenes, and real footage for the rest: real things people have "
+             "filmed or photographed (nebulae, the surface of Mars, rockets, telescopes, astronauts). Never more than two "
+             "footage scenes in a row.",
+    "earth": "This is a channel about Earth: use real footage for about three quarters of the scenes, always of the very "
+             "thing being talked about, and 3D shots where a camera could not be or where the place must be found on the "
+             "globe (one globe shot near the beginning if the story has a place). Never outer space.",
+}
 
 
 def storyboard(script: dict) -> dict:
@@ -284,12 +309,11 @@ def storyboard(script: dict) -> dict:
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     words = len(script["script"].split())
-    lo = max(8, round(words / 16))  # about one scene per 6 seconds of speech
-    footage = (f"{max(3, lo // 2)}-{max(5, (lo * 2) // 3)}" if config.TOPIC == "space"
-               else f"{max(4, (lo * 2) // 3)}-{max(6, (lo * 4) // 5)}")  # Earth: almost all real footage
+    lo = max(8, round(words / 12))  # about one scene per 5 seconds of speech
+    shots = "\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items())
     prompt = STORYBOARD_PROMPT.format(
-        title=script["title"], script=script["script"], bodies=", ".join(bodies()),
-        n_scenes=f"{lo}-{lo + 6}", n_footage=footage, max_same=max(2, lo // 8), **_words(),
+        title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
+        n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], **_words(),
     )
     return _ask_gemini(prompt, _validate_scenes, "storyboard")
 
@@ -301,6 +325,33 @@ def _num(v, default=0.0) -> float:
         return default
 
 
+def _tidy_shot(s: dict) -> None:
+    """Keep only what the 3D shots and the signs over them can use."""
+    if s.get("mark") not in MARKS:
+        s.pop("mark", None)
+    if s.get("value") is not None:
+        s["value"] = str(s["value"]).strip()[:22]
+        if not re.search(r"[0-9০-৯]", s["value"]):
+            s.pop("value")
+    if s.get("label"):
+        s["label"] = str(s["label"]).strip()[:34]
+    if s["type"] != "shot":
+        return
+    if s["shot"] == "globe":
+        lat, lon = _num(s.get("lat"), 999), _num(s.get("lon"), 999)
+        if abs(lat) <= 90 and abs(lon) <= 180:
+            s["lat"], s["lon"] = lat, lon
+        else:
+            s.pop("lat", None), s.pop("lon", None)
+    if s["shot"] == "planet":
+        s.setdefault("body", default_body())
+        s["shot"] = {"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula", "universe": "universe"}.get(s["body"], "planet")
+    if s["shot"] == "compare":
+        s["ratio"] = max(1.05, min(1000.0, _num(s.get("ratio"), 3.0)))
+    if s.get("labels") is not None:
+        s["labels"] = [str(x).strip()[:24] for x in s["labels"] if str(x).strip()][:3] if isinstance(s["labels"], list) else []
+
+
 def _validate_scenes(data: dict) -> dict:
     scenes = data.get("scenes") if isinstance(data, dict) else None
     if not isinstance(scenes, list) or len(scenes) < 3:
@@ -310,11 +361,17 @@ def _validate_scenes(data: dict) -> dict:
         if not isinstance(s, dict) or not str(s.get("say", "")).strip():
             continue
         s = {k: v for k, v in s.items() if v not in (None, "")}
+        if s.get("type") in SHOTS[config.TOPIC] and s["type"] not in SCENE_TYPES:  # the shot's name as the type
+            s["shot"], s["type"] = s["type"], "shot"
         if s.get("type") not in SCENE_TYPES:
             s["type"] = "body"
+        if s["type"] == "shot" and s.get("shot") not in SHOTS[config.TOPIC]:
+            s["type"] = "footage" if s.get("query") else "body"
+        if s["type"] in ("shot", "footage", "body"):
+            _tidy_shot(s)
         if config.TOPIC == "earth" and s["type"] in ("travel", "orbit", "explosion", "zoom", "distance", "compare"):
             s["type"] = "footage" if s.get("query") else "body"  # space animations don't fit an Earth story
-        for key in ("body", "from", "to", "small", "big", "center", "orbiter", "remnant"):
+        for key in ("body", "from", "to", "small", "big", "center", "orbiter", "remnant", "victim"):
             if key in s and s[key] not in bodies():
                 s[key] = default_body()
         if s["type"] == "body":

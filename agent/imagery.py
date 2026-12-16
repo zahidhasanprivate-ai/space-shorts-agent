@@ -159,3 +159,33 @@ def backdrop(variant: int) -> str | None:
             print(f"  background photo: NASA {nasa_id}", flush=True)
             return _data_url(img)
     return None
+
+
+# Maps of whole planets, to wrap round the 3D globes: Solar System Scope, CC BY 4.0 (made from NASA
+# data), from Wikimedia Commons.
+TEXTURES = {"earth": "earth_daymap", "moon": "moon", "mercury": "mercury", "venus": "venus_atmosphere", "mars": "mars",
+            "jupiter": "jupiter", "saturn": "saturn", "uranus": "uranus", "neptune": "neptune", "sun": "sun"}
+TEXTURE_CREDIT = "Planet maps: Solar System Scope, CC BY 4.0"
+
+
+def planet_textures(names) -> dict:
+    """{name: data URL}; whatever can't be had is drawn without a map."""
+    import base64
+    import time
+
+    out = {}
+    for name in sorted(n for n in names if n in TEXTURES):
+        url = f"https://commons.wikimedia.org/wiki/Special:FilePath/Solarsystemscope_texture_2k_{TEXTURES[name]}.jpg"
+        for attempt in range(3):
+            try:
+                resp = requests.get(url, headers={"User-Agent": "space-video-maker/1.0"}, timeout=60)
+                resp.raise_for_status()
+                if not resp.headers.get("content-type", "").startswith("image/"):
+                    raise ValueError("not a picture")
+                out[name] = "data:image/jpeg;base64," + base64.b64encode(resp.content).decode()
+                break
+            except (requests.RequestException, ValueError) as e:
+                print(f"  map of {name}: {str(e)[:120]}", flush=True)
+                time.sleep(3 * (attempt + 1))
+    print(f"  {len(out)} planet maps", flush=True)
+    return out
