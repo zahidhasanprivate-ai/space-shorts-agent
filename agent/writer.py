@@ -111,8 +111,8 @@ def pick_models(light: bool = False) -> list:
     """GEMINI_MODEL if set, else stable Flash models this key can use, newest first.
 
     Google retires old model names now and then, and the newest model is often overloaded,
-    so the agent tries them in order. light: for small jobs; leaves the newest model's free
-    daily requests to the scripts, and may use the Lite models too.
+    so the agent tries them in order. Every model has its own free requests per day. light: for
+    small jobs; the Lite models first, which leaves the better ones to the scripts and storyboards.
     """
     if config.GEMINI_MODEL:
         return [config.GEMINI_MODEL]
@@ -132,11 +132,17 @@ def pick_models(light: bool = False) -> list:
         raise WriterError(f"No Gemini Flash model available; models: {', '.join(names[:20])}")
     # newest version first; among equals prefer the plain name (fewest extra parts)
     ordered = sorted(stable, key=lambda n: (_version(n), -len(n)), reverse=True)
+    lite = sorted((n for n in names if "flash-lite" in n and "preview" not in n
+                   and not any(w in n for w in SKIP_WORDS[1:])), key=lambda n: (_version(n), -len(n)), reverse=True)
     if light:
-        lite = sorted((n for n in names if "flash-lite" in n and "preview" not in n
-                       and not any(w in n for w in SKIP_WORDS[1:])), key=lambda n: (_version(n), -len(n)), reverse=True)
-        return (ordered[1:3] + lite[:2]) or ordered[:1]
-    return ordered[:4]
+        return (lite[:2] + ordered[2:4]) or ordered[:1]
+    return ordered[:4] + lite[:2]  # a Lite model's work is still far better than none
+
+
+def _limit(resp) -> tuple:
+    """What a 429 answer says: ("day" or "minute", seconds to wait)."""
+    wait = re.search(r'"retryDelay":\s*"(\d+)', resp.text)
+    return ("day" if "PerDay" in resp.text else "minute"), min(65, int(wait.group(1)) + 2 if wait else 30)
 
 
 def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False) -> dict:
@@ -158,6 +164,13 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
                     json=payload,
                     timeout=240 if light else 300,
                 )
+                if resp.status_code == 429:
+                    per, wait = _limit(resp)
+                    if per == "minute" and attempt == 0:
+                        print(f"  {model}: too many requests this minute, waiting {wait} s", flush=True)
+                        time.sleep(wait)
+                        continue
+                    raise RuntimeError(f"error 429: free requests per {per} used up")
                 if resp.status_code != 200:
                     raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")
                 text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
