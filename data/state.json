@@ -3160,7 +3160,7 @@
     },
     "18": {
       "id": "18",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T03:05:17+00:00",
       "script": {
         "topic": "The Boötes Void: The Loneliest Place in the Universe",
@@ -3186,18 +3186,243 @@
           "distant galaxies",
           "cosmic web",
           "starry night sky"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "ভাবুন তো, আপনি হঠাৎ মহাকাশের এমন এক জায়গায় হারিয়ে গেলেন, যেখান থেকে শক্তিশালী টেলিস্কোপ দিয়ে তাকিয়েও একটা তারা বা গ্যালাক্সি দেখতে পাবেন না!",
+            "text": "মহাবিশ্বের সবচেয়ে ভুতুড়ে স্থান",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশ শুধু নিঃসীম আর নিস্তব্ধ অন্ধকার।",
+            "query": "deep field",
+            "heading": "মহাকাশের নিকষ অন্ধকার",
+            "label": "মহাশূন্যের শূন্যতা",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "কল্পবিজ্ঞান নয়, আমাদের এই বাস্তব মহাবিশ্বেই এমন এক অদ্ভুত গা ছমছমে জায়গা সত্যি রয়েছে।",
+            "query": "Andromeda galaxy",
+            "heading": "বাস্তব মহাবিশ্বের রহস্য",
+            "label": "মহাজাগতিক শূন্যস্থান",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "জ্যোতির্বিজ্ঞানীরা এর নাম দিয়েছেন 'বুটস ভয়েড', যাকে ডাকা হয় মহাবিশ্বের সবচেয়ে নিঃসঙ্গ বা মহাশূন্য এলাকা বলে।",
+            "heading": "মহাবিশ্বের নিঃসঙ্গ এলাকা",
+            "body": "universe",
+            "highlight": "বুটস ভয়েড",
+            "label": "বিশাল শূন্যস্থান"
+          },
+          {
+            "type": "timeline",
+            "say": "১৯৮১ সালে আমেরিকান জ্যোতির্বিদ রবার্ট কার্শনার ও তাঁর দল মহাবিশ্বের গ্যালাক্সিগুলোর ত্রিমাত্রিক মানচিত্র তৈরির সময় এই অদ্ভুত অঞ্চলের সন্ধান পান।",
+            "heading": "বুটস ভয়েডের আবিষ্কার",
+            "items": [
+              {
+                "when": "১৯৮১ সাল",
+                "text": "কার্শনার দলের আবিষ্কার"
+              },
+              {
+                "when": "পরবর্তী মানচিত্র",
+                "text": "ত্রিমাত্রিক শূন্যস্থান নিশ্চিত"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "গভীর মহাকাশ স্ক্যান করে তাঁরা দেখেন, বিশাল এক গোলাকার অঞ্চলজুড়ে আলো ও সাধারণ পদার্থের কোনো চিহ্নই নেই!",
+            "query": "galaxy cluster",
+            "heading": "পদার্থবিহীন এক বিশাল অঞ্চল",
+            "label": "আলোহীন মহাকাশ",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "এই শূন্যতা আসলে কতটা বিশাল?",
+            "query": "Hubble space telescope",
+            "heading": "কতটা দানবীয় এই শূন্যতা?",
+            "label": "মহাজাগতিক স্কেল",
+            "body": "universe"
+          },
+          {
+            "type": "number",
+            "say": "বিজ্ঞানীরা হিসাব করে দেখেছেন, বুটস ভয়েডের ব্যাস প্রায় ৩৩ কোটি আলোকবর্ষ।",
+            "heading": "বুটস ভয়েডের ব্যাস",
+            "value": 33.0,
+            "unit": "কোটি আলোকবর্ষ",
+            "body": "universe"
+          },
+          {
+            "type": "travel",
+            "say": "আলো সেকেন্ডে তিন লাখ কিলোমিটার বেগে ছুটে চললেও এই বিশাল শূন্যস্থান এক প্রান্ত থেকে অন্য প্রান্তে পাড়ি দিতে সময় নেবে পুরো ৩৩ কোটি বছর!",
+            "heading": "আলোর গতিতে মহাজাগতিক যাত্রা",
+            "vehicle": "light",
+            "speed": "প্রতি সেকেন্ডে ৩ লক্ষ কিমি"
+          },
+          {
+            "type": "compare",
+            "say": "আমাদের পুরো মিল্কিওয়ে গ্যালাক্সিকে যদি একটি ছোট্ট বালির কণার সাথে তুলনা করেন, তবে এই বুটস ভয়েড হবে আস্ত একটি ফুটবল স্টেডিয়ামের সমান ফাঁকা এলাকা!",
+            "heading": "আকারের অবিশ্বাস্য তুলনা",
+            "small": "galaxy",
+            "big": "universe",
+            "ratio": 1000.0,
+            "small_label": "মিল্কিওয়ে যেন বালির কণা",
+            "big_label": "ভয়েড যেন স্টেডিয়াম",
+            "text": "অকল্পনীয় মহাশূন্যের বিস্তার"
+          },
+          {
+            "type": "footage",
+            "say": "মহাবিশ্বের সাধারণ গড় ঘনত্ব অনুযায়ী, এত বড় এলাকায় অন্তত দশ হাজার উজ্জ্বল গ্যালাক্সি থাকার কথা ছিল।",
+            "query": "interacting galaxies",
+            "heading": "গ্যালাক্সির সাধারণ ঘনত্ব",
+            "label": "হাজার হাজার গ্যালাক্সি",
+            "body": "galaxy"
+          },
+          {
+            "type": "bars",
+            "say": "কিন্তু আধুনিক প্রযুক্তি ব্যবহার করেও বিজ্ঞানীরা সেখানে পুরো অঞ্চলজুড়ে মাত্র ষাটটির মতো গ্যালাক্সি খুঁজে পেয়েছেন!",
+            "heading": "গ্যালাক্সির সংখ্যার ব্যবধান",
+            "items": [
+              {
+                "label": "প্রত্যাশিত গ্যালাক্সি",
+                "value": 10000.0,
+                "display": "১০,০০০ টি"
+              },
+              {
+                "label": "বাস্তবে প্রাপ্ত গ্যালাক্সি",
+                "value": 60.0,
+                "display": "মাত্র ৬০ টি"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বাকি অসীম বিস্তীর্ণ জায়গা পুরোপুরি ফাঁকা আর জমাট অন্ধকারে ঢাকা।",
+            "query": "Sombrero galaxy",
+            "heading": "নিস্তব্ধ জমাট অন্ধকার",
+            "label": "ফাঁকা মহাশূন্য",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "জ্যোতির্বিজ্ঞানীদের একটি বিখ্যাত উক্তি আছে।",
+            "query": "telescope",
+            "heading": "জ্যোতির্বিজ্ঞানীদের অভিমত",
+            "label": "গবেষকদের দৃষ্টিভঙ্গি",
+            "body": "earth"
+          },
+          {
+            "type": "diagram",
+            "say": "আমাদের মিল্কিওয়ে গ্যালাক্সি যদি ঘটনাক্রমে বুটস ভয়েডের কেন্দ্রে থাকত, তবে ১৯৬০ সালের আগে আমরা জানতেই পারতাম না যে এই মহাবিশ্বে অন্য কোনো গ্যালাক্সির অস্তিত্ব আছে!",
+            "heading": "ভয়েডের কেন্দ্রে থাকলে কী হতো?",
+            "body": "galaxy",
+            "labels": [
+              "কেন্দ্রে মিল্কিওয়ে গ্যালাক্সি",
+              "চারপাশে নিঃসীম শূন্যতা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "কারণ আমাদের রাতের আকাশ হতো একদম তারাহীন, এক অসীম নিকষ কালো চাদর।",
+            "query": "Milky Way time-lapse",
+            "heading": "তারাহীন রাতের আকাশ",
+            "label": "অন্ধকারাচ্ছন্ন দৃশ্য",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু মহাবিশ্বের মাঝে এত বড় ফাঁকা গর্ত তৈরি হলো কীভাবে?",
+            "query": "Cosmic microwave background",
+            "heading": "কীভাবে সৃষ্টি হলো শূন্যস্থান?",
+            "label": "ভয়েডের রহস্য",
+            "body": "universe"
+          },
+          {
+            "type": "steps",
+            "say": "বিজ্ঞানীদের মতে, সাবানের ফেনার বুদবুদগুলো যেমন একত্রিত হয়ে বড় বুদবুদ তৈরি করে, তেমনি কোটি কোটি বছর ধরে ছোট ছোট শূন্যস্থানগুলো একে অপরের সাথে মিশে গিয়ে এই দানবীয় ভয়েড তৈরি করেছে।",
+            "heading": "ভয়েড সৃষ্টির প্রক্রিয়া",
+            "steps": [
+              {
+                "text": "ক্ষুদ্র শূন্যস্থান সৃষ্টি",
+                "body": "universe"
+              },
+              {
+                "text": "বুদবুদের মতো একত্রিত হওয়া",
+                "body": "universe"
+              },
+              {
+                "text": "দানবীয় বুটস ভয়েড তৈরি",
+                "body": "universe"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "গ্যালাক্সিগুলো মহাকর্ষের টানে বাইরের দিকে সরে গিয়ে বিশাল দেয়াল গড়ে তুলেছে, আর ভেতরটা খালি পড়ে রইল।",
+            "query": "Whirlpool galaxy",
+            "heading": "মহাকর্ষের টানে সরে যাওয়া গ্যালাক্সি",
+            "label": "গ্যালাক্সির মহাজাগতিক দেয়াল",
+            "body": "galaxy"
+          },
+          {
+            "type": "list",
+            "say": "অনেকে আবার রোমাঞ্চকর ধারণা দেন, কোনো অতি উন্নত এলিয়েন সভ্যতা কি নক্ষত্রের শক্তি শোষণের জন্য গ্যালাক্সিগুলোকে বিশাল কাঠামো দিয়ে ঘিরে ফেলেছে?",
+            "heading": "এলিয়েন সভ্যতার তত্ত্ব?",
+            "items": [
+              "কার্ডাশেভ টাইপ-৩ সভ্যতা",
+              "ডাইসন মেগাস্ট্রাকচার",
+              "নক্ষত্রের শক্তি শোষণ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বাস্তব বিজ্ঞান হয়তো তা বলে না, তবে এই ভয়েড আমাদের মনে করিয়ে দেয়, মহাবিশ্বের বেশিরভাগ অংশই আসলে আলোহীন এক অনন্ত শূন্যতা।",
+            "query": "Pillars of Creation",
+            "heading": "মহাবিশ্বের অনন্ত বাস্তবতা",
+            "label": "আলোহীন বিস্তার",
+            "body": "nebula"
+          },
+          {
+            "type": "outro",
+            "say": "আপনি যদি মহাশূন্যের এই নিকষ কালো শূন্যতায় হারিয়ে যেতেন, আপনার কেমন লাগত?",
+            "text": "এই শূন্যতায় আপনি হারিয়ে গেলে?",
+            "sub": "আপনার মতামত কমেন্টে জানান",
+            "body": "universe"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাবিশ্বের ভুতুড়ে শূন্যতা",
+          "badge": "৩৩ কোটি আলোকবর্ষ!",
+          "body": "universe"
+        },
+        "credits": [
+          "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA (CC BY 4.0), Rubin Looks Deep Into a Famous Cosmic Field (selected excerpts) (noirl",
+          "NASA, ESA (CC BY 4.0), Hubble view of the galaxy cluster Abell 3827.webm",
+          "Greg Brown (CC BY 3.0), Time-lapse of lighthouse and Milky Way.webm",
+          "Animations for Physics and Astronomy (CC BY 3.0), Cosmic Background Radiation, Redshift and the Expanding Universe..webm",
+          "ESO/M. Kornmesser (CC BY 4.0), 3D data visualisation of the Pillars of Creation (eso1518a).webm"
         ]
       },
       "script_msg_id": 520,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 524,
+      "video_file_id": "BAACAgUAAxkDAAICDGsiDLmO36QQNqt_bDj4TdHND-GqAAIvPAACtNgQVRXB6dJSN3CyPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T03:05:19+00:00"
-      }
+        "requested": "2026-12-16T03:05:19+00:00",
+        "file_id": "CQACAgUAAxkDAAICCmsiBzXkP4iYfL8JCTjrebVgI3tWAAIaPAACtNgQVfadFUZlxGF2PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICCmsiBzXkP4iYfL8JCTjrebVgI3tWAAIaPAACtNgQVfadFUZlxGF2PQQ",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICDWsiDLriXti6FlAzZlGXeFYfBMQmAAIwPAACtNgQVTSl6ZlV122CPQQ"
     }
   }
 }
