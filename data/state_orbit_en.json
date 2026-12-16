@@ -269,7 +269,7 @@
     },
     "2": {
       "id": "2",
-      "status": "uploaded",
+      "status": "waiting_approval",
       "created": "2026-12-16T05:12:19+00:00",
       "script": {
         "topic": "Magnetars: The Universe's Deadliest Magnets",
@@ -297,289 +297,302 @@
           "neutron star"
         ],
         "credits": [
-          "Vladimir Tchernitski (CC BY-SA 3.0), Optical Character Recognition Project on Credit Card Number Recognitio",
-          "FILMING CORK (CC BY 3.0), Aerial views of Cork City Gaol, Convent Avenue, Sundays Well, Cork, Ir",
+          "Portraits du Monde (CC BY 3.0), Mount Everest from a plane.webm",
           "Planet maps: Solar System Scope, CC BY 4.0"
         ],
+        "mood": "tense",
+        "setting": "space",
+        "music": "Redletter",
         "scenes": [
           {
             "type": "shot",
+            "say": "What if a single star thousands of miles away",
+            "shot": "magnetic",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "say": "could wipe every credit card on Earth in a microsecond?",
             "shot": "planet",
-            "body": "neutron_star",
-            "say": "What if a single star thousands of miles away"
+            "body": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "That is not sci-fi. It is the terrifying reality of a magnetar.",
+            "shot": "planet",
+            "body": "neutron_star"
           },
           {
             "type": "footage",
-            "query": "credit card",
-            "mark": "warning",
-            "say": "could wipe every credit card on Earth in a microsecond?",
+            "say": "A magnetar is a special kind of neutron star.",
+            "query": "neutron star",
+            "label": "Neutron Star",
             "body": "galaxy"
           },
           {
             "type": "shot",
-            "shot": "planet",
-            "body": "neutron_star",
-            "say": "That is not sci-fi. It is the terrifying reality of a magnetar."
-          },
-          {
-            "type": "shot",
-            "shot": "layers",
-            "body": "neutron_star",
-            "labels": [
-              "Crust",
-              "Superfluid Core"
-            ],
-            "say": "A magnetar is a special kind of neutron star."
-          },
-          {
-            "type": "shot",
+            "say": "It is the crushed core left behind after a massive star explodes in a supernova.",
             "shot": "explosion",
             "body": "blue_star",
-            "remnant": "neutron_star",
-            "say": "It is the crushed core left behind after a massive star explodes in a supernova."
+            "remnant": "neutron_star"
           },
           {
             "type": "shot",
+            "say": "Imagine packing a star twice as heavy as our Sun",
             "shot": "compare",
-            "small": "neutron_star",
-            "big": "sun",
-            "ratio": 1000.0,
-            "small_label": "Magnetar",
-            "big_label": "Sun",
-            "say": "Imagine packing a star twice as heavy as our Sun"
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 2.0,
+            "small_label": "Our Sun",
+            "big_label": "2x Mass Star"
           },
           {
             "type": "shot",
+            "say": "into a sphere just twelve miles wide.",
             "shot": "planet",
             "body": "neutron_star",
-            "value": "12 miles",
-            "say": "into a sphere just twelve miles wide."
+            "value": "12 miles"
           },
           {
             "type": "footage",
-            "query": "city aerial",
             "say": "That is about the size of a city.",
+            "query": "city skyline aerial",
             "body": "galaxy"
-          },
-          {
-            "type": "footage",
-            "query": "Earth from space",
-            "say": "If you brought a tiny sugar cube of it to Earth,",
-            "body": "galaxy"
-          },
-          {
-            "type": "bars",
-            "items": [
-              {
-                "label": "Sugar Cube",
-                "value": 1.0,
-                "display": "1 billion tons"
-              },
-              {
-                "label": "Mount Everest",
-                "value": 1.0,
-                "display": "1 billion tons"
-              }
-            ],
-            "mark": "warning",
-            "say": "it would weigh one billion tons. That is as heavy as Mount Everest!"
           },
           {
             "type": "shot",
+            "say": "If you brought a tiny sugar cube of it to Earth,",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "it would weigh one billion tons. That is as heavy as Mount Everest!",
+            "query": "Mount Everest",
+            "label": "Mount Everest",
+            "value": "1,000,000,000 tons",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "But its density is not even the scariest part.",
             "shot": "gravity",
             "body": "neutron_star",
             "orbiter": "earth",
-            "say": "But its density is not even the scariest part."
+            "mark": "warning"
           },
           {
             "type": "shot",
-            "shot": "compare",
-            "small": "earth",
-            "big": "neutron_star",
-            "ratio": 1000.0,
-            "small_label": "Earth Field",
-            "big_label": "Magnetar Field",
-            "mark": "up",
-            "say": "Its magnetic field is one quadrillion times stronger than Earth’s."
-          },
-          {
-            "type": "shot",
-            "shot": "planet",
+            "say": "Its magnetic field is one quadrillion times stronger than Earth’s.",
+            "shot": "magnetic",
             "body": "neutron_star",
-            "value": "15 zeros",
-            "say": "That is a one followed by fifteen zeros."
+            "value": "1,000,000,000,000,000x"
+          },
+          {
+            "type": "bars",
+            "say": "That is a one followed by fifteen zeros.",
+            "items": [
+              {
+                "label": "Earth Field",
+                "value": 1.0,
+                "display": "1"
+              },
+              {
+                "label": "Magnetar Field",
+                "value": 1000000000000000.0,
+                "display": "1,000,000,000,000,000"
+              }
+            ]
           },
           {
             "type": "shot",
+            "say": "If a magnetar came halfway to the Moon,",
             "shot": "distance",
-            "from": "moon",
-            "to": "earth",
-            "from_label": "Magnetar",
-            "to_label": "Earth",
-            "say": "If a magnetar came halfway to the Moon,"
+            "from": "earth",
+            "to": "moon",
+            "from_label": "Earth",
+            "to_label": "Moon"
           },
           {
-            "type": "footage",
-            "query": "aurora from space",
-            "mark": "cross",
+            "type": "shot",
             "say": "its powerful magnetic grip would wipe every credit card on Earth.",
-            "body": "galaxy"
-          },
-          {
-            "type": "shot",
-            "shot": "travel",
-            "vehicle": "light",
-            "value": "1,000 miles",
-            "mark": "warning",
-            "say": "From one thousand miles away, it would dissolve your body down to individual atoms."
-          },
-          {
-            "type": "footage",
-            "query": "telescope",
-            "mark": "question",
-            "say": "How do we know these monsters exist?",
-            "body": "galaxy"
-          },
-          {
-            "type": "shot",
-            "shot": "system",
+            "shot": "planet",
             "body": "earth",
-            "say": "In nineteen seventy-nine, space probes detected a massive burst of gamma rays washing over the solar system."
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "From one thousand miles away,",
+            "shot": "distance",
+            "from": "neutron_star",
+            "to": "exoplanet",
+            "from_label": "1,000 miles",
+            "to_label": "Target",
+            "value": "1,000 miles"
+          },
+          {
+            "type": "shot",
+            "say": "it would dissolve your body down to individual atoms.",
+            "shot": "magnetic",
+            "body": "neutron_star",
+            "mark": "cross"
           },
           {
             "type": "footage",
-            "query": "space station",
-            "say": "It blinded space telescopes and confused astronomers.",
+            "say": "How do we know these monsters exist?",
+            "query": "space telescope",
+            "mark": "question",
             "body": "galaxy"
           },
           {
             "type": "shot",
-            "shot": "galaxy",
-            "place": true,
-            "mark": "target",
-            "say": "Scientists traced the blast back to a tiny point in space."
+            "say": "In nineteen seventy-nine, space probes detected a massive burst of gamma rays washing over the solar system.",
+            "shot": "system",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "It blinded space telescopes and confused astronomers.",
+            "query": "space telescope orbit",
+            "body": "galaxy"
           },
           {
             "type": "shot",
+            "say": "Scientists traced the blast back to a tiny point in space.",
+            "shot": "galaxy",
+            "place": true
+          },
+          {
+            "type": "shot",
+            "say": "They realized a magnetar had just suffered a violent starquake.",
             "shot": "planet",
             "body": "neutron_star",
-            "say": "They realized a magnetar had just suffered a violent starquake."
+            "mark": "warning"
           },
           {
             "type": "footage",
-            "query": "earthquake fissure",
             "say": "Just like Earth has earthquakes,",
+            "query": "earthquake cracks",
             "body": "galaxy"
           },
           {
             "type": "shot",
+            "say": "a magnetar’s solid outer crust can snap under extreme magnetic pressure.",
             "shot": "layers",
             "body": "neutron_star",
             "labels": [
-              "Magnetic Field",
-              "Cracked Crust",
-              "Core"
-            ],
-            "mark": "warning",
-            "say": "a magnetar’s solid outer crust can snap under extreme magnetic pressure."
+              "Outer Crust",
+              "Magnetic Core"
+            ]
           },
           {
             "type": "shot",
-            "shot": "planet",
-            "body": "neutron_star",
-            "mark": "up",
-            "say": "When it snaps, it releases more energy in a fraction of a second"
+            "say": "When it snaps, it releases more energy in a fraction of a second",
+            "shot": "explosion",
+            "body": "neutron_star"
           },
           {
             "type": "shot",
-            "shot": "planet",
-            "body": "sun",
-            "value": "100,000 years",
-            "say": "than our Sun produces in one hundred thousand years."
+            "say": "than our Sun produces in one hundred thousand years.",
+            "shot": "compare",
+            "small": "sun",
+            "big": "neutron_star",
+            "ratio": 1000.0,
+            "small_label": "Sun (100k yrs)",
+            "big_label": "1 Starquake"
           },
           {
-            "type": "footage",
-            "query": "solar flare",
+            "type": "shot",
             "say": "In two thousand four, another giant flare hit Earth from fifty thousand light-years away.",
-            "body": "galaxy"
+            "shot": "distance",
+            "from": "neutron_star",
+            "to": "earth",
+            "from_label": "Magnetar",
+            "to_label": "Earth",
+            "value": "50,000 light-yrs"
           },
           {
             "type": "shot",
+            "say": "It was so intense that it physically compressed Earth's upper atmosphere in the middle of the night!",
             "shot": "planet",
             "body": "earth",
-            "mark": "down",
-            "say": "It was so intense that it physically compressed Earth's upper atmosphere in the middle of the night!"
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the most surprising twist.",
+            "query": "aurora from space",
+            "body": "galaxy"
           },
           {
             "type": "shot",
+            "say": "Magnetars do not live very long.",
             "shot": "planet",
             "body": "neutron_star",
-            "say": "Here is the most surprising twist. Magnetars do not live very long."
+            "mark": "down"
           },
           {
             "type": "shot",
+            "say": "Their magnetic fields are so intense that they act like cosmic brakes,",
+            "shot": "magnetic",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "say": "rapidly slowing down the star's rotation.",
             "shot": "orbit",
             "center": "neutron_star",
-            "orbiter": "asteroid",
-            "say": "Their magnetic fields are so intense that they act like cosmic brakes,"
+            "orbiter": "asteroid"
           },
           {
             "type": "shot",
+            "say": "Within just ten thousand years, the magnetic engine completely burns out.",
             "shot": "planet",
             "body": "neutron_star",
-            "mark": "down",
-            "say": "rapidly slowing down the star's rotation."
+            "value": "10,000 years"
           },
           {
             "type": "shot",
+            "say": "The magnetar dies, turning into an ordinary, quiet neutron star.",
             "shot": "planet",
             "body": "neutron_star",
-            "value": "10,000 years",
-            "say": "Within just ten thousand years, the magnetic engine completely burns out."
-          },
-          {
-            "type": "shot",
-            "shot": "planet",
-            "body": "neutron_star",
-            "mark": "lock",
-            "say": "The magnetar dies, turning into an ordinary, quiet neutron star."
+            "mark": "lock"
           },
           {
             "type": "footage",
-            "query": "Milky Way time-lapse",
             "say": "So what does this mean for us?",
+            "query": "Milky Way time-lapse",
             "body": "galaxy"
           },
           {
             "type": "shot",
-            "shot": "universe",
-            "say": "These extreme remnants show us the absolute limits of physics in our universe."
+            "say": "These extreme remnants show us the absolute limits of physics in our universe.",
+            "shot": "universe"
           },
           {
             "type": "footage",
-            "query": "rocket launch",
             "say": "They prove that nature can create magnetic forces far beyond anything we could ever build in a lab.",
+            "query": "scientific laboratory laser",
             "body": "galaxy"
           },
           {
             "type": "shot",
-            "shot": "black_hole",
-            "mark": "question",
-            "say": "If you could safely visit any extreme object in space, which one would you choose?"
+            "say": "If you could safely visit any extreme object in space, which one would you choose?",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "question"
           }
         ],
         "thumbnail": {
-          "text": "Deadliest Star in Space",
-          "badge": "1 quadrillion",
+          "text": "Deadliest Star Dissolves Atoms",
+          "badge": "1 quadrillion x",
           "body": "neutron_star"
-        },
-        "mood": "tense",
-        "setting": "space",
-        "music": "Industrial Cinematic"
+        }
       },
       "script_msg_id": 63,
-      "video_msg_id": 85,
-      "video_file_id": "BAACAgUAAxkDAANVayJ8b4dTJ4puClPbkeP8CB6iEusAAjUnAAI1hRhVCynp8reMBOA9BA",
+      "video_msg_id": 92,
+      "video_file_id": "BAACAgUAAxkDAANcayKIQzA3q7HVmHPe75BfcU7w750AAlEnAAI1hRhV5PtABXWBBgc9BA",
       "youtube_id": "YOeLsoma_Cs",
       "parts": [],
       "part_voices": {},
@@ -591,8 +604,8 @@
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAANDayIm2DHVsByp89RlvebLxOKjAAQkJAACNYUQVX6Ywqxk9k9aPQQ",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAANWayJ8cKFDuASk10Xe-pXDgmmMY5YAAjYnAAI1hRhV2QtiHPJoHu49BA",
-      "video_run": "49783013487"
+      "thumb_file_id": "BQACAgUAAxkDAANdayKIRWj6H-HVKKCZwOm8EElvTscAAlInAAI1hRhVkRBfGhGB3xI9BA",
+      "video_run": "49793424938"
     },
     "3": {
       "id": "3",
