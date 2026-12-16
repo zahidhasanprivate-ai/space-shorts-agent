@@ -107,11 +107,12 @@ def _version(name: str) -> tuple:
     return tuple(float(n) for n in nums[:1]) or (0.0,)
 
 
-def pick_models() -> list:
+def pick_models(light: bool = False) -> list:
     """GEMINI_MODEL if set, else stable Flash models this key can use, newest first.
 
     Google retires old model names now and then, and the newest model is often overloaded,
-    so the agent tries them in order.
+    so the agent tries them in order. light: for small jobs; leaves the newest model's free
+    daily requests to the scripts, and may use the Lite models too.
     """
     if config.GEMINI_MODEL:
         return [config.GEMINI_MODEL]
@@ -131,23 +132,31 @@ def pick_models() -> list:
         raise WriterError(f"No Gemini Flash model available; models: {', '.join(names[:20])}")
     # newest version first; among equals prefer the plain name (fewest extra parts)
     ordered = sorted(stable, key=lambda n: (_version(n), -len(n)), reverse=True)
+    if light:
+        lite = sorted((n for n in names if "flash-lite" in n and "preview" not in n
+                       and not any(w in n for w in SKIP_WORDS[1:])), key=lambda n: (_version(n), -len(n)), reverse=True)
+        return (ordered[1:3] + lite[:2]) or ordered[:1]
     return ordered[:4]
 
 
-def _ask_gemini(prompt: str, validate, what: str) -> dict:
+def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False) -> dict:
+    """images: JPEG bytes Gemini should look at. light: a small job that can be done without."""
+    import base64
+
+    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images or []]
     payload = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
+        "contents": [{"role": "user", "parts": [*parts, {"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light else 1.0},
     }
     errors = []
-    for model in pick_models():
-        for attempt in range(3):
+    for model in pick_models(light):
+        for attempt in range(2 if light else 3):
             try:
                 resp = requests.post(
                     f"{API}/models/{model}:generateContent",
                     params={"key": config.GEMINI_API_KEY},
                     json=payload,
-                    timeout=300,
+                    timeout=120 if light else 300,
                 )
                 if resp.status_code != 200:
                     raise RuntimeError(f"error {resp.status_code}: {resp.text[:200]}")
@@ -260,7 +269,8 @@ Scene types:
 {shots}
 - "footage": real video filling the screen. fields: query (1-3 plain English words naming a real
   object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
-  the name of the place, animal or thing, only when viewers can't know it). Every footage scene gets
+  the name of the place, animal or thing, only when viewers can't know it), other (a second, simpler
+  query for the same idea, in case nothing is found). Every footage scene gets
   a DIFFERENT, concrete query; never a vague one like "deep space void".
 - "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
   [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
@@ -279,7 +289,9 @@ every time, and use as many different shots as the story allows. The first scene
 striking picture of the whole video; the last one a picture that stays in the mind. Show the same
 single object ("planet" with the same body) in at most four scenes: show what it DOES instead (its
 gravity, its magnetism, its inside, what it swallows or burns, how big it is next to something known).
-Labels under "compare" name the two bodies that are shown, nothing else.
+"compare" is only for the true SIZES of two bodies; its labels are just their names.
+"layers" is only for the real layers inside that body (Earth: crust, mantle, core), never for a
+cave, a well or anything else under the ground.
 
 "body", "center", "orbiter", "victim", "from", "to", "small", "big" must be one of: {bodies}.
 All text in {language}. Never invent facts. {digits_rule}
@@ -352,6 +364,17 @@ def _tidy_shot(s: dict) -> None:
         s["shot"] = {"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula", "universe": "universe"}.get(s["body"], "planet")
     if s["shot"] == "compare":
         s["ratio"] = max(1.05, min(1000.0, _num(s.get("ratio"), 3.0)))
+        wrong = r"[0-9০-৯]|field|energy|mass|power|light|year|quake|speed|temp"
+        if any(re.search(wrong, str(s.get(k, "")), re.I) for k in ("small_label", "big_label")):
+            big = s.get("big") if s.get("big") in bodies() else default_body()  # not a comparison of sizes
+            for k in ("small", "big", "small_label", "big_label", "ratio"):
+                s.pop(k, None)
+            s.update(shot={"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula"}.get(big, "planet"), body=big)
+    if s["shot"] == "layers" and s.get("body", default_body()) == "earth" and s.get("labels"):
+        real = r"crust|mantle|core|ভূত্বক|ম্যান্টল|মণ্ডল|কেন্দ্র|কোর"
+        if not all(re.search(real, str(x), re.I) for x in s["labels"]):
+            s.update(shot="globe" if config.TOPIC == "earth" else "planet", body="earth")
+            s.pop("labels")
     if s.get("labels") is not None:
         s["labels"] = [str(x).strip()[:24] for x in s["labels"] if str(x).strip()][:3] if isinstance(s["labels"], list) else []
 
@@ -392,7 +415,8 @@ def _validate_scenes(data: dict) -> dict:
             for i in items:
                 i["value"] = _num(i.get("value"))
             items = [i for i in items if i["value"] > 0]
-            if len(items) < 2 or max(i["value"] for i in items) < 1.2 * min(i["value"] for i in items):
+            if len(items) < 2 or max(i["value"] for i in items) < 1.2 * min(i["value"] for i in items) \
+                    or max(i["value"] for i in items) > 500 * min(i["value"] for i in items):
                 s["type"] = "body"
                 s.setdefault("body", default_body())
             s["items"] = items[:4]
@@ -407,6 +431,7 @@ def _validate_scenes(data: dict) -> dict:
             s["items"] = items[:4]
         if s["type"] == "footage":
             s["query"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("query", ""))).strip()[:40]
+            s["other"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("other", ""))).strip()[:40]
             s.setdefault("body", default_body())
             if not s["query"]:
                 s["type"] = "body"

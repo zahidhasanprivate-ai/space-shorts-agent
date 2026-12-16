@@ -1174,7 +1174,7 @@ function overlay(s, p, d, a) {
     const m = a.marks[Math.min(i, a.marks.length - 1)], k = easeOut((p - 0.9 - i * 0.6) / 0.5); if (!m || k <= 0) return;
     const y = 1180 + i * 78 - 39 * (s.labels.length - 1), x = 560; X.save(); X.globalAlpha *= k; X.strokeStyle = YELLOW; X.fillStyle = YELLOW; X.lineWidth = 4;
     X.beginPath(); X.arc(m.x, m.y, 10, 0, 7); X.fill(); X.beginPath(); X.moveTo(m.x, m.y); X.lineTo(lerp(m.x, 240 + i * 70, k), lerp(m.y, y, k)); X.lineTo(lerp(m.x, x - 20, k), lerp(m.y, y, k)); X.stroke(); X.restore();
-    glowText(bnDigits(l), x, y, 58, WHITE, k, "left");
+    X.font = font(58); glowText(bnDigits(l), x, y, Math.min(58, 58 * (W - x - 50) / X.measureText(bnDigits(l)).width), WHITE, k, "left");
   });
   else if (a && (s.from_label || s.small_label)) { nameTag(s.from_label || s.small_label, a.at, r, p, 0.3, -1, !!s.value); if (a.at2 && (a.k == null || a.k > 0.45)) nameTag(s.to_label || s.big_label, a.at2, Math.min(a.at2.r, 420), p, 0.3, 1, !!s.value); }
   else if (s.label) { if (a && (s.shot === "globe" || s.place)) nameTag(s.label, a.at, 20, p, s.place ? 0.6 : Math.min(2, d * 0.45)); else { const k = easeOut((p - 0.3) / 0.5); X.save(); X.globalAlpha *= k; X.fillStyle = YELLOW; X.font = font(50); const w = X.measureText(bnDigits(s.label)).width; X.fillRect(W / 2 - w / 2 * k, 1352, w * k, 4); X.restore(); glowText(bnDigits(s.label), W / 2, 1312, 50, WHITE, k); } }
@@ -1991,7 +1991,7 @@ const PHOTO_THUMBS = [
   },
   // words at the top on solid labels, the picture below
   (th, im) => {
-    cover(im, 0, 260, W, H - 260, 1.02); punch(); shadeBand(0, 1050, 0.92, 0); shadeBand(1500, 1920, 0, 0.6);
+    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(0, 1050, 0.92, 0); shadeBand(1500, 1920, 0, 0.6);
     logoAt(W / 2, 150, 290, 1, 0.55);
     thumbText(th.text || "", 560, { box: YELLOW, colors: ["#111", "#111"], rot: -0.02, size: 130, maxW: 860 });
     thumbBadge(th.badge, W / 2, 1700, { bg: "#111", edge: YELLOW, color: YELLOW });

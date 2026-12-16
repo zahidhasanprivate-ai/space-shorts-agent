@@ -54,6 +54,7 @@ MAX_PIECE = 9.5  # never more than this many seconds in a row from one source vi
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
+ABOUT: dict = {}  # url or NASA id -> what its page says it shows
 PEXELS = "https://api.pexels.com/videos/search"
 # Earth channels: NASA photos of people and spacecraft don't belong in a nature story
 NOT_NATURE = re.compile(r"astronaut|crew|conduct|research|splashdown|spacecraft|launch|rocket|\bKSC\b|apollo|"
@@ -165,6 +166,7 @@ def _nasa_movies(query: str) -> list:
             pick = [f for f in mp4 if f.endswith(size)]
             if pick:
                 urls.append(pick[0].replace("http://", "https://").replace(" ", "%20"))
+                ABOUT[urls[-1]] = title + ". " + item["data"][0].get("description", "")[:160]
                 break
         if len(urls) >= 5:
             break
@@ -202,6 +204,7 @@ def _commons_movies(query: str) -> list:
         if "public domain" not in licence.lower() and "cc0" not in licence.lower():
             artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:80]
             CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {page.get('title', '')[5:][:70]}"
+        ABOUT[url] = title[5:] + ". " + desc[:160]
         out.append(url)
         if len(out) >= 5:
             break
@@ -228,6 +231,7 @@ def _pexels_movies(query: str) -> list:
             best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
             url = best["link"]
             CREDITS[url] = f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)"
+            ABOUT[url] = (v.get("url") or "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
             out.append(url)
         if len(out) >= 5:
             break
@@ -251,6 +255,7 @@ def _nasa_photos(query: str) -> list:
         if config.TOPIC == "earth" and (NOT_NATURE.search(title + " " + (d.get("description") or "")[:300])
                                         or _off_topic(words, query) or not _score(title, query)):
             continue
+        ABOUT[d["nasa_id"]] = title + ". " + (d.get("description") or "")[:160]
         out.append((d["nasa_id"], title))
     # titles that name the query first
     out.sort(key=lambda x: -_score(x[1], query))
@@ -289,6 +294,7 @@ def _commons_photos(query: str) -> list:
             if licence.lower().startswith("cc by"):
                 artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:40]
                 CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:45]}"
+            ABOUT[url] = title + ". " + desc[:160]
             out.append((url, title))
     out.sort(key=lambda x: -_score(x[1], query))
     kinds = {}  # one of each series ("Black Pit Spring 1", "... 2" look the same)
@@ -549,7 +555,222 @@ def _chosen_photo(p: dict, dest: Path) -> Path | None:
     return dest
 
 
-def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0) -> dict:
+CHOOSE_PROMPT = """You are the picture editor of a short documentary. For every scene below, choose the
+footage that shows what is being said. You only see what each file's page says about it.
+
+Story: {title}
+
+Scenes:
+{scenes}
+
+Files (v = video, p = photo):
+{files}
+
+For every scene give the files that really show its subject, the best first, at most 4. Judge by what
+would be SEEN: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
+as well as a photo. You may use files found for another scene. Never choose: documents, letters, book pages,
+maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, or
+a file that only shares a word with the scene. An empty list is better than a wrong picture.
+
+Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}]}}"""
+
+LOOK_PROMPT = """This sheet shows numbered pictures chosen for a short documentary.
+
+Story: {title}
+
+What the narrator says while each picture is on screen:
+{lines}
+
+Which pictures must NOT be used? Reject a picture if a viewer would wonder what it has to do with the
+story or the words, or if it shows: a document or text, a statue, nudity, a building, an office, a
+street or a person unrelated to the story, black bars, or next to nothing (too dark, too blurred). Don't reject
+a picture only because it shows a similar place or a related animal.
+
+Return ONLY JSON: {{"reject": [numbers]}}"""
+
+
+def _candidates(s: dict) -> list:
+    """Everything the free libraries have for a scene: [("v" or "p", url or NASA id)]."""
+    out = []
+    for q in dict.fromkeys(x for x in (s["query"], s.get("other")) if x):
+        if len(out) >= 6:
+            break
+        videos = _videos(q)[:5]
+        photos = []
+        for search in (_commons_photos, _nasa_photos):
+            try:
+                photos += [ref for ref, _ in search(q)[:5]]
+            except (requests.RequestException, ValueError, KeyError) as e:
+                print(f"  photo search '{q}' ({search.__name__}) failed: {e}", flush=True)
+        out += [("v", u) for u in videos] + [("p", u) for u in photos]
+    return list(dict.fromkeys(out))
+
+
+def _choose(scenes: list, pools: dict, title: str) -> dict:
+    """Gemini reads what each file shows and picks the ones that fit: {scene: [(kind, ref)]}."""
+    from .writer import _ask_gemini
+
+    files = list(dict.fromkeys(f for pool in pools.values() for f in pool))
+    names = {f"{kind}{n}": (kind, ref) for n, (kind, ref) in enumerate(files, 1)}
+    ids = {f: name for name, f in names.items()}
+
+    def about(ref):
+        return re.sub(r"\s+", " ", ABOUT.get(ref, "")).strip()[:170] or "?"
+
+    def check(data):
+        out = {}
+        for row in data["scenes"]:
+            if int(row["scene"]) in pools:
+                out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:4]
+        if not any(out.values()):
+            raise ValueError("no files chosen")
+        return out
+
+    return _ask_gemini(CHOOSE_PROMPT.format(
+        title=title,
+        scenes="\n".join(f'{i}. looking for "{scenes[i]["query"]}" (found: {", ".join(ids[f] for f in pools[i]) or "nothing"}), '
+                         f'narrator: "{scenes[i].get("say", "")}"' for i in pools),
+        files="\n".join(f"{name}: {about(ref)}" for name, (_, ref) in names.items())), check, "choice of footage", light=True)
+
+
+def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
+    """Gemini looks at the pictures themselves; returns the positions of those that don't belong."""
+    from io import BytesIO
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    from .writer import _ask_gemini
+
+    wide, tall, cols = 270, 480, 6
+    sheet = Image.new("RGB", (wide * cols, tall * ((len(pieces) - 1) // cols + 1)), "white")
+    pen = ImageDraw.Draw(sheet)
+    for n, piece in enumerate(pieces):
+        img = Image.open(piece["frames"][len(piece["frames"]) // 2]).convert("RGB")
+        w = min(img.width, int(img.height * 9 / 16))  # the part that is seen
+        img = img.crop(((img.width - w) // 2, 0, (img.width + w) // 2, img.height)).resize((wide - 6, tall - 6))
+        x, y = n % cols * wide, n // cols * tall
+        sheet.paste(img, (x, y))
+        pen.rectangle((x, y, x + 74, y + 54), fill="white")
+        pen.text((x + 8, y + 4), str(n + 1), fill="black", font=ImageFont.load_default(size=42))
+    data = BytesIO()
+    sheet.save(data, "JPEG", quality=85)
+    (workdir / "chosen.jpg").write_bytes(data.getvalue())
+    lines = "\n".join(f'{n + 1}: "{scenes[p["scene"]].get("say", "")}"' for n, p in enumerate(pieces))
+    return _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines),
+                       lambda d: {int(x) - 1 for x in d["reject"]}, "check of the pictures",
+                       images=[data.getvalue()], light=True)
+
+
+def _fetch_photo(ref: str, dest: Path) -> Path | None:
+    from io import BytesIO
+
+    from PIL import Image
+
+    from .imagery import _download
+
+    try:
+        if "//" in ref:
+            resp = requests.get(ref, headers=UA, timeout=TIMEOUT)
+            resp.raise_for_status()
+            img = Image.open(BytesIO(resp.content)).convert("RGB")
+        else:
+            img = _download(ref)
+    except (requests.RequestException, OSError) as e:
+        print(f"  could not get {ref}: {str(e)[:120]}", flush=True)
+        return None
+    if not img or min(img.size) < 600 or _looks(img) is None:
+        return None
+    img.thumbnail((2200, 2200), Image.LANCZOS)
+    img.save(dest, "JPEG", quality=90)
+    return dest
+
+
+def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0, title: str = "") -> dict:
+    """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}.
+
+    The files are chosen by what they show: first by their descriptions, then by looking at them.
+    Without Gemini (no key, or its free requests are used up), by the words in their titles."""
+    if config.GEMINI_API_KEY and not any(s.get("photos") for s in scenes):
+        try:
+            return _prepare_chosen(scenes, workdir, budget, shuffle, title)
+        except Exception as e:
+            print(f"  footage could not be chosen by its contents: {str(e)[:200]}", flush=True)
+            USED_URLS.clear()
+            for s in scenes:
+                s.pop("nasa", None)
+    return _prepare_by_title(scenes, workdir, budget, shuffle)
+
+
+def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, title: str) -> dict:
+    import random
+
+    started, used = time.time(), set()
+    workdir.mkdir(parents=True, exist_ok=True)
+    wanted = [i for i, s in enumerate(scenes) if s.get("type") == "footage" and s.get("query")]
+    if not wanted:
+        return {}
+    pools = {i: _candidates(scenes[i]) if time.time() - started < budget * 0.5 else [] for i in wanted}
+    if shuffle:  # "new footage": other files than last time
+        for i, pool in pools.items():
+            random.Random(shuffle * 31 + i).shuffle(pool)
+    print(f"  {sum(map(len, pools.values()))} files found for {len(wanted)} scenes", flush=True)
+    plan = _choose(scenes, pools, title)
+    pieces, count = {i: [] for i in wanted}, 0
+    for turn in range(3):
+        new = []
+        for i in wanted:
+            seconds = scenes[i]["end"] - scenes[i]["start"] + 0.6
+            queue = plan.get(i) or []
+            while queue and time.time() - started < budget:
+                left = seconds - sum(len(p["frames"]) for p in pieces[i]) / 30
+                if left <= 0.4:
+                    break
+                kind, ref = queue.pop(0)
+                if ref in used:
+                    continue
+                count += 1
+                if kind == "v":
+                    path = _cut(ref, min(left, MAX_PIECE), workdir / f"footage{i}_{count}.mp4", used, scenes[i]["query"])
+                    got = frames(path, workdir / f"footage{i}_{count}")[: int(min(left, MAX_PIECE) * 30) + 1] if path else []
+                else:
+                    still = _fetch_photo(ref, workdir / f"photo{i}_{count}.jpg")
+                    got = [still] * int(min(left, 6.0) * 30 + 1) if still else []
+                used.add(ref)
+                if got:
+                    piece = {"scene": i, "ref": ref, "frames": got}
+                    pieces[i].append(piece)
+                    new.append(piece)
+        if not new:
+            break
+        try:
+            bad = _reject(new, scenes, title, workdir)
+        except Exception as e:  # chosen by description only: still far better than by title
+            print(f"  the pictures could not be checked: {str(e)[:200]}", flush=True)
+            break
+        for n in bad:
+            if 0 <= n < len(new):
+                print(f"  rejected for '{scenes[new[n]['scene']]['query']}': {ABOUT.get(new[n]['ref'], '')[:80]}", flush=True)
+                pieces[new[n]["scene"]].remove(new[n])
+        if not bad:
+            break
+    out = {}
+    for i in wanted:
+        if pieces[i]:
+            out[i] = [f for p in pieces[i] for f in p["frames"]]
+            # too short: the last picture stays (a video is not frozen: it starts again from its end, backwards)
+            need = int((scenes[i]["end"] - scenes[i]["start"] + 0.6) * 30)
+            while len(out[i]) < need:
+                out[i] += out[i][::-1][: need - len(out[i])]
+            refs = [p["ref"] for p in pieces[i]]
+            scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
+            USED_URLS.extend(r for r in refs if r not in USED_URLS)
+            print(f"  '{scenes[i]['query']}': " + "; ".join(ABOUT.get(r, r)[:70] for r in refs), flush=True)
+        else:
+            print(f"  nothing fits '{scenes[i]['query']}'", flush=True)
+    return out
+
+
+def _prepare_by_title(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0) -> dict:
     """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}.
 
     A scene is filled with pieces of different videos (each at most MAX_PIECE seconds), then real

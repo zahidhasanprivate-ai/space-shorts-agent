@@ -836,7 +836,14 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=600,
-                            shuffle=int(plan.get("variant") or 0) // 1000)
+                            shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "")
+    if cinema:  # no real picture fits: a 3D shot of what the story is about
+        empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
+        for s in empty:
+            if config.TOPIC != "earth" or not clips:
+                s.update(cinematic([dict(s, type="body", query=None)])[0])
+        if empty:
+            join_shots(data["scenes"], style)
     import json as _json
 
     (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))
