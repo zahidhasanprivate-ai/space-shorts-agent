@@ -561,7 +561,7 @@
     },
     "3": {
       "id": "3",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T07:26:40+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
@@ -653,18 +653,28 @@
           "badge": "16 December",
           "body": "earth"
         },
-        "script": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh. Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land. We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country. And gave us our pride, this flag of red and green. The universe is endless, but the place dearest to our hearts has a single name. Bangladesh. From all of us at Orbit Tales English, happy Victory Day."
+        "script": "Look down from space, and you will see a green land, woven together by hundreds of rivers. This is Bangladesh. Fifty-five years ago, on the sixteenth of December, nineteen seventy-one, after nine long months of war, the red sun of victory rose over this land. We honor the martyrs and the brave freedom fighters, whose sacrifice gave us a free country. And gave us our pride, this flag of red and green. The universe is endless, but the place dearest to our hearts has a single name. Bangladesh. From all of us at Orbit Tales English, happy Victory Day.",
+        "credits": [
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+        ]
       },
       "script_msg_id": 72,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 76,
+      "video_file_id": "BAACAgUAAxkDAANMayJJiizmuIPsVEMM0WF0m8wtLNAAAskkAAI1hRBVgQRHylE9CuI9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-16T07:26:42+00:00"
-      }
+        "requested": "2026-12-16T07:26:42+00:00",
+        "file_id": "CQACAgUAAxkDAANKayJFqcuIHie4YkEFer8NsGJ2Hn8AAp0kAAI1hRBVn20nm_wHYfo9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANKayJFqcuIHie4YkEFer8NsGJ2Hn8AAp0kAAI1hRBVn20nm_wHYfo9BA",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANNayJJjOjOoqsskaE0OFYK5csc79EAAsokAAI1hRBVulVSrzRGMMs9BA"
     }
   },
   "reading": {
