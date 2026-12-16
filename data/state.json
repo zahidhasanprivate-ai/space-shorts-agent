@@ -4178,20 +4178,32 @@
           "solar nebula",
           "Earth magnetic field"
         ],
+        "mood": "epic",
+        "setting": "space",
+        "music": "Impact Lento",
+        "credits": [
+          "NOIRLab/LIGO/NSF/AURA/T. Matsopoulos (CC BY 4.0), LIGO at Hanford, Washington (LIGO Pano 03-CC)",
+          "Erik Drost (CC BY 2.0), Ancient Gold Jewelry (5986572251)",
+          "James St. John (CC BY 2.0), Basaltic lava flow eruption (early morning, 23 March 2021) (Geldingada",
+          "China Manned Space Engineering Office (CC BY 4.0), Shenzhou-15 spacewalk",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
         "scenes": [
           {
             "type": "shot",
             "shot": "planet",
             "body": "earth",
-            "mark": "cross",
-            "say": "আপনার আঙুলে থাকা সোনার আংটিটি এই পৃথিবীর কোনো উপাদানই নয়।"
+            "say": "আপনার আঙুলে থাকা সোনার আংটিটি এই পৃথিবীর কোনো উপাদানই নয়।",
+            "mark": "cross"
           },
           {
-            "type": "shot",
-            "shot": "travel",
-            "vehicle": "light",
+            "type": "footage",
+            "query": "gold ring",
+            "label": "সোনার আংটি",
+            "say": "কিন্তু এই মহামূল্যবান ধাতু আমাদের হাতে এলো কীভাবে",
             "mark": "question",
-            "say": "কিন্তু এই মহামূল্যবান ধাতু আমাদের হাতে এলো কীভাবে"
+            "other": "",
+            "body": "galaxy"
           },
           {
             "type": "shot",
@@ -4206,38 +4218,44 @@
           },
           {
             "type": "shot",
-            "shot": "explosion",
+            "shot": "layers",
             "body": "red_star",
-            "remnant": "white_dwarf",
+            "labels": [
+              "হাইড্রোজেন",
+              "হিলিয়াম",
+              "লোহা"
+            ],
             "say": "কিন্তু নক্ষত্রের ভেতরে লোহা তৈরির পর সব শক্তি শেষ হয়ে যায়।"
           },
           {
             "type": "shot",
             "shot": "planet",
             "body": "red_star",
-            "mark": "cross",
-            "say": "তাই সাধারণ কোনো নক্ষত্রের পেটে সোনা তৈরি হওয়া একেবারেই অসম্ভব।"
-          },
-          {
-            "type": "shot",
-            "shot": "planet",
-            "body": "red_star",
-            "say": "কারণ লোহাকে ভেঙে সোনা বানাতে যে উত্তাপ লাগে, তা কোনো সাধারণ তারা দিতে পারে না।"
+            "say": "তাই সাধারণ কোনো নক্ষত্রের পেটে সোনা তৈরি হওয়া একেবারেই অসম্ভব।",
+            "mark": "cross"
           },
           {
             "type": "footage",
-            "query": "LIGO gravitational wave detector",
-            "other": "laser observatory science",
-            "say": "বিজ্ঞানীরা বহু বছর এই ধাঁধায় আটকে ছিলেন।",
+            "query": "solar flare",
+            "label": "সূর্যের উত্তাপ",
+            "say": "কারণ লোহাকে ভেঙে সোনা বানাতে যে উত্তাপ লাগে, তা কোনো সাধারণ তারা দিতে পারে না।",
+            "other": "",
             "body": "galaxy"
           },
           {
             "type": "footage",
-            "query": "LIGO interferometer lasers",
-            "other": "scientific detector instrument",
-            "value": "২০১৭",
-            "mark": "warning",
+            "query": "astronomer telescope",
+            "say": "বিজ্ঞানীরা বহু বছর এই ধাঁধায় আটকে ছিলেন।",
+            "mark": "lock",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "LIGO observatory",
             "say": "কিন্তু ২০১৭ সালে পৃথিবীর দুটি বিশালাকার লেজার ডিটেক্টর হঠাৎ কেঁপে ওঠে।",
+            "value": "২০১৭",
+            "other": "",
             "body": "galaxy"
           },
           {
@@ -4252,15 +4270,18 @@
             "shot": "gravity",
             "body": "neutron_star",
             "orbiter": "neutron_star",
-            "say": "কিন্তু সেটি সাধারণ কোনো কম্পন ছিল না,"
+            "say": "কিন্তু সেটি সাধারণ কোনো কম্পন ছিল না,",
+            "mark": "warning"
           },
           {
             "type": "shot",
-            "shot": "orbit",
-            "center": "neutron_star",
-            "orbiter": "neutron_star",
-            "value": "১৩ কোটি আলোকবর্ষ",
-            "say": "ছিল ১৩ কোটি আলোকবর্ষ দূরে দুটি নিউট্রন নক্ষত্রের মরণনৃত্য।"
+            "shot": "distance",
+            "from": "earth",
+            "to": "neutron_star",
+            "from_label": "পৃথিবী",
+            "to_label": "নিউট্রন নক্ষত্র",
+            "say": "ছিল ১৩ কোটি আলোকবর্ষ দূরে দুটি নিউট্রন নক্ষত্রের মরণনৃত্য।",
+            "value": "১৩ কোটি"
           },
           {
             "type": "shot",
@@ -4271,12 +4292,8 @@
           },
           {
             "type": "shot",
-            "shot": "compare",
-            "small": "asteroid",
-            "big": "neutron_star",
-            "ratio": 10.0,
-            "small_label": "খেলার মাঠ",
-            "big_label": "নিউট্রন স্টার",
+            "shot": "planet",
+            "body": "neutron_star",
             "say": "তাদের আকার একটি খেলার মাঠের মতো ছোট হলেও"
           },
           {
@@ -4285,7 +4302,7 @@
             "small": "neutron_star",
             "big": "sun",
             "ratio": 100.0,
-            "small_label": "নিউট্রন স্টার",
+            "small_label": "নিউট্রন তারা",
             "big_label": "সূর্য",
             "say": "ওজন ছিল পুরো সূর্যের চেয়েও বেশি।"
           },
@@ -4307,22 +4324,21 @@
             "type": "shot",
             "shot": "explosion",
             "body": "neutron_star",
-            "remnant": "black_hole",
-            "mark": "warning",
-            "say": "কিন্তু সেই মুহূর্তেই ঘটে এক ভয়ংকর ঘটনা!"
+            "say": "কিন্তু সেই মুহূর্তেই ঘটে এক ভয়ংকর ঘটনা!",
+            "mark": "warning"
           },
           {
             "type": "shot",
             "shot": "explosion",
             "body": "neutron_star",
             "remnant": "black_hole",
-            "say": "দুটি নক্ষত্র একে অপরকে পিষে ফেলে জন্ম দেয় এক মহাস্পোটের, যাকে বলা হয় 'কিলোনোভা'।"
+            "say": "দুটি নক্ষত্র একে অপরকে পিষে ফেলে জন্ম দেয় এক মহাস্পোটের, যাকে বলা হয় 'কিলোনোভা'। "
           },
           {
             "type": "footage",
-            "query": "supernova explosion animation",
-            "other": "cosmic fireball space",
+            "query": "supernova blast",
             "say": "সেই প্রচণ্ড তাণ্ডবে চারপাশের তাপমাত্রা সূর্যের কেন্দ্রের চেয়েও কোটি গুণ বেড়ে যায়।",
+            "other": "",
             "body": "galaxy"
           },
           {
@@ -4332,13 +4348,14 @@
           },
           {
             "type": "shot",
-            "shot": "belt",
-            "body": "asteroid",
-            "say": "তাই চোখের পলকে মহাকাশে ভেসে ওঠে বিলিয়ন বিলিয়ন টন খাঁটি সোনা ও প্ল্যাটিনাম।"
+            "shot": "nebula",
+            "say": "তাই চোখের পলকে মহাকাশে ভেসে ওঠে বিলিয়ন বিলিয়ন টন খাঁটি সোনা ও প্ল্যাটিনাম।",
+            "mark": "target"
           },
           {
             "type": "shot",
-            "shot": "nebula",
+            "shot": "travel",
+            "vehicle": "light",
             "say": "একটিমাত্র কিলোনোভা থেকে যে পরিমাণ সোনা মহাবিশ্বে ছিটকে বের হয়,"
           },
           {
@@ -4349,21 +4366,21 @@
           },
           {
             "type": "footage",
-            "query": "gold ring macro",
-            "other": "jewelry close up",
-            "mark": "question",
+            "query": "gold jewelry",
             "say": "কিন্তু এই সোনা এত দূর থেকে আজ আপনার আঙুলের আংটিতে পৌঁছাল কীভাবে?",
+            "mark": "question",
+            "other": "",
             "body": "galaxy"
           },
           {
             "type": "shot",
             "shot": "system",
-            "value": "৪৫০ কোটি বছর",
-            "say": "আজ থেকে প্রায় সাড়ে চারশো কোটি বছর আগে,"
+            "say": "আজ থেকে প্রায় সাড়ে চারশো কোটি বছর আগে,",
+            "value": "৪৫০ কোটি"
           },
           {
             "type": "shot",
-            "shot": "system",
+            "shot": "nebula",
             "say": "যখন আমাদের সৌরজগৎ ধূলিমেঘের এক ঘূর্ণি ছিল,"
           },
           {
@@ -4380,9 +4397,10 @@
           },
           {
             "type": "footage",
-            "query": "volcano molten lava Earth core",
-            "other": "magma flowing underground",
+            "query": "magma flow",
             "say": "কিন্তু গল্পের সবচেয়ে বড় টুইস্টটি এখানে নয়।",
+            "mark": "arrow",
+            "other": "",
             "body": "galaxy"
           },
           {
@@ -4400,21 +4418,21 @@
             "type": "shot",
             "shot": "magnetic",
             "body": "earth",
-            "mark": "lock",
             "say": "তাই পৃথিবীর কেন্দ্রে তৈরি হয়েছিল এক বিশাল চুম্বক ক্ষেত্র,"
           },
           {
-            "type": "shot",
-            "shot": "magnetic",
-            "body": "earth",
-            "say": "যা আজও মহাকাশের ঘাতক বিকিরণ থেকে আমাদের বায়ুমণ্ডলকে বাঁচিয়ে রাখছে।"
+            "type": "footage",
+            "query": "aurora from space",
+            "say": "যা আজও মহাকাশের ঘাতক বিকিরণ থেকে আমাদের বায়ুমণ্ডলকে বাঁচিয়ে রাখছে।",
+            "mark": "check",
+            "other": "",
+            "body": "galaxy"
           },
           {
             "type": "footage",
-            "query": "steaming tea cup handheld",
-            "other": "drinking hot tea cozy",
-            "mark": "check",
+            "query": "steaming tea cup",
             "say": "সুতরাং, আপনি যদি আজ এক কাপ গরম চা হাতে শান্তভাবে বাঁচতে পারেন,",
+            "other": "",
             "body": "galaxy"
           },
           {
@@ -4426,45 +4444,34 @@
           },
           {
             "type": "footage",
-            "query": "gold ring sparkling finger",
-            "other": "wedding ring hand",
+            "query": "gold wedding band",
             "say": "আপনার আঙুলের সোনার আংটিটি কেবল একটি গয়না নয়,",
+            "other": "",
             "body": "galaxy"
           },
           {
             "type": "shot",
-            "shot": "nebula",
+            "shot": "galaxy",
             "say": "এটি দুটি ধ্বংসপ্রাপ্ত নক্ষত্রের মহাজাগতিক প্রেমের শেষ চিহ্ন!"
           },
           {
             "type": "footage",
-            "query": "asteroid mining space concept",
-            "other": "astronaut deep space travel",
-            "mark": "question",
+            "query": "astronaut in space",
             "say": "আপনার কি মনে হয়, মানুষের কি একদিন মহাকাশে গিয়ে সোনা সংগ্রহ করা উচিত?",
+            "mark": "question",
+            "other": "",
             "body": "galaxy"
           }
         ],
         "thumbnail": {
-          "text": "সোনার মহাজাগতিক জন্ম",
-          "badge": "১৩ কোটি আলোকবর্ষ",
+          "text": "সোনার আসল রহস্য",
+          "badge": "১৩ কোটি আলোকবর্ষ!",
           "body": "neutron_star"
-        },
-        "mood": "epic",
-        "setting": "space",
-        "music": "Stormfront",
-        "credits": [
-          "LIGO Lab Caltech : MIT (CC BY 3.0), Exaggerated Effects of Gravitational Waves on Earth.webm",
-          "ESO (CC BY 4.0), HAWK-I detector mosaic (eso hawk-i ccd-mosaic",
-          "ESO/C. Malin (CC BY 4.0), Cosmic Fireball Falling Over ALMA",
-          "Jonathan Soren Davidson for Disabled And (CC BY 4.0), Evening lounging - Jonathan Soren Davidson fo",
-          "Shixart1985 (CC BY 2.0), Couple holds hands showing wedding rings in a",
-          "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        }
       },
       "script_msg_id": 556,
-      "video_msg_id": 560,
-      "video_file_id": "BAACAgUAAxkDAAICMGsiwgeNKvWacTaXHOMtOSo7oIzuAAKSMwACtNgYVSddJd_0bIldPQQ",
+      "video_msg_id": 564,
+      "video_file_id": "BAACAgUAAxkDAAICNGsi0ODuRGJskT1KIiKC-D0I2y9IAAKdMwACtNgYVWjyIRDAMrADPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -4475,9 +4482,9 @@
       },
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAICLmsiuNhHmPUbSEbzmCtkn3foH47IAAKCMwACtNgYVdXEDmYMDN3XPQQ",
-      "video_run": "49843515258",
+      "video_run": "49856263710",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAICMWsiwglxPdGpO3kEVTIz7Ion3d6aAAKTMwACtNgYVajOL667wYNBPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAICNWsi0OIH5o-shqP_su_uF4GmjGzAAAKeMwACtNgYVRNBY-4iZHaPPQQ"
     }
   }
 }
