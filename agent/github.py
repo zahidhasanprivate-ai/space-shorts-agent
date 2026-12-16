@@ -38,6 +38,37 @@ def dispatch(job_id: str, voice: str) -> None:
         raise RuntimeError(f"could not start the voice workflow ({resp.status_code}): {resp.text[:200]}")
 
 
+def start_agent() -> None:
+    """Start this channel's agent run now."""
+    resp = requests.post(
+        f"{API}/repos/{_repo()}/actions/workflows/agent.yml/dispatches", headers=_headers(),
+        json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+              "inputs": {"action": "run", "channel": config.CHANNEL}}, timeout=30,
+    )
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"could not start the agent ({resp.status_code}): {resp.text[:200]}")
+
+
+def agent_active() -> bool:
+    """Is a run of this channel going on or waiting to begin?"""
+    resp = requests.get(f"{API}/repos/{_repo()}/actions/workflows/agent.yml/runs", headers=_headers(),
+                        params={"per_page": 40}, timeout=30)
+    resp.raise_for_status()
+    return any(r["status"] != "completed" and (r.get("display_title") or "").endswith(" " + config.CHANNEL)
+               for r in resp.json().get("workflow_runs", []))
+
+
+def latest_state() -> dict:
+    """This channel's memory as it is in the repository now."""
+    resp = requests.get(f"{API}/repos/{_repo()}/contents/data/{config.STATE_FILE.name}",
+                        headers=dict(_headers(), Accept="application/vnd.github.raw+json"),
+                        params={"ref": os.environ.get("GITHUB_REF_NAME", "main")}, timeout=30)
+    if resp.status_code == 404:
+        return {}
+    resp.raise_for_status()
+    return resp.json()
+
+
 def start_training() -> None:
     """Teach the voice changer this channel's language from your recordings (voice-train.yml)."""
     resp = requests.post(

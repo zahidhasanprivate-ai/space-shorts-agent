@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import os
 import shutil
+import threading
 import time
 import traceback
+from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -29,18 +31,86 @@ def due_slot(state: dict) -> str | None:
     now = datetime.now(ZoneInfo(config.TIMEZONE))
     today = now.strftime("%Y-%m-%d")
     done = state["slots_done"].get(today, [])
-    passed = [s for s in config.SLOTS if s <= now.strftime("%H:%M") and s not in done]
+    clock = now.strftime("%H:%M")
+    passed = [s for s in config.SLOTS if s <= clock < config.SLOT_LATEST[s] and s not in done]
+    tries = state.get("slot_tries") or {}
+    if tries.get("day") == today and time.time() - tries.get("at", 0) < 600:
+        return None  # the script could not be written just now: wait a little
     return passed[-1] if passed else None
 
 
-def has_work(state: dict) -> bool:
-    if due_slot(state) or any(j.get("queued_build") for j in state["jobs"].values()):
+def has_work(state: dict, thumbs: bool = True) -> bool:
+    if due_slot(state) or state.get("held") or makes_video(state):
         return True
-    if any(clone_done(j) for j in st.jobs_with(state, st.CLONING)):
-        return True
-    if thumbnails_due(state):
+    if thumbs and thumbnails_due(state):
         return True
     return bool(tg.get_updates(state["telegram_offset"]))
+
+
+def makes_video(state: dict) -> bool:
+    """A video is waiting to be made (that needs the browser, ffmpeg and so on to be installed)."""
+    return (any(j.get("queued_build") for j in state["jobs"].values())
+            or any(clone_done(j) for j in st.jobs_with(state, st.CLONING)))
+
+
+def needs_tools(state: dict) -> bool:
+    """Does this run have a video to make? If it is only a click or a script, it starts much sooner
+    without installing the browser and the rest."""
+    if makes_video(state):
+        return True
+    for update in [*(state.get("held") or []), *tg.get_updates(state["telegram_offset"])]:
+        action = ((update.get("callback_query") or {}).get("data") or "").partition(":")[0]
+        msg = update.get("message") or {}
+        if action in ("refootage", "voicefor") or any(msg.get(k) for k in ("voice", "audio", "document", "video_note")):
+            return True
+    return False
+
+
+# ---------- your clicks while a video is being made ----------
+
+QUICK = ("approve", "autoupload", "manual", "reject")  # buttons that can be answered at any moment
+
+
+def _handle(state: dict, update: dict) -> None:
+    try:
+        if "callback_query" in update:
+            on_button(state, update["callback_query"])
+        elif "message" in update:
+            on_message(state, update["message"])
+    except Exception:
+        traceback.print_exc()
+        tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+
+
+@contextmanager
+def clicks(state: dict):
+    """Making a video takes an hour: meanwhile a click on ✅ still uploads at once. Everything else
+    you send is kept for when the video is done."""
+    stop = threading.Event()
+
+    def listen():
+        while not stop.wait(8):
+            try:
+                updates = tg.get_updates(state["telegram_offset"])
+            except Exception as e:
+                print(f"  could not read Telegram: {str(e)[:120]}", flush=True)
+                continue
+            for update in updates:
+                state["telegram_offset"] = update["update_id"] + 1
+                data = (update.get("callback_query") or {}).get("data") or ""
+                if data.partition(":")[0] in QUICK:
+                    _handle(state, update)
+                else:
+                    state.setdefault("held", []).append(update)
+                st.save(state)
+
+    thread = threading.Thread(target=listen, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join()  # an upload that has begun is finished first
 
 
 # ---------- thumbnails YouTube would not take yet ----------
@@ -97,6 +167,7 @@ def retry_thumbnails(state: dict) -> None:
 
 _defer_builds = False
 BUILD_TRIES = 2
+SLOT_TRIES = 5
 
 
 def run(state: dict) -> None:
@@ -105,23 +176,22 @@ def run(state: dict) -> None:
     # (or a voice that comes right after another) doesn't make the same video twice
     _defer_builds = True
     try:
+        while state.get("held"):  # sent while the last video was being made
+            _handle(state, state["held"].pop(0))
+            st.save(state)
         for update in tg.get_updates(state["telegram_offset"]):
             state["telegram_offset"] = update["update_id"] + 1
-            try:
-                if "callback_query" in update:
-                    on_button(state, update["callback_query"])
-                elif "message" in update:
-                    on_message(state, update["message"])
-            except Exception:
-                traceback.print_exc()
-                tg.send_message("⚠️ একটা সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+            _handle(state, update)
             st.save(state)  # save after every update so nothing is handled twice
         reading.report(state)
-        check_clones(state)
+        if config.CAN_BUILD:
+            check_clones(state)
         st.save(state)
     finally:
         _defer_builds = False
-    build_queued(state)
+    if config.CAN_BUILD:  # otherwise this run was started quickly, for a click: the next one makes the video
+        with clicks(state):
+            build_queued(state)
     retry_thumbnails(state)
 
     slot = due_slot(state)
@@ -131,8 +201,14 @@ def run(state: dict) -> None:
         state["slots_done"][today] = [s for s in config.SLOTS if s <= slot] + [
             s for s in state["slots_done"].get(today, []) if s > slot
         ]
-        if len(st.jobs_with(state, st.WAITING_VOICE)) < config.MAX_WAITING:
-            send_new_script(state)
+        if config.VOICE_MODE == "clone" or len(st.jobs_with(state, st.WAITING_VOICE)) < config.MAX_WAITING:
+            tries = state.get("slot_tries") or {}
+            count = tries.get("count", 0) if (tries.get("day"), tries.get("slot")) == (today, slot) else 0
+            if send_new_script(state, quiet=count < SLOT_TRIES - 1):
+                state.pop("slot_tries", None)
+            elif count < SLOT_TRIES - 1:  # Gemini is busy: the slot stays open, try again in ten minutes
+                state["slots_done"][today].remove(slot)
+                state["slot_tries"] = {"day": today, "slot": slot, "count": count + 1, "at": int(time.time())}
         st.save(state)
 
 
@@ -149,26 +225,28 @@ def send_greeting(state: dict, name: str) -> None:
     start_clone(job, config.CLONE_VOICE)
 
 
-def send_new_script(state: dict) -> None:
+def send_new_script(state: dict, quiet: bool = False) -> bool:
+    """False if no script could be written (quiet: without telling you, it is tried again soon)."""
     try:
         script = writer.write_script(state["topics_done"])
     except writer.WriterError as e:
         print(f"Script writing failed: {e}", flush=True)
-        tg.send_message(f"⚠️ স্ক্রিপ্ট লিখতে পারলাম না: {e}\nএকটু পরে /new লিখে আবার চেষ্টা করুন।")
-        return
+        if not quiet:
+            tg.send_message(f"⚠️ স্ক্রিপ্ট লিখতে পারলাম না: {e}\nএকটু পরে /new লিখে আবার চেষ্টা করুন।")
+        return False
     job = st.new_job(state, script)
     words = len(script["script"].split())
     if config.VOICE_MODE == "clone":
         msg = tg.send_message(
             f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n{script['script']}\n\n"
-            "🤖 আপনার গলায় ভয়েস আমি নিজেই বানাচ্ছি, তারপর ভিডিও বানিয়ে পাঠাব (প্রায় ১ ঘণ্টা)।\n"
+            "🤖 আপনার গলায় ভয়েস আমি নিজেই বানাচ্ছি, তারপর ভিডিও বানিয়ে পাঠাব (২-৩ ঘণ্টা)।\n"
             "🎙️ নিজে পড়তে চাইলে এই মেসেজে reply করে voice পাঠান, সেটাই ব্যবহার হবে।",
             markup=tg.buttons([("🔄 অন্য বিষয়", f"another:{job['id']}"), ("❌ বাদ দিন", f"skip:{job['id']}")]),
         )
         job["script_msg_id"] = msg["message_id"]
         job["parts"], job["part_voices"] = [], {}
         start_clone(job, config.CLONE_VOICE)
-        return
+        return True
     text = (
         f"🎬 ভিডিও #{job['id']}: {script['title']}\n"
         f"({words} শব্দ, পড়তে প্রায় {_minutes(words / 2.3)})\n\n"
@@ -189,6 +267,7 @@ def send_new_script(state: dict) -> None:
     )
     job["script_msg_id"] = msg["message_id"]
     send_parts(job, parts)
+    return True
 
 
 def _bn(n) -> str:
@@ -391,7 +470,7 @@ def download_voice(voice, workdir):
     return join_parts(files, workdir / "voice_in.wav")
 
 
-CLONE_WAIT_MINUTES = 150  # after this the voice run is counted as lost
+CLONE_WAIT_MINUTES = 200  # after this the voice run is counted as lost
 
 
 def start_clone(job: dict, voice: str) -> None:
@@ -409,7 +488,7 @@ def start_clone(job: dict, voice: str) -> None:
     job["clone"] = {"voice": voice, "requested": st.now_iso()}
     job["status"] = st.CLONING
     tg.send_message(f"🤖 ভিডিও #{job['id']}: {voice} কণ্ঠের পড়ার ধরনে আপনার গলায় ভয়েস বানানো শুরু হলো "
-                    "(প্রায় ১ ঘণ্টা)। তৈরি হলে ভিডিও বানিয়ে পাঠাব।")
+                    "(১-২ ঘণ্টা)। তৈরি হলে ভিডিও বানিয়ে পাঠাব।")
 
 
 def _clone_run(job: dict):
@@ -456,7 +535,7 @@ def check_clones(state: dict) -> None:
             build_video(job, info["file_id"], info.get("message_id"))
             continue
         tries = int(job["clone"].get("tries", 0))
-        if tries < 1:  # one more try on its own
+        if tries < 3:  # more tries on its own: the free voice may be used up for a while
             voice = job["clone"]["voice"]
             start_clone(job, voice)
             job["clone"]["tries"] = tries + 1
@@ -524,6 +603,9 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     else:
         out = build_animated(script, voice_file, workdir, variant=int(job["id"]) + 1000 * int(job.get("look", 0)),
                              cloned=bool(job.get("voice_cloned")))
+    if job.get("youtube_id"):  # you approved the earlier version while this one was being made
+        tg.send_message(f"ℹ️ ভিডিও #{job['id']}-এর আগের সংস্করণটা আপলোড হয়ে গেছে, তাই নতুনটা আর পাঠালাম না।")
+        return
     if config.youtube_enabled():
         caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?"
         approve = "✅ আপলোড"
@@ -911,5 +993,5 @@ def status_text(state: dict) -> str:
         lines.append(f"#{j['id']} {j['script']['title']}: {names[j['status']]}")
     if not open_jobs:
         lines.append("এখন কোনো কাজ বাকি নেই।")
-    lines.append(f"পরের স্ক্রিপ্টের সময়: {', '.join(config.SLOTS)} ({config.TIMEZONE})")
+    lines.append(f"প্রতিদিন ভিডিও তৈরি থাকবে: {', '.join(config.READY)} ({config.TIMEZONE})")
     return "\n".join(lines)

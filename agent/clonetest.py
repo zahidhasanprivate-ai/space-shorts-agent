@@ -235,7 +235,10 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str) -> list:
         for i, chunk in enumerate(chunks):
             for attempt in range(5):
                 try:
-                    parts.append(gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=style, models=[model]))
+                    wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=style, models=[model])
+                    if duration(wav) < len(chunk.split()) / 3.8:  # nobody reads that fast: it stopped early
+                        raise RuntimeError(f"{model}: the reading was cut short")
+                    parts.append(wav)
                     break
                 except RuntimeError as e:
                     errors.append(str(e))

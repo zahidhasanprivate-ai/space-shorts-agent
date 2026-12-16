@@ -107,7 +107,8 @@ def prepare(outdir: Path) -> None:
 
         script = state["jobs"][target]["script"]
         text = script["script"]
-        parts = ct.speak_all(split_script(text), VOICE, work, script.get("tts_style") or ct.dramatic_style())
+        # long parts: the free plan counts readings a day, and twelve videos need them
+        parts = ct.speak_all(split_script(text, 200), VOICE, work, script.get("tts_style") or ct.dramatic_style())
         gap = work / "gap.wav"
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"

@@ -30,11 +30,12 @@ def check() -> None:
         work = False
     else:
         work = flow.has_work(st.load())
-    print(f"work={'true' if work else 'false'}")
+    build = work and flow.needs_tools(st.load())
+    print(f"work={'true' if work else 'false'} build={'true' if build else 'false'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as f:
-            f.write(f"work={'true' if work else 'false'}\n")
+            f.write(f"work={'true' if work else 'false'}\nbuild={'true' if build else 'false'}\n")
 
 
 def bot_check() -> None:
@@ -222,7 +223,8 @@ def rebuild(job_id: str) -> None:
     if how != "keep":
         job["script"].pop("scenes", None)
         job["script"].pop("thumbnail", None)
-    flow.build_video(job, voice_id, reply_to=old)
+    with flow.clicks(state):
+        flow.build_video(job, voice_id, reply_to=old)
     if old:
         try:
             tg.remove_buttons(old)

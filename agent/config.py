@@ -56,11 +56,21 @@ YT_CATEGORY_ID = env("YT_CATEGORY_ID", "28")  # 28 = Science & Technology
 
 # --- Schedule ---
 TIMEZONE = env("TIMEZONE", "Asia/Dhaka")
-# Times of day when the agent sends a new script, e.g. "09:00,15:00,21:00"
-# the new channels start with one script a day each (the free Gemini voice has a daily limit)
-DEFAULT_SLOTS = {"orbit_bn": "09:00,15:00,21:00", "orbit_en": "11:00", "terra_en": "13:00", "terra_bn": "17:00"}
-SLOTS = [s.strip() for s in env(f"SLOTS_{CHANNEL.upper()}", env("SLOTS", "") if CHANNEL == "orbit_bn" else "")
-         .split(",") if s.strip()] or DEFAULT_SLOTS[CHANNEL].split(",")
+# Times of day when a finished video should be waiting for your approval, for every channel
+READY = [s.strip() for s in env(f"SLOTS_{CHANNEL.upper()}", env("SLOTS", "10:00,15:00,20:00")).split(",") if s.strip()]
+# Work starts this many minutes earlier: four voices share the free machines (about 100 minutes),
+# then each video is drawn (about an hour). The channels start five minutes apart.
+LEAD = int(env("LEAD_MINUTES", "230") or 230) - 5 * list(CHANNELS).index(CHANNEL)
+
+
+def _earlier(clock: str, minutes: int) -> str:
+    h, m = map(int, clock.split(":"))
+    at = max(0, h * 60 + m - minutes)
+    return f"{at // 60:02d}:{at % 60:02d}"
+
+
+SLOTS = [_earlier(s, LEAD) for s in READY]  # when the script is written
+SLOT_LATEST = {slot: _earlier(ready, -60) for slot, ready in zip(SLOTS, READY)}  # too late to start after this
 # Don't send more scripts while this many are still waiting for your voice
 MAX_WAITING = int(env("MAX_WAITING", "1") or 1)
 
@@ -71,6 +81,9 @@ VOICE_MODE = env("VOICE_MODE", "clone").lower()
 # the Gemini voice whose reading is changed to yours
 CLONE_VOICE = env("CLONE_VOICE", "Fenrir" if LANG == "bn" else "Charon")
 CLONE_VOICES = ([] if LANG == "bn" else [("Charon", "ডকুমেন্টারি")]) + [("Fenrir", "উত্তেজিত"), ("Puck", "প্রাণবন্ত"), ("Sadachbia", "চঞ্চল"), ("Enceladus", "রহস্যময়")]
+
+# a run started quickly, only to answer a click, has no browser and no ffmpeg to make videos with
+CAN_BUILD = env("CAN_BUILD", "true").lower() != "false"
 
 # --- Video ---
 WIDTH, HEIGHT, FPS = 1080, 1920, 30

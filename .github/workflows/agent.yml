@@ -1,4 +1,5 @@
 name: Space Shorts Agent
+run-name: "Agent ${{ inputs.action || 'run' }} ${{ inputs.channel || 'all' }}"
 
 on:
   schedule:
@@ -54,7 +55,46 @@ permissions:
   actions: write # to start the voice clone workflow and read its result
 
 jobs:
+  # the automatic runs: one small machine listens to all four bots and starts a channel's run
+  # (the job below) the moment there is something to do
+  watch:
+    if: (inputs.action || 'run') == 'run' && (inputs.channel || 'all') == 'all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: space-shorts-watch
+      cancel-in-progress: false
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN_ORBIT_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_ORBIT_EN }}
+      TELEGRAM_BOT_TOKEN_TERRA_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_EN }}
+      TELEGRAM_BOT_TOKEN_TERRA_BN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_BN || secrets.TELEGRAM_BOT_TOKEN_TERRA_B }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_ORBIT_BN: ${{ secrets.YT_REFRESH_TOKEN_ORBIT_BN }}
+      YT_REFRESH_TOKEN_ORBIT_EN: ${{ secrets.YT_REFRESH_TOKEN_ORBIT_EN }}
+      YT_REFRESH_TOKEN_TERRA_EN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_EN }}
+      YT_REFRESH_TOKEN_TERRA_BN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_BN }}
+      SLOTS: ${{ vars.SLOTS }}
+      SLOTS_ORBIT_EN: ${{ vars.SLOTS_ORBIT_EN }}
+      SLOTS_TERRA_EN: ${{ vars.SLOTS_TERRA_EN }}
+      SLOTS_TERRA_BN: ${{ vars.SLOTS_TERRA_BN }}
+      TIMEZONE: ${{ vars.TIMEZONE }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # starts the voice clone workflow, reads its result
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m agent.watch 14
+
   agent:
+    if: (inputs.action || 'run') != 'run' || (inputs.channel || 'all') != 'all'
     name: ${{ matrix.channel }}
     runs-on: ubuntu-24.04
     timeout-minutes: 85
@@ -123,7 +163,7 @@ jobs:
         run: python -m agent check
 
       - name: Install ffmpeg and Bangla font
-        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        if: env.ACTION != 'run' || steps.check.outputs.build == 'true'
         run: |
           # the Ubuntu mirrors fail now and then: try a few times before giving up
           for i in 1 2 3; do
@@ -134,20 +174,20 @@ jobs:
           fc-list | grep -i bengali | head -3
 
       - name: Install the browser that draws the animations, and Whisper
-        if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        if: (env.ACTION != 'run' || steps.check.outputs.build == 'true') && env.ACTION != 'subtitle-check'
         run: |
           python -m playwright install --with-deps chromium > /dev/null
           if [ -n "$WHISPER_MODEL" ]; then pip install -q faster-whisper; fi
 
       - name: Keep the Whisper model between runs
-        if: env.WHISPER_MODEL != '' && (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        if: env.WHISPER_MODEL != '' && (env.ACTION != 'run' || steps.check.outputs.build == 'true') && env.ACTION != 'subtitle-check'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: whisper-${{ env.WHISPER_MODEL }}
 
       - name: Keep the planet maps between runs
-        if: env.ACTION != 'run' || steps.check.outputs.work == 'true'
+        if: env.ACTION != 'run' || steps.check.outputs.build == 'true'
         uses: actions/cache@v4
         with:
           path: .textures
@@ -179,6 +219,8 @@ jobs:
       - name: Run the agent
         timeout-minutes: 70
         if: (env.ACTION != 'run' || steps.check.outputs.work == 'true') && env.ACTION != 'subtitle-check'
+        env:
+          CAN_BUILD: ${{ env.ACTION != 'run' || steps.check.outputs.build == 'true' }}
         run: python -m agent "$ACTION"
 
       - name: Subtitle check

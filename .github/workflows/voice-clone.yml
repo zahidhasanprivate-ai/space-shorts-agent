@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 4 # four channels at once, and machines left over for uploads
       matrix:
         index: ${{ fromJSON(needs.prepare.outputs.pieces) }}
     steps:

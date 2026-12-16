@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 from datetime import datetime, timezone
 
 from . import config
@@ -41,7 +43,21 @@ def load(path=None) -> dict:
     return base
 
 
+_lock = threading.RLock()
+
+
 def save(state: dict) -> None:
+    with _lock:  # the click listener saves too, while a video is being made
+        for attempt in range(5):
+            try:
+                return _save(state)
+            except RuntimeError:  # changed by the other thread while it was being written
+                if attempt == 4:
+                    raise
+                time.sleep(0.2)
+
+
+def _save(state: dict) -> None:
     # Keep the file small: drop finished jobs older than the newest 60
     jobs = state["jobs"]
     finished = sorted(
