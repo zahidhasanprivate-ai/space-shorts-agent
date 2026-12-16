@@ -170,8 +170,9 @@ TEXTURE_CREDIT = "Planet maps: Solar System Scope, CC BY 4.0"
 
 def planet_textures(names) -> dict:
     """{name: data URL}; whatever can't be had is drawn without a map."""
-    import base64
     import time
+
+    from . import config
 
     keep = config.ROOT / ".textures"  # kept between runs by the workflow: Wikimedia limits how often we may ask
     keep.mkdir(exist_ok=True)
