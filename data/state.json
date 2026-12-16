@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818139,
-  "next_job_id": 22,
+  "next_job_id": 23,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -22,7 +22,8 @@
     "The Boötes Void: The Loneliest Place in the Universe",
     "Victory Day of Bangladesh greeting 2026",
     "Betelgeuse Supernova Explosion",
-    "The Great Solar Storm of 1859 (Carrington Event)"
+    "The Great Solar Storm of 1859 (Carrington Event)",
+    "Origin of Gold from Kilonova Explosions"
   ],
   "slots_done": {
     "2026-12-10": [
@@ -57,7 +58,8 @@
     ],
     "2026-12-16": [
       "09:00",
-      "15:00"
+      "15:00",
+      "21:00"
     ]
   },
   "jobs": {
@@ -3851,7 +3853,7 @@
     },
     "21": {
       "id": "21",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T14:03:23+00:00",
       "script": {
         "topic": "The Great Solar Storm of 1859 (Carrington Event)",
@@ -3876,9 +3878,308 @@
           "earth magnetic field",
           "blackout city night",
           "satellite space earth"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "১৮৫৯ সালের ১ সেপ্টেম্বর রাতে পৃথিবীর মানুষ আকাশে এমন লাল ও সবুজ আলোর নাচ দেখেছিল যা আগে কেউ দেখেনি।",
+            "query": "aurora from space",
+            "label": "মেরুজ্যোতি",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "সমুদ্রের মাঝখানে জাহাজের নাবিকেরা ভেবেছিলেন সূর্য বুঝি ভুল করে মাঝরাতে উঠে পড়েছে,",
+            "body": "earth",
+            "mark": "question",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "say": "কারণ সেই আলোতে খবরের কাগজও পড়া যাচ্ছিল।",
+            "query": "night sky aurora",
+            "other": "bright aurora sky",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "কিন্তু সামান্য কয়েক ঘণ্টার মধ্যে এই সুন্দর আলো পুরো পৃথিবীর যোগাযোগ ব্যবস্থাকে ধ্বংস করে দিয়েছিল।",
+            "body": "earth",
+            "mark": "warning",
+            "shot": "planet"
+          },
+          {
+            "type": "shot",
+            "say": "প্রশ্ন হলো, আমাদের শান্ত সূর্য কীভাবে মাঝরাতে এমন তাণ্ডব চালাল,",
+            "body": "sun",
+            "shot": "planet"
+          },
+          {
+            "type": "distance",
+            "say": "আর আজ যদি আবার এমন ঘটনা ঘটে তবে আপনার জীবন কীভাবে বদলে যাবে?",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "সূর্য",
+            "to_label": "পৃথিবী",
+            "mark": "question"
+          },
+          {
+            "type": "explosion",
+            "say": "সূর্যের পেটের ভেতর চুটকি বাজানোর মতো দ্রুত এক বিশাল বিস্ফোরণ ঘটেছিল, যাকে বলা হয় সোলার ফ্লেয়ার।",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সাধারণ ফ্লেয়ারের চেয়ে এটি ছিল আলাদা,",
+            "query": "solar flare eruption",
+            "label": "সৌরশিখা",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "travel",
+            "say": "সূর্য সরাসরি কোটি কোটি টন ফুটন্ত প্লাজমা পৃথিবীর দিকে ছুঁড়ে মেরেছিল।",
+            "vehicle": "light"
+          },
+          {
+            "type": "shot",
+            "say": "এই প্লাজমার গোলা যখন আমাদের বায়ুমণ্ডলে ধাক্কা মারে,",
+            "body": "earth",
+            "shot": "impact"
+          },
+          {
+            "type": "shot",
+            "say": "তখন তৈরি হয় এক বিশালাকার চুম্বকীয় ঝড়।",
+            "body": "earth",
+            "mark": "warning",
+            "shot": "magnetic"
+          },
+          {
+            "type": "shot",
+            "say": "তাই টেলিগ্রাফের লাইনগুলোতে এত পরিমাণ বিদ্যুৎ নিজে থেকেই তৈরি হয় যে",
+            "body": "earth",
+            "shot": "magnetic"
+          },
+          {
+            "type": "footage",
+            "say": "অপারেটরদের হাত পুড়ে যায় এবং অনেক যন্ত্রে আগুন ধরে যায়।",
+            "query": "telegraph machine",
+            "other": "vintage telegraph operator",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "তবে চমকপ্রদ তথ্য হলো, বিজ্ঞানীরা ভেবেছিলেন সূর্য শুধু একটি সাধারণ আলোর গোলক,",
+            "body": "sun",
+            "shot": "planet"
+          },
+          {
+            "type": "shot",
+            "say": "এর মধ্যে এত হিংস্র শক্তি লুকিয়ে থাকা অসম্ভব।",
+            "body": "sun",
+            "labels": [
+              "করোনা",
+              "রেডিএটিভ জোন",
+              "কোর"
+            ],
+            "mark": "cross",
+            "shot": "layers"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু ১৮৫৯ সালের এই ঘটনার পর আমরা বুঝতে পারি,",
+            "query": "solar telescope observatory",
+            "label": "সৌর পর্যবেক্ষণাগার",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "সূর্য আসলে একটি বিশাল আণবিক দানব",
+            "body": "sun",
+            "shot": "magnetic"
+          },
+          {
+            "type": "distance",
+            "say": "যা যেকোনো সময় আমাদের দিকে বিষাক্ত শক্তির তীর ছুড়তে পারে।",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "সূর্য",
+            "to_label": "পৃথিবী",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "একটি সাধারণ চায়ের কাপে পানি ফোটাতে যে শক্তি লাগে,",
+            "query": "boiling water cup",
+            "other": "steam water tea",
+            "body": "galaxy"
+          },
+          {
+            "type": "explosion",
+            "say": "এই একটা ঝড়ে তার চেয়ে এক ট্রিলিয়ন গুণ বেশি শক্তি মহাকাশে ছড়িয়ে পড়েছিল।",
+            "body": "sun",
+            "value": "১ ট্রিলিয়ন গুণ"
+          },
+          {
+            "type": "orbit",
+            "say": "কিন্তু সেই সময়ে পৃথিবীতে কোনো কৃত্রিম উপগ্রহ, ইন্টারনেট বা বিদ্যুতের পাওয়ার গ্রিড ছিল না।",
+            "center": "earth",
+            "orbiter": "moon",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "তাই মানুষ শুধু কিছু টেলিগ্রাফ হারিয়েই সেদিন বেঁচে গিয়েছিল।",
+            "body": "earth",
+            "mark": "check",
+            "shot": "planet"
+          },
+          {
+            "type": "shot",
+            "say": "সুতরাং আজ যদি সেই একই শক্তির সৌরঝড় আবার আমাদের আঘাত করে,",
+            "body": "earth",
+            "mark": "warning",
+            "shot": "magnetic"
+          },
+          {
+            "type": "travel",
+            "say": "তবে দৃশ্যটি হবে সম্পূর্ণ ভিন্ন ও ভয়াবহ।",
+            "vehicle": "light"
+          },
+          {
+            "type": "orbit",
+            "say": "মাত্র কয়েক সেকেন্ডের মধ্যে আকাশে ভাসমান আমাদের হাজার হাজার স্যাটেলাইট পুড়ে অচল হয়ে যাবে।",
+            "center": "earth",
+            "orbiter": "moon",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার পকেটের স্মার্টফোনটি এক মুহূর্তে একটি প্লাস্টিক ও কাঁচের অকেজো টুকরায় পরিণত হবে,",
+            "query": "broken smartphone screen",
+            "mark": "cross",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "এবং হঠাৎ বন্ধ হয়ে যাবে ব্যাংকের সার্ভার থেকে শুরু করে মোড়ের পানির পাম্প।",
+            "body": "earth",
+            "mark": "warning",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "say": "পুরো শহর নিমেষে ডুবে যাবে জমাট অন্ধকারে,",
+            "query": "city blackout night",
+            "other": "power outage aerial",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "কারণ উচ্চ ভোল্টেজের ট্রান্সফরমারগুলো তাসের ঘরের মতো ফেটে চৌচির হয়ে যাবে।",
+            "query": "electrical spark explosion",
+            "other": "power grid failure",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "এক রাতের মধ্যে পৃথিবী ফিরে যাবে প্রায় দুইশো বছর পেছনের সেই আদিম যুগে,",
+            "body": "earth",
+            "value": "২০০ বছর",
+            "shot": "planet"
+          },
+          {
+            "type": "orbit",
+            "say": "যেখানে থাকবে না কোনো ইন্টারনেট, কোনো জিপিএস বা কথা বলার উপায়।",
+            "center": "earth",
+            "orbiter": "moon",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "বিজ্ঞানীদের মতে, এমন বিধ্বংসী সৌরঝড় প্রতি একশো বছরে অন্তত একবার ঘটে,",
+            "body": "sun",
+            "value": "১০০ বছর",
+            "shot": "planet"
+          },
+          {
+            "type": "explosion",
+            "say": "যা যেকোনো মুহূর্তে ঘটতে পারে।",
+            "body": "sun",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "আপনি কি স্মার্টফোন আর ইন্টারনেট ছাড়া মাত্র তিন দিন টিকে থাকতে পারবেন?",
+            "body": "earth",
+            "value": "৩ দিন",
+            "mark": "question",
+            "shot": "planet"
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্যের ধ্বংসাত্মক ঝড়!",
+          "badge": "১ ট্রিলিয়ন গুণ!",
+          "body": "sun"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "credits": [
+          "spurekar (CC BY 2.0), Telegraph Machine - Flickr - spurekar",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 549,
+      "video_msg_id": 553,
+      "video_file_id": "BAACAgUAAxkDAAICKWsisJRJ6-IMteOCh7fSyskVfJeVAAJ9MwACtNgYVUxQBT3IRrwBPQQ",
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-16T14:03:25+00:00",
+        "file_id": "CQACAgUAAxkDAAICJ2siouMkvD3sRxcsYiP1gD9KKUkzAAJvMwACtNgYVTArcPXXqDOdPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICJ2siouMkvD3sRxcsYiP1gD9KKUkzAAJvMwACtNgYVTArcPXXqDOdPQQ",
+      "video_run": "49823554665",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICKmsisJbWssvgpDkXv7dtbg6p39m-AAJ-MwACtNgYVSVH-lwjRy6YPQQ"
+    },
+    "22": {
+      "id": "22",
+      "status": "cloning",
+      "created": "2026-12-16T15:40:09+00:00",
+      "script": {
+        "topic": "Origin of Gold from Kilonova Explosions",
+        "title": "আপনার হাতের সোনা আসলে কীভাবে তৈরি হয়েছিল? | Kilonova Explosion",
+        "script": "আপনার আঙুলে থাকা সোনার আংটিটি এই পৃথিবীর কোনো উপাদানই নয়। কিন্তু এই মহামূল্যবান ধাতু আমাদের হাতে এলো কীভাবে এবং মহাবিশ্বের কোথায় এটি তৈরি হয়েছিল? আমরা ছোটবেলা থেকেই জানি, সূর্যের মতো তারকারা হাইড্রোজেন পুড়িয়ে আলো দেয়। কিন্তু নক্ষত্রের ভেতরে লোহা তৈরির পর সব শক্তি শেষ হয়ে যায়। তাই সাধারণ কোনো নক্ষত্রের পেটে সোনা তৈরি হওয়া একেবারেই অসম্ভব। কারণ লোহাকে ভেঙে সোনা বানাতে যে উত্তাপ লাগে, তা কোনো সাধারণ তারা দিতে পারে না। বিজ্ঞানীরা বহু বছর এই ধাঁধায় আটকে ছিলেন। কিন্তু ২০১৭ সালে পৃথিবীর দুটি বিশালাকার লেজার ডিটেক্টর হঠাৎ কেঁপে ওঠে। বিজ্ঞানীরা দেখলেন, মহাকাশের তন্তুতে বিশাল ঢেউ খেলছে। কিন্তু সেটি সাধারণ কোনো কম্পন ছিল না, ছিল ১৩ কোটি আলোকবর্ষ দূরে দুটি নিউট্রন নক্ষত্রের মরণনৃত্য। দুটি অতি ঘন নক্ষত্র এক সেকেন্ডে কয়েকশো বার একে অপরকে পেঁচিয়ে ঘুরতে শুরু করে। তাদের আকার একটি খেলার মাঠের মতো ছোট হলেও ওজন ছিল পুরো সূর্যের চেয়েও বেশি। তাই তাদের মহাকর্ষীয় টান এত তীব্র ছিল যে, তারা অবশেষে আলোর গতির কাছাকাছি বেগে মুখোমুখি আছড়ে পড়ে। কিন্তু সেই মুহূর্তেই ঘটে এক ভয়ংকর ঘটনা! দুটি নক্ষত্র একে অপরকে পিষে ফেলে জন্ম দেয় এক মহাস্পোটের, যাকে বলা হয় 'কিলোনোভা'। সেই প্রচণ্ড তাণ্ডবে চারপাশের তাপমাত্রা সূর্যের কেন্দ্রের চেয়েও কোটি গুণ বেড়ে যায়। এই চরম উত্তাপে পরমাণুর কণাগুলো তীব্র বেগে একে অপরের গায়ে ধাক্কা খায়। তাই চোখের পলকে মহাকাশে ভেসে ওঠে বিলিয়ন বিলিয়ন টন খাঁটি সোনা ও প্ল্যাটিনাম। একটিমাত্র কিলোনোভা থেকে যে পরিমাণ সোনা মহাবিশ্বে ছিটকে বের হয়, তা দিয়ে আমাদের আস্ত পৃথিবীর মতো কয়েকশো গ্রহকে ঢেকে ফেলা সম্ভব। কিন্তু এই সোনা এত দূর থেকে আজ আপনার আঙুলের আংটিতে পৌঁছাল কীভাবে? আজ থেকে প্রায় সাড়ে চারশো কোটি বছর আগে, যখন আমাদের সৌরজগৎ ধূলিমেঘের এক ঘূর্ণি ছিল, ঠিক তখনই কাছেই এক কিলোনোভা ঘটেছিল। তাই সেই প্রাচীন মহাজাগতিক ঝড়ে ভেসে আসা সোনার ধূলিকণাগুলো তৈরি হওয়া পৃথিবীর সাথে মিশে যায়। কিন্তু গল্পের সবচেয়ে বড় টুইস্টটি এখানে নয়। এই অতিভারী সোনা আর ধাতুগুলো তরল পৃথিবীর একদম গভীরে তলিয়ে গিয়েছিল। তাই পৃথিবীর কেন্দ্রে তৈরি হয়েছিল এক বিশাল চুম্বক ক্ষেত্র, যা আজও মহাকাশের ঘাতক বিকিরণ থেকে আমাদের বায়ুমণ্ডলকে বাঁচিয়ে রাখছে। সুতরাং, আপনি যদি আজ এক কাপ গরম চা হাতে শান্তভাবে বাঁচতে পারেন, তবে তার পেছনে হাত আছে দুটি তারার এই ভয়ংকর ধাক্কার। আপনার আঙুলের সোনার আংটিটি কেবল একটি গয়না নয়, এটি দুটি ধ্বংসপ্রাপ্ত নক্ষত্রের মহাজাগতিক প্রেমের শেষ চিহ্ন! আপনার কি মনে হয়, মানুষের কি একদিন মহাকাশে গিয়ে সোনা সংগ্রহ করা উচিত?",
+        "description": "আমাদের হাতের সোনার আংটি বা অলংকার কীভাবে মহাবিশ্বে তৈরি হয়েছিল? দুটি নিউট্রন নক্ষত্রের সংঘর্ষে উৎপন্ন কিলোনোভা বিস্ফোরণ এবং সোনার রহস্যময় উৎপত্তির গল্প জানুন এই ভিডিওতে।",
+        "tags": [
+          "Kilonova",
+          "Gold origin",
+          "Space Bangla",
+          "Neutron star",
+          "LIGO",
+          "মহাকাশ বিজ্ঞান",
+          "সোনা কোথায় তৈরি হয়",
+          "বিজ্ঞান ভিডিও",
+          "কিলোনোভা",
+          "সৌরজগৎ"
+        ],
+        "image_queries": [
+          "gold ring",
+          "neutron star",
+          "LIGO observatory",
+          "kilonova explosion",
+          "solar nebula",
+          "Earth magnetic field"
+        ]
+      },
+      "script_msg_id": 556,
       "video_msg_id": null,
       "video_file_id": null,
       "youtube_id": null,
@@ -3886,7 +4187,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T14:03:25+00:00"
+        "requested": "2026-12-16T15:40:11+00:00"
       }
     }
   }
