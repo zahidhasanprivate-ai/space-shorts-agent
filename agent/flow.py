@@ -597,8 +597,20 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
     else:
         audio = video.clean_voice(voice_file, workdir / "voice.wav")
     audio = _fit_shorts(audio)
-    audio = animate.pad(audio, workdir / "voice_padded.wav")  # room for the end card
-    if config.MUSIC:
+    if script.get("fixed"):  # a greeting: its music and ending may have changed since it was started
+        from .greetings import GREETINGS
+
+        for g in GREETINGS.values():
+            if g["topic"] == script.get("topic"):
+                script.update({k: g[k] for k in ("tune", "end_card", "description") if k in g})
+    end_card = float(script.get("end_card") or animate.END_CARD)
+    audio = animate.pad(audio, workdir / "voice_padded.wav", end_card)  # room for the end card
+    if script.get("tune"):
+        from . import tunes
+
+        bed = tunes.make(script["tune"], video.duration(audio), workdir / "music.wav")
+        audio = tunes.mix(audio, bed, workdir / "mixed.wav")
+    elif config.MUSIC:
         from . import music
 
         bed = music.make(video.duration(audio), workdir / "music.wav")
@@ -606,7 +618,7 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
             "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note")}
-    return animate.build(audio, plan, workdir, end_card=animate.END_CARD, voice=workdir / "voice.wav")
+    return animate.build(audio, plan, workdir, end_card=end_card, voice=workdir / "voice.wav")
 
 
 def on_button(state: dict, cb: dict) -> None:

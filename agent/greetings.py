@@ -7,12 +7,15 @@ VICTORY_DAY = {
     "topic": "Victory Day of Bangladesh greeting 2026",
     "title": "মহাকাশ থেকে বাংলাদেশ 🇧🇩 মহান বিজয় দিবসের শুভেচ্ছা",
     "description": "১৬ ডিসেম্বর, মহান বিজয় দিবস। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা। "
-                   "অরবিট টেলস পরিবারের পক্ষ থেকে সবাইকে বিজয়ের শুভেচ্ছা।",
+                   "অরবিট টেলস পরিবারের পক্ষ থেকে সবাইকে বিজয়ের শুভেচ্ছা।\n\n"
+                   "সুর: ধন ধান্য পুষ্প ভরা (দ্বিজেন্দ্রলাল রায়)",
     "tags": ["বিজয় দিবস", "১৬ ডিসেম্বর", "Victory Day", "Bangladesh", "Bijoy Dibosh", "বাংলাদেশ", "মহাকাশ",
              "Bangladesh from space", "Orbit Tales"],
     "image_queries": ["Ganges River Delta"],
     "fixed": True,  # "new footage" keeps these scenes
     "end_note": "বিজয়ের শুভেচ্ছা",
+    "tune": "dhono-dhanne",
+    "end_card": 5.0,  # the song finishes its last line here
     "tts_style": """# AUDIO PROFILE
 A warm, dignified Bangladeshi narrator with a deep love for his country.
 
