@@ -78,3 +78,18 @@ def artifact_json(run_id: int, name: str) -> dict | None:
                     if member.endswith(".json"):
                         return json.loads(z.read(member))
     return None
+
+
+def artifact_file(run_id, name: str, member: str, dest):
+    """One file out of a run's artifact, saved at dest."""
+    resp = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run_id}/artifacts", headers=_headers(),
+                        timeout=30)
+    resp.raise_for_status()
+    for art in resp.json().get("artifacts", []):
+        if art["name"] == name and not art.get("expired"):
+            data = requests.get(art["archive_download_url"], headers=_headers(), timeout=600)
+            data.raise_for_status()
+            with zipfile.ZipFile(io.BytesIO(data.content)) as z:
+                dest.write_bytes(z.read(next(m for m in z.namelist() if m.endswith(member))))
+            return dest
+    raise RuntimeError(f"no artifact {name}")

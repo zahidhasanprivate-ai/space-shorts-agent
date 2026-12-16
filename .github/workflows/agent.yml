@@ -183,7 +183,16 @@ jobs:
           name: subtitle-check
           path: work/subcheck/*.png
 
-      - uses: actions/upload-artifact@v4  # stills of a greeting video
+      - uses: actions/upload-artifact@v4  # the finished video, to upload it to YouTube after your ✅
+        if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')
+        with:
+          name: video-${{ matrix.channel }}
+          path: work/deliver/*.mp4
+          if-no-files-found: ignore
+          retention-days: 60
+          compression-level: 0
+
+      - uses: actions/upload-artifact@v4  # stills of the video, to check it
         if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')
         with:
           name: sheet-${{ matrix.channel }}

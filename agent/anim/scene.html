@@ -19,7 +19,33 @@ const W = 1080, H = 1920;
 const LANG = new URLSearchParams(location.search).get("lang") || "bn";
 const FONT = LANG === "bn" ? "'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', sans-serif"
                            : "'Noto Sans', 'Helvetica Neue', Arial, sans-serif";
-const YELLOW = "#ffd23f", WHITE = "#ffffff", CYAN = "#7fd8ff";
+const WHITE = "#ffffff";
+// the two accent colours and the style of the titles and subtitles; every video gets its own set
+let YELLOW = "#ffd23f", CYAN = "#7fd8ff", GLOW = "255,190,40";
+const ACCENTS = {
+  space: [["#ffd23f", "#7fd8ff", "255,190,40"], ["#ff9d5c", "#a5d8ff", "255,130,60"], ["#7df9c0", "#b9a5ff", "90,240,180"],
+          ["#ff7fa8", "#8fe3ff", "255,90,140"], ["#9fd0ff", "#ffd9a0", "110,170,255"], ["#e6f26b", "#8ab8ff", "220,235,90"]],
+  ocean: [["#5ff0e0", "#9fd8ff", "60,220,210"], ["#ffd166", "#6fd6ff", "255,190,80"]],
+  ice: [["#a8ecff", "#ffffff", "130,215,255"], ["#ffcf8a", "#a8dcff", "255,190,110"]],
+  fire: [["#ffab3d", "#ffe0a3", "255,120,30"], ["#ff7a52", "#ffd9a0", "255,90,40"]],
+  forest: [["#b9f26b", "#fff0b0", "150,230,80"], ["#ffd65c", "#b6f0b0", "255,205,80"]],
+  desert: [["#ffc871", "#ffe9c9", "255,170,70"], ["#ff9b6a", "#ffe2b0", "255,130,80"]],
+  cave: [["#ffbf5e", "#9ce8dc", "255,170,60"], ["#7fe8d0", "#ffdf9e", "90,225,195"]],
+  storm: [["#ffe45c", "#a9c8ff", "255,225,80"], ["#8fc4ff", "#f3f6ff", "120,180,255"]],
+  sky: [["#ffd98a", "#bfe4ff", "255,205,120"], ["#9be0ff", "#fff2c9", "130,210,255"]],
+};
+const GROUND = {  // base colours behind everything: [middle, between, edge]
+  space: ["#0e1b3d", "#070d24", "#010208"], ocean: ["#0b4a5e", "#062c3d", "#01121a"], ice: ["#2b5873", "#12303f", "#061620"],
+  fire: ["#4a1c0e", "#260e08", "#0d0403"], forest: ["#1d4a2c", "#0f2a1a", "#05120a"], desert: ["#5a3a1c", "#33200f", "#160d06"],
+  cave: ["#33291f", "#1b1611", "#090705"], storm: ["#2a3648", "#161d29", "#080b11"], sky: ["#2f5f86", "#17364f", "#081724"],
+};
+const TONE = {  // a light colour wash over the footage, so a video looks like one film
+  space: ["90,110,220", "220,130,80", "60,190,190", "180,80,160", "90,150,255", "160,150,90"],
+  ocean: ["20,150,180"], ice: ["120,190,230"], fire: ["230,110,40"], forest: ["110,160,60"], desert: ["230,160,80"],
+  cave: ["200,140,70"], storm: ["90,110,150"], sky: ["120,170,220"],
+};
+let KIT = { title: 0, caption: 0, variant: 0 };
+const setting = () => D.topic === "earth" ? (GROUND[D.setting] ? D.setting : "sky") : "space";
 const CY = 900; // vertical centre of the picture area
 
 let D = null;           // the timeline from Python
@@ -89,8 +115,8 @@ function text(str, x, y, o = {}) {
     const w = X.measureText(line).width;
     if (w > maxW) { s = size * maxW / w; X.font = font(s, weight); }
     const yy = y0 + i * lh;
-    X.lineWidth = s * 0.16;
-    X.strokeStyle = "rgba(0,0,0,0.85)";
+    X.lineWidth = s * 0.11;
+    X.strokeStyle = "rgba(0,0,0,0.75)";
     X.strokeText(line, x, yy);
     X.fillStyle = o.color || WHITE;
     if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = s * 0.55; }
@@ -156,47 +182,42 @@ function warpDistance(t) {
   return d;
 }
 
-function drawBackground(t) {
-  const g = X.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, H * 0.85);
-  g.addColorStop(0, "#0e1b3d");
-  g.addColorStop(0.45, "#070d24");
-  g.addColorStop(1, "#010208");
+// The pictures behind the animated scenes: photos of the story's own subject (blurred), or of deep
+// space; every scene names its own in s.bg. s.pic is the same kind of picture, sharp.
+let PICS = [];
+
+function cover(im, x, y, w, h, zoom = 1, dx = 0, dy = 0) {
+  const sc = Math.max(w / im.width, h / im.height) * zoom;
+  X.drawImage(im, x + w / 2 - im.width * sc / 2 + dx, y + h / 2 - im.height * sc / 2 + dy, im.width * sc, im.height * sc);
+}
+
+function drawGround(t) {
+  const c = GROUND[setting()];
+  const g = X.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, H * 0.85);
+  g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]);
   X.fillStyle = g;
-  X.fillRect(0, 0, W, H);
+  X.fillRect(-200, -200, W + 400, H + 400);
+}
 
-  // a real deep-space photo, different for every video, drifting slowly
-  if (BACKDROP) {
-    const im = BACKDROP;
-    const sc = Math.max(W / im.width, H / im.height) * (1.18 + 0.12 * (t / Math.max(D.duration, 1)));
-    const dx = Math.cos(BG_PAN.a) * 60 * BG_PAN.dir * (t / Math.max(D.duration, 1) - 0.5);
-    const dy = Math.sin(BG_PAN.a) * 120 * (t / Math.max(D.duration, 1) - 0.5);
-    X.save();
-    X.globalAlpha = 0.62;
-    X.drawImage(im, W / 2 - im.width * sc / 2 + dx, H / 2 - im.height * sc / 2 + dy, im.width * sc, im.height * sc);
-    X.restore();
-    X.fillStyle = "rgba(2,4,14,0.35)";
-    X.fillRect(0, 0, W, H);
-  }
-
-  // slow-drifting coloured haze
+function drawHaze(t, k = 1) {
   X.save();
   X.globalCompositeOperation = "lighter";
-  const hz = (HAZE || []).map(([c, a, fx, fy]) => [c, BACKDROP ? a * 0.5 : a, fx, fy]);
-  hz.forEach(([c, a, fx, fy], i) => {
-    const x = W * fx + Math.sin(t * 0.07 + i * 2) * 120;
-    const y = H * fy + Math.cos(t * 0.05 + i) * 140;
-    glowCircle(x, y, 0, 700, c, a);
+  const earth = D.topic === "earth";
+  (HAZE || []).forEach(([c, a, fx, fy], i) => {
+    const x = W * fx + Math.sin(t * 0.07 + i * 2) * 120, y = H * fy + Math.cos(t * 0.05 + i) * 140;
+    glowCircle(x, y, 0, 700, earth ? GLOW : c, (earth ? 0.05 : a) * k);
   });
   X.restore();
+}
 
-  // twinkling far stars
+function drawStarsFar(t) {
   for (const s of DUST) {
-    const a = 0.35 + 0.35 * Math.sin(t * 1.7 + s.p);
-    X.fillStyle = `rgba(255,255,255,${a})`;
+    X.fillStyle = `rgba(255,255,255,${0.35 + 0.35 * Math.sin(t * 1.7 + s.p)})`;
     X.fillRect(s.x, s.y, s.s, s.s);
   }
+}
 
-  // near stars streaking out of the centre
+function drawStarsNear(t) {  // streaking out of the centre
   const travel = warpDistance(t);
   const speedNow = warpDistance(t + 0.05) - travel;
   const cx = W / 2, cy = H * 0.46, F = W * 0.22;
@@ -212,13 +233,106 @@ function drawBackground(t) {
     X.lineWidth = 0.6 + near * 3.2;
     X.beginPath(); X.moveTo(qx, qy); X.lineTo(px, py); X.stroke();
   }
+}
 
-  // vignette
+// what floats in the air of an Earth story: bubbles, snow, embers, rain, dust, pollen
+function drawAir(t) {
+  const kind = setting();
+  X.save();
+  X.lineCap = "round";
+  DUST.forEach((q, i) => {
+    const n = { ocean: 60, ice: 150, fire: 90, forest: 60, desert: 110, cave: 50, storm: 170, sky: 45 }[kind] || 60;
+    if (i >= n) return;
+    const sp = 0.5 + q.s * 0.5, w = Math.sin(t * 0.8 + q.p);
+    const mod = (v, m) => ((v % m) + m) % m;
+    if (kind === "ocean") {
+      const y = mod(q.y - t * 55 * sp, H + 60) - 30, x = q.x + w * 22, r = 2 + q.s * 5;
+      X.strokeStyle = "rgba(200,250,255,0.35)"; X.lineWidth = 1.6;
+      X.beginPath(); X.arc(x, y, r, 0, 6.29); X.stroke();
+    } else if (kind === "ice") {
+      const y = mod(q.y + t * 70 * sp, H + 40) - 20, x = mod(q.x + w * 35 + t * 14, W);
+      X.fillStyle = `rgba(255,255,255,${0.25 + 0.2 * q.s})`; X.beginPath(); X.arc(x, y, 1 + q.s * 2, 0, 6.29); X.fill();
+    } else if (kind === "fire") {
+      const y = mod(q.y - t * 120 * sp, H + 40) - 20, x = q.x + w * 40;
+      X.fillStyle = `rgba(255,${120 + Math.round(60 * q.s)},40,${0.5 + 0.35 * Math.sin(t * 6 + q.p)})`;
+      X.beginPath(); X.arc(x, y, 1 + q.s * 1.6, 0, 6.29); X.fill();
+    } else if (kind === "storm") {
+      const y = mod(q.y + t * 1500 * sp, H + 200) - 100, x = mod(q.x - t * 260 * sp, W + 100);
+      X.strokeStyle = "rgba(200,220,255,0.22)"; X.lineWidth = 1.5;
+      X.beginPath(); X.moveTo(x, y); X.lineTo(x - 12, y + 60); X.stroke();
+    } else {
+      const drift = kind === "desert" ? 120 : 12;
+      const y = mod(q.y - t * 8 * sp + w * 14, H), x = mod(q.x + t * drift * sp, W);
+      X.fillStyle = `rgba(255,245,215,${0.16 + 0.16 * Math.sin(t * 1.2 + q.p)})`;
+      X.beginPath(); X.arc(x, y, 1 + q.s * 1.5, 0, 6.29); X.fill();
+    }
+  });
+  X.restore();
+}
+
+function drawGrid(t, alpha) {  // a faint chart grid behind numbers and graphs
+  X.save();
+  X.strokeStyle = `rgba(255,255,255,${0.055 * alpha})`; X.lineWidth = 1.5;
+  const step = 108, off = (t * 10) % step;
+  X.beginPath();
+  for (let x = 0; x <= W; x += step) { X.moveTo(x, 0); X.lineTo(x, H); }
+  for (let y = -step + off; y <= H; y += step) { X.moveTo(0, y); X.lineTo(W, y); }
+  X.stroke();
+  X.restore();
+}
+
+function vignette(a = 0.6) {
   const v = X.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
-  v.addColorStop(0, "rgba(0,0,0,0)");
-  v.addColorStop(1, "rgba(0,0,0,0.6)");
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, `rgba(0,0,0,${a})`);
   X.fillStyle = v;
-  X.fillRect(0, 0, W, H);
+  X.fillRect(-200, -200, W + 400, H + 400);
+}
+
+// the whole background of one scene (footage covers it completely, so it needs none)
+function drawSceneGround(s, p, d, t) {
+  drawGround(t);
+  const im = PICS[s.bg] || BACKDROP, k = clamp(p / Math.max(d, 1));
+  if (im) {
+    const dir = s.idx % 2 ? 1 : -1;
+    X.save();
+    X.globalAlpha *= D.topic === "earth" ? 0.75 : 0.66;
+    cover(im, -40, -40, W + 80, H + 80, 1.08 + 0.08 * k, dir * (k - 0.5) * 60, (0.5 - k) * 50);
+    X.restore();
+    X.fillStyle = D.topic === "earth" ? "rgba(0,0,0,0.38)" : "rgba(2,4,14,0.36)";
+    X.fillRect(-200, -200, W + 400, H + 400);
+  }
+  drawHaze(t, im ? 0.5 : 1);
+  if (D.topic === "earth") drawAir(t);
+  else {
+    const sky = s.type === "travel" ? 0 : (s.idx + KIT.variant) % 3;  // rushing, still or drifting stars
+    if (sky !== 2) drawStarsFar(t);
+    if (sky === 0) drawStarsNear(t);
+    if (sky === 2) drawAirStars(t);
+  }
+  if (["number", "bars", "compare", "timeline", "steps", "diagram"].includes(s.type)) drawGrid(t, 1);
+  vignette();
+}
+
+function drawAirStars(t) {  // a slow sideways drift at three depths
+  DUST.forEach((q, i) => {
+    const depth = 1 + i % 3, x = (((q.x - t * 9 * depth) % W) + W) % W;
+    X.fillStyle = `rgba(230,240,255,${0.22 + 0.2 * depth})`;
+    X.beginPath(); X.arc(x, q.y, 0.5 + depth * 0.65, 0, 6.29); X.fill();
+  });
+}
+
+// for the thumbnail, and behind the very first moment
+function drawBackground(t) {
+  drawGround(t);
+  if (BACKDROP || PICS.length) {
+    X.save(); X.globalAlpha = 0.62;
+    cover(BACKDROP || PICS[0], 0, 0, W, H, 1.2);
+    X.restore();
+    X.fillStyle = "rgba(2,4,14,0.35)"; X.fillRect(0, 0, W, H);
+  }
+  drawHaze(t, 0.5);
+  if (D.topic === "earth") drawAir(t); else { drawStarsFar(t); drawStarsNear(t); }
+  vignette();
 }
 
 // ---------- celestial bodies ----------
@@ -771,7 +885,7 @@ function kinetic(str, x, y, o, p) {
         X.globalAlpha *= Math.min(1, k * 2.5) * (o.alpha == null ? 1 : o.alpha);
         X.translate(cx + ww / 2, yy + (1 - easeOut(k)) * 60);
         X.scale(sc, sc);
-        X.lineWidth = s * 0.16; X.strokeStyle = "rgba(0,0,0,0.85)";
+        X.lineWidth = s * 0.11; X.strokeStyle = "rgba(0,0,0,0.75)";
         X.strokeText(w, -ww / 2, 0);
         X.fillStyle = o.color || WHITE;
         if (o.glow) { X.shadowColor = o.glow; X.shadowBlur = s * (0.45 + 0.2 * Math.sin(p * 4 + idx)); }
@@ -894,9 +1008,44 @@ function popPill(str, x, y, p, delay, o = {}) {
 
 // ---------- scenes ----------
 // Every scene gets: s (the scene), p (seconds since it started), d (its length), t (global time).
+// a title line that slides up out of nothing, with an accent line drawn next to it
+function reveal(str, x, y, o, p) {
+  if (!str) return 0;
+  const weight = 700, maxW = o.maxW || 900;
+  let size = o.size || 64, ls;
+  for (;;) { ls = wrapLines(str, maxW, size, weight); if (ls.length <= (o.lines || 2) || size <= 34) break; size -= 4; }
+  const lh = size * 1.34, y0 = y - (ls.length - 1) * lh / 2, left = o.align === "left";
+  X.save();
+  X.textBaseline = "middle"; X.textAlign = left ? "left" : "center"; X.lineJoin = "round";
+  X.font = font(size, weight);
+  ls.forEach((line, i) => {
+    const k = easeOut((p - (o.delay || 0) - i * 0.12) / 0.6);
+    if (k <= 0) return;
+    X.save();
+    X.beginPath(); X.rect(-100, y0 + i * lh - lh / 2, W + 200, lh * 1.06); X.clip();
+    X.globalAlpha *= Math.min(1, k * 1.6);
+    const yy = y0 + i * lh + (1 - k) * lh;
+    X.lineWidth = size * 0.1; X.strokeStyle = "rgba(0,0,0,0.6)"; X.strokeText(line, x, yy);
+    X.fillStyle = o.color || WHITE; X.shadowColor = "rgba(0,0,0,0.7)"; X.shadowBlur = 18; X.fillText(line, x, yy);
+    X.restore();
+  });
+  const k2 = easeInOut((p - (o.delay || 0) - 0.25) / 0.6);
+  X.fillStyle = YELLOW;
+  if (left) X.fillRect(x - 34, y0 - lh / 2, 8, ls.length * lh * k2);
+  else if (!o.plain) X.fillRect(x - 70 * k2, y0 + ls.length * lh - lh / 2 + 12, 140 * k2, 6);
+  X.restore();
+  return ls.length * lh;
+}
+
 function heading(s, p) {
-  if (s.heading) kinetic(s.heading, W / 2, 330, { size: 64, lines: 2 }, p);
-  if (s.highlight) kinetic(s.highlight, W / 2, s.heading ? 455 : 380, { size: 84, color: YELLOW, glow: "rgba(255,190,40,0.85)", delay: 0.3, lines: 2 }, p);
+  if (KIT.title === 0) {
+    if (s.heading) kinetic(s.heading, W / 2, 330, { size: 70, lines: 2 }, p);
+    if (s.highlight) kinetic(s.highlight, W / 2, s.heading ? 455 : 380, { size: 84, color: YELLOW, glow: `rgba(${GLOW},0.6)`, delay: 0.3, lines: 2 }, p);
+    return;
+  }
+  const left = KIT.title === 2, x = left ? 110 : W / 2;
+  const h = reveal(s.heading, x, 335, { size: 72, align: left ? "left" : "center", plain: !!s.highlight }, p);
+  if (s.highlight) reveal(s.highlight, x, s.heading ? 335 + h / 2 + 62 : 380, { size: 78, color: YELLOW, align: left ? "left" : "center", delay: 0.3, lines: 1 }, p);
 }
 
 function hero(name, x, y, r, p, t, seed) {
@@ -946,11 +1095,63 @@ function flagShot(x, y, w, t, p, pole_ = 0.42) {
   X.restore();
 }
 
+// a slow camera move over a full-screen picture; neighbouring scenes move differently
+function camera(im, s, k) {
+  const mv = (s.idx * 5 + KIT.variant * 3) % 6, e = k;
+  const z = [1.04 + 0.12 * e, 1.16 - 0.12 * e, 1.12, 1.12, 1.10 + 0.05 * e, 1.14 - 0.05 * e][mv];
+  const dx = [0, 0, (e - 0.5) * 90, (0.5 - e) * 90, (e - 0.5) * 40, 0][mv];
+  const dy = [0, 0, 0, 0, (0.5 - e) * 90, (e - 0.5) * 90][mv];
+  cover(im, 0, 0, W, H, z, dx, dy);
+  // one colour mood for the whole video
+  const tones = TONE[setting()];
+  X.save();
+  X.globalCompositeOperation = "soft-light";
+  X.globalAlpha *= 0.28;
+  X.fillStyle = `rgb(${tones[KIT.variant % tones.length]})`;
+  X.fillRect(-100, -100, W + 200, H + 200);
+  X.restore();
+}
+
+function readable() {  // darker at the top and bottom so the title and subtitles stay readable
+  const g = X.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "rgba(0,0,0,0.66)"); g.addColorStop(0.24, "rgba(0,0,0,0.08)");
+  g.addColorStop(0.6, "rgba(0,0,0,0.04)"); g.addColorStop(1, "rgba(0,0,0,0.78)");
+  X.fillStyle = g; X.fillRect(-100, -100, W + 200, H + 200);
+}
+
+function photoCard(im, x, y, w, h, k, r = 36) {
+  if (!im || k <= 0) return;
+  X.save();
+  X.translate(x, y); X.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); X.translate(-x, -y);
+  X.globalAlpha *= clamp(k * 2);
+  X.shadowColor = "rgba(0,0,0,0.7)"; X.shadowBlur = 50; X.shadowOffsetY = 18;
+  roundRect(x - w / 2, y - h / 2, w, h, r); X.fillStyle = "#111"; X.fill();
+  X.shadowColor = "transparent";
+  X.save(); X.clip(); cover(im, x - w / 2, y - h / 2, w, h, 1.12 - 0.05 * k); X.restore();
+  X.lineWidth = 4; X.strokeStyle = "rgba(255,255,255,0.8)"; roundRect(x - w / 2, y - h / 2, w, h, r); X.stroke();
+  X.restore();
+}
+
 const SCENES = {
+  // the story's own picture filling the screen, with the words over it (hooks, objects and endings)
+  picture(s, p, d, t) {
+    const im = PICS[s.pic], k = clamp(p / Math.max(d, 1));
+    camera(im, s, k);
+    readable();
+    const big = s.type === "body" ? null : (s.text || s.heading);
+    if (big) {
+      const y = s.type === "outro" ? 470 : 640;
+      if (KIT.title === 0) kinetic(big, W / 2, y, { size: 104, color: WHITE, glow: `rgba(${GLOW},0.55)`, lines: 3, step: 0.1 }, p);
+      else reveal(big, KIT.title === 2 ? 110 : W / 2, y, { size: 104, lines: 3, align: KIT.title === 2 ? "left" : "center" }, p);
+    } else heading(s, p);
+    if (s.type === "outro") popPill(s.sub || (LANG === "bn" ? "কমেন্টে জানান" : "Tell us in the comments"), W / 2, 1290, p, 0.8, { size: 54, border: YELLOW });
+    else if (s.measure || s.label) popPill(s.measure || s.label, W / 2, 1310, p, 0.8, { color: YELLOW, border: YELLOW });
+  },
+
   hook(s, p, d, t) {
     shockwave(W / 2, CY + 120, 0.15, p, 700, "120,190,255", 1.2);
     hero(s.body || "galaxy", W / 2, CY + 120, 300, p, t, 1);
-    kinetic(s.text || s.heading, W / 2, 470, { size: 96, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 3, step: 0.12 }, p);
+    kinetic(s.text || s.heading, W / 2, 470, { size: 96, color: YELLOW, glow: `rgba(${GLOW},0.9)`, lines: 3, step: 0.12 }, p);
     if (s.sub) kinetic(s.sub, W / 2, 1300, { size: 58, delay: 0.6 }, p);
   },
 
@@ -970,10 +1171,10 @@ const SCENES = {
     X.save();
     X.translate(W / 2, 600);
     X.scale(sc, sc);
-    text(fmtNum(shown, dec), 0, 0, { size: 230, color: p > land ? YELLOW : "#fff3c4", glow: "rgba(255,170,30,0.9)", lines: 1, maxW: 960 });
+    text(fmtNum(shown, dec), 0, 0, { size: 230, color: p > land ? YELLOW : "#fff3c4", glow: `rgba(${GLOW},0.9)`, lines: 1, maxW: 960 });
     X.restore();
     if (s.unit) kinetic(s.unit, W / 2, 800, { size: 74, delay: 0.35 }, p);
-    if (s.body) hero(s.body, W / 2, 1150, 160, p - 0.3, t, 2);
+    if (s.body && D.topic !== "earth") hero(s.body, W / 2, 1150, 160, p - 0.3, t, 2);
     X.restore();
   },
 
@@ -1063,11 +1264,11 @@ const SCENES = {
       const x = x0 + i * (bw + gap);
       const last = i === n - 1;
       const g = X.createLinearGradient(0, base - h, 0, base);
-      g.addColorStop(0, last ? "#ffd23f" : "#7fd8ff");
-      g.addColorStop(1, last ? "#ff7a00" : "#2b6fd6");
+      g.addColorStop(0, last ? YELLOW : "rgba(235,242,250,0.95)");
+      g.addColorStop(1, last ? `rgba(${GLOW},0.75)` : "rgba(150,170,195,0.55)");
       X.save();
-      X.shadowColor = last ? "rgba(255,180,40,0.8)" : "rgba(80,170,255,0.7)";
-      X.shadowBlur = 25 + 10 * Math.sin(t * 4 + i);
+      X.shadowColor = last ? `rgba(${GLOW},0.6)` : "rgba(0,0,0,0.4)";
+      X.shadowBlur = 22;
       roundRect(x, base - h, bw, Math.max(h, 1), 14);
       X.fillStyle = g; X.fill();
       // a shine that runs up the bar
@@ -1125,7 +1326,7 @@ const SCENES = {
       const k = clamp((p - 0.4 - i * span) / 0.6);
       if (k <= 0) return;
       const y = 680 + i * 220;
-      const off = (1 - backOut(k)) * 700;
+      const off = (1 - easeOut(k)) * 260;
       X.save();
       X.globalAlpha *= Math.min(1, k * 2);
       X.translate(off, 0);
@@ -1138,7 +1339,7 @@ const SCENES = {
       X.beginPath(); X.arc(170, y, 38 * pulse, 0, Math.PI * 2); X.fill();
       X.restore();
       text(bnDigits(i + 1), 170 + off, y + 2, { size: 46, color: "#1a1a1a", lines: 1, alpha: Math.min(1, k * 2) });
-      text(it, 590 + off, y, { size: 48, maxW: 740, lines: 2, alpha: Math.min(1, k * 2) });
+      text(it, 245 + off, y, { size: 50, maxW: 710, lines: 2, align: "left", alpha: Math.min(1, k * 2) });
     });
   },
 
@@ -1205,22 +1406,9 @@ const SCENES = {
 
   footage(s, p, d, t) {
     const img = FOOTS[s.idx];
-    if (!img) return SCENES.body(Object.assign({}, s, { body: s.body || "galaxy" }), p, d, t);
-    // the real footage fills the whole screen, with a slow camera move (Ken Burns)
-    const k = clamp(p / Math.max(d, 1));
-    const dir = s.idx % 2 ? 1 : -1;
-    const sc = Math.max(W / img.width, H / img.height) * (1.06 + 0.10 * k);
-    const dx = dir * (k - 0.5) * 70, dy = (0.5 - k) * 40;
-    X.save();
-    X.globalAlpha = easeOut(p / 0.35);
-    X.drawImage(img, W / 2 - img.width * sc / 2 + dx, H / 2 - img.height * sc / 2 + dy,
-                img.width * sc, img.height * sc);
-    X.restore();
-    // darker at the top and bottom so the heading and subtitles stay readable
-    const g = X.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "rgba(0,0,0,0.70)"); g.addColorStop(0.22, "rgba(0,0,0,0.05)");
-    g.addColorStop(0.62, "rgba(0,0,0,0.05)"); g.addColorStop(1, "rgba(0,0,0,0.80)");
-    X.fillStyle = g; X.fillRect(0, 0, W, H);
+    if (!img) return SCENES[s.pic != null && PICS[s.pic] ? "picture" : "body"](Object.assign({}, s, { type: "body", body: s.body || "galaxy" }), p, d, t);
+    camera(img, s, clamp(p / Math.max(d, 1)));
+    readable();
     if (s.nasa) text("NASA", W - 90, 1800, { size: 26, alpha: 0.6, lines: 1 });
     heading(s, p);
     if (s.label) popPill(s.label, W / 2, 1330, p, 0.7, { color: YELLOW, border: YELLOW });
@@ -1279,7 +1467,9 @@ const SCENES = {
 
   diagram(s, p, d, t) {
     heading(s, p);
-    const h = hero(s.body || "earth", W / 2, 760, 200, p, t, 11);
+    const im = D.topic === "earth" ? PICS[s.pic] : null;
+    if (im) photoCard(im, W / 2, 720, 820, 500, easeOut(p / 0.7));
+    const h = im ? [W / 2, 740, 200] : hero(s.body || "earth", W / 2, 760, 200, p, t, 11);
     if (!h) return;
     const [x, y, r] = h;
     const labels = (s.labels || []).slice(0, 3);
@@ -1324,9 +1514,12 @@ const SCENES = {
       X.strokeStyle = YELLOW; X.lineWidth = 5; X.shadowColor = YELLOW; X.shadowBlur = 18;
       X.beginPath(); X.arc(0, 0, 82, 0, Math.PI * 2); X.stroke();
       X.restore();
-      drawBody(st.body || "galaxy", 190, y + bob(t, i) * 0.3, 60 * Math.max(0, k), t);
+      const im = PICS[st.pic];
+      if (im) {
+        X.save(); X.globalAlpha *= clamp(k); clipCircle(190, y, 76 * Math.max(0.01, k)); cover(im, 110, y - 80, 160, 160); X.restore();
+      } else drawBody(st.body || "galaxy", 190, y + bob(t, i) * 0.3, 60 * Math.max(0, k), t);
       text(bnDigits(i + 1), 120, y - 70, { size: 40, color: YELLOW, lines: 1, alpha: clamp(k) });
-      text(st.text || "", 640 + (1 - clamp(k)) * 200, y, { size: 50, maxW: 760, lines: 2, alpha: clamp(k) });
+      text(st.text || "", 315 + (1 - clamp(k)) * 90, y, { size: 54, maxW: 700, lines: 2, align: "left", alpha: clamp(k) });
     });
   },
 
@@ -1361,12 +1554,12 @@ const SCENES = {
   outro(s, p, d, t) {
     burst(W / 2, CY + 60, 0.1, p, { n: 50, seed: 3, speed: 700, colors: ["255,210,90", "140,200,255", "255,140,220"] });
     hero(s.body || "galaxy", W / 2, CY + 60, 300, p, t, 7);
-    kinetic(s.text || "পরের পর্বে আরও অজানা গল্প", W / 2, 420, { size: 84, color: YELLOW, glow: "rgba(255,180,40,0.9)", lines: 2, step: 0.12 }, p);
+    kinetic(s.text || "পরের পর্বে আরও অজানা গল্প", W / 2, 420, { size: 84, color: YELLOW, glow: `rgba(${GLOW},0.9)`, lines: 2, step: 0.12 }, p);
     const pulse = 1 + 0.06 * Math.sin(p * 5);
     X.save();
     X.translate(W / 2, 1330);
     X.scale(pulse, pulse);
-    popPill(s.sub || "ফলো করে সাথেই থাকুন", 0, 0, p, 0.8, { size: 56, color: WHITE, border: YELLOW });
+    popPill(s.sub || (LANG === "bn" ? "ফলো করে সাথেই থাকুন" : "Follow to keep exploring"), 0, 0, p, 0.8, { size: 56, color: WHITE, border: YELLOW });
     X.restore();
   },
 };
@@ -1387,24 +1580,37 @@ function drawCaptions(t) {
   total *= scale;
   const pop = backOut((t - g.s) / 0.25);
   let x = W / 2 - total / 2;
+  const look = KIT.caption;  // 0 coloured word, 1 word on a label, 2 growing underline, 3 soft fade
   X.save();
   X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
   g.words.forEach((w, i) => {
     const ww = widths[i] * scale;
     const current = t >= w.s && t < w.e + 0.05;
     const said = t >= w.s;
-    const jump = current ? backOut((t - w.s) / 0.22) : 1;
-    const s = size * (current ? 1.04 + 0.1 * jump : 1) * (0.85 + 0.15 * pop);
+    const jump = current ? easeOut((t - w.s) / 0.16) : 1;
+    const s = size * (look === 0 && current ? 1 + 0.07 * jump : 1) * (0.92 + 0.08 * pop);
     X.font = font(s);
-    const cx = x + ww / 2;
-    const realW = X.measureText(w.w).width;
-    X.lineWidth = s * 0.18;
-    X.strokeStyle = "rgba(0,0,0,0.9)";
-    X.strokeText(w.w, cx - realW / 2, y);
-    X.fillStyle = current ? YELLOW : (said ? WHITE : "rgba(255,255,255,0.8)");
-    if (current) { X.shadowColor = "rgba(255,180,40,0.9)"; X.shadowBlur = 24; }
-    X.fillText(w.w, cx - realW / 2, y);
-    X.shadowBlur = 0;
+    const cx = x + ww / 2, realW = X.measureText(w.w).width;
+    if (look === 1 && current) {
+      X.save();
+      X.globalAlpha *= 0.6 + 0.4 * jump;
+      roundRect(cx - realW / 2 - 16, y - s * 0.72, realW + 32, s * 1.44, 16);
+      X.fillStyle = YELLOW; X.shadowColor = "rgba(0,0,0,0.5)"; X.shadowBlur = 16; X.fill();
+      X.restore();
+      X.fillStyle = "#14161c";
+      X.fillText(w.w, cx - realW / 2, y);
+    } else {
+      X.lineWidth = s * 0.13;
+      X.strokeStyle = "rgba(0,0,0,0.82)";
+      X.strokeText(w.w, cx - realW / 2, y);
+      X.fillStyle = (look === 0 || look === 3) && current ? YELLOW
+        : said || look === 2 ? WHITE : `rgba(255,255,255,${look === 3 ? 0.55 : 0.8})`;
+      X.fillText(w.w, cx - realW / 2, y);
+    }
+    if (look === 2 && said) {
+      X.fillStyle = YELLOW;
+      X.fillRect(cx - realW / 2, y + s * 0.68, realW * clamp((t - w.s) / Math.max(0.15, w.e - w.s)), 7);
+    }
     x += ww + space * scale;
   });
   X.restore();
@@ -1424,21 +1630,24 @@ window.setFootage = async function (map) {
   }
 };
 
+let SHINE = null;
 function logoAt(cx, cy, w, alpha = 1, shine = -1) {
   if (!LOGO) return;
   const h = w * LOGO.height / LOGO.width;
   X.save();
   X.globalAlpha *= alpha;
   X.drawImage(LOGO, cx - w / 2, cy - h / 2, w, h);
-  if (shine >= 0 && shine <= 1) {  // a band of light sweeping across
+  if (shine > 0 && shine < 1) {  // a band of light sweeping across the letters only
+    const c = SHINE || (SHINE = document.createElement("canvas"));
+    c.width = Math.ceil(w); c.height = Math.ceil(h);
+    const g = c.getContext("2d"), sx = -w * 0.3 + shine * w * 1.6, band = w * 0.16;
+    g.drawImage(LOGO, 0, 0, w, h);
+    g.globalCompositeOperation = "source-in";
+    const l = g.createLinearGradient(sx - band, 0, sx + band, band * 0.6);
+    l.addColorStop(0, "rgba(255,255,255,0)"); l.addColorStop(0.5, "rgba(255,255,255,0.45)"); l.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = l; g.fillRect(0, 0, w, h);
     X.globalCompositeOperation = "lighter";
-    X.beginPath(); X.rect(cx - w / 2, cy - h / 2, w, h); X.clip();
-    const sx = cx - w / 2 - w * 0.3 + shine * w * 1.6;
-    const g = X.createLinearGradient(sx - 90, 0, sx + 90, 0);
-    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,0.35)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    X.fillStyle = g;
-    X.translate(sx, cy); X.rotate(0.35); X.translate(-sx, -cy);
-    X.fillRect(sx - 90, cy - h, 180, h * 2);
+    X.drawImage(c, cx - w / 2, cy - h / 2, w, h);
   }
   X.restore();
 }
@@ -1450,7 +1659,7 @@ function drawBrand(t) {
     return;
   }
   // the logo lives in the top-left corner; every video it arrives in a different way
-  const X0 = 135, Y0 = 100, W0 = 220, T = 0.9;
+  const W0 = LOGO.height / LOGO.width > 0.75 ? 215 : 230, X0 = 30 + W0 / 2, Y0 = 26 + W0 * LOGO.height / LOGO.width / 2, T = 0.9;
   const k = clamp(t / T);
   const shine = t < 3 ? clamp((t - T) / 0.9) : ((t % 6) / 1.2);
   if (k >= 1) return logoAt(X0, Y0, W0, 0.92, shine);
@@ -1469,7 +1678,7 @@ function drawBrand(t) {
     logoAt(X0, Y0, W0, 1);
   } else if (style === 4) {  // a flash of light, and it is there
     X.globalCompositeOperation = "lighter";
-    glowCircle(X0, Y0, 0, 260, "160,210,255", 0.8 * Math.sin(k * Math.PI));
+    glowCircle(X0, Y0, 0, 260, GLOW, 0.8 * Math.sin(k * Math.PI));
     X.globalCompositeOperation = "source-over";
     logoAt(X0, Y0, W0 * (0.9 + 0.1 * easeOut(k)), clamp((k - 0.3) / 0.4));
   } else if (style === 5) {  // shrinks down into the corner from big
@@ -1498,14 +1707,20 @@ function drawEndCard(t) {
   if (!D.end_card || t < D.end_card - 0.3) return;
   const p = t - D.end_card + 0.3;
   X.save();
-  X.fillStyle = `rgba(2,5,16,${0.85 * clamp(p / 0.5)})`;
+  const last = D.scenes[D.scenes.length - 1] || {}, behind = PICS[D.end_pic ?? last.bg ?? 0];
+  if (behind) {
+    X.globalAlpha = clamp(p / 0.5);
+    cover(behind, 0, 0, W, H, 1.1 + 0.02 * p);
+    X.globalAlpha = 1;
+    X.fillStyle = `rgba(0,0,0,${0.55 * clamp(p / 0.5)})`;
+  } else X.fillStyle = `rgba(2,5,16,${clamp(p / 0.5)})`;
   X.fillRect(0, 0, W, H);
   X.restore();
   const k = backOut((p - 0.2) / 0.6);
   X.save();
   X.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 3; i++) shockwave(W / 2, CY - 120, 0.25 + i * 0.35, p, 650, "110,180,255", 1.3);
-  glowCircle(W / 2, CY - 120, 0, 600, "80,150,255", 0.35 * clamp(p / 0.6));
+  for (let i = 0; i < 3; i++) shockwave(W / 2, CY - 120, 0.25 + i * 0.35, p, 650, GLOW, 1.3);
+  glowCircle(W / 2, CY - 120, 0, 600, GLOW, 0.22 * clamp(p / 0.6));
   X.restore();
   sparkles(W / 2, CY - 120, 330, t, 21, 16);
   if (k > 0) logoAt(W / 2, CY - 120 + (1 - k) * 80, 820 * k, clamp(p / 0.4), clamp((p - 0.7) / 0.9));
@@ -1516,9 +1731,9 @@ function drawEndCard(t) {
 function drawProgress(t) {
   const k = clamp(t / D.duration);
   X.fillStyle = "rgba(255,255,255,0.15)";
-  X.fillRect(0, 0, W, 8);
+  X.fillRect(0, 0, W, 6);
   X.fillStyle = YELLOW;
-  X.fillRect(0, 0, W * k, 8);
+  X.fillRect(0, 0, W * k, 6);
 }
 
 // ---------- thumbnail: one still poster for the video ----------
@@ -1696,6 +1911,45 @@ const THUMBS = [
   },
 ];
 
+const punch = () => {  // stronger colours for a small picture
+  X.save(); X.globalCompositeOperation = "soft-light"; X.globalAlpha = 0.35; X.fillStyle = `rgb(${GLOW})`; X.fillRect(0, 0, W, H); X.restore();
+};
+const PHOTO_THUMBS = [
+  // words at the bottom
+  (th, im) => {
+    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(820, 1920, 0, 0.95); shadeBand(0, 380, 0.6, 0);
+    logoAt(W / 2, 170, 330, 1, 0.55);
+    const h = thumbText(th.text || "", 1440, { colors: [WHITE, YELLOW], rot: 0, size: 170 });
+    thumbBadge(th.badge, W / 2, 1440 - h / 2 - 90, { bg: "#e5243b", rot: -0.02 });
+  },
+  // words at the top on solid labels, the picture below
+  (th, im) => {
+    cover(im, 0, 260, W, H - 260, 1.02); punch(); shadeBand(0, 1050, 0.92, 0); shadeBand(1500, 1920, 0, 0.6);
+    logoAt(W / 2, 150, 290, 1, 0.55);
+    thumbText(th.text || "", 560, { box: YELLOW, colors: ["#111", "#111"], rot: -0.02, size: 130, maxW: 860 });
+    thumbBadge(th.badge, W / 2, 1700, { bg: "#111", edge: YELLOW, color: YELLOW });
+  },
+  // the picture in a round lens over its own blur
+  (th, im) => {
+    cover(im, -100, -100, W + 200, H + 200, 2.2); X.fillStyle = "rgba(0,0,0,0.55)"; X.fillRect(0, 0, W, H);
+    X.save(); X.beginPath(); X.arc(W / 2, 1160, 470, 0, 6.29); X.clip(); cover(im, 70, 690, 940, 940, 1.02); X.restore();
+    X.save(); X.strokeStyle = YELLOW; X.lineWidth = 18; X.shadowColor = YELLOW; X.shadowBlur = 45;
+    X.beginPath(); X.arc(W / 2, 1160, 470, 0, 6.29); X.stroke(); X.restore();
+    logoAt(W / 2, 140, 280, 1, 0.55);
+    thumbText(th.text || "", 455, { colors: [WHITE, YELLOW], size: 140 });
+    thumbBadge(th.badge, W / 2, 1720, { bg: "#e5243b" });
+  },
+  // a tilted stripe with the words across the middle
+  (th, im) => {
+    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(0, 420, 0.65, 0);
+    X.save(); X.translate(W / 2, 1330); X.rotate(-0.07); X.fillStyle = "rgba(10,12,18,0.86)"; X.fillRect(-W, -270, W * 2, 540);
+    X.fillStyle = YELLOW; X.fillRect(-W, -270, W * 2, 12); X.fillRect(-W, 258, W * 2, 12); X.restore();
+    logoAt(230, 170, 330, 1, 0.55);
+    thumbText(th.text || "", 1330, { rot: -0.07, colors: [WHITE, YELLOW] });
+    thumbBadge(th.badge, 740, 960, { bg: "#e5243b", rot: 0.05 });
+  },
+];
+
 window.thumbnail = function (th) {
   X.setTransform(1, 0, 0, 1, 0, 0);
   X.globalAlpha = 1;
@@ -1710,7 +1964,8 @@ window.thumbnail = function (th) {
     popPill(th.badge, W / 2, 1735, 9, 0, { size: 66, color: "#7dffb8", border: "#7dffb8" });
     return true;
   }
-  THUMBS[(th.layout || 0) % THUMBS.length](th);
+  if (D.topic === "earth" && PICS.length) PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, PICS[D.thumb_pic || 0]);
+  else THUMBS[(th.layout || 0) % THUMBS.length](th);
   return true;
 };
 
@@ -1719,7 +1974,14 @@ window.setup = async function (data) {
   D = data;
   initBackground();
   const loadImg = async url => { const im = new Image(); im.src = url; await im.decode(); return im; };
-  if (data.backdrop) BACKDROP = await loadImg(data.backdrop);
+  const v = data.style || 0;
+  const colours = ACCENTS[setting()];
+  [YELLOW, CYAN, GLOW] = colours[v % colours.length];
+  KIT = { variant: v, title: (v + 1) % 3, caption: v % 4 };
+  PICS = [];
+  for (const url of data.pics || []) PICS.push(await loadImg(url));
+  GRAIN = makeGrain();
+  BACKDROP = data.backdrop ? await loadImg(data.backdrop) : null;
   PHOTOS = {};
   for (const [k, url] of Object.entries(data.photos || {})) PHOTOS[k] = await loadImg(url);
   if (data.logo) {
@@ -1732,39 +1994,83 @@ window.setup = async function (data) {
   return true;
 };
 
+// ---------- transitions: how a scene takes over from the one before ----------
+// s.tr is chosen in Python (animate.transitions), so that the sounds match what is seen.
+const TR_TIME = { cut: 0.01, fade: 0.55, push: 0.55, rise: 0.6, zoom: 0.5, wipe: 0.6, iris: 0.65, whip: 0.36, blinds: 0.6, dip: 0.7 };
+
+// prepares the canvas for the incoming (k: 0 -> 1) or outgoing scene; returns its opacity
+function transition(name, k, incoming, idx) {
+  const e = easeInOut(k), dir = idx % 2 ? 1 : -1;
+  const zoomTo = z => { X.translate(W / 2, CY); X.scale(z, z); X.translate(-W / 2, -CY); };
+  if (name === "push" || name === "whip") { X.translate(dir * W * (incoming ? 1 - e : -e), 0); return 1; }
+  if (name === "rise") { X.translate(0, H * (incoming ? 1 - e : -0.35 * e)); return 1; }
+  if (name === "zoom") { zoomTo(incoming ? 1.35 - 0.35 * easeOut(k) : 1 + 0.9 * e * e); return incoming ? clamp(k * 1.8) : 1; }
+  if (name === "dip") return incoming ? clamp(k * 2 - 1) : clamp(1 - k * 2);
+  if (name === "fade") { if (incoming) zoomTo(1.06 - 0.06 * easeOut(k)); return incoming ? e : 1; }
+  if (incoming && name === "wipe") { X.beginPath(); X.moveTo(-50, -50); const x = -300 + (W + 600) * e; X.lineTo(x + 220, -50); X.lineTo(x - 220, H + 50); X.lineTo(-50, H + 50); X.closePath(); X.clip(); }
+  if (incoming && name === "iris") { X.beginPath(); X.arc(W / 2, CY, 1300 * e * e + 1, 0, 6.29); X.clip(); }
+  if (incoming && name === "blinds") {
+    X.beginPath();
+    for (let i = 0; i < 6; i++) { const q = easeOut(k * 1.7 - i * 0.14), h = H / 6 + 1; X.rect(dir > 0 ? 0 : W * (1 - q), i * H / 6, W * q, h); }
+    X.clip();
+  }
+  return 1;
+}
+
+let GRAIN = [];
+function makeGrain() {
+  const r = rng(99), out = [];
+  for (let n = 0; n < 3; n++) {
+    const c = document.createElement("canvas"); c.width = c.height = 270;
+    const g = c.getContext("2d"), im = g.createImageData(270, 270);
+    for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); out.push(c);
+  }
+  return out;
+}
+
 window.frame = function (t) {
   X.setTransform(1, 0, 0, 1, 0, 0);
   X.globalAlpha = 1;
   X.globalCompositeOperation = "source-over";
-  drawBackground(t);
+  X.fillStyle = "#000"; X.fillRect(0, 0, W, H);
   const scenes = D.scenes;
+  let whip = 0;
   for (let i = 0; i < scenes.length; i++) {
-    const s = scenes[i];
-    if (t < s.start - 0.001 || t >= s.end + 0.6) continue;
-    const fn = SCENES[s.type] || SCENES.body;
+    const s = scenes[i], next = scenes[i + 1];
+    const name = i ? s.tr || "fade" : "cut", T = TR_TIME[name] || 0.5;
+    const outName = next ? next.tr || "fade" : "cut", TO = TR_TIME[outName] || 0.5;
+    if (t < s.start - 0.001 || (next && t >= s.end + TO)) continue;
     const p = t - s.start, d = s.end - s.start;
-    const last = i === scenes.length - 1;
-    const kIn = i === 0 ? 1 : easeOut(p / 0.55);
-    const kOut = last ? 0 : clamp((t - s.end) / 0.4);
-    const a = Math.min(i === 0 ? 1 : clamp(p / 0.3), 1 - kOut);
-    if (a <= 0) continue;
+    const fn = s.pic != null && PICS[s.pic] && ["hook", "body", "outro"].includes(s.type) ? SCENES.picture : SCENES[s.type] || SCENES.body;
     X.save();
-    X.globalAlpha = a;
-    // zoom through: the new scene comes from far away, the old one rushes past the viewer
-    const z = (0.55 + 0.45 * kIn) * (1 + 0.7 * kOut * kOut) * (1 + Math.min(p, 10) * 0.005);
-    X.translate(W / 2 + Math.sin(p * 0.6) * 10, CY + Math.cos(p * 0.5) * 10);
-    X.rotate((1 - kIn) * 0.12);
-    X.scale(z, z);
-    X.translate(-W / 2, -CY);
-    fn(s, p, d, t);
+    let a = 1;
+    if (i && p < T) { a *= transition(name, p / T, true, i); if (name === "whip") whip = Math.sin(Math.PI * p / T) * (i % 2 ? 1 : -1); }
+    if (next && t >= s.end) a *= transition(outName, (t - s.end) / TO, false, i + 1);
+    if (a > 0.002) {
+      X.globalAlpha = a;
+      if (fn !== SCENES.picture && !(s.type === "footage" && FOOTS[s.idx])) {
+        drawSceneGround(s, p, d, t);
+        X.translate(Math.sin(p * 0.6) * 8, Math.cos(p * 0.5) * 8);
+      }
+      fn(s, p, d, t);
+    }
     X.restore();
-    if (i > 0 && p < 0.4) {  // a soft flash as the scene changes
-      X.save();
-      X.globalCompositeOperation = "lighter";
-      glowCircle(W / 2, CY, 0, 1100, "190,215,255", 0.32 * (1 - p / 0.4));
-      X.restore();
+    if (i && p < T && name === "wipe") {  // a bright edge on the wipe
+      const x = -300 + (W + 600) * easeInOut(p / T);
+      X.save(); X.strokeStyle = YELLOW; X.lineWidth = 10; X.shadowColor = YELLOW; X.shadowBlur = 30;
+      X.beginPath(); X.moveTo(x + 220, -50); X.lineTo(x - 220, H + 50); X.stroke(); X.restore();
     }
   }
+  if (Math.abs(whip) > 0.05) {  // motion blur: the frame smeared sideways
+    X.save();
+    for (let j = 1; j <= 5; j++) { X.globalAlpha = 0.28; X.drawImage(C, whip * j * 26, 0); }
+    X.restore();
+  }
+  X.save();  // film grain
+  X.globalCompositeOperation = "overlay"; X.globalAlpha = 0.045;
+  X.drawImage(GRAIN[Math.floor(t * 12) % GRAIN.length], 0, 0, W, H);
+  X.restore();
   drawCaptions(t);
   drawEndCard(t);
   drawBrand(t);

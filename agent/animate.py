@@ -8,13 +8,14 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import random
 import re
 import subprocess
 import time
 from pathlib import Path
 
 from . import config
-from .video import MAX_BYTES, duration, run
+from .video import duration, run
 
 HTML = Path(__file__).with_name("anim") / "scene.html"
 # the channel logo, with a transparent background: anim/logo.png for Orbit Tales, anim/logo_<channel>.png
@@ -133,14 +134,14 @@ def _launch(p):
 
 
 def _max_bytes() -> int:
-    """Telegram bots may send 50 MB, but can only download 20 MB back; the agent downloads the
-    video again only to upload it to YouTube itself, so only then does it need the 20 MB limit."""
-    return MAX_BYTES if config.youtube_enabled() else 48_000_000
+    """Telegram bots may send 50 MB. (They can only download 20 MB back, so the file that goes to
+    YouTube is kept with the GitHub run, see flow._finished_video.)"""
+    return 47_000_000
 
 
 def _video_kbps(total: float) -> int:
     """Highest video bitrate that keeps the file under the size limit."""
-    kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.9 - 128
+    kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.93 - 160
     return int(max(600, min(3000, kbps)))
 
 
@@ -173,9 +174,9 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
         "-f", "image2pipe", "-framerate", str(config.FPS), "-c:v", "mjpeg", "-i", "-",
         "-i", str(audio),
         "-map", "0:v", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "128k",
+        "-c:a", "aac", "-b:a", "160k",
         "-t", f"{total:.3f}", "-movflags", "+faststart", str(out),
     ]
     print(f"  rendering {frames} frames ({total:.1f} s) at up to {kbps} kbps", flush=True)
@@ -220,35 +221,140 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
 
 
 # ---------- sound effects ----------
-# Each effect is made by ffmpeg from sine waves and noise, so there is nothing to download.
-SOUNDS = {
-    # filtered noise that swells and fades
-    "whoosh": ("anoisesrc=color=pink:duration=0.9:amplitude=0.9:seed=3",
-               "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.45:curve=exp,afade=t=out:st=0.45:d=0.45,"
-               "aecho=0.6:0.5:40:0.3"),
-    # a low thump that dies away
-    "boom": ("aevalsrc='0.9*sin(2*PI*(55+70*exp(-12*t))*t)*exp(-4*t)+0.25*(random(0)-0.5)*exp(-14*t)':s=48000:d=1.4",
-             "lowpass=f=900,volume=1.6"),
-    # a long rumbling blast for explosions
-    "blast": ("aevalsrc='0.9*sin(2*PI*(45+90*exp(-8*t))*t)*exp(-2.2*t)+0.6*(random(0)-0.5)*exp(-3*t)':s=48000:d=3",
-              "lowpass=f=1400,aecho=0.7:0.6:120|260:0.4|0.25,volume=1.6"),
-    # a bubbly pop when a label or card appears
-    "pop": ("aevalsrc='0.8*sin(2*PI*(500*t+2600*t*t))*exp(-28*t)':s=48000:d=0.25", "volume=1.0"),
-    # a short tick (counting numbers, bars)
-    "tick": ("aevalsrc='0.6*sin(2*PI*1900*t)*exp(-90*t)':s=48000:d=0.06", "volume=0.9"),
-    # a bright chime when something arrives
-    "chime": ("aevalsrc='0.35*(sin(2*PI*1318*t)+0.7*sin(2*PI*1760*t)+0.5*sin(2*PI*2637*t))*exp(-3.5*t)':s=48000:d=1.6",
-              "aecho=0.7:0.6:90|180:0.3|0.2,volume=0.9"),
-    # a rising zip (things flying in, rockets)
-    "zip": ("aevalsrc='0.5*sin(2*PI*(250*t+1800*t*t))*(1-exp(-30*t))*exp(-5*t)':s=48000:d=0.5",
-            "highpass=f=200,volume=0.9"),
-    # a rising tone before the big moments
-    "riser": ("aevalsrc='0.35*sin(2*PI*(200*t+300*t*t))*t/1.2':s=48000:d=1.2",
-              "afade=t=out:st=1.05:d=0.15,volume=0.8"),
-    # engine rumble during travel scenes
-    "rumble": ("anoisesrc=color=brown:duration=6:amplitude=0.9:seed=5",
-               "lowpass=f=180,tremolo=f=9:d=0.3,afade=t=in:d=0.6,afade=t=out:st=5:d=1,volume=1.3"),
+# Each effect is made by ffmpeg from sine waves and noise, so there is nothing to download. Every
+# video gets one of several kits, in its own key, and the whooshes inside a video differ too.
+PENTATONIC = (0, 3, 5, 7, 10, 12, 15)
+
+
+def _tone(partials: list, decay: float, length: float, attack: float = 400.0) -> str:
+    waves = "+".join(f"{g:.3f}*sin(2*PI*{f:.2f}*t)*exp(-{decay * d:.2f}*t)" for f, g, d in partials)
+    return f"aevalsrc='({waves})*(1-exp(-{attack:.0f}*t))':s=48000:d={length}"
+
+
+def sound(kit: int, name: str, k: int, root: float) -> tuple:
+    """(ffmpeg source, filters) of one effect. k: which of its versions; root: the video's key in Hz."""
+    note = root * 2 ** (PENTATONIC[(k * 2 + kit) % len(PENTATONIC)] / 12)
+    noise = lambda colour, d, amp=0.9: f"anoisesrc=color={colour}:duration={d}:amplitude={amp}:seed={17 * kit + 5 * k + 3}"
+    if name == "whoosh":
+        d, low, high, peak = [(0.9, 300, 5000, 0.5), (0.7, 150, 2200, 0.6), (1.1, 700, 9000, 0.45), (0.8, 90, 1200, 0.55),
+                              (0.55, 1200, 11000, 0.35)][(k + kit) % 5]
+        return (noise("pink", d), f"highpass=f={low},lowpass=f={high},afade=t=in:d={d * peak:.2f}:curve=exp,"
+                f"afade=t=out:st={d * peak:.2f}:d={d * (1 - peak):.2f},aecho=0.6:0.5:{30 + 15 * k}:0.25,volume=1.1")
+    if name == "swish":  # a fast camera whip
+        return noise("white", 0.32, 0.6), f"bandpass=f={1800 + 700 * k}:t=h:w=2200,afade=t=in:d=0.12,afade=t=out:st=0.14:d=0.18"
+    if name == "air":  # barely there, under a soft dissolve
+        return noise("pink", 1.2, 0.5), f"bandpass=f={500 + 200 * k}:t=h:w=700,afade=t=in:d=0.6,afade=t=out:st=0.6:d=0.6,volume=0.7"
+    if name == "boom":
+        f, drop, decay = [(55, 70, 4), (42, 40, 2.6), (65, 110, 6), (48, 25, 3.2)][kit % 4]
+        return (f"aevalsrc='0.9*sin(2*PI*({f}+{drop}*exp(-12*t))*t)*exp(-{decay}*t)+0.2*(random(0)-0.5)*exp(-18*t)':s=48000:d=1.8",
+                "lowpass=f=700,afade=t=out:st=1.4:d=0.4,volume=1.5")
+    if name == "blast":
+        return ("aevalsrc='0.9*sin(2*PI*(45+90*exp(-8*t))*t)*exp(-2.2*t)+0.6*(random(0)-0.5)*exp(-3*t)':s=48000:d=3",
+                "lowpass=f=1400,aecho=0.7:0.6:120|260:0.4|0.25,volume=1.6")
+    if name == "riser":
+        if kit % 2:
+            return noise("pink", 1.2), "highpass=f=400,afade=t=in:d=1.1:curve=exp,afade=t=out:st=1.1:d=0.1,volume=0.9"
+        return (f"aevalsrc='0.22*(sin(2*PI*({root / 2:.1f}*t+{root / 5:.1f}*t*t))+0.5*sin(2*PI*({root:.1f}*t+{root / 2.5:.1f}*t*t)))*t/1.2':s=48000:d=1.2",
+                "afade=t=out:st=1.05:d=0.15,volume=0.9")
+    if name == "rumble":
+        return noise("brown", 6), "lowpass=f=180,tremolo=f=9:d=0.3,afade=t=in:d=0.6,afade=t=out:st=5:d=1,volume=1.3"
+    if name == "zip":  # something moving in
+        if kit % 2:
+            return noise("pink", 0.5), f"bandpass=f={900 + 300 * k}:t=h:w=900,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.3,volume=1.1"
+        return _tone([(note, 0.3, 1), (note * 1.5, 0.16, 1.4)], 7, 0.6, 18), "aecho=0.6:0.5:60:0.3,volume=0.8"
+    if name == "tick":
+        return [(f"aevalsrc='0.6*sin(2*PI*1900*t)*exp(-90*t)':s=48000:d=0.06", "volume=0.7"),
+                (f"aevalsrc='0.7*sin(2*PI*820*t)*exp(-70*t)+0.2*(random(0)-0.5)*exp(-200*t)':s=48000:d=0.08", "volume=0.9"),
+                ("aevalsrc='0.6*(random(0)-0.5)*exp(-160*t)':s=48000:d=0.05", "highpass=f=1500,volume=1.1"),
+                (f"aevalsrc='0.5*sin(2*PI*{root * 4:.0f}*t)*exp(-60*t)':s=48000:d=0.08", "volume=0.7")][kit % 4]
+    if name == "pop":  # a label or card landing
+        return [(_tone([(note / 2, 0.8, 1), (note, 0.2, 2)], 22, 0.3), "lowpass=f=1200,volume=1.2"),               # felt thud
+                (_tone([(note * 2, 0.5, 1), (note * 8, 0.12, 3)], 14, 0.5), "aecho=0.5:0.4:70:0.2,volume=0.8"),       # marimba
+                (_tone([(note * 2, 0.35, 1), (note * 3, 0.25, 1)], 30, 0.2), "volume=0.8"),                           # soft blip
+                ("aevalsrc='0.7*sin(2*PI*(400*t+1500*t*t))*exp(-26*t)':s=48000:d=0.25", "volume=0.8"),                # bubble
+                ][kit % 4]
+    # chime: something worth noticing
+    return [(_tone([(note * 2, 0.35, 1), (note * 4.0, 0.18, 1.6), (note * 5.4, 0.1, 2.4)], 2.6, 2.2), "aecho=0.7:0.6:90|180:0.3|0.2,volume=0.7"),
+            (_tone([(note * 2, 0.4, 1), (note * 3, 0.15, 1.5), (note * 6, 0.05, 3)], 3.5, 1.8, 60), "aecho=0.7:0.6:130|260:0.35|0.25,volume=0.7"),
+            (_tone([(note, 0.4, 1), (note * 1.5, 0.3, 1), (note * 2, 0.25, 1)], 2.2, 2.4, 12), "aecho=0.7:0.6:200|340:0.3|0.2,volume=0.7"),
+            (_tone([(note * 4, 0.25, 1), (note * 8.1, 0.12, 2)], 4.5, 1.5), "aecho=0.7:0.6:110|230:0.35|0.25,volume=0.6")][kit % 4]
+
+
+# how loud each effect's peak is, in dB, whichever kit it comes from
+PEAK = {"whoosh": -9, "swish": -11, "air": -18, "boom": -4, "blast": -2, "riser": -11, "rumble": -9, "zip": -14,
+        "tick": -17, "pop": -11, "chime": -13}
+AMBIENCE_DB = -37  # average loudness of the place's sound, far under the voice
+
+
+def _volume(path: Path, what: str) -> float:
+    """"max" or "mean" volume of a file, in dB."""
+    proc = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                          capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+    found = re.search(what + r"_volume: (-?[\d.]+) dB", proc.stderr)
+    return float(found.group(1)) if found else 0.0
+
+
+def make_effect(kit: int, name: str, k: int, root: float, dest: Path) -> Path:
+    src, af = sound(kit, name, k, root)
+    raw = dest.with_name("raw_" + dest.name)
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", src, "-af", af, "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le", str(raw)])
+    gain = min(60.0, PEAK[name] - _volume(raw, "max"))
+    run(["ffmpeg", "-y", "-i", str(raw), "-af", f"volume={gain:.2f}dB", str(dest)])
+    return dest
+
+
+def make_ambience(setting: str, seconds: float, seed: int, dest: Path) -> Path | None:
+    if setting not in AMBIENCE:
+        return None
+    colour, af = AMBIENCE[setting]
+    raw = dest.with_name("raw_" + dest.name)
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anoisesrc=color={colour}:sample_rate=48000:duration={seconds:.2f}:amplitude=0.6:seed={seed + 1}",
+         "-af", af, "-ac", "2", "-c:a", "pcm_f32le", str(raw)], timeout=300)
+    gain = min(60.0, AMBIENCE_DB - _volume(raw, "mean"))
+    run(["ffmpeg", "-y", "-i", str(raw), "-af",
+         f"volume={gain:.2f}dB,afade=t=in:d=2,afade=t=out:st={max(0, seconds - 3):.2f}:d=3", str(dest)], timeout=300)
+    return dest
+
+
+# quiet sound of the place under an Earth story
+AMBIENCE = {
+    "ocean": ("brown", "lowpass=f=900,tremolo=f=0.12:d=0.75,volume=0.50"),
+    "storm": ("white", "highpass=f=700,lowpass=f=7000,tremolo=f=0.2:d=0.25,volume=0.06"),
+    "ice": ("pink", "bandpass=f=520:t=h:w=380,tremolo=f=0.15:d=0.7,volume=0.40"),
+    "desert": ("pink", "bandpass=f=420:t=h:w=300,tremolo=f=0.13:d=0.7,volume=0.40"),
+    "sky": ("pink", "bandpass=f=600:t=h:w=500,tremolo=f=0.11:d=0.6,volume=0.24"),
+    "fire": ("brown", "lowpass=f=260,tremolo=f=3.1:d=0.35,volume=0.70"),
+    "forest": ("pink", "highpass=f=900,lowpass=f=5000,tremolo=f=0.17:d=0.6,volume=0.07"),
+    "cave": ("brown", "lowpass=f=220,tremolo=f=0.1:d=0.5,aecho=0.8:0.7:600|1100:0.4|0.3,volume=0.50"),
 }
+
+TRANSITION_SOUNDS = {"push": ("whoosh", -3), "rise": ("whoosh", -4), "zoom": ("whoosh", -2), "whip": ("swish", -4),
+                     "wipe": ("whoosh", -4), "iris": ("air", 0), "blinds": ("swish", -8), "fade": ("air", -4), "dip": ("boom", -8)}
+TRANSITION_SETS = [("push", "zoom"), ("whip", "wipe"), ("rise", "iris"), ("zoom", "rise"), ("push", "iris"),
+                   ("whip", "rise"), ("wipe", "zoom")]
+
+
+def transitions(scenes: list, variant: int, calm: bool = False) -> None:
+    """Choose how each scene takes over. As in edited documentaries: mostly clean cuts and dissolves
+    between real pictures, and two showier moves per video where the story changes gear."""
+    rnd = random.Random(variant * 31 + 7)
+    special = TRANSITION_SETS[variant % len(TRANSITION_SETS)]
+    last = ""
+    for i, s in enumerate(scenes):
+        if i == 0:
+            continue
+        real = s["type"] == "footage" and scenes[i - 1]["type"] == "footage"
+        if calm:
+            name = "fade"
+        elif i == len(scenes) - 1:
+            name = "dip"
+        elif real:
+            name = rnd.choices(["cut", "fade", special[0]], [5, 2, 2])[0]
+        else:
+            name = rnd.choices([special[0], special[1], "fade", "cut"], [4, 4, 2, 1])[0]
+        if name == last and name in special:
+            name = special[1] if name == special[0] else special[0]
+        s["tr"] = last = name
 
 
 def sound_events(data: dict) -> list:
@@ -263,8 +369,9 @@ def sound_events(data: dict) -> list:
         add(at, name, db)
     for i, s in enumerate(data["scenes"]):
         t0, d, kind = s["start"], s["end"] - s["start"], s["type"]
-        if i > 0:
-            add(max(0.0, t0 - 0.25), "whoosh")
+        if s.get("tr") in TRANSITION_SOUNDS:
+            name, db = TRANSITION_SOUNDS[s["tr"]]
+            add(max(0.0, t0 - 0.1), name, db)
         if kind == "hook":
             add(t0 + 0.15, "boom", -4)
             add(t0 + 0.8, "chime", -6)
@@ -349,19 +456,31 @@ def sound_events(data: dict) -> list:
         add(e + 0.15, "boom", -3)
         add(e + 0.2, "chime")
         add(e + 1.1, "pop")
-    return sorted((t, n, db) for t, n, db in ev if 0 <= t < data["duration"] - 0.2)
+    ev = sorted((t, n, db) for t, n, db in ev if 0 <= t < data["duration"] - 0.2)
+    # not more than two sounds at once, and no string of the same little sound: less is more
+    kept = []
+    for t, n, db in ev:
+        if n in ("pop", "chime", "zip", "boom") and (
+                sum(1 for a, _, _ in kept[-4:] if t - a < 0.45) >= 2 or any(b == n and t - a < 0.8 for a, b, _ in kept[-4:])):
+            continue
+        kept.append((t, n, db))
+    return kept
 
 
 def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
     events = sound_events(data)
     if not events or config.SFX_DB <= -60:
         return audio
+    variant = int(data.get("style") or 0)
+    root = 220 * 2 ** (((variant * 5) % 12) / 12)  # every video in its own key
+    count, named = {}, []
+    for t, name, db in events:  # the versions of a sound take turns
+        count[name] = count.get(name, -1) + 1
+        named.append((t, f"{name}{count[name] % 3}", db))
+    events = named
     files = {}
     for name in sorted({n for _, n, _ in events}):
-        src, af = SOUNDS[name]
-        files[name] = workdir / f"sfx_{name}.wav"
-        run(["ffmpeg", "-y", "-f", "lavfi", "-i", src, "-af", af, "-ar", "48000", "-ac", "2",
-             str(files[name])])
+        files[name] = make_effect(variant % 4, name[:-1], int(name[-1]), root, workdir / f"sfx_{name}.wav")
     names = list(files)
     inputs = ["-i", str(audio)]
     for name in names:
@@ -380,7 +499,11 @@ def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
         labels.append(f"[e{j}]")
     gain = 10 ** (config.SFX_DB / 20)
     parts.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,volume={gain:.3f}[fx]")
-    parts.append("[0:a][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[out]")
+    place = make_ambience(data.get("setting"), data["duration"], variant, workdir / "ambience.wav") if config.TOPIC == "earth" else None
+    if place:
+        inputs += ["-i", str(place)]
+    parts.append(f"[0:a][fx]{f'[{len(names) + 1}:a]' if place else ''}amix=inputs={3 if place else 2}:normalize=0:"
+                 "duration=first,alimiter=limit=0.95[out]")
     out = workdir / "with_effects.wav"
     run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[out]",
          "-ar", "48000", "-ac", "2", str(out)], timeout=300)
@@ -409,6 +532,99 @@ def pad(audio: Path, dest: Path, seconds: float = END_CARD) -> Path:
     return dest
 
 
+def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -> list:
+    """Pictures for the scenes that aren't footage: s["bg"] behind the animation (blurred), s["pic"]
+    filling the screen (sharp). On Earth channels they always come from the story's own footage; on
+    space channels blurred footage takes turns with several photos of deep space."""
+    from PIL import Image, ImageFilter
+
+    from . import footage, imagery
+
+    out, scenes, earth = [], data["scenes"], config.TOPIC == "earth"
+
+    def add(img, blur: bool) -> int:
+        img = img.convert("RGB")
+        if blur:
+            img.thumbnail((480, 860))
+            img = img.filter(ImageFilter.GaussianBlur(7))
+        else:
+            img.thumbnail((1920, 1920))
+        out.append(imagery._data_url(img))
+        return len(out) - 1
+
+    stills = []  # (scene index, picture)
+    for idx in sorted(clips):
+        if clips[idx]:
+            try:
+                stills.append((idx, Image.open(clips[idx][int(len(clips[idx]) * 0.4)])))
+            except OSError:
+                pass
+    if earth and not stills:  # no footage found at all: at least photos of the subject
+        for n, q in enumerate((plan.get("image_queries") or ["nature landscape"])[:4]):
+            try:
+                found = footage.photo(q, workdir / f"still{n}.jpg", set())
+                if found:
+                    stills.append((n * 3, Image.open(found)))
+            except Exception as e:
+                print(f"  no still for '{q}': {e}", flush=True)
+    sharp, soft, turn = {}, {}, {}
+
+    def nearest(i: int, spread: int = 0) -> int | None:
+        """The still closest to scene i that has been used least."""
+        if not stills:
+            return None
+        order = sorted(range(len(stills)), key=lambda j: (turn.get(j, 0), abs(stills[j][0] - i) + spread))
+        turn[order[0]] = turn.get(order[0], 0) + 1
+        return order[0]
+
+    def pic(j):
+        if j is not None and j not in sharp:
+            sharp[j] = add(stills[j][1], False)
+        return sharp.get(j)
+
+    def ground(j):
+        if j is not None and j not in soft:
+            soft[j] = add(stills[j][1], True)
+        return soft.get(j)
+
+    looks = [footage._looks(img) or 0 for _, img in stills]
+    best = looks.index(max(looks)) if looks else None  # the strongest picture opens the video
+    skies = []
+    if not earth:
+        for k in range(3):
+            url = imagery.backdrop(variant * 3 + k)
+            if url:
+                out.append(url)
+                skies.append(len(out) - 1)
+    n = 0
+    for i, s in enumerate(scenes):
+        if s["type"] == "footage" and clips.get(i):
+            continue
+        if earth:
+            if s["type"] == "hook":
+                s["pic"] = pic(best)
+            elif s["type"] in ("body", "outro", "diagram", "footage"):
+                s["pic"] = pic(nearest(i))
+            if s["type"] == "steps":
+                for st in s.get("steps") or []:
+                    st["pic"] = pic(nearest(i))
+            s["bg"] = ground(nearest(i))
+        else:
+            if best is not None and ((s["type"] == "hook" and variant % 2) or (s["type"] == "outro" and variant % 3 == 0)):
+                s["pic"] = pic(best if s["type"] == "hook" else nearest(i))
+            use_footage = stills and (n + variant) % 2 == 0
+            s["bg"] = ground(nearest(i)) if use_footage or not skies else skies[(n // 2 + variant) % len(skies)]
+            n += 1
+        for key in ("pic", "bg"):
+            if s.get(key) is None:
+                s.pop(key, None)
+    if earth and stills:
+        data["thumb_pic"] = pic(best)
+        data["end_pic"] = pic(nearest(len(scenes)))
+    print(f"  {len(out)} background pictures ({len(stills)} from the video's own footage)", flush=True)
+    return out
+
+
 def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
     """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
     voice: the cleaned voice alone, to time the subtitles by listening to it."""
@@ -427,6 +643,11 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         data["thumbnail"] = plan["thumbnail"]
     workdir.mkdir(parents=True, exist_ok=True)
     data["logo_style"] = int(plan.get("variant") or 0) % LOGO_STYLES
+    style = int(plan.get("variant") or 0) % 1000 + int(plan.get("variant") or 0) // 1000
+    data["style"] = style
+    data["topic"] = config.TOPIC
+    data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
+    transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=900,
                             shuffle=int(plan.get("variant") or 0) // 1000)
     import json as _json
@@ -443,7 +664,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     variant = int(plan.get("variant") or int(hashlib.sha1(key.encode()).hexdigest()[:6], 16))
     data["seed"] = variant * 7919 + 13
     data["palette"] = variant % 5
-    data["backdrop"] = imagery.backdrop(variant)
+    data["pics"] = pictures(data, clips, variant, plan, workdir)
+    data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
     if data.get("thumbnail"):
         data["thumbnail"] = dict(data["thumbnail"], layout=variant % THUMB_LAYOUTS)
     audio = add_effects(audio, data, workdir)

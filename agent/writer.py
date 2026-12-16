@@ -11,18 +11,23 @@ import requests
 from . import config
 
 PROMPT = """You write scripts for a YouTube Shorts channel in {language} about {about}.
-Style: a gripping story of about 3 minutes that explains one idea in depth. Start with a hook in
-the first sentence (a surprising fact, a "what if", or a question). Then build it up step by step:
-what it is, how we know, how big / far / old it is with comparisons people can picture, how it
-works, a surprising twist or two, and what it means for us. Keep every sentence short and keep the
-curiosity going until the end, so viewers watch to the last second. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact.
+Style: a gripping story of about 2 minutes 50 seconds that explains one idea in depth, the way the
+best science channels do it. The first sentence is the hook: put the viewer inside the story or
+state the most surprising fact at once (no greeting, no "in this video"). In the next sentence or
+two, raise the question the video will answer, and answer it only near the end. Build it up step by
+step: what it is, how we know, how it works, a twist that changes what the viewer thought, and what
+it means for them. Something new (a fact, a picture, a turn) must come every 8-10 seconds, and every
+sentence must lead to the next one with "but" or "so", not "and then". Make people feel it is about
+them: compare sizes, times and dangers with things from everyday life (a playing field, a bus ride,
+a cup of tea, the length of one sleep), say what they would see, hear or feel if they stood there.
+Keep every sentence short. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact.
 End with one short line that invites a comment (a question to the viewer).
 
 Pick ONE new topic yourself. It must be clearly different from every topic in this list of
 topics already made:
 {done}
 
-Length: {min_words}-{max_words} {language} words (about 2.5-3 minutes when read aloud; never longer).
+Length: {min_words}-{max_words} {language} words (about 2 minutes 50 seconds when read aloud; never longer).
 
 Return ONLY JSON with exactly these keys:
 {{
@@ -197,6 +202,7 @@ def default_body() -> str:
     return "galaxy" if config.TOPIC == "space" else "earth"
 
 
+SETTINGS = ("ocean", "ice", "fire", "forest", "desert", "cave", "storm", "sky", "space")
 SCENE_TYPES = ("hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
                "zoom", "list", "footage", "diagram", "steps", "timeline", "outro")
 
@@ -257,12 +263,18 @@ never the same non-footage type twice in a row, and no non-footage type more tha
 diagrams, steps, timelines, orbits, explosions and scale journeys whenever the narration fits them. {digits_rule}
 {topic_rule}
 
+Also choose the sound and look of the whole video from what the story is about:
+- "mood" (picks the background music), one of: mystery, wonder, epic, tense, sad, calm, hopeful.
+  Choose the feeling of most of the story, not only of its hook.
+- "setting" (colours and what floats in the air), one of: ocean, ice, fire, forest, desert, cave,
+  storm, sky, space.
+
 Also design the video's thumbnail (a vertical poster that makes people tap): "text" is 2-5
 punchy {language} words that create curiosity without lying (at most 24 characters, no hashtags),
 "badge" is an optional very short shocking number or fact from the narration (e.g. "{ex_badge}"),
 and "body" is the object to show big.
 
-Return ONLY JSON: {{"thumbnail": {{"text": "...", "badge": "...", "body": "..."}},
+Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "badge": "...", "body": "..."}},
 "scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
 
@@ -372,7 +384,11 @@ def _validate_scenes(data: dict) -> dict:
         "badge": str(thumb.get("badge") or "").strip()[:30],
         "body": thumb.get("body") if thumb.get("body") in bodies() else hook.get("body", default_body()),
     }
-    return {"scenes": clean, "thumbnail": thumb}
+    from .music import MOODS
+
+    mood, place = str(data.get("mood", "")).strip().lower(), str(data.get("setting", "")).strip().lower()
+    return {"scenes": clean, "thumbnail": thumb, "mood": mood if mood in MOODS else "wonder",
+            "setting": place if place in SETTINGS else ("sky" if config.TOPIC == "earth" else "space")}
 
 
 def thumbnail_from(script: dict, scenes: list) -> dict:

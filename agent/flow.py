@@ -1,6 +1,7 @@
 """What the agent does on each run: send scripts on schedule, react to your Telegram messages."""
 from __future__ import annotations
 
+import os
 import shutil
 import time
 import traceback
@@ -544,6 +545,11 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
         import json as _json
 
         script["credits"] = _json.loads(credits.read_text())
+    if config.youtube_enabled():
+        deliver = config.WORK_DIR / "deliver" / f"job{job['id']}.mp4"
+        deliver.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(out, deliver)
+        job["video_run"] = os.environ.get("GITHUB_RUN_ID", "")
     job["video_msg_id"] = sent["message_id"]
     job["video_file_id"] = sent["video"]["file_id"]
     job["status"] = st.WAITING_APPROVAL
@@ -616,7 +622,7 @@ def scenes_for(script: dict) -> list:
     if not script.get("scenes"):
         try:
             board = writer.storyboard(script)
-            script["scenes"], script["thumbnail"] = board["scenes"], board["thumbnail"]
+            script.update({k: board[k] for k in ("scenes", "thumbnail", "mood", "setting") if k in board})
         except writer.WriterError as e:
             print(f"Storyboard failed, using a simple one: {e}", flush=True)
             return writer.simple_storyboard(script)
@@ -643,6 +649,12 @@ def _fit_shorts(voice):
     return voice
 
 
+def _recent_music() -> list:
+    """Titles of the music in this channel's latest videos."""
+    jobs = sorted(st.load()["jobs"].values(), key=lambda j: int(j["id"]))[-6:]
+    return [j["script"]["music"] for j in jobs if j["script"].get("music")]
+
+
 def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: bool = False):
     if cloned:  # already studio-clean: only level it
         audio = workdir / "voice.wav"
@@ -667,20 +679,31 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
     elif config.MUSIC:
         from . import music
 
-        bed = music.make(video.duration(audio), workdir / "music.wav")
+        scenes_for(script)  # the storyboard says what mood the story has
+        bed, length = workdir / "music.wav", video.duration(audio)
+        title = music.track(script.get("mood") or "wonder", variant % 1000 + variant // 1000, length, bed, avoid=_recent_music())
+        if title:
+            script["music"] = title
+        else:
+            script.pop("music", None)
+            bed = music.make(length, bed)
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
-            "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note")}
+            "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note"),
+            "setting": script.get("setting"), "image_queries": script.get("image_queries")}
     out = animate.build(audio, plan, workdir, end_card=end_card, voice=workdir / "voice.wav")
-    if script.get("fixed"):  # a page of stills, kept with the run, to check it before it is uploaded
-        sheet = config.WORK_DIR / "sheet" / f"{config.CHANNEL}.jpg"
+    # a page of stills, kept with the run, to check the video without watching it
+    sheet = config.WORK_DIR / "sheet" / f"{config.CHANNEL}.jpg"
+    try:
         sheet.parent.mkdir(parents=True, exist_ok=True)
-        step = video.duration(out) / 12
-        video.run(["ffmpeg", "-y", "-ss", f"{step / 2:.2f}", "-i", str(out), "-vf",
-                   f"fps=1/{step:.3f},scale=300:-2,tile=6x2", "-frames:v", "1", str(sheet)])
+        step = video.duration(out) / 40
+        video.run(["ffmpeg", "-y", "-i", str(out), "-vf",
+                   f"fps=1/{step:.3f},scale=240:-2,tile=10x4", "-frames:v", "1", str(sheet)])
         if (workdir / "thumbnail.jpg").exists():
             shutil.copy(workdir / "thumbnail.jpg", sheet.with_name(f"{config.CHANNEL}_thumbnail.jpg"))
+    except Exception as e:  # only a check sheet
+        print(f"no check sheet: {e}", flush=True)
     return out
 
 
@@ -773,7 +796,8 @@ def on_button(state: dict, cb: dict) -> None:
         job["look"] = int(job.get("look", 0)) + 1  # a new storyboard and other footage
         if not job["script"].get("fixed"):
             job["script"].pop("scenes", None)
-            job["script"].pop("thumbnail", None)
+            for k in ("thumbnail", "mood", "setting"):
+                job["script"].pop(k, None)
         tg.send_message(f"🎬 ভিডিও #{job_id}: একই ভয়েসে নতুন দৃশ্য আর অন্য ফুটেজ দিয়ে আবার বানাচ্ছি।")
         build_video(job, voice, msg.get("message_id"))
     elif action == "clone" and job["status"] in (st.WAITING_VOICE, st.WAITING_APPROVAL, st.CLONING):
@@ -790,6 +814,10 @@ def _description(script: dict) -> str:
         lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": " + where]
         lines += [f"• {c}" for c in script.get("credits") or []]
         lines.append("")
+    if script.get("music"):
+        from . import music
+
+        lines += [("মিউজিক" if config.LANG == "bn" else "Music") + ": " + music.credit(script["music"]), ""]
     lines.append("#Shorts " + tags)
     return "\n".join(lines)
 
@@ -802,6 +830,21 @@ def _uploaded_by_hand(job: dict) -> None:
         + ("\n\nএখনো আপলোড না করে থাকলে নিচের বাটনে চাপুন, আমি করে দেব।" if offer else ""),
         markup=tg.buttons([("⏫ এজেন্ট আপলোড করুক", f"autoupload:{job['id']}")]) if offer else None,
     )
+
+
+def _finished_video(job: dict, dest):
+    """The video as it was made: from this run, from the run that made it, or (small ones) Telegram."""
+    here = config.WORK_DIR / "deliver" / f"job{job['id']}.mp4"
+    if here.exists():
+        return here
+    if job.get("video_run"):
+        from . import github
+
+        try:
+            return github.artifact_file(job["video_run"], f"video-{config.CHANNEL}", f"job{job['id']}.mp4", dest)
+        except Exception as e:
+            print(f"could not get the video from run {job['video_run']}: {e}", flush=True)
+    return tg.download_file(job["video_file_id"], dest)
 
 
 def publish(job: dict) -> None:
@@ -817,7 +860,7 @@ def publish(job: dict) -> None:
     workdir.mkdir(parents=True, exist_ok=True)
     tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
     try:
-        path = tg.download_file(job["video_file_id"], workdir / "upload.mp4")
+        path = _finished_video(job, workdir / "upload.mp4")
         video_id = youtube.upload(path, script["title"], _description(script), script["tags"])
     except Exception as e:
         traceback.print_exc()

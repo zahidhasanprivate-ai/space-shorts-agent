@@ -48,6 +48,8 @@ GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubbl
                        r"volcano|lava|ocean|sea\b|wave|glacier|ice|iceberg|hurricane|tornado|lightning|desert|"
                        r"dune|cave|forest|river|waterfall|reef|coral|whale|wildlife|aerial|drone|canyon|geyser", re.I)
 TIMEOUT = (10, 30)
+# the middle of the picture (a little wider than the tall screen, for camera moves), as sharp as it gets
+TALL = ("crop='min(iw,ih*0.66)':ih,scale=-2:'min(1920,ih*2.5)':flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30")
 MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
@@ -431,8 +433,8 @@ def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | 
     start = max(0.0, min(total * 0.3, total - need - 0.5))
     try:
         run(["ffmpeg", "-y", *_seek(url, start), "-t", f"{need:.2f}", "-an",
-             "-vf", "scale=1280:-2:flags=bicubic,fps=30", "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "20", str(dest)], timeout=180)
+             "-vf", TALL, "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "17", str(dest)], timeout=180)
     except (RuntimeError, subprocess.TimeoutExpired) as e:
         print(f"  could not cut footage from {url}: {str(e)[:200]}", flush=True)
         return None
@@ -479,8 +481,8 @@ def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
         start = max(0.0, min(total * 0.3, total - need - 0.5))
         try:
             run(["ffmpeg", "-y", *_seek(url, start), "-t", f"{need:.2f}", "-an",
-                 "-vf", "scale=1280:-2:flags=bicubic,fps=30", "-c:v", "libx264", "-preset", "veryfast",
-                 "-crf", "20", str(dest)], timeout=180)
+                 "-vf", TALL, "-c:v", "libx264", "-preset", "veryfast",
+                 "-crf", "17", str(dest)], timeout=180)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
             print(f"  could not cut footage from {url}: {str(e)[:200]}", flush=True)
             continue
