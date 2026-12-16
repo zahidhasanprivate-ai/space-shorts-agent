@@ -264,7 +264,8 @@
       "voice_file_id": "CQACAgUAAxkDAAM6ayIXanTXB1o0PHPigdxhfXGx43QAAv8jAAI1hRBV36mZd6cNZFg9BA",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAM9ayIdLpSCx835L3DoeRPoIowvQ18AAhIkAAI1hRBVDMUdqS3w6qs9BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797411718
     },
     "2": {
       "id": "2",
@@ -676,7 +677,8 @@
       "voice_file_id": "CQACAgUAAxkDAANKayJFqcuIHie4YkEFer8NsGJ2Hn8AAp0kAAI1hRBVn20nm_wHYfo9BA",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANNayJJjOjOoqsskaE0OFYK5csc79EAAsokAAI1hRBVulVSrzRGMMs9BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797411722
     }
   },
   "reading": {
