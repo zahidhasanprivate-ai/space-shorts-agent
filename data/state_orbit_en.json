@@ -1,18 +1,22 @@
 {
   "telegram_offset": 265182620,
-  "next_job_id": 2,
+  "next_job_id": 3,
   "topics_done": [
-    "Rogue planets wandering deep space"
+    "Rogue planets wandering deep space",
+    "Magnetars: The Universe's Deadliest Magnets"
   ],
   "slots_done": {
     "2026-12-15": [
+      "11:00"
+    ],
+    "2026-12-16": [
       "11:00"
     ]
   },
   "jobs": {
     "1": {
       "id": "1",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-15T06:35:33+00:00",
       "script": {
         "topic": "Rogue planets wandering deep space",
@@ -40,27 +44,266 @@
           "space telescope"
         ],
         "credits": [
-          "ALMA (NRAO/ESO/NAOJ)/Luis Calçada (ESO) (CC BY 4.0), Gravitational lensing of distant star-forming galaxies (schematic) -vi",
-          "Greg Brown (CC BY 3.0), Time-lapse of lighthouse and Milky Way.webm",
-          "APOD Videos (CC BY 3.0), Pluto Flyover from New Horizons.webm",
-          "Christoph Strässler (CC BY-SA 2.0), Flowing Lava at Kilauea, Hawaii.webm",
-          "Nakamura K, Watanabe H, Miyazaki J, Takai K, Kawagucci S, Noguchi T, Nemoto S, W (CC BY 2.5), Discovery-of-New-Hydrothermal-Activity-and-Chemosynthetic-Fauna-on-the"
-        ]
+          "NASA, ESA (CC BY 4.0), Hubble view of the galaxy cluster Abell 3827.webm",
+          "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA (CC BY 4.0), Rubin Looks Deep Into a Famous Cosmic Field (selected excerpts) (noirl",
+          "ESA/Webb, NASA, CSA, K. Luhman, C. Alves De Oliveira, M. Zamani (ESA/Webb) (CC BY 4.0), Collage of cutouts of star-forming region IC 348 (Webb NIRCam image) ("
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "What if a giant planet was sneaking through the dark right now without a sun? This is not sci-fi.",
+            "text": "Wandering Through the Dark",
+            "body": "exoplanet"
+          },
+          {
+            "type": "orbit",
+            "say": "It is a rogue planet. A world completely cut off from any star, wandering alone through the endless void.",
+            "heading": "Lost in the Deep Void",
+            "center": "exoplanet",
+            "orbiter": "moon",
+            "label": "Orphan world"
+          },
+          {
+            "type": "footage",
+            "say": "We used to think planets only lived around stars. But gravitational lensing proved us wrong.",
+            "query": "Kepler space telescope",
+            "heading": "Finding the Invisible Worlds",
+            "label": "Exoplanet hunters",
+            "body": "exoplanet"
+          },
+          {
+            "type": "steps",
+            "say": "When a dark planet passes in front of a distant star, its gravity bends the star's light like a magnifying glass.",
+            "heading": "Gravitational Microlensing",
+            "steps": [
+              {
+                "text": "Planet crosses distant star",
+                "body": "exoplanet"
+              },
+              {
+                "text": "Gravity warps starlight",
+                "body": "blue_star"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "For a brief moment, the background star flares brighter. That tiny spike in light reveals the invisible giant.",
+            "query": "gravitational lensing hubble",
+            "heading": "Magnified by Gravity",
+            "label": "Light spike",
+            "body": "exoplanet"
+          },
+          {
+            "type": "number",
+            "say": "Scientists estimate there are billions of these orphan worlds in our Milky Way galaxy alone.",
+            "heading": "Milky Way Rogue Worlds",
+            "value": 100.0,
+            "unit": "billion planets",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "In fact, rogue planets might outnumber the stars.",
+            "query": "Milky Way galaxy",
+            "heading": "More Planets Than Stars",
+            "label": "Trillions of wanderers",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine a cosmic ocean of pitch-black worlds drifting between the constellations.",
+            "query": "Orion Nebula stars",
+            "heading": "Between the Stars",
+            "label": "Interstellar ocean",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "How does a world lose its sun? It starts in absolute chaos. Young solar systems are cosmic demolition derbies.",
+            "query": "protoplanetary disk ALMA",
+            "heading": "Chaotic Stellar Nurseries",
+            "label": "Birth of planets",
+            "body": "sun"
+          },
+          {
+            "type": "steps",
+            "say": "Newly formed planets pull on each other with tremendous gravitational force. Sometimes, a massive gas giant slingshots a smaller neighbor entirely out of the system.",
+            "heading": "Planetary Ejection",
+            "steps": [
+              {
+                "text": "Gas giant pulls neighbor",
+                "body": "jupiter"
+              },
+              {
+                "text": "Smaller planet slingshotted away",
+                "body": "neptune"
+              }
+            ]
+          },
+          {
+            "type": "travel",
+            "say": "The kicked-out world is catapulted into deep space at thousands of miles per hour, never to return.",
+            "heading": "Exiled from Home",
+            "vehicle": "rocket",
+            "speed": "thousands of mph"
+          },
+          {
+            "type": "footage",
+            "say": "You might assume these sunless worlds are completely frozen and dead. But here is the mind-blowing twist.",
+            "query": "Pluto surface New Horizons",
+            "heading": "Beyond the Light",
+            "label": "Frozen exterior",
+            "body": "pluto"
+          },
+          {
+            "type": "diagram",
+            "say": "Some rogue planets might actually hide liquid oceans. A thick blanket of hydrogen gas or ice can trap internal heat.",
+            "heading": "Trapping the Warmth",
+            "body": "exoplanet",
+            "labels": [
+              "Atmospheric blanket",
+              "Subsurface ocean",
+              "Insulating ice layer"
+            ]
+          },
+          {
+            "type": "number",
+            "say": "Radioactive elements inside the core decay, keeping the core boiling hot. That internal warmth can keep subsurface oceans liquid for billions of years.",
+            "heading": "Internal Heat Lifespan",
+            "value": 5.0,
+            "unit": "billion years",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "Some rogue worlds even keep their moons.",
+            "query": "Jupiter and Europa",
+            "heading": "Surviving Companions",
+            "label": "Bound by gravity",
+            "body": "jupiter"
+          },
+          {
+            "type": "orbit",
+            "say": "The moon's gravity squeezes the planet, creating heat through tidal friction.",
+            "heading": "Tidal Heating in Deep Space",
+            "center": "exoplanet",
+            "orbiter": "moon",
+            "label": "Tidal forces"
+          },
+          {
+            "type": "footage",
+            "say": "Life could potentially survive in these dark oceans without ever seeing a single ray of sunlight.",
+            "query": "hydrothermal vent ocean floor",
+            "heading": "Life Without Sunlight",
+            "label": "Deep geothermal energy",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Entire alien ecosystems thriving in total darkness under miles of solid ice.",
+            "query": "Enceladus geysers Cassini",
+            "heading": "Thriving in Darkness",
+            "label": "Hidden ocean worlds",
+            "body": "moon"
+          },
+          {
+            "type": "diagram",
+            "say": "Right now, one of these dark wanderers could be quietly sliding past the edge of our solar system.",
+            "heading": "Lurking at the Edge",
+            "body": "neptune",
+            "labels": [
+              "Kuiper Belt",
+              "Oort Cloud boundary",
+              "Incoming nomad"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "We are only beginning to find them,",
+            "query": "Vera Rubin Observatory",
+            "heading": "Mapping the Dark Sky",
+            "label": "Wide sky surveys",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "hidden in the shadows between the stars.",
+            "query": "James Webb deep field",
+            "heading": "Shadows Between Stars",
+            "label": "Cosmic wanderers",
+            "body": "universe"
+          },
+          {
+            "type": "outro",
+            "say": "Would you jump on a spaceship to explore a dark ocean on a sunless world?",
+            "text": "Would You Explore Sunless Oceans?",
+            "sub": "Tell us in the comments",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "Sunless Dark Worlds",
+          "badge": "Billions exist!",
+          "body": "exoplanet"
+        }
       },
       "script_msg_id": 2,
-      "video_msg_id": 14,
-      "video_file_id": "BAACAgUAAxkDAAMOayD9chegStTDbc7r2ptkHzFgoNEAAiosAAKu1QlVGr1sOyp_2x09BA",
+      "video_msg_id": 60,
+      "video_file_id": "BAACAgUAAxkDAAM8ayIdLAsSOcvSdVdZ0QABNF-R1LZVAAIRJAACNYUQVXiCLD2xsmMxPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-16T03:44:16+00:00"
+        "requested": "2026-12-16T03:44:16+00:00",
+        "file_id": "CQACAgUAAxkDAAM6ayIXanTXB1o0PHPigdxhfXGx43QAAv8jAAI1hRBV36mZd6cNZFg9BA"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAMMayD6AhSwIi9Ivin_IbL_pShMzssAAiMsAAKu1QlVTj_DdvJn4HA9BA",
-      "auto_upload": false,
-      "thumb_file_id": "BQACAgUAAxkDAAMPayD9c46GyJ_Z5ivCVaGHi_5v3a4AAissAAKu1QlV0sNf5PgMvWs9BA"
+      "voice_file_id": "CQACAgUAAxkDAAM6ayIXanTXB1o0PHPigdxhfXGx43QAAv8jAAI1hRBV36mZd6cNZFg9BA",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAM9ayIdLpSCx835L3DoeRPoIowvQ18AAhIkAAI1hRBVDMUdqS3w6qs9BA"
+    },
+    "2": {
+      "id": "2",
+      "status": "cloning",
+      "created": "2026-12-16T05:12:19+00:00",
+      "script": {
+        "topic": "Magnetars: The Universe's Deadliest Magnets",
+        "title": "The Deadliest Star in Space Can Dissolve Your Atoms",
+        "script": "What if a single star thousands of miles away could wipe every credit card on Earth in a microsecond? That is not sci-fi. It is the terrifying reality of a magnetar.\n\nA magnetar is a special kind of neutron star. It is the crushed core left behind after a massive star explodes in a supernova. Imagine packing a star twice as heavy as our Sun into a sphere just twelve miles wide. That is about the size of a city. If you brought a tiny sugar cube of it to Earth, it would weigh one billion tons. That is as heavy as Mount Everest!\n\nBut its density is not even the scariest part. Its magnetic field is one quadrillion times stronger than Earth’s. That is a one followed by fifteen zeros. If a magnetar came halfway to the Moon, its powerful magnetic grip would wipe every credit card on Earth. From one thousand miles away, it would dissolve your body down to individual atoms.\n\nHow do we know these monsters exist? In nineteen seventy-nine, space probes detected a massive burst of gamma rays washing over the solar system. It blinded space telescopes and confused astronomers. Scientists traced the blast back to a tiny point in space. They realized a magnetar had just suffered a violent starquake.\n\nJust like Earth has earthquakes, a magnetar’s solid outer crust can snap under extreme magnetic pressure. When it snaps, it releases more energy in a fraction of a second than our Sun produces in one hundred thousand years. In two thousand four, another giant flare hit Earth from fifty thousand light-years away. It was so intense that it physically compressed Earth's upper atmosphere in the middle of the night!\n\nHere is the most surprising twist. Magnetars do not live very long. Their magnetic fields are so intense that they act like cosmic brakes, rapidly slowing down the star's rotation. Within just ten thousand years, the magnetic engine completely burns out. The magnetar dies, turning into an ordinary, quiet neutron star.\n\nSo what does this mean for us? These extreme remnants show us the absolute limits of physics in our universe. They prove that nature can create magnetic forces far beyond anything we could ever build in a lab.\n\nIf you could safely visit any extreme object in space, which one would you choose?",
+        "description": "Discover magnetars, the most powerful magnets in the cosmos. Learn how these crushed star cores unleash game-changing starquakes and alter Earth's atmosphere from thousands of light-years away. Explore the absolute limits of physics in our universe.",
+        "tags": [
+          "magnetar",
+          "neutron star",
+          "space",
+          "astronomy",
+          "supernova",
+          "physics",
+          "universe",
+          "starquake",
+          "gamma rays",
+          "cosmos"
+        ],
+        "image_queries": [
+          "supernova",
+          "Mount Everest",
+          "Moon",
+          "space telescope",
+          "aurora",
+          "neutron star"
+        ]
+      },
+      "script_msg_id": 63,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-16T05:12:21+00:00"
+      }
     }
   },
   "reading": {
