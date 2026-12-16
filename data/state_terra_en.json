@@ -46,261 +46,314 @@
         ],
         "credits": [
           "Vassia Atanassova - Spiritia (CC BY-SA 4.0), Kozarnika cave (video).webm",
-          "Kalamyaaron (CC BY 4.0), Mise Cave. A cultural site site found near Si",
           "W.carter (CC BY 4.0), Drilling rig at a construction site in Tuntor",
-          "Pseudopanax  at  English Wikipedia (CC BY 4.0), Rikoriko Cave entrance 1",
-          "Oregon Caves  from Cave Junction, USA (CC BY 2.0), Cave Entrance (9938955404)",
-          "Aomorikuma (CC BY-SA 4.0), A fumarole and sulfur movie.webm",
-          "Michael  from Calgary, AB, Canada (CC BY 2.0), Buzzy Beez (7910326264)",
-          "Jernej Furman  from Slovenia (CC BY 2.0), Mist in forest with sunbeam rays, Woods lands",
-          "s1ingshot  from Berlin, Germany (CC BY 2.0), Underground pool (21031951252)",
-          "null (CC BY 4.0), Campagne BIOZAIRE 2 - Tapis bactérien et biva",
-          "Ns takes photos (CC BY 4.0), Microscopic Life",
-          "pedrik (CC BY 2.0), Microbial biofilms in hot spring (50432066907",
-          "О2016льга (CC BY 4.0), Gluconacetobacter cellulose biofilm cultivate",
-          "Judy Gallagher (CC BY 2.0), Crab Spider - Mecaphesa species and Fly",
-          "Langcliffe (CC BY 3.0), Ingleborough Cave entrance",
-          "Kurominos (CC BY-SA 4.0), Wasserskorpion bei der Eiablage.webm",
-          "Natalka Ukraine  ( baby-bear.org ) (CC BY 4.0), Macroglossum stellatarum on Monarda didyma in",
-          "Ladislav Luppa (CC BY 4.0), Spa Sliač - Mineral spring - Lenkey -a",
-          "Dmytro Petishkin (CC BY 4.0), Cave entrance in Sviatohirsk Lavra",
-          "Carnaval.com Studios (CC BY 2.0), Gellert Thermal Spa Baths - 52883969476",
-          "Oregon Caves  from Cave Junction, USA (CC BY 2.0), Cave Entrance and Waterfall (9938936566)",
-          "aiva. (CC BY 2.0), Sava Bohinjka River (42613772802)",
-          "Alessio Giuntini (CC BY 3.0), The Cave (262271503)",
-          "W.carter (CC BY 4.0), Drilling rig and a digger at a construction s",
-          "Antti Leppänen (CC BY 4.0), Stone Spider drilling rig Koskela",
+          "Tim Adams (CC BY 3.0), Rock of Ages in Big Room at Carlsbad Caverns",
+          "scott1346 (CC BY 2.0), Luray cavern",
+          "Scarabinol (CC BY-SA 4.0), Grazing roe deer.webm",
           "Planet maps: Solar System Scope, CC BY 4.0"
         ],
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Lost Frontier",
         "scenes": [
           {
             "type": "footage",
             "say": "What if you opened a cave sealed for five million years",
             "query": "cave entrance",
-            "mark": "question",
+            "other": "dark cavern",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "and found a hidden world living completely without sunlight?",
-            "query": "dark cave water",
+            "query": "cave interior",
+            "other": "glowing cavern",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "In nineteen eighty-six, workers in Romania drilled into the ground",
+            "query": "drilling rig",
+            "other": "ground drilling",
             "body": "earth"
           },
           {
             "type": "shot",
             "shot": "globe",
-            "say": "In nineteen eighty-six, workers in Romania drilled into the ground near the Black Sea",
+            "say": "near the Black Sea and accidentally stumbled upon Movile Cave.",
             "lat": 43.82,
             "lon": 28.56,
             "label": "Movile Cave"
           },
           {
             "type": "footage",
-            "say": "and accidentally stumbled upon Movile Cave.",
-            "query": "drill rig",
+            "say": "This place was totally cut off from the surface",
+            "query": "limestone wall",
+            "other": "cavern rock",
             "body": "earth"
           },
           {
-            "type": "shot",
-            "shot": "layers",
-            "say": "This place was totally cut off from the surface long before early humans even walked the Earth.",
-            "labels": [
-              "surface",
-              "bedrock",
-              "sealed chamber"
-            ]
+            "type": "footage",
+            "say": "long before early humans even walked the Earth.",
+            "query": "cave painting",
+            "other": "ancient cave",
+            "body": "earth"
           },
           {
             "type": "footage",
-            "say": "For five point five million years, not a single ray of sunlight entered this underground realm.",
-            "query": "deep cave void",
+            "say": "For five point five million years,",
+            "query": "underground cavern",
+            "other": "dark subterranean",
             "value": "5.5M years",
-            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "not a single ray of sunlight entered this underground realm.",
+            "query": "pitch black cave",
+            "other": "cave passage",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "The air inside is thick with toxic hydrogen sulfide and methane gas,",
             "query": "sulfur gas vent",
+            "other": "geothermal steam",
             "mark": "warning",
             "body": "earth"
           },
           {
-            "type": "footage",
+            "type": "bars",
             "say": "with less than half the oxygen you are breathing right now.",
-            "query": "oxygen detector",
-            "mark": "down",
+            "items": [
+              {
+                "label": "Movile Cave",
+                "value": 10.0,
+                "display": "10% O2"
+              },
+              {
+                "label": "Surface Air",
+                "value": 21.0,
+                "display": "21% O2"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It sounds like a dead zone,",
+            "query": "barren rock",
+            "other": "empty cave",
+            "mark": "cross",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "It sounds like a dead zone, but it is actually bursting with life.",
-            "query": "cave insects swarm",
+            "say": "but it is actually bursting with life.",
+            "query": "cave organisms",
+            "other": "water pool life",
             "mark": "check",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Almost all life on Earth relies on the sun.",
-            "query": "sunbeam forest",
+            "query": "sunlight forest",
+            "other": "sunny forest",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Plants use sunlight to create energy, and animals eat those plants.",
-            "query": "green plants canopy",
+            "query": "deer grazing",
+            "other": "forest animals",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "But inside Movile Cave, life flips that rule upside down.",
-            "query": "underground pool",
-            "mark": "cross",
+            "query": "underground lake",
+            "other": "cave water",
+            "mark": "arrow",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Floating on top of warm, sulfur-rich water is a thick layer of bacteria.",
             "query": "bacterial mat",
+            "other": "microbial film",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "These microscopic organisms feed directly on toxic gases,",
-            "query": "microscopic bacteria",
+            "query": "bacteria microscope",
+            "other": "microscopic cells",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "turning lethal chemicals into food through a process called chemosynthesis.",
-            "query": "hydrothermal microbes",
+            "query": "hydrothermal slime",
+            "other": "sulfur pool slime",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "That floating slime fuels a whole hidden ecosystem.",
-            "query": "cave biofilm",
+            "query": "subterranean pool",
+            "other": "cave lake",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Researchers have found forty-eight species living in the dark.",
-            "query": "cave biologist",
+            "query": "cave scientist",
+            "other": "biology researcher",
             "value": "48 species",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Thirty-three of them are totally unique and exist nowhere else on Earth.",
-            "query": "troglobite species",
-            "value": "33 species",
-            "mark": "target",
+            "query": "cave invertebrate",
+            "other": "blind species",
+            "value": "33 unique",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "Because they evolved in total darkness, these creatures look like something from a science fiction movie.",
-            "query": "pale blind insect",
+            "say": "Because they evolved in total darkness,",
+            "query": "dark cave",
+            "other": "pitch black cavern",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "these creatures look like something from a science fiction movie.",
+            "query": "weird insect",
+            "other": "bizarre bug",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "You will find blind water scorpions, translucent spiders,",
-            "query": "water scorpion",
+            "query": "cave spider",
+            "label": "Cave Spider",
+            "other": "pale spider",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "pale centipedes, and ghostly white isopods.",
-            "query": "white isopod",
+            "query": "cave isopod",
+            "label": "Cave Isopod",
+            "other": "white woodlouse",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "None of them have eyes or natural colors.",
-            "query": "blind spider",
+            "query": "eyeless creature",
+            "other": "blind creature",
             "mark": "cross",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "Instead, they grew extra-long antennae and sensitive body hairs to feel every small movement around them.",
-            "query": "insect antennae macro",
+            "say": "Instead, they grew extra-long antennae",
+            "query": "insect antennae",
+            "other": "long antennae",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "Here is the wild twist. The air inside is so toxic that it would make a human dizzy in minutes.",
-            "query": "toxic fumes cave",
+            "say": "and sensitive body hairs to feel every small movement around them.",
+            "query": "macro sensory hair",
+            "other": "bug hairs macro",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the wild twist.",
+            "query": "narrow cave passage",
+            "other": "dark tunnel",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The air inside is so toxic that it would make a human dizzy in minutes.",
+            "query": "toxic gas clouds",
+            "other": "sulfur fumes",
             "mark": "warning",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "Scientists must crawl through narrow tunnels, wear full breathing gear,",
-            "query": "spelunker tight crawl",
+            "say": "Scientists must crawl through narrow tunnels,",
+            "query": "caver crawling",
+            "other": "cave explorer",
             "body": "earth"
           },
           {
-            "type": "shot",
-            "shot": "underwater",
-            "say": "and dive into pitch-black waters just to study it.",
-            "look": "deep"
+            "type": "footage",
+            "say": "wear full breathing gear, and dive into pitch-black waters just to study it.",
+            "query": "cave diver",
+            "other": "scuba cave diver",
+            "mark": "target",
+            "body": "earth"
           },
           {
             "type": "footage",
             "say": "Yet, for these tiny creatures, this toxic nightmare is absolute paradise.",
-            "query": "cave water life",
+            "query": "aquatic cave life",
+            "other": "cave pool creatures",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Movile Cave changes how we define life.",
-            "query": "giant cave hall",
+            "query": "glowing cave chamber",
+            "other": "cavern lake",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "It proves that living things do not need sunshine, green plants, or clean air to survive.",
-            "query": "subterranean lake",
-            "mark": "check",
+            "query": "dark underground pool",
+            "other": "subterranean stream",
             "body": "earth"
           },
           {
             "type": "shot",
-            "shot": "layers",
+            "shot": "underwater",
             "say": "If life can thrive in pitch-black poison right under our feet,",
-            "labels": [
-              "crust",
-              "subterranean abyss"
-            ]
+            "look": "deep"
           },
           {
             "type": "footage",
             "say": "whole ecosystems might be hiding in the deepest, undiscovered corners of Earth.",
-            "query": "deep abyssal cave",
+            "query": "subterranean abyss",
+            "other": "deep cavern",
             "body": "earth"
           },
           {
             "type": "footage",
             "say": "Would you ever dare to explore a subterranean world like Movile Cave?",
-            "query": "caver descending abyss",
+            "query": "caver deep cave",
+            "other": "spelunker cavern",
             "mark": "question",
             "body": "earth"
           }
         ],
         "thumbnail": {
-          "text": "Sealed for 5M Years",
-          "badge": "5.5M years!",
+          "text": "Sealed 5 Million Years",
+          "badge": "5.5M Years!",
           "body": "earth"
-        },
-        "mood": "mystery",
-        "setting": "cave",
-        "music": "Mirage"
+        }
       },
       "script_msg_id": 4,
-      "video_msg_id": 45,
-      "video_file_id": "BAACAgUAAxkDAAMtayKIxgfY3Q9QH8ZexyTr4ZXmaUkAAlslAALcMxlVJXccCMF--Mg9BA",
+      "video_msg_id": 49,
+      "video_file_id": "BAACAgUAAxkDAAMxayKSZHHgspLm5XTsLzLjNugejTAAAoclAALcMxlV8aywIoQOmKc9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -312,8 +365,8 @@
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAMMayIUYyXsT26s4JmR1cU3yP9670cAAuEgAALcMxFVfXyH4X9WtzE9BA",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMuayKIyDVSs6Slq3ucqysiFnbbEYMAAlwlAALcMxlVQZMNefj351g9BA",
-      "video_run": "49793410394"
+      "thumb_file_id": "BQACAgUAAxkDAAMyayKSaVqR8dLvz4FpxC23tgjMAzYAAoglAALcMxlVvo0Ch8HxP0U9BA",
+      "video_run": "49801913932"
     },
     "2": {
       "id": "2",
