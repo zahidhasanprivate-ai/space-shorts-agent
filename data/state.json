@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818139,
+  "telegram_offset": 284818142,
   "next_job_id": 23,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -4151,7 +4151,7 @@
     },
     "22": {
       "id": "22",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T15:40:09+00:00",
       "script": {
         "topic": "Origin of Gold from Kilonova Explosions",
@@ -4472,7 +4472,7 @@
       "script_msg_id": 556,
       "video_msg_id": 564,
       "video_file_id": "BAACAgUAAxkDAAICNGsi0ODuRGJskT1KIiKC-D0I2y9IAAKdMwACtNgYVWjyIRDAMrADPQQ",
-      "youtube_id": null,
+      "youtube_id": "KryXIV9kkt4",
       "parts": [],
       "part_voices": {},
       "clone": {
