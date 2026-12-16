@@ -314,7 +314,7 @@
     },
     "2": {
       "id": "2",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T07:02:45+00:00",
       "script": {
         "topic": "The Ocean Brinicle",
@@ -340,18 +340,234 @@
           "underwater stalactite",
           "frozen starfish",
           "Antarctic seabed"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "What if ice could reach down through the ocean and freeze creatures solid on the sea floor?",
+            "text": "Can Ice Kill On The Seabed?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Under the thick ice sheets of Antarctica, this actually happens.",
+            "query": "Antarctic ice shelf",
+            "heading": "Beneath Antarctica",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists call it a brinicle, but divers know it by a creepier name: the finger of death.",
+            "query": "brinicle descending",
+            "heading": "The Finger of Death",
+            "label": "Antarctic brinicle",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It begins on the ocean surface during the brutal polar winter.",
+            "query": "polar winter storm",
+            "heading": "Brutal Polar Winter",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Air temperatures drop below minus forty degrees.",
+            "heading": "Freezing Polar Air",
+            "value": -40.0,
+            "unit": "degrees",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "As the upper ocean freezes into pack ice, something strange happens to the chemistry of the water.",
+            "query": "pack ice floating",
+            "heading": "Freezing Pack Ice",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "Salt cannot fit into the clean crystal structure of ice. So, the freezing process expels nearly all the salt, leaving behind pockets of hyper-salty liquid called brine.",
+            "heading": "How Brine Forms",
+            "steps": [
+              {
+                "text": "Pure ice crystals form",
+                "body": "earth"
+              },
+              {
+                "text": "Concentrated salt is expelled",
+                "body": "earth"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This brine is a strange substance.",
+            "query": "sea ice core",
+            "heading": "Hyper-Salty Liquid",
+            "body": "earth"
+          },
+          {
+            "type": "list",
+            "say": "Because of all that trapped salt, it stays liquid well below the normal freezing point of water. It is also intensely heavy and dense.",
+            "heading": "Properties of Brine",
+            "items": [
+              "Liquid below freezing point",
+              "Extremely heavy and dense"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Trapped in tiny cracks within the sea ice, it eventually breaks through and begins to sink downward into the open sea.",
+            "query": "sea ice cracks",
+            "heading": "Escaping the Sea Ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is where the magic happens. As this sub-zero brine plunges into the surrounding ocean, it is far colder than the water around it.",
+            "query": "sinking brine stream",
+            "heading": "Sub-Zero Plunge",
+            "body": "earth"
+          },
+          {
+            "type": "steps",
+            "say": "The regular seawater instantly freezes upon contact with the brine stream. A hollow tube of white, fragile ice forms around the descending liquid.",
+            "heading": "The Stalactite Forms",
+            "steps": [
+              {
+                "text": "Contact freezes surrounding seawater",
+                "body": "earth"
+              },
+              {
+                "text": "Hollow ice tube grows downward",
+                "body": "earth"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It grows downward like a frozen stalactite, stretching several meters toward the ocean floor in just a few hours.",
+            "query": "brinicle time lapse",
+            "heading": "Reaching the Depths",
+            "label": "Rapid descent",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "When the icy finger finally hits the bottom, it does not stop.",
+            "query": "Antarctic sea bed",
+            "heading": "Touching the Floor",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The lethal, freezing brine spills outward across the seabed.",
+            "query": "ice creeping floor",
+            "heading": "Creeping Across the Bottom",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It creates a growing web of frost that spreads in every direction.",
+            "query": "underwater frost web",
+            "heading": "Web of Frost",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Antarctic sea floors are packed with life, like sea stars and spiky sea urchins.",
+            "query": "Antarctic sea stars",
+            "heading": "Vibrant Sea Floor",
+            "label": "Sea stars and urchins",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "These slow-moving creatures cannot outrun the advancing chill.",
+            "query": "sea urchin colony",
+            "heading": "No Escape",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Within minutes, the frost climbs over their bodies, encasing them in crystal coffins.",
+            "query": "frozen starfish",
+            "heading": "Trapped in Ice",
+            "label": "Crystal coffins",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "They are flash-frozen alive.",
+            "query": "flash frozen urchin",
+            "heading": "Frozen Alive",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Cameras only captured this rare phenomenon on film for the first time in twenty-eleven.",
+            "heading": "Filming the Brinicle",
+            "items": [
+              {
+                "when": "2011",
+                "text": "First recorded on film"
+              }
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "diagram",
+            "say": "It proves that our oceans behave in ways that seem entirely alien, powered purely by salt and cold.",
+            "heading": "Alien Ocean Physics",
+            "body": "earth",
+            "labels": [
+              "Polar freezing",
+              "Salt expulsion"
+            ]
+          },
+          {
+            "type": "outro",
+            "say": "Would you ever dive beneath the ice to witness this frozen spectacle?",
+            "text": "Would You Dive Here?",
+            "sub": "Tell us in the comments",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Finger of Death",
+          "badge": "Below -40°!",
+          "body": "earth"
+        },
+        "credits": [
+          "Photo Dharma  from Sadao, Thailand (CC BY 2.0), 099 Descending from Tavatimsa Heaven (9192112",
+          "Tim Sheerman-Chase (CC BY 2.0), Divers Descending into the Canyon, Dahab",
+          "Blagoj Klincharski (CC BY 3.0), Ross Ice Shelf, Antarctica 2.webm",
+          "Pierre Markuse (CC BY 2.0), Brunt Ice Shelf, Antarctica - 22 January 2023",
+          "ESO/C. Malin (CC BY 4.0), Time-lapse bot at ALMA (uhd pel can emo novc)",
+          "Pierre Markuse  from Hamm, Germany (CC BY 2.0), Brunt Ice Shelf, Antarctica - November 4th, 2",
+          "Pierre Markuse  from Hamm, Germany (CC BY 2.0), Iceberg A74, Brunt Ice Shelf, Antarctica - Fe",
+          "O.V.E.R.V.I.E.W. (CC BY 2.0), Brunt Ice Shelf & Halley Bay, Antarctica (344",
+          "Allie_Caulfield (CC BY 2.0), Estrela-do-mar alaranjada no Aquário da Madei",
+          "Pierre Markuse  from Hamm, Germany (CC BY 2.0), Brunt Ice Shelf, Antarctica, October 9th, 202",
+          "Olivier Dugornay (IFREMER, Pôle Images,  (CC BY 4.0), Etoiles de mer commune (Asterias rubens) mang"
         ]
       },
       "script_msg_id": 21,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 28,
+      "video_file_id": "BAACAgUAAxkDAAMcayJFkvCY5gYwXafU_wMLKHlZSb4AAoEhAALcMxFVlVQm1Hvvcg89BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-16T07:02:47+00:00"
-      }
+        "requested": "2026-12-16T07:02:47+00:00",
+        "file_id": "CQACAgUAAxkDAAMZayJAwlRV-TqXrm_lbKEpnpHT3EEAAmohAALcMxFVWr00SufTd5E9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMZayJAwlRV-TqXrm_lbKEpnpHT3EEAAmohAALcMxFVWr00SufTd5E9BA",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMdayJFlJ7oLevv13n01n3L0JqydQIAAoMhAALcMxFVlmse81rjMRo9BA"
     },
     "3": {
       "id": "3",
