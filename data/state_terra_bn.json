@@ -279,7 +279,7 @@
     },
     "2": {
       "id": "2",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T07:26:27+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
@@ -382,7 +382,7 @@
       "script_msg_id": 11,
       "video_msg_id": 15,
       "video_file_id": "BAACAgUAAxkDAAMPayJF8WP1PUZm8ezbtKElELMplW8AAmooAAIO7xlV_c7de7lJpq09BA",
-      "youtube_id": null,
+      "youtube_id": "UHSw7bNihP0",
       "parts": [],
       "part_voices": {},
       "clone": {
