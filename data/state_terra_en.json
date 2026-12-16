@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235176,
+  "telegram_offset": 749235178,
   "next_job_id": 4,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -17,7 +17,7 @@
   "jobs": {
     "1": {
       "id": "1",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-15T07:10:02+00:00",
       "script": {
         "topic": "The Sealed Ecosystem of Movile Cave",
@@ -260,7 +260,7 @@
       "script_msg_id": 4,
       "video_msg_id": 61,
       "video_file_id": "BAACAgUAAxkDAAM9ayLTKT2JWEigx0YAAUwBSbeuPsobAAJGJgAC3DMZVS80D6WAEOE-PQQ",
-      "youtube_id": null,
+      "youtube_id": "YFbvxAprdzw",
       "parts": [],
       "part_voices": {},
       "clone": {
