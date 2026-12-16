@@ -68,7 +68,7 @@ OFF_EARTH = re.compile(r"\b(mars|martian|moons?|lunar|europan?|enceladus|titan|c
 NOT_A_VIEW = re.compile(r"\b(coins?|stamps?|medals?|braille|signs?|signage|plaque|museum|statue|sculpture|book|page|"
                         r"painting|drawing|engraving|lithograph|sketch|scan|herbarium|specimens?|skull|fossil|portrait|"
                         r"camp|students?|school|workshop|ceremony|conference|hotel|restaurant|church|temple|flag|"
-                        r"director|staff|residencia|lodge|rescue|equip\w*|bait|tour|ajanta|ellora|chait\w*|buddh\w*|"
+                        r"tombs?|do not|deck|entrance to|director|staff|residencia|lodge|rescue|equip\w*|bait|tour|ajanta|ellora|chait\w*|buddh\w*|"
                         r"monastery|rock-cut|carv\w*|consume|cover|screenshot|graph|plan|section|entrance fee|ticket|game)\b", re.I)
 
 
@@ -285,8 +285,8 @@ def _commons_photos(query: str) -> list:
                 continue
             url = info.get("thumburl") or info.get("url", "")
             if licence.lower().startswith("cc by"):
-                artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:80]
-                CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:70]}"
+                artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:40]
+                CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:45]}"
             out.append((url, title))
     out.sort(key=lambda x: -_score(x[1], query))
     kinds = {}  # one of each series ("Black Pit Spring 1", "... 2" look the same)

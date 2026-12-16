@@ -503,10 +503,16 @@ def send_upload_text(job: dict) -> None:
     from html import escape
 
     script = job["script"]
+    text = _description(script)
+    if len(text) > 3400:  # many credits: the description gets messages of its own
+        tg.send_message(f"📋 ভিডিও #{job['id']}: ট্যাপ করলেই কপি হবে\n\n<b>টাইটেল:</b>\n"
+                        f"<code>{escape(script['title'])}</code>", html=True)
+        tg.send_message(f"<code>{escape(text[:3800])}</code>", html=True)
+        return
     tg.send_message(
         f"📋 ভিডিও #{job['id']}: ট্যাপ করলেই কপি হবে\n\n"
         f"<b>টাইটেল:</b>\n<code>{escape(script['title'])}</code>\n\n"
-        f"<b>বর্ণনা:</b>\n<code>{escape(_description(script))}</code>",
+        f"<b>বর্ণনা:</b>\n<code>{escape(text)}</code>",
         html=True,
     )
 
@@ -691,7 +697,7 @@ def _description(script: dict) -> str:
     if config.STYLE == "slideshow":
         lines += ["ছবি: NASA (images.nasa.gov)" if config.LANG == "bn" else "Images: NASA (images.nasa.gov)", ""]
     elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
-        where = "NASA (images.nasa.gov), Wikimedia Commons" + (", Pexels" if config.TOPIC == "earth" else "")
+        where = "NASA (images.nasa.gov), Wikimedia Commons" + (", Pexels" if config.TOPIC == "earth" and config.env("PEXELS_API_KEY") else "")
         lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": " + where]
         lines += [f"• {c}" for c in script.get("credits") or []]
         lines.append("")

@@ -207,7 +207,9 @@ def _find_voice(job: dict) -> str | None:
 
 
 def rebuild(job_id: str) -> None:
-    """Make a job's video again in the current style, from its original voice, for approval."""
+    """Make a job's video again in the current style, from its original voice, for approval.
+    job_id "5 keep": with the same storyboard, only finding the footage again."""
+    job_id, _, how = job_id.partition(" ")
     _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY")
     state = st.load()
     job = state["jobs"][job_id]
@@ -217,8 +219,9 @@ def rebuild(job_id: str) -> None:
                         "ভিডিওটার reply হিসেবে voice আবার পাঠান, নতুন করে বানিয়ে দেব।")
         sys.exit(f"No voice found for job {job_id}")
     old = job.get("video_msg_id")
-    job["script"].pop("scenes", None)
-    job["script"].pop("thumbnail", None)
+    if how != "keep":
+        job["script"].pop("scenes", None)
+        job["script"].pop("thumbnail", None)
     flow.build_video(job, voice_id, reply_to=old)
     if old:
         try:
