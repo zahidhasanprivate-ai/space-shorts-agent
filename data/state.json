@@ -3427,12 +3427,12 @@
     },
     "19": {
       "id": "19",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T06:37:22+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
         "title": "মহাকাশ থেকে বাংলাদেশ 🇧🇩 মহান বিজয় দিবসের শুভেচ্ছা",
-        "description": "১৬ ডিসেম্বর, মহান বিজয় দিবস। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা। অরবিট টেলস পরিবারের পক্ষ থেকে সবাইকে বিজয়ের শুভেচ্ছা।",
+        "description": "১৬ ডিসেম্বর, মহান বিজয় দিবস। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা। অরবিট টেলস পরিবারের পক্ষ থেকে সবাইকে বিজয়ের শুভেচ্ছা।\n\nসুর: ধন ধান্য পুষ্প ভরা (দ্বিজেন্দ্রলাল রায়)",
         "tags": [
           "বিজয় দিবস",
           "১৬ ডিসেম্বর",
@@ -3518,18 +3518,30 @@
           "badge": "১৬ ডিসেম্বর",
           "body": "earth"
         },
-        "script": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ। ৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা। পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা। মহাবিশ্ব যত বড়ই হোক, আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ। অরবিট টেলস পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।"
+        "script": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ। ৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা। পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা। মহাবিশ্ব যত বড়ই হোক, আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ। অরবিট টেলস পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।",
+        "tune": "dhono-dhanne",
+        "end_card": 5.0,
+        "credits": [
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+        ]
       },
       "script_msg_id": 530,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 534,
+      "video_file_id": "BAACAgUAAxkDAAICFmsiN8X-ioW0ijWFmxuYPdJ3QxYjAAJqPQACtNgQVVDOR4UdzSONPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T06:37:24+00:00"
-      }
+        "requested": "2026-12-16T06:37:24+00:00",
+        "file_id": "CQACAgUAAxkDAAICFGsiNtHw7H2aOb7q_qFZXXK8WF5MAAJjPQACtNgQVW8sO5VvAQvcPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICFGsiNtHw7H2aOb7q_qFZXXK8WF5MAAJjPQACtNgQVW8sO5VvAQvcPQQ",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICF2siN8ZIYeHiA5WI95_N8A1V2IurAAJrPQACtNgQVXi4ARfROO3DPQQ"
     }
   }
 }
