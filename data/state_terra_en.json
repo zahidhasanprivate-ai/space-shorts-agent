@@ -45,24 +45,221 @@
           "cave scientist"
         ],
         "credits": [
-          "lienyuan lee (CC BY 3.0), Yangmingshan Sulfur Creek 陽明山磺溪 - panoramio",
-          "Hi-Res Images of   Chemical Elements (CC BY 3.0), Sulfur (16 S)",
+          "Kevin O'Brien (CC BY-SA 4.0), Walking in the Postojna Cave 2025.webm",
+          "Спасимир (Spasimir Pilev) (CC BY-SA 4.0), Video from Euxinograd coast 01.webm",
+          "caveman0043 (CC BY 3.0), Dimnice Jama (SLO).webm",
+          "Thomas Quine (CC BY 2.0), Cave wall (29298303501)",
+          "HEadlot7 (CC BY 4.0), Close-up of Green Foliage of a Potted Plant i",
+          "Michael_Spencer  from Perth, WA, Austral (CC BY 2.0), Lake Cave @ Margaret River (4450568218)",
           "NOAA Photo Library (CC BY 2.0), Bacterial mats, East Diamante (expl0055 50154",
           "Pacific Ring of Fire 2004 Expedition. NO (CC BY 4.0), Tappeto microbico - microbial mats",
-          ",  CSIRO (CC BY 3.0), CSIRO ScienceImage 2301 A panoramic image ins",
-          "Vassia Atanassova - Spiritia (CC BY-SA 4.0), Kozarnika cave (video).webm",
-          "allergyforsun (CC BY 3.0), Planina Cave, Slovenia (Planinska jama).ogv",
-          "Pristurus (CC BY-SA 3.0), Nepa cinerea - 2013-08-29.webm",
-          "Kurominos (CC BY-SA 4.0), Wasserskorpion bei der Eiablage.webm",
+          "Korinna (CC BY 4.0), Bacteria growth under the microscope - Two co",
+          "Korinna (CC BY 4.0), Microscope view of bacteria colonies",
+          "PJakopin (CC BY 4.0), Water pool in Boybuloq 2024",
+          "(c) Emily Roberts, some rights reserved  (CC BY 4.0), Nelson Cave Spider imported from iNaturalist ",
+          "(c) Maria, some rights reserved (CC BY) (CC BY 4.0), Cave spider imported from iNaturalist photo 7",
+          "Clinton &amp; Charles Robertson  from RA (CC BY 2.0), Pseudouroctonus reddelli (Texas Cave Scorpion",
+          "(c) Sam Kieschnick, some rights reserved (CC BY 4.0), Texas Cave Scorpion imported from iNaturalist",
+          "Andy Reago &amp; Chrissy McClarren (CC BY 2.0), Other Wondrous Things Eyed or Blind Beetle (4",
+          "Saulo Andrade (CC BY 3.0), Flute player in a cave (with large reverberation effect).webm",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Puerto Princesa Underground River (9165601186",
+          "RAPALJE Celtic Folk Music (CC BY 3.0), Raggle Taggle Gypsy - Balver Höhle Irish Folk Festival.webm",
           "Planet maps: Solar System Scope, CC BY 4.0"
         ],
         "mood": "mystery",
         "setting": "cave",
-        "music": "Lost Frontier"
+        "music": "Mirage",
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "cave interior",
+            "other": "dark cave",
+            "say": "What if you opened a cave sealed for five million years and found a hidden world living completely without sunlight?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mining workers",
+            "other": "industrial workers",
+            "say": "In nineteen eighty-six, workers in Romania drilled into the ground near the Black Sea and accidentally stumbled upon Movile Cave.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "black sea coast",
+            "other": "romania landscape",
+            "say": "This place was totally cut off from the surface long before early humans even walked the Earth.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "For five point five million years, not a single ray of sunlight entered this underground realm."
+          },
+          {
+            "type": "footage",
+            "query": "toxic gas haze",
+            "other": "underground cave",
+            "say": "The air inside is thick with toxic hydrogen sulfide and methane gas, with less than half the oxygen you are breathing right now.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark cave walls",
+            "other": "stone texture",
+            "say": "It sounds like a dead zone, but it is actually bursting with life.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "Almost all life on Earth relies on the sun."
+          },
+          {
+            "type": "footage",
+            "query": "green plants sunlight",
+            "other": "forest canopy",
+            "say": "Plants use sunlight to create energy, and animals eat those plants.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave water surface",
+            "other": "underground lake",
+            "say": "But inside Movile Cave, life flips that rule upside down.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bacterial mat",
+            "other": "microscopic bacteria",
+            "say": "Floating on top of warm, sulfur-rich water is a thick layer of bacteria.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave bacteria",
+            "other": "underground slime",
+            "say": "These microscopic organisms feed directly on toxic gases, turning lethal chemicals into food through a process called chemosynthesis.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave water pool",
+            "other": "underground stream",
+            "say": "That floating slime fuels a whole hidden ecosystem.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave insects",
+            "other": "underground animals",
+            "say": "Researchers have found forty-eight species living in the dark.",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Total Species",
+                "value": 48.0,
+                "display": "48"
+              },
+              {
+                "label": "Unique Species",
+                "value": 33.0,
+                "display": "33"
+              }
+            ],
+            "say": "Thirty-three of them are totally unique and exist nowhere else on Earth."
+          },
+          {
+            "type": "footage",
+            "query": "cave spider",
+            "other": "blind cave animal",
+            "say": "Because they evolved in total darkness, these creatures look like something from a science fiction movie.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave scorpion",
+            "other": "blind scorpion",
+            "say": "You will find blind water scorpions, translucent spiders, pale centipedes, and ghostly white isopods.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "white cave crustacean",
+            "other": "isopod",
+            "say": "None of them have eyes or natural colors.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave insect antennae",
+            "other": "blind insect",
+            "say": "Instead, they grew extra-long antennae and sensitive body hairs to feel every small movement around them.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave gas detector",
+            "other": "toxic gas warning",
+            "say": "Here is the wild twist. The air inside is so toxic that it would make a human dizzy in minutes.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave explorer gear",
+            "other": "caving equipment",
+            "say": "Scientists must crawl through narrow tunnels, wear full breathing gear, and dive into pitch-black waters just to study it.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave diving",
+            "other": "underwater cave",
+            "say": "Yet, for these tiny creatures, this toxic nightmare is absolute paradise.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underground cave river",
+            "other": "deep cave",
+            "say": "Movile Cave changes how we define life.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark cave ecosystem",
+            "other": "cave life",
+            "say": "It proves that living things do not need sunshine, green plants, or clean air to survive.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "If life can thrive in pitch-black poison right under our feet, whole ecosystems might be hiding in the deepest, undiscovered corners of Earth."
+          },
+          {
+            "type": "footage",
+            "query": "deep cave entrance",
+            "other": "cave shaft",
+            "say": "Would you ever dare to explore a subterranean world like Movile Cave?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Sealed 5 Million Years",
+          "badge": "5 Million",
+          "body": "earth"
+        }
       },
       "script_msg_id": 4,
-      "video_msg_id": 57,
-      "video_file_id": "BAACAgUAAxkDAAM5ayLLCtsgj2XMCsiKjnDMrx5E9nYAAkMmAALcMxlVnpzFW57mxWU9BA",
+      "video_msg_id": 61,
+      "video_file_id": "BAACAgUAAxkDAAM9ayLTKT2JWEigx0YAAUwBSbeuPsobAAJGJgAC3DMZVS80D6WAEOE-PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -74,8 +271,8 @@
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAMMayIUYyXsT26s4JmR1cU3yP9670cAAuEgAALcMxFVfXyH4X9WtzE9BA",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAM6ayLLC6oQxSunY9rO7IWFnYxl7qAAAkQmAALcMxlVvQW_0mzK6r09BA",
-      "video_run": "49855872365"
+      "thumb_file_id": "BQACAgUAAxkDAAM-ayLTK4EXLijen2aktULDIJh5N60AAkcmAALcMxlVDkd_2J1oBqc9BA",
+      "video_run": "49860711548"
     },
     "2": {
       "id": "2",
