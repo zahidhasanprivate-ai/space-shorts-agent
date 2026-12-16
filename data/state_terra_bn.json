@@ -1,8 +1,9 @@
 {
   "telegram_offset": 824383604,
-  "next_job_id": 2,
+  "next_job_id": 3,
   "topics_done": [
-    "Blood Falls of Antarctica"
+    "Blood Falls of Antarctica",
+    "Victory Day of Bangladesh greeting 2026"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -275,6 +276,114 @@
       "voice_file_id": "CQACAgUAAxkDAAMGayEmpY2wHMsBI4z2-jWMXrG8_u4AAkMhAAKYUhFVYzyNHk1_GL49BA",
       "auto_upload": false,
       "thumb_file_id": "BQACAgUAAxkDAAMJayEr2Cwd8xaNartjl3e8OKtOxNwAAk0hAAKYUhFVJafgGBebwbo9BA"
+    },
+    "2": {
+      "id": "2",
+      "status": "cloning",
+      "created": "2026-12-16T07:26:27+00:00",
+      "script": {
+        "topic": "Victory Day of Bangladesh greeting 2026",
+        "title": "শত নদীর দেশ বাংলাদেশ 🇧🇩 মহান বিজয় দিবসের শুভেচ্ছা",
+        "description": "১৬ ডিসেম্বর, মহান বিজয় দিবস। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা। টেরা টেলস বাংলা পরিবারের পক্ষ থেকে সবাইকে বিজয়ের শুভেচ্ছা।\n\nসুর: ধন ধান্য পুষ্প ভরা (দ্বিজেন্দ্রলাল রায়)",
+        "tags": [
+          "বিজয় দিবস",
+          "১৬ ডিসেম্বর",
+          "Victory Day",
+          "Bangladesh",
+          "Bijoy Dibosh",
+          "বাংলাদেশ",
+          "মহাকাশ",
+          "Bangladesh from space",
+          "Terra Tales Bangla"
+        ],
+        "image_queries": [
+          "Ganges River Delta"
+        ],
+        "fixed": true,
+        "end_note": "বিজয়ের শুভেচ্ছা",
+        "tune": "dhono-dhanne",
+        "end_card": 5.0,
+        "tts_style": "# AUDIO PROFILE\nA warm, dignified Bangladeshi narrator with a deep love for his country.\n\n## SCENE\nVictory Day morning. He speaks softly and sincerely to his audience, with pride and with respect for\nthose who gave their lives.\n\n### DIRECTOR'S NOTES\nStyle: heartfelt, calm and proud; solemn and slower when honouring the martyrs; warm, smiling and full\nof hope in the final greeting. Never shouting, never playful, never like an advert.\nPace: measured, with a real pause at each full stop.\nAccent: clear, natural Bangladeshi Bangla.\n\n#### TRANSCRIPT\n",
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ।",
+            "heading": "মহাকাশ থেকে বাংলাদেশ",
+            "body": "earth",
+            "query": "Ganges River Delta",
+            "photos": [
+              {
+                "nasa": "sts066-92-013"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "dawn",
+            "heading": "১৬ ডিসেম্বর ১৯৭১",
+            "say": "৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য।"
+          },
+          {
+            "type": "footage",
+            "say": "লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা।",
+            "heading": "গভীর শ্রদ্ধা",
+            "body": "earth",
+            "query": "Jatiyo Smriti Soudho",
+            "photos": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jatiyo_Smriti_Soudho_%285963459115%29.jpg",
+                "credit": "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Jatiyo_Smriti_Soudho_%287990697040%29.jpg",
+                "credit": "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "flag",
+            "say": "পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা।",
+            "heading": ""
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীতে কত সুন্দর দেশ আছে, তবু আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ।",
+            "heading": "আমাদের প্রিয় ঠিকানা",
+            "body": "earth",
+            "query": "Bangladesh sunrise",
+            "photos": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Sunrise_in_Dohokula%2C_Kushtia_Sadar_Upazila.jpg/1920px-Sunrise_in_Dohokula%2C_Kushtia_Sadar_Upazila.jpg",
+                "credit": "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+              }
+            ]
+          },
+          {
+            "type": "victory",
+            "shot": "greeting",
+            "heading": "মহান বিজয় দিবসের শুভেচ্ছা",
+            "say": "টেরা টেলস বাংলা পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।"
+          }
+        ],
+        "thumbnail": {
+          "victory": true,
+          "text": "মহান বিজয় দিবসের শুভেচ্ছা",
+          "badge": "১৬ ডিসেম্বর",
+          "body": "earth"
+        },
+        "script": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ। ৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা। পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা। পৃথিবীতে কত সুন্দর দেশ আছে, তবু আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ। টেরা টেলস বাংলা পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।"
+      },
+      "script_msg_id": 11,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-16T07:26:28+00:00"
+      }
     }
   }
 }
