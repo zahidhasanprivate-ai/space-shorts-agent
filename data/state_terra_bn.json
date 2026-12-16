@@ -402,7 +402,7 @@
     },
     "3": {
       "id": "3",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T11:08:50+00:00",
       "script": {
         "topic": "Lake Natron Petrification Mystery",
@@ -427,18 +427,286 @@
           "calcified bird statue",
           "lesser flamingo flock",
           "flamingo nesting colony"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি শান্ত হ্রদ, যার পানিতে পা দিলেই ত্বক ঝলসে পুড়ে যেতে পারে,",
+            "query": "Lake Natron shore",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর মৃত পাখিগুলো পাথরের মূর্তির মতো জমে থাকে।",
+            "query": "calcified bird Lake Natron",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -2.35,
+            "lon": 36.0,
+            "label": "নাট্রোন হ্রদ",
+            "say": "তানজানিয়ার নাট্রোন হ্রদ যেন পৃথিবীর বুকেই অন্য কোনো বিষাক্ত গ্রহের টুকরো।"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "কিন্তু কোনো সরাসরি আগ্নেয়গিরির লাভা ছাড়াই",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "এই সাধারণ হ্রদটি কীভাবে এমন এক রাসায়নিক ফাঁদে পরিণত হলো?",
+            "query": "Lake Natron aerial",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হ্রদটি সাধারণ কোনো জলাশয়ের মতো নয়।",
+            "query": "Lake Natron surface",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দূর থেকে দেখলে মনে হবে এটি রক্তলাল রঙের এক বিশাল খেলার মাঠের মতো বিছানো রয়েছে।",
+            "query": "red salt lake aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কাছে গেলে বাতাসে ভেসে আসবে ঝাঁঝালো এক গন্ধ,",
+            "query": "Lake Natron crust",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা আপনার নাক ও চোখের পাতা তীব্রভাবে জ্বালিয়ে দেবে।",
+            "query": "salt lake steam",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এর পানির তাপমাত্রা প্রায় ৬০ ডিগ্রি সেলসিয়াসে পৌঁছে যায়,",
+            "query": "thermal water boiling",
+            "value": "৬০° সেলসিয়াস",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা এক কাপ ফুটন্ত গরম চায়ের তাপমাত্রার সমান।",
+            "query": "hot steaming tea",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এর আসল বিপদ পানিতে থাকা ভয়ানক ক্ষারে।",
+            "query": "caustic soda water",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এই হ্রদের পাশেই রয়েছে ওল দোইনিও লেঙ্গাই নামের এক বিরল আগ্নেয়গিরি।",
+            "query": "Ol Doinyo Lengai",
+            "label": "ওল দোইনিও লেঙ্গাই",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "সেই পাহাড় থেকে বের হওয়া বিশেষ সোডিয়াম কার্বনেটযুক্ত ছাই"
+          },
+          {
+            "type": "footage",
+            "say": "বছরের পর বছর ধরে বৃষ্টির পানিতে ধুয়ে হ্রদে এসে জমা হয়।",
+            "query": "rain mountain runoff",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই হ্রদ থেকে পানি বের হওয়ার কোনো নদী বা পথ নেই।",
+            "query": "endorheic salt lake",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই আফ্রিকার তীব্র রোদে কেবল বিশুদ্ধ পানি বাষ্প হয়ে উড়ে যায়,",
+            "query": "desert sun heatwave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর হ্রদে পড়ে থাকে ঘন সোডা ও লবণের বিষাক্ত স্তর।",
+            "query": "salt mineral crust",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "হ্রদের পানির পিএইচ মাত্রা সাড়ে দশের ওপরে,",
+            "items": [
+              {
+                "label": "বিশুদ্ধ পানি",
+                "value": 7.0,
+                "display": "পিএইচ ৭"
+              },
+              {
+                "label": "নাট্রোন হ্রদ",
+                "value": 10.5,
+                "display": "পিএইচ ১০.৫"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যা আপনার ঘর পরিষ্কার করার কড়া ব্লিচিং রাসায়নিকের সমান তীব্র।",
+            "query": "bleach chemical cleaning",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই কোনো সাধারণ প্রাণী ভুল করে এই পানিতে পড়ে মারা গেলে,",
+            "query": "lake shore animal carcass",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "লবণের আস্তরণে তার শরীর মমির মতো শক্ত পাথর হয়ে শুকিয়ে যায়।",
+            "query": "calcified animal Lake Natron",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এখানেই বিজ্ঞানীদের চমকে দেওয়া এক অবিশ্বাস্য মোড় আসে।",
+            "query": "flamingos Lake Natron aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যে পানি প্রায় প্রতিটি জীবের জন্য নিশ্চিত মৃত্যু,",
+            "query": "corrosive red water",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক সেই বিষাক্ত পানিই বিশ লাখেরও বেশি ফ্লেমিংগো পাখির বেঁচে থাকার সবচেয়ে বড় ভরসা!",
+            "query": "lesser flamingos flock",
+            "value": "২০,০০,০০০+",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এই ভয়াবহ ক্ষারীয় পানিতে কোটি কোটি বিশেষ লাল শৈবাল জন্মায়,",
+            "query": "red spirulina algae",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা এই পাখিদের প্রিয় খাবার।",
+            "query": "flamingo feeding water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাছাড়া ফ্লেমিংগো পাখির পায়ের ত্বক অত্যন্ত শক্ত ও চামড়ার মতো পুরু আঁশে ঢাকা,",
+            "query": "flamingo legs close up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই হ্রদের তীব্র ক্ষার তাদের পা পোড়াতে পারে না।",
+            "query": "flamingos walking lake",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কোনো হিংস্র হায়েনা বা শিকারি প্রাণী ত্বক পুড়ে যাওয়ার ভয়ে এই বিষাক্ত পানিতে নামার সাহস পায় না।",
+            "query": "spotted hyena watching",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই নিজেদের ডিম ও ছানাদের নিরাপদে বাঁচাতে পুরো আফ্রিকা থেকে লাখ লাখ ফ্লেমিংগো ঠিক এই মৃত্যুপুরীতেই দল বেঁধে ছুটে আসে।",
+            "query": "flamingo nest mud Lake Natron",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সুতরাং প্রকৃতির এই চরম রহস্যে যা সাধারণের চোখে নরক, বিশেষ কোনো জীবের জন্য সেটাই জীবনের শ্রেষ্ঠ স্বর্গ!",
+            "query": "millions of flamingos flying",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো প্রকৃতির এমন এক অদ্ভুত মৃত্যুপুরী দেখার সাহস করবেন?",
+            "query": "crimson red Lake Natron sunset",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাখি পাথর করা হ্রদ!",
+          "badge": "পিএইচ ১০.৫",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Flamingos at Lake Natron (9) (28551601446)",
+          "Ladon (CC BY 4.0), Broken glass through thermal shock - 2nd of 3",
+          "Isabella Rick (CC BY 3.0), Another Planet (219523749)",
+          "G. Edward Johnson (CC BY 4.0), Blesi Boiling hot spring Iceland 2026-02-06 0",
+          "Gregg M. Erickson  ( talk    ·    contri (CC BY 3.0), Mount St Helens Summit Pano II",
+          "Petrovskyz (CC BY-SA 4.0), 18. Лајденфростов ефект.webm",
+          "Cessna 206  from Africa (CC BY 2.0), Ol Doinyo Lengai, November 2008",
+          "HarshLight (CC BY 2.0), Rose Petal Soda",
+          "Imatges, algunes lle… (CC BY 3.0), Vivenda Massai amb el Ol Doinyo Lengai al fon",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (5)",
+          "Imatges, algunes lle… (CC BY 3.0), Ol Doinyo Lengai - panoramio",
+          "gailhampshire  from Cradley, Malvern, U. (CC BY 2.0), Volcanic eruption on Ol Doinyo Lengai. - Flic",
+          "Mineral photos (CC BY 4.0), Home-grown salt (ClNa) crystals. 01",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (1) (28591322055)",
+          "Imatges, algunes lle… (CC BY 3.0), Ol Doinyo Lengai des del llac Natron - panora",
+          "Shiv's fotografia (CC BY 4.0), Lesser flamingos courtship display dance.webm",
+          "NU iGEM (CC BY 4.0), Flamingos Feeding in Shallow Water",
+          "Kandukuru Nagarjun  from Bangalore, Indi (CC BY 2.0), Walking on stilts (44571287191)",
+          "Mister E (CC BY 2.0), Spotted Hyena at White River",
+          "RuggyBearLA (CC BY 2.0), Mono Lake - 48828420567",
+          "Europäische Kommission - Audiovisueller  (CC BY 4.0), Biodiversity - Pink flamingos (P-046108-00-11",
+          "Matthew Dillon  from Hollywood, CA, USA (CC BY 2.0), Mono Lake - Flickr - RuggyBearLA (1)",
+          "Hamed Saber  from Tehran, Iran (CC BY 2.0), All of Us on the Salt Lake - Flickr - Hamed S",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 20,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 24,
+      "video_file_id": "BAACAgUAAxkDAAMYayKCwwpPQAefJoJ2TJA0WKiYloYAAvEoAAIO7xlVTcjU5oeSLYU9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T11:08:53+00:00"
-      }
+        "requested": "2026-12-16T11:08:53+00:00",
+        "file_id": "CQACAgUAAxkDAAMWayJ42cyU034Ts6mY5j0lXQOaMSMAAuUoAAIO7xlVDU__kzfoXyQ9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMWayJ42cyU034Ts6mY5j0lXQOaMSMAAuUoAAIO7xlVDU__kzfoXyQ9BA",
+      "video_run": "49788937496",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMZayKCxbJ0EzIv5-z4MJndmMvFw-MAAvIoAAIO7xlVpQSTcsn-a9c9BA"
     }
   }
 }
