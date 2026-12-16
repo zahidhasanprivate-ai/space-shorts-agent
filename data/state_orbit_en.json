@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182620,
+  "telegram_offset": 265182621,
   "next_job_id": 3,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -16,7 +16,7 @@
   "jobs": {
     "1": {
       "id": "1",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-15T06:35:33+00:00",
       "script": {
         "topic": "Rogue planets wandering deep space",
@@ -251,7 +251,7 @@
       "script_msg_id": 2,
       "video_msg_id": 60,
       "video_file_id": "BAACAgUAAxkDAAM8ayIdLAsSOcvSdVdZ0QABNF-R1LZVAAIRJAACNYUQVXiCLD2xsmMxPQQ",
-      "youtube_id": null,
+      "youtube_id": "TpQa_p_r5zI",
       "parts": [],
       "part_voices": {},
       "clone": {
