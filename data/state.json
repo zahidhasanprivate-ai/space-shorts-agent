@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818126,
+  "telegram_offset": 284818134,
   "next_job_id": 19,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -3160,7 +3160,7 @@
     },
     "18": {
       "id": "18",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T03:05:17+00:00",
       "script": {
         "topic": "The Boötes Void: The Loneliest Place in the Universe",
@@ -3411,7 +3411,7 @@
       "script_msg_id": 520,
       "video_msg_id": 524,
       "video_file_id": "BAACAgUAAxkDAAICDGsiDLmO36QQNqt_bDj4TdHND-GqAAIvPAACtNgQVRXB6dJSN3CyPQQ",
-      "youtube_id": null,
+      "youtube_id": "N2bGGUpKTDA",
       "parts": [],
       "part_voices": {},
       "clone": {
