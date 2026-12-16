@@ -3547,7 +3547,7 @@
     },
     "20": {
       "id": "20",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T09:03:41+00:00",
       "script": {
         "topic": "Betelgeuse Supernova Explosion",
@@ -3573,18 +3573,280 @@
           "Hubble space telescope",
           "supernova remnant",
           "night sky"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "কল্পনা করুন, হঠাৎ কোনো এক দুপুরে আকাশে একসাথে দুটি সূর্য দেখা গেল!",
+            "text": "আকাশে একসাথে দুটি সূর্য!",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "রাতের আকাশ চাঁদের চেয়েও বেশি আলোয় ঝলমল করে উঠল। এটি কোনো রূপকথা বা কল্পবিজ্ঞান নয়।",
+            "query": "night sky stars",
+            "heading": "অবিশ্বাস্য হলেও সত্যি",
+            "label": "মহাজাগতিক দৃশ্য",
+            "body": "moon"
+          },
+          {
+            "type": "body",
+            "say": "এই রোমাঞ্চকর ঘটনাটি সত্যিই ঘটতে পারে আমাদের মহাকাশের প্রতিবেশী বেটেলজিউস তারার কারণে।",
+            "body": "red_star",
+            "heading": "প্রতিবেশী তারা বেটেলজিউস",
+            "highlight": "বেটেলজিউস",
+            "label": "লাল দানব তারা"
+          },
+          {
+            "type": "footage",
+            "say": "রাতের বেলা আকাশের কালপুরুষ বা ওরাইয়ন তারামণ্ডলের দিকে তাকালে কাঁধের কাছে আপনি লালচে রঙের এই উজ্জ্বল তারাটি দেখতে পাবেন।",
+            "query": "Orion constellation",
+            "heading": "কালপুরুষ তারামণ্ডল",
+            "label": "ওরাইয়নের কাঁধ",
+            "body": "red_star"
+          },
+          {
+            "type": "diagram",
+            "say": "বেটেলজিউস আসলে একটি রেড সুপারজায়ান্ট বা অতিদানবীয় লাল তারা।",
+            "heading": "রেড সুপারজায়ান্ট তারা",
+            "body": "red_star",
+            "labels": [
+              "গ্যাসীয় আবরণ",
+              "উত্তপ্ত কেন্দ্রস্থল"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এর আকার এতটাই বিশাল যে কল্পনা করাও কঠিন।",
+            "query": "Betelgeuse star",
+            "heading": "অকল্পনীয় আকার",
+            "label": "দানবীয় তারা",
+            "body": "red_star"
+          },
+          {
+            "type": "compare",
+            "say": "আমাদের সূর্যকে যদি একটি ছোট্ট ফুটবলের সাথে তুলনা করেন, তবে বেটেলজিউস হবে বিশালাকার এক ফুটবল স্টেডিয়াম!",
+            "heading": "সূর্য বনাম বেটেলজিউস",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 700.0,
+            "small_label": "সূর্য (ফুটবল)",
+            "big_label": "বেটেলজিউস (স্টেডিয়াম)",
+            "text": "৭০০ গুণ বড় ব্যাস"
+          },
+          {
+            "type": "orbit",
+            "say": "এই দানবীয় তারাটিকে যদি আমাদের সৌরজগতের কেন্দ্রে সূর্যের জায়গায় বসিয়ে দেওয়া হয়, তবে বুধ, শুক্র, পৃথিবী এবং মঙ্গল তো বটেই, এমনকি বৃহস্পতির কক্ষপথ পর্যন্ত এটি একাই গ্রাস করে নেবে।",
+            "heading": "সৌরজগতে বেটেলজিউসের পরিধি",
+            "center": "red_star",
+            "orbiter": "jupiter",
+            "label": "বৃহস্পতির কক্ষপথ গ্রাস"
+          },
+          {
+            "type": "distance",
+            "say": "পৃথিবী থেকে এটি প্রায় সাড়ে ছয়শত আলোকবর্ষ দূরে অবস্থান করছে।",
+            "heading": "পৃথিবী থেকে দূরত্ব",
+            "from": "earth",
+            "to": "red_star",
+            "from_label": "পৃথিবী",
+            "to_label": "বেটেলজিউস",
+            "value": "৬৫০ আলোকবর্ষ"
+          },
+          {
+            "type": "footage",
+            "say": "মহাবিশ্বের হিসেবে এই দূরত্ব আমাদের একদম বাড়ির পাশের উঠোনের মতো।",
+            "query": "Milky Way galaxy",
+            "heading": "মহাজাগতিক প্রতিবেশী",
+            "label": "নিকটবর্তী দূরত্ব",
+            "body": "galaxy"
+          },
+          {
+            "type": "number",
+            "say": "বেটেলজিউসের বয়স কিন্তু সূর্যের চেয়ে অনেক কম, মাত্র আশি থেকে নব্বই লাখ বছর।",
+            "heading": "বেটেলজিউসের বয়স",
+            "value": 90.0,
+            "unit": "লাখ বছর",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "তবে আকারে অত্যন্ত বিশাল হওয়ায় এটি পাগলের মতো দ্রুত গতিতে নিজের পারমাণবিক জ্বালানি পুড়িয়ে শেষ করে ফেলেছে।",
+            "query": "solar flare",
+            "heading": "জ্বালানি শেষ হওয়ার পথে",
+            "label": "পারমাণবিক ফিউশন",
+            "body": "sun"
+          },
+          {
+            "type": "timeline",
+            "say": "ফলে এটি এখন তার জীবনের একদম অন্তিম মুহূর্তে এসে দাঁড়িয়েছে।",
+            "heading": "তারার জীবনচক্র",
+            "items": [
+              {
+                "when": "৮৫ লাখ বছর আগে",
+                "text": "তারার জন্ম"
+              },
+              {
+                "when": "বর্তমান সময়",
+                "text": "জীবনের শেষ প্রান্ত"
+              }
+            ]
+          },
+          {
+            "type": "diagram",
+            "say": "একটি তারার কেন্দ্রের বহির্মুখী শক্তি আর নিজস্ব মহাকর্ষের ভেতর প্রতিনিয়ত যুদ্ধ চলে।",
+            "heading": "অভ্যন্তরীণ মহাকর্ষ বনাম শক্তি",
+            "body": "red_star",
+            "labels": [
+              "বহির্মুখী চাপ",
+              "মহাকর্ষীয় সংকোচন"
+            ]
+          },
+          {
+            "type": "bars",
+            "say": "২০১৯ সালে বেটেলজিউসের উজ্জ্বলতা হঠাৎ করে প্রায় ষাট শতাংশ কমে গিয়েছিল।",
+            "heading": "উজ্জ্বলতা কমে যাওয়া",
+            "items": [
+              {
+                "label": "পূর্বের আলো",
+                "value": 100.0,
+                "display": "১০০%"
+              },
+              {
+                "label": "হ্রাসপ্রাপ্ত আলো",
+                "value": 40.0,
+                "display": "৪০%"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সারা বিশ্বের জ্যোতির্বিজ্ঞানীরা চমকে উঠেছিলেন। অনেকেই ভেবেছিলেন, তারাটির আয়ু শেষ, এই বুঝি মহাবিস্ফোরণ ঘটল!",
+            "query": "Very Large Telescope",
+            "heading": "বিজ্ঞানীদের গভীর পর্যবেক্ষণ",
+            "label": "ভিএলটি মানমন্দির",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পরে জানা যায়, তারাটি নিজের দেহ থেকে বিপুল পরিমাণ গ্যাস ও ধুলো মহাকাশে উগরে দিয়েছিল, যা তার আলোকে সাময়িকভাবে আড়াল করেছিল।",
+            "query": "stellar nebula",
+            "heading": "ধুলো ও গ্যাসের মেঘ",
+            "label": "উগরে দেওয়া পদার্থ",
+            "body": "nebula"
+          },
+          {
+            "type": "steps",
+            "say": "তবে মৃত্যু তার অনিবার্য। কেন্দ্রের সব জ্বালানি শেষ হলে তারাটির কেন্দ্র এক সেকেন্ডেও কম সময়ে নিজের ভেতর ধসে পড়বে।",
+            "heading": "ধসে পড়ার প্রক্রিয়া",
+            "steps": [
+              {
+                "text": "জ্বালানি নিঃশেষ",
+                "body": "red_star"
+              },
+              {
+                "text": "১ সেকেন্ডে কেন্দ্র ধসে পতন",
+                "body": "white_dwarf"
+              }
+            ]
+          },
+          {
+            "type": "explosion",
+            "say": "আর তখনই ঘটবে মহাবিশ্বের সবচেয়ে বিধ্বংসী বিস্ফোরণ, যাকে বলা হয় সুপারনোভা।",
+            "heading": "সুপারনোভা বিস্ফোরণ",
+            "body": "red_star",
+            "remnant": "neutron_star",
+            "text": "মহাজাগতিক প্রলয়"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিস্ফোরণের আলো এতটাই তীব্র হবে যে কয়েক সপ্তাহ ধরে ভরা দুপুরেও আকাশে এটি খালি চোখে পরিষ্কার দেখা যাবে।",
+            "query": "sun shining",
+            "heading": "দিনের আকাশে আলো",
+            "label": "দুপুরেও দৃশ্যমান",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "রাতের বেলায় পৃথিবীর বুক চাঁদের আলোর মতো আলোকিত হবে।",
+            "query": "Earth from space",
+            "heading": "আলোকিত রাতের পৃথিবী",
+            "label": "চাঁদের মতো উজ্জ্বল",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সবচেয়ে স্বস্তির বিষয় হলো, সাড়ে ছয়শত আলোকবর্ষের নিরাপদ দূরত্বের কারণে এর কোনো ক্ষতিকর তেজস্ক্রিয় রশ্মি পৃথিবীর ক্ষতি করতে পারবে না।",
+            "query": "aurora from space",
+            "heading": "নিরাপদ দূরত্ব",
+            "label": "পৃথিবী সম্পূর্ণ নিরাপদ",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আমরা শুধু সাক্ষী হব আকাশের সবচেয়ে সুন্দর এক মহাজাগতিক আতশবাজির।",
+            "query": "Crab Nebula",
+            "heading": "মহাজাগতিক আতশবাজি",
+            "label": "সুপারনোভা অবশেষ",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "মজার ব্যাপার হলো, বেটেলজিউস হয়তো এতক্ষণে বিস্ফোরিত হয়ে ধ্বংসও হয়ে গেছে!",
+            "query": "supernova remnant",
+            "heading": "ইতিমধ্যেই ধ্বংস?",
+            "label": "অতীতের ঘটনা",
+            "body": "nebula"
+          },
+          {
+            "type": "travel",
+            "say": "এর আলো আমাদের চোখে পৌঁছাতে সাড়ে ছয়শত বছর সময় নেয়।",
+            "heading": "আলোর দীর্ঘ যাত্রা",
+            "vehicle": "light",
+            "speed": "সেকেন্ডে ৩ লাখ কিমি"
+          },
+          {
+            "type": "footage",
+            "say": "অর্থাৎ আমরা এখন রাতের আকাশে তার সাড়ে ছয়শত বছর আগের অতীত রূপ দেখছি।",
+            "query": "deep field telescope",
+            "heading": "মহাকাশের অতীত দৃশ্য",
+            "label": "৬৫০ বছর পূর্বের আলো",
+            "body": "universe"
+          },
+          {
+            "type": "outro",
+            "say": "আপনি কি জীবদ্দশায় আকাশে এমন একটি সুপারনোভা বিস্ফোরণ স্বচক্ষে দেখতে চান?",
+            "text": "সুপারনোভা দেখতে চান কি?",
+            "sub": "কমেন্টে জানান",
+            "body": "red_star"
+          }
+        ],
+        "thumbnail": {
+          "text": "আকাশে দুটি সূর্য?",
+          "badge": "৬৫০ আলোকবর্ষ দূরে",
+          "body": "red_star"
+        },
+        "credits": [
+          "European Space Agency (CC BY-SA 3.0 igo), The future of the Orion constellation ESA378614.webm",
+          "ESO/M. Montargès et al. Background: N. Rissinger ( skysurvey.org ) (CC BY 4.0), VLT images of Betelgeuse and its companion (eso2611a).webm",
+          "ESO Observatory (CC BY 3.0), Very Large Telescope Video Compilation.webm",
+          "Reedy (CC BY-SA 3.0), British Airways Boeing 747-436 G-CIVT BA284 Early morning sun on RB211"
         ]
       },
       "script_msg_id": 537,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 543,
+      "video_file_id": "BAACAgUAAxkDAAICH2siXzKYSGnfcabzmOiBia45puqUAALJPQACtNgQVWT9H_1BeVdFPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T09:03:43+00:00"
-      }
+        "requested": "2026-12-16T09:03:43+00:00",
+        "file_id": "CQACAgUAAxkDAAICHWsiWyiyaYN70EnX5T0qOz_FmrXvAALEPQACtNgQVQABXPejEcVO1j0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICHWsiWyiyaYN70EnX5T0qOz_FmrXvAALEPQACtNgQVQABXPejEcVO1j0E",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICIGsiXzS70KQSzRcCcoKbYe2KYnBQAALKPQACtNgQVdAW6rzljaZsPQQ"
     }
   }
 }
