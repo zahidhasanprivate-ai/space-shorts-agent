@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383604,
+  "telegram_offset": 824383611,
   "next_job_id": 4,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -402,7 +402,7 @@
     },
     "3": {
       "id": "3",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-16T11:08:50+00:00",
       "script": {
         "topic": "Lake Natron Petrification Mystery",
@@ -701,7 +701,7 @@
       "script_msg_id": 20,
       "video_msg_id": 32,
       "video_file_id": "BAACAgUAAxkDAAMgayLTkEd656yGuqk4DrYAAYVWzZ1IAAJkKQACDu8ZVd4-voFiPsrePQQ",
-      "youtube_id": null,
+      "youtube_id": "Opf0jMRIPYE",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -713,7 +713,8 @@
       "voice_file_id": "CQACAgUAAxkDAAMWayJ42cyU034Ts6mY5j0lXQOaMSMAAuUoAAIO7xlVDU__kzfoXyQ9BA",
       "video_run": "49861200720",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMhayLTkZG8M4KLfeygLmzE9hmw94MAAmUpAAIO7xlVa2oyTnvZqY09BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMhayLTkZG8M4KLfeygLmzE9hmw94MAAmUpAAIO7xlVa2oyTnvZqY09BA",
+      "thumb_pending": true
     }
   }
 }
