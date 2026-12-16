@@ -279,7 +279,7 @@
     },
     "2": {
       "id": "2",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T07:26:27+00:00",
       "script": {
         "topic": "Victory Day of Bangladesh greeting 2026",
@@ -372,18 +372,28 @@
           "badge": "১৬ ডিসেম্বর",
           "body": "earth"
         },
-        "script": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ। ৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা। পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা। পৃথিবীতে কত সুন্দর দেশ আছে, তবু আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ। টেরা টেলস বাংলা পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।"
+        "script": "মহাকাশ থেকে তাকালে চোখে পড়ে, শত নদীর জালে আঁকা এক সবুজ দেশ। আমাদের বাংলাদেশ। ৫৫ বছর আগে, ১৯৭১ সালের ১৬ই ডিসেম্বর, নয় মাসের রক্তক্ষয়ী যুদ্ধের শেষে, এই আকাশে উঠেছিল বিজয়ের লাল সূর্য। লাখো শহীদ আর বীর মুক্তিযোদ্ধাদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন দেশ। তাঁদের জানাই গভীর শ্রদ্ধা। পেয়েছি আমাদের গর্ব, এই লাল-সবুজ পতাকা। পৃথিবীতে কত সুন্দর দেশ আছে, তবু আমাদের সবচেয়ে প্রিয় ঠিকানা একটাই, বাংলাদেশ। টেরা টেলস বাংলা পরিবারের পক্ষ থেকে, সবাইকে মহান বিজয় দিবসের শুভেচ্ছা।",
+        "credits": [
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "Justin Brockie (CC BY 2.0), Jatiyo Smriti Soudho",
+          "মোঃ সাকিবুল হাসান (CC BY 4.0), Sunrise in Dohokula, Kushtia"
+        ]
       },
       "script_msg_id": 11,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 15,
+      "video_file_id": "BAACAgUAAxkDAAMPayJF8WP1PUZm8ezbtKElELMplW8AAmooAAIO7xlV_c7de7lJpq09BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-16T07:26:28+00:00"
-      }
+        "requested": "2026-12-16T07:26:28+00:00",
+        "file_id": "CQACAgUAAxkDAAMNayJBX-X6685Ir3zkZ69Sc8u5gVIAAlIoAAIO7xlV0nT76isyEfc9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMNayJBX-X6685Ir3zkZ69Sc8u5gVIAAlIoAAIO7xlV0nT76isyEfc9BA",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMQayJF8sUIRjsWr5VdDUl_AX6V4IUAAmsoAAIO7xlVLNcxqGS02AQ9BA"
     }
   }
 }
