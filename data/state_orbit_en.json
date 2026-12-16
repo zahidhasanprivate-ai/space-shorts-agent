@@ -266,7 +266,7 @@
     },
     "2": {
       "id": "2",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-16T05:12:19+00:00",
       "script": {
         "topic": "Magnetars: The Universe's Deadliest Magnets",
@@ -292,18 +292,271 @@
           "space telescope",
           "aurora",
           "neutron star"
+        ],
+        "scenes": [
+          {
+            "type": "hook",
+            "say": "What if a single star thousands of miles away could wipe every credit card on Earth in a microsecond?",
+            "text": "Can a Star Erase Credit Cards?",
+            "body": "neutron_star"
+          },
+          {
+            "type": "footage",
+            "say": "That is not sci-fi. It is the terrifying reality of a magnetar.",
+            "query": "Crab Nebula",
+            "heading": "The Deadly Magnetar",
+            "body": "neutron_star"
+          },
+          {
+            "type": "diagram",
+            "say": "A magnetar is a special kind of neutron star.",
+            "heading": "Magnetar Anatomy",
+            "body": "neutron_star",
+            "labels": [
+              "Solid Outer Crust",
+              "Superfluid Core",
+              "Magnetic Field"
+            ]
+          },
+          {
+            "type": "explosion",
+            "say": "It is the crushed core left behind after a massive star explodes in a supernova.",
+            "heading": "Supernova Explosion",
+            "body": "red_star",
+            "remnant": "neutron_star",
+            "text": "Core Collapse"
+          },
+          {
+            "type": "compare",
+            "say": "Imagine packing a star twice as heavy as our Sun into a sphere just twelve miles wide. That is about the size of a city.",
+            "heading": "Mass vs Size",
+            "small": "neutron_star",
+            "big": "sun",
+            "ratio": 2.0,
+            "small_label": "12 Miles Wide",
+            "big_label": "2x Solar Mass"
+          },
+          {
+            "type": "number",
+            "say": "If you brought a tiny sugar cube of it to Earth, it would weigh one billion tons. That is as heavy as Mount Everest!",
+            "heading": "Sugar Cube Mass",
+            "value": 1.0,
+            "unit": "billion tons",
+            "body": "neutron_star"
+          },
+          {
+            "type": "footage",
+            "say": "But its density is not even the scariest part.",
+            "query": "Milky Way galaxy",
+            "heading": "Beyond Extreme Density",
+            "body": "galaxy"
+          },
+          {
+            "type": "bars",
+            "say": "Its magnetic field is one quadrillion times stronger than Earth’s.",
+            "heading": "Magnetic Field Strength",
+            "items": [
+              {
+                "label": "Earth Field",
+                "value": 1.0,
+                "display": "1 Gauss"
+              },
+              {
+                "label": "Magnetar Field",
+                "value": 1000.0,
+                "display": "1 Quadrillion"
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "say": "That is a one followed by fifteen zeros.",
+            "heading": "Quadrillion Strength",
+            "value": 15.0,
+            "unit": "zeros",
+            "body": "neutron_star"
+          },
+          {
+            "type": "distance",
+            "say": "If a magnetar came halfway to the Moon, its powerful magnetic grip would wipe every credit card on Earth.",
+            "heading": "Lethal Grip Range",
+            "from": "neutron_star",
+            "to": "earth",
+            "from_label": "Magnetar",
+            "to_label": "Earth",
+            "value": "120,000 miles"
+          },
+          {
+            "type": "footage",
+            "say": "From one thousand miles away, it would dissolve your body down to individual atoms.",
+            "query": "Earth night view",
+            "heading": "Atomic Dissolution",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How do we know these monsters exist?",
+            "query": "Hubble Space Telescope",
+            "heading": "Cosmic Detectives",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "In nineteen seventy-nine, space probes detected a massive burst of gamma rays washing over the solar system.",
+            "query": "Sun solar flare",
+            "heading": "1979 Gamma Wave",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "It blinded space telescopes and confused astronomers.",
+            "query": "Chandra Observatory",
+            "heading": "Telescope Overload",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists traced the blast back to a tiny point in space.",
+            "query": "Vela Pulsar",
+            "heading": "Tracing the Source",
+            "body": "neutron_star"
+          },
+          {
+            "type": "diagram",
+            "say": "They realized a magnetar had just suffered a violent starquake.",
+            "heading": "Starquake Event",
+            "body": "neutron_star",
+            "labels": [
+              "Magnetic Stress",
+              "Crust Rupture",
+              "Gamma Blast"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Just like Earth has earthquakes, a magnetar’s solid outer crust can snap under extreme magnetic pressure.",
+            "query": "Cassiopeia A",
+            "heading": "Crustal Fractures",
+            "body": "nebula"
+          },
+          {
+            "type": "number",
+            "say": "When it snaps, it releases more energy in a fraction of a second than our Sun produces in one hundred thousand years.",
+            "heading": "Energy Released",
+            "value": 100000.0,
+            "unit": "years of solar energy",
+            "body": "sun"
+          },
+          {
+            "type": "timeline",
+            "say": "In two thousand four, another giant flare hit Earth from fifty thousand light-years away.",
+            "heading": "Historic Gamma Flares",
+            "items": [
+              {
+                "when": "1979",
+                "text": "First Gamma Blast Detected"
+              },
+              {
+                "when": "2004",
+                "text": "Flare From 50000 Light Years"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It was so intense that it physically compressed Earth's upper atmosphere in the middle of the night!",
+            "query": "aurora from space",
+            "heading": "Atmospheric Compression",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the most surprising twist. Magnetars do not live very long.",
+            "query": "Spitzer Space Telescope",
+            "heading": "Short Lifespans",
+            "body": "universe"
+          },
+          {
+            "type": "steps",
+            "say": "Their magnetic fields are so intense that they act like cosmic brakes, rapidly slowing down the star's rotation.",
+            "heading": "Cosmic Braking",
+            "steps": [
+              {
+                "text": "Extreme magnetic field forms",
+                "body": "neutron_star"
+              },
+              {
+                "text": "Acts like cosmic brake",
+                "body": "neutron_star"
+              },
+              {
+                "text": "Rotation rapidly slows down",
+                "body": "neutron_star"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Within just ten thousand years, the magnetic engine completely burns out.",
+            "query": "Orion Nebula",
+            "heading": "Engine Burnout",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "The magnetar dies, turning into an ordinary, quiet neutron star.",
+            "query": "James Webb Telescope",
+            "heading": "Quiet Neutron Star",
+            "body": "neutron_star"
+          },
+          {
+            "type": "footage",
+            "say": "So what does this mean for us? These extreme remnants show us the absolute limits of physics in our universe.",
+            "query": "Sun surface",
+            "heading": "Limits of Physics",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "They prove that nature can create magnetic forces far beyond anything we could ever build in a lab.",
+            "query": "Pillars of Creation",
+            "heading": "Unmatched Power",
+            "body": "nebula"
+          },
+          {
+            "type": "outro",
+            "say": "If you could safely visit any extreme object in space, which one would you choose?",
+            "text": "Which cosmic object would you visit?",
+            "sub": "Tell us in the comments",
+            "body": "neutron_star"
+          }
+        ],
+        "thumbnail": {
+          "text": "Deadliest Star in Space",
+          "badge": "1 Quadrillion x!",
+          "body": "neutron_star"
+        },
+        "credits": [
+          "NASA, ESA, CSA, T. Temim (Columbia University), R. Arendt (UMBC), D. Milisavljev (CC BY 4.0), Pan video- Cassiopeia A (MIRI image) (weic2624a).webm",
+          "NASA/SDO (CC BY 4.0), 4k video of the Sun's surface activity.ogv",
+          "ESO/M. Kornmesser (CC BY 4.0), 3D data visualisation of the Pillars of Creation (eso1518a).webm"
         ]
       },
       "script_msg_id": 63,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 69,
+      "video_file_id": "BAACAgUAAxkDAANFayIsPB7FuaB0w82v9kkb7q4f0h4AAjkkAAI1hRBVZ58WWIb7phg9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-16T05:12:21+00:00"
-      }
+        "requested": "2026-12-16T05:12:21+00:00",
+        "file_id": "CQACAgUAAxkDAANDayIm2DHVsByp89RlvebLxOKjAAQkJAACNYUQVX6Ywqxk9k9aPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANDayIm2DHVsByp89RlvebLxOKjAAQkJAACNYUQVX6Ywqxk9k9aPQQ",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANGayIsPd3ZestZARjsqicz_UK6ge8AAjokAAI1hRBVCOCTbMzMcoM9BA"
     }
   },
   "reading": {
