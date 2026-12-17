@@ -4921,7 +4921,7 @@
     },
     "25": {
       "id": "25",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T10:13:43+00:00",
       "script": {
         "topic": "Falling into Jupiter",
@@ -4947,18 +4947,288 @@
           "Jupiter atmosphere",
           "Juno spacecraft",
           "Jupiter"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "কল্পনা করুন, আপনি স্পেসস্যুট পরে বৃহস্পতি গ্রহের বিষাক্ত মেঘের ভেতর ঝাঁপ দিলেন,",
+            "query": "spacewalk astronaut",
+            "label": "নভোচারী",
+            "other": "astronaut space",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "কিন্তু নিচে পা রাখার মতো কোনো শক্ত জমিই নেই!",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "তাহলে আপনি কোথায় গিয়ে থামবেন,"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "jupiter",
+            "labels": [
+              "গ্যাসীয় মেঘ",
+              "তরল হাইড্রোজেন",
+              "গলিত কেন্দ্র"
+            ],
+            "say": "আর এই দানব গ্রহের পেটের গভীরে ঠিক কী লুকিয়ে আছে?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "বাইরে থেকে বৃহস্পতিকে শান্ত ঘূর্ণায়মান এক মার্বেলের মতো দেখায়,"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু মেঘের ভেতরে ঢুকতেই পুরো খেলা বদলে যাবে।",
+            "query": "Jupiter Great Red Spot",
+            "label": "বৃহস্পতির মেঘ",
+            "other": "Jupiter clouds",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "jupiter",
+            "say": "তাই প্রথম কয়েক মিনিটেই আপনি ঘণ্টায় চারশত কিলোমিটার গতির এক দানবীয় ঝড়ে আছড়ে পড়বেন।",
+            "value": "৪০০ কিমি/ঘণ্টা",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "সুতরাং কোনো প্যারাস্যুট সেখানে এক সেকেন্ডও টিকবে না,",
+            "query": "parachute wind",
+            "label": "প্যারাস্যুট",
+            "other": "parachute drop",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "বাতাসের প্রচণ্ড তোড়ে নিমেষেই ছিঁড়ে যাবে।",
+            "query": "hurricane from space",
+            "label": "ঘূর্ণিঝড়",
+            "other": "storm from orbit",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "শুরুতে বাইরের ঠাণ্ডা শূন্যের একশত পঞ্চাশ ডিগ্রি নিচে আপনার শরীর জমিয়ে ফেলবে,",
+            "value": "-১৫০° সে."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "কিন্তু নিচে যত নামবেন, চারপাশ কুচকুচে কালো হয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "earth",
+            "say": "কিন্তু এই অন্ধকারের চেয়েও বড় আতঙ্ক হলো এর ভেতরের অসহ্য চাপ আর তেজ।"
+          },
+          {
+            "type": "footage",
+            "say": "১৯৯৫ সালে বিজ্ঞানীরা গ্যালিলিও মহাকাশযানকে এই মেঘে ফেলেছিলেন,",
+            "query": "Galileo spacecraft",
+            "label": "গ্যালিলিও যান",
+            "other": "space probe",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "কিন্তু মাত্র এক ঘণ্টার মাথায় দানবীয় চাপে সেটি গুঁড়ো হয়ে যায়।",
+            "value": "১ ঘণ্টা"
+          },
+          {
+            "type": "footage",
+            "say": "সুতরাং মানুষের তৈরি সবচেয়ে মজবুত যানও সেখানে এক ঘণ্টাও টিকতে পারেনি।",
+            "query": "rocket launch",
+            "label": "মহাকাশ অভিযান",
+            "other": "space mission",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "jupiter",
+            "from_label": "পৃথিবী",
+            "to_label": "বৃহস্পতি",
+            "say": "আপনি যদি সাতশত কিলোমিটার গভীরে নামেন,",
+            "value": "৭০০ কিমি",
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "তবে চারপাশের গ্যাস আর বাতাস থাকবে না।"
+          },
+          {
+            "type": "footage",
+            "say": "বরং বাতাসের ঘনত্ব পানির মতো ভারী হয়ে উঠবে,",
+            "query": "underwater diver",
+            "label": "উচ্চ ঘনত্ব",
+            "other": "deep ocean diving",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "তাই মনে হবে আপনি ফুটন্ত এক তরলে সাঁতার কাটছেন।",
+            "query": "boiling water",
+            "label": "ফুটন্ত তরল",
+            "other": "hot boiling liquid",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "jupiter",
+            "say": "কিন্তু এখানে তাপমাত্রা বেড়ে কয়েক হাজার ডিগ্রি হয়ে যাবে,"
+          },
+          {
+            "type": "footage",
+            "say": "তাই আপনার স্পেসস্যুট মোমের মতো গলে পড়বে।",
+            "query": "molten metal",
+            "label": "গলিত ধাতু",
+            "other": "metal melting",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "সুতরাং হাড়গোড় চূর্ণ হওয়ার আগেই আপনার পুরো শরীর তীব্র তাপে বাষ্প হয়ে যেতে শুরু করবে।",
+            "query": "solar flare",
+            "label": "তীব্র সৌরতেজ",
+            "other": "sun prominence",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "jupiter",
+            "labels": [
+              "মেঘস্তর",
+              "১০,০০০ কিমি গভীর",
+              "গলিত কোর"
+            ],
+            "say": "কিন্তু আসল বৈজ্ঞানিক বিস্ময় লুকিয়ে আছে আরও দশ হাজার কিলোমিটার গভীরে।",
+            "value": "১০,০০০ কিমি"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে চাপ এত বেশি, যেন মাথার ওপর এক কোটি যাত্রীবাহী বাস একসাথে চেপে বসেছে!",
+            "query": "hydraulic press",
+            "label": "অসহ্য চাপ",
+            "other": "crushing pressure",
+            "value": "১ কোটি বাস",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "তাই প্রচণ্ড চাপে হাইড্রোজেন গ্যাস তরল ধাতুর এক উত্তপ্ত সাগরে পরিণত হয়েছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "jupiter",
+            "ratio": 11.0,
+            "small_label": "পৃথিবী",
+            "big_label": "বৃহস্পতি",
+            "say": "বিজ্ঞানীরা ভেবেছিলেন এর গভীরে হয়তো পৃথিবীর মতো কোনো শক্ত পাথুরে জমি রয়েছে,"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সাম্প্রতিক তথ্য সেই ধারণা বদলে দিয়েছে।",
+            "query": "Juno spacecraft",
+            "label": "জুনো মহাকাশযান",
+            "other": "space satellite",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "jupiter",
+            "say": "সুতরাং এর কোনো শক্ত তলদেশ নেই;",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "jupiter",
+            "labels": [
+              "গ্যাসীয় হাইড্রোজেন",
+              "ধাতব সাগর",
+              "মিশ্রিত কেন্দ্র"
+            ],
+            "say": "কেন্দ্রটি অতিরিক্ত তাপে গলে গিয়ে তরল ধাতুর সাথে মিশে একাকার হয়ে গেছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "asteroid",
+            "say": "তাই নিচে আছড়ে পড়ার আগেই বৃহস্পতির ফুটন্ত পেট আপনাকে গিলে নিয়ে নিজের অংশ বানিয়ে নেবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "এমন রহস্যময় দানব গ্রহের কাছে যাওয়ার সাহস কি আপনার আছে?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "বৃহস্পতিতে ঝাঁপ দিলে?",
+          "badge": "৪০০ কিমি ঝড়!",
+          "body": "jupiter"
+        },
+        "mood": "tense",
+        "setting": "storm",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "Kevin M. Gill (CC BY 2.0), Jupiter - PJ7 - Great Red Spot Flyover (46500577734).webm",
+          "Sertion (CC BY-SA 1.0), Boiling water - close up (short shutter speed).ogv",
+          "Hugo (CC BY-SA 4.0), Woods-metal-melting.webm",
+          "Kevin Gill  from Los Angeles, CA, United (CC BY 2.0), Juno on Perijove 8 (36859245476)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 588,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 592,
+      "video_file_id": "BAACAgUAAxkDAAICUGsj1y8HpN5TUL5Ciepdo4RiIkbNAALoJgACtNggVaLivLI_KrE3PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-17T10:13:45+00:00"
-      }
+        "requested": "2026-12-17T10:13:45+00:00",
+        "file_id": "CQACAgUAAxkDAAICTmsjygu3-kpdAZ5K57lusIth_rL9AALDJgACtNggVfTuqOfJMZHjPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICTmsjygu3-kpdAZ5K57lusIth_rL9AALDJgACtNggVfTuqOfJMZHjPQQ",
+      "video_run": "50044363668",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICUWsj1zCLAtocb4NM6CMT9T77oHfdAALpJgACtNggVRaVX5MqEZOFPQQ"
     }
   }
 }
