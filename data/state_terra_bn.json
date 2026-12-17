@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383613,
+  "telegram_offset": 824383614,
   "next_job_id": 7,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -1145,7 +1145,7 @@
     },
     "6": {
       "id": "6",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T10:29:23+00:00",
       "script": {
         "topic": "Kawah Ijen Blue Fire Volcano",
@@ -1428,7 +1428,7 @@
       "script_msg_id": 59,
       "video_msg_id": 65,
       "video_file_id": "BAACAgUAAxkDAANBayPiVxzXvsP0igvpsH4lf-3xTrMAAs0lAAIO7yFVeRuikOS9MCs9BA",
-      "youtube_id": null,
+      "youtube_id": "mzR4VAxVDBE",
       "parts": [],
       "part_voices": {},
       "clone": {
