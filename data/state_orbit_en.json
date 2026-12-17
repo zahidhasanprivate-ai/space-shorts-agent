@@ -1,11 +1,12 @@
 {
   "telegram_offset": 265182625,
-  "next_job_id": 5,
+  "next_job_id": 6,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
     "Victory Day of Bangladesh greeting 2026",
-    "Diamond Rain on Neptune"
+    "Diamond Rain on Neptune",
+    "The Great Attractor"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -15,7 +16,8 @@
       "11:00"
     ],
     "2026-12-17": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -919,6 +921,46 @@
       "video_run": "49950290968",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANsayM-9v4DObDIVJKjMld7UqgPM5wAAjIoAAI1hRhV0qUFqrTZAAEIPQQ"
+    },
+    "5": {
+      "id": "5",
+      "status": "cloning",
+      "created": "2026-12-17T05:20:47+00:00",
+      "script": {
+        "topic": "The Great Attractor",
+        "title": "The Hidden Monster Pulling Our Entire Galaxy",
+        "script": "Right now, your house, your city, and our entire galaxy are rushing through space at over one million miles per hour toward a hidden point in the dark. But what is pulling us, and will this monster destroy Earth when we finally arrive? So astronomers mapped thousands of nearby star systems to track our cosmic movement across the universe. But they found every single star system swerving toward the exact same location in space. So scientists named this mysterious invisible titan the Great Attractor. But when telescopes tried to zoom into that spot, they hit a wall of total blackness. So we realized our galaxy's dusty arms block our view, hiding the monster behind a thick curtain of stars. But you can imagine standing on a foggy playing field while an unseen magnet drags your shoes across the wet grass. You cannot see the magnet, but you feel the ground slide beneath your feet. So astronomers fired powerful infrared light through the thick space dust to peek behind the dark curtain. But instead of one giant black hole, they discovered thousands of galaxies packed together like commuters jammed inside a crowded morning bus. So this massive cluster pulls on space with the crushing gravitational force of tens of thousands of Milky Way galaxies. But its giant grip tugs on everything across hundreds of millions of light-years. So you might think our solar system will crash into this trap after a long cosmic journey. But here comes the twist that changes everything about our cosmic fate. So dark energy is stretching space itself, pushing galaxies apart faster than gravity can pull them together. But while the Great Attractor yanks on us during every second of your sleep, cosmic expansion pushes the target away even faster. So we are sliding toward the monster while the monster constantly recedes into the void. But this means you will never feel the crash, nor will our Sun ever be swallowed by its pull. Would you travel into that unknown darkness if we built a ship fast enough?",
+        "description": "Our Milky Way galaxy is rushing through space at unbelievable speeds toward an invisible cosmic giant. Discover what the Great Attractor really is and why dark energy saves Earth from crashing into it.",
+        "tags": [
+          "space",
+          "astronomy",
+          "Milky Way",
+          "Great Attractor",
+          "universe",
+          "galaxies",
+          "dark energy",
+          "cosmology",
+          "astrophysics"
+        ],
+        "image_queries": [
+          "Milky Way",
+          "telescope",
+          "space dust",
+          "galaxy cluster",
+          "deep space",
+          "star cluster"
+        ]
+      },
+      "script_msg_id": 112,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T05:20:49+00:00"
+      }
     }
   },
   "reading": {
