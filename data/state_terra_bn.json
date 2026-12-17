@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383612,
+  "telegram_offset": 824383613,
   "next_job_id": 6,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -909,7 +909,7 @@
     },
     "5": {
       "id": "5",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T05:27:01+00:00",
       "script": {
         "topic": "Brine Pool deep ocean",
@@ -1122,7 +1122,7 @@
       "script_msg_id": 46,
       "video_msg_id": 50,
       "video_file_id": "BAACAgUAAxkDAAMyayOIloqT259YlStgTO_cqH3GGYoAAtwkAAIO7yFVhYtKxF-c19g9BA",
-      "youtube_id": null,
+      "youtube_id": "iHjpHsJh4hQ",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -1134,7 +1134,8 @@
       "voice_file_id": "CQACAgUAAxkDAAMwayOB81SEqc1jemdYe4HkkA3IxVkAAswkAAIO7yFVfuH8Koab5Sc9BA",
       "video_run": "49992987206",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMzayOIlxgmaAIztThWRdaVxsusMxsAAt0kAAIO7yFVcLS6QKp_f3k9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMzayOIlxgmaAIztThWRdaVxsusMxsAAt0kAAIO7yFVcLS6QKp_f3k9BA",
+      "thumb_pending": true
     }
   }
 }
