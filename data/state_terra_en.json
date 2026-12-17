@@ -1,10 +1,11 @@
 {
   "telegram_offset": 749235178,
-  "next_job_id": 4,
+  "next_job_id": 5,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
-    "Victory Day of Bangladesh greeting 2026"
+    "Victory Day of Bangladesh greeting 2026",
+    "The Sinking of Venice by Plate Tectonics"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -12,6 +13,9 @@
     ],
     "2026-12-16": [
       "13:00"
+    ],
+    "2026-12-17": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -651,6 +655,47 @@
       "thumb_file_id": "BQACAgUAAxkDAAMjayJGw8UpfE2bCt76sl2MZ-TfWx4AAoghAALcMxFVMwXi9PC9GZQ9BA",
       "thumb_tries": 1,
       "thumb_tried": 1797410792
+    },
+    "4": {
+      "id": "4",
+      "status": "cloning",
+      "created": "2026-12-17T00:22:12+00:00",
+      "script": {
+        "topic": "The Sinking of Venice by Plate Tectonics",
+        "title": "Why Venice is Sinking Into the Mud",
+        "script": "You are standing in Saint Mark's Square, and cold lagoon water is soaking right through your leather shoes. But you are not just standing on the historic pavement of Venice, so you are actually riding a slow-moving elevator down into the Earth's crust. Every single year, this famous Italian city drops two to five millimeters lower into the Adriatic Sea. But why is this ancient maze of canals suddenly vanishing beneath the tides? Geologists spent decades measuring the stone foundations, so they discovered the ground itself is sliding on a hidden geological plate. You might think Venice is sinking just because the sea levels are rising, but the real villain is a massive slab of rock cracking deep underneath Italy. The Adriatic microplate is slowly diving underneath the towering Apennine Mountains, so it drags the whole Venetian lagoon down with it like a slipping rug. If you held a thick book in your hands and pushed one edge under the table, you would see the other side tilt and dip. But nature does this with thousands of square kilometers of solid earth, so thousands of heavy brick palazzos lean further off-center each morning. To make matters worse, centuries of pumping fresh water from deep underground aquifers drained the sponge-like mud beneath the city. So the ancient clay layers dried out, compressed, and left a hollow bowl that now fills up with seawater. If you stood in these canals in one hundred years, your head would likely be level with the current gondola docks. But human engineering is fighting back with a rising barrier of giant steel gates called MOSE, so it slams shut during high tides to keep the streets dry. Yet you can outsmart a storm surge, but you cannot stop a shifting tectonic plate. Would you still buy a historic house here if you knew it had an expiration date?",
+        "description": "Discover the hidden geological forces making Venice sink into the mud. Learn how tectonic plates and drained aquifers are swallowing this famous city.",
+        "tags": [
+          "Venice",
+          "geology",
+          "plate tectonics",
+          "Adriatic sea",
+          "sinking city",
+          "earth science",
+          "Italy",
+          "natural phenomena",
+          "sea level",
+          "MOSE barrier"
+        ],
+        "image_queries": [
+          "Saint Mark's Square flood",
+          "Venice canal gondola",
+          "tectonic plate fault line",
+          "underground water pump",
+          "Venice sinking palazzo",
+          "MOSE flood barrier"
+        ]
+      },
+      "script_msg_id": 66,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T00:22:14+00:00"
+      }
     }
   }
 }
