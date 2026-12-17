@@ -1,11 +1,12 @@
 {
   "telegram_offset": 749235179,
-  "next_job_id": 5,
+  "next_job_id": 6,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
     "Victory Day of Bangladesh greeting 2026",
-    "The Sinking of Venice by Plate Tectonics"
+    "The Sinking of Venice by Plate Tectonics",
+    "The Booming Sand Dunes of Nevada"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -15,7 +16,8 @@
       "13:00"
     ],
     "2026-12-17": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -945,6 +947,47 @@
       "video_run": "49954928377",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANHayNLPqLEAAEHVfWBN0F4Q1P72PcjAALlJgAC3DMZVesEP7G34yxmPQQ"
+    },
+    "5": {
+      "id": "5",
+      "status": "cloning",
+      "created": "2026-12-17T05:23:55+00:00",
+      "script": {
+        "topic": "The Booming Sand Dunes of Nevada",
+        "title": "Why the Desert Sand Sings to You",
+        "script": "You feel the ground beneath your sneakers start to hum like a giant cello string. You stand on a massive dune in Nevada, and the desert suddenly lets out a loud, bass groan that vibrates straight through your chest. But this sand pile sits dead quiet most days, so why does it roar today? You look down at your boots and watch millions of golden grains slide past your toes. But sitting still on a ridge changes nothing, so you have to slide down the steep slope yourself to wake the giant. You kick off an avalanche, and the moving wall of sand triggers a strange acoustic trick. But friction alone does not make music, so the secret lies inside the shape of every single grain. You pick up a handful and see that wind has polished each tiny quartz pebble into a smooth, round marble. But round stones usually scatter silently, so these grains must lock together in a very specific way. You push them, and millions of spheres roll in unison down the slipface like a rolling drum. But individual grains only click, so the whole hollow dune acts like a giant natural speaker box to amplify the sound. You hear a pure musical note booming at one hundred and five decibels, which matches the roar of a passing low-flying jet plane. But the song stops the second you reach the flat desert floor, leaving you in total, ringing silence. You realize the landscape beneath your feet hides a living instrument, so you will never look at a sandbox the same way again. What is the strangest sound you have ever heard in nature?",
+        "description": "Discover why certain desert sand dunes produce a loud, booming musical note when they shift. Experience the acoustic physics behind the singing sand phenomenon.",
+        "tags": [
+          "singing sand",
+          "desert mysteries",
+          "booming dunes",
+          "Nevada desert",
+          "natural acoustics",
+          "earth science",
+          "strange phenomena",
+          "geology wonders",
+          "sound waves",
+          "sand avalanche"
+        ],
+        "image_queries": [
+          "desert sand dunes",
+          "sand avalanche",
+          "quartz sand grains",
+          "desert landscape",
+          "sand ripple",
+          "sunset desert"
+        ]
+      },
+      "script_msg_id": 75,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T05:23:57+00:00"
+      }
     }
   }
 }
