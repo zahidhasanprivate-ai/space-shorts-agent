@@ -359,8 +359,8 @@ def _looks(img) -> float | None:
 def _glows(img) -> bool:
     """A night scene worth showing: something bright and colourful in the dark (flames, lava, aurora)."""
     small = img.convert("RGB").resize((96, 96)).convert("HSV")
-    lit = sum(1 for _, s, v in small.getdata() if v > 110 and s > 80) / (96 * 96)
-    return lit >= 0.02
+    lit = sum(1 for _, s, v in small.getdata() if v > 80 and s > 60) / (96 * 96)
+    return lit >= 0.04
 
 
 def photo(query: str, dest: Path, used: set) -> Path | None:
