@@ -1646,7 +1646,7 @@ function drawCaptions(t) {
   X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
   g.words.forEach((w, i) => {
     const ww = widths[i] * scale;
-    const current = t >= w.s && t < w.e + 0.05;
+    const next = g.words[i + 1], current = t >= w.s && t < w.e + 0.05 && !(next && t >= next.s);  // one word at a time
     const said = t >= w.s;
     const jump = current ? easeOut((t - w.s) / 0.16) : 1;
     const s = size * (look === 0 && current ? 1 + 0.07 * jump : 1) * (0.92 + 0.08 * pop);

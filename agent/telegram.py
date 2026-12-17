@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import requests
@@ -15,6 +16,20 @@ class TelegramError(RuntimeError):
     pass
 
 
+def _post(url: str, data: dict, files, http_timeout: int):
+    """A broken connection is tried again: a finished video must not be lost to it."""
+    for wait in (5, 20, 60, None):
+        try:
+            return requests.post(url, data=data, files=files, timeout=http_timeout)
+        except requests.ConnectionError as e:
+            if wait is None:
+                raise
+            print(f"  Telegram connection broke ({type(e).__name__}), trying again in {wait} s", flush=True)
+            time.sleep(wait)
+            for part in (files or {}).values():
+                part[1].seek(0)
+
+
 def _call(method: str, http_timeout: int = 60, files=None, token: str | None = None, **params):
     url = f"{API}/bot{token or config.TELEGRAM_BOT_TOKEN}/{method}"
     data = {}
@@ -22,7 +37,7 @@ def _call(method: str, http_timeout: int = 60, files=None, token: str | None = N
         if v is None:
             continue
         data[k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
-    resp = requests.post(url, data=data, files=files, timeout=http_timeout)
+    resp = _post(url, data, files, http_timeout)
     body = resp.json()
     if not body.get("ok"):
         raise TelegramError(f"{method} failed: {body.get('description')}")

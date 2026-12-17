@@ -356,6 +356,13 @@ def _looks(img) -> float | None:
     return min(colour, 90) * 0.6 + contrast - dark * 40
 
 
+def _glows(img) -> bool:
+    """A night scene worth showing: something bright and colourful in the dark (flames, lava, aurora)."""
+    small = img.convert("RGB").resize((96, 96)).convert("HSV")
+    lit = sum(1 for _, s, v in small.getdata() if v > 110 and s > 80) / (96 * 96)
+    return lit >= 0.02
+
+
 def photo(query: str, dest: Path, used: set) -> Path | None:
     """A real photo for the query, saved as one big JPEG, or None. NASA's library; on the Earth
     channels Wikimedia Commons first."""
@@ -454,7 +461,7 @@ def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | 
     except (RuntimeError, subprocess.TimeoutExpired) as e:
         print(f"  could not cut footage from {url}: {str(e)[:200]}", flush=True)
         return None
-    if dest.exists() and dest.stat().st_size > 50_000 and _brightness(dest) >= 18 and _video_looks(dest):
+    if dest.exists() and dest.stat().st_size > 50_000 and _video_looks(dest):
         used.add(url)
         print(f"  video for '{query}': {url}", flush=True)
         return dest
@@ -469,7 +476,7 @@ def _video_looks(path: Path) -> bool:
     try:
         for at in ("0.5", "3", "6"):  # every part must show something
             run(["ffmpeg", "-y", "-ss", at, "-i", str(path), "-frames:v", "1", str(frame)], timeout=60)
-            if frame.exists() and _looks(Image.open(frame)) is None:
+            if frame.exists() and _looks(Image.open(frame)) is None and not _glows(Image.open(frame)):
                 return False
         return True
     except (RuntimeError, OSError, subprocess.TimeoutExpired):

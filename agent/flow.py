@@ -556,6 +556,13 @@ def build_video(job: dict, voice_file_id, reply_to: int | None) -> None:
     _build_now(job, voice_file_id, reply_to)
 
 
+def _tell(text: str) -> None:
+    try:
+        tg.send_message(text)
+    except Exception as e:  # Telegram itself may be what is failing
+        print(f"could not send a message: {str(e)[:200]}", flush=True)
+
+
 def build_queued(state: dict) -> None:
     """Make every video whose voice came in. A queued build stays saved until it is done, so a run
     that is cut off (time limit) tries again next time, at most BUILD_TRIES times."""
@@ -575,7 +582,12 @@ def build_queued(state: dict) -> None:
             _build_now(job, queued["voice"], queued.get("reply_to"))
         except Exception:
             traceback.print_exc()
-            tg.send_message(f"⚠️ ভিডিও #{job['id']} বানাতে সমস্যা হয়েছে:\n" + traceback.format_exc()[-1500:])
+            error = traceback.format_exc()[-1500:]
+            if queued["tries"] < BUILD_TRIES:  # stays queued: the next run makes it again
+                st.save(state)
+                _tell(f"⚠️ ভিডিও #{job['id']} বানাতে সমস্যা হয়েছে। আমি নিজেই আর একবার চেষ্টা করছি, আপনাকে কিছু করতে হবে না।")
+                continue
+            _tell(f"⚠️ ভিডিও #{job['id']} {_bn(BUILD_TRIES)} বার চেষ্টা করেও বানাতে পারিনি:\n" + error)
         job.pop("queued_build", None)
         st.save(state)
 
