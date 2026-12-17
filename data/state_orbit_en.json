@@ -1,10 +1,11 @@
 {
   "telegram_offset": 265182624,
-  "next_job_id": 4,
+  "next_job_id": 5,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
-    "Victory Day of Bangladesh greeting 2026"
+    "Victory Day of Bangladesh greeting 2026",
+    "Diamond Rain on Neptune"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -12,6 +13,9 @@
     ],
     "2026-12-16": [
       "11:00"
+    ],
+    "2026-12-17": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -695,6 +699,47 @@
       "thumb_file_id": "BQACAgUAAxkDAANNayJJjOjOoqsskaE0OFYK5csc79EAAsokAAI1hRBVulVSrzRGMMs9BA",
       "thumb_tries": 1,
       "thumb_tried": 1797411722
+    },
+    "4": {
+      "id": "4",
+      "status": "cloning",
+      "created": "2026-12-17T00:17:18+00:00",
+      "script": {
+        "topic": "Diamond Rain on Neptune",
+        "title": "What Happens When It Rains Solid Diamonds",
+        "script": "You would melt instantly if you fell into Neptune, but before that, your boots would shatter against oceans of solid gems. So how does the sky churn out endless wealth on a world that looks like a calm blue marble? You see a quiet blue sphere through your telescope, but storms whip the upper air at speeds faster than a fighter jet. Deep down, the crushing weight strips carbon atoms right out of the methane gas. So those carbon atoms lock hands and bake under pressure until they turn into pitch-black chunks of pure diamond. But these gems do not just sit there, so they start to fall like heavy hail through the metallic hydrogen soup. You might picture tiny glittering flakes, but scientists know these stones grow as heavy as bowling balls. So they plunge thousands of miles downward, dragging heat through the dark core of the planet. But you would never catch one, because the immense friction melts those diamonds into a glowing liquid river. So the planet actually weeps hot liquid carbon instead of water. But what does this alien weather mean for you standing back on Earth? So every diamond ring in your jewelry box feels a little more impossible knowing what storms rage in the dark. Would you dive into a diamond ocean if you knew you would not survive?",
+        "description": "Discover how extreme pressure turns methane into falling diamond bowling balls deep inside Neptune. A journey into the wild weather of ice giant planets.",
+        "tags": [
+          "Neptune",
+          "diamond rain",
+          "space facts",
+          "astronomy",
+          "ice giants",
+          "solar system",
+          "planets",
+          "space science",
+          "universe",
+          "deep space"
+        ],
+        "image_queries": [
+          "Neptune planet",
+          "methane clouds",
+          "diamond crystal",
+          "metallic hydrogen",
+          "liquid carbon",
+          "diamond ring"
+        ]
+      },
+      "script_msg_id": 103,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T00:17:20+00:00"
+      }
     }
   },
   "reading": {
