@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235178,
+  "telegram_offset": 749235179,
   "next_job_id": 5,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -658,7 +658,7 @@
     },
     "4": {
       "id": "4",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T00:22:12+00:00",
       "script": {
         "topic": "The Sinking of Venice by Plate Tectonics",
@@ -932,7 +932,7 @@
       "script_msg_id": 66,
       "video_msg_id": 70,
       "video_file_id": "BAACAgUAAxkDAANGayNLPJGfdcEfuG7W6XYlqURHaZ4AAuQmAALcMxlV4RHg4ypR7IU9BA",
-      "youtube_id": null,
+      "youtube_id": "kwUtCLBQwPE",
       "parts": [],
       "part_voices": {},
       "clone": {
