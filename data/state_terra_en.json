@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235179,
+  "telegram_offset": 749235180,
   "next_job_id": 6,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -950,7 +950,7 @@
     },
     "5": {
       "id": "5",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T05:23:55+00:00",
       "script": {
         "topic": "The Booming Sand Dunes of Nevada",
@@ -1086,7 +1086,7 @@
       "script_msg_id": 75,
       "video_msg_id": 79,
       "video_file_id": "BAACAgUAAxkDAANPayOI-UL-3HfwiEq5BUFTv094AdQAAngrAALcMyFV3xur6nAGRyw9BA",
-      "youtube_id": null,
+      "youtube_id": "WriA2ieP7Tk",
       "parts": [],
       "part_voices": {},
       "clone": {
