@@ -1145,7 +1145,7 @@
     },
     "6": {
       "id": "6",
-      "status": "waiting_voice",
+      "status": "waiting_approval",
       "created": "2026-12-17T10:29:23+00:00",
       "script": {
         "topic": "Kawah Ijen Blue Fire Volcano",
@@ -1407,11 +1407,27 @@
         },
         "mood": "mystery",
         "setting": "fire",
-        "music": "Lost Frontier"
+        "music": "River of Io",
+        "credits": [
+          "DANIEL JULIE  from Paris, France (CC BY 2.0), DSC000260 Kawah Ijen crater View from caldeir",
+          "Christian Gloor  from Wakatobi Dive Reso (CC BY 2.0), Kawah Ijen (48140807781)",
+          "madras91 (CC BY 2.0), Indonesian postcard (Kawah Ijen) (37372445806",
+          "Arian Zwegers (CC BY 2.0), Kawah Ijen (6826340854)",
+          "Anthony Quintano  from Mount Laurel, Uni (CC BY 2.0), Litli-Hrútur - Volcanic Eruption in Iceland J",
+          "Anthony Quintano  from Mount Laurel, Uni (CC BY 2.0), Kilauea Volcanic Eruption Big Island Hawaii 2",
+          "Rhetos (CC BY-SA 4.0), Fettexplosion.webm",
+          "Avenue (CC BY-SA 4.0), White Island fumarole.ogv",
+          "Deni Ingilizovski (CC BY-SA 4.0), 104. Горење на сулфур во кислород.webm",
+          "DANIEL JULIE  from Paris, France (CC BY 2.0), DSC00316 Java East Kawah Ijen Volcano Caldeir",
+          "Ben Tubby (CC BY 2.0), Ijen Merapi Kawah Ijen",
+          "Vyacheslav Argenberg (CC BY 4.0), Gili Trawangan Island, View of Bali and Agung",
+          "Alex Indigo  from Santa Clara, CA (CC BY 2.0), Acid Lake (1583834683)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ]
       },
       "script_msg_id": 59,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 65,
+      "video_file_id": "BAACAgUAAxkDAANBayPiVxzXvsP0igvpsH4lf-3xTrMAAs0lAAIO7yFVeRuikOS9MCs9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -1421,7 +1437,10 @@
         "file_id": "CQACAgUAAxkDAAM9ayPOTtbtVpLX9MRJEwhWaJAvkAMAAnklAAIO7yFVBXqM36N8w089BA"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAM9ayPOTtbtVpLX9MRJEwhWaJAvkAMAAnklAAIO7yFVBXqM36N8w089BA"
+      "voice_file_id": "CQACAgUAAxkDAAM9ayPOTtbtVpLX9MRJEwhWaJAvkAMAAnklAAIO7yFVBXqM36N8w089BA",
+      "video_run": "50056503485",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANCayPiWWzblLC5FbWgqMAlgI77XCUAAs4lAAIO7yFVL_eLAfldMaY9BA"
     }
   }
 }
