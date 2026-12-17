@@ -4487,7 +4487,7 @@
     },
     "23": {
       "id": "23",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T00:13:48+00:00",
       "script": {
         "topic": "Time Dilation near a Black Hole",
@@ -4513,19 +4513,190 @@
           "milky way",
           "galaxy",
           "earth"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "mark": "warning",
+            "say": "আপনার ঘড়ির কাঁটা টিকটিক করে চলছে, কিন্তু একটু পরেই আপনার পুরো জীবন এক পলকে ফুরিয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "question",
+            "say": "আপনি যদি একটি ব্ল্যাক হোলের ঠিক মুখে গিয়ে দাঁড়ান, তবে আপনার কী অভিজ্ঞতা হবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "say": "মহাকর্ষ কি সত্যিই সময়কে টেনে ধরে রাখতে পারে?"
+          },
+          {
+            "type": "footage",
+            "query": "Albert Einstein",
+            "label": "আইনস্টাইন",
+            "other": "Einstein portrait",
+            "say": "আইনস্টাইন আমাদের এই সত্যটিই শিখিয়ে গেছেন যে,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "earth",
+            "say": "ভর যতো বেশি হয়, সময় ততো ধীরে বয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "ধরুন, আপনি একটা রকেটে করে পৃথিবী ছেড়ে ব্ল্যাক হোলের দিকে ছুটে চলেছেন।"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "black_hole",
+            "from_label": "পৃথিবী",
+            "to_label": "ব্ল্যাক হোল",
+            "value": "১ সেকেন্ড = ১ বছর",
+            "say": "ব্ল্যাক হোলের কিনারে পৌঁছানোর পর আপনার কাছে একটি সেকেন্ডও এক বছরের সমান মনে হবে।"
+          },
+          {
+            "type": "footage",
+            "query": "astronaut in space",
+            "label": "মহাকাশচারী",
+            "other": "spacewalk astronaut",
+            "say": "কিন্তু আপনার বন্ধু যদি অনেক দূরে নিরাপদ দূরত্বে দাঁড়িয়ে থাকে,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "lock",
+            "say": "তবে সে দেখবে আপনি যেন আঠার মতো আটকে গেছেন।"
+          },
+          {
+            "type": "footage",
+            "query": "clock time lapse",
+            "other": "ticking clock",
+            "say": "ঘড়ির কাঁটার প্রতিটি টিক শব্দ আপনার কাছে মনে হবে একটা পুরো যুগের মতো দীর্ঘ।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "say": "ব্ল্যাক হোলের চরম অভিকর্ষ বল"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "mark": "arrow",
+            "say": "স্পেসটাইম বা স্থান-কালকে আস্ত একটা রাবারের বলের মতো বাঁকিয়ে দেয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আপনি যখন এর ইভেন্ট হরাইজনের খুব কাছে নামবেন,"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "earth",
+            "mark": "warning",
+            "say": "তখন আপনার পায়ের নিচের সময় আর মাথার ওপরের সময়ের মধ্যে বিশাল তফাত তৈরি হবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "sun",
+            "say": "ব্ল্যাক হোল এতোটাই লোভী যে সে শুধু আলো বা বস্তুই গিলে খায় না,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "lock",
+            "say": "সে আপনার ঘড়ির সময়টাকেও চিরতরে আটকে ফেলে।"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "other": "view of Earth",
+            "say": "আপনি রকেটের জানালা দিয়ে বাইরে তাকালে দেখবেন",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "পৃথিবীর ভবিষ্যৎ আপনার চোখের সামনে চোখের পলকে চোখের সামনে দিয়ে বয়ে যাচ্ছে।"
+          },
+          {
+            "type": "footage",
+            "query": "rocket landing",
+            "other": "spacecraft reentry",
+            "say": "আপনি যখন এক কাপ চা শেষ করে আবার পৃথিবীতে ফিরবেন,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "value": "১০০০ বছর",
+            "say": "তখন হয়তো আপনার হাজার বছরের পুরনো বংশধরদের সাথে দেখা হবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "mark": "check",
+            "say": "সময় ভ্রমণ কি তবে কল্পবিজ্ঞান নয়, বরং মহাবিশ্বের এক নির্মম ও বাস্তব সত্য?"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "question",
+            "say": "আপনি যদি এমন একমুখী যাত্রায় যেতে পারেন, তবে কি আপনার আর কখনো বাড়ি ফেরা হবে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "ব্ল্যাক হোলে সময় বন্ধ?",
+          "badge": "১ সেকেন্ড = ১ বছর",
+          "body": "black_hole"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Symmetry",
+        "credits": [
+          "Wikibob, Harris &amp; Ewing Collection (CC BY-SA 4.0), Albert Einstein Relationships Slideshow.webm",
+          "Furkan Akkurt (CC BY-SA 4.0), Andreas Huber clock ticking Wien Museum Uhrenmuseum Vienna 2024.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 569,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 574,
+      "video_file_id": "BAACAgUAAxkDAAICPmsjT33lR95DVIXmXK4gxmehMojfAAL9MwACtNgYVWOOz5g5f3bBPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-17T01:13:49+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAICPGsjRuNPpCv_e56zlHl6-K6zN4vfAALfMwACtNgYVTZZaZn2Bt6sPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICPGsjRuNPpCv_e56zlHl6-K6zN4vfAALfMwACtNgYVTZZaZn2Bt6sPQQ",
+      "video_run": "49958624238",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICP2sjT38lf5FLP5x2qe_FBlXdqWRiAAL-MwACtNgYVYbmBtOLWLpzPQQ"
     }
   }
 }
