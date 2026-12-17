@@ -702,7 +702,7 @@
     },
     "4": {
       "id": "4",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T00:17:18+00:00",
       "script": {
         "topic": "Diamond Rain on Neptune",
@@ -728,18 +728,197 @@
           "metallic hydrogen",
           "liquid carbon",
           "diamond ring"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "neptune",
+            "mark": "warning",
+            "say": "You would melt instantly if you fell into Neptune,"
+          },
+          {
+            "type": "footage",
+            "query": "diamond crystal",
+            "other": "raw diamond mineral",
+            "say": "but before that, your boots would shatter against oceans of solid gems.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "neptune",
+            "from_label": "Earth",
+            "to_label": "Neptune",
+            "mark": "question",
+            "say": "So how does the sky churn out endless wealth on a world that looks like a calm blue marble?"
+          },
+          {
+            "type": "footage",
+            "query": "telescope dome observatory",
+            "label": "Deep Space Telescope",
+            "other": "stargazing telescope",
+            "say": "You see a quiet blue sphere through your telescope,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "neptune",
+            "mark": "arrow",
+            "say": "but storms whip the upper air at speeds faster than a fighter jet."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "neptune",
+            "labels": [
+              "Methane atmosphere",
+              "Mantle slush",
+              "Rocky core"
+            ],
+            "mark": "down",
+            "say": "Deep down, the crushing weight strips carbon atoms right out of the methane gas."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neptune",
+            "orbiter": "comet",
+            "mark": "lock",
+            "say": "So those carbon atoms lock hands and bake under pressure"
+          },
+          {
+            "type": "footage",
+            "query": "black diamond",
+            "label": "Carbonado",
+            "other": "rough diamond rock",
+            "say": "until they turn into pitch-black chunks of pure diamond.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "neptune",
+            "mark": "down",
+            "say": "But these gems do not just sit there, so they start to fall like heavy hail through the metallic hydrogen soup."
+          },
+          {
+            "type": "footage",
+            "query": "glittering diamond macro",
+            "other": "sparkling jewels macro",
+            "mark": "cross",
+            "say": "You might picture tiny glittering flakes,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "bowling ball hitting pins",
+            "other": "heavy sphere",
+            "say": "but scientists know these stones grow as heavy as bowling balls.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "neptune",
+            "labels": [
+              "Outer atmosphere",
+              "Diamond hail",
+              "Core"
+            ],
+            "mark": "down",
+            "say": "So they plunge thousands of miles downward,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "neptune",
+            "say": "dragging heat through the dark core of the planet."
+          },
+          {
+            "type": "footage",
+            "query": "molten lava flow",
+            "label": "Molten Carbon Analogue",
+            "other": "glowing magma",
+            "mark": "warning",
+            "say": "But you would never catch one, because the immense friction melts those diamonds into a glowing liquid river.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "uranus",
+            "say": "So the planet actually weeps hot liquid carbon instead of water."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "neptune",
+            "ratio": 3.88,
+            "small_label": "Earth",
+            "big_label": "Neptune",
+            "mark": "question",
+            "say": "But what does this alien weather mean for you standing back on Earth?"
+          },
+          {
+            "type": "footage",
+            "query": "diamond ring jewelry",
+            "other": "expensive diamond ring",
+            "say": "So every diamond ring in your jewelry box feels a little more impossible",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "neptune",
+            "say": "knowing what storms rage in the dark."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "neptune",
+            "mark": "question",
+            "say": "Would you dive into a diamond ocean if you knew you would not survive?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Neptune Diamond Rain",
+          "badge": "Solid Gems!",
+          "body": "neptune"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Tõnu Pani (CC BY 4.0), Diamond crystal, 0,7 ct",
+          "Kevinbsmith (CC BY-SA 4.0), DiamondDustBellevueWA-20171221.webm",
+          "OleNeitzel (CC BY 4.0), Black Diamond (Royal Danish Library)",
+          "Nan Palmero  from San Antonio, TX, USA (CC BY 2.0), Bowling Pins Being Hit by a Bowling Ball - PI",
+          "Xavier Bolós (CC BY 4.0), Molten Lava Flow of Tajogaite Volcanic Erupti",
+          "Roberta889 (CC BY 4.0), 12060-from Estate Diamond Jewelry",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 103,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 107,
+      "video_file_id": "BAACAgUAAxkDAANrayM-9I84y2EAAf28rkzA3PVh9MJ-AAIxKAACNYUYVaLOsIXGJvw0PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T00:17:20+00:00"
-      }
+        "requested": "2026-12-17T00:17:20+00:00",
+        "file_id": "CQACAgUAAxkDAANpayM5Y-Y9DpZauAxtjQ1799nhGFIAAicoAAI1hRhVlKawrIpxg8I9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANpayM5Y-Y9DpZauAxtjQ1799nhGFIAAicoAAI1hRhVlKawrIpxg8I9BA",
+      "video_run": "49950290968",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANsayM-9v4DObDIVJKjMld7UqgPM5wAAjIoAAI1hRhV0qUFqrTZAAEIPQQ"
     }
   },
   "reading": {
