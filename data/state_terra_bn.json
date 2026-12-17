@@ -1145,7 +1145,7 @@
     },
     "6": {
       "id": "6",
-      "status": "cloning",
+      "status": "waiting_voice",
       "created": "2026-12-17T10:29:23+00:00",
       "script": {
         "topic": "Kawah Ijen Blue Fire Volcano",
@@ -1171,7 +1171,243 @@
           "burning sulfur flame",
           "liquid sulfur volcano",
           "Kawah Ijen crater lake"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "ঘুটঘুটে অন্ধকার রাত, আর চোখের সামনে এক খাড়া পাহাড়ের ঢাল বেয়ে নেমে আসছে টগবগে নীল রঙের লাভা!",
+            "query": "blue lava",
+            "other": "kawah ijen fire",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সাধারণ আগ্নেয়গিরির আগুন যেখানে লাল হয়,",
+            "query": "lava flow night",
+            "other": "volcano lava",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে এই পাহাড় থেকে কীভাবে বের হচ্ছে তীব্র নিয়ন নীল রঙের আগুন?",
+            "query": "electric blue fire",
+            "mark": "question",
+            "other": "blue flame night",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "ইন্দোনেশিয়ার ভয়ংকর কাওয়াহ ইজেন আগ্নেয়গিরির মুখে এসে দাঁড়ালে আপনার মনে হবে,",
+            "shot": "globe",
+            "lat": -8.058,
+            "lon": 114.242,
+            "label": "কাওয়াহ ইজেন"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি পৃথিবী ছেড়ে চলে এসেছেন কোনো দূর বিষাক্ত গ্রহে।",
+            "query": "kawah ijen crater",
+            "other": "alien landscape volcanic",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এখানে খোলা বাতাসে এক মুহূর্তের জন্যও শ্বাস নেওয়া অসম্ভব।",
+            "query": "volcano toxic gas",
+            "mark": "warning",
+            "other": "sulfur smoke",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশের বাতাসে ভাসছে লাখ লাখ পচা ডিমের তীব্র ঝাঁঝালো গন্ধ,",
+            "query": "sulfur mining volcano",
+            "other": "volcanic fumarole",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা ভালো গ্যাস মাস্ক ছাড়া মাত্র এক মিনিটেই আপনার ফুসফুস ও চোখ জ্বালিয়ে দিতে পারে।",
+            "query": "person gas mask volcano",
+            "mark": "warning",
+            "other": "gas mask smoke",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি হয়তো ভাবছেন, এই পাহাড়ের ভেতরের পাথর কোনো অদ্ভুত জাদুতে নীল রঙে গলে যাচ্ছে।",
+            "query": "blue flame flowing",
+            "mark": "cross",
+            "other": "sulfur burning night",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কিন্তু বিজ্ঞান বলে, আসল গলিত পাথর কখনো নীল হতে পারে না।",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "say": "ভূগর্ভস্থ লাভা সবসময় উজ্জ্বল কমলা কিংবা লাল রঙের হয়,",
+            "query": "red molten lava",
+            "other": "flowing orange lava",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন চুলায় প্রচণ্ড তাপে পুড়ে লাল হয়ে ওঠা একটি লোহার কড়াই।",
+            "query": "glowing red metal",
+            "other": "hot red iron",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাহলে পাহাড়ের গা বেয়ে নেমে আসা এই অন্ধকারের নীল নদী আসলে কী দিয়ে তৈরি?",
+            "query": "blue flame river",
+            "mark": "question",
+            "other": "blue lava night",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "রহস্যটা লুকিয়ে আছে পাহাড়ের মাটির অনেক গভীরে।",
+            "shot": "layers",
+            "labels": [
+              "ভূত্বক",
+              "ম্যান্টল",
+              "কোর"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে থাকা তীব্র চাপে পাথরের সরু ফাটল দিয়ে প্রচণ্ড বেগে বেরিয়ে আসে অতি উত্তপ্ত সালফার বা গন্ধক গ্যাস।",
+            "query": "volcanic gas vent",
+            "mark": "up",
+            "other": "sulfur fumarole high pressure",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "এই নির্গত গ্যাসের তাপমাত্রা প্রায় ছয়শত ডিগ্রি সেলসিয়াস,",
+            "items": [
+              {
+                "label": "ফুটন্ত চা",
+                "value": 100.0,
+                "display": "১০০° সে."
+              },
+              {
+                "label": "সালফার গ্যাস",
+                "value": 600.0,
+                "display": "৬০০° সে."
+              }
+            ],
+            "value": "৬০০° সে."
+          },
+          {
+            "type": "footage",
+            "say": "যা ফুটন্ত এক কাপ চা কিংবা রান্নার তেলের চেয়েও কয়েক গুণ বেশি গরম।",
+            "query": "boiling water pan",
+            "other": "hot cooking oil",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু যেই মুহূর্তে এই গ্যাস মাটির বাইরে এসে রাতের বাতাসের অক্সিজেনের সংস্পর্শে আসে,",
+            "query": "volcano vent gas night",
+            "other": "fumarole night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অমনি তাতে দানবের মতো আগুন ধরে যায়।",
+            "query": "ignited blue flame",
+            "other": "blue fire erupting",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "উচ্চ তাপমাত্রায় সালফার যখন জ্বলে ওঠে, তখন তার শিখা থেকে কোনো লাল আলো বের হয় না,",
+            "query": "sulfur burning pure",
+            "mark": "cross",
+            "other": "burning sulfur flame",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরং চারদিকে ছড়িয়ে পড়ে এক চোখ ধাঁধানো উজ্জ্বল নীল আভা।",
+            "query": "neon blue flame night",
+            "other": "bright blue fire",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু বিস্ময়ের আসল শুরু হয় ঠিক এরপর।",
+            "query": "blue lava dripping",
+            "other": "molten sulfur night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রচণ্ড তাপে পোড়ার সময় এই গ্যাসীয় সালফার দ্রুত ঘনীভূত হয়ে ফুটন্ত তরলে পরিণত হয়।",
+            "query": "molten liquid sulfur",
+            "mark": "down",
+            "other": "sulfur liquid flow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে মনে হয়, যেন আস্ত একটা পাহাড় থেকে তরল নীল আলো ঝরনার মতো গড়িয়ে মাটিতে পড়ছে।",
+            "query": "cascading blue fire",
+            "other": "blue lava stream",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দিনের আলোয় এখানে এলে আপনি শুধু দেখতে পাবেন হলুদ গন্ধকের স্তূপ আর ধূসর ধোঁয়ার মেঘ।",
+            "query": "kawah ijen yellow sulfur",
+            "other": "sulfur rocks day",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সূর্য ডোবার সাথে সাথেই শুরু হয় প্রকৃতির এই অবিশ্বাস্য রূপ।",
+            "query": "sunset over volcano",
+            "other": "volcano sunset",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই জ্বলন্ত আগুনের ঠিক পাশেই রয়েছে পৃথিবীর সবচেয়ে বড় ঘন অ্যাসিডের হ্রদ,",
+            "query": "kawah ijen crater lake",
+            "mark": "target",
+            "other": "turquoise acid lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যার পানি ব্যাটারির অ্যাসিডের চেয়েও বেশি তীব্র।",
+            "query": "bubbling acid green water",
+            "mark": "warning",
+            "other": "acid lake water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চরম ধ্বংস আর মারাত্মক বিষের মাঝে দাঁড়িয়ে এমন জ্বলন্ত নীল আগুন নিজের চোখে দেখার সাহস কি আপনার আছে?",
+            "query": "blue fire kawah ijen",
+            "mark": "question",
+            "other": "blue lava night volcano",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "রহস্যময় নীল লাভা!",
+          "badge": "৬০০° সে.",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "fire",
+        "music": "Lost Frontier"
       },
       "script_msg_id": 59,
       "video_msg_id": null,
@@ -1181,8 +1417,11 @@
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-17T10:29:25+00:00"
-      }
+        "requested": "2026-12-17T10:29:25+00:00",
+        "file_id": "CQACAgUAAxkDAAM9ayPOTtbtVpLX9MRJEwhWaJAvkAMAAnklAAIO7yFVBXqM36N8w089BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAM9ayPOTtbtVpLX9MRJEwhWaJAvkAMAAnklAAIO7yFVBXqM36N8w089BA"
     }
   }
 }
