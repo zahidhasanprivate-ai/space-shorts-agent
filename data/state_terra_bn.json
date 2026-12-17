@@ -404,7 +404,8 @@
       "voice_file_id": "CQACAgUAAxkDAAMNayJBX-X6685Ir3zkZ69Sc8u5gVIAAlIoAAIO7xlV0nT76isyEfc9BA",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAMQayJF8sUIRjsWr5VdDUl_AX6V4IUAAmsoAAIO7xlVLNcxqGS02AQ9BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797494354
     },
     "3": {
       "id": "3",
@@ -720,7 +721,8 @@
       "video_run": "49861200720",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAMhayLTkZG8M4KLfeygLmzE9hmw94MAAmUpAAIO7xlVa2oyTnvZqY09BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797494360
     },
     "4": {
       "id": "4",
@@ -905,7 +907,8 @@
       "video_run": "49951708405",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAMqayNAcdpAm3voJk0p1UjqIfu5QeMAAlwkAAIO7yFValJG0UBgqLE9BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797494367
     },
     "5": {
       "id": "5",
@@ -1135,7 +1138,8 @@
       "video_run": "49992987206",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAMzayOIlxgmaAIztThWRdaVxsusMxsAAt0kAAIO7yFVcLS6QKp_f3k9BA",
-      "thumb_pending": true
+      "thumb_tries": 1,
+      "thumb_tried": 1797494373
     }
   }
 }
