@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383611,
+  "telegram_offset": 824383612,
   "next_job_id": 5,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -722,7 +722,7 @@
     },
     "4": {
       "id": "4",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T00:28:21+00:00",
       "script": {
         "topic": "Sailing Stones of Racetrack Playa",
@@ -890,7 +890,7 @@
       "script_msg_id": 37,
       "video_msg_id": 41,
       "video_file_id": "BAACAgUAAxkDAAMpayNAcDMUUu5j2U3lqU6gNBsPFfEAAlskAAIO7yFVggvenVJPprs9BA",
-      "youtube_id": null,
+      "youtube_id": "FP_76IIzsQA",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -902,7 +902,8 @@
       "voice_file_id": "CQACAgUAAxkDAAMnayM79WFZtjqETLiHptU01bpVtIIAAlQkAAIO7yFVLJS1-thYSqA9BA",
       "video_run": "49951708405",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAMqayNAcdpAm3voJk0p1UjqIfu5QeMAAlwkAAIO7yFValJG0UBgqLE9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAMqayNAcdpAm3voJk0p1UjqIfu5QeMAAlwkAAIO7yFValJG0UBgqLE9BA",
+      "thumb_pending": true
     }
   }
 }
