@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182624,
+  "telegram_offset": 265182625,
   "next_job_id": 5,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -702,7 +702,7 @@
     },
     "4": {
       "id": "4",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T00:17:18+00:00",
       "script": {
         "topic": "Diamond Rain on Neptune",
@@ -906,7 +906,7 @@
       "script_msg_id": 103,
       "video_msg_id": 107,
       "video_file_id": "BAACAgUAAxkDAANrayM-9I84y2EAAf28rkzA3PVh9MJ-AAIxKAACNYUYVaLOsIXGJvw0PQQ",
-      "youtube_id": null,
+      "youtube_id": "WgoqTw98py0",
       "parts": [],
       "part_voices": {},
       "clone": {
