@@ -909,7 +909,7 @@
     },
     "5": {
       "id": "5",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T05:27:01+00:00",
       "script": {
         "topic": "Brine Pool deep ocean",
@@ -934,18 +934,207 @@
           "deep sea submarine",
           "ocean trench bacteria",
           "dead fish underwater"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "সমুদ্রের তলদেশে রয়েছে এমন এক হ্রদ,"
+          },
+          {
+            "type": "footage",
+            "query": "dead fish floating",
+            "other": "dead fish underwater",
+            "label": "মৃত মাছ",
+            "say": "যার পানিতে ডুব দিলেই যেকোনো মাছ এক পলকে পাথর হয়ে মরে ভেসে ওঠে!",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "কিন্তু গভীর সমুদ্রের এত চাপ আর লবণাক্ততার মাঝে এই পানির আলাদা হ্রদ তৈরি হলো কী করে?"
+          },
+          {
+            "type": "footage",
+            "query": "underwater pool",
+            "other": "brine pool ocean",
+            "say": "সোজা চোখে দেখলে মনে হবে কেউ বুঝি মহাসাগরের পেটে একটি আস্ত সুইমিং পুল লুকিয়ে রেখেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "সাধারণ পানি",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "হ্রদের পানি",
+                "value": 8.0,
+                "display": "৮ গুণ"
+              }
+            ],
+            "value": "৮ গুণ",
+            "say": "কিন্তু এই পানির ঘনত্ব সাধারণ সমুদ্রের পানির চেয়ে প্রায় আট গুণ বেশি।"
+          },
+          {
+            "type": "footage",
+            "query": "oil water separation",
+            "other": "brine pool edge",
+            "say": "তাই দুই পানি কখনো মিশে একাকার হতে পারে না।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salt crystals underwater",
+            "other": "salt layer ocean floor",
+            "say": "কিন্তু এর তলদেশে জমতে থাকে হাজার বছরের ঘনীভূত লবণের ভারী পরত।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "shiny salt crystal",
+            "other": "salt formation",
+            "say": "সোনা বা হিরের মতো চকচকে এই পানির ধারায় কোনো মাছ ভুল করে সাঁতার কাটলেই",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "fish dying underwater",
+            "other": "toxic water",
+            "say": "তার ফুসফুস নিমেষে বিষাক্ত হয়ে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 27.8,
+            "lon": 34.4,
+            "label": "লাল সাগর",
+            "say": "কিন্তু প্রশ্ন হলো, অতল সাগরের এই অন্ধকূপে এত লবণ এল কোথা থেকে?"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "labels": [
+              "ভূত্বক",
+              "ম্যান্টল",
+              "কোর"
+            ],
+            "say": "কোটি বছর আগে এই সাগরগর্ভে কোনো বিশাল লবণাক্ত স্তর চাপা পড়েছিল।"
+          },
+          {
+            "type": "footage",
+            "query": "geological fault line",
+            "other": "tectonic plates",
+            "say": "কিন্তু ভূত্বকের চাপে সেই লবণ ধীরে ধীরে গলতে শুরু করে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater brine vent",
+            "other": "hydrothermal vent",
+            "say": "তাই গলে যাওয়া সেই ভারী লবণ ফিনকি দিয়ে উঠে এসে সমুদ্রতলে জমা হয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea submarine",
+            "other": "ocean submersible",
+            "say": "কিন্তু বিজ্ঞানীরা প্রথম যখন সাবমেরিন নিয়ে এখানে নামলেন,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bright camera flash",
+            "other": "flash light glare",
+            "say": "তখন তাদের ক্যামেরার লেন্স ঝলসে যাওয়ার জোগাড় হয়েছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea bacteria",
+            "other": "extremophiles",
+            "say": "কিন্তু এই হ্রদের কিনারে রয়েছে অদ্ভুত এক ব্যাকটেরিয়ার সাম্রাজ্য,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hydrothermal vent bacteria",
+            "other": "microbes underwater",
+            "say": "যারা অক্সিজেন ছাড়াই বেঁচে থাকে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "freezing ice water",
+            "other": "cold water hand",
+            "say": "আপনি যদি কখনো এই পানির কিনারে হাত ডুবিয়ে দেন, তবে আপনার রক্ত মুহূর্তেই জমে বরফ হয়ে যাবে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea trench",
+            "other": "dark ocean floor",
+            "say": "তাই এই হ্রদের চারপাশটা আসলে এক জীবন্ত কফিনখানা,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "creepy deep sea",
+            "other": "dark water abyss",
+            "say": "যা যেকোনো প্রাণীকে চিরতরে ঘুম পাড়িয়ে দেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "বলুন তো, সাগরের নিচের এই হ্রদ আপনার ঘরে থাকলে আপনি কী করতেন?"
+          }
+        ],
+        "thumbnail": {
+          "text": "সমুদ্রের তলায় হ্রদ",
+          "badge": "৮ গুণ",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Vanishing",
+        "credits": [
+          "Alexis Fifis (Ifremer), null (CC BY 4.0), Galathée yéti, un habitant des profondeurs ab",
+          "James St. John (CC BY 2.0), Rock salt (halitite) (Billianwala Salt Member",
+          "James St. John (CC BY 2.0), Halitite (Wellington Formation, Lower Permian",
+          "Kora27 (CC BY-SA 4.0), Fistularia commersonii. Cornet Fish. Рыба-флейта. Flötenfisch. DSCF972",
+          "James St. John (CC BY 2.0), Fault in sandstone injectite with granite cla",
+          "null (CC BY 4.0), Campagne Phare 2002 - Vers géants (Riftia Pac",
+          "null (CC BY 4.0), Crevettes Rimicaris exoculata (Ifremer 00703-",
+          "null (CC BY 4.0), Campagne HYDRONAUT - Vers polychètes Riftia p",
+          "James St. John (CC BY 2.0), Glaze ice from freezing rain (29 January 2009",
+          "Sapir A, Dillman A, Connon S, Grupe B, Ingels J, Mundo-Ocampo M, Levin L, Baldwi (CC BY 3.0), Microsporidia-nematode-associations-in-methane-seeps-reveal-basal-fung",
+          "null (CC BY 4.0), Vers géants (Riftia Pachyptila) dans leur hab",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 46,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 50,
+      "video_file_id": "BAACAgUAAxkDAAMyayOIloqT259YlStgTO_cqH3GGYoAAtwkAAIO7yFVhYtKxF-c19g9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-17T05:27:03+00:00"
-      }
+        "requested": "2026-12-17T05:27:03+00:00",
+        "file_id": "CQACAgUAAxkDAAMwayOB81SEqc1jemdYe4HkkA3IxVkAAswkAAIO7yFVfuH8Koab5Sc9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMwayOB81SEqc1jemdYe4HkkA3IxVkAAswkAAIO7yFVfuH8Koab5Sc9BA",
+      "video_run": "49992987206",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMzayOIlxgmaAIztThWRdaVxsusMxsAAt0kAAIO7yFVcLS6QKp_f3k9BA"
     }
   }
 }
