@@ -658,7 +658,7 @@
     },
     "4": {
       "id": "4",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T00:22:12+00:00",
       "script": {
         "topic": "The Sinking of Venice by Plate Tectonics",
@@ -684,18 +684,267 @@
           "underground water pump",
           "Venice sinking palazzo",
           "MOSE flood barrier"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You are standing in Saint Mark's Square,",
+            "query": "Saint Marks Square",
+            "label": "Saint Mark's Square",
+            "other": "Venice flood",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and cold lagoon water is soaking right through your leather shoes.",
+            "query": "flooded street shoes",
+            "other": "wet boots water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But you are not just standing on the historic pavement of Venice,",
+            "query": "Venice submerged pavement",
+            "other": "flooded cobblestone",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "so you are actually riding a slow-moving elevator down into the Earth's crust.",
+            "shot": "layers",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Core"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Every single year, this famous Italian city drops two to five millimeters lower into the Adriatic Sea.",
+            "query": "Venice aerial canal",
+            "value": "2-5 mm",
+            "mark": "down",
+            "other": "Venice aerial view",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But why is this ancient maze of canals suddenly vanishing beneath the tides?",
+            "query": "Venice high tide",
+            "mark": "question",
+            "other": "flooded Venice canal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Geologists spent decades measuring the stone foundations,",
+            "query": "geologist measuring stone",
+            "other": "surveying building foundation",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so they discovered the ground itself is sliding on a hidden geological plate.",
+            "query": "tectonic fault line",
+            "mark": "arrow",
+            "other": "rock fault crack",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "You might think Venice is sinking just because the sea levels are rising,",
+            "shot": "ocean",
+            "look": "calm"
+          },
+          {
+            "type": "shot",
+            "say": "but the real villain is a massive slab of rock cracking deep underneath Italy.",
+            "shot": "globe",
+            "lat": 41.9028,
+            "lon": 12.4964,
+            "label": "Italy",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "say": "The Adriatic microplate is slowly diving underneath the towering Apennine Mountains,",
+            "shot": "mountain",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "so it drags the whole Venetian lagoon down with it like a slipping rug.",
+            "query": "Venetian lagoon aerial",
+            "other": "Venice lagoon water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you held a thick book in your hands and pushed one edge under the table,",
+            "query": "holding thick book",
+            "other": "book on table",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "you would see the other side tilt and dip.",
+            "query": "book tilting edge",
+            "other": "tilting book",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "But nature does this with thousands of square kilometers of solid earth,",
+            "shot": "globe",
+            "lat": 45.4371,
+            "lon": 12.3326,
+            "label": "Venice"
+          },
+          {
+            "type": "footage",
+            "say": "so thousands of heavy brick palazzos lean further off-center each morning.",
+            "query": "Venice palazzo facade",
+            "other": "Venice historic palace",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "To make matters worse,",
+            "query": "storm water Venice",
+            "other": "dark sea water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "centuries of pumping fresh water from deep underground aquifers drained the sponge-like mud beneath the city.",
+            "query": "water well pump",
+            "other": "groundwater pump",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "So the ancient clay layers dried out, compressed,",
+            "query": "cracked dry clay",
+            "mark": "warning",
+            "other": "dry cracked soil",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and left a hollow bowl that now fills up with seawater.",
+            "query": "sea water flooding",
+            "other": "inflowing sea tide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you stood in these canals in one hundred years,",
+            "query": "gondola Venice canal",
+            "other": "Venice gondola water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "your head would likely be level with the current gondola docks.",
+            "query": "gondola wooden posts",
+            "value": "100 years",
+            "mark": "down",
+            "other": "Venice mooring poles",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But human engineering is fighting back",
+            "query": "sea flood barrier",
+            "other": "giant dam gate",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "with a rising barrier of giant steel gates called MOSE,",
+            "query": "MOSE flood barrier",
+            "label": "MOSE Gates",
+            "other": "Venice sea barrier",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so it slams shut during high tides to keep the streets dry.",
+            "query": "sea wall barrier",
+            "mark": "lock",
+            "other": "storm surge gate",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Yet you can outsmart a storm surge,",
+            "shot": "ocean",
+            "look": "storm"
+          },
+          {
+            "type": "shot",
+            "say": "but you cannot stop a shifting tectonic plate.",
+            "shot": "mountain",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "Would you still buy a historic house here",
+            "query": "Venice canal house",
+            "other": "Venice historic home",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "if you knew it had an expiration date?",
+            "query": "Venice sunset water",
+            "mark": "target",
+            "other": "Venice water reflection",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Venice Is Sinking",
+          "badge": "2-5 mm/yr",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Willow and the Light",
+        "credits": [
+          "Ralf Steinberger  from Milan, Berlin + M (CC BY 2.0), Experienced at Saint Mark's Square, Venice, I",
+          "J Doll (CC BY 3.0), Stream Crossing (140435957)",
+          "Anton Nosik (CC BY 3.0), Aerial photographs of Venice 2013, Anton Noss",
+          "Marcy Hargan  from New York City (Manhat (CC BY 2.0), Our Canal, the Rio di Giovanni (69655535)",
+          "Biswarup Ganguly (CC BY 3.0), Roxburgh Building - Indian Botanic Garden - H",
+          "James St. John (CC BY 2.0), Dolomite-cemented dolostone breccia 5",
+          "Benny Mazur  from Toledo, OH (CC BY 2.0), Tilt-A-Whirl nighttime",
+          "Marcy Hargan  from New York City (Manhat (CC BY 2.0), San Marco Pier 1 (69655534)",
+          "MaplesyrupSushi (CC BY-SA 4.0), Video of a tube-well in Chugawan village, Moga tehsil, Moga district, ",
+          "Julian Herzog  ( Website ) (CC BY 4.0), Grand Canal Santa Maria della Salute Vaporett",
+          "Phil Dolby (CC BY 2.0), Guardians (Thames Barrier) (31964565254)",
+          "Jean-Pierre Dalbéra  from Paris, France (CC BY 2.0), Exposition sur le projet Mose (Venise) (35056",
+          "Team New Orleans, US Army Corps of Engin (CC BY 2.0), Inner Harbor Navigation Canal Surge Barrier C",
+          "Jorge Franganillo (CC BY 2.0), Venezia - typical small rio (canal) with hous",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 66,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 70,
+      "video_file_id": "BAACAgUAAxkDAANGayNLPJGfdcEfuG7W6XYlqURHaZ4AAuQmAALcMxlV4RHg4ypR7IU9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T00:22:14+00:00"
-      }
+        "requested": "2026-12-17T00:22:14+00:00",
+        "file_id": "CQACAgUAAxkDAANEayNBIevhMLlqU3uM6WM5gXwJdTYAAr8mAALcMxlVgd5blHl3FOk9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANEayNBIevhMLlqU3uM6WM5gXwJdTYAAr8mAALcMxlVgd5blHl3FOk9BA",
+      "video_run": "49954928377",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANHayNLPqLEAAEHVfWBN0F4Q1P72PcjAALlJgAC3DMZVesEP7G34yxmPQQ"
     }
   }
 }
