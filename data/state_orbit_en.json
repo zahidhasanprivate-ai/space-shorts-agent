@@ -1,12 +1,13 @@
 {
   "telegram_offset": 265182626,
-  "next_job_id": 6,
+  "next_job_id": 7,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
     "Victory Day of Bangladesh greeting 2026",
     "Diamond Rain on Neptune",
-    "The Great Attractor"
+    "The Great Attractor",
+    "The Hidden Ocean of Europa"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -17,7 +18,8 @@
     ],
     "2026-12-17": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -1121,6 +1123,47 @@
       "video_run": "49996193306",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAN1ayORWnKQA4FVNRYjTxohzFTkmWMAAmQiAAI1hSBVp2MEvOCV4mQ9BA"
+    },
+    "6": {
+      "id": "6",
+      "status": "cloning",
+      "created": "2026-12-17T10:16:43+00:00",
+      "script": {
+        "topic": "The Hidden Ocean of Europa",
+        "title": "What Is Hiding in the Deep Ocean of Europa?",
+        "script": "Right now, two miles beneath a shell of cracked ice, you are floating in pitch-black seawater deeper than Mount Everest. So how can a frozen moon four hundred million miles from the Sun keep an ocean warmer than a heated swimming pool? But as you step onto Europa, you find a world barely the size of Australia. So the surface temperature drops to three hundred degrees below zero within seconds. But a hot cup of tea tossed into this air would shatter on the ground like glass pellets. But beneath your heavy boots, the solid ground does not stay still. So the ice groans and cracks like a frozen pond under a speeding school bus. But massive red fractures rip open across the white plains faster than you can run. So space telescopes photographed these giant red scars and wondered what cracked the shell. But scientists quickly looked up at Jupiter looming directly above Europa's horizon. So Jupiter's monstrous gravity squeezes the tiny moon like a wet sponge on every single orbit. So constant tidal stretching bends the rocky core back and forth like a metal paperclip. But intense friction boils the interior rock up to hundreds of degrees. So this hidden furnace melts the ice cap from below and carves out a liquid ocean sixty miles deep. So Europa holds twice as much liquid water as every ocean on Earth combined. But cold water trapped in total darkness should still be completely sterile. So researchers searched Europa’s atmosphere for the chemical building blocks of living cells. But giant ice geysers suddenly erupted, blasting sea spray a hundred miles into the black sky. So spectrometers analyzed that salty mist and detected fresh carbon bubbling straight from the ocean floor. But volcanic chimneys down in the dark also pump hot minerals directly into the brine. So this rich chemical soup provides all the calories living creatures need without any sunlight. But on Earth, identical sunless vents crawl with ghost crabs, giant tubeworms, and thriving bacteria. So the exact same biological cradle is churning inside Europa’s hidden sea right now. But scientists no longer ask if Europa can support life, only whether it already does. So finding even a single alien microbe here would prove our universe is alive everywhere. So would you dare to dive beneath Europa’s ice to meet what is swimming in the dark?",
+        "description": "Miles beneath the frozen crust of Jupiter's moon Europa lies a warm, liquid ocean containing more water than all of Earth. Tidal heating from Jupiter's massive gravity keeps this hidden sea alive and hydrothermal vents may provide everything needed for alien life to flourish. Discover how this frozen moon became our best hope for finding living creatures beyond Earth.",
+        "tags": [
+          "Europa",
+          "Jupiter moon",
+          "alien life",
+          "space exploration",
+          "astronomy",
+          "NASA",
+          "hydrothermal vents",
+          "solar system",
+          "Europa Clipper",
+          "ocean worlds"
+        ],
+        "image_queries": [
+          "Europa",
+          "Europa surface",
+          "Jupiter",
+          "James Webb telescope",
+          "hydrothermal vent",
+          "tube worms"
+        ]
+      },
+      "script_msg_id": 121,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T10:16:45+00:00"
+      }
     }
   },
   "reading": {
