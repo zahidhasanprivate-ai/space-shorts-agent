@@ -1641,12 +1641,6 @@ function drawCaptions(t) {
   total *= scale;
   const pop = backOut((t - g.s) / 0.25);
   let x = W / 2 - total / 2;
-  if (D.cinema) {  // like a film: small, white, steady
-    const f = 62 * Math.min(1, 1 / Math.max(1, total / scale * 62 / 74 / 940)), a = easeOut((t - g.s) / 0.1), str = g.words.map(w => w.w).join(" ");
-    X.save(); X.globalAlpha = a; X.font = font(f); X.textAlign = "center"; X.textBaseline = "middle"; X.lineJoin = "round"; X.lineWidth = f * 0.16; X.strokeStyle = "rgba(0,0,0,0.8)";
-    X.shadowColor = "rgba(0,0,0,0.6)"; X.shadowBlur = 14; X.strokeText(str, W / 2, y); X.shadowBlur = 0; X.fillStyle = WHITE; X.fillText(str, W / 2, y); X.restore();
-    return;
-  }
   const look = KIT.caption;  // 0 coloured word, 1 word on a label, 2 growing underline, 3 soft fade
   X.save();
   X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
@@ -1670,7 +1664,7 @@ function drawCaptions(t) {
       X.lineWidth = s * 0.13;
       X.strokeStyle = "rgba(0,0,0,0.82)";
       X.strokeText(w.w, cx - realW / 2, y);
-      X.fillStyle = (look === 0 || look === 3) && current ? YELLOW
+      X.fillStyle = current ? YELLOW
         : said || look === 2 ? WHITE : `rgba(255,255,255,${look === 3 ? 0.55 : 0.8})`;
       X.fillText(w.w, cx - realW / 2, y);
     }
