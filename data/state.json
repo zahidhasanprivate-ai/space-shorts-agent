@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818142,
+  "telegram_offset": 284818143,
   "next_job_id": 24,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -4487,7 +4487,7 @@
     },
     "23": {
       "id": "23",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T00:13:48+00:00",
       "script": {
         "topic": "Time Dilation near a Black Hole",
@@ -4683,7 +4683,7 @@
       "script_msg_id": 569,
       "video_msg_id": 574,
       "video_file_id": "BAACAgUAAxkDAAICPmsjT33lR95DVIXmXK4gxmehMojfAAL9MwACtNgYVWOOz5g5f3bBPQQ",
-      "youtube_id": null,
+      "youtube_id": "Rhhzpm9Hxv8",
       "parts": [],
       "part_voices": {},
       "clone": {
