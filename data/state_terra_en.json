@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235180,
+  "telegram_offset": 749235181,
   "next_job_id": 7,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -1104,7 +1104,7 @@
     },
     "6": {
       "id": "6",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T10:23:50+00:00",
       "script": {
         "topic": "The Mystery of Blood Falls",
@@ -1443,7 +1443,7 @@
       "script_msg_id": 84,
       "video_msg_id": 88,
       "video_file_id": "BAACAgUAAxkDAANYayPiP6wJercsmBpppGSrGC1oV14AAn0sAALcMyFV59lF0-Uo7cA9BA",
-      "youtube_id": null,
+      "youtube_id": "qgBcGJOP-qU",
       "parts": [],
       "part_voices": {},
       "clone": {
