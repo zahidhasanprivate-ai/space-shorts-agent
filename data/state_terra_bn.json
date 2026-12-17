@@ -722,7 +722,7 @@
     },
     "4": {
       "id": "4",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T00:28:21+00:00",
       "script": {
         "topic": "Sailing Stones of Racetrack Playa",
@@ -748,18 +748,161 @@
           "wind ripples sand",
           "desert time lapse camera",
           "Death Valley landscape"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "sliding rocks death valley",
+            "say": "আপনি চোখের পলক ফেলতে না ফেলতে আস্ত এক মণ ওজনের পাথর মরুভূমির বুক চিরে নিজে নিজেই এঁকেবেঁকে সামনে এগিয়ে চলে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert footprints",
+            "mark": "question",
+            "say": "কিন্তু পায়ের চিহ্ন ছাড়া এত ভারী পাথর কে সরায়?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "globe": {
+              "lat": 36.6,
+              "lon": -117.3,
+              "label": "ডেথ ভ্যালি"
+            },
+            "type": "body",
+            "say": "মৃত্যুর উপত্যকা নামে পরিচিত ডেথ ভ্যালির এই পাথরেরা কীভাবে একা একা নড়ে, তা আজও বিজ্ঞানীদের অবাক করে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "barren desert landscape",
+            "say": "কিন্তু শতাব্দী ধরে কেউ দেখেনি পাথরগুলো কখন ও কীভাবে এই দীর্ঘ পথ পেরোয়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "scientist placing camera",
+            "say": "তাই বিজ্ঞানীরা পাথরের গায়ে ক্যামেরা ঝুলিয়ে দিলেন এবং তাদের গতিবিধি রেকর্ড করতে শুরু করলেন।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "time lapse desert ground",
+            "mark": "lock",
+            "say": "কিন্তু শুষ্ক মাটিতে বছরের পর বছর কোনো নড়াচড়া দেখা গেল না।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert heat haze",
+            "say": "তাই রহস্য আরও ঘনীভূত হলো এবং মানুষ ভাবল এর পেছনে কোনো অদৃশ্য শক্তি আছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "frozen lake surface",
+            "say": "কিন্তু আসল ঘটনাটি ধরা পড়ল যখন শীতকালে মরুভূমিতে বিরল এক বরফাবৃত হ্রদের সৃষ্টি হলো।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice crystals night",
+            "say": "তাই রাতের বেলা তাপমাত্রা হাড়কাঁপানো ঠান্ডায় জমে গিয়ে জলের ওপর পাতলা বরফের চাদর তৈরি করল।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cracking ice sheet",
+            "say": "কিন্তু সকালে মৃদু বাতাসে সেই বরফের বিশাল চাদরগুলো পাজলের টুকরোর মতো একসঙ্গে ধাক্কা খেতে শুরু করল।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "moving rocks on ice",
+            "say": "তাই বরফের এই বিশাল আস্তরণগুলো জলের ওপর ভেসে থেকে ভারী পাথরগুলোকে ধাক্কা দিয়ে সামনে ঠেলে নিয়ে গেল।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "scorching desert sun",
+            "mark": "cross",
+            "say": "কিন্তু আমরা ভাবতাম মরু মানেই শুধু তেতে থাকা বালি আর তীব্র গরমের রোদের খেলা।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "nature landscape",
+            "say": "তাই এই রহস্য আমাদের চোখে আঙুল দিয়ে দেখিয়ে দিল প্রকৃতি আমাদের ঘরের পাশেই কত অদ্ভুত নিয়মে চলে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "racetrack playa rocks",
+            "say": "আপনি যদি কখনো এই র্যাটট্র্যাক প্লেয়ার বালুতে দাঁড়িয়ে থাকেন, তবে এই নীরব পাথরের দীর্ঘ রেখা দেখে আপনার গায়ে কাঁটা দিয়ে উঠবে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "heavy object on ground",
+            "mark": "question",
+            "say": "বলুন তো, আপনার ঘরের কাছের কোনো ভারী জিনিস কি কখনো নিজে নিজে এক ইঞ্চিও নড়েছে?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাথর নিজে কেন হাঁটে?",
+          "badge": "রহস্য",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Mirage",
+        "credits": [
+          "P. Horálek /ESO (CC BY 4.0), A barren landscape (2017 11 17 Desert 360Pano",
+          "Nomadik Footprints (CC BY 3.0), Lost between the Atacama Desert and the Andes.webm",
+          "kallahar (CC BY 3.0), Barren Desert - panoramio (3)",
+          "Vyacheslav Argenberg (CC BY 4.0), Sinai Desert, Egypt, Road through the desert ",
+          "Vyacheslav Argenberg (CC BY 4.0), Sinai, Egypt, Canyon through the mountains, m",
+          "Julia Maudlin  from Lake Oswego, Oregon, (CC BY 2.0), Desert Heat haze, Iran (16965251579)",
+          "Janusz Sobolewski  from Mississauga, Ont (CC BY 2.0), Desert Heat - Boron, California (48383673007)",
+          "Sam Altenberger (CC BY 4.0), Frozen lake surface fractures",
+          "spurekar (CC BY 2.0), Ice Crystals - Flickr - spurekar",
+          "Bernd Thaller  from Graz, Austria (CC BY 2.0), Ice Crystals on Bubbles (25729599337)",
+          "Rozlynn Worrall (CC BY 4.0), Sunset over the Desert Bad Lands",
+          "Rajani Gairshail (CC BY-SA 4.0), Natural landscape (Himachal Pradesh).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 37,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 41,
+      "video_file_id": "BAACAgUAAxkDAAMpayNAcDMUUu5j2U3lqU6gNBsPFfEAAlskAAIO7yFVggvenVJPprs9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-17T00:28:23+00:00"
-      }
+        "requested": "2026-12-17T00:28:23+00:00",
+        "file_id": "CQACAgUAAxkDAAMnayM79WFZtjqETLiHptU01bpVtIIAAlQkAAIO7yFVLJS1-thYSqA9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAMnayM79WFZtjqETLiHptU01bpVtIIAAlQkAAIO7yFVLJS1-thYSqA9BA",
+      "video_run": "49951708405",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAMqayNAcdpAm3voJk0p1UjqIfu5QeMAAlwkAAIO7yFValJG0UBgqLE9BA"
     }
   }
 }
