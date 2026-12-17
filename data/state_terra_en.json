@@ -1,12 +1,13 @@
 {
   "telegram_offset": 749235180,
-  "next_job_id": 6,
+  "next_job_id": 7,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
     "Victory Day of Bangladesh greeting 2026",
     "The Sinking of Venice by Plate Tectonics",
-    "The Booming Sand Dunes of Nevada"
+    "The Booming Sand Dunes of Nevada",
+    "The Mystery of Blood Falls"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -17,7 +18,8 @@
     ],
     "2026-12-17": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -1099,6 +1101,46 @@
       "video_run": "49993940371",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANQayOI-lhoEuHRW3HM5VPEJ_ZctP0AAnkrAALcMyFVYHg_siHJqeI9BA"
+    },
+    "6": {
+      "id": "6",
+      "status": "cloning",
+      "created": "2026-12-17T10:23:50+00:00",
+      "script": {
+        "topic": "The Mystery of Blood Falls",
+        "title": "Why Is This Antarctic Waterfall Bleeding Red?",
+        "script": "You step onto a blinding white glacier in Antarctica, but right ahead, a towering wall of ice is bleeding bright crimson into a frozen lake. It looks like an open wound on the ice sheet. But how can liquid water flow here at all, where temperatures plunge so low that a cup of hot tea thrown into the air freezes before it hits the snow? For over a century, explorers thought red algae dyed this strange cascade. So in 1911, when geologist Griffith Taylor first saw it, he assumed plant life tinted the ice. But modern chemical tests revealed no living algae in the stain. Instead, scientists discovered something far stranger trapped deep beneath the ice sheet. Two million years ago, a shallow saltwater bay was sealed off by advancing glaciers. So an ancient pocket of ocean water became completely cut off from the sky, buried under a sheet of solid ice thicker than the Empire State Building. Down in that subterranean tomb, no sunlight has reached the trapped water for millions of years. You might expect the water to turn into solid ice. But this hidden lake is three times saltier than the ocean, so its freezing point drops far below normal. It stays totally liquid in the freezing pitch-black dark. The water is also packed with iron scraped away from bedrock by the crushing weight of the moving glacier. As the massive glacier above creeps forward, it squeezes the buried reservoir like a giant wet sponge. So the iron-rich brine is forced up through tiny cracks in the ice, climbing hundreds of meters toward the surface. Here is the twist that tricks your eyes: when the water squirts out from the ice wall, it is completely clear. It does not look like blood yet. But the moment this iron-heavy liquid touches modern air, the iron instantly reacts with atmospheric oxygen. So it rusts in seconds right before your eyes. The vivid red waterfall is literally instant rust flowing over pure white ice. Deep inside that sunless, airless brine, scientists found thriving bacteria that breathe sulfur and iron instead of oxygen. So they survive in conditions identical to the frozen moons of Jupiter. This eerie red stain proves life can thrive in darkness where nothing should exist. Would you dare drink water that has been buried in the dark for two million years?",
+        "description": "Deep in Antarctica, a five-story waterfall pours bright crimson water across a frozen glacier. Discover the trapped ancient ocean beneath Taylor Glacier and why this liquid water turns to blood-red rust the second it touches the polar air.",
+        "tags": [
+          "Blood Falls",
+          "Antarctica",
+          "Taylor Glacier",
+          "geology",
+          "earth science",
+          "glaciers",
+          "extremophiles",
+          "nature mysteries",
+          "science shorts"
+        ],
+        "image_queries": [
+          "Taylor Glacier",
+          "Blood Falls Antarctica",
+          "glacier cross section",
+          "subglacial lake",
+          "rusting iron water",
+          "microbes under microscope"
+        ]
+      },
+      "script_msg_id": 84,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-17T10:23:52+00:00"
+      }
     }
   }
 }
