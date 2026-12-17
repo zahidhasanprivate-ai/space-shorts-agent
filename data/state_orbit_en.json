@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182626,
+  "telegram_offset": 265182627,
   "next_job_id": 7,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -1126,7 +1126,7 @@
     },
     "6": {
       "id": "6",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T10:16:43+00:00",
       "script": {
         "topic": "The Hidden Ocean of Europa",
@@ -1472,7 +1472,7 @@
       "script_msg_id": 121,
       "video_msg_id": 125,
       "video_file_id": "BAACAgUAAxkDAAN9ayPaCzdK01XRqLMLY8HbOC2-10sAAhgkAAI1hSBVSzY32zxMZtY9BA",
-      "youtube_id": null,
+      "youtube_id": "as2c2oVrCs0",
       "parts": [],
       "part_voices": {},
       "clone": {
