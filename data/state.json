@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818144,
+  "telegram_offset": 284818145,
   "next_job_id": 26,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -4921,7 +4921,7 @@
     },
     "25": {
       "id": "25",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-17T10:13:43+00:00",
       "script": {
         "topic": "Falling into Jupiter",
@@ -5216,7 +5216,7 @@
       "script_msg_id": 588,
       "video_msg_id": 592,
       "video_file_id": "BAACAgUAAxkDAAICUGsj1y8HpN5TUL5Ciepdo4RiIkbNAALoJgACtNggVaLivLI_KrE3PQQ",
-      "youtube_id": null,
+      "youtube_id": "dN-0Wb9f-aQ",
       "parts": [],
       "part_voices": {},
       "clone": {
