@@ -1104,7 +1104,7 @@
     },
     "6": {
       "id": "6",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T10:23:50+00:00",
       "script": {
         "topic": "The Mystery of Blood Falls",
@@ -1129,18 +1129,333 @@
           "subglacial lake",
           "rusting iron water",
           "microbes under microscope"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You step onto a blinding white glacier in Antarctica,",
+            "query": "antarctica glacier",
+            "other": "polar ice sheet",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but right ahead, a towering wall of ice is bleeding bright crimson into a frozen lake.",
+            "query": "blood falls antarctica",
+            "label": "Blood Falls",
+            "other": "red waterfall glacier",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -77.72,
+            "lon": 162.27,
+            "label": "Blood Falls",
+            "say": "It looks like an open wound on the ice sheet.",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "But how can liquid water flow here at all,",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "where temperatures plunge so low",
+            "query": "antarctica blizzard",
+            "other": "extreme snowstorm",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that a cup of hot tea thrown into the air freezes before it hits the snow?",
+            "query": "boiling water freezes",
+            "other": "water freezing air",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "For over a century, explorers thought red algae dyed this strange cascade.",
+            "query": "red algae microscope",
+            "other": "red algae bloom",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "So in 1911, when geologist Griffith Taylor first saw it,",
+            "query": "antarctic expedition vintage",
+            "label": "Taylor Glacier, 1911",
+            "other": "antarctica exploration historical",
+            "value": "1911",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "he assumed plant life tinted the ice.",
+            "query": "snow algae red",
+            "other": "crimson glacier",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But modern chemical tests revealed no living algae in the stain.",
+            "query": "laboratory pipette test",
+            "mark": "cross",
+            "other": "chemistry analysis",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, scientists discovered something far stranger trapped deep beneath the ice sheet.",
+            "query": "ice core drilling",
+            "other": "glacier research antarctica",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Two million years ago, a shallow saltwater bay was sealed off by advancing glaciers.",
+            "query": "glacier advancing",
+            "other": "fjord glacier aerial",
+            "value": "2,000,000 years",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "So an ancient pocket of ocean water became completely cut off from the sky,",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "buried under a sheet of solid ice thicker than the Empire State Building.",
+            "query": "massive ice wall",
+            "other": "huge glacier wall",
+            "value": "400 m ice",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "Down in that subterranean tomb, no sunlight has reached the trapped water for millions of years."
+          },
+          {
+            "type": "footage",
+            "say": "You might expect the water to turn into solid ice.",
+            "query": "crystal clear ice",
+            "other": "glacier ice texture",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "But this hidden lake is three times saltier than the ocean,",
+            "items": [
+              {
+                "label": "Ocean",
+                "value": 35.0,
+                "display": "3.5% salt"
+              },
+              {
+                "label": "Trapped Lake",
+                "value": 105.0,
+                "display": "10.5% salt"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "so its freezing point drops far below normal.",
+            "query": "salt water freezing",
+            "mark": "down",
+            "other": "saline water ice",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "It stays totally liquid in the freezing pitch-black dark."
+          },
+          {
+            "type": "footage",
+            "say": "The water is also packed with iron",
+            "query": "iron ore mineral",
+            "other": "rusty sediment water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "scraped away from bedrock by the crushing weight of the moving glacier.",
+            "query": "glacial bedrock striations",
+            "other": "glacier scraping rock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "As the massive glacier above creeps forward,",
+            "query": "timelapse glacier movement",
+            "other": "glacier slow creep",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "it squeezes the buried reservoir like a giant wet sponge.",
+            "query": "crevasse deep glacier",
+            "other": "glacier fissure",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "So the iron-rich brine is forced up through tiny cracks in the ice,",
+            "query": "water seep ice",
+            "mark": "up",
+            "other": "water flowing ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "climbing hundreds of meters toward the surface.",
+            "query": "glacier vertical wall",
+            "other": "ice cliff antarctica",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the twist that tricks your eyes:",
+            "query": "scientist blood falls",
+            "mark": "warning",
+            "other": "antarctica blood falls",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "when the water squirts out from the ice wall, it is completely clear.",
+            "query": "clear water flowing",
+            "other": "clear spring ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It does not look like blood yet.",
+            "query": "melting ice water",
+            "mark": "cross",
+            "other": "water drops glacier",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But the moment this iron-heavy liquid touches modern air,",
+            "query": "water dripping outdoor",
+            "other": "water droplets ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "the iron instantly reacts with atmospheric oxygen.",
+            "query": "chemical reaction precipitate",
+            "other": "rust oxidation chemical",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "So it rusts in seconds right before your eyes.",
+            "query": "rusty metal oxidation",
+            "mark": "check",
+            "other": "rust developing",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The vivid red waterfall is literally instant rust flowing over pure white ice.",
+            "query": "blood falls antarctica",
+            "label": "Instant Rust",
+            "other": "red ice waterfall",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Deep inside that sunless, airless brine, scientists found thriving bacteria",
+            "query": "microscope bacteria moving",
+            "other": "extremophile bacteria",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that breathe sulfur and iron instead of oxygen.",
+            "query": "microbiology culture petri",
+            "other": "anaerobic bacteria",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "So they survive in conditions identical to the frozen moons of Jupiter.",
+            "query": "antarctic ice cave",
+            "other": "subglacial cavern",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This eerie red stain proves life can thrive in darkness where nothing should exist.",
+            "query": "blood falls landscape",
+            "label": "Taylor Glacier",
+            "other": "antarctica red glacier",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare drink water that has been buried in the dark for two million years?",
+            "query": "red water stream",
+            "mark": "question",
+            "other": "blood red water",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Antarctic Blood Falls",
+          "badge": "2 million years",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Magic Forest",
+        "credits": [
+          "Marjorie Baud (CC BY 3.0), Mountain Glacier Antarctica 2015 (140382149)",
+          "Alan Arnette (CC BY 3.0), Ground Blizzard at Antarctica's Union Glacier-4M2a7Hwj91g.webm",
+          "gailhampshire (CC BY 2.0), Red Algae bloom on pond (51942054908)",
+          "Christopher Michel  from San Francisco,  (CC BY 2.0), Life in the far away. Union Glacier, ^Antarct",
+          "owamux (CC BY 2.0), Franklin Island Ice Cliffs",
+          "Shixart1985 (CC BY 2.0), Colorful berries float in crystal-clear ice c",
+          "James St. John (CC BY 2.0), Spherulitic magnetite (Rudnogorsk Deposit, An",
+          "Alan Arnette (CC BY 3.0), Mt. Rainier Crevasse Crossing-EFXMGlFdve0.webm",
+          "National Snow and Ice Data Center (CC BY 2.0), Station in western Antarctica",
+          "Tom Krüger (CC BY 3.0), Flowing Creek (191469163)",
+          "Guilhem Vellut  from Annecy, France (CC BY 2.0), Melting ice @ Parc Georges Brassens @ Paris (",
+          "gcardinal  from Norway (CC BY 2.0), Water droplets from ice",
+          "Gary L. Piper, Washington State Universi (CC BY 3.0 us), Puccinia chondrillina",
+          "Chiara.marraccini (CC BY 4.0), Semina microbiologia",
+          "Mike Dickison (CC BY 4.0), Thunder Creek Falls video MRD.webm",
+          "Vyacheslav Argenberg (CC BY 4.0), Pangboche, Pure water, Purity, Mountain strea",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 84,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 88,
+      "video_file_id": "BAACAgUAAxkDAANYayPiP6wJercsmBpppGSrGC1oV14AAn0sAALcMyFV59lF0-Uo7cA9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T10:23:52+00:00"
-      }
+        "requested": "2026-12-17T10:23:52+00:00",
+        "file_id": "CQACAgUAAxkDAANWayPWpt4s29gaHOFlCwUlupjHJusAAmcsAALcMyFV0nw3yy6NVGQ9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANWayPWpt4s29gaHOFlCwUlupjHJusAAmcsAALcMyFV0nw3yy6NVGQ9BA",
+      "video_run": "50054020048",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANZayPiQHT_5pzytmoV1nh9bfXuhOQAAn4sAALcMyFVMWd9jt-8YL49BA"
     }
   }
 }
