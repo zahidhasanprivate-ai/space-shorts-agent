@@ -950,7 +950,7 @@
     },
     "5": {
       "id": "5",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T05:23:55+00:00",
       "script": {
         "topic": "The Booming Sand Dunes of Nevada",
@@ -976,18 +976,129 @@
           "desert landscape",
           "sand ripple",
           "sunset desert"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "You feel the ground beneath your sneakers start to hum like a giant cello string."
+          },
+          {
+            "type": "footage",
+            "query": "Nevada desert dunes",
+            "other": "sand dunes",
+            "say": "You stand on a massive dune in Nevada, and the desert suddenly lets out a loud, bass groan that vibrates straight through your chest.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "quiet sand dune",
+            "other": "desert sand",
+            "say": "But this sand pile sits dead quiet most days, so why does it roar today?",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "You look down at your boots and watch millions of golden grains slide past your toes."
+          },
+          {
+            "type": "footage",
+            "query": "sand sliding down dune",
+            "other": "sand avalanche",
+            "say": "But sitting still on a ridge changes nothing, so you have to slide down the steep slope yourself to wake the giant.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sand avalanche desert",
+            "other": "sand slide",
+            "say": "You kick off an avalanche, and the moving wall of sand triggers a strange acoustic trick.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "But friction alone does not make music, so the secret lies inside the shape of every single grain."
+          },
+          {
+            "type": "footage",
+            "query": "sand grains microscope",
+            "other": "quartz sand close up",
+            "say": "You pick up a handful and see that wind has polished each tiny quartz pebble into a smooth, round marble.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "But round stones usually scatter silently, so these grains must lock together in a very specific way."
+          },
+          {
+            "type": "footage",
+            "query": "sand cascading slipface",
+            "other": "falling sand",
+            "say": "You push them, and millions of spheres roll in unison down the slipface like a rolling drum.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "But individual grains only click, so the whole hollow dune acts like a giant natural speaker box to amplify the sound."
+          },
+          {
+            "type": "footage",
+            "query": "desert landscape aerial",
+            "other": "sand dunes aerial",
+            "say": "You hear a pure musical note booming at one hundred and five decibels, which matches the roar of a passing low-flying jet plane.",
+            "value": "105 dB",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "But the song stops the second you reach the flat desert floor, leaving you in total, ringing silence."
+          },
+          {
+            "type": "footage",
+            "query": "vast desert flat",
+            "other": "desert floor",
+            "say": "You realize the landscape beneath your feet hides a living instrument, so you will never look at a sandbox the same way again.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "What is the strangest sound you have ever heard in nature?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Singing Sand Dune",
+          "badge": "105 dB",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "River of Io",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 75,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 79,
+      "video_file_id": "BAACAgUAAxkDAANPayOI-UL-3HfwiEq5BUFTv094AdQAAngrAALcMyFV3xur6nAGRyw9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T05:23:57+00:00"
-      }
+        "requested": "2026-12-17T05:23:57+00:00",
+        "file_id": "CQACAgUAAxkDAANNayODrPq32a4dwjygwwKU91Mz0PMAAlgrAALcMyFVmnuICiQ3TqM9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANNayODrPq32a4dwjygwwKU91Mz0PMAAlgrAALcMyFVmnuICiQ3TqM9BA",
+      "video_run": "49993940371",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANQayOI-lhoEuHRW3HM5VPEJ_ZctP0AAnkrAALcMyFVYHg_siHJqeI9BA"
     }
   }
 }
