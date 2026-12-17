@@ -4702,7 +4702,7 @@
     },
     "24": {
       "id": "24",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T05:12:47+00:00",
       "script": {
         "topic": "White Dwarf stars cooling into Black Dwarfs",
@@ -4727,18 +4727,195 @@
           "space cooling",
           "dead star",
           "universe"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনি যদি এক কাপ চায়ের দিকে তাকিয়ে থাকেন,",
+            "query": "hot tea steam",
+            "label": "চা",
+            "other": "steaming tea cup",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "তবে এর ভেতরের বাষ্প যেভাবে ফুরিয়ে যায়,",
+            "query": "steam rising dissipating",
+            "other": "water vapor dispersing",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "সো এই মৃত গোলকটিকে বিজ্ঞানীরা বলেন হোয়াইট ডোয়ার্ফ বা শ্বেত বামন।",
+            "query": "hubble space telescope",
+            "label": "শ্বেত বামন পর্যবেক্ষণ",
+            "other": "astronomy telescope",
+            "mark": "target",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "আপনি যদি এর কাছে যান,",
+            "vehicle": "light"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "say": "তবে দেখবেন এটি একটি পৃথিবীর সমান ছোট",
+            "small": "earth",
+            "big": "white_dwarf",
+            "ratio": 1.05,
+            "small_label": "পৃথিবী",
+            "big_label": "শ্বেত বামন"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "say": "কিন্তু এর ওজন আমাদের পুরো সূর্যের সমান।",
+            "body": "white_dwarf",
+            "orbiter": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "say": "কিন্তু এর ভেতরের তীব্র চাপে কী হচ্ছে?",
+            "body": "white_dwarf",
+            "labels": [
+              "ঘন খোলস",
+              "তীব্র চাপ কেন্দ্র"
+            ],
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "say": "এর ভেতরে থাকা কার্বন পরমাণুগুলো প্রবল চাপে একে অপরের সাথে মিশে যায়।",
+            "body": "white_dwarf",
+            "labels": [
+              "কার্বন শৃঙ্খল",
+              "সংকুচিত কোর"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সো এই চরম চাপে তরল কার্বনগুলো শক্ত হতে শুরু করে",
+            "query": "diamond formation laboratory",
+            "other": "crystallization liquid to solid",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "এবং স্ফটিকের মতো সাজতে থাকে।",
+            "body": "white_dwarf",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি এই শ্বেত বামনের ভেতরে দাঁড়িয়ে থাকতেন,",
+            "query": "astronaut on moon surface",
+            "other": "spacewalk moon",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "তবে দেখতেন আপনার পায়ের নিচের পুরো মাটিটাই কোটি কোটি ক্যারেটের এক বিশাল হীরকখণ্ডে রূপ নিচ্ছে।",
+            "body": "white_dwarf",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "কিন্তু এই হীরা কি চিরকাল জ্বলবে?",
+            "body": "white_dwarf",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "say": "তা নয়, কারণ এর ভেতরের তাপ ধীরে ধীরে মহাকাশে বিকিরণ হতে শুরু করে।",
+            "body": "white_dwarf"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "সো বিলিয়ন বিলিয়ন বছর ধরে তাপ হারাতে হারাতে",
+            "body": "white_dwarf",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "এটি একসময় সম্পূর্ণ বরফের মতো ঠান্ডা হয়ে যায়।",
+            "query": "ice crystal macro",
+            "other": "glacier ice surface",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "আপনি যদি সুদূর ভবিষ্যতে সেই মৃত তারার কাছে পৌঁছান,",
+            "vehicle": "ship"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "তবে দেখতে পাবেন এটি আর আলো দিচ্ছে না,",
+            "body": "white_dwarf",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "বরং মহাকাশের অন্ধকারে চিরতরে হারিয়ে যাওয়া এক হিমশীতল কালো হীরা হয়ে পড়ে আছে।",
+            "body": "white_dwarf"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "কিন্তু এই মহাকাশ কি এমন মৃত হীরার টুকরো দিয়ে ভরে উঠবে?",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "say": "বলুন তো, আমাদের সূর্যের এই হীরকখণ্ডে পরিণত হতে আনুমানিক কত কোটি বছর সময় লাগবে?",
+            "center": "sun",
+            "orbiter": "earth",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্য হবে বিশাল হীরা?",
+          "badge": "কোটি ক্যারেট!",
+          "body": "white_dwarf"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Ascending the Vale",
+        "credits": [
+          "NASA Goddard Space Flight Center  from Greenbelt, MD, USA (CC BY 2.0), Hubble Carina Nebula Video.ogv",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 579,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 583,
+      "video_file_id": "BAACAgUAAxkDAAICR2sjhY1X7prqq21nuLBpLugEsaTQAAL9JQACtNggVbfYcG4NqFH1PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-17T05:12:49+00:00"
-      }
+        "requested": "2026-12-17T05:12:49+00:00",
+        "file_id": "CQACAgUAAxkDAAICRWsjf77-SJzWJdAc-POQdMO-UwWbAAL6JQACtNggVWU6i9omsZU4PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICRWsjf77-SJzWJdAc-POQdMO-UwWbAAL6JQACtNggVWU6i9omsZU4PQQ",
+      "video_run": "49991656008",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICSGsjhY6-okLREpILcVqMIHFeZK-gAAL-JQACtNggVdrC0fpfd5l0PQQ"
     }
   }
 }
