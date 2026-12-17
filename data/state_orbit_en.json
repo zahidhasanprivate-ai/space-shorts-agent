@@ -924,7 +924,7 @@
     },
     "5": {
       "id": "5",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T05:20:47+00:00",
       "script": {
         "topic": "The Great Attractor",
@@ -949,18 +949,178 @@
           "galaxy cluster",
           "deep space",
           "star cluster"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "helix",
+            "say": "Right now, your house, your city, and our entire galaxy are rushing through space at over"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "sun",
+            "say": "one million miles per hour toward a hidden point in the dark.",
+            "value": "1,000,000 mph",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "But what is pulling us, and will this monster destroy Earth when we finally arrive?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "astronomers mapping space",
+            "label": "Mapping the Cosmos",
+            "other": "telescope",
+            "say": "So astronomers mapped thousands of nearby star systems to track our cosmic movement across the universe.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "But they found every single star system swerving toward the exact same location in space."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "milky_way",
+            "say": "So scientists named this mysterious invisible titan the Great Attractor."
+          },
+          {
+            "type": "footage",
+            "query": "telescope observing night sky",
+            "label": "Deep Space Telescopes",
+            "other": "observatory",
+            "say": "But when telescopes tried to zoom into that spot, they hit a wall of total blackness.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "So we realized our galaxy's dusty arms block our view, hiding the monster behind a thick curtain of stars."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "But you can imagine standing on a foggy playing field while an unseen magnet drags your shoes across the wet grass."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "You cannot see the magnet, but you feel the ground slide beneath your feet."
+          },
+          {
+            "type": "footage",
+            "query": "infrared space dust",
+            "label": "Infrared Vision",
+            "other": "nebula",
+            "say": "So astronomers fired powerful infrared light through the thick space dust to peek behind the dark curtain.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "But instead of one giant black hole, they discovered thousands of galaxies packed together like commuters jammed inside a crowded morning bus."
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "So this massive cluster pulls on space with the crushing gravitational force of tens of thousands of Milky Way galaxies."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "But its giant grip tugs on everything across hundreds of millions of light-years."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "sun",
+            "from_label": "Earth",
+            "to_label": "Sun",
+            "say": "So you might think our solar system will crash into this trap after a long cosmic journey."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "milky_way",
+            "say": "But here comes the twist that changes everything about our cosmic fate."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "So dark energy is stretching space itself, pushing galaxies apart faster than gravity can pull them together."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "milky_way",
+            "say": "But while the Great Attractor yanks on us during every second of your sleep, cosmic expansion pushes the target away even faster."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "galaxy",
+            "from_label": "Earth",
+            "to_label": "Great Attractor",
+            "say": "So we are sliding toward the monster while the monster constantly recedes into the void."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "But this means you will never feel the crash, nor will our Sun ever be swallowed by its pull.",
+            "mark": "check"
+          },
+          {
+            "type": "footage",
+            "query": "rocket launch",
+            "label": "Future Space Exploration",
+            "other": "spaceship",
+            "say": "Would you travel into that unknown darkness if we built a ship fast enough?",
+            "mark": "question",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Hidden Pull",
+          "badge": "1M mph",
+          "body": "galaxy"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Penumbra",
+        "credits": [
+          "European Southern Observatory (CC BY 4.0), Two telescopes observing the night sky at the",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 112,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 116,
+      "video_file_id": "BAACAgUAAxkDAAN0ayORWUYiffGxGPou-BFphJZ37xgAAmMiAAI1hSBVt2I_ecmMd4M9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T05:20:49+00:00"
-      }
+        "requested": "2026-12-17T05:20:49+00:00",
+        "file_id": "CQACAgUAAxkDAANyayOHdu80aEoUxsUpJ7_pT9b8eksAAjQiAAI1hSBVo9xj2NY76tw9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANyayOHdu80aEoUxsUpJ7_pT9b8eksAAjQiAAI1hSBVo9xj2NY76tw9BA",
+      "video_run": "49996193306",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAN1ayORWnKQA4FVNRYjTxohzFTkmWMAAmQiAAI1hSBVp2MEvOCV4mQ9BA"
     }
   },
   "reading": {
