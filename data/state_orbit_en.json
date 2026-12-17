@@ -1126,7 +1126,7 @@
     },
     "6": {
       "id": "6",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-17T10:16:43+00:00",
       "script": {
         "topic": "The Hidden Ocean of Europa",
@@ -1152,18 +1152,339 @@
           "James Webb telescope",
           "hydrothermal vent",
           "tube worms"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice shell",
+              "Hidden ocean",
+              "Rocky core"
+            ],
+            "value": "2 miles",
+            "say": "Right now, two miles beneath a shell of cracked ice,"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea diver",
+            "other": "underwater abyss",
+            "say": "you are floating in pitch-black seawater deeper than Mount Everest.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "jupiter",
+            "from_label": "Sun",
+            "to_label": "Europa",
+            "value": "400M miles",
+            "say": "So how can a frozen moon four hundred million miles from the Sun"
+          },
+          {
+            "type": "footage",
+            "query": "swimming pool",
+            "other": "heated pool water",
+            "mark": "question",
+            "say": "keep an ocean warmer than a heated swimming pool?",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "moon",
+            "big": "earth",
+            "ratio": 4.0,
+            "small_label": "Europa",
+            "big_label": "Earth",
+            "say": "But as you step onto Europa, you find a world barely the size of Australia."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "value": "-300°F",
+            "mark": "down",
+            "say": "So the surface temperature drops to three hundred degrees below zero within seconds."
+          },
+          {
+            "type": "footage",
+            "query": "boiling water freeze",
+            "other": "instant freeze water",
+            "say": "But a hot cup of tea tossed into this air would shatter on the ground like glass pellets.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "moon",
+            "say": "But beneath your heavy boots, the solid ground does not stay still."
+          },
+          {
+            "type": "footage",
+            "query": "cracking ice",
+            "other": "frozen lake crack",
+            "say": "So the ice groans and cracks like a frozen pond under a speeding school bus.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "warning",
+            "say": "But massive red fractures rip open across the white plains faster than you can run."
+          },
+          {
+            "type": "footage",
+            "query": "Hubble telescope",
+            "label": "Hubble Space Telescope",
+            "other": "space telescope",
+            "say": "So space telescopes photographed these giant red scars",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "jupiter",
+            "orbiter": "moon",
+            "mark": "question",
+            "say": "and wondered what cracked the shell."
+          },
+          {
+            "type": "footage",
+            "query": "Jupiter from Juno",
+            "label": "Jupiter",
+            "other": "Jupiter Great Red Spot",
+            "say": "But scientists quickly looked up at Jupiter looming directly above Europa's horizon.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "moon",
+            "mark": "arrow",
+            "say": "So Jupiter's monstrous gravity squeezes the tiny moon like a wet sponge on every single orbit."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice crust",
+              "Molten mantle",
+              "Iron core"
+            ],
+            "say": "So constant tidal stretching bends the rocky core back and forth like a metal paperclip."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "up",
+            "say": "But intense friction boils the interior rock up to hundreds of degrees."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice shell",
+              "Warm ocean",
+              "Rocky core"
+            ],
+            "say": "So this hidden furnace melts the ice cap from below"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice crust",
+              "60-mile ocean",
+              "Seafloor"
+            ],
+            "value": "60 miles",
+            "say": "and carves out a liquid ocean sixty miles deep."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Earth Oceans",
+                "value": 1.3,
+                "display": "1.3B km³"
+              },
+              {
+                "label": "Europa Ocean",
+                "value": 2.6,
+                "display": "2.6B km³"
+              }
+            ],
+            "say": "So Europa holds twice as much liquid water as every ocean on Earth combined."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "cross",
+            "say": "But cold water trapped in total darkness should still be completely sterile."
+          },
+          {
+            "type": "footage",
+            "query": "James Webb telescope",
+            "label": "James Webb Space Telescope",
+            "other": "JWST space",
+            "say": "So researchers searched Europa’s atmosphere for the chemical building blocks of living cells.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "geyser eruption",
+            "label": "Ice plume",
+            "other": "geyser blast",
+            "mark": "up",
+            "say": "But giant ice geysers suddenly erupted,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "jupiter",
+            "orbiter": "moon",
+            "value": "100 miles",
+            "say": "blasting sea spray a hundred miles into the black sky."
+          },
+          {
+            "type": "footage",
+            "query": "laboratory laser",
+            "label": "Spectrometer",
+            "other": "spectrum analysis",
+            "say": "So spectrometers analyzed that salty mist",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice shell",
+              "Carbon ocean",
+              "Rocky bed"
+            ],
+            "mark": "check",
+            "say": "and detected fresh carbon bubbling straight from the ocean floor."
+          },
+          {
+            "type": "footage",
+            "query": "hydrothermal vent",
+            "label": "Deep sea vent",
+            "other": "black smoker vent",
+            "say": "But volcanic chimneys down in the dark also pump hot minerals directly into the brine.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "say": "So this rich chemical soup provides all the calories living creatures need without any sunlight."
+          },
+          {
+            "type": "footage",
+            "query": "deep sea crab",
+            "label": "Hydrothermal crab",
+            "other": "white vent crab",
+            "say": "But on Earth, identical sunless vents crawl with ghost crabs,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "giant tube worms",
+            "label": "Hydrothermal tubeworms",
+            "other": "riftia tubeworms",
+            "say": "giant tubeworms, and thriving bacteria.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "Ice crust",
+              "Living ocean",
+              "Thermal floor"
+            ],
+            "mark": "target",
+            "say": "So the exact same biological cradle is churning inside Europa’s hidden sea right now."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "cross",
+            "say": "But scientists no longer ask if Europa can support life,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "question",
+            "say": "only whether it already does."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "mark": "check",
+            "say": "So finding even a single alien microbe here would prove our universe is alive everywhere."
+          },
+          {
+            "type": "footage",
+            "query": "bioluminescent ocean",
+            "label": "Abyssal ocean",
+            "other": "bioluminescence water",
+            "mark": "question",
+            "say": "So would you dare to dive beneath Europa’s ice to meet what is swimming in the dark?",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Life Inside Europa?",
+          "badge": "60 miles deep!",
+          "body": "moon"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "F  ASTILY (CC BY-SA 4.0), Outdoor swimming pool 1 2019-09-13.webm",
+          "Maxim Bilovitskiy (CC BY 4.0), Frozen drop.webm",
+          "Kevin Gill  from Los Angeles, CA, United (CC BY 2.0), Jupiter - Juno Perijove 7 (35536564290)",
+          "G. Edward Johnson (CC BY 3.0), Castle geyser 20190714 072044 VID.webm",
+          "null, null   null, null (CC BY 4.0), Cheminées hydrothermales sur le site Lucky Strike durant la campagne M",
+          "A. D. Rogers  et al. (CC BY 2.5), Dense mass of anomuran crab Kiwa around deep-",
+          "catalano82 (CC BY 2.0), Bioluminescent dinoflagellates",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 121,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 125,
+      "video_file_id": "BAACAgUAAxkDAAN9ayPaCzdK01XRqLMLY8HbOC2-10sAAhgkAAI1hSBVSzY32zxMZtY9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-17T10:16:45+00:00"
-      }
+        "requested": "2026-12-17T10:16:45+00:00",
+        "file_id": "CQACAgUAAxkDAAN7ayPQCBr-lNGrscIH-jFUag4cYVsAAvwjAAI1hSBV3GDJEkSHrsw9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAN7ayPQCBr-lNGrscIH-jFUag4cYVsAAvwjAAI1hSBV3GDJEkSHrsw9BA",
+      "video_run": "50048871477",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAN-ayPaDYZxSfSuKYGTMbshTxJYYroAAhkkAAI1hSBV_JbPWcxjQGc9BA"
     }
   },
   "reading": {
