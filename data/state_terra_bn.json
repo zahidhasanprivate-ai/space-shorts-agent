@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383616,
+  "telegram_offset": 824383617,
   "next_job_id": 10,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -1779,7 +1779,7 @@
     },
     "8": {
       "id": "8",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T05:32:49+00:00",
       "script": {
         "topic": "Cave of the Crystals in Naica",
@@ -2092,7 +2092,7 @@
       "script_msg_id": 79,
       "video_msg_id": 104,
       "video_file_id": "BAACAgUAAxkDAANoayUtiqqBMt-Nx0gqVVtZjzRvVsAAAnIgAAKXuylVwN-ljFmcdtw9BA",
-      "youtube_id": null,
+      "youtube_id": "Zw3Fmanvakg",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -2109,7 +2109,7 @@
     },
     "9": {
       "id": "9",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T10:26:22+00:00",
       "script": {
         "topic": "The Eternal Lightning of Catatumbo",
@@ -2135,18 +2135,300 @@
           "cumulonimbus cloud",
           "lightning strike water",
           "night thunderstorm horizon"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "কল্পনা করুন, আপনি মাঝরাতে একটি শান্ত হ্রদের বুকে নৌকায় ভাসছেন,",
+            "query": "lake boat night",
+            "other": "night lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অথচ মাথার ওপরের আকাশ প্রতি দুই সেকেন্ডে তীব্র আলোয় ফেটে পড়ছে!",
+            "query": "lightning storm night",
+            "other": "thunderstorm night",
+            "value": "২ সেকেন্ড",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু আশ্চর্যের বিষয় হলো,",
+            "query": "night sky lightning",
+            "other": "forked lightning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই অবিরাম বিদ্যুৎ চমকালেও আপনি কানের কাছে কোনো মেঘ ডাকার গর্জন শুনতে পাচ্ছেন না।",
+            "query": "distant lightning storm",
+            "other": "silent lightning",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 9.8,
+            "lon": -71.6,
+            "label": "লেক মারাকাইবো",
+            "say": "ভেনেজুয়েলার লেক মারাকাইবো নামের এই অদ্ভুত জায়গায়"
+          },
+          {
+            "type": "footage",
+            "say": "বছরে প্রায় তিনশো রাত এমন ভয়ংকর আলো জ্বলে।",
+            "query": "Catatumbo lightning",
+            "label": "মারাকাইবো",
+            "other": "continuous lightning",
+            "value": "৩০০ রাত",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু পৃথিবীর অন্য সব জায়গা বাদ দিয়ে কেবল এই একটি নির্দিষ্ট হ্রদেই",
+            "query": "lake Maracaibo aerial",
+            "other": "tropical lake night",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কেন গড়ে উঠলো পৃথিবীর সবচেয়ে বড় বজ্রপাতের কারখানা?",
+            "query": "multiple lightning strikes",
+            "other": "severe lightning storm",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি রাতে সেখানে দাঁড়িয়ে থাকেন,",
+            "query": "lake shore night",
+            "other": "calm water night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখের পলক ফেলার আগেই নীলাভ-সাদা আলো পুরো দিগন্তকে দুপুরের মতো পরিষ্কার করে তুলবে।",
+            "query": "bright lightning flash",
+            "other": "lightning illuminates landscape",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতি মিনিটে এখানে গড়ে চল্লিশ বারের বেশি সরাসরি বিদ্যুৎ মেঘ থেকে হ্রদের জলে আছড়ে পড়ে।",
+            "query": "lightning strike water",
+            "other": "ocean lightning strike",
+            "value": "৪০ বার",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এর উজ্জ্বলতা এতটাই তীব্র যে,",
+            "query": "intense lightning flare",
+            "other": "massive lightning bolt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রায় চারশো কিলোমিটার দূর থেকেও সমুদ্রের নাবিকেরা এটি দেখে নিজের জাহাজের পথ চিনে নেয়।",
+            "query": "ship night ocean",
+            "other": "ship stormy sea",
+            "value": "৪০০ কিমি",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই শত শত বছর ধরে নাবিকরা একে ডাকে \"মারাকাইবোর বাতিঘর\" নামে।",
+            "query": "sailing ship night",
+            "other": "old ship lightning",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই অন্তহীন আলো কোনো ভৌতিক জাদু নয়,",
+            "query": "purple lightning storm",
+            "other": "electrified storm clouds",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরং প্রকৃতির নিখুঁত এক বৈজ্ঞানিক নকশা।",
+            "query": "storm clouds timelapse",
+            "other": "atmospheric weather formation",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "হ্রদটির তিন পাশ ঘিরে সুবিশাল প্রাচীরের মতো দাঁড়িয়ে আছে আন্দিজ পর্বতমালা।"
+          },
+          {
+            "type": "footage",
+            "say": "দিনের বেলা তপ্ত রোদে হ্রদের পানি দ্রুত বাষ্প হয়ে আকাশে উড়তে শুরু করে।",
+            "query": "lake evaporation mist",
+            "other": "tropical lake sunshine",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সূর্যাস্তের পরেই পাহাড়ের চূড়া থেকে কনকনে ঠান্ডা বাতাস",
+            "query": "mountain sunset clouds",
+            "other": "Andes mountain peak",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তীব্র বেগে হ্রদের ওপর নেমে আসে।",
+            "query": "mountain wind rushing",
+            "other": "wind over water",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠান্ডা ও ভারী বাতাস তখন গরম বাষ্পকে বলপ্রয়োগ করে আকাশপানে ঠেলে তোলে।",
+            "query": "cumulus updraft cloud",
+            "other": "rising storm clouds",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে খুব কম সময়ে তৈরি হয় প্রায় বারো কিলোমিটার উঁচু দৈত্যাকার মেঘের পাহাড়।",
+            "query": "giant cumulonimbus cloud",
+            "other": "supercell storm cloud",
+            "value": "১২ কিমি",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মেঘের ভেতরের জলবিন্দু আর বরফকণাগুলো পরস্পরের সাথে ঘষা খেয়ে",
+            "query": "hail storm inside",
+            "other": "ice cloud collision",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তৈরি করে বিপুল পরিমাণ স্থির বিদ্যুৎ।",
+            "query": "intra cloud lightning",
+            "other": "spider lightning flash",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু বিজ্ঞানীরা বহু বছর ধরে বিশ্বাস করতেন,",
+            "query": "meteorologist radar screen",
+            "other": "weather research station",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হ্রদের তলদেশের তেলখনি থেকে নির্গত মিথেন গ্যাসই এই অনন্ত ঝড়ের আসল রহস্য।",
+            "query": "underwater methane bubbles",
+            "other": "lake oil platform",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই সম্প্রতি গবেষকরা আধুনিক স্যাটেলাইট এবং সংবেদনশীল সেন্সর নিয়ে গভীর অনুসন্ধান চালান।",
+            "query": "weather satellite Earth",
+            "other": "satellite storm tracking",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর তখনই সবার ধারণা বদলে গেল!",
+            "query": "radar weather map",
+            "other": "meteorology data graphic",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দেখা গেল মিথেন নয়, বরং উপত্যকার ভৌগোলিক গড়ন আর বাতাসের নির্দিষ্ট চক্রই তৈরি করে এই দানবীয় ঝড়।",
+            "query": "valley wind currents",
+            "other": "mountain valley storm",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর প্রচণ্ড দূরত্বের কারণে মেঘের গর্জন মাঝপথেই মিলিয়ে যায়,",
+            "query": "faraway storm horizon",
+            "other": "distant lightning night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই দূর থেকে একে মনে হয় এক অদ্ভুত নিঃশব্দ আলোর মহোৎসব।",
+            "query": "spectacular silent lightning",
+            "other": "night lightning show",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিরামহীন বজ্রপাত কিন্তু বায়ুমণ্ডলে প্রচুর ওজোন তৈরি করে",
+            "query": "stratosphere clouds glow",
+            "other": "upper atmosphere light",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আমাদের পৃথিবীকে ক্ষতিকর মহাজাগতিক রশ্মি থেকেও রক্ষা করে।",
+            "query": "atmosphere blue haze",
+            "other": "stratosphere horizon Earth",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি এমন টানা বজ্রপাতের রাতে লেকের মাঝে একা নৌকা ভাসানোর সাহস করবেন?",
+            "query": "boat stormy lake night",
+            "other": "lightning over water boat",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "নিঃশব্দ বজ্রপাতের রহস্য!",
+          "badge": "বছরে ৩০০ রাত!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "storm",
+        "music": "Penumbra",
+        "credits": [
+          "Josephjose07 (CC BY-SA 4.0), Night view from Punnamada Lake.webm",
+          "Martin Cox (CC BY 3.0), Distant Storm (52499742)",
+          "Trougnouf (CC BY 4.0), Lake Tenreuken at night in December, picture ",
+          "Валерия Бобыленко (CC BY 4.0), Lightning strike above a seashore city",
+          "Maxime Raynal  from France (CC BY 2.0), Port and lighthouse overnight storm with ligh",
+          "Peer Lawther  from Leeds, United Kingdom (CC BY 2.0), Autumnal Langdale (6163647149)",
+          "Fernando Flores (CC BY 3.0), Catatumbo Lightning (127737829)",
+          "Andrew Parlette  from Elkridge,MD, US (CC BY 4.0), Lightning over the Atlantic - Flickr - aparle",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 92,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 110,
+      "video_file_id": "BAACAgUAAxkDAANuayU2NtXxdYPdM7sJWwABIuLu6GVbAAJ5IAACl7spVQ55H9KDiZViPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-18T10:26:25+00:00"
-      }
+        "requested": "2026-12-18T10:26:25+00:00",
+        "file_id": "CQACAgUAAxkDAANnayUm_4sdL9GqoU1DrG73L_qvoC4AAlggAAKXuylVM8Az98cAAZ4oPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANnayUm_4sdL9GqoU1DrG73L_qvoC4AAlggAAKXuylVM8Az98cAAZ4oPQQ",
+      "video_run": "50299893735",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANvayU2OPyZo0hvoDVJmVrDVsB-4kgAAnogAAKXuylV-dUx8ibALrc9BA"
     }
   }
 }
