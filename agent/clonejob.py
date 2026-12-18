@@ -67,9 +67,12 @@ def _state_with(job_id: str) -> dict:
     saving it when this starts)."""
     import time
 
+    from .github import text_id
+
+    want = os.environ.get("CLONE_TEXT_ID", "").strip()  # the script may just have been corrected: wait for that version
     for _ in range(40):
         state = st.load()
-        if job_id in state["jobs"]:
+        if job_id in state["jobs"] and want in ("", text_id(state["jobs"][job_id]["script"]["script"])):
             return state
         print(f"  waiting for job #{job_id} to be saved…", flush=True)
         time.sleep(30)

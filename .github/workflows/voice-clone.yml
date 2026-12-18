@@ -27,6 +27,10 @@ on:
         description: "Which channel the video is for (orbit_bn, orbit_en, terra_en, terra_bn)"
         required: false
         default: "orbit_bn"
+      text_id:
+        description: "Mark of the script version to read (set by the agent)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -96,6 +100,8 @@ jobs:
             gh run download "$id" -n clone-in -D work/clone_in 2>/dev/null && echo "reading of run $id" && break
           done < runs.txt || true
       - id: prep
+        env:
+          CLONE_TEXT_ID: ${{ inputs.text_id }}
         run: python -m agent.clonejob prepare work/clone_in
       - uses: actions/upload-artifact@v4
         with:

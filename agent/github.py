@@ -1,6 +1,7 @@
 """Start the voice clone workflow and pick up its result (GitHub Actions REST API, GITHUB_TOKEN)."""
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -27,11 +28,16 @@ def _headers() -> dict:
             "X-GitHub-Api-Version": "2022-11-28"}
 
 
-def dispatch(job_id: str, voice: str) -> None:
+def text_id(text: str) -> str:
+    """A short mark of a script, so the voice run can tell it has the right version of it."""
+    return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
+def dispatch(job_id: str, voice: str, text: str) -> None:
     resp = requests.post(
         f"{API}/repos/{_repo()}/actions/workflows/{CLONE_WORKFLOW}/dispatches", headers=_headers(),
         json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
-              "inputs": {"job_id": str(job_id), "voice": voice, "channel": config.CHANNEL}},
+              "inputs": {"job_id": str(job_id), "voice": voice, "channel": config.CHANNEL, "text_id": text_id(text)}},
         timeout=30,
     )
     if resp.status_code not in (200, 204):

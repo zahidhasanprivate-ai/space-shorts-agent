@@ -479,7 +479,7 @@ def start_clone(job: dict, voice: str, quiet: bool = False) -> None:
     from . import github
 
     try:
-        github.dispatch(job["id"], voice)
+        github.dispatch(job["id"], voice, job["script"]["script"])
     except Exception as e:
         print(f"could not start the voice clone: {e}", flush=True)
         job["status"] = st.WAITING_VOICE
