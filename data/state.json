@@ -5900,283 +5900,238 @@
           "Jupiter radiation belt",
           "Jupiter magnetosphere"
         ],
+        "mood": "tense",
+        "setting": "fire",
+        "music": "Simplex",
+        "credits": [
+          "Giles Laurent (CC BY-SA 4.0), 007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
         "scenes": [
           {
-            "type": "footage",
-            "say": "কল্পনা করুন এমন এক ভয়ংকর নরক,",
-            "query": "volcano lava fountain",
-            "label": "গলিত লাভা",
-            "other": "active volcano",
-            "body": "galaxy"
-          },
-          {
-            "type": "footage",
-            "say": "যেখানে চারশোটিরও বেশি জীবন্ত আগ্নেয়গিরি থেকে",
-            "query": "Io moon volcano",
-            "label": "আইও চাঁদ",
-            "other": "Jupiter moon Io",
-            "value": "৪০০+ আগ্নেয়গিরি",
-            "mark": "warning",
-            "body": "galaxy"
-          },
-          {
             "type": "shot",
-            "say": "ফুটন্ত গলিত লাভা সোজা মহাকাশের শূন্যে ছিটকে উঠছে।",
-            "shot": "planet",
-            "body": "moon"
+            "say": "কল্পনা করুন এমন এক ভয়ংকর নরক,",
+            "body": "io",
+            "mark": "warning",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "say": "যেখানে চারশোটিরও বেশি জীবন্ত আগ্নেয়গিরি থেকে ফুটন্ত গলিত লাভা সোজা মহাকাশের শূন্যে ছিটকে উঠছে।",
+            "query": "volcano eruption lava plume",
+            "other": "lava fountain",
+            "value": "৪০০+",
+            "mark": "up",
+            "body": "galaxy"
           },
           {
             "type": "shot",
             "say": "কিন্তু এই রূপকথার মতো নরক কোনো অচেনা দূরের গ্যালাক্সিতে নয়,",
-            "shot": "galaxy",
-            "place": true
+            "place": false,
+            "shot": "galaxy"
           },
           {
-            "type": "shot",
+            "type": "orbit",
             "say": "এটি আমাদের সৌরজগতেই বৃহস্পতি গ্রহের চাঁদ আইও-এর বুকে অবস্থিত।",
-            "shot": "orbit",
             "center": "jupiter",
-            "orbiter": "moon",
-            "mark": "target"
-          },
-          {
-            "type": "shot",
-            "say": "কিন্তু বিজ্ঞানীদের মনে সবচেয়ে বড় প্রশ্ন ছিল,",
-            "shot": "planet",
-            "body": "moon",
-            "mark": "question"
-          },
-          {
-            "type": "shot",
-            "say": "আমাদের চাঁদের আকারের এই ছোট উপগ্রহটি",
-            "shot": "compare",
-            "small": "moon",
-            "big": "earth",
-            "ratio": 3.7,
-            "small_label": "আইও",
-            "big_label": "পৃথিবী"
-          },
-          {
-            "type": "shot",
-            "say": "মহাকাশের হাড়কাঁপানো ঠান্ডায় জমে বরফ না হয়ে কেন ফুটন্ত চুলার মতো জ্বলছে?",
-            "shot": "distance",
-            "from": "sun",
-            "to": "jupiter",
-            "from_label": "সূর্য",
-            "to_label": "বৃহস্পতি"
+            "orbiter": "io"
           },
           {
             "type": "footage",
-            "say": "আইও-এর ওপরের পৃষ্ঠ হিমাঙ্কের একশো ত্রিশ ডিগ্রি নিচে বরফে ঢাকা,",
-            "query": "sulfur ice",
-            "label": "হিমশীতল পৃষ্ঠ",
-            "other": "frozen sulfur",
-            "value": "-১৩০° সে.",
-            "mark": "down",
+            "say": "কিন্তু বিজ্ঞানীদের মনে সবচেয়ে বড় প্রশ্ন ছিল,",
+            "query": "astronomer at telescope",
+            "other": "observatory dome night",
+            "mark": "question",
             "body": "galaxy"
+          },
+          {
+            "type": "compare",
+            "say": "আমাদের চাঁদের আকারের এই ছোট উপগ্রহটি মহাকাশের হাড়কাঁপানো ঠান্ডায় জমে বরফ না হয়ে কেন ফুটন্ত চুলার মতো জ্বলছে?",
+            "small": "io",
+            "big": "moon",
+            "ratio": 1.05,
+            "small_label": "আইও",
+            "big_label": "চাঁদ"
+          },
+          {
+            "type": "shot",
+            "say": "আইও-এর ওপরের পৃষ্ঠ হিমাঙ্কের একশো ত্রিশ ডিগ্রি নিচে বরফে ঢাকা,",
+            "body": "io",
+            "value": "-১৩০° সে.",
+            "shot": "planet"
           },
           {
             "type": "shot",
             "say": "কিন্তু তার মাত্র কয়েক কিলোমিটার নিচেই টগবগ করে ফুটছে গলিত পাথরের এক সর্বগ্রাসী মহাসাগর।",
-            "shot": "layers",
-            "body": "moon",
+            "body": "io",
             "labels": [
-              "বরফের ভূত্বক",
-              "ম্যাগমা সাগর",
-              "ধাতব কেন্দ্র"
-            ]
+              "হিমায়িত তল",
+              "লাভার মহাসাগর",
+              "পাথুরে কোর"
+            ],
+            "shot": "layers"
           },
           {
             "type": "footage",
             "say": "আমরা এটি নিশ্চিতভাবে জানতে পারি ঊনিশশো উনআশি সালে,",
-            "query": "Voyager spacecraft",
-            "label": "ভয়েজার মহাকাশযান",
-            "other": "Voyager probe",
+            "query": "Voyager spacecraft launch",
+            "label": "ভয়েজার ১",
+            "other": "NASA spacecraft concept",
             "value": "১৯৭৯",
             "body": "galaxy"
           },
           {
             "type": "footage",
             "say": "যখন নাসার ভয়েজার মহাকাশযানের ক্যামেরায় পৃথিবীর বাইরে প্রথমবারের মতো মহাকাশে লাভা ছিটকে ওঠার ছবি ধরা পড়ে।",
-            "query": "Io volcano plume",
-            "label": "মহাকাশে অগ্ন্যুৎপাত",
-            "other": "volcanic plume",
-            "mark": "check",
+            "query": "Io Voyager volcano photo",
+            "label": "আইও-র লাভা উগুরন",
+            "other": "Jupiter Io voyager picture",
             "body": "galaxy"
           },
           {
             "type": "shot",
             "say": "কিন্তু আইও-এর ভেতরের এই অগ্নিকাণ্ড কোনো তেজস্ক্রিয় ক্ষয় দিয়ে তৈরি নয়,",
-            "shot": "planet",
-            "body": "moon",
-            "mark": "cross"
+            "body": "io",
+            "mark": "cross",
+            "shot": "planet"
           },
           {
             "type": "shot",
             "say": "এর পেছনে কাজ করছে মহাকর্ষের এক হিংস্র মহাজাগতিক কুস্তি।",
-            "shot": "gravity",
             "body": "jupiter",
-            "orbiter": "moon"
+            "orbiter": "io",
+            "shot": "gravity"
           },
           {
             "type": "shot",
             "say": "আইও-কে তার দানবীয় ভর দিয়ে নিজের দিকে টানছে বৃহস্পতি গ্রহ,",
-            "shot": "compare",
-            "small": "moon",
-            "big": "jupiter",
-            "ratio": 41.0,
-            "small_label": "আইও",
-            "big_label": "বৃহস্পতি",
-            "mark": "arrow"
-          },
-          {
-            "type": "shot",
-            "say": "কিন্তু ঠিক অন্য দিক থেকে তাকে নিয়মিত ছন্দে টানছে ইউরোপা এবং গ্যানিমিড নামের আরো দুটি প্রতিবেশী উপগ্রহ।",
-            "shot": "orbit",
-            "center": "jupiter",
-            "orbiter": "moon"
-          },
-          {
-            "type": "shot",
-            "say": "তাই আইও প্রতি মুহূর্তে এই দানবদের টানাহেঁচড়ায় পড়ে",
-            "shot": "gravity",
             "body": "jupiter",
-            "orbiter": "moon",
-            "mark": "warning"
+            "orbiter": "io",
+            "mark": "arrow",
+            "shot": "gravity"
           },
           {
-            "type": "footage",
-            "say": "ঠিক একটি সাধারণ রবারের বলের মতো অবিরাম দুমড়েমুচড়ে চ্যাপ্টা আর প্রসারিত হতে থাকে।",
-            "query": "squishing rubber ball",
-            "other": "rubber ball stress",
-            "body": "galaxy"
+            "type": "orbit",
+            "say": "কিন্তু ঠিক অন্য দিক থেকে তাকে নিয়মিত ছন্দে টানছে ইউরোপা এবং গ্যানিমিড নামের আরো দুটি প্রতিবেশী উপগ্রহ।",
+            "center": "jupiter",
+            "orbiter": "europa"
+          },
+          {
+            "type": "shot",
+            "say": "তাই আইও প্রতি মুহূর্তে এই দানবদের টানাহেঁচড়ায় পড়ে ঠিক একটি সাধারণ রবারের বলের মতো অবিরাম দুমড়েমুচড়ে চ্যাপ্টা আর প্রসারিত হতে থাকে।",
+            "body": "io",
+            "shot": "planet"
           },
           {
             "type": "footage",
             "say": "আপনি যদি হাতের তালুতে একটি রবারের বল নিয়ে খুব জোরে বারবার চাপতে থাকেন,",
-            "query": "hand squeezing ball",
-            "other": "squeezing stress ball",
+            "query": "squeezing rubber ball hand",
+            "other": "stress ball squeezing",
+            "mark": "arrow",
             "body": "galaxy"
           },
           {
-            "type": "shot",
+            "type": "footage",
             "say": "তবে দেখতে পাবেন কিছুক্ষণের মধ্যেই ঘর্ষণে বলটি গরম হয়ে উঠেছে।",
-            "shot": "planet",
-            "body": "moon",
-            "mark": "up"
+            "query": "thermal camera friction heat",
+            "other": "infrared thermal video",
+            "body": "galaxy"
           },
           {
             "type": "shot",
             "say": "ঠিক এই নিয়মে আইও-এর ভেতরের কোটি কোটি টন ভারী পাথুরে স্তরগুলো একে অপরের সাথে ঘষা খেয়ে তীব্র উত্তাপ তৈরি করে।",
-            "shot": "layers",
-            "body": "moon",
+            "body": "io",
             "labels": [
-              "পাথুরে স্তর",
-              "উত্তপ্ত লাভা স্তর",
-              "লোহার কেন্দ্র"
-            ]
-          },
-          {
-            "type": "footage",
-            "say": "ফলে আইও-এর পুরো ভেতরের অংশটি ফুটন্ত লাভার তরল সাগরে রূপ নিয়েছে।",
-            "query": "lava lake bubbling",
-            "label": "গলিত লাভা হ্রদ",
-            "other": "molten magma lake",
-            "body": "galaxy"
+              "পাথুরে ভূত্বক",
+              "ঘর্ষণজনিত উত্তাপ",
+              "গলিত কোর"
+            ],
+            "shot": "layers"
           },
           {
             "type": "shot",
+            "say": "ফলে আইও-এর পুরো ভেতরের অংশটি ফুটন্ত লাভার তরল সাগরে রূপ নিয়েছে।",
+            "body": "io",
+            "shot": "planet"
+          },
+          {
+            "type": "orbit",
             "say": "পৃথিবীর সমুদ্রে চাঁদের টানে জল বাড়ে,",
-            "shot": "orbit",
             "center": "earth",
             "orbiter": "moon"
           },
           {
             "type": "shot",
             "say": "কিন্তু আইও-র বুকে এই মহাকর্ষীয় টানে কঠিন পাথুরে মাটিই একশো মিটার উঁচু হয়ে আকাশে ওঠে আর নামে,",
-            "shot": "gravity",
             "body": "jupiter",
-            "orbiter": "moon",
+            "orbiter": "io",
             "value": "১০০ মিটার",
-            "mark": "up"
-          },
-          {
-            "type": "bars",
-            "say": "যা প্রায় একটি ত্রিশ তলা ভবনের সমান!",
-            "items": [
-              {
-                "label": "পৃথিবীর জোয়ার",
-                "value": 2.0,
-                "display": "২ মিটার"
-              },
-              {
-                "label": "আইও-র ভূমি জোয়ার",
-                "value": 100.0,
-                "display": "১০০ মিটার"
-              }
-            ]
+            "mark": "up",
+            "shot": "gravity"
           },
           {
             "type": "footage",
-            "say": "কিন্তু আপনি যদি আজ সেখানে দাঁড়ান, কোনো বাতাস না থাকায় ভয়াল এই বিস্ফোরণের কোনো শব্দই কানে শুনতে পাবেন না।",
-            "query": "spacewalk silent",
-            "label": "শব্দহীন মহাশূন্য",
-            "other": "astronaut in space",
+            "say": "যা প্রায় একটি ত্রিশ তলা ভবনের সমান!",
+            "query": "skyscraper tall building city",
+            "other": "modern high rise building",
+            "value": "৩০ তলা",
             "body": "galaxy"
           },
           {
             "type": "shot",
+            "say": "কিন্তু আপনি যদি আজ সেখানে দাঁড়ান,",
+            "body": "io",
+            "shot": "planet"
+          },
+          {
+            "type": "shot",
+            "say": "কোনো বাতাস না থাকায় ভয়াল এই বিস্ফোরণের কোনো শব্দই কানে শুনতে পাবেন না।",
+            "body": "io",
+            "mark": "lock",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
             "say": "তাই চরম নীরবতার ভেতর আপনি দেখতে পাবেন চারশো কিলোমিটার উঁচুতে ছিটকে ওঠা রক্তের মতো লাল আগুনের ফোয়ারা",
-            "shot": "distance",
-            "from": "jupiter",
-            "to": "moon",
-            "from_label": "বৃহস্পতি",
-            "to_label": "আইও",
+            "query": "giant volcanic erupting plume",
+            "other": "lava eruption night sky",
             "value": "৪০০ কিমি",
-            "mark": "up"
+            "body": "galaxy"
           },
           {
             "type": "footage",
             "say": "আর পায়ের নিচে হলদে গন্ধকের বরফ।",
-            "query": "sulfur mineral yellow",
-            "label": "গন্ধকের প্রলেপ",
-            "other": "volcanic sulfur",
+            "query": "yellow sulfur rock landscape",
+            "other": "sulfur field geothermal",
             "body": "galaxy"
           },
           {
             "type": "shot",
             "say": "সবচেয়ে ভয়ঙ্কর ব্যাপার হলো, আইও থেকে মহাকাশে ছড়িয়ে পড়া এই গ্যাস এর চারপাশকে এক মরণঘাতী তেজস্ক্রিয় ফাঁদে রূপান্তর করেছে।",
-            "shot": "magnetic",
             "body": "jupiter",
-            "mark": "warning"
+            "mark": "warning",
+            "shot": "magnetic"
           },
           {
             "type": "shot",
             "say": "তাই সেখানে পা রাখা যেকোনো মানুষের জন্য নিশ্চিত মৃত্যুদণ্ড।",
-            "shot": "planet",
-            "body": "jupiter",
-            "mark": "cross"
+            "body": "io",
+            "mark": "cross",
+            "shot": "planet"
           },
           {
             "type": "shot",
             "say": "আচ্ছা, আপনি কি সুযোগ পেলে মহাকাশের বুকে লাভার এই ভয়াল নাচ দেখতে যাবেন?",
-            "shot": "travel",
-            "vehicle": "ship",
-            "mark": "question"
+            "body": "io",
+            "mark": "question",
+            "shot": "planet"
           }
         ],
         "thumbnail": {
-          "text": "সৌরজগতের ফুটন্ত নরক!",
-          "badge": "৪০০+ আগ্নেয়গিরি",
-          "body": "moon"
-        },
-        "mood": "epic",
-        "setting": "fire",
-        "music": "Majestic Hills",
-        "credits": [
-          "Giles Laurent (CC BY-SA 4.0), 007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles",
-          "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+          "text": "সৌরজগতের সবচেয়ে নরক চাঁদ",
+          "badge": "৪০০+ আগ্নেয়গিরি!",
+          "body": "io"
+        }
       },
       "script_msg_id": 619,
       "video_msg_id": 627,
