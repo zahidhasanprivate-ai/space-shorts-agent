@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235181,
+  "telegram_offset": 749235182,
   "next_job_id": 8,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -1463,7 +1463,7 @@
     },
     "7": {
       "id": "7",
-      "status": "waiting_voice",
+      "status": "cloning",
       "created": "2026-12-18T00:23:39+00:00",
       "script": {
         "topic": "The Boiling River of the Amazon",
@@ -1499,8 +1499,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-18T01:58:15+00:00",
-        "tries": 3
+        "requested": "2026-12-18T03:31:43+00:00"
       }
     }
   }
