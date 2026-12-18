@@ -5231,7 +5231,7 @@
     },
     "26": {
       "id": "26",
-      "status": "cloning",
+      "status": "waiting_voice",
       "created": "2026-12-18T00:12:14+00:00",
       "script": {
         "topic": "Oumuamua the Interstellar Visitor",
