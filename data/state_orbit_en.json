@@ -1821,7 +1821,7 @@
     },
     "8": {
       "id": "8",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T05:21:53+00:00",
       "script": {
         "topic": "Spaghettification inside a black hole",
@@ -1847,19 +1847,283 @@
           "Cygnus X-1",
           "Messier 87",
           "star cluster"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "If you fall feet-first into a black hole,"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "sun",
+            "mark": "down",
+            "say": "gravity pulls on your boots millions of times harder than on your head."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "So your spine stretches like warm mozzarella cheese."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "question",
+            "say": "But does every black hole actually rip you apart before you touch its shadow?"
+          },
+          {
+            "type": "footage",
+            "query": "space telescope",
+            "other": "Hubble telescope",
+            "say": "So astronomers hunt for this gruesome process across deep space to find out.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "spacewalk astronaut",
+            "other": "astronaut in space",
+            "say": "But they cannot throw astronauts into the void,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "sun",
+            "say": "so they watch doomed stars instead."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "So when a wandering star swoops past a sleeping monster,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "sun",
+            "mark": "warning",
+            "say": "the beast grabs the star's front edge much harder than its back edge."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "sun",
+            "remnant": "black_hole",
+            "say": "So this violent tug-of-war snaps the star apart,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "sun",
+            "say": "stretching a fireball the size of a million playing fields into a thin ribbon of plasma."
+          },
+          {
+            "type": "footage",
+            "query": "supernova flare",
+            "other": "cosmic explosion",
+            "say": "But the monster swallows only half of that gas,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "other": "sun flare",
+            "say": "so blinding flares of X-rays flash across the cosmos.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "sun",
+            "mark": "question",
+            "say": "So you might wonder why gravity acts like such a cruel butcher on close objects."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "down",
+            "say": "On Earth, your feet stand slightly closer to the ground than your head,"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "other": "orbiting Earth",
+            "say": "but the difference is too tiny to feel.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "black_hole",
+            "big": "sun",
+            "ratio": 1000.0,
+            "small_label": "Black Hole",
+            "big_label": "Sun",
+            "say": "But a small black hole packs a whole sun into a ball no wider than a city bus,"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "earth",
+            "mark": "warning",
+            "say": "so gravity changes violently over every single inch."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "down",
+            "say": "If you fall toward it,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "the pull on your ankles overpowers your knees,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "so your joints break apart."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "So your blood rushes downward like water down a drain,"
+          },
+          {
+            "type": "footage",
+            "query": "astronaut helmet",
+            "other": "spacewalk helmet",
+            "say": "and your chest collapses.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "asteroid",
+            "say": "But the stretching never stops,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "so you turn into a strand of human pasta thinner than a string"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "arrow",
+            "say": "before reaching the dark edge."
+          },
+          {
+            "type": "footage",
+            "query": "Milky Way time-lapse",
+            "other": "night sky stars",
+            "say": "But here is the bizarre twist that changes what you thought.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "value": "10 billion",
+            "say": "You might think a supermassive monster ten billion times heavier than the Sun would crush you faster,"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "cross",
+            "say": "but the exact opposite happens."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "A giant black hole is so enormous that its border spreads wider than our solar system,"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "sun",
+            "say": "so the slope of gravity flattens out."
+          },
+          {
+            "type": "footage",
+            "query": "astronaut floating",
+            "other": "zero gravity",
+            "mark": "check",
+            "say": "So the pull on your head and toes stays almost equal,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "letting you float across the border completely unharmed."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "But as you look back, the entire universe shrinks into a glowing jewel behind you."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "warning",
+            "say": "So you only stretch and snap minutes later"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "as you plunge into the crushing center."
+          },
+          {
+            "type": "footage",
+            "query": "deep field galaxies",
+            "other": "Hubble deep field",
+            "mark": "question",
+            "say": "Would you take that one-way plunge if you could survive the fall?",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Survive a Black Hole?",
+          "badge": "10 Billion Suns",
+          "body": "black_hole"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Symmetry",
+        "credits": [
+          "ESA/Hubble &amp; NASA (CC BY 4.0), Stellar explosions in NGC 6984",
+          "Mike Wetzel (CC BY 3.0), Milky Way in Glen Canyon National Recreation Area.webm",
+          "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA (CC BY 4.0), Rubin Looks Deep Into a Famous Cosmic Field (selected excerpts) (noirl",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 137,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 148,
+      "video_file_id": "BAACAgUAAxkDAAOUayUGigABR62CCTeRszo0qT_xCh4dAAJwIgAC6c0pVV7tud1HLmkAAT0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-18T07:31:12+00:00",
-        "tries": 4
-      }
+        "tries": 4,
+        "file_id": "CQACAgUAAxkDAAOSayT7B9peDoHTtqBiDD0kLyHxgT0AAh8iAALpzSlVx9BD6rgV3is9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOSayT7B9peDoHTtqBiDD0kLyHxgT0AAh8iAALpzSlVx9BD6rgV3is9BA",
+      "video_run": "50265538543",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOVayUGj30_msVHpEZITi6gXRrhEBEAAnEiAALpzSlV50i9iMGTMPY9BA"
     }
   },
   "reading": {
