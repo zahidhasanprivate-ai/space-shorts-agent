@@ -1808,70 +1808,67 @@
         ],
         "mood": "mystery",
         "setting": "cave",
-        "music": "Ossuary 3 - Words",
+        "music": "Ossuary 7 - Resolve",
         "credits": [
-          "James St. John (CC BY 2.0), Mummy Ledge (Main Cave, Mammoth Cave, Kentuck",
-          "James St. John (CC BY 2.0), Goethite after gypsum (Cave of Swords, Naica ",
-          "James St. John (CC BY 2.0), Canyon passage (Boone Avenue, Mammoth Cave, K",
-          "James St. John (CC BY 2.0), White Cap Pegmatite intruding schist (Protero",
-          "James St. John (CC BY 2.0), Thin veins in host rock (Cripple Creek Diatre",
-          "Stephen Jacobs (Why Steve) (CC BY 4.0), African elephant walking",
-          "James St. John (CC BY 2.0), Fumarole & splashing hot spring (GGCGNN073) i",
-          "James St. John (CC BY 2.0), GGCGNN073 & GGCGNN074 (unnamed fumarole-hot s",
-          "Draeger (CC BY 4.0), Mask, gas (AM 612860-4)",
-          "4Neus (CC BY 2.0), Rio Dulce hot springs cave Guatemala 2007",
-          "James St. John (CC BY 2.0), Hot springs & Hot Creek (Long Valley Caldera,",
-          "James St. John (CC BY 2.0), Schalenblende (zinc-lead ore) (Early Cretaceo",
-          "James St. John (CC BY 2.0), Celestite in dolostone (Lockport Dolomite, Mi",
-          "Ed Uthman  from Houston, TX, USA (CC BY 2.0), Gypsum v. Selenite (4739680750)",
-          "Oregon Caves  from Cave Junction, USA (CC BY 2.0), Calcite Crystals (9939943773)",
+          "Alexander Van Driessche (CC BY 3.0), Cristales cueva de Naica",
+          "Oscar Rohena (CC BY 2.0), Underground river in Camuy, Puerto Rico",
+          "Mjwilso7 (CC BY 3.0), Selenite Crystals",
+          "Horace57 (CC BY 4.0), Underground mining at Hallion Hill, Andamooka",
+          "W.carter (CC BY 4.0), Drilling rig at a construction site in Tuntor",
+          "Thomas Quine (CC BY 2.0), Light enters cave through hole in ground (287",
+          "James St. John (CC BY 2.0), Travertine stalagmites (Crystal Onyx Cave, ne",
+          "Bering Land Bridge National Preserve (CC BY 2.0), Droplets (7977110417)",
+          "Aileen555 (CC BY 4.0), Carbonate crystal growth",
+          "ZDF/Terra X/ Story House Productions/ Sigrun Laste/ Jürgen Rehberg, André Götzma (CC BY 4.0), Tropfsteine als Indikatoren für den Klimawandel.webm",
+          "Jeffrey M. Vinocur (CC BY 2.5), Hemocytometer grid with human hair 100x",
+          "ZDF/Terra X/SPIEGEL TV/Christopher Gerisch/Tilman Remme/Reiner Bauer, Oliver Gur (CC BY 4.0), Blue Holes auf den Bahamas (CC BY 4.0).webm",
           "Planet maps: Solar System Scope, CC BY 4.0"
         ],
         "scenes": [
           {
             "type": "footage",
+            "query": "giant crystal cave",
+            "label": "নাইকা স্ফটিক গুহা",
+            "other": "underground cave",
             "say": "মাটির এক হাজার ফুট নিচে পা রাখলে মনে হবে আপনি ভিনগ্রহের কোনো জগতে এসে পড়েছেন,",
-            "query": "crystal cave interior",
-            "other": "giant cave crystals",
-            "value": "১,০০০ ফুট",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "crystal beam",
+            "other": "giant selenite",
             "say": "যেখানে দোতলা বাসের চেয়েও বড় চকচকে স্ফটিকের স্তম্ভ চারপাশ থেকে ধেয়ে আসছে।",
-            "query": "Naica crystal cave",
-            "other": "selenite crystals cave",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "underground cavern",
+            "other": "limestone cave",
             "say": "কিন্তু এই চোখ ধাঁধানো সৌন্দর্যের গুহায় সাধারণ পোশাকে পা রাখলে",
-            "query": "underground cave entrance",
-            "other": "deep cavern rocks",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "আপনি বিশ মিনিটের মধ্যে নিজের ফুসফুসের পানিতেই ডুবে মারা যাবেন!",
-            "query": "steam rising cave",
-            "other": "hot thermal mist",
+            "query": "steam cave",
+            "other": "cave vapor",
             "mark": "warning",
             "value": "২০ মিনিট",
+            "say": "আপনি বিশ মিনিটের মধ্যে নিজের ফুসফুসের পানিতেই ডুবে মারা যাবেন!",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "selenite crystals",
+            "other": "white crystal",
             "say": "মাটির এত গভীরে এই দানবীয় স্ফটিকের বন কীভাবে জন্ম নিল,",
-            "query": "huge white crystals",
-            "other": "underground crystal formations",
-            "mark": "question",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "extreme cave exploration",
+            "other": "caving adventure",
+            "mark": "question",
             "say": "আর কেনই বা এটি মানুষের জন্য এক নির্মম মৃত্যুকূপ?",
-            "query": "dark underground cavern",
-            "other": "deep cavern rock",
             "body": "earth"
           },
           {
@@ -1879,228 +1876,223 @@
             "shot": "globe",
             "lat": 27.85,
             "lon": -105.49,
-            "label": "নাইকা মরুভূমি",
+            "label": "নাইকা, মেক্সিকো",
             "say": "২০০০ সালে মেক্সিকোর নাইকা মরুভূমির গভীরে"
           },
           {
             "type": "footage",
+            "query": "underground mining",
+            "other": "silver mine",
             "say": "রুপা তোলার জন্য এক দল খনি শ্রমিক সুড়ঙ্গ খুঁড়ছিল।",
-            "query": "underground silver mine",
-            "other": "mine tunnel equipment",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "rock drilling",
+            "other": "tunnel machine",
             "say": "হঠাৎ তাদের ড্রিল একটি পাতলা পাথরের দেয়াল ভেঙে ফেলে,",
-            "query": "mining rock drill",
-            "other": "tunnel excavation drill",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "cave entrance light",
+            "other": "cavern opening",
             "say": "ফলে সামনে ভেসে ওঠে এক অবিশ্বাস্য দৃশ্য।",
-            "query": "bright cave opening",
-            "other": "cavern light breakthrough",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "gypsum crystals",
+            "other": "crystal formation",
             "say": "গুহার মেঝে থেকে ছাদ পর্যন্ত আড়াআড়ি উঠে গেছে শত শত ধবধবে সাদা স্বচ্ছ থাম।",
-            "query": "massive selenite beams",
-            "other": "giant crystal pillars",
-            "mark": "arrow",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "একেকটি থাম প্রায় বারো মিটার লম্বা",
-            "query": "huge crystal column",
-            "other": "large gypsum beam",
+            "query": "massive crystal pillar",
+            "other": "tall crystal",
             "value": "১২ মিটার",
+            "say": "একেকটি থাম প্রায় বারো মিটার লম্বা",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "এবং ওজন পঞ্চান্ন টন—",
-            "query": "giant mineral pillar",
-            "other": "heavy crystal pillar",
+            "query": "mineral crystal beam",
+            "other": "heavy rock crystal",
             "value": "৫৫ টন",
+            "say": "এবং ওজন পঞ্চান্ন টন—",
             "body": "earth"
           },
           {
-            "type": "footage",
-            "say": "যা পূর্ণবয়স্ক দশটি হাতির সমান ভারী!",
-            "query": "african elephants walking",
-            "other": "herd of elephants",
-            "value": "১০টি হাতি",
-            "body": "earth"
+            "type": "bars",
+            "items": [
+              {
+                "label": "১টি হাতি",
+                "value": 5.5,
+                "display": "৫.৫ টন"
+              },
+              {
+                "label": "১টি স্ফটিক",
+                "value": 55.0,
+                "display": "৫৫ টন"
+              }
+            ],
+            "say": "যা পূর্ণবয়স্ক দশটি হাতির সমান ভারী!"
           },
           {
             "type": "footage",
+            "query": "geothermal steam",
+            "other": "volcanic vapor",
             "say": "তবে দৃশ্যটি রূপকথার মতো লাগলেও ভেতরে ঢোকামাত্র এক অসহ্য ধাক্কা আপনাকে গ্রাস করবে।",
-            "query": "hot humid cave",
-            "other": "geothermal steam cavern",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "সেখানকার তাপমাত্রা প্রায় আটান্ন ডিগ্রি সেলসিয়াস,",
-            "query": "thermometer high heat",
-            "other": "heat wave shimmer",
-            "mark": "warning",
+            "query": "hot cave interior",
+            "other": "thermal cave",
             "value": "৫৮° সেলসিয়াস",
+            "mark": "up",
+            "say": "সেখানকার তাপমাত্রা প্রায় আটান্ন ডিগ্রি সেলসিয়াস,",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "আর বাতাসের আর্দ্রতা নিরানব্বই শতাংশ।",
-            "query": "dense water vapor",
-            "other": "thick cave fog",
+            "query": "dense underground fog",
+            "other": "misty cave",
             "value": "৯৯%",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "আপনি যদি সেখানে দাঁড়ান, তবে আপনার মনে হবে আপনি ফুটন্ত চায়ের কেটলির মুখে আটকে আছেন।",
-            "query": "boiling kettle steam",
-            "other": "steaming hot water",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "আমাদের শরীরের ভেতরের স্বাভাবিক তাপমাত্রা সাইত্রিশ ডিগ্রি,",
-            "query": "infrared thermal body",
-            "other": "human thermal scan",
-            "value": "৩৭° সেলসিয়াস",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "তাই গুহার এই অতিউত্তপ্ত ভেজা বাতাস ফুসফুসে টানলেই",
-            "query": "hot cave mist",
-            "other": "thermal cavern fog",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "তা বাষ্প থেকে সরাসরি তরল পানিতে রূপ নেয়।",
-            "query": "condensation water drops",
-            "other": "water droplets forming",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "ফলে শরীর ঠান্ডা হওয়ার বদলে ফুসফুসের ভেতরে পানি জমে গিয়ে মানুষের দম বন্ধ হয়ে আসে।",
-            "query": "water dripping rock",
-            "other": "wet cave walls",
             "mark": "warning",
+            "say": "আর বাতাসের আর্দ্রতা নিরানব্বই শতাংশ।",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "বিজ্ঞানীরা তাই পিঠে বরফের থলি",
-            "query": "caver protective suit",
-            "other": "extreme environment suit",
+            "query": "geyser steam vent",
+            "other": "boiling spring",
+            "say": "আপনি যদি সেখানে দাঁড়ান, তবে আপনার মনে হবে আপনি ফুটন্ত চায়ের কেটলির মুখে আটকে আছেন।",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "এবং বিশেষ অক্সিজেন মাস্ক পরে সেখানে গবেষণার সাহস দেখান।",
-            "query": "oxygen respirator mask",
-            "other": "spelunker safety gear",
-            "mark": "check",
+            "query": "thermal camera human",
+            "other": "infrared body scan",
+            "value": "৩৭° সেলসিয়াস",
+            "say": "আমাদের শরীরের ভেতরের স্বাভাবিক তাপমাত্রা সাইত্রিশ ডিগ্রি,",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "কিন্তু এমন ফুটন্ত নরকে এই নিখুঁত জ্যামিতিক স্ফটিকগুলো তৈরি হলো কীভাবে?",
-            "query": "crystal macro structure",
-            "other": "gypsum crystal facets",
+            "query": "water condensation drops",
+            "other": "steam droplets",
+            "say": "তাই গুহার এই অতিউত্তপ্ত ভেজা বাতাস ফুসফুসে টানলেই তা বাষ্প থেকে সরাসরি তরল পানিতে রূপ নেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "steamy mine tunnel",
+            "other": "misty shaft",
+            "mark": "cross",
+            "say": "ফলে শরীর ঠান্ডা হওয়ার বদলে ফুসফুসের ভেতরে পানি জমে গিয়ে মানুষের দম বন্ধ হয়ে আসে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "protective cooling suit",
+            "label": "বিশেষ বরফের স্যুট",
+            "other": "hazmat suit cave",
+            "say": "বিজ্ঞানীরা তাই পিঠে বরফের থলি এবং বিশেষ অক্সিজেন মাস্ক পরে সেখানে গবেষণার সাহস দেখান।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crystal macro",
+            "other": "geometric minerals",
             "mark": "question",
+            "say": "কিন্তু এমন ফুটন্ত নরকে এই নিখুঁত জ্যামিতিক স্ফটিকগুলো তৈরি হলো কীভাবে?",
             "body": "earth"
           },
           {
-            "type": "shot",
-            "shot": "volcano",
-            "say": "অনুসন্ধান করে দেখা গেল, এই গুহার ঠিক নিচেই ঘুমিয়ে ছিল উত্তপ্ত গলিত ম্যাগমা।"
+            "type": "footage",
+            "query": "magma chamber",
+            "label": "ভূগর্ভস্থ ম্যাগমা",
+            "other": "molten lava",
+            "say": "অনুসন্ধান করে দেখা গেল, এই গুহার ঠিক নিচেই ঘুমিয়ে ছিল উত্তপ্ত গলিত ম্যাগমা।",
+            "body": "earth"
           },
           {
             "type": "footage",
-            "say": "সেই লাভা লাখ লাখ বছর ধরে গুহার ভূগর্ভস্থ পানিকে ঠিক পঞ্চাশ ডিগ্রি সেলসিয়াসে গরম করে রেখেছিল।",
-            "query": "subterranean geothermal pool",
-            "other": "hot spring cave",
+            "query": "underground hot spring",
+            "other": "thermal mineral water",
             "value": "৫০° সেলসিয়াস",
+            "say": "সেই লাভা লাখ লাখ বছর ধরে গুহার ভূগর্ভস্থ পানিকে ঠিক পঞ্চাশ ডিগ্রি সেলসিয়াসে গরম করে রেখেছিল।",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "dissolved minerals water",
+            "other": "mineral solution",
             "say": "ফলে পানিতে প্রচুর পরিমাণে খনিজ জিপসাম দ্রবীভূত হয়ে যায়।",
-            "query": "mineral rich water",
-            "other": "calcium sulfate water",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "crystal growth",
+            "other": "microscopic crystal",
             "say": "তাপমাত্রা একটানা একই থাকায় জিপসামের অণুগুলো একটির ওপর আরেকটি অবিশ্বাস্য শৃঙ্খলায় জমতে শুরু করে।",
-            "query": "crystal growth timelapse",
-            "other": "mineral crystallization",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "slow water drip",
+            "other": "cave stalactite",
             "say": "তবে এই বৃদ্ধির গতি ছিল চরম ধীর।",
-            "query": "selenite crystal close",
-            "other": "natural gypsum mineral",
             "body": "earth"
           },
           {
             "type": "footage",
+            "query": "hair microscope",
+            "other": "single human hair",
             "say": "বিজ্ঞানীদের হিসেবে, প্রতি শতাব্দীতে স্ফটিকগুলো মাত্র একটি পাতলা চুলের সমান বেড়েছে!",
-            "query": "human hair strand",
-            "other": "hair macro zoom",
-            "mark": "lock",
             "body": "earth"
           },
           {
             "type": "footage",
-            "say": "ফলে চোখের সামনের একটি স্তম্ভ গড়ে উঠতে সময় লেগেছে অন্তত পাঁচ লাখ বছর।",
-            "query": "giant selenite pillar",
-            "other": "crystal cave monument",
+            "query": "colossal crystal formation",
+            "other": "giant gypsum",
             "value": "৫,০০,০০০ বছর",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "say": "এখন খনির কাজ স্থায়ীভাবে বন্ধ করায় গুহাটি আবারও সম্পূর্ণ পানির নিচে তলিয়ে গেছে।",
-            "query": "underwater cave exploration",
-            "other": "flooded mine cavern",
+            "say": "ফলে চোখের সামনের একটি স্তম্ভ গড়ে উঠতে সময় লেগেছে অন্তত পাঁচ লাখ বছর।",
             "body": "earth"
           },
           {
             "type": "shot",
             "shot": "underwater",
             "look": "deep",
-            "say": "কিন্তু মানুষের কোলাহল মুছে যাওয়ায় স্ফটিকগুলো সেই ফুটন্ত জলের আঁধারে আজও নীরবে বড় হচ্ছে।"
+            "say": "এখন খনির কাজ স্থায়ীভাবে বন্ধ করায় গুহাটি আবারও সম্পূর্ণ পানির নিচে তলিয়ে গেছে।"
           },
           {
             "type": "footage",
-            "say": "আপনি কি বরফের স্যুট পরে এই অবিশ্বাস্য গুহায় বিশ মিনিট কাটাতে রাজি আছেন?",
-            "query": "cave of crystals",
-            "other": "Naica cave giant",
+            "query": "flooded cave system",
+            "other": "underwater cavern",
+            "say": "কিন্তু মানুষের কোলাহল মুছে যাওয়ায় স্ফটিকগুলো সেই ফুটন্ত জলের আঁধারে আজও নীরবে বড় হচ্ছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "speleologist crystal cave",
+            "other": "cave scientist",
             "mark": "question",
-            "value": "২০ মিনিট",
+            "say": "আপনি কি বরফের স্যুট পরে এই অবিশ্বাস্য গুহায় বিশ মিনিট কাটাতে রাজি আছেন?",
             "body": "earth"
           }
         ],
         "thumbnail": {
-          "text": "মৃত্যু গুহার রহস্য",
-          "badge": "৫৮° সেলসিয়াস!",
+          "text": "মৃত্যু গুহার স্ফটিক!",
+          "badge": "৫৮° সেলসিয়াস",
           "body": "earth"
         }
       },
       "script_msg_id": 79,
-      "video_msg_id": 95,
-      "video_file_id": "BAACAgUAAxkDAANfayUVes7TNlTaDyfP674vJdMNpgYAAuUfAAKXuylVZ6HXujM1oyQ9BA",
+      "video_msg_id": 99,
+      "video_file_id": "BAACAgUAAxkDAANjayUjwhkpAXFvQ02tgyz2ckGnz0YAAjQgAAKXuylV0fGMhH51VCo9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -2112,9 +2104,9 @@
       },
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAANXayT5VCXRGmnMhCUDjkdlJD2vpQQAAkIfAAKXuylV9d-5at2ENbo9BA",
-      "video_run": "50276825609",
+      "video_run": "50285158529",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAANgayUVfP31ioE6gbOSYFDS8II-eRQAAuYfAAKXuylVbQ3HH_d5wn89BA"
+      "thumb_file_id": "BQACAgUAAxkDAANkayUjxiRHo3ASKoh8JC-x8-xoqjEAAjUgAAKXuylVRLRrcaxVP489BA"
     },
     "9": {
       "id": "9",
