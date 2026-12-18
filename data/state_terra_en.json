@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235182,
+  "telegram_offset": 749235183,
   "next_job_id": 9,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -1465,7 +1465,7 @@
     },
     "7": {
       "id": "7",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T00:23:39+00:00",
       "script": {
         "topic": "The Boiling River of the Amazon",
@@ -1796,7 +1796,7 @@
       "script_msg_id": 93,
       "video_msg_id": 105,
       "video_file_id": "BAACAgUAAxkDAANpayTRycZ9nJ2Myh3nt-oUL4ImI-4AAhMjAAL4hChVPOUfAAHam31HPQQ",
-      "youtube_id": null,
+      "youtube_id": "azDTNQ4AuHo",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -1813,7 +1813,7 @@
     },
     "8": {
       "id": "8",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T05:21:11+00:00",
       "script": {
         "topic": "The Giant Crystal Cave of Naica",
@@ -1839,19 +1839,330 @@
           "underground magma chamber",
           "crystal fluid inclusions",
           "flooded cave tunnel"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 27.8522,
+            "lon": -105.4964,
+            "label": "Naica Cave",
+            "say": "If you step inside this cavern beneath the Mexican desert,"
+          },
+          {
+            "type": "footage",
+            "query": "hot steam condensation",
+            "other": "steamy cave",
+            "mark": "warning",
+            "say": "the air is so hot and wet that your own lungs begin to drown in water.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "giant crystal cave",
+            "label": "Cave of the Crystals",
+            "other": "Naica cave crystals",
+            "say": "Giant glowing white beams tower above you like fallen skyscrapers.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "massive gypsum beam",
+            "other": "crystal cavern explorer",
+            "mark": "question",
+            "say": "But how did solid crystals grow bigger than city buses inside pitch-black rock?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice cooling suit",
+            "other": "spelunker protective gear",
+            "say": "To survive here, you must strap on a heavy suit packed with ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "respirator breathing mask",
+            "other": "oxygen mask cave",
+            "say": "and breathe chilled air through a specialized respirator.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "digital thermometer heat",
+            "other": "extreme heat gauge",
+            "value": "136 °F",
+            "say": "The chamber sits at one hundred thirty-six degrees Fahrenheit,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "boiling steam vent",
+            "other": "dense cave fog",
+            "value": "100%",
+            "mark": "warning",
+            "say": "with humidity near one hundred percent.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sweating skin closeup",
+            "other": "human perspiration macro",
+            "mark": "cross",
+            "say": "So without protective gear, sweat cannot evaporate from your burning skin,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "thermal camera human",
+            "other": "infrared body heat",
+            "value": "10 min",
+            "mark": "down",
+            "say": "and your body overheats in under ten minutes.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Naica crystal explorer",
+            "label": "Naica, Mexico",
+            "other": "surreal crystal landscape",
+            "say": "Yet walking through the steam feels like stepping onto an alien world.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "colossal crystal pillar",
+            "other": "huge selenite beam",
+            "value": "38 ft",
+            "say": "The tallest beam stretches thirty-eight feet long",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "african elephants walking",
+            "other": "elephant herd",
+            "say": "and weighs as much as four adult elephants.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "limestone cave opening",
+            "other": "dark cavern entrance",
+            "mark": "cross",
+            "say": "But these mineral giants were never meant to touch the open air.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "heavy industrial pump",
+            "other": "mine water pumps",
+            "say": "Miners only found them because giant industrial pumps",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flooding water pipe",
+            "other": "gushing water tunnel",
+            "say": "drained millions of gallons of scalding water from the mountain.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "Deep underground, a chamber of red-hot magma acted like a giant kitchen stove."
+          },
+          {
+            "type": "footage",
+            "query": "boiling geothermal pool",
+            "other": "hot spring water",
+            "say": "This furnace heated mineral-rich water inside a sealed stone oven.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "subterranean thermal spring",
+            "other": "cave mineral water",
+            "value": "500,000 yr",
+            "say": "So for five hundred thousand continuous years,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater limestone cave",
+            "other": "deep submerged cave",
+            "mark": "lock",
+            "say": "the water temperature never dropped.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dissolved mineral fluid",
+            "other": "liquid chemical reaction",
+            "say": "At that exact heat, dissolved gypsum could no longer float freely in the flood.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crystallization microscope",
+            "other": "crystal growth timelapse",
+            "mark": "up",
+            "say": "So the minerals began stacking together, atom by single atom.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "black cave chamber",
+            "other": "dark cave void",
+            "say": "Nothing disturbed the silent dark.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crystal edge closeup",
+            "other": "sharp mineral facet",
+            "mark": "check",
+            "say": "No earthquakes shattered their sharp edges.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "selenite crystal growing",
+            "other": "crystal facet macro",
+            "say": "So they grew at an impossibly slow creep,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "human hair microscope",
+            "other": "microscopic fiber width",
+            "value": "1 hair",
+            "say": "adding just the width of a single hair each century.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "towering crystal beams",
+            "other": "monolithic gypsum pillar",
+            "mark": "target",
+            "say": "A single crystalline beam took longer to form than all of recorded human history.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "translucent crystal surface",
+            "other": "crystal internal light",
+            "mark": "arrow",
+            "say": "But here is the twist.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crystal fluid inclusion",
+            "other": "liquid droplet trapped in mineral",
+            "say": "Trapped inside tiny fluid pockets deep in the crystal cores,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "living bacteria microscope",
+            "label": "Ancient Microbes",
+            "other": "extremophile microbes",
+            "say": "scientists discovered ancient living microbes.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microbial colonies dividing",
+            "other": "deep subsurface life",
+            "value": "50,000 yr",
+            "mark": "lock",
+            "say": "These bizarre bacteria survived locked in stone for fifty thousand years",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "raw sulfur mineral",
+            "other": "iron pyrite rock",
+            "say": "by feeding on raw iron and sulfur.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "abandoned mining machinery",
+            "other": "shutting down mine valve",
+            "say": "So mining companies shut off the pumps",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "water rising in cavern",
+            "other": "flooding underground cave",
+            "say": "and let boiling groundwater flood the cavern once again.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater crystal cavern",
+            "other": "submerged giant crystals",
+            "mark": "up",
+            "say": "The colossal crystals are growing right now in the pitch-black water.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave explorer ice suit",
+            "other": "respirator suit spelunker",
+            "mark": "question",
+            "say": "Would you put on an ice suit to visit this underground furnace?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Deadly Crystal Cave",
+          "badge": "136°F Trap!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Alexander Van Driessche (CC BY 3.0), Cristales cueva de Naica",
+          "Unknown author Unknown author (CC BY 4.0), Gas mask (AM 682251-4)",
+          "Carl Lindberg (CC BY 2.5), Ngararatuatara",
+          "James St. John (CC BY 2.0), Gypsum speleothem (Cleaveland Avenue, Mammoth",
+          "James St. John (CC BY 2.0), Berkeley Pit & Continental Mine (Butte, Monta",
+          "G. Edward Johnson (CC BY 4.0), Blesi Boiling hot spring Iceland 2026-02-06 0",
+          "James St. John (CC BY 2.0), Travertine drapery (cave bacon) (Crystal Onyx",
+          "James St. John (CC BY 2.0), Black smoker rocks (sulfidic wad) (Helen Iron",
+          "James St. John (CC BY 2.0), Paleo-seafloor black smoker rocks in siderite",
+          "Pksois23 (CC BY-SA 4.0), Crystalization of Copper Sulfate.webm",
+          "James St. John (CC BY 2.0), Geode (Soledade, Rio Grande do Sul, Brazil) 3",
+          "Чуликова (CC BY 4.0), Человеческий волос под микроскопом",
+          "Steve Jurvetson  from Los Altos, USA (CC BY 2.0), Extremophiles (4750506867)",
+          "James St. John (CC BY 2.0), Calcite with two-beam interference colors & n",
+          "Cortez Salvatore De Leon , editing by  W (CC BY 4.0), A variety of quartz Maramureş diamonds, edite",
+          "James St. John (CC BY 2.0), Pyrite crystals in magnetite-quartz banded ir",
+          "Kecko (CC BY 2.0), St. Margrethenberg - Underground Lake (905214",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 101,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 112,
+      "video_file_id": "BAACAgUAAxkDAANwayTq9OhscNU3bEwZO9bdEVVXRl4AAnojAAL4hChVyNACAAEhiz4PPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-18T05:43:11+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAANsayTi4OJ_qOEaYtZE1ugCDk0aTkoAAmwjAAL4hChVTd3PUqdAHDk9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANsayTi4OJ_qOEaYtZE1ugCDk0aTkoAAmwjAAL4hChVTd3PUqdAHDk9BA",
+      "video_run": "50249979849",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANxayTq9rU-K2fbFlYIM7yDa_nu1zEAAnsjAAL4hChV31gT8mCN4wM9BA"
     }
   }
 }
