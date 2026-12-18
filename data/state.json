@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818148,
+  "telegram_offset": 284818149,
   "next_job_id": 29,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -5560,7 +5560,7 @@
     },
     "27": {
       "id": "27",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T05:15:31+00:00",
       "script": {
         "topic": "HD 189733b the glass rain planet",
@@ -5857,7 +5857,7 @@
       "script_msg_id": 605,
       "video_msg_id": 634,
       "video_file_id": "BAACAgUAAxkDAAICemslP0_4oI7Xf59KpmAjgkGFJxvKAAJeJAACJnswVZ-ymfx0jzfMPQQ",
-      "youtube_id": null,
+      "youtube_id": "y8Dgt6FRuwU",
       "parts": [],
       "part_voices": {},
       "clone": {
