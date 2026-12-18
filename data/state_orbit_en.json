@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182627,
+  "telegram_offset": 265182628,
   "next_job_id": 8,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -1492,7 +1492,7 @@
     },
     "7": {
       "id": "7",
-      "status": "waiting_voice",
+      "status": "cloning",
       "created": "2026-12-18T00:17:30+00:00",
       "script": {
         "topic": "The Boomerang Nebula",
@@ -1528,8 +1528,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-18T02:11:14+00:00",
-        "tries": 3
+        "requested": "2026-12-18T03:32:05+00:00"
       }
     }
   },
