@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182628,
-  "next_job_id": 8,
+  "next_job_id": 9,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -8,7 +8,8 @@
     "Diamond Rain on Neptune",
     "The Great Attractor",
     "The Hidden Ocean of Europa",
-    "The Boomerang Nebula"
+    "The Boomerang Nebula",
+    "Spaghettification inside a black hole"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -23,7 +24,8 @@
       "16:15"
     ],
     "2026-12-18": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -1529,6 +1531,47 @@
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-18T03:32:05+00:00"
+      }
+    },
+    "8": {
+      "id": "8",
+      "status": "cloning",
+      "created": "2026-12-18T05:21:53+00:00",
+      "script": {
+        "topic": "Spaghettification inside a black hole",
+        "title": "Can You Survive Falling Into a Black Hole?",
+        "script": "If you fall feet-first into a black hole, gravity pulls on your boots millions of times harder than on your head. So your spine stretches like warm mozzarella cheese. But does every black hole actually rip you apart before you touch its shadow? So astronomers hunt for this gruesome process across deep space to find out. But they cannot throw astronauts into the void, so they watch doomed stars instead. So when a wandering star swoops past a sleeping monster, the beast grabs the star's front edge much harder than its back edge. So this violent tug-of-war snaps the star apart, stretching a fireball the size of a million playing fields into a thin ribbon of plasma. But the monster swallows only half of that gas, so blinding flares of X-rays flash across the cosmos. So you might wonder why gravity acts like such a cruel butcher on close objects. On Earth, your feet stand slightly closer to the ground than your head, but the difference is too tiny to feel. But a small black hole packs a whole sun into a ball no wider than a city bus, so gravity changes violently over every single inch. If you fall toward it, the pull on your ankles overpowers your knees, so your joints break apart. So your blood rushes downward like water down a drain, and your chest collapses. But the stretching never stops, so you turn into a strand of human pasta thinner than a string before reaching the dark edge. But here is the bizarre twist that changes what you thought. You might think a supermassive monster ten billion times heavier than the Sun would crush you faster, but the exact opposite happens. A giant black hole is so enormous that its border spreads wider than our solar system, so the slope of gravity flattens out. So the pull on your head and toes stays almost equal, letting you float across the border completely unharmed. But as you look back, the entire universe shrinks into a glowing jewel behind you. So you only stretch and snap minutes later as you plunge into the crushing center. Would you take that one-way plunge if you could survive the fall?",
+        "description": "Falling into a black hole triggers a deadly process called spaghettification. But depending on the size of the cosmic monster, you might actually cross the event horizon completely unharmed before meeting your fate. Here is what would really happen to your body if you took the plunge.",
+        "tags": [
+          "black hole",
+          "spaghettification",
+          "space",
+          "astronomy",
+          "event horizon",
+          "astrophysics",
+          "supermassive black hole",
+          "physics",
+          "science facts",
+          "space science"
+        ],
+        "image_queries": [
+          "black hole",
+          "accretion disk",
+          "Earth from space",
+          "Cygnus X-1",
+          "Messier 87",
+          "star cluster"
+        ]
+      },
+      "script_msg_id": 137,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-18T05:21:55+00:00"
       }
     }
   },
