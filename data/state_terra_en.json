@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235183,
-  "next_job_id": 9,
+  "next_job_id": 10,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -9,7 +9,8 @@
     "The Booming Sand Dunes of Nevada",
     "The Mystery of Blood Falls",
     "The Boiling River of the Amazon",
-    "The Giant Crystal Cave of Naica"
+    "The Giant Crystal Cave of Naica",
+    "The petrifying waters of Lake Natron"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -25,7 +26,8 @@
     ],
     "2026-12-18": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -2163,6 +2165,47 @@
       "video_run": "50249979849",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANxayTq9rU-K2fbFlYIM7yDa_nu1zEAAnsjAAL4hChV31gT8mCN4wM9BA"
+    },
+    "9": {
+      "id": "9",
+      "status": "cloning",
+      "created": "2026-12-18T10:30:40+00:00",
+      "script": {
+        "topic": "The petrifying waters of Lake Natron",
+        "title": "The African Lake That Turns Animals to Stone",
+        "script": "Imagine stepping into water so harsh it can strip the skin off your feet in seconds and preserve fallen creatures as stone. You are looking at Lake Natron in northern Tanzania, a shallow pool glowing bright crimson under the African sun. How can a lake on our living planet act like an ancient embalming workshop, yet support life at the very same time? To uncover the secret, you must look thirty miles south to an active volcano called Ol Doinyo Lengai. This volcano bleeds a bizarre black lava rich in sodium carbonate, unlike any other mountain on Earth. Rain washes these strange volcanic salts straight down into the basin, but no river flows out to drain them. So the scorching equatorial sun bakes the shallow water all day long. The water evaporates rapidly, but the heavy volcanic minerals stay behind and turn into a caustic chemical soup. In fact, the lake becomes as alkaline as household bleach, with a pH climbing past ten point five. Its temperature also surges past one hundred and forty degrees Fahrenheit, hotter than the hottest cup of tea you can safely hold. If a bird or bat crashes into this still, reflective surface, the caustic brine quickly burns their eyes and lungs. The animal drowns, but the dense salts immediately stop its body from rotting away. Sodium carbonate and baking soda soak directly into the feathers and flesh, calcifying the corpse into a rigid, chalky mummy. Local photographers find these eerie, lifelike statues washed onto the crusty shore, perfectly frozen in time. So you might think this deadly red cauldron is completely abandoned by nature. But here is the astonishing twist that changes everything. This toxic graveyard is actually the single most important flamingo nursery on the face of the planet. Over two million lesser flamingos fly here every single year to build their mud nests right in the center of the caustic lake. Their long legs are covered in tough, leathery scales that resist the burning alkaline brine. Hyenas and wild dogs cannot chase them, because the burning chemical water strips the skin off any predator that tries to wade in. So a deadly chemical trap becomes a perfect fortress for new life. Would you dare dip a toe into this red pool?",
+        "description": "Discover the bizarre chemistry behind Lake Natron, an African lake capable of calcifying fallen animals into statue-like mummies. Learn how an unusual nearby volcano fuels this caustic crimson basin and why millions of flamingos rely on it to survive. Explore Earth's most dangerous yet protective natural nursery.",
+        "tags": [
+          "Lake Natron",
+          "Tanzania",
+          "nature mysteries",
+          "Ol Doinyo Lengai",
+          "lesser flamingos",
+          "earth science",
+          "extreme environments",
+          "petrified animals",
+          "strange places",
+          "volcanic lakes"
+        ],
+        "image_queries": [
+          "Lake Natron",
+          "Ol Doinyo Lengai",
+          "calcified bird",
+          "red lake water",
+          "lesser flamingos",
+          "flamingo mud nest"
+        ]
+      },
+      "script_msg_id": 115,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-18T10:30:42+00:00"
+      }
     }
   }
 }
