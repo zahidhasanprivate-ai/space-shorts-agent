@@ -17,11 +17,14 @@ state the most surprising fact at once (no greeting, no "in this video"). In the
 two, raise the question the video will answer, and answer it only near the end. Build it up step by
 step: what it is, how we know, how it works, a twist that changes what the viewer thought, and what
 it means for them. Something new (a fact, a picture, a turn) must come every 8-10 seconds, and every
-sentence must lead to the next one with "but" or "so", not "and then". Write for the eye: each sentence
+sentence must follow from the one before it, as its result or as a surprise, never as just another fact.
+Vary how sentences begin: at most three in the whole script may begin with "So" or "But" (or their
+{language} words), never two in a row. Write for the eye: each sentence
 describes something that happens and can be shown (something moves, falls, grows, swallows, breaks). Make people feel it is about
 them: compare sizes, times and dangers with things from everyday life (a playing field, a bus ride,
 a cup of tea, the length of one sleep), say what they would see, hear or feel if they stood there.
-Keep every sentence short. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact.
+Keep every sentence short. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact,
+every year, temperature and size as the sources give it, every comparison worked out.
 End with one short line that invites a comment (a question to the viewer).
 
 Pick ONE new topic yourself. It must be clearly different from every topic in this list of
@@ -147,14 +150,14 @@ def _limit(resp) -> tuple:
 
 
 def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False,
-                sharp: bool = False) -> dict:
+                sharp: bool = False, calm: bool = False) -> dict:
     """images: JPEG bytes Gemini should look at. light: a small job that can be done without."""
     import base64
 
     parts = [{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images or []]
     payload = {
         "contents": [{"role": "user", "parts": [*parts, {"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light else 1.0},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light or calm else 1.0},
     }
     errors = []
     for model in pick_models(light, sharp):
@@ -192,15 +195,76 @@ def write_script(topics_done: list) -> dict:
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
-    lo, hi = (330, 390) if config.LANG == "bn" else (340, 400)
+    lo, hi = (330, 380) if config.LANG == "bn" else (370, 420)
     prompt = PROMPT.format(done=done, min_words=lo, max_words=hi, n_images=config.IMAGES_PER_VIDEO, **_words())
-    return _ask_gemini(prompt, _validate, "script")
+    return check_script(_ask_gemini(prompt, _validate, "script"))
+
+
+CHECK_PROMPT = """You are the fact checker and copy editor of a science channel. Check this {language} narration.
+
+Title: {title}
+Description: {description}
+Narration:
+{script}
+
+1. Facts: check every year, number, size, temperature, speed, name and comparison, and who did what.
+   For each number, recall the true value and compare (does iron really melt at that temperature? was it
+   discovered or photographed in that year? how many elephants is that weight?). A thing scientists only
+   suspect must be told as a guess. Simplifications and vivid pictures are fine; wrong statements are not.
+2. Language: every word must be a correct {language} word in the {language} script, easy to read aloud.
+
+Correct only what is wrong, with as few changed words as possible, in the same style; keep everything
+else word for word and the length the same ({words} words). If nothing is wrong, give the texts back unchanged.
+
+Return ONLY JSON: {{"problems": [{{"claim": "...", "truth": "..."}}], "title": "...", "description": "...", "script": "..."}}"""
+
+
+def check_script(script: dict) -> dict:
+    """The script with wrong facts and words corrected by a second, careful reading. Without Gemini
+    (its free requests used up) the script stays as it is."""
+    words = len(script["script"].split())
+
+    def check(data):
+        for key in ("title", "description", "script"):
+            if not str(data.get(key) or "").strip():
+                raise WriterError(f"the check lost the {key}")
+            _right_letters(data[key])
+        if not 0.88 * words <= len(data["script"].split()) <= 1.1 * words:
+            raise WriterError("the check changed the length")
+        return data
+
+    try:
+        data = _ask_gemini(CHECK_PROMPT.format(title=script["title"], description=script["description"],
+                                               script=script["script"], words=words, **_words()),
+                           check, "fact check", calm=True)
+    except (WriterError, requests.RequestException) as e:
+        print(f"  the script could not be checked: {str(e)[:200]}", flush=True)
+        return script
+    for p in data.get("problems") or []:
+        print(f"  corrected: {str(p)[:300]}", flush=True)
+    if data.get("problems"):
+        script = dict(script, script=data["script"].strip(), description=data["description"].strip(),
+                      title=data["title"].replace("#", "").strip()[:90])
+    return script
+
+
+def _right_letters(text) -> None:
+    """Refuse text with letters of another script in it (a Hindi word in a Bangla sentence)."""
+    import unicodedata
+
+    home = ("LATIN", "GREEK", "BENGALI") if config.LANG == "bn" else ("LATIN", "GREEK")
+    wrong = [c for c in str(text) if unicodedata.category(c) in ("Lu", "Ll", "Lo", "Lt", "Mc", "Mn", "Nd")
+             and not c.isascii() and not unicodedata.name(c, "").startswith((*home, "COMBINING", "MICRO"))]
+    if wrong:
+        raise WriterError(f"letters of another script in the text: {''.join(wrong[:12])}")
 
 
 def _validate(data: dict) -> dict:
     for key in ("topic", "title", "script", "description", "tags"):
         if not data.get(key):
             raise WriterError(f"Gemini answer is missing '{key}'")
+    for key in ("title", "script", "description"):
+        _right_letters(data[key])
     data["title"] = data["title"].replace("#", "").strip()[:90]
     data["tags"] = [str(t).strip() for t in data["tags"] if str(t).strip()][:15]
     data["image_queries"] = [str(q).strip() for q in data.get("image_queries") or [] if str(q).strip()]
@@ -286,7 +350,10 @@ Scene types:
   object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
   the name of the place, animal or thing, only when viewers can't know it), other (a second, simpler
   query for the same idea, in case nothing is found). Every footage scene gets
-  a DIFFERENT, concrete query; never a vague one like "deep space void".
+  a DIFFERENT, concrete query; never a vague one like "deep space void". Free libraries have photos of
+  places, animals, rocks, weather, machines; they have nothing for feelings, for what happens inside a body, or for
+  "explorer sweating". When the words are about such a thing, or only a comparison, show the story's
+  own subject instead (its place, its rocks, its water), seen from another side.
 - "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
   [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
 
@@ -304,7 +371,8 @@ every time, and use as many different shots as the story allows. The first scene
 striking picture of the whole video; the last one a picture that stays in the mind. Show the same
 single object ("planet" with the same body) in at most four scenes: show what it DOES instead (its
 gravity, its magnetism, its inside, what it swallows or burns, how big it is next to something known).
-"compare" is only for the true SIZES of two bodies; its labels are just their names.
+"compare" is only for the true SIZES of two worlds or stars (never a black hole, galaxy or cloud); its labels are just their names.
+A label must name exactly the thing drawn. A planet of another star is always "exoplanet", never Jupiter or another planet we know.
 "layers" is only for the real layers inside that body (Earth: crust, mantle, core), never for a
 cave, a well or anything else under the ground.
 
@@ -377,6 +445,11 @@ def _tidy_shot(s: dict) -> None:
     if s["shot"] == "planet":
         s.setdefault("body", default_body())
         s["shot"] = {"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula", "universe": "universe"}.get(s["body"], "planet")
+    cloudy = [s.get(k) for k in ("small", "big") if s.get(k) in ("black_hole", "galaxy", "nebula", "universe")]
+    if s["shot"] == "compare" and cloudy:  # can't be drawn as a ball beside another ball
+        for k in ("small", "big", "small_label", "big_label", "ratio"):
+            s.pop(k, None)
+        s.update(shot=cloudy[0], body=cloudy[0])
     if s["shot"] == "compare":
         s["ratio"] = max(1.05, min(1000.0, _num(s.get("ratio"), 3.0)))
         wrong = r"[0-9০-৯]|field|energy|mass|power|light|year|quake|speed|temp"
@@ -479,6 +552,8 @@ def _validate_scenes(data: dict) -> dict:
     if len(clean) < 3:
         raise WriterError("storyboard has too few usable scenes")
     thumb = data.get("thumbnail") if isinstance(data.get("thumbnail"), dict) else {}
+    _right_letters([str(s.get(k, "")) for s in clean for k in ("label", "value", "small_label", "big_label", "labels", "items")]
+                   + [thumb.get("text"), thumb.get("badge")])
     hook = clean[0]
     thumb = {
         "text": str(thumb.get("text") or hook.get("text") or hook.get("heading") or "").strip()[:40],

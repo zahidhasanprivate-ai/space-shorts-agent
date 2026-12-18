@@ -584,14 +584,15 @@ Files (v = video, p = photo):
 {files}
 
 For every scene give the files that really show its subject, the best first, at most 4. Judge by what
-would be SEEN: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
+would be SEEN, and by whether it belongs to this story: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
 as well as a photo. You may use files found for another scene. Never choose: drawings, cartoons, concept art, animations, documents, letters, book pages,
-maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, or
-a file that only shares a word with the scene. Where a scene has a label, the file must show exactly
+maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, a person
+when the narrator names another person, or a file that only shares a word with the scene ("kettle" for a
+cave as hot as a kettle, a spaceship for "body", a university for a scientist). Where the words are only a comparison, choose the story's own subject. Where a scene has a label, the file must show exactly
 the thing the label names. An empty list is better than a wrong picture.
 
-Also give "any": up to 15 further good-looking files that would suit this story anywhere (its place, its
-animals, its subject), for scenes that end up without a picture.
+Also give "any": up to 20 further files, the best first, that show the story's own subject (its place, its animals, the
+very thing it is about or the same thing elsewhere), for scenes that end up without a picture.
 
 Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}], "any": ["p7"]}}"""
 
@@ -603,17 +604,23 @@ For each picture: what its file's page says it is, the words written over it (la
 the narrator says meanwhile:
 {lines}
 
-Which pictures must NOT be used? Reject a picture if a viewer would wonder what it has to do with the
-story or the words, or if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
+Look at every picture by itself. First say in a few words what it really shows (not what its file says).
+Then "fit": 3 = it shows what the narrator says, 2 = it clearly shows the story's own subject or place (or one just
+like it), 1 = only loosely related (same kind of landscape), 0 = a viewer would wonder what it has to do with this.
+Be strict: a number on a display that differs from the number spoken, another person than the one named, a spaceship in a cave story
+are 0. Then "problem", if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
 street or a person unrelated to the story (musicians, performers, tourists posing), black bars, or next to nothing (too dark, too blurred).
 A picture with a label must show exactly the thing the label names: a moon labelled "gold ring" is
-"mislabelled". A picture of an animal must be of the animal spoken of or a close relative. Don't reject
-a picture only because it shows a similar place or a related animal.
+"mislabelled". A picture of an animal must be of the animal spoken of or a close relative.
 
-For each rejected picture give the reason: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
-"building", "bars", "dark", "mislabelled" or "unrelated".
+"problem" is one of: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
+"building", "bars", "dark", "mislabelled", or "" if there is none.
 
-Return ONLY JSON: {{"reject": [{{"picture": 3, "reason": "statue"}}]}}"""
+Also "poster": the number of the one picture that would make the best poster of this story: at a glance it shows the
+very thing the title is about, large and clear. 0 if none does.
+
+Return ONLY JSON, with a row for every picture:
+{{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": ""}}], "poster": 1}}"""
 
 
 def _candidates(s: dict) -> list:
@@ -633,11 +640,11 @@ def _candidates(s: dict) -> list:
     return list(dict.fromkeys(out))
 
 
-def _choose(scenes: list, pools: dict, title: str) -> dict:
+def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
     """Gemini reads what each file shows and picks the ones that fit: {scene: [(kind, ref)]}."""
     from .writer import _ask_gemini
 
-    files = list(dict.fromkeys(f for pool in pools.values() for f in pool))
+    files = list(dict.fromkeys(f for pool in (*pools.values(), extra) for f in pool))
     names = {f"{kind}{n}": (kind, ref) for n, (kind, ref) in enumerate(files, 1)}
     ids = {f: name for name, f in names.items()}
 
@@ -646,12 +653,13 @@ def _choose(scenes: list, pools: dict, title: str) -> dict:
 
     def check(data):
         out = {}
+        data = data if isinstance(data, dict) else {"scenes": data}
         for row in data["scenes"]:
             if int(row["scene"]) in pools:
                 out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:4]
         if not any(out.values()):
             raise ValueError("no files chosen")
-        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:15]
+        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:20]
         return out
 
     return _ask_gemini(CHOOSE_PROMPT.format(
@@ -662,8 +670,12 @@ def _choose(scenes: list, pools: dict, title: str) -> dict:
         files="\n".join(f"{name}: {about(ref)}" for name, (_, ref) in names.items())), check, "choice of footage", light=True)
 
 
-def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
-    """Gemini looks at the pictures themselves; returns the positions of those that don't belong."""
+HARD = ("drawing", "text", "statue", "nudity", "person", "building", "bars", "dark", "mislabelled")
+
+
+def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
+    """Gemini looks at the pictures themselves; returns {position: fit} of those that don't belong (fit 1:
+    loosely related, better than nothing). Marks the picture that suits the thumbnail best."""
     from io import BytesIO
 
     from PIL import Image, ImageDraw, ImageFont
@@ -687,15 +699,31 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> set:
     lines = "\n".join(f'{n + 1}: file "{re.sub(chr(92) + "s+", " ", ABOUT.get(p["ref"], "?")).strip()[:140]}"; '
                       + (f'label "{scenes[p["scene"]]["label"]}"; ' if scenes[p["scene"]].get("label") else "")
                       + f'narrator "{scenes[p["scene"]].get("say", "")}"' for n, p in enumerate(pieces))
-    bad = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines),
-                      lambda d: {int(x["picture"]) - 1: str(x.get("reason", "")) for x in d["reject"]},
+
+    def check(d):
+        d = d if isinstance(d, dict) else {"pictures": d}
+        rows = {int(x["picture"]) - 1: (int(x.get("fit", 0)), str(x.get("problem") or ""), str(x.get("shows", "")))
+                for x in d["pictures"]}
+        if len([n for n in rows if 0 <= n < len(pieces)]) < len(pieces) * 0.8:
+            raise ValueError("not every picture was looked at")
+        return {"rows": rows, "poster": int(d.get("poster") or 0) - 1}
+
+    seen = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines), check,
                       "check of the pictures", images=[data.getvalue()], light=True, sharp=True)
-    for n in [n for n, why in bad.items() if why == "mislabelled" and 0 <= n < len(pieces)]:
-        scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
-    if len(bad) > max(1, len(pieces) // 3):  # too strict to be true: only the plain cases count
-        bad = {n: why for n, why in bad.items()
-               if why in ("drawing", "text", "statue", "nudity", "bars", "person", "mislabelled")}
-    return set(bad)
+    bad = {}
+    for n, (fit, problem, shows) in seen["rows"].items():
+        if not 0 <= n < len(pieces):
+            continue
+        pieces[n]["fit"] = fit
+        if problem == "mislabelled":
+            scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
+        if problem in HARD or fit <= 1:
+            bad[n] = 0 if problem in HARD else fit
+            print(f"  not for '{scenes[pieces[n]['scene']]['query']}' (fit {fit} {problem}): {shows[:90]}", flush=True)
+    n = seen["poster"]
+    if 0 <= n < len(pieces) and n not in bad and not any(s.get("poster") for s in scenes):
+        scenes[pieces[n]["scene"]]["poster"] = str(pieces[n]["frames"][len(pieces[n]["frames"]) // 2])
+    return bad
 
 
 def _fetch_photo(ref: str, dest: Path) -> Path | None:
@@ -722,23 +750,25 @@ def _fetch_photo(ref: str, dest: Path) -> Path | None:
     return dest
 
 
-def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0, title: str = "") -> dict:
+def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0, title: str = "",
+            subject: list | None = None) -> dict:
     """Fetch footage for every 'footage' scene; returns {scene index: [frame paths]}.
 
     The files are chosen by what they show: first by their descriptions, then by looking at them.
     Without Gemini (no key, or its free requests are used up), by the words in their titles."""
     if config.GEMINI_API_KEY and not any(s.get("photos") for s in scenes):
         try:
-            return _prepare_chosen(scenes, workdir, budget, shuffle, title)
+            return _prepare_chosen(scenes, workdir, budget, shuffle, title, subject or [])
         except Exception as e:
             print(f"  footage could not be chosen by its contents: {str(e)[:200]}", flush=True)
             USED_URLS.clear()
             for s in scenes:
                 s.pop("nasa", None)
+                s.pop("poster", None)
     return _prepare_by_title(scenes, workdir, budget, shuffle)
 
 
-def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, title: str) -> dict:
+def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, title: str, subject: list) -> dict:
     import random
 
     started, used = time.time(), set()
@@ -748,6 +778,9 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
         return {}
     from concurrent.futures import ThreadPoolExecutor
 
+    def more(q):  # pictures of the story's subject, for scenes that find nothing of their own
+        return _candidates({"query": q}) if time.time() - started < budget * 0.6 else []
+
     def find(i):  # three searches at a time; one scene takes about 25 seconds
         return _candidates(scenes[i]) if time.time() - started < budget * 0.6 else []
 
@@ -755,6 +788,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     try:
         with ThreadPoolExecutor(3) as pool:
             pools = dict(zip(wanted, pool.map(find, wanted)))
+            extra = [f for found in pool.map(more, subject[:6]) for f in found]
     finally:
         CHOOSING["on"] = False
     late = sum(not p for p in pools.values())
@@ -764,10 +798,10 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     print(f"  {sum(map(len, pools.values()))} files found for {len(wanted)} scenes "
           f"({late} without any) in {time.time() - started:.0f} s", flush=True)
     asked = time.time()
-    plan = _choose(scenes, pools, title)
+    plan = _choose(scenes, pools, title, extra)
     started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
-    pieces, count = {i: [] for i in wanted}, 0
+    pieces, count, loose = {i: [] for i in wanted}, 0, {}
     for turn in range(3):
         new = []
         for i in wanted:
@@ -808,8 +842,15 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             if 0 <= n < len(new):
                 print(f"  rejected for '{scenes[new[n]['scene']]['query']}': {ABOUT.get(new[n]['ref'], '')[:80]}", flush=True)
                 pieces[new[n]["scene"]].remove(new[n])
+                if bad[n] == 1:
+                    loose.setdefault(new[n]["scene"], new[n])
         if not bad:
             break
+    # too few good pictures for a whole film: the loosely related ones are better than showing the same few again
+    for i in wanted:
+        if i in loose and not pieces[i] and sum(bool(p) for p in pieces.values()) < 0.5 * len(wanted):
+            pieces[i].append(loose[i])
+            scenes[i].pop("label", None)
     out = {}
     for i in wanted:
         if pieces[i]:

@@ -225,24 +225,30 @@ def tts_models() -> list:
     return names
 
 
-def speak_all(chunks: list, voice: str, workdir: Path, style: str) -> list:
+def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: float = 0) -> list:
     """Every part of a script read by one and the same Gemini model: two models in one video sound
     like two different readers. A model that is only busy is waited for; if it can't read every part,
-    the next model reads them all from the start."""
-    errors = []
+    the next model reads them all from the start. longest: seconds all parts together may take; some
+    models now and then read at half speed, which no speeding up can hide."""
+    errors, words = [], max(1, sum(len(c.split()) for c in chunks))
     for model in tts_models():
         parts = []
         for i, chunk in enumerate(chunks):
+            slow = 0
             for attempt in range(5):
                 try:
                     wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=style, models=[model])
                     if duration(wav) < len(chunk.split()) / 3.8:  # nobody reads that fast: it stopped early
                         raise RuntimeError(f"{model}: the reading was cut short")
+                    if longest and duration(wav) > longest * len(chunk.split()) / words:
+                        slow += 1
+                        raise RuntimeError(f"{model}: read far too slowly ({duration(wav):.0f} s for {len(chunk.split())} words)")
                     parts.append(wav)
                     break
                 except RuntimeError as e:
                     errors.append(str(e))
-                    if attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
+                    print(f"  {str(e)[:120]}", flush=True)
+                    if slow > 1 or attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
                         break  # used up for today, or never free
                     time.sleep(45)  # the free plan allows only a few readings a minute
             if len(parts) <= i:

@@ -2025,7 +2025,7 @@ window.thumbnail = function (th) {
     popPill(th.badge, W / 2, 1735, 9, 0, { size: 66, color: "#7dffb8", border: "#7dffb8" });
     return true;
   }
-  if (D.topic === "earth" && PICS.length) PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, PICS[D.thumb_pic || 0]);
+  if ((D.topic === "earth" || D.thumb_photo) && PICS.length) PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, PICS[D.thumb_pic || 0]);
   else {
     const b = th.body || "galaxy", name = S3.SHOTS[b] ? b : "planet"; if (S3.ready()) S3.setup({ scale: 1 }); const shot = S3.ready() && (S3.SHOTS[b] || S3.BODY[b]) ? S3.draw({ shot: name, body: b }, 4, 5, 6, name === "planet" ? 2 : KIT.variant) : null;
     if (shot) { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(shot.canvas, -W * 0.09, -H * 0.08, W * 1.18, H * 1.18); PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, c); }

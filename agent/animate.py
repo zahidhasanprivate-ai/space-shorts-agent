@@ -800,8 +800,17 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         for key in ("pic", "bg"):
             if s.get(key) is None:
                 s.pop(key, None)
+    poster = next((s["poster"] for s in scenes if s.get("poster")), None)  # chosen by looking at it
+    for s in scenes:
+        s.pop("poster", None)
+    if poster and (earth or (data.get("thumbnail") or {}).get("body") in ("nebula", "universe")):
+        try:
+            data["thumb_pic"] = add(Image.open(poster), False)
+            data["thumb_photo"] = True
+        except OSError as e:
+            print(f"  no poster picture: {e}", flush=True)
     if earth and stills:
-        data["thumb_pic"] = pic(best)
+        data.setdefault("thumb_pic", pic(best))
         data["end_pic"] = pic(nearest(len(scenes)))
     print(f"  {len(out)} background pictures ({len(stills)} from the video's own footage)", flush=True)
     return out
@@ -836,7 +845,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=900,
-                            shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "")
+                            shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "",
+                            subject=plan.get("image_queries"))
     if cinema:  # no real picture fits: a 3D shot of what the story is about
         empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
         for s in empty:

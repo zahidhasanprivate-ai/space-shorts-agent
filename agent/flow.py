@@ -616,8 +616,15 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
         images = nasa.fetch_images(script["image_queries"], config.IMAGES_PER_VIDEO, workdir / "images")
         out = video.build(voice_file, images, script["script"], script["title"], workdir)
     else:
-        out = build_animated(script, voice_file, workdir, variant=int(job["id"]) + 1000 * int(job.get("look", 0)),
-                             cloned=bool(job.get("voice_cloned")))
+        try:
+            out = build_animated(script, voice_file, workdir, variant=int(job["id"]) + 1000 * int(job.get("look", 0)),
+                                 cloned=bool(job.get("voice_cloned")))
+        except TooLong as e:  # never send a video YouTube would not take as a Short
+            print(f"  #{job['id']}: {e}; having it read again", flush=True)
+            tg.send_message(f"⏳ ভিডিও #{job['id']}: ভয়েসটা ধীরে পড়া হয়েছে, ভিডিও ৩ মিনিটের বেশি হয়ে যেত। "
+                            "তাই ভয়েসটা নতুন করে বানাচ্ছি, ১-২ ঘণ্টা লাগবে।")
+            start_clone(job, job.get("clone", {}).get("voice") or config.CLONE_VOICE, quiet=True)
+            return
     if job.get("youtube_id"):  # you approved the earlier version while this one was being made
         tg.send_message(f"ℹ️ ভিডিও #{job['id']}-এর আগের সংস্করণটা আপলোড হয়ে গেছে, তাই নতুনটা আর পাঠালাম না।")
         return
@@ -729,14 +736,21 @@ def scenes_for(script: dict) -> list:
 SHORTS_LIMIT = 179.0  # YouTube Shorts can be at most 3 minutes
 
 
-def _fit_shorts(voice):
-    """If the voice and end card would pass 3 minutes, speed the voice up a little (up to 12%)."""
+class TooLong(RuntimeError):
+    """The voice cannot be made to fit a Short."""
+
+
+def _fit_shorts(voice, strict: bool = False):
+    """If the voice and end card would pass 3 minutes, speed the voice up a little (up to 12%).
+    strict: a voice that is longer than that is refused (the agent can have it read again)."""
     room = SHORTS_LIMIT - animate.END_CARD
     length = video.duration(voice)
     if length <= room:
         return voice
     tempo = length / room
     if tempo > 1.12:
+        if strict:
+            raise TooLong(f"the voice is {length:.0f} s")
         print(f"  voice is {length:.0f} s: too long to fit 3 minutes even sped up; it stays long", flush=True)
         tempo = 1.12
     faster = voice.with_name("voice_fast.wav")
@@ -759,7 +773,7 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
                    "-ar", "48000", "-ac", "1", str(audio)])
     else:
         audio = video.clean_voice(voice_file, workdir / "voice.wav")
-    audio = _fit_shorts(audio)
+    audio = _fit_shorts(audio, strict=cloned and not script.get("fixed"))
     if script.get("fixed"):  # a greeting: its music and ending may have changed since it was started
         from .greetings import GREETINGS
 

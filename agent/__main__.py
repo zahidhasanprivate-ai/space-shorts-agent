@@ -467,6 +467,10 @@ def main() -> None:
         state = st.load()
         job = state["jobs"][os.environ["JOB_ID"].strip()]
         if not job["script"].get("fixed"):
+            before = job["script"]["script"]
+            job["script"] = writer.check_script(job["script"])
+            if job["script"]["script"] != before:
+                tg.send_message(f"✏️ ভিডিও #{job['id']}-এর স্ক্রিপ্টে ভুল ঠিক করলাম:\n\n{job['script']['script']}")
             job["script"].pop("scenes", None)  # a new storyboard: more real footage
             job["script"].pop("thumbnail", None)
         flow.start_clone(job, config.CLONE_VOICE)
