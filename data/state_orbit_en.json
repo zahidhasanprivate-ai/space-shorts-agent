@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182629,
-  "next_job_id": 9,
+  "next_job_id": 10,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -9,7 +9,8 @@
     "The Great Attractor",
     "The Hidden Ocean of Europa",
     "The Boomerang Nebula",
-    "Spaghettification inside a black hole"
+    "Spaghettification inside a black hole",
+    "Where Gold Comes From"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -25,7 +26,8 @@
     ],
     "2026-12-18": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -2124,6 +2126,47 @@
       "video_run": "50265538543",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOVayUGj30_msVHpEZITi6gXRrhEBEAAnEiAALpzSlV50i9iMGTMPY9BA"
+    },
+    "9": {
+      "id": "9",
+      "status": "cloning",
+      "created": "2026-12-18T10:30:23+00:00",
+      "script": {
+        "topic": "Where Gold Comes From",
+        "title": "Where Did Earth's Gold Actually Come From?",
+        "script": "Right now, you are wearing the shrapnel of a cosmic train wreck. Look down at your wedding band, or picture the microchip inside your phone. Every flake of gold on Earth was born in an explosion so violent it ripped the fabric of space itself. But why couldn't our own Sun, or even giant exploding supernovas, create this yellow metal? For decades, scientists could not balance the cosmic recipe book. Stars burn hydrogen into helium, like logs in a fireplace. So when massive stars die, they blast carbon, oxygen, and iron across the galaxy. But their fires run out of steam at iron. To forge anything heavier, like gold or platinum, you need an impossible flood of pure neutrons packed together in split seconds. Regular stars simply cannot do it. So where did your jewelry come from? In twenty seventeen, scientists caught the answer red-handed. Two dead star corpses, called neutron stars, were locked in a death spiral one hundred thirty million light-years away. Each one was no bigger than a city, but packed more mass than our Sun. They whipped around each other hundreds of times per second, faster than the blades of a kitchen blender. Then, they smashed together at one-third the speed of light. If you stood a billion miles away, you would hear nothing in the vacuum. But the ripples in gravity would stretch and squeeze your ribcage like dough. The collision unleashed a flash called a kilonova. In less time than a single heartbeat, raw atomic nuclei swallowed millions of escaping neutrons. So they ballooned into heavy gold atoms before they could break apart. Now comes the shocking twist. That single crash created a cloud of solid gold and platinum weighing more than one hundred entire Earths. Over billions of years, those glittery clouds drifted across space and seeded the cloud that formed our solar system. So every gram of gold buried underground, minted into coins, or pressed onto your skin was forged in that exact nightmare. Would you look at your jewelry differently knowing it took that kind of violence to make it?",
+        "description": "Have you ever wondered where the gold in your jewelry really comes from? Normal stars can't make it, and even supernovas fail the test. Discover the violent cosmic cataclysm that forged all the precious metals on Earth.",
+        "tags": [
+          "space",
+          "astronomy",
+          "neutron stars",
+          "kilonova",
+          "gold",
+          "science",
+          "astrophysics",
+          "supernova",
+          "space facts",
+          "universe"
+        ],
+        "image_queries": [
+          "gold ring",
+          "supernova",
+          "neutron star",
+          "LIGO detector",
+          "kilonova",
+          "gold nugget"
+        ]
+      },
+      "script_msg_id": 151,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-18T10:30:25+00:00"
+      }
     }
   },
   "reading": {
