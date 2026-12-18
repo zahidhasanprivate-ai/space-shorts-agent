@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818147,
+  "telegram_offset": 284818148,
   "next_job_id": 29,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -5560,7 +5560,7 @@
     },
     "27": {
       "id": "27",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T05:15:31+00:00",
       "script": {
         "topic": "HD 189733b the glass rain planet",
@@ -5589,31 +5589,291 @@
         ],
         "mood": "tense",
         "setting": "storm",
-        "music": "Stay the Course",
+        "music": "Crypto",
         "credits": [
-          "Xavier Bolós (CC BY 4.0), Molten Lava Flow of Tajogaite Volcanic Erupti",
+          "Jan Kranendonk ( https://www.jankranendonk.nl ) (CC BY-SA 4.0), Waves at Hikkaduwa beach, Sri Lanka.webm",
+          "Julian Herzog  ( Website ) (CC BY 4.0), Shaping molten glass Wave Murano Glass Murano",
+          "Julian Herzog  ( Website ) (CC BY 4.0), Reheating molten glass Wave Murano Glass Mura",
+          "Sara (CC BY 3.0), Broken Pieces (17186373)",
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "মহাশূন্যের অতল অন্ধকারে হঠাৎ আপনি এক অপার্থিব নীল গ্রহ দেখতে পেলেন,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "যা দেখতে অবিকল আমাদের শান্ত পৃথিবীর মতো।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "কিন্তু এই চোখ জুড়ানো সৌন্দর্যের গভীরে ঠিক কোন চরম আতঙ্ক অপেক্ষা করছে,"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "label": "মহাজাগতিক ধ্বংসলীলা",
+            "other": "supernova explosion",
+            "say": "যা আপনাকে মাত্র এক চোখের পলকে ছিন্নভিন্ন করে দিতে পারে?",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "পৃথিবী",
+            "to_label": "এইচডি ১৮৯৭৩৩বি",
+            "value": "৬৪ আলোকবর্ষ",
+            "say": "আমাদের থেকে প্রায় চৌষট্টি আলোকবর্ষ দূরে মহাকাশের বুকে ভেসে রয়েছে এই অচেনা দানব,"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "target",
+            "say": "যার বিজ্ঞানসম্মত নাম এইচডি ১৮৯৭৩৩বি।"
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "label": "স্পেস টেলিস্কোপ",
+            "other": "observatory dome",
+            "value": "২০০৫ সাল",
+            "say": "২০০৫ সালে এটি আবিষ্কারের পর এর গাঢ় কোবাল্ট নীল রঙ দেখে",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "ocean waves",
+            "label": "নীল সমুদ্র",
+            "other": "blue sea water",
+            "say": "যে কারও মনে হতে পারে হয়তো সেখানে নীল সমুদ্র ঢেউ খেলছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Hubble space telescope",
+            "label": "হাবল স্পেস টেলিস্কোপ",
+            "other": "space telescope orbit",
+            "say": "কিন্তু স্পেস টেলিস্কোপের গভীর বিশ্লেষণে এমন এক সত্য প্রকাশ পেল, যা বিজ্ঞানীদের মাথা ঘুরিয়ে দিল।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "cross",
+            "say": "এই গ্রহের ওপর কোনো শান্ত জলের সাগর নেই,"
+          },
+          {
+            "type": "footage",
+            "query": "molten glass",
+            "label": "গলিত কাঁচ",
+            "other": "volcano lava flow",
+            "mark": "warning",
+            "say": "বরং পুরো আকাশটাই তৈরি হয়েছে মারাত্মক উত্তপ্ত গলিত কাঁচ আর পাথরের কণা দিয়ে!",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "say": "গ্রহটি তার অভিভাবক নক্ষত্রের এত মারাত্মক কাছে ঘুরছে যে,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "value": "২.২ দিন",
+            "mark": "arrow",
+            "say": "এর একটি পুরো বছর শেষ হয় মাত্র আমাদের আড়াই দিনে।"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "exoplanet",
+            "value": "১০০০° সে.",
+            "mark": "up",
+            "say": "তাই এর বায়ুমণ্ডলের তাপমাত্রা সবসময় এক হাজার ডিগ্রি সেলসিয়াসের বেশি ফুটতে থাকে,"
+          },
+          {
+            "type": "footage",
+            "query": "molten iron metal",
+            "label": "গলিত ধাতু",
+            "other": "smelting steel",
+            "say": "যা নিমেষেই অনেক ধাতুকে গলিয়ে তরল করে দিতে পারে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "exoplanet",
+            "labels": [
+              "মেঘমণ্ডল",
+              "সিলিকেট বাষ্প",
+              "উত্তপ্ত কেন্দ্র"
+            ],
+            "mark": "up",
+            "say": "এত তীব্র তাপে গ্রহের ভেতরের সিলিকেট কণাগুলো বাষ্প হয়ে উপরে ওঠে,"
+          },
+          {
+            "type": "footage",
+            "query": "broken glass macro",
+            "label": "ধারালো কাঁচ",
+            "other": "glass shards",
+            "say": "কিন্তু ওপরের মেঘে গিয়ে সেগুলো জমে তরল ধারালো কাঁচে পরিণত হয়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "heavy rain storm",
+            "label": "ভয়ঙ্কর ঝড়",
+            "other": "hurricane rain",
+            "mark": "down",
+            "say": "সুতরাং সেখানে আকাশ থেকে পানির বদলে অঝোর ধারায় ঝরতে থাকে ফুটন্ত তরল কাঁচের বৃষ্টি।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "কিন্তু আসল ভয়ংকর চমকটা বৃষ্টির মধ্যে নয়, লুকিয়ে আছে সেখানকার বাতাসের প্রচণ্ড গতির ভেতর।"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "শব্দের গতি",
+                "value": 1235.0,
+                "display": "১,২৩৫ কিমি/ঘণ্টা"
+              },
+              {
+                "label": "গ্রহের বাতাস",
+                "value": 8700.0,
+                "display": "৮,৭০০ কিমি/ঘণ্টা"
+              }
+            ],
+            "say": "এই গ্রহে ঝড় বয়ে যায় প্রতি ঘণ্টায় প্রায় আট হাজার সাতশ কিলোমিটার গতিতে,"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "value": "৭ গুণ দ্রুত",
+            "mark": "arrow",
+            "say": "যা শব্দের গতির চেয়েও সাত গুণ দ্রুত!"
+          },
+          {
+            "type": "footage",
+            "query": "tornado damage",
+            "label": "বিধ্বংসী ঝড়",
+            "other": "extreme wind",
+            "value": "১০০ গুণ",
+            "say": "একটি সাধারণ বাসের গতির চেয়ে এটি প্রায় একশ গুণ বেশি বেগে ছুটে চলে,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "exoplanet",
+            "orbiter": "asteroid",
+            "mark": "cross",
+            "say": "তাই সেখানে কোনো বৃষ্টি কখনো মাটিতে সোজাভাবে পড়ে না।"
+          },
+          {
+            "type": "footage",
+            "query": "sandstorm desert",
+            "label": "আড়াআড়ি ঝড়ের দাপট",
+            "other": "dust storm",
+            "mark": "arrow",
+            "say": "বরং ফুটন্ত ধারালো কাঁচের টুকরোগুলো বাতাসের ধাক্কায় তীরের মতো সম্পূর্ণ আড়াআড়িভাবে ছুটে চলে এক দিক থেকে অন্য দিকে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "astronaut spacewalk",
+            "label": "মহাকাশচারী",
+            "other": "spacesuit",
+            "say": "আপনি যদি একটি সাধারণ স্পেসস্যুট পরে সেখানে দাঁড়ান,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "glass shatter explosion",
+            "label": "কাঁচের বিস্ফোরণ",
+            "other": "breaking glass slow motion",
+            "mark": "warning",
+            "say": "কয়েক সেকেন্ডের মধ্যে লাখ লাখ জ্বলন্ত কাঁচের ব্লেড আপনাকে চিরে টুকরো টুকরো করে দেবে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "mark": "cross",
+            "say": "তাই দূর মহাকাশে কোনো গ্রহকে পৃথিবীর মতো নীল এবং সুন্দর দেখলেই ধরে নেওয়া যায় না যে তা প্রাণের উপযুক্ত স্বর্গ।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "বরং নিখুঁত সৌন্দর্যের মুখোশের নিচে লুকিয়ে থাকতে পারে মহাবিশ্বের সবথেকে নির্মম আর রুক্ষ এক জাহান্নাম।"
+          },
+          {
+            "type": "footage",
+            "query": "Mars rover",
+            "label": "রোবট অনুসন্ধান",
+            "other": "space probe",
+            "mark": "question",
+            "say": "এমন মারাত্মক বিধ্বংসী গ্রহে মানুষ কখনো কোনো রোবট নামানোর সাহস পাবে কি?",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "mark": "question",
+            "say": "আপনার কী মনে হয়?"
+          }
+        ],
+        "thumbnail": {
+          "text": "আড়াআড়ি কাঁচের বৃষ্টি!",
+          "badge": "৮,৭০০ কিমি/ঘণ্টা",
+          "body": "exoplanet"
+        }
       },
       "script_msg_id": 605,
-      "video_msg_id": 616,
-      "video_file_id": "BAACAgUAAxkDAAICaGsk7QlQx0OnBsty88WSma54sTKFAALsIgACJnsoVdwfsKhEwEiAPQQ",
+      "video_msg_id": 634,
+      "video_file_id": "BAACAgUAAxkDAAICemslP0_4oI7Xf59KpmAjgkGFJxvKAAJeJAACJnswVZ-ymfx0jzfMPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-18T10:38:22+00:00"
+        "requested": "2026-12-18T10:38:22+00:00",
+        "file_id": "CQACAgUAAxkDAAICdmslMJe8VVcsuscLl5R4792XuF3aAAI-JAACJnswVb-R6fzLS6vpPQQ"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAICZGsk43l5mVcIaCjjsZ9TLnm9HYGkAAKtIgACJnsoVf2FufAsFgcuPQQ",
-      "video_run": "50250193949",
+      "voice_file_id": "CQACAgUAAxkDAAICdmslMJe8VVcsuscLl5R4792XuF3aAAI-JAACJnswVb-R6fzLS6vpPQQ",
+      "video_run": "50302063456",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAICaWsk7QvPFG2LecPQEWqGN2T7YwABdQAC7SIAAiZ7KFW-dA5YhwStLz0E"
+      "thumb_file_id": "BQACAgUAAxkDAAICe2slP1AenXIxxvAL2jSEWJX2Al3iAAJfJAACJnswVdIhvibeQSGGPQQ"
     },
     "28": {
       "id": "28",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T10:15:08+00:00",
       "script": {
         "topic": "Io: Jupiter's Volcanic Moon",
@@ -5921,7 +6181,7 @@
       "script_msg_id": 619,
       "video_msg_id": 627,
       "video_file_id": "BAACAgUAAxkDAAICc2slL5RePEV26pqcL1avs0yotOcSAAI5JAACJnswVUG4fl0Xt8zuPQQ",
-      "youtube_id": null,
+      "youtube_id": "H8oQIsZF2LU",
       "parts": [],
       "part_voices": {},
       "clone": {
