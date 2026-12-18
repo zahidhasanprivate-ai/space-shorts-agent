@@ -1450,7 +1450,7 @@
     },
     "7": {
       "id": "7",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T00:26:44+00:00",
       "script": {
         "topic": "The Boiling River of the Amazon",
@@ -1474,19 +1474,306 @@
           "Andes mountains",
           "hydrothermal vent",
           "Shanay-Timpishka"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আমাজনের গভীর জঙ্গলে এক পা ফেলতে গিয়ে যদি দেখেন পায়ের নিচের নদীটা টগবগ করে ফুটছে, কেমন লাগবে?",
+            "query": "boiling river amazon",
+            "other": "steaming river jungle",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই নদীর জলে এক কাপ চায়ের মতো ধোঁয়া উঠছে,",
+            "query": "steaming river surface",
+            "other": "geothermal river steam",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সেখানে এক সেকেন্ড হাত রাখলেই চামড়া খসে পড়বে।",
+            "query": "boiling water bubbling",
+            "mark": "warning",
+            "other": "scalding hot water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নদীর তাপমাত্রা প্রায় ১০০ ডিগ্রি সেলসিয়াসের কাছাকাছি পৌঁছে যায়।",
+            "query": "thermal camera river",
+            "value": "১০০° সে.",
+            "mark": "up",
+            "other": "hot spring thermometer",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কিন্তু রহস্য হলো, এর ধারেকাছে ৭০০ কিলোমিটারের মধ্যে কোনো সক্রিয় আগ্নেয়গিরি নেই।",
+            "shot": "volcano",
+            "value": "৭০০ কিমি",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "তাহলে এই বিশাল নদীকে কে এভাবে রাতদিন ফুটাচ্ছে?",
+            "query": "river steam jungle",
+            "mark": "question",
+            "other": "steaming river",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "শুনতে অবিশ্বাস্য লাগলেও পেরুর এই নদীটির নাম শানাই-তিম্পিসকা।",
+            "shot": "globe",
+            "lat": -8.818,
+            "lon": -74.747,
+            "label": "শানাই-তিম্পিসকা"
+          },
+          {
+            "type": "footage",
+            "say": "স্থানীয় মানুষ একে বলে সূর্যের তাপে ফুটন্ত নদী।",
+            "query": "amazon indigenous river",
+            "other": "amazon rainforest sunlight",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নদীটি প্রায় ছয় কিলোমিটার লম্বা",
+            "query": "boiling river aerial",
+            "value": "৬ কিমি",
+            "other": "rainforest river aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এবং কিছু জায়গায় একটি বড় বাসের চেয়েও বেশি চওড়া।",
+            "query": "wide steaming river",
+            "other": "river jungle landscape",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই নদীর তীরে দাঁড়ালে বাতাসের গরম বাষ্প আপনার নিঃশ্বাস আটকে দেবে।",
+            "query": "dense steam river",
+            "other": "steam vapor rising",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এর ভেতর ভুল করে কোনো ব্যাঙ বা সাপ গড়িয়ে পড়লে,",
+            "query": "amazon tree frog",
+            "other": "rainforest frog",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কয়েক সেকেন্ডেই তার শরীর পুড়ে নিথর হয়ে যায়।",
+            "query": "bubbling thermal spring",
+            "mark": "warning",
+            "other": "hot boiling water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা বহু বছর ধরে একে কেবল আদিবাসীদের রূপকথা মনে করতেন।",
+            "query": "rainforest canopy aerial",
+            "other": "dense jungle mist",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কারণ আগ্নেয়গিরি ছাড়া এত বড় ফুটন্ত নদী থাকা ভূবিজ্ঞানের সাধারণ নিয়মে অসম্ভব ছিল।",
+            "shot": "volcano",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু ২০১১ সালে এক ভূতাত্ত্বিক গভীর জঙ্গলে গিয়ে",
+            "query": "geologist jungle trek",
+            "value": "২০১১",
+            "other": "scientist in rainforest",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নিজের চোখে এই অবিশ্বাস্য দৃশ্য খুঁজে পান।",
+            "query": "man standing riverbank",
+            "other": "amazon river discovery",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তিনি দেখলেন, নদীর জল সত্যিই ফুটন্ত কড়াইয়ের মতো ধোঁয়া ছাড়ছে।",
+            "query": "hot water vapor",
+            "other": "steaming river flow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাহলে আগ্নেয়গিরির লাভা ছাড়া এই দানবীয় চুল্লি জ্বালাচ্ছে কে?",
+            "query": "lava bubbling lake",
+            "mark": "question",
+            "other": "magma glowing",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "উত্তরটা লুকিয়ে আছে পৃথিবীর গভীর অন্তরে।",
+            "shot": "layers",
+            "labels": [
+              "ভূত্বক",
+              "ম্যান্টল",
+              "কোর"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "অনেক দূরে আন্দিজ পর্বতে যখন প্রচুর বৃষ্টি ঝরে,",
+            "shot": "mountain"
+          },
+          {
+            "type": "footage",
+            "say": "সেই ঠান্ডা জল মাটির গভীর ফাটল বেয়ে পাতালপুরীর দিকে নামতে থাকে।",
+            "query": "water seepage rock",
+            "mark": "down",
+            "other": "underground cave waterfall",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাটির যত গভীরে যাওয়া যায়, পৃথিবীর অভ্যন্তরীণ তাপে শিলাস্তর তত বেশি গরম হতে থাকে।",
+            "query": "glowing underground rock",
+            "other": "geothermal heat cave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই সেই বরফগলা জল নিচে নামতে নামতে একপর্যায়ে ফুটন্ত বাষ্পে পরিণত হয়।",
+            "query": "underground steam fissure",
+            "other": "steam vent underground",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু মাটির নিচে জলের চাপ ক্রমাগত বাড়তে থাকে",
+            "query": "water pressure bubbling",
+            "mark": "up",
+            "other": "boiling water spring",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এবং তা কোনো বেরোনোর পথ খুঁজতে থাকে।",
+            "query": "rock fissure crack",
+            "mark": "target",
+            "other": "earth fault line",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে তীব্র চাপে সেই ফুটন্ত জল ভূত্বকের চ্যুতি বা ফাটল দিয়ে রকেটের মতো ওপরের দিকে ধেয়ে আসে।",
+            "query": "geothermal geyser eruption",
+            "mark": "up",
+            "other": "hot spring blast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন আমাদের রক্তনালী ছিঁড়ে গেলে রক্ত ছিটকে বের হয়,",
+            "query": "water gushing out",
+            "other": "high pressure water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর গভীর ফাটল দিয়েও ঠিক তেমনি ফুটন্ত জলের ধারা জঙ্গলের বুকে আছড়ে পড়ে।",
+            "query": "steaming hot river",
+            "other": "amazon river boiling",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতি যেন আমাজনের গভীরে এক বিশাল প্রেসার কুকার বসিয়ে রেখেছে,",
+            "query": "steaming jungle landscape",
+            "other": "geothermal valley mist",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা হাজার বছর ধরে অবিরাম জল গরম করে চলেছে।",
+            "query": "steaming river sunrise",
+            "other": "amazon thermal river",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "আমরা সচরাচর ভাবি কেবল আগ্নেয়গিরিই পৃথিবীকে উত্তপ্ত করতে পারে।",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই নদী প্রমাণ করে, শান্ত মাটির নিচেও কী ভয়ংকর ও ফুটন্ত শক্তি লুকিয়ে থাকতে পারে।",
+            "query": "boiling geothermal river",
+            "mark": "check",
+            "other": "hot river current",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কোনোদিন ফুটন্ত বাষ্পে ঢাকা এই রহস্যময় নদীর পাড়ে যাওয়ার সাহস করবেন?",
+            "query": "mysterious steaming river",
+            "mark": "question",
+            "other": "amazon boiling water",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "আমাজনের ফুটন্ত নদী",
+          "badge": "১০০° সে.",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Magic Forest",
+        "credits": [
+          "U.S. Army (CC BY 2.0), Photographers expand horizons in 2010 Army Di",
+          "James St. John (CC BY 2.0), GTSANN001 hot spring (14 June 2023) (Terrace ",
+          "James St. John (CC BY 2.0), Tantalus Creek (6 August 2013) 09",
+          "G. Edward Johnson (CC BY 4.0), Blesi Boiling hot spring Iceland 2026-02-06 0",
+          "CE - ECHO, EK - ECHO, Nadege Mazars, EC  (CC BY 4.0), Supporting indigenous communities in the nort",
+          "G. Edward Johnson (CC BY 3.0), Mudpot west thumb 20190717 135010 VID.webm",
+          "Robert Kerton,  CSIRO (CC BY 3.0), CSIRO ScienceImage 1336 Rainforest Canopy",
+          "Cliff (CC BY 2.0), Pacarana (Dinomys branickii)",
+          "Alexander Grebenkov (CC BY 3.0), Hot water springs and vapor plumes in Geysir ",
+          "juanma (CC BY 2.0), Waterfall in Škocjan Caves",
+          "James St. John (CC BY 2.0), Fluorite (mine near Cave-in-Rock, Illinois, U",
+          "Julien Carnot . (CC BY-SA 2.0), Strokkur, Iceland - 20100703.ogv",
+          "darkday. (CC BY 2.0), Burford's Batcave - Brisbane15",
+          "G. Edward Johnson (CC BY 3.0), South scalloped spring firehole river 2019071",
+          "James Martins (CC BY 3.0), AMAZON RAINFOREST RIVER AND JUNGLE - panorami",
+          "James St. John (CC BY 2.0), Fan Geyser (evening, 8 August 2017)",
+          "James Martins (CC BY 3.0), Amazon rainforest manaus APA Margem Esquerda ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 70,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 82,
+      "video_file_id": "BAACAgUAAxkDAANSayTO58YcARdN3X9OiMwXOyJlkcoAAsEeAAKXuylVtLbr6OrCSzo9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-18T04:03:06+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAANOayTFT1GChl1DzOv_q5xNJXoAAdipAAKpHgACl7spVYoECrPp-QI1PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANOayTFT1GChl1DzOv_q5xNJXoAAdipAAKpHgACl7spVYoECrPp-QI1PQQ",
+      "video_run": "50233263842",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANTayTO683Lkt3PAfySRCvD9Z7ot2IAAsMeAAKXuylVVTP9Cngo8og9BA"
     },
     "8": {
       "id": "8",
