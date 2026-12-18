@@ -78,7 +78,7 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep 20
           done
-          pip install -q $AS_OF -r requirements.txt librosa soundfile
+          pip install -q $AS_OF -r requirements.txt librosa soundfile faster-whisper
           python -m venv /tmp/re
           /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
             --index-url https://download.pytorch.org/whl/cpu

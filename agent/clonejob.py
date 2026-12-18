@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from . import align, clonetest as ct, config, reading, state as st, telegram as tg
@@ -102,6 +103,10 @@ def _reuse(outdir: Path, target: str, text: str, model: str) -> bool:
         if meta.get("source_seconds", 0) > MAX_SOURCE * 1.05:  # read far too slowly: never again
             print(f"  the earlier reading is {meta['source_seconds']:.0f} s long: reading anew", flush=True)
             return False
+        wrong = (outdir / "source.wav").exists() and ct.misread(outdir / "source.wav", text, ct.dramatic_style())
+        if wrong:
+            print(f"  the earlier reading {wrong}: reading anew", flush=True)
+            return False
     except (OSError, ValueError, KeyError):
         return False
     (outdir / "meta.json").write_text(json.dumps(dict(meta, model=model), ensure_ascii=False))
@@ -186,13 +191,21 @@ def piece(index: int, indir: Path, outdir: Path) -> None:
             print("  using the voice changer taught your voice", flush=True)
         else:
             print("  your fine-tuned model is missing: using the general one", flush=True)
-    subprocess.run(
+    command = (
         [sys.executable, "inference.py", "--source", str(src), "--target", str(indir / "ref.wav"),
          "--output", str(tmp), "--diffusion-steps", os.environ.get("CLONE_STEPS", "40"),
          "--length-adjust", "1.0", "--inference-cfg-rate", "0.7", "--f0-condition", "True",
-         "--auto-f0-adjust", "False", "--semi-tone-shift", str(meta["shift"]), "--fp16", "False", *model],
-        cwd=ct.SEED_VC, check=True, timeout=3600,
+         "--auto-f0-adjust", "False", "--semi-tone-shift", str(meta["shift"]), "--fp16", "False", *model]
     )
+    for attempt in (1, 2, 3):  # one machine that can't reach the model's page must not cost the whole voice
+        try:
+            subprocess.run(command, cwd=ct.SEED_VC, check=True, timeout=3600)
+            break
+        except subprocess.CalledProcessError:
+            if attempt == 3:
+                raise
+            print(f"  attempt {attempt} failed; trying again in a minute", flush=True)
+            time.sleep(60)
     made = sorted(tmp.glob("*.wav"))[-1]
     # the AI enhancer per piece (in parallel too): studio-clean, the lost high frequencies back
     better = ct.ai_enhance(made, outdir / f"ai{index:02d}.wav")

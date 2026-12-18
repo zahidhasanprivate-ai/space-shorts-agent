@@ -164,6 +164,8 @@ def _patch_seed_vc() -> None:
         script.write_text(fixed)
 
 
+LISTENER = {}  # the Whisper model, once loaded
+
 DRAMATIC = """# AUDIO PROFILE
 A passionate Bangladeshi science storyteller who hosts a hugely popular YouTube Shorts channel about space.
 
@@ -225,6 +227,44 @@ def tts_models() -> list:
     return names
 
 
+def misread(wav: Path, text: str, style: str) -> str:
+    """Listen to a reading: "" if it says the script, otherwise what is wrong. Since 18 December 2026
+    gemini-3.8-flash-tts sometimes reads the director's notes aloud before the script."""
+    import difflib
+
+    from .align import _letters
+
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1",
+                              "-ar", "16000", "-"], capture_output=True, timeout=120, check=True).stdout
+        if "model" not in LISTENER:
+            LISTENER["model"] = WhisperModel("small.en", device="cpu", compute_type="int8")
+        # the notes are English in every channel; a Bangla script is only checked for them, at its start
+        samples = np.frombuffer(raw, dtype=np.float32)
+        if config.LANG != "en":
+            samples = samples[:16000 * 25]
+        segments, _ = LISTENER["model"].transcribe(samples, beam_size=1, condition_on_previous_text=False)
+        heard = " ".join(s.text for s in segments)
+    except Exception as e:  # listening is an extra check: without it the length still tells a lot
+        print(f"  could not listen to the reading: {str(e)[:150]}", flush=True)
+        return ""
+    print(f"  heard: {heard.strip()[:160]}", flush=True)
+    words, notes = [[x for x in map(_letters, t.split()) if x] for t in (heard, style)]
+    phrases = {tuple(notes[i:i + 4]) for i in range(len(notes) - 3)}
+    said = sum(tuple(words[i:i + 4]) in phrases for i in range(len(words) - 3))
+    if said >= 3:
+        return "read the director's notes aloud"
+    if config.LANG == "en":
+        script = [x for x in map(_letters, text.split()) if x]
+        same = sum(m.size for m in difflib.SequenceMatcher(None, script, words, autojunk=False).get_matching_blocks())
+        if same < 0.75 * len(script) or same < 0.75 * len(words):
+            return f"does not say the script (only {same} of {len(script)} words, {len(words)} heard)"
+    return ""
+
+
 def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: float = 0) -> list:
     """Every part of a script read by one and the same Gemini model: two models in one video sound
     like two different readers. A model that is only busy is waited for; if it can't read every part,
@@ -243,6 +283,10 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
                     if longest and duration(wav) > longest * len(chunk.split()) / words:
                         slow += 1
                         raise RuntimeError(f"{model}: read far too slowly ({duration(wav):.0f} s for {len(chunk.split())} words)")
+                    wrong = misread(wav, chunk, style)
+                    if wrong:
+                        slow = 2  # it will do so again: the next model
+                        raise RuntimeError(f"{model}: {wrong}")
                     parts.append(wav)
                     break
                 except RuntimeError as e:
