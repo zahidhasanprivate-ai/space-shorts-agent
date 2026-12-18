@@ -749,20 +749,33 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
                     stills.append((n * 3, Image.open(found)))
             except Exception as e:
                 print(f"  no still for '{q}': {e}", flush=True)
+    fill = [j for j, (i, _) in enumerate(stills) if not scenes[i].get("own")]
+    if len(fill) < 3:  # too few pictures of the subject itself
+        fill = list(range(len(stills)))
     sharp, soft, turn = {}, {}, {}
 
     def nearest(i: int, spread: int = 0) -> int | None:
         """The still closest to scene i that has been used least."""
         if not stills:
             return None
-        order = sorted(range(len(stills)), key=lambda j: (turn.get(j, 0), abs(stills[j][0] - i) + spread))
+        order = sorted(fill, key=lambda j: (turn.get(j, 0), abs(stills[j][0] - i) + spread))
         turn[order[0]] = turn.get(order[0], 0) + 1
         return order[0]
 
-    def pic(j):
-        if j is not None and j not in sharp:
-            sharp[j] = add(stills[j][1], False)
-        return sharp.get(j)
+    def pic(j, again: bool = True):
+        """A still for the whole screen. The scene it was found for shows the middle of it, so a wide
+        photo used again shows its left side, then its right side: not the same view twice."""
+        if j is None:
+            return None
+        img = stills[j][1]
+        tall = int(img.height * 9 / 16)
+        view = turn.get(j, 0) % 3 if again and img.width > tall * 2 else 0
+        if (j, view) not in sharp:
+            if view:
+                x = int((img.width - tall) * (0.1 if view == 1 else 0.9))
+                img = img.crop((x, 0, x + tall, img.height))
+            sharp[j, view] = add(img, False)
+        return sharp[j, view]
 
     def ground(j):
         if j is not None and j not in soft:
@@ -770,7 +783,7 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         return soft.get(j)
 
     looks = [footage._looks(img) or 0 for _, img in stills]
-    best = looks.index(max(looks)) if looks else None  # the strongest picture opens the video
+    best = max(fill, key=lambda j: looks[j]) if looks else None  # the strongest picture opens the video
     skies = []
     if not earth:
         for k in range(3):
@@ -784,7 +797,7 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
             continue
         if earth:
             if s["type"] == "hook":
-                s["pic"] = pic(best)
+                s["pic"] = pic(best, again=False)
             elif s["type"] in ("body", "outro", "diagram", "footage"):
                 s["pic"] = pic(nearest(i))
             if s["type"] == "steps":
@@ -803,6 +816,7 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
     poster = next((s["poster"] for s in scenes if s.get("poster")), None)  # chosen by looking at it
     for s in scenes:
         s.pop("poster", None)
+        s.pop("own", None)
     if poster and (earth or (data.get("thumbnail") or {}).get("body") in ("nebula", "universe")):
         try:
             data["thumb_pic"] = add(Image.open(poster), False)
@@ -810,7 +824,7 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         except OSError as e:
             print(f"  no poster picture: {e}", flush=True)
     if earth and stills:
-        data.setdefault("thumb_pic", pic(best))
+        data.setdefault("thumb_pic", pic(best, again=False))
         data["end_pic"] = pic(nearest(len(scenes)))
     print(f"  {len(out)} background pictures ({len(stills)} from the video's own footage)", flush=True)
     return out

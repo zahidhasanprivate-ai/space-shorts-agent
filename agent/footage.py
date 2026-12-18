@@ -618,8 +618,8 @@ the narrator says meanwhile:
 {lines}
 
 Look at every picture by itself. First say in a few words what it really shows (not what its file says).
-Then "fit": 3 = it shows what the narrator says, 2 = it clearly shows the story's own subject or place (or one just
-like it), 1 = only loosely related (same kind of landscape), 0 = a viewer would wonder what it has to do with this.
+Then "fit": 3 = it shows what the narrator says, 2 = it clearly shows the story's own subject or place, or one of
+the same kind (any cave in a story about a cave, a piece of the mineral it is about), 1 = only loosely related (a similar landscape), 0 = a viewer would wonder what it has to do with this.
 Be strict: a number on a display that differs from the number spoken, another person than the one named, a spaceship in a cave story
 are 0. Then "problem", if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
 street or a person unrelated to the story (musicians, performers, tourists posing; somebody small beside the thing, showing its size, is fine), black bars, or next to nothing (too dark, too blurred).
@@ -629,11 +629,14 @@ A picture with a label must show exactly the thing the label names: a moon label
 "problem" is one of: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
 "building", "bars", "dark", "mislabelled", or "" if there is none.
 
+"anywhere": true if the picture could also stand in other parts of this story (it shows the story's subject or
+place), false if it only makes sense with its own words (a hair under a microscope, dew on grass, an elephant in a story about a cave).
+
 Also "poster": the number of the one picture that would make the best poster of this story: at a glance it shows the
 very thing the title is about, large and clear. 0 if none does.
 
 Return ONLY JSON, with a row for every picture:
-{{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": ""}}], "poster": 1}}"""
+{{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": "", "anywhere": true}}], "poster": 1}}"""
 
 
 def _candidates(s: dict, each: int = 5) -> list:
@@ -715,7 +718,8 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
 
     def check(d):
         d = d if isinstance(d, dict) else {"pictures": d}
-        rows = {int(x["picture"]) - 1: (int(x.get("fit", 0)), str(x.get("problem") or ""), str(x.get("shows", "")))
+        rows = {int(x["picture"]) - 1: (int(x.get("fit", 0)), str(x.get("problem") or ""), str(x.get("shows", "")),
+                                           x.get("anywhere", True) is not False)
                 for x in d["pictures"]}
         if len([n for n in rows if 0 <= n < len(pieces)]) < len(pieces) * 0.8:
             raise ValueError("not every picture was looked at")
@@ -724,10 +728,10 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
     seen = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines), check,
                       "check of the pictures", images=[data.getvalue()], light=True, sharp=True)
     bad = {}
-    for n, (fit, problem, shows) in seen["rows"].items():
+    for n, (fit, problem, shows, anywhere) in seen["rows"].items():
         if not 0 <= n < len(pieces):
             continue
-        pieces[n]["fit"] = fit
+        pieces[n].update(fit=fit, anywhere=anywhere)
         if problem == "mislabelled":
             scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
         if fit >= 3 and problem == "person":
@@ -782,6 +786,7 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
             for s in scenes:
                 s.pop("nasa", None)
                 s.pop("poster", None)
+                s.pop("own", None)
     return _prepare_by_title(scenes, workdir, budget, shuffle)
 
 
@@ -877,6 +882,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             while len(out[i]) < need:
                 out[i] += out[i][::-1][: need - len(out[i])]
             refs = [p["ref"] for p in pieces[i]]
+            scenes[i]["own"] = not any(p.get("anywhere", True) for p in pieces[i])  # no filler for other scenes
             scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
             USED_URLS.extend(r for r in refs if r not in USED_URLS)
             print(f"  '{scenes[i]['query']}': " + "; ".join(ABOUT.get(r, r)[:70] for r in refs), flush=True)
