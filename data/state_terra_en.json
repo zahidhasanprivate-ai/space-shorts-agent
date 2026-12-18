@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235183,
+  "telegram_offset": 749235184,
   "next_job_id": 10,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -2168,7 +2168,7 @@
     },
     "9": {
       "id": "9",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T10:30:40+00:00",
       "script": {
         "topic": "The petrifying waters of Lake Natron",
@@ -2486,7 +2486,7 @@
       "script_msg_id": 115,
       "video_msg_id": 126,
       "video_file_id": "BAACAgUAAxkDAAN-ayVedtL_hvzsaLyIT016V8k4ELIAAnckAAL4hChV6_f-JAQ5fzs9BA",
-      "youtube_id": null,
+      "youtube_id": "GYnuNHpvUGs",
       "parts": [],
       "part_voices": {},
       "clone": {
