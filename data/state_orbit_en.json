@@ -1,13 +1,14 @@
 {
   "telegram_offset": 265182627,
-  "next_job_id": 7,
+  "next_job_id": 8,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
     "Victory Day of Bangladesh greeting 2026",
     "Diamond Rain on Neptune",
     "The Great Attractor",
-    "The Hidden Ocean of Europa"
+    "The Hidden Ocean of Europa",
+    "The Boomerang Nebula"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -20,6 +21,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-18": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -1485,6 +1489,47 @@
       "video_run": "50048871477",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAN-ayPaDYZxSfSuKYGTMbshTxJYYroAAhkkAAI1hSBV_JbPWcxjQGc9BA"
+    },
+    "7": {
+      "id": "7",
+      "status": "cloning",
+      "created": "2026-12-18T00:17:30+00:00",
+      "script": {
+        "topic": "The Boomerang Nebula",
+        "title": "The Coldest Place in the Universe Isn't Where You Think",
+        "script": "Right now, you are sitting in a universe with an absolute temperature floor. Deep space rests at minus four hundred fifty-five degrees Fahrenheit, warmed ever so slightly by the fading heat of the Big Bang. So, nothing in the wild dark should ever drop below that line. Yet, five thousand light-years away, astronomers found a ghost-like cloud that defies this fundamental cosmic rule. It is colder than empty space itself. How can a cloud of dying star dust freeze below the background temperature of reality? To see it, your eyes must look toward the constellation Centaurus. There sits the Boomerang Nebula, glowing faintly through our giant radio dishes. Inside this cloud, the mercury drops to just one solitary degree above absolute zero. If you stepped outside your spaceship without a suit, your warm breath would freeze into solid snow crystals before your feet hit the floor. Every molecule in your blood would lock into ice faster than a single heartbeat. Scientists were baffled when they measured this ghostly glow in nineteen ninety-five. So, they aimed the Hubble Space Telescope directly at its icy heart. They expected to find dead stillness, but instead they found explosive violence. A dying red giant star was violently coughing its outer layers into the void. Normally, dying stars spit gas gently into space over millions of years. But this doomed giant is blowing out giant bubbles of gas at over three hundred thousand miles per hour. That is fast enough to cross the entire United States in less than thirty seconds. So, the escaping gas expands into the empty void at breakneck speed. You feel this exact same trick when you press the nozzle of an aerosol spray can and the metal can turns freezing cold against your fingers. The expanding gas steals heat from itself to push outwards. So, the stellar wind acts like an immense natural refrigerator, sucking every drop of thermal energy out of the cloud. But a single dying star cannot blow gas that fast on its own. Astronomers solved the puzzle when they realized a hidden companion star plunged into the giant's belly. That plunge tossed the giant's guts into the black void all at once. So, this frozen paradise is only temporary. In just a few thousand years, the expansion will brake, and the cosmic background will warm the nebula back up. We are just lucky enough to watch it during one brief cosmic breath. Would you dare to visit the coldest spot in the cosmos?",
+        "description": "Deep space has an official temperature limit, but one cosmic cloud managed to drop below it. Discover how the Boomerang Nebula became an immense natural refrigerator five thousand light-years away. Learn why this bizarre anomaly exists and why it will not last forever.",
+        "tags": [
+          "astronomy",
+          "space",
+          "Boomerang Nebula",
+          "nebula",
+          "Hubble",
+          "physics",
+          "absolute zero",
+          "science facts",
+          "deep space",
+          "universe"
+        ],
+        "image_queries": [
+          "cosmic microwave background",
+          "Boomerang Nebula",
+          "radio telescope array",
+          "Hubble Space Telescope",
+          "red giant star",
+          "Centaurus constellation"
+        ]
+      },
+      "script_msg_id": 130,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-18T00:17:32+00:00"
+      }
     }
   },
   "reading": {
