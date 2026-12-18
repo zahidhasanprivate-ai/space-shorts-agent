@@ -165,6 +165,9 @@ def _patch_seed_vc() -> None:
 
 
 LISTENER = {}  # the Whisper model, once loaded
+# for a model that reads long director's notes aloud: one plain request, the form Google's own examples use
+SHORT_STYLE = {"bn": "Read aloud with wonder and energy, in natural Bangladeshi Bangla:\n\n",
+               "en": "Read aloud in a warm, natural storytelling tone:\n\n"}
 
 DRAMATIC = """# AUDIO PROFILE
 A passionate Bangladeshi science storyteller who hosts a hugely popular YouTube Shorts channel about space.
@@ -265,6 +268,10 @@ def misread(wav: Path, text: str, style: str) -> str:
     return ""
 
 
+class Misread(RuntimeError):
+    """The reading says something else than the script, or is so long that it must."""
+
+
 def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: float = 0) -> list:
     """Every part of a script read by one and the same Gemini model: two models in one video sound
     like two different readers. A model that is only busy is waited for; if it can't read every part,
@@ -272,27 +279,28 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
     models now and then read at half speed, which no speeding up can hide."""
     errors, words = [], max(1, sum(len(c.split()) for c in chunks))
     for model in tts_models():
-        parts = []
+        parts, notes = [], style
         for i, chunk in enumerate(chunks):
-            slow = 0
             for attempt in range(5):
                 try:
-                    wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=style, models=[model])
+                    wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=notes, models=[model])
                     if duration(wav) < len(chunk.split()) / 3.8:  # nobody reads that fast: it stopped early
                         raise RuntimeError(f"{model}: the reading was cut short")
                     if longest and duration(wav) > longest * len(chunk.split()) / words:
-                        slow += 1
-                        raise RuntimeError(f"{model}: read far too slowly ({duration(wav):.0f} s for {len(chunk.split())} words)")
-                    wrong = misread(wav, chunk, style)
+                        raise Misread(f"{model}: read far too slowly ({duration(wav):.0f} s for {len(chunk.split())} words)")
+                    wrong = misread(wav, chunk, notes)
                     if wrong:
-                        slow = 2  # it will do so again: the next model
-                        raise RuntimeError(f"{model}: {wrong}")
+                        raise Misread(f"{model}: {wrong}")
                     parts.append(wav)
                     break
                 except RuntimeError as e:
                     errors.append(str(e))
                     print(f"  {str(e)[:120]}", flush=True)
-                    if slow > 1 or attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
+                    if isinstance(e, Misread):
+                        if notes == SHORT_STYLE[config.LANG]:
+                            break  # not even with the short request: the next model
+                        notes = SHORT_STYLE[config.LANG]
+                    if attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
                         break  # used up for today, or never free
                     time.sleep(45)  # the free plan allows only a few readings a minute
             if len(parts) <= i:

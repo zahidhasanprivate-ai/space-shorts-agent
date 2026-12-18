@@ -278,6 +278,7 @@ def _validate(data: dict) -> dict:
 
 BODIES = (
     "earth moon mercury venus mars jupiter saturn uranus neptune pluto asteroid comet exoplanet "
+    "io europa ganymede callisto titan enceladus triton "
     "sun red_star blue_star white_dwarf neutron_star black_hole galaxy nebula universe rocket"
 ).split()
 EARTH_BODIES = ["earth", "moon", "sun"]  # what the animations can draw for an Earth story
@@ -373,6 +374,8 @@ single object ("planet" with the same body) in at most four scenes: show what it
 gravity, its magnetism, its inside, what it swallows or burns, how big it is next to something known).
 "compare" is only for the true SIZES of two worlds or stars (never a black hole, galaxy or cloud); its labels are just their names.
 A label must name exactly the thing drawn. A planet of another star is always "exoplanet", never Jupiter or another planet we know.
+"moon" is only our own Moon. For a moon of another planet use its own name (io, europa, ganymede, callisto, titan,
+enceladus, triton), also as the orbiter and in the thumbnail; for any other moon use "asteroid".
 "layers" is only for the real layers inside that body (Earth: crust, mantle, core), never for a
 cave, a well or anything else under the ground.
 
