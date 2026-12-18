@@ -96,6 +96,9 @@ def _reuse(outdir: Path, target: str, text: str, model: str) -> bool:
         if (meta["job"], meta["text"], meta["voice"]) != (target, text, VOICE) or not all(
                 f.stat().st_size > 1000 for f in files):
             return False
+        if meta.get("source_seconds", 0) > MAX_SOURCE * 1.05:  # read far too slowly: never again
+            print(f"  the earlier reading is {meta['source_seconds']:.0f} s long: reading anew", flush=True)
+            return False
     except (OSError, ValueError, KeyError):
         return False
     (outdir / "meta.json").write_text(json.dumps(dict(meta, model=model), ensure_ascii=False))
