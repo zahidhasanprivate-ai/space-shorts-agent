@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182629,
+  "telegram_offset": 265182630,
   "next_job_id": 10,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -2129,7 +2129,7 @@
     },
     "9": {
       "id": "9",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T10:30:23+00:00",
       "script": {
         "topic": "Where Gold Comes From",
@@ -2443,7 +2443,7 @@
       "script_msg_id": 151,
       "video_msg_id": 162,
       "video_file_id": "BAACAgUAAxkDAAOiayV2jLs5G8QGkuUzv9mJbL3nzW0AAp4jAALpzSlV7G0zt3I9w-M9BA",
-      "youtube_id": null,
+      "youtube_id": "pXwJG73Ck9s",
       "parts": [],
       "part_voices": {},
       "clone": {
