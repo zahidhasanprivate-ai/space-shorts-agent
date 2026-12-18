@@ -15,8 +15,10 @@ Interviews, talks, illustrations, artist's concepts and simulations are skipped.
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -55,6 +57,7 @@ COMMONS = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
 CHOOSING = {"on": False}
+COMMONS_TURN, COMMONS_SEEN, BUSY = threading.Lock(), {}, []
 ABOUT: dict = {}  # url or NASA id -> what its page says it shows
 PEXELS = "https://api.pexels.com/videos/search"
 # Earth channels: NASA photos of people and spacecraft don't belong in a nature story
@@ -183,19 +186,36 @@ def _nasa_movies(query: str) -> list:
     return urls
 
 
+def _ask_commons(params: dict) -> list:
+    """The pages a Wikimedia Commons search finds, best first. Its search is often "too busy" for a while,
+    so this waits longer each time, and only one search runs at once."""
+    key = json.dumps(params, sort_keys=True)
+    with COMMONS_TURN:
+        if key in COMMONS_SEEN:
+            return COMMONS_SEEN[key]
+        for wait in (3, 5, 8, 12, 0):
+            resp = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT)
+            if resp.status_code == 429:
+                wait = wait and max(wait, 10)
+            else:
+                data = resp.json()
+                if "error" not in data:
+                    COMMONS_SEEN[key] = sorted((data.get("query") or {}).get("pages", {}).values(),
+                                               key=lambda p: p.get("index", 99))
+                    return COMMONS_SEEN[key]
+            time.sleep(wait)
+    print(f"  Commons is too busy for '{params['gsrsearch'][:60]}'", flush=True)
+    BUSY.append(params["gsrsearch"])
+    return []
+
+
 def _commons_movies(query: str) -> list:
     """Free real videos on Wikimedia Commons (no animations or simulations)."""
     params = {"action": "query", "format": "json", "generator": "search",
               "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6, "gsrlimit": 25,
               "prop": "imageinfo", "iiprop": "url|size|extmetadata",
               "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|Credit"}
-    data = {}
-    for attempt in range(3):
-        data = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT).json()
-        if "error" not in data:
-            break
-        time.sleep(4)  # "search is too busy": try again
-    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    pages = _ask_commons(params)
     out = []
     for page in pages:
         info = (page.get("imageinfo") or [{}])[0]
@@ -276,41 +296,34 @@ def _commons_photos(query: str) -> list:
     """Real photographs on Wikimedia Commons that may be used freely or with credit: [(url, title)].
     By far the best free source for animals, caves, seas and places on Earth."""
     out = []
-    for licence_kind in ("attribution", "unrestricted"):
-        params = {"action": "query", "format": "json", "generator": "search",
-                  "gsrsearch": f"{query} filetype:bitmap haslicense:{licence_kind}", "gsrnamespace": 6, "gsrlimit": 40,
-                  "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
-                  "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
-        data = {}
-        for _ in range(3):
-            data = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT).json()
-            if "error" not in data:
-                break
-            time.sleep(4)
-        pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-        for page in pages:
-            info = (page.get("imageinfo") or [{}])[0]
-            meta = info.get("extmetadata") or {}
-            title = re.sub(r"\.\w+$", "", page.get("title", "")[5:]).replace("_", " ")
-            desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:400]
-            licence = (meta.get("LicenseShortName") or {}).get("value", "")
-            if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
-                    or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
-                    or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
-                    or FIGURE.search(title + " " + desc) or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
-                    or not _fits(title, desc, query)):
-                continue
-            url = info.get("thumburl") or info.get("url", "")
-            if licence.lower().startswith("cc by"):
-                artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:40]
-                CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:45]}"
-            ABOUT[url] = title + ". " + desc[:160]
-            out.append((url, title))
+    params = {"action": "query", "format": "json", "generator": "search",
+              "gsrsearch": f"{query} filetype:bitmap haslicense:attribution|unrestricted", "gsrnamespace": 6, "gsrlimit": 50,
+              "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
+              "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
+    for page in _ask_commons(params):
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        title = re.sub(r"\.\w+$", "", page.get("title", "")[5:]).replace("_", " ")
+        desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:400]
+        licence = (meta.get("LicenseShortName") or {}).get("value", "")
+        if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
+                or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
+                or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
+                or FIGURE.search(title + " " + desc) or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
+                or not _fits(title, desc, query)):
+            continue
+        url = info.get("thumburl") or info.get("url", "")
+        if licence.lower().startswith("cc by"):
+            artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:40]
+            CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:45]}"
+        ABOUT[url] = title + ". " + desc[:160]
+        out.append((url, title))
     out.sort(key=lambda x: -_score(x[1], query))
     kinds = {}  # one of each series ("Black Pit Spring 1", "... 2" look the same)
     for url, title in out:
-        kinds.setdefault(re.sub(r"\(.*?\)|[\d_\-]+|photo", "", title).strip().lower()[:30], (url, title))
-    return list(kinds.values())[:6]
+        kinds.setdefault(re.sub(r"\(.*?\)|[\d_\-]+|photo", "", title).strip().lower()[:30], []).append((url, title))
+    most = 3 if CHOOSING["on"] else 1  # Gemini looks at them itself
+    return [x for n in range(most) for series in kinds.values() for x in series[n:n + 1]][:12 if CHOOSING["on"] else 6]
 
 
 def _commons_photo(query: str, dest: Path, used: set) -> Path | None:
@@ -609,7 +622,7 @@ Then "fit": 3 = it shows what the narrator says, 2 = it clearly shows the story'
 like it), 1 = only loosely related (same kind of landscape), 0 = a viewer would wonder what it has to do with this.
 Be strict: a number on a display that differs from the number spoken, another person than the one named, a spaceship in a cave story
 are 0. Then "problem", if it shows: a drawing, painting, cartoon or computer picture, a coin, a document or text, several pictures in one, letters, lines or arrows drawn on it, a statue, nudity, a building, an office, a
-street or a person unrelated to the story (musicians, performers, tourists posing), black bars, or next to nothing (too dark, too blurred).
+street or a person unrelated to the story (musicians, performers, tourists posing; somebody small beside the thing, showing its size, is fine), black bars, or next to nothing (too dark, too blurred).
 A picture with a label must show exactly the thing the label names: a moon labelled "gold ring" is
 "mislabelled". A picture of an animal must be of the animal spoken of or a close relative.
 
@@ -623,7 +636,7 @@ Return ONLY JSON, with a row for every picture:
 {{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": ""}}], "poster": 1}}"""
 
 
-def _candidates(s: dict) -> list:
+def _candidates(s: dict, each: int = 5) -> list:
     """Everything the free libraries have for a scene: [("v" or "p", url or NASA id)]."""
     out = []
     for q in dict.fromkeys(x for x in (s["query"], s.get("other")) if x):
@@ -633,7 +646,7 @@ def _candidates(s: dict) -> list:
         photos = []
         for search in (_commons_photos, _nasa_photos):
             try:
-                photos += [ref for ref, _ in search(q)[:5]]
+                photos += [ref for ref, _ in search(q)[:each]]
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  photo search '{q}' ({search.__name__}) failed: {e}", flush=True)
         out += [("v", u) for u in videos] + [("p", u) for u in photos]
@@ -717,6 +730,10 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
         pieces[n]["fit"] = fit
         if problem == "mislabelled":
             scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
+        if fit >= 3 and problem == "person":
+            problem = ""  # somebody for scale beside the very thing that is spoken of
+        if fit >= 2 and problem == "mislabelled":
+            problem = ""  # right picture, wrong words: those are gone
         if problem in HARD or fit <= 1:
             bad[n] = 0 if problem in HARD else fit
             print(f"  not for '{scenes[pieces[n]['scene']]['query']}' (fit {fit} {problem}): {shows[:90]}", flush=True)
@@ -779,7 +796,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     from concurrent.futures import ThreadPoolExecutor
 
     def more(q):  # pictures of the story's subject, for scenes that find nothing of their own
-        return _candidates({"query": q}) if time.time() - started < budget * 0.6 else []
+        return _candidates({"query": q}, each=12) if time.time() - started < budget * 0.6 else []
 
     def find(i):  # three searches at a time; one scene takes about 25 seconds
         return _candidates(scenes[i]) if time.time() - started < budget * 0.6 else []
@@ -787,8 +804,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     CHOOSING["on"] = True
     try:
         with ThreadPoolExecutor(3) as pool:
-            pools = dict(zip(wanted, pool.map(find, wanted)))
             extra = [f for found in pool.map(more, subject[:6]) for f in found]
+            pools = dict(zip(wanted, pool.map(find, wanted)))
     finally:
         CHOOSING["on"] = False
     late = sum(not p for p in pools.values())
