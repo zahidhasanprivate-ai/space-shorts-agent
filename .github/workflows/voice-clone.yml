@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to take an earlier run's reading
 
 concurrency:
   group: voice-clone-${{ inputs.channel || 'orbit_bn' }}-${{ inputs.job_id || 'test' }}-${{ inputs.model }}
@@ -50,6 +51,9 @@ env:
   PYTHONUNBUFFERED: "1"
   SEED_VC_COMMIT: 51383efd921027683c89e5348211d93ff12ac2a8
   ENHANCER_COMMIT: 8e978149bfe8abab3eb77d965d579a111afdb0ff
+  # only packages from before this moment, the last set known to work: a new release of PyTorch
+  # (2.16, the same evening) broke every voice at once
+  AS_OF: --uploaded-prior-to=2026-12-17T12:00:00Z
 
 jobs:
   prepare:
@@ -70,14 +74,27 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep 20
           done
-          pip install -q -r requirements.txt librosa soundfile
+          pip install -q $AS_OF -r requirements.txt librosa soundfile
           python -m venv /tmp/re
           /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
             --index-url https://download.pytorch.org/whl/cpu
-          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+          DS_BUILD_OPS=0 pip --python /tmp/re/bin/python install -q $AS_OF deepspeed celluloid "librosa>=0.10.1" matplotlib \
             "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
           /tmp/re/bin/pip install -q --no-deps \
             "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"
+      - name: The reading an earlier, failed run made for this video
+        if: inputs.job_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # the free plan allows only a few readings a day
+          gh run list -w voice-clone.yml -L 80 --json databaseId,displayTitle,conclusion \
+            -q ".[] | select(.conclusion != \"success\" and (.displayTitle | startswith(\"Voice clone $CHANNEL #$CLONE_JOB ($TTS_VOICE)\"))) | .databaseId" > runs.txt || true
+          while read -r id; do
+            [ "$id" = "$GITHUB_RUN_ID" ] && continue
+            rm -rf work/clone_in
+            gh run download "$id" -n clone-in -D work/clone_in 2>/dev/null && echo "reading of run $id" && break
+          done < runs.txt || true
       - id: prep
         run: python -m agent.clonejob prepare work/clone_in
       - uses: actions/upload-artifact@v4
@@ -108,17 +125,17 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep 20
           done
-          pip install -q -r requirements.txt
+          pip install -q $AS_OF -r requirements.txt
           pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
           git clone -q https://github.com/Plachtaa/seed-vc.git /tmp/seed-vc
           git -C /tmp/seed-vc checkout -q "$SEED_VC_COMMIT"
-          pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
+          pip install -q $AS_OF librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
             transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
             accelerate scipy "numpy<2"
           ( python -m venv /tmp/re \
             && /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
                  --index-url https://download.pytorch.org/whl/cpu \
-            && DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+            && DS_BUILD_OPS=0 pip --python /tmp/re/bin/python install -q $AS_OF deepspeed celluloid "librosa>=0.10.1" matplotlib \
                  "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate \
             && /tmp/re/bin/pip install -q --no-deps \
                  "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT" \
@@ -172,11 +189,11 @@ jobs:
             [ "$i" = 3 ] && exit 1
             sleep 20
           done
-          pip install -q -r requirements.txt
+          pip install -q $AS_OF -r requirements.txt
           python -m venv /tmp/re
           /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
             --index-url https://download.pytorch.org/whl/cpu
-          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+          DS_BUILD_OPS=0 pip --python /tmp/re/bin/python install -q $AS_OF deepspeed celluloid "librosa>=0.10.1" matplotlib \
             "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
           /tmp/re/bin/pip install -q --no-deps \
             "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"

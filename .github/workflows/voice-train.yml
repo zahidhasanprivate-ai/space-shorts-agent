@@ -62,7 +62,7 @@ jobs:
           pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
           git clone -q https://github.com/Plachtaa/seed-vc.git /tmp/seed-vc
           git -C /tmp/seed-vc checkout -q "$SEED_VC_COMMIT"
-          pip install -q librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
+          pip install -q --uploaded-prior-to=2026-12-17T12:00:00Z librosa==0.10.2 munch==4.0.0 einops==0.8.0 descript-audio-codec==1.0.0 \
             transformers==4.46.3 soundfile pydub hydra-core==1.3.2 pyyaml "huggingface-hub>=0.28.1" \
             accelerate scipy "numpy<2" tqdm
       - name: Install the studio cleaner (for the English readings)
@@ -71,7 +71,7 @@ jobs:
           python -m venv /tmp/re
           /tmp/re/bin/pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 \
             --index-url https://download.pytorch.org/whl/cpu
-          DS_BUILD_OPS=0 /tmp/re/bin/pip install -q deepspeed celluloid "librosa>=0.10.1" matplotlib \
+          DS_BUILD_OPS=0 pip --python /tmp/re/bin/python install -q --uploaded-prior-to=2026-12-17T12:00:00Z deepspeed celluloid "librosa>=0.10.1" matplotlib \
             "numpy<2" omegaconf pandas ptflops rich scipy soundfile tqdm resampy tabulate
           /tmp/re/bin/pip install -q --no-deps \
             "git+https://github.com/resemble-ai/resemble-enhance.git@$ENHANCER_COMMIT"

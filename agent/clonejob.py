@@ -80,9 +80,39 @@ def _state_with(job_id: str) -> dict:
     raise SystemExit(f"job #{job_id} never appeared in the saved state")
 
 
+def _announce(count: int) -> None:
+    """Tell the workflow how many machines to start."""
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"pieces={json.dumps(list(range(count)))}\n")
+
+
+def _reuse(outdir: Path, target: str, text: str, model: str) -> bool:
+    """Go on with the reading an earlier run left in outdir, if it is whole and of this very text."""
+    try:
+        meta = json.loads((outdir / "meta.json").read_text())
+        files = [outdir / "ref.wav"] + [outdir / f"piece{i:02d}.wav" for i in range(meta["pieces"])]
+        if (meta["job"], meta["text"], meta["voice"]) != (target, text, VOICE) or not all(
+                f.stat().st_size > 1000 for f in files):
+            return False
+    except (OSError, ValueError, KeyError):
+        return False
+    (outdir / "meta.json").write_text(json.dumps(dict(meta, model=model), ensure_ascii=False))
+    print(f"  using the reading an earlier run made: {meta['pieces']} pieces", flush=True)
+    _announce(meta["pieces"])
+    return True
+
+
 def prepare(outdir: Path) -> None:
-    outdir.mkdir(parents=True, exist_ok=True)
     state = st.load()
+    target = os.environ.get("CLONE_JOB", "").strip()
+    if target:
+        state = _state_with(target)
+        if _reuse(outdir, target, state["jobs"][target]["script"]["script"], _model(state)):
+            return
+    shutil.rmtree(outdir, ignore_errors=True)
+    outdir.mkdir(parents=True, exist_ok=True)
     work = config.WORK_DIR / "clonejob"
     work.mkdir(parents=True, exist_ok=True)
     # the sample of your voice: an English reading for the English channels once there is one,
@@ -100,9 +130,7 @@ def prepare(outdir: Path) -> None:
     ref = ct.ai_enhance(ref, work / "ref_studio.wav") or ref
     shutil.copy(ref, outdir / "ref.wav")
 
-    target = os.environ.get("CLONE_JOB", "").strip()
-    if target:
-        state = _state_with(target)  # a real video: its whole script, read part by part, joined with short breaths
+    if target:  # a real video: its whole script, read part by part, joined with short breaths
         from .flow import split_script
 
         script = state["jobs"][target]["script"]
@@ -134,10 +162,7 @@ def prepare(outdir: Path) -> None:
             "job": target, "voice": VOICE, "model": _model(state)}
     (outdir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
     print(f"  {len(files)} pieces, pitch shift {shift} semitones", flush=True)
-    out = os.environ.get("GITHUB_OUTPUT")
-    if out:
-        with open(out, "a") as f:
-            f.write(f"pieces={json.dumps(list(range(len(files))))}\n")
+    _announce(len(files))
 
 
 def piece(index: int, indir: Path, outdir: Path) -> None:
