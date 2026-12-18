@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383617,
+  "telegram_offset": 824383618,
   "next_job_id": 10,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -2109,7 +2109,7 @@
     },
     "9": {
       "id": "9",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T10:26:22+00:00",
       "script": {
         "topic": "The Eternal Lightning of Catatumbo",
@@ -2416,7 +2416,7 @@
       "script_msg_id": 92,
       "video_msg_id": 110,
       "video_file_id": "BAACAgUAAxkDAANuayU2NtXxdYPdM7sJWwABIuLu6GVbAAJ5IAACl7spVQ55H9KDiZViPQQ",
-      "youtube_id": null,
+      "youtube_id": "fPioBjVNpPo",
       "parts": [],
       "part_voices": {},
       "clone": {
