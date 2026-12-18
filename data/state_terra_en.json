@@ -1,13 +1,14 @@
 {
   "telegram_offset": 749235181,
-  "next_job_id": 7,
+  "next_job_id": 8,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
     "Victory Day of Bangladesh greeting 2026",
     "The Sinking of Venice by Plate Tectonics",
     "The Booming Sand Dunes of Nevada",
-    "The Mystery of Blood Falls"
+    "The Mystery of Blood Falls",
+    "The Boiling River of the Amazon"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -20,6 +21,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-18": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -1456,6 +1460,47 @@
       "video_run": "50054020048",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANZayPiQHT_5pzytmoV1nh9bfXuhOQAAn4sAALcMyFVMWd9jt-8YL49BA"
+    },
+    "7": {
+      "id": "7",
+      "status": "cloning",
+      "created": "2026-12-18T00:23:39+00:00",
+      "script": {
+        "topic": "The Boiling River of the Amazon",
+        "title": "The Amazon River That Literally Boils Animals Alive",
+        "script": "If you drop a fresh egg into this river, it boils rock-hard in under five minutes. Yet the nearest active volcano sits over four hundred miles away, so where is this deadly heat coming from? If you stood on the muddy bank of Shanay-Timpishka in Peru, hot steam would fog your eyes immediately. The river stretches wider than a two-lane highway, but its water is hot enough to brew a cup of tea in seconds. Dip your hand in for just one second, and you suffer severe third-degree burns. Small jungle animals slip on the slick banks every day. Frogs fall in, but their eyes cook cloudy white almost instantly, so they cannot see where to swim. For decades, geologists insisted a boiling river this massive was pure myth because without nearby magma, such temperatures seemed impossible. So in twenty eleven, a geothermal scientist hiked deep into the rainforest to see the water for himself. He found four miles of lethal rapids, boiling without a single volcano in sight. To solve the riddle, researchers analyzed the chemical fingerprint of the steaming water. They expected ancient volcanic fluids, but the tests revealed something completely ordinary: standard rainwater. So how does cold mountain rain transform into a scalding death trap? The answer lies deep beneath your feet. Rain falls high on the Andes mountains, but it does not stay on the surface. Instead, it drains into deep subterranean cracks, sinking over a mile into the Earth’s crust. Our planet gets hotter the deeper you travel, so the trapped rain absorbs intense geothermal heat from the surrounding bedrock. Pressure builds underground like a giant kitchen kettle with no lid. Eventually, massive geological fault lines tear open like release valves, so the superheated water shoots violently back toward the sunlight. The river reveals that Earth has its own hidden circulatory system, pumping mountain water deep into the crust and blasting it back out as liquid fire. Would you dare take a swim in a river that can boil you alive?",
+        "description": "Deep in the Peruvian Amazon flows Shanay-Timpishka, a four-mile river hot enough to boil small animals alive. Discover how cold mountain rain travels miles beneath the crust to create a scalding natural wonder without a volcano in sight.",
+        "tags": [
+          "boiling river",
+          "amazon rainforest",
+          "shanay timpishka",
+          "geothermal energy",
+          "earth mysteries",
+          "geology",
+          "nature documentary",
+          "peru",
+          "natural wonders",
+          "science facts"
+        ],
+        "image_queries": [
+          "Shanay Timpishka",
+          "river steam",
+          "thermal spring",
+          "rainforest river",
+          "Andes mountains",
+          "geothermal spring"
+        ]
+      },
+      "script_msg_id": 93,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-18T00:23:41+00:00"
+      }
     }
   }
 }
