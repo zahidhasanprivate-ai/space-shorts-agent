@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383615,
+  "telegram_offset": 824383616,
   "next_job_id": 9,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -1450,7 +1450,7 @@
     },
     "7": {
       "id": "7",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-18T00:26:44+00:00",
       "script": {
         "topic": "The Boiling River of the Amazon",
@@ -1760,7 +1760,7 @@
       "script_msg_id": 70,
       "video_msg_id": 82,
       "video_file_id": "BAACAgUAAxkDAANSayTO58YcARdN3X9OiMwXOyJlkcoAAsEeAAKXuylVtLbr6OrCSzo9BA",
-      "youtube_id": null,
+      "youtube_id": "nQYtqP59tT8",
       "parts": [],
       "part_voices": {},
       "clone": {
