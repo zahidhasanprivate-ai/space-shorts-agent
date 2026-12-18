@@ -1494,7 +1494,7 @@
     },
     "7": {
       "id": "7",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T00:17:30+00:00",
       "script": {
         "topic": "The Boomerang Nebula",
@@ -1520,18 +1520,304 @@
           "Hubble Space Telescope",
           "red giant star",
           "Centaurus constellation"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Right now, you are sitting in a universe with an absolute temperature floor.",
+            "mark": "lock"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Deep space rests at minus four hundred fifty-five degrees Fahrenheit,",
+            "value": "-455°F"
+          },
+          {
+            "type": "footage",
+            "query": "cosmic microwave background",
+            "label": "Big Bang Afterglow",
+            "other": "Planck satellite map",
+            "say": "warmed ever so slightly by the fading heat of the Big Bang.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "So, nothing in the wild dark should ever drop below that line.",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "nebula",
+            "from_label": "Earth",
+            "to_label": "Boomerang",
+            "say": "Yet, five thousand light-years away,",
+            "value": "5,000 ly"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "astronomers found a ghost-like cloud that defies this fundamental cosmic rule.",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "body": "nebula",
+            "say": "It is colder than empty space itself.",
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "How can a cloud of dying star dust freeze below the background temperature of reality?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "Centaurus constellation",
+            "label": "Centaurus",
+            "other": "starry night sky",
+            "say": "To see it, your eyes must look toward the constellation Centaurus.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "ALMA telescope array",
+            "label": "Radio Observatory",
+            "other": "radio telescope dish",
+            "say": "There sits the Boomerang Nebula, glowing faintly through our giant radio dishes.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "Inside this cloud, the mercury drops to just one solitary degree above absolute zero.",
+            "value": "1 K",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "query": "spacewalk astronaut",
+            "other": "astronaut in space",
+            "say": "If you stepped outside your spaceship without a suit,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "your warm breath would freeze into solid snow crystals before your feet hit the floor."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Every molecule in your blood would lock into ice faster than a single heartbeat.",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy control room",
+            "label": "Astronomers in 1995",
+            "other": "observatory interior",
+            "say": "Scientists were baffled when they measured this ghostly glow in nineteen ninety-five.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Hubble Space Telescope",
+            "label": "Hubble Telescope",
+            "other": "space telescope orbit",
+            "say": "So, they aimed the Hubble Space Telescope directly at its icy heart.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "They expected to find dead stillness,"
+          },
+          {
+            "type": "footage",
+            "query": "Boomerang Nebula",
+            "label": "Boomerang Nebula",
+            "other": "Hubble nebula photo",
+            "say": "but instead they found explosive violence.",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "say": "A dying red giant star was violently coughing its outer layers into the void."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "Normally, dying stars spit gas gently into space over millions of years."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "But this doomed giant is blowing out giant bubbles of gas"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "at over three hundred thousand miles per hour.",
+            "value": "300,000 mph",
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "label": "United States",
+            "other": "North America satellite",
+            "say": "That is fast enough to cross the entire United States in less than thirty seconds.",
+            "value": "< 30 sec",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "So, the escaping gas expands into the empty void at breakneck speed."
+          },
+          {
+            "type": "footage",
+            "query": "aerosol spray nozzle",
+            "other": "spray paint can",
+            "say": "You feel this exact same trick when you press the nozzle of an aerosol spray can",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "freezing ice crystals",
+            "label": "Frost Formation",
+            "other": "macro frost ice",
+            "say": "and the metal can turns freezing cold against your fingers.",
+            "mark": "down",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "The expanding gas steals heat from itself to push outwards.",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "body": "nebula",
+            "say": "So, the stellar wind acts like an immense natural refrigerator,"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "sucking every drop of thermal energy out of the cloud.",
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "But a single dying star cannot blow gas that fast on its own.",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "white_dwarf",
+            "say": "Astronomers solved the puzzle when they realized"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "white_dwarf",
+            "say": "a hidden companion star plunged into the giant's belly."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "say": "That plunge tossed the giant's guts into the black void all at once."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "So, this frozen paradise is only temporary."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "In just a few thousand years, the expansion will brake,"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "and the cosmic background will warm the nebula back up.",
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "query": "planetary nebula",
+            "label": "Hourglass Shape",
+            "other": "nebula timelapse",
+            "say": "We are just lucky enough to watch it during one brief cosmic breath.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "Would you dare to visit the coldest spot in the cosmos?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "Colder Than Space",
+          "badge": "-458°F",
+          "body": "nebula"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "credits": [
+          "NASA Goddard Space Flight Center  from Greenbelt, MD, USA (CC BY 2.0), Hubble Carina Nebula Video.ogv",
+          "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weis (CC BY 4.0), Black Hole Outflows From Centaurus A",
+          "ESO/C. Malin (CC BY 4.0), ALMA Operations and the Magellanic Clouds.ogv",
+          "Rubin Observatory/NOIRLab/AURA/NSF/T. Sl (CC BY 4.0), Rubin Observatory Control Room Panorama (Cerr",
+          "Matt Brown  from London, England (CC BY 2.0), Cans of Spray paint (45290577254)",
+          "Ray Best Through the lens (CC BY 2.0), Frost - Flickr - Ray Best Through the lens",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 130,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 141,
+      "video_file_id": "BAACAgUAAxkDAAONayTWZXub9AO96Sd_sf-SKwPns3EAAvIjAALpzSFVSX1lpEUf75k9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-18T03:32:05+00:00"
-      }
+        "requested": "2026-12-18T03:32:05+00:00",
+        "file_id": "CQACAgUAAxkDAAOLayTLoB3VomompvX5ICkGV78m3r0AAt8jAALpzSFVNosPt_syNYU9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOLayTLoB3VomompvX5ICkGV78m3r0AAt8jAALpzSFVNosPt_syNYU9BA",
+      "video_run": "50236458667",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOOayTWZjww3plQ9CKP0LnnbG2YVF4AAvMjAALpzSFVhh__WgTck8U9BA"
     },
     "8": {
       "id": "8",
