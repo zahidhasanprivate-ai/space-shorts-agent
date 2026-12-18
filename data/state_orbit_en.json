@@ -2129,7 +2129,7 @@
     },
     "9": {
       "id": "9",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T10:30:23+00:00",
       "script": {
         "topic": "Where Gold Comes From",
@@ -2158,31 +2158,305 @@
         ],
         "mood": "epic",
         "setting": "space",
-        "music": "Magistar",
+        "music": "Undaunted",
         "credits": [
-          "Universität Innsbruck (CC BY-SA 4.0), Details Fragenstein Meteorit und Widmanstätten Strukturen.webm",
           "James St. John (CC BY 2.0), Gold nugget (Australia) 4 (16848647509)",
-          "division,  CSIRO (CC BY 3.0), CSIRO ScienceImage 7262 A microscope image of",
-          "François Nguyen (CC BY 2.0), The crystallization phenomenon when liquid gold solidifies is full of ",
+          "NASA, ESA, CSA, STScI, T. Temim (Princet (CC BY 4.0), The Crab Nebula (weic2326a)",
+          "File:Aurora Australis from ISS 2011 - 2.ogv : Crew Earth Observations team at Jo (CC BY-SA 3.0), Aurora Australis from ISS 2011 - 2 (cropped).ogv",
+          "Dai Jianfeng/IAU OAE (CC BY 4.0), Meteor showers, First Place (ann21047j)",
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "neutron_star",
+            "say": "Right now, you are wearing the shrapnel of a cosmic train wreck.",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "query": "gold nugget",
+            "other": "gold ore",
+            "say": "Look down at your wedding band, or picture the microchip inside your phone.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "neutron_star",
+            "say": "Every flake of gold on Earth was born in an explosion"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "neutron_star",
+            "say": "so violent it ripped the fabric of space itself."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "But why couldn't our own Sun, or even giant exploding supernovas, create this yellow metal?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "other": "observatory dome",
+            "say": "For decades, scientists could not balance the cosmic recipe book.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "other": "sun corona",
+            "say": "Stars burn hydrogen into helium, like logs in a fireplace.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "neutron_star",
+            "say": "So when massive stars die, they blast carbon, oxygen, and iron across the galaxy."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "But their fires run out of steam at iron.",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "query": "Crab Nebula",
+            "label": "Supernova Remnant",
+            "other": "supernova remnant",
+            "say": "To forge anything heavier, like gold or platinum,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "neutron_star",
+            "say": "you need an impossible flood of pure neutrons packed together in split seconds."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 100.0,
+            "small_label": "Sun",
+            "big_label": "Red Star",
+            "say": "Regular stars simply cannot do it.",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "So where did your jewelry come from?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "radio telescope",
+            "other": "satellite dish",
+            "say": "In twenty seventeen, scientists caught the answer red-handed.",
+            "mark": "check",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "neutron_star",
+            "say": "Two dead star corpses, called neutron stars,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "galaxy",
+            "to": "neutron_star",
+            "from_label": "Milky Way",
+            "to_label": "Neutron Stars",
+            "value": "130M light-years",
+            "say": "were locked in a death spiral one hundred thirty million light-years away."
+          },
+          {
+            "type": "footage",
+            "query": "city skyline",
+            "other": "city aerial",
+            "say": "Each one was no bigger than a city,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "sun",
+            "say": "but packed more mass than our Sun.",
+            "mark": "up"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "neutron_star",
+            "value": "100s per second",
+            "say": "They whipped around each other hundreds of times per second,"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "neutron_star",
+            "say": "faster than the blades of a kitchen blender."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "neutron_star",
+            "remnant": "black_hole",
+            "value": "100,000 km/s",
+            "say": "Then, they smashed together at one-third the speed of light."
+          },
+          {
+            "type": "footage",
+            "query": "astronaut spacewalk",
+            "other": "spacewalk",
+            "value": "1,000 miles",
+            "say": "If you stood a thousand miles away, you would hear nothing in the vacuum.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "earth",
+            "say": "But the ripples in gravity would stretch and squeeze your ribcage like dough."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "neutron_star",
+            "remnant": "black_hole",
+            "say": "The collision unleashed a flash called a kilonova.",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "query": "aurora from space",
+            "other": "aurora borealis",
+            "say": "In less time than a single heartbeat,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "raw atomic nuclei swallowed dozens of escaping neutrons."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "So they ballooned into heavy gold atoms before they could break apart."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "neutron_star",
+            "say": "Now comes the shocking twist.",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "That single crash created a cloud of vaporized gold and platinum"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Earth",
+                "value": 1.0,
+                "display": "1 Earth"
+              },
+              {
+                "label": "Kilonova Gold",
+                "value": 30.0,
+                "display": "30 Earths"
+              }
+            ],
+            "value": "10-30 Earths",
+            "say": "weighing roughly ten to thirty entire Earths."
+          },
+          {
+            "type": "footage",
+            "query": "Pillars of Creation",
+            "other": "Eagle Nebula",
+            "say": "Over billions of years, similar glittery clouds drifted across space",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "and seeded the cloud that formed our solar system."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "earth",
+            "labels": [
+              "crust",
+              "mantle",
+              "core"
+            ],
+            "say": "So every gram of gold buried underground, minted into coins, or pressed onto your skin"
+          },
+          {
+            "type": "footage",
+            "query": "meteor shower",
+            "other": "shooting stars",
+            "say": "was forged in an ancient nightmare.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Would you look at your jewelry differently knowing it took that kind of violence to make it?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "Origin of Earth Gold",
+          "badge": "30 Earths of Gold!",
+          "body": "neutron_star"
+        }
       },
       "script_msg_id": 151,
-      "video_msg_id": 155,
-      "video_file_id": "BAACAgUAAxkDAAObayUzwHNveRnWwxCmYSl0RBjNanwAAiMjAALpzSlVfYztxrGHN-g9BA",
+      "video_msg_id": 162,
+      "video_file_id": "BAACAgUAAxkDAAOiayV2jLs5G8QGkuUzv9mJbL3nzW0AAp4jAALpzSlV7G0zt3I9w-M9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-18T15:27:55+00:00",
-        "tries": 1
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAOgayVrK3mvrb0JFpHiqo9EV9n9QmoAApsjAALpzSlVNVypQJGFf-M9BA"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAOZayUoT_CGb8dl1Ig8JG_ofLVZ7xkAAgIjAALpzSlV4ws9u8nhufI9BA",
-      "video_run": "50296573908",
+      "voice_file_id": "CQACAgUAAxkDAAOgayVrK3mvrb0JFpHiqo9EV9n9QmoAApsjAALpzSlVNVypQJGFf-M9BA",
+      "video_run": "50348152212",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAOcayUzwpx_VO9JNmxZ39hRpP2SHVUAAiQjAALpzSlVpqcrMdseyaU9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAOjayV2jRUZZNhAdfzSjp-vrrXPhF4AAp8jAALpzSlVhYNmFYr8lt09BA"
     }
   },
   "reading": {
