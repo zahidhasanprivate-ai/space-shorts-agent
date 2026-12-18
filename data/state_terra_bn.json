@@ -1813,8 +1813,8 @@
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-18T06:15:41+00:00",
-        "tries": 1
+        "requested": "2026-12-18T06:37:32+00:00",
+        "tries": 2
       }
     }
   }
