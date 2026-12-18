@@ -807,10 +807,25 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
         return _candidates(scenes[i]) if time.time() - started < budget * 0.6 else []
 
     CHOOSING["on"] = True
+    BUSY.clear()
     try:
         with ThreadPoolExecutor(3) as pool:
-            extra = [f for found in pool.map(more, subject[:6]) for f in found]
+            found = dict(zip(subject[:6], pool.map(more, subject[:6])))
             pools = dict(zip(wanted, pool.map(find, wanted)))
+        # the story's own subject matters most: while Commons is too busy for it, wait and ask again
+        for pause in (0, 30, 60, 90, 120):
+            missed = [q for q in found if any(b.startswith(f"{q} filetype:") for b in BUSY)]
+            if not missed:
+                break
+            print(f"  asking again for {missed} in {pause} s", flush=True)
+            time.sleep(pause)
+            started += pause  # waiting doesn't count
+            BUSY.clear()
+            for q in missed:
+                asked = time.time()
+                found[q] = list(dict.fromkeys(found[q] + _candidates({"query": q}, each=12)))
+                started += time.time() - asked
+        extra = [f for files in found.values() for f in files]
     finally:
         CHOOSING["on"] = False
     late = sum(not p for p in pools.values())
