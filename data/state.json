@@ -5233,7 +5233,7 @@
     },
     "26": {
       "id": "26",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T00:12:14+00:00",
       "script": {
         "topic": "Oumuamua the Interstellar Visitor",
@@ -5259,19 +5259,302 @@
           "comet",
           "solar sail",
           "Milky Way"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "system",
+            "say": "২০১৭ সালের অক্টোবরে আমাদের সৌরজগতে হঠাৎ এমন এক অদ্ভুত আগন্তুক ঢুকে পড়ে,",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "query": "telescope control room",
+            "other": "astronomer telescope",
+            "say": "যা বিজ্ঞানীদের রাতের ঘুম কেড়ে নিয়েছিল।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "কিন্তু এটি সাধারণ কোনো পরিচিত গ্রহাণু ছিল না,",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "তাহলে এটি আসলে কী ছিল?"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "দূর নক্ষত্র থেকে ছুটে আসা কোনো মহাজাগতিক পাথর,"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "নাকি বুদ্ধিমান ভিনগ্রহীদের তৈরি কোনো গোপন মহাকাশযান?"
+          },
+          {
+            "type": "footage",
+            "query": "Mauna Kea observatory",
+            "other": "telescope dome",
+            "say": "হাওয়াইয়ের একটি শক্তিশালী টেলিস্কোপে প্রথম ধরা পড়ে এই অদ্ভুত বস্তু।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Pan STARRS telescope",
+            "other": "observatory night",
+            "say": "গবেষকরা এর নাম দেন ‘ওউমুয়ামুয়া’,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "যার অর্থ ‘দূর অতীত থেকে আসা প্রথম দূত’।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "কিন্তু এর গতিপথ পর্যবেক্ষণ করতেই বিজ্ঞানীরা চমকে ওঠেন।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "value": "৮৭ কিমি/সে",
+            "mark": "up",
+            "say": "এর গতি ছিল সেকেন্ডে প্রায় ৮৭ কিলোমিটার!"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "রাইফেলের গুলি",
+                "value": 1.0,
+                "display": "১ কিমি/সে"
+              },
+              {
+                "label": "ওউমুয়ামুয়া",
+                "value": 87.0,
+                "display": "৮৭ কিমি/সে"
+              }
+            ],
+            "say": "এটি একটি সাধারণ রাইফেলের গুলির চেয়ে প্রায় একশো গুণ বেশি দ্রুত।"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "other": "ISS view Earth",
+            "value": "৩ মিনিট",
+            "say": "আপনি যদি এতে চড়ে বসতেন, তবে ঢাকা থেকে নিউ ইয়র্ক যেতে আপনার সময় লাগত মাত্র তিন মিনিট!",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "asteroid",
+            "say": "সূর্যের প্রবল মহাকর্ষ বলও একে আটকে রাখতে পারছিল না।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "mark": "cross",
+            "say": "ফলে নিশ্চিত হওয়া গেল, এটি আমাদের সৌরজগতের কোনো সদস্য নয়;"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "sun",
+            "from_label": "ভিন নক্ষত্র",
+            "to_label": "সূর্য",
+            "say": "এসেছে কোটি কোটি মাইল দূরের এক অচেনা নক্ষত্রজগৎ থেকে।"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "কিন্তু রহস্য কেবল এর গতিতে সীমাবদ্ধ ছিল না, এর চেহারা ছিল আরও অদ্ভুত।"
+          },
+          {
+            "type": "footage",
+            "query": "asteroid Bennu",
+            "other": "asteroid Ryugu",
+            "say": "সৌরজগতের প্রায় সব গ্রহাণু সাধারণত গোল বা বিশালাকার পাথরের ঢেলার মতো দেখতে হয়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "warning",
+            "say": "কিন্তু ওউমুয়ামুয়া ছিল অস্বাভাবিক রকমের লম্বা আর চ্যাপ্টা।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "value": "৪০০ মিটার",
+            "say": "ঠিক যেন ৪০০ মিটার দীর্ঘ একটি গাঢ় লাল রঙের চুরুট,"
+          },
+          {
+            "type": "footage",
+            "query": "soccer stadium aerial",
+            "other": "football field aerial",
+            "say": "যা আমাদের চারটি ফুটবল মাঠের সমান লম্বা।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "value": "৭-৮ ঘণ্টা",
+            "say": "এটি মহাকাশের ঘুটঘুটে অন্ধকারে প্রতি সাত থেকে আট ঘণ্টায় অদ্ভুতভাবে ডিগবাজি খেতে খেতে ঘুরছিল।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "mark": "arrow",
+            "say": "তবে সবচেয়ে বড় নাটকটি ঘটল এটি যখন বিদায় নিচ্ছিল।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "asteroid",
+            "say": "সূর্যকে পাশ কাটিয়ে যখন এটি মহাশূন্যের গভীরে ফিরে যাচ্ছিল,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "mark": "down",
+            "say": "তখন সূর্যের মহাকর্ষের টানে এর গতি কমে যাওয়ার কথা ছিল।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "up",
+            "say": "কিন্তু বিজ্ঞানীদের হতবাক করে দিয়ে এটি হঠাৎ তীব্র গতিতে সামনে ছিটকে বের হয়ে যায়!"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "comet",
+            "say": "সাধারণত ধূমকেতুর পেছনের জমাট বরফ সূর্যের তাপে গলে গ্যাস নির্গত করলে এমন রকেটের মতো অতিরিক্ত ধাক্কা তৈরি হয়।"
+          },
+          {
+            "type": "footage",
+            "query": "comet tail space",
+            "other": "comet NEOWISE",
+            "mark": "cross",
+            "say": "কিন্তু ওউমুয়ামুয়ার পেছনে কোনো ধোঁয়া, গ্যাস বা লেজের চিহ্ন পর্যন্ত ছিল না।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "asteroid",
+            "say": "তাহলে কোন অদৃশ্য শক্তি একে এভাবে আচমকা ঠেলে দিল?"
+          },
+          {
+            "type": "footage",
+            "query": "Harvard University",
+            "other": "astrophysics lab",
+            "say": "হার্ভার্ড বিশ্ববিদ্যালয়ের শীর্ষ বিজ্ঞানী আভি লোয়েব প্রস্তাব করেন,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "solar sail space",
+            "other": "light sail",
+            "say": "এটি হয়তো সূর্যের আলোর চাপকে কাজে লাগিয়ে চলা কোনো কৃত্রিম ‘লাইট সেল’,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "যা ভিনগ্রহের কোনো উন্নত সভ্যতা পাঠিয়েছিল।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "comet",
+            "say": "তবে অন্য বিজ্ঞানীদের ধারণা, এটি হয়তো কোনো নাইট্রোজেন বরফের টুকরো ছিল,"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "যা বাষ্প হয়ে চোখে ধরা পড়েনি।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "ওউমুয়ামুয়া এখন আমাদের সব টেলিস্কোপের সীমানা ছাড়িয়ে অনন্ত মহাকাশে হারিয়ে গেছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "কিন্তু এটি আমাদের বুঝিয়ে দিয়ে গেল, আমরা এই মহাবিশ্বে একা নাও হতে পারি।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "question",
+            "say": "আপনার কী মনে হয়, ওউমুয়ামুয়া কি শুধুই একটি মহাজাগতিক পাথর ছিল, নাকি সত্যি কোনো এলিয়েন মহাকাশযান?"
+          }
+        ],
+        "thumbnail": {
+          "text": "প্রথম এলিয়েন যান?",
+          "badge": "৮৭ কিমি/সে!",
+          "body": "asteroid"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "KPNO/NOIRLab/ NSF /AURA/P. Marenfeld (CC BY 4.0), Nicholas U Mayall 4-meter Telescope control r",
+          "Squashenthusiast1 (CC BY 4.0), Mauna kea observatory",
+          "Prof. R Khan (CC BY 3.0), Jacinda Ardern- Harvard Graduation 2022 Speech- \"Democracy is Fragile\"",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 597,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 609,
+      "video_file_id": "BAACAgUAAxkDAAICYWsk1cZfbH4SEt-dXUTrRrOIjEKhAAKGIgACJnsoVWzpaRlX72utPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-18T03:53:38+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAICX2skxsRhOPbbxvLEzbW9uiVu8-mQAAJZIgACJnsoVfsW9N2jipfXPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICX2skxsRhOPbbxvLEzbW9uiVu8-mQAAJZIgACJnsoVfsW9N2jipfXPQQ",
+      "video_run": "50233862559",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICYmsk1ceMkmyLjwggbLT_37UsNddqAAKHIgACJnsoVe-mDsUZYjRkPQQ"
     },
     "27": {
       "id": "27",
