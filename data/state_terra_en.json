@@ -2168,7 +2168,7 @@
     },
     "9": {
       "id": "9",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T10:30:40+00:00",
       "script": {
         "topic": "The petrifying waters of Lake Natron",
@@ -2195,46 +2195,310 @@
           "lesser flamingos",
           "flamingo mud nest"
         ],
-        "mood": "mystery",
+        "mood": "tense",
         "setting": "desert",
-        "music": "Ossuary 7 - Resolve",
+        "music": "Symmetry",
         "credits": [
-          "B722N (CC BY-SA 4.0), Sempaya Hot Springs - Female Hot Springs.webm",
-          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (1) (28591322055)",
-          "Gnangarra (CC BY 2.5 au), Lake clifton gnangarra 04",
-          "Shiv's fotografia (CC BY 4.0), Lesser flamingos courtship display dance.webm",
-          "bgwashburn (CC BY 4.0), Rain over Bishop (55469262919)",
-          "James St. John (CC BY 2.0), Vesicular porphyritic trachyte (Magadi Trachy",
-          "Mara 1  from Scotland (CC BY 2.0), African sun ! (16272099151)",
-          "G. Edward Johnson (CC BY 3.0), Beryl spring 20190715 135607 VID.webm",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Dawn near Lake Natron (9) (28506472191)",
+          "Shiv's fotografia (CC BY 4.0), Lesser flamingos courtship display dance.webm",
+          "gailhampshire  from Cradley, Malvern, U. (CC BY 2.0), Greater Flamingos. Phoenicopterus ruber - Fli",
+          "Wasteland Wanderer (CC BY 3.0), Volcanic mountains in salt flats - panoramio",
+          "Matthias Damert (CC BY 2.0), Yellow sun over desert in Egypt",
+          "C26.AI (CC BY 4.0), Dead Sea Halite Terraces and Salt Crust Forma",
+          "Scott Edmunds (CC BY 2.0), Salt crust on a river (49686202568)",
+          "Brett Taylor  from Wellington, New Zeala (CC BY 2.0), Cup of milky tea",
+          "John Samuel (CC BY-SA 4.0), Flying Birds.webm",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (8) (27974909793)",
+          "오모군 (CC BY 3.0), Restored 1st-generation Crystallizing pond of",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Flamingos at Lake Natron (9) (28551601446)",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (6) (28484132322)",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Landscape near Lake Natron (7) (28558101556)",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Dawn near Lake Natron (1) (28553066816)",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Lesser Flamingos (7513735982)",
+          "Vidhari911 (CC BY 4.0), Persuasion for crop milk",
+          "ImagePerson (CC BY 4.0), FLAMINGOS MEXICAN RESORT NEST 0533",
+          "Dimitry B.  from London (CC BY 2.0), James's flamingo, Laguna Colorada, Bolivia (1",
+          "Scarabinol (CC BY-SA 4.0), Ein junger Rosaflamingo (Phoenicopterus roseus) fischt in Klingnauerse",
+          "Pedro Szekely (CC BY 2.0), James's Flamingo mating ritual",
+          "eileenmak (CC BY 2.0), Flamingo Leg (25982488603)",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Flamingos at Lake Natron (1) (28552154096)",
           "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Dawn near Lake Natron (6) (27969554203)",
-          "Cessna 206  from Africa (CC BY 2.0), Ol Doinyo Lengai, November 2008",
-          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (5)",
-          "Imatges, algunes lle… (CC BY 3.0), Ol Doinyo Lengai des del llac Natron - panora",
-          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (4)",
-          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (7)",
+          "Alouis08 (CC BY 4.0), Flamingos sunset",
+          "Luiz Lapa  from Oeiras, Portugal (CC BY 2.0), Flamingo, juvenil, ao pôr-do-sol, Great Flami",
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Lake Natron aerial",
+            "say": "Imagine stepping into water so harsh it can strip the skin off your feet in seconds",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "calcified bird statue",
+            "say": "and preserve fallen creatures as stone.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": -2.4,
+            "lon": 36.0,
+            "label": "Lake Natron",
+            "say": "You are looking at Lake Natron in northern Tanzania,",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "query": "Lake Natron red water",
+            "say": "a shallow pool glowing bright crimson under the African sun.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingos in lake",
+            "say": "How can a lake on our living planet act like an ancient embalming workshop,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingos flocking",
+            "say": "yet support life at the very same time?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "To uncover the secret, you must look thirty miles south to an active volcano called Ol Doinyo Lengai."
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "This volcano bleeds a bizarre black lava rich in sodium carbonate, unlike any other mountain on Earth."
+          },
+          {
+            "type": "footage",
+            "query": "volcanic salt flats",
+            "say": "Rain washes these strange volcanic salts straight down into the basin,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "but no river flows out to drain them."
+          },
+          {
+            "type": "footage",
+            "query": "sun over desert",
+            "say": "So the scorching equatorial sun bakes the shallow water all day long.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "evaporating lake water",
+            "say": "The water evaporates rapidly,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salt crust",
+            "say": "but the heavy volcanic minerals stay behind and turn into a caustic chemical soup.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "chemical liquid",
+            "say": "In fact, the lake becomes as alkaline as household bleach,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "items": [
+              {
+                "label": "bleach",
+                "value": 12.0,
+                "display": "12"
+              },
+              {
+                "label": "lake",
+                "value": 10.5,
+                "display": "10.5"
+              }
+            ],
+            "say": "with a pH climbing past ten point five.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "thermometer high heat",
+            "value": "140 F",
+            "mark": "warning",
+            "say": "Its temperature also surges past one hundred and forty degrees Fahrenheit,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tea cup",
+            "say": "hotter than the hottest cup of tea you can safely hold.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bird flying",
+            "say": "If a bird or bat crashes into this still, reflective surface,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "chemical water reflection",
+            "mark": "warning",
+            "say": "the caustic brine quickly burns their eyes and lungs.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dead bird on shore",
+            "say": "The animal drowns,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salt crystallization",
+            "say": "but the dense salts immediately stop its body from rotting away.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "calcified bird remains",
+            "say": "Sodium carbonate and baking soda soak directly into the feathers and flesh,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "petrified bird",
+            "say": "calcifying the corpse into a rigid, chalky mummy.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "photographer at lake",
+            "say": "A photographer famously posed these eerie, calcified carcasses washed onto the crusty shore like living statues.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "red lake surface",
+            "mark": "question",
+            "say": "So you might think this deadly red cauldron is completely abandoned by nature.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingo chicks",
+            "say": "But here is the astonishing twist that changes everything.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "thousands of flamingos",
+            "say": "This toxic graveyard is actually the single most important flamingo nursery on the face of the planet.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingos nesting",
+            "say": "Over two million lesser flamingos fly here every few years to build their mud nests",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingos in water",
+            "say": "right in the center of the caustic lake.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingo legs",
+            "say": "Their long legs are covered in tough, leathery scales that resist the burning alkaline brine.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hyena at distance",
+            "mark": "check",
+            "say": "Hyenas and wild dogs cannot chase them,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "predator walking away",
+            "say": "because the burning chemical water strips the skin off any predator that tries to wade in.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flamingos in sunset",
+            "say": "So a deadly chemical trap becomes a perfect fortress for new life.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "lake shore",
+            "say": "Would you dare dip a toe into this red pool?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Lake of Stone",
+          "badge": "10.5 pH",
+          "body": "earth"
+        }
       },
       "script_msg_id": 115,
-      "video_msg_id": 119,
-      "video_file_id": "BAACAgUAAxkDAAN3ayUzqOYcNTrQw9ikaQWLbUnSuvEAAj0kAAL4hChVxUudPeB1ReY9BA",
+      "video_msg_id": 126,
+      "video_file_id": "BAACAgUAAxkDAAN-ayVedtL_hvzsaLyIT016V8k4ELIAAnckAAL4hChV6_f-JAQ5fzs9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-18T13:25:25+00:00"
+        "requested": "2026-12-18T13:25:25+00:00",
+        "file_id": "CQACAgUAAxkDAAN8ayVToMZrQduZxrsCDuHXUv7n9MwAAm8kAAL4hChVYZYgL0GTvNY9BA"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAN1ayUpL9hxKXmglHOAYGYfUMRnICMAAikkAAL4hChVjWwsTciNelE9BA",
-      "video_run": "50297069165",
+      "voice_file_id": "CQACAgUAAxkDAAN8ayVToMZrQduZxrsCDuHXUv7n9MwAAm8kAAL4hChVYZYgL0GTvNY9BA",
+      "video_run": "50329163288",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAN4ayUzqkHdQe3-C5KqL5V7aOhLeS4AAj4kAAL4hChVPfKngz6Xqn09BA"
+      "thumb_file_id": "BQACAgUAAxkDAAN_ayVeeBCa5K-JIS5Q5eifBBJv31oAAngkAAL4hChVu1aZ3pYojX89BA"
     }
   }
 }
