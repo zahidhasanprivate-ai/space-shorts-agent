@@ -1492,7 +1492,7 @@
     },
     "7": {
       "id": "7",
-      "status": "cloning",
+      "status": "waiting_voice",
       "created": "2026-12-18T00:17:30+00:00",
       "script": {
         "topic": "The Boomerang Nebula",
