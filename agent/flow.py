@@ -470,10 +470,11 @@ def download_voice(voice, workdir):
     return join_parts(files, workdir / "voice_in.wav")
 
 
+CLONE_TRIES = 8  # about 25 minutes apart: long enough for the free readings to come back at 14:00
 CLONE_WAIT_MINUTES = 200  # after this the voice run is counted as lost
 
 
-def start_clone(job: dict, voice: str) -> None:
+def start_clone(job: dict, voice: str, quiet: bool = False) -> None:
     """Have the voice clone workflow read this job's script in your voice (it takes about an hour)."""
     from . import github
 
@@ -487,6 +488,8 @@ def start_clone(job: dict, voice: str) -> None:
         return
     job["clone"] = {"voice": voice, "requested": st.now_iso()}
     job["status"] = st.CLONING
+    if quiet:  # another try on its own: you were told when it began
+        return
     tg.send_message(f"🤖 ভিডিও #{job['id']}: {voice} কণ্ঠের পড়ার ধরনে আপনার গলায় ভয়েস বানানো শুরু হলো "
                     "(১-২ ঘণ্টা)। তৈরি হলে ভিডিও বানিয়ে পাঠাব।")
 
@@ -535,9 +538,9 @@ def check_clones(state: dict) -> None:
             build_video(job, info["file_id"], info.get("message_id"))
             continue
         tries = int(job["clone"].get("tries", 0))
-        if tries < 3:  # more tries on its own: the free voice may be used up for a while
+        if tries < CLONE_TRIES:  # more tries on its own: the free voice may be used up for a while
             voice = job["clone"]["voice"]
-            start_clone(job, voice)
+            start_clone(job, voice, quiet=True)
             job["clone"]["tries"] = tries + 1
             continue
         job["status"] = st.WAITING_VOICE
