@@ -1465,7 +1465,7 @@
     },
     "7": {
       "id": "7",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-18T00:23:39+00:00",
       "script": {
         "topic": "The Boiling River of the Amazon",
@@ -1491,19 +1491,325 @@
           "rainforest river",
           "Andes mountains",
           "geothermal spring"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "If you drop a fresh egg into this river,",
+            "query": "boiling river egg",
+            "other": "hot spring water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "it boils rock-hard in under five minutes.",
+            "query": "boiled egg steam",
+            "other": "boiling water bubbles",
+            "value": "5 minutes",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "Yet the nearest active volcano sits over four hundred miles away,",
+            "value": "400 miles",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "so where is this deadly heat coming from?",
+            "query": "steaming river mist",
+            "other": "thermal river Peru",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -8.82,
+            "lon": -74.74,
+            "label": "Shanay-Timpishka",
+            "say": "If you stood on the muddy bank of Shanay-Timpishka in Peru,"
+          },
+          {
+            "type": "footage",
+            "say": "hot steam would fog your eyes immediately.",
+            "query": "dense river steam",
+            "other": "steaming hot springs",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The river stretches wider than a two-lane highway,",
+            "query": "river aerial drone",
+            "label": "Boiling River",
+            "other": "amazon river wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but its water is hot enough to brew a cup of tea in seconds.",
+            "query": "boiling water kettle",
+            "other": "scalding water bubbles",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Dip your hand in for just one second, and you suffer severe third-degree burns.",
+            "query": "scalding hot spring",
+            "other": "thermal spring surface",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Small jungle animals slip on the slick banks every day.",
+            "query": "muddy jungle riverbank",
+            "other": "rainforest river bank",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Frogs fall in,",
+            "query": "rainforest tree frog",
+            "other": "jungle frog",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but their eyes cook cloudy white almost instantly,",
+            "query": "thermal water rapids",
+            "other": "steaming river rapid",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so they cannot see where to swim.",
+            "query": "raging river current",
+            "other": "whitewater rapids",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "For decades, geologists insisted a boiling river this massive was pure myth",
+            "query": "vintage map explorer",
+            "other": "geologist field notes",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "because without nearby magma, such temperatures seemed impossible."
+          },
+          {
+            "type": "footage",
+            "say": "So in twenty eleven, a geothermal scientist hiked deep into the rainforest",
+            "query": "rainforest hiking expedition",
+            "other": "jungle trekker",
+            "value": "2011",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "to see the water for himself.",
+            "query": "scientist water sampling",
+            "other": "geothermal research field",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "He found four miles of lethal rapids,",
+            "query": "steaming river peru",
+            "label": "Shanay-Timpishka",
+            "other": "boiling river rapids",
+            "value": "4 miles",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "boiling without a single volcano in sight.",
+            "query": "amazon jungle canopy",
+            "other": "rainforest wilderness aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "To solve the riddle, researchers analyzed the chemical fingerprint of the steaming water.",
+            "query": "water test laboratory",
+            "other": "science flask liquid",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "They expected ancient volcanic fluids,",
+            "query": "volcanic sulphur pool",
+            "other": "geothermal acidic pool",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but the tests revealed something completely ordinary: standard rainwater.",
+            "query": "tropical rainstorm forest",
+            "other": "rain falling leaves",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "So how does cold mountain rain transform into a scalding death trap?"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Core"
+            ],
+            "say": "The answer lies deep beneath your feet."
+          },
+          {
+            "type": "footage",
+            "say": "Rain falls high on the Andes mountains,",
+            "query": "andes mountain peaks",
+            "label": "The Andes",
+            "other": "mountain storm clouds",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but it does not stay on the surface.",
+            "query": "mountain stream runoff",
+            "other": "water rushing rock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, it drains into deep subterranean cracks,",
+            "query": "cave fissure water",
+            "other": "limestone sinkhole abyss",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "sinking over a mile into the Earth’s crust.",
+            "query": "deep cavern pit",
+            "other": "subterranean canyon",
+            "value": "1 mile",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Our planet gets hotter the deeper you travel,",
+            "query": "molten magma glow",
+            "other": "glowing subterranean rock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so the trapped rain absorbs intense geothermal heat from the surrounding bedrock.",
+            "query": "geothermal hot bedrock",
+            "other": "boiling underground water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Pressure builds underground like a giant kitchen kettle with no lid.",
+            "query": "high pressure steam",
+            "other": "steaming rock fissure",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Eventually, massive geological fault lines tear open like release valves,",
+            "query": "rock fracture fault",
+            "other": "earth fissure canyon",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so the superheated water shoots violently back toward the sunlight.",
+            "query": "geyser eruption blast",
+            "other": "hot spring surge",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The river reveals that Earth has its own hidden circulatory system,",
+            "query": "winding jungle river",
+            "other": "meandering amazon aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "pumping mountain water deep into the crust and blasting it back out as liquid fire.",
+            "query": "boiling river peru",
+            "label": "Shanay-Timpishka",
+            "other": "steaming river rapid",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare take a swim in a river that can boil you alive?",
+            "query": "mystical steaming river",
+            "other": "thermal jungle river",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Boiling River",
+          "badge": "Boils alive!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "credits": [
+          "Raki_Man (CC BY 3.0), Cooking Eggs and Corn with Hot Spring Water -",
+          "Sten van Houwelingen (CC BY 4.0), Bubbles in the Gelenberger Quelle Mofette",
+          "G. Edward Johnson (CC BY 3.0), Beryl spring 20190715 135607 VID.webm",
+          "Jeffrey Pang  from Madison, NJ, USA (CC BY 2.0), Ketetahi Hot Springs",
+          "James St. John (CC BY 2.0), Oval Spring flooded (10 August 2013) 2",
+          "James St. John (CC BY 2.0), Oval Spring - full pool (18 May 2015)",
+          "Jason Hollinger (CC BY 2.0), River Bank Covered in Felt Lichens (326164706",
+          "rippchenmitkraut66  from Rodgau, Deutsch (CC BY 2.0), Rose Vintage - Flickr - rippchenmitkraut66",
+          "Marine Research,  CSIRO (CC BY 3.0), CSIRO ScienceImage 1904 Checking Water Contam",
+          "Henk Monster (CC BY 3.0), Sunday 16 November Hoge Veluwe beechlane in t",
+          "James St. John (CC BY 2.0), Travertine stalactite (dripstone) (fissure in",
+          "James St. John (CC BY 2.0), Canyon passage (Boone Avenue, Mammoth Cave, K",
+          "James Martins (CC BY 3.0), Amazon rainforest manaus APA Margem Esquerda ",
+          "Євгенія Яніш (CC BY 4.0), Експериментальна археологія. Солеваріння",
+          "Євгенія Яніш (CC BY 4.0), Сіль, отримана в результаті солеваріння на ба",
+          "Geertivp (CC BY-SA 4.0), Werkende stoommachine in het Jenevermuseum van Hasselt.webm",
+          "James St. John (CC BY 2.0), Slickenlined-fault surface in limestone (Uppe",
+          "James St. John (CC BY 2.0), Slickenlined fault surface (Roberts Mountain ",
+          "James St. John (CC BY 2.0), Collapsing Pool (1 June 2017) 3",
+          "James St. John (CC BY 2.0), Oval Spring (late morning, 1 June 2013) 7",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 93,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 105,
+      "video_file_id": "BAACAgUAAxkDAANpayTRycZ9nJ2Myh3nt-oUL4ImI-4AAhMjAAL4hChVPOUfAAHam31HPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-18T04:03:22+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAANnayTKUcfEECvLIP3xxP-cMYXF0ngAAyMAAviEKFV223h5hHYUBT0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAANnayTKUcfEECvLIP3xxP-cMYXF0ngAAyMAAviEKFV223h5hHYUBT0E",
+      "video_run": "50235844148",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAANqayTRzHo4cEapy0_2TgJF4-ClklQAAhUjAAL4hChVy2HEWekC2gs9BA"
     },
     "8": {
       "id": "8",
