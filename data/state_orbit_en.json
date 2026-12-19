@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182632,
-  "next_job_id": 12,
+  "next_job_id": 13,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -12,7 +12,8 @@
     "Spaghettification inside a black hole",
     "Where Gold Comes From",
     "Hypervelocity Stars",
-    "Time Dilation Near Black Holes"
+    "Time Dilation Near Black Holes",
+    "The destruction of Phobos and the future rings of Mars"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -33,7 +34,8 @@
     ],
     "2026-12-19": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -2937,6 +2939,47 @@
       "video_run": "50456220361",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAO1ayYu2Ao8Lb7WvzMRPVdGkPDKzt0AAtckAALJAAEwVW9AcTmHpAmHPQQ"
+    },
+    "12": {
+      "id": "12",
+      "status": "cloning",
+      "created": "2026-12-19T10:16:48+00:00",
+      "script": {
+        "topic": "The destruction of Phobos and the future rings of Mars",
+        "title": "Why Mars Is Tearing Its Moon Apart",
+        "script": "Mars is slowly dragging its own moon toward a violent death. Right now, Phobos circles Mars three times every single day, skimming closer to the surface than any other moon in our solar system. Every single orbit pulls it deeper into danger, but how does an entire world break apart without hitting the ground? Phobos is a lumpy chunk of dark rock, only twenty-two kilometers wide. If you dropped it on a typical city, it would easily cover every neighborhood from one end to the other. High-resolution orbiters studying Mars revealed long, parallel grooves carved into its powdery dust. For decades, astronomers believed these deep trenches were scars left behind by ancient asteroid collisions. Newer computer models suggest something far creepier: the moon may be stretching like a cracked egg. Gravity never pulls evenly on a large object. The side of Phobos facing the red dust of Mars feels a much fiercer tug than the side facing the cold dark of space. Our own Moon feels this exact same tug from Earth, yet it sits comfortably far away, drifting outward by four centimeters every year, roughly the speed your fingernails grow. Phobos does the exact opposite. Because it races faster than Mars spins, tidal friction constantly drags it down, dropping it two meters closer every century. You might expect this death spiral to end in a cataclysmic impact, smashing into the Martian surface like a mountain-sized bullet. The laws of gravity have a much stranger ending planned. Long before Phobos can hit the rocky desert, it will pass an invisible tipping point known as the Roche limit. At this threshold, the gravitational grip of Mars becomes stronger than the moon's own internal glue. Tides will rip the rock to shreds within a few hours. Billions of tons of jagged boulders and dust will spread out into an enormous, glittering halo. Instead of a desolate red planet, Mars will suddenly wear a razor-thin ring system wider than our entire Earth. If you stood on the Martian sand looking up, you would see a bright silver arch cutting clean across your night sky, showering meteors every few seconds. Would you travel to Mars just to see those rings with your own eyes?",
+        "description": "Mars is locked in a slow-motion tug-of-war with its innermost moon, Phobos. Instead of crashing into the planet, gravitational forces will eventually shatter the moon into pieces. Discover how Mars will trade one of its moons for a spectacular planetary ring system.",
+        "tags": [
+          "Mars",
+          "Phobos",
+          "astronomy",
+          "space exploration",
+          "solar system",
+          "planetary science",
+          "Saturn rings",
+          "Roche limit",
+          "space science",
+          "astrophysics"
+        ],
+        "image_queries": [
+          "Phobos moon",
+          "Mars surface",
+          "Phobos grooves",
+          "Moon Earth orbit",
+          "Saturn rings",
+          "Mars night sky"
+        ]
+      },
+      "script_msg_id": 185,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T10:16:50+00:00"
+      }
     }
   },
   "reading": {
