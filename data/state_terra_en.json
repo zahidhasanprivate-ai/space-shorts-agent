@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235184,
+  "telegram_offset": 749235185,
   "next_job_id": 11,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -2506,7 +2506,7 @@
     },
     "10": {
       "id": "10",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T00:23:58+00:00",
       "script": {
         "topic": "The Sailing Stones of Death Valley",
@@ -2732,7 +2732,7 @@
       "script_msg_id": 131,
       "video_msg_id": 135,
       "video_file_id": "BAACAgUAAxkDAAOHayYH18WvEslWkxLbUgvGCmX6FxIAArogAAL-WzFV83B7lBrN2gI9BA",
-      "youtube_id": null,
+      "youtube_id": "CBz5toXw_8Q",
       "parts": [],
       "part_voices": {},
       "clone": {
