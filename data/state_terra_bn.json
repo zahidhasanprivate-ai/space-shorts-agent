@@ -2608,7 +2608,7 @@
     },
     "11": {
       "id": "11",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T05:38:49+00:00",
       "script": {
         "topic": "The Fish of Lençóis Maranhenses Desert",
@@ -2634,18 +2634,216 @@
           "dry mud cracks",
           "wolffish in mud",
           "Lencois Maranhenses aerial"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "sand dunes",
+            "say": "আপনি যদি ব্রাজিলের এই মরুভূমিতে পা রাখেন, চারদিকে শুধু ধবধবে সাদা বালি দেখতে পাবেন, অথচ আপনার পায়ের নিচেই চকচকে পানিতে সাঁতরে বেড়াচ্ছে হাজার হাজার জ্যান্ত মাছ!",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert lake",
+            "say": "কাঠফাটা রোদে যে মরুভূমির পানি প্রতি বছর শুকিয়ে খাঁ-খাঁ করে, সেখানে বৃষ্টির সাথে সাথে এই হাজার হাজার মাছ কীভাবে আবার জ্যান্ত ফিরে আসে?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "white sand dunes",
+            "say": "ওপর থেকে দেখলে জায়গাটিকে মনে হবে বাতাসে ঢেউ খেলানো বিশাল এক সাদা চাদর।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -2.5738,
+            "lon": -43.1293,
+            "label": "Lençóis Maranhenses",
+            "say": "ব্রাজিলের উত্তর-পূর্বাঞ্চলে অবস্থিত এই বিস্ময়ের নাম লেনসইস মারানহেনসেস।"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "ঢাকা শহর",
+                "value": 300.0,
+                "display": "৩০০ বর্গ কিমি"
+              },
+              {
+                "label": "মরুভূমি",
+                "value": 1500.0,
+                "display": "১৫০০ বর্গ কিমি"
+              }
+            ],
+            "say": "প্রায় দেড় হাজার বর্গকিলোমিটার এলাকা জুড়ে ছড়িয়ে থাকা এই অদ্ভুত মরুভূমি আকারে ঢাকা শহরের প্রায় পাঁচ গুণের সমান।"
+          },
+          {
+            "type": "footage",
+            "query": "shifting sand dunes",
+            "say": "সাহারা মরুভূমির মতো চরম শুষ্ক না হলেও, এর বালির পাহাড়গুলো প্রতি মুহূর্তে তীব্র বাতাসে রূপ বদলায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "heavy rain desert",
+            "say": "বছরের প্রথম ছয় মাস এখানে চলে অবিশ্রান্ত বৃষ্টি।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "সাধারণ মরুভূমিতে বৃষ্টি হলে পানি দ্রুত মাটির নিচে হারিয়ে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "rock strata",
+            "say": "এখানে বালির ঠিক নিচেই লুকিয়ে আছে শক্ত পাথুরে মাটির এক পুরু স্তর।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert oasis lakes",
+            "say": "ফলে বৃষ্টির পানি নিচে নামতে না পেরে বালিয়াড়ির খাঁজে খাঁজে জমা হয়ে তৈরি করে হাজার হাজার কাঁচের মতো স্বচ্ছ নীল হ্রদ।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "look": "clear",
+            "say": "এই হ্রদগুলোতে ডুব দিলে মনে হবে আপনি কোনো বিশাল অ্যাকোয়ারিয়ামে ভাসছেন।",
+            "shot": "underwater"
+          },
+          {
+            "type": "footage",
+            "query": "hot desert sun",
+            "say": "জুলাই মাস শেষ হতেই শুরু হয় তীব্র গরমের তাণ্ডব।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dry cracked desert",
+            "say": "সূর্য মাথার ওপর এসে দাঁড়ায়, বাষ্প হয়ে উড়ে যায় সব পানি।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dry desert floor",
+            "say": "দেখতে দেখতে বিশাল হ্রদগুলো শুকিয়ে আবার ধু-ধু মরুভূমিতে পরিণত হয়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "তবে আসল রহস্য শুরু হয় ঠিক এই চরম মুহূর্তেই।"
+          },
+          {
+            "type": "footage",
+            "query": "desert sand texture",
+            "say": "পানি শুকিয়ে গেলেও এখানকার মাছগুলো মোটেও মরে যায় না।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "killifish",
+            "say": "উল্টো এক আশ্চর্য কৌশল খাটিয়ে তারা প্রকৃতির সাথে লড়াই করে বেঁচে থাকে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "wet mud burrow",
+            "say": "কিলফিশ নামের বিশেষ এক প্রজাতির মাছ বালির নিচে ভিজে থাকা কাদার গভীরে নিজেদের শরীর ঢুকিয়ে ফেলে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "resting fish",
+            "say": "তারা নিজেদের শ্বাস-প্রশ্বাস আর শরীরের শক্তি প্রায় শূন্যে নামিয়ে আনে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dry cracked earth",
+            "say": "মাসের পর মাস খাবার ও পানি ছাড়া তারা যেন এক গভীর ঘুমে ডুবে থাকে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "first rain drops sand",
+            "say": "পরের বছর প্রথম বৃষ্টির ফোঁটা বালিতে পড়তেই মাটি ফেটে জেগে ওঠে ঘুমন্ত সেই মাছেরা।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "migratory birds",
+            "say": "এছাড়া যাযাবর পাখিদের পায়ে লেগে থাকা মাছের আঠালো ডিমও নতুন পানিতে এসে ফুটে ওঠে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert life sprouting",
+            "say": "প্রকৃতি আমাদের শেখায়, আপাতদৃষ্টিতে যা মৃত মরুভূমি, তার গভীরেও আসলে কান পাতলে জীবনের স্পন্দন শোনা যায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "look": "clear",
+            "say": "এমন এক মরুভূমির নীল হ্রদে একবার সাঁতার কাটার সাহস আপনার আছে কি?",
+            "shot": "underwater"
+          }
+        ],
+        "thumbnail": {
+          "text": "মরুভূমির নিচে জ্যান্ত মাছ!",
+          "badge": "দেড় হাজার কিমি",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Mirage",
+        "credits": [
+          "Ppgold1963 (CC BY-SA 4.0), Lençóis Maranhenses.webm",
+          "William Warby  from London, England (CC BY 2.0), Scorched Earth (9641689318)",
+          "Nouf Kinani (CC BY 2.0), Texture of dry desert sand (3235724122)",
+          "Brian Gratwicke (CC BY 2.0), Least killifish female Heterandria formosa",
+          "Eden, Janine and Jim  from New York City (CC BY 2.0), Resting Fish (8410381082)",
+          "Biswarup Ganguly (CC BY 3.0), Migratory Birds - Santragachi Lake - Howrah 2013-01-25 3572.ogv",
+          "Ppgold1963 (CC BY-SA 4.0), Lençóis Maranhenses - Por do Sol nas dunas.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 126,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 130,
+      "video_file_id": "BAACAgUAAxkDAAOCayYy5rj6MXJW9tXpUgWgLF1ZYmoAArAgAAL4cjFVk2uz_dt4qBc9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-19T05:38:51+00:00"
-      }
+        "requested": "2026-12-19T05:38:51+00:00",
+        "file_id": "CQACAgUAAxkDAAOAayYru1Rk5If9rWLGEstyHWNJCwQAApkgAAL4cjFVEL74Ve8oyAABPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOAayYru1Rk5If9rWLGEstyHWNJCwQAApkgAAL4cjFVEL74Ve8oyAABPQQ",
+      "video_run": "50457503369",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAODayYy6GSFv4kvjsiMhpB3-INqbAoAArEgAAL4cjFVi--i9cP8Kr49BA"
     }
   }
 }
