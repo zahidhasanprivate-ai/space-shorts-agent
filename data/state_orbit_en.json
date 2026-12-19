@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182631,
-  "next_job_id": 11,
+  "next_job_id": 12,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -11,7 +11,8 @@
     "The Boomerang Nebula",
     "Spaghettification inside a black hole",
     "Where Gold Comes From",
-    "Hypervelocity Stars"
+    "Hypervelocity Stars",
+    "Time Dilation Near Black Holes"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -31,7 +32,8 @@
       "16:15"
     ],
     "2026-12-19": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -2780,6 +2782,46 @@
       "video_run": "50431326470",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOsayX1t_rEIH6zv2tKZ6A2IrdoOp8AAiskAALpzSlVQ-g1JPbjwJI9BA"
+    },
+    "11": {
+      "id": "11",
+      "status": "cloning",
+      "created": "2026-12-19T05:20:40+00:00",
+      "script": {
+        "topic": "Time Dilation Near Black Holes",
+        "title": "Why Falling Into a Black Hole Ages You Slower",
+        "script": "Your watch is currently ticking faster than a clock resting right next to a black hole. Imagine holding that clock near the edge of a monstrous gravity well while you stand far away. Heavy masses bend the fabric of space and time together like a bowling ball sagging a soft trampoline. Light struggles to climb out of that deep gravity pit and loses energy on the way up. Each light wave stretches out into a longer redder signal before it finally reaches your eyes. That stretching effect slows down every tick of the clock until time itself practically freezes. Step across the invisible boundary called the event horizon and your future merges with the center. To a friend watching from a safe distance, you appear to slow down and fade into a red ghost. They will watch you hover there for eternity while you plunge inward toward the crushing singularity. Physics demands that you feel completely normal during your final seconds despite the nightmare outside. Your own heartbeat still paces off time at the exact same rhythm you have always known. Yet the universe above you never races into the far future at any dizzying speed. Earth and everyone you ever loved will not age millions of years while your clock counts mere minutes. Gravity never steals your tomorrow to spend it all on the outside world. You cannot trade fifty years of your life to see the end of human history in an instant.",
+        "description": "Discover how gravity alters the flow of time and what happens to your clock near a black hole event horizon. Learn why falling inside never lets you witness the far future of the universe.",
+        "tags": [
+          "black hole",
+          "time dilation",
+          "astronomy",
+          "physics",
+          "event horizon",
+          "relativity",
+          "space science",
+          "universe",
+          "gravity"
+        ],
+        "image_queries": [
+          "black hole accretion disk",
+          "clock face",
+          "space stars",
+          "event horizon",
+          "Milky Way galaxy",
+          "spiral galaxy"
+        ]
+      },
+      "script_msg_id": 176,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T05:20:42+00:00"
+      }
     }
   },
   "reading": {
