@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235186,
-  "next_job_id": 12,
+  "next_job_id": 13,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -12,7 +12,8 @@
     "The Giant Crystal Cave of Naica",
     "The petrifying waters of Lake Natron",
     "The Sailing Stones of Death Valley",
-    "The Singing Ice of Lake Baikal"
+    "The Singing Ice of Lake Baikal",
+    "Deep-Sea Brine Pools"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -33,7 +34,8 @@
     ],
     "2026-12-19": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -2924,6 +2926,47 @@
       "video_run": "50455178929",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAORayYwQZcHMumJG-dGB2T_YvCZzmEAAi4hAAL-WzFVSzIGSS6Po-U9BA"
+    },
+    "12": {
+      "id": "12",
+      "status": "cloning",
+      "created": "2026-12-19T10:25:45+00:00",
+      "script": {
+        "topic": "Deep-Sea Brine Pools",
+        "title": "The Deadly Lake Hidden at the Bottom of the Ocean",
+        "script": "Imagine diving into the pitch-black Gulf of Mexico, switching on your submarine headlights, and discovering a sandy shoreline with rippling waves one thousand meters beneath the sea. How can an actual lake exist inside the ocean, and why does nearly everything that enters its water never come out alive? Float your sub downward, and you watch ripples glide across a dark, glassy surface that stretches out as wide as a football field. Lower a mechanical arm to touch it, and the metal claw bounces right off the surface tension before finally breaking through. Inside this hidden lake, the water is four times saltier than the ocean around you. That intense concentration makes the brine so extraordinarily heavy that it simply cannot mix with ordinary seawater. This liquid barrier formed two hundred million years ago, when the ancient sea here evaporated under a scorching sun. It left behind a salt layer thicker than ten city buses stacked end to end. Heavy ocean mud slowly buried that mineral bed over eons, squeezing the salt until the crust cracked wide open. Modern ocean water seeped into the fissures, dissolved the underground salt domes, and burst back out onto the seafloor as liquid rock-salt syrup. Because ordinary water cannot absorb it, the heavy brine collected in craters, carving real riverbanks and quiet lagoons beneath the abyss. Look closely at the shoreline through your porthole. Skeletons of giant spider crabs, cutthroat eels, and deep-sea fish lie perfectly preserved on the sandy rim. The pool contains zero dissolved oxygen and toxic levels of dissolved methane. Any fish that chases prey across that invisible surface boundary instantly suffocates and goes into toxic shock. The brutal salt concentration immediately pickles their tissues, freezing their corpses in place for decades without rotting. Here comes the strangest twist. Life did not flee this toxic pool; life built an empire on its shores. Hundreds of thousands of mussels cluster along the deadly rim, stacked on top of each other like stones in a castle wall. They do not eat food or need sunlight to survive. Special bacteria inside their gills feed directly on the bubbling methane plumes, turning poison into fuel for their cells. A single breath of this water would kill you in seconds, yet this lake sustains an alien ecosystem flourishing in total darkness. Discoveries like this prove that life does not need the Sun to rule the Earth. If you had your own submarine, would you dare peer into this underwater abyss?",
+        "description": "One thousand meters beneath the ocean waves lies an underwater lake with its own shoreline, surface waves, and a lethal secret. Discover how deep-sea brine pools form and why creatures that swim into them are pickled alive. Find out how bizarre life-forms thrive along the toxic edges of this sunless abyss.",
+        "tags": [
+          "brine pool",
+          "deep sea ocean",
+          "underwater lake",
+          "marine biology",
+          "ocean mysteries",
+          "extreme ecosystems",
+          "gulf of mexico",
+          "chemosynthesis",
+          "earth science",
+          "abyssal zone"
+        ],
+        "image_queries": [
+          "deep sea submersible",
+          "brine pool",
+          "underwater salt formation",
+          "dead spider crab",
+          "deep sea mussels",
+          "methane seep"
+        ]
+      },
+      "script_msg_id": 149,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T10:25:47+00:00"
+      }
     }
   }
 }
