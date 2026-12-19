@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235185,
+  "telegram_offset": 749235186,
   "next_job_id": 12,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -2751,7 +2751,7 @@
     },
     "11": {
       "id": "11",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T05:20:45+00:00",
       "script": {
         "topic": "The Singing Ice of Lake Baikal",
@@ -2911,7 +2911,7 @@
       "script_msg_id": 140,
       "video_msg_id": 144,
       "video_file_id": "BAACAgUAAxkDAAOQayYwQFmkCDd9V458V9MAAWQemF0DAAItIQAC_lsxVVIhaw0wtYTlPQQ",
-      "youtube_id": null,
+      "youtube_id": "iJFRyiCmF0Y",
       "parts": [],
       "part_voices": {},
       "clone": {
