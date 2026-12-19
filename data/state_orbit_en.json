@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182630,
-  "next_job_id": 10,
+  "next_job_id": 11,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -10,7 +10,8 @@
     "The Hidden Ocean of Europa",
     "The Boomerang Nebula",
     "Spaghettification inside a black hole",
-    "Where Gold Comes From"
+    "Where Gold Comes From",
+    "Hypervelocity Stars"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -28,6 +29,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-19": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -2457,6 +2461,47 @@
       "video_run": "50348152212",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOjayV2jRUZZNhAdfzSjp-vrrXPhF4AAp8jAALpzSlVhYNmFYr8lt09BA"
+    },
+    "10": {
+      "id": "10",
+      "status": "cloning",
+      "created": "2026-12-19T00:23:32+00:00",
+      "script": {
+        "topic": "Hypervelocity Stars",
+        "title": "The Rogue Star Escaping Our Galaxy at 2 Million MPH",
+        "script": "Right now, a giant star twenty times larger than our Sun is screaming through space at two million miles per hour, heading straight out of our galaxy forever. What could possibly possess enough raw power to kick a massive ball of burning gas out of its home galaxy? Imagine throwing a baseball so hard that it breaks through Earth's gravity and flies into deep space. That is precisely what happened to a runaway star soaring through the outer edges of space. Astronomers spotted this stellar speed demon using the Hubble Space Telescope. Its incredible velocity shattered every rule of normal star movement. Stars usually circle the galactic center in orderly loops, like riders spinning on a giant cosmic carousel. This runaway rogue was cutting straight across those lanes, moving fast enough to cross from New York to London in less than two seconds. To understand how this happened, step back a hundred million years. A pair of twin stars spun around each other in a tight gravitational dance. They slowly drifted too close to the monster lurking at the center of the galaxy, a supermassive black hole four million times heavier than our Sun. As the twin stars approached, the black hole pulled them into a violent gravitational trap. It snapped the closer star into its jaw, swallowing it whole in a flash of immense gravity. That sudden theft broke the gravitational rope holding the two stars together. The surviving star absorbed all that stolen orbital energy in a single heartbeat. It shot outward like a stone released from a snapped rubber band. Here is the twist that shocked astronomers when they recalculated its path. The star did not originate in our galaxy at all. It was launched out of a neighboring satellite galaxy, shot across the empty void of space, and is now slicing right through our Milky Way like a cosmic bullet. If our Sun suffered the same fate, your night sky would change within a single human lifetime. Constellations would stretch and break, the glowing band of the Milky Way would shrink into a tiny distant dot, and total darkness would swallow every star around you. You would drift through an endless ocean of black forever. Would you rather live on a planet inside a crowded galaxy, or on a world wandering alone in deep space?",
+        "description": "Discover the shocking story of hypervelocity stars being flung across space at millions of miles per hour. Learn how supermassive black holes transform star systems into giant cosmic slingshots.",
+        "tags": [
+          "astronomy",
+          "space",
+          "stars",
+          "hypervelocity star",
+          "black hole",
+          "milky way",
+          "hubble",
+          "universe",
+          "science",
+          "cosmos"
+        ],
+        "image_queries": [
+          "hypervelocity star",
+          "Hubble Space Telescope",
+          "supermassive black hole",
+          "binary star system",
+          "Large Magellanic Cloud",
+          "Milky Way galaxy"
+        ]
+      },
+      "script_msg_id": 167,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T00:23:34+00:00"
+      }
     }
   },
   "reading": {
