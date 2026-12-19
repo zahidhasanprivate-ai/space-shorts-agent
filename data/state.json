@@ -6151,7 +6151,7 @@
     },
     "29": {
       "id": "29",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T00:13:29+00:00",
       "script": {
         "topic": "The Sun expanding into a Red Giant",
@@ -6177,19 +6177,286 @@
           "planet Mercury",
           "solar flare",
           "star cluster"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "value": "৫০০ কোটি বছর",
+            "say": "আজ থেকে প্রায় পাঁচশো কোটি বছর পর,"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic lava flow",
+            "other": "lava surface",
+            "say": "আপনার পায়ের নিচের মাটি ফুটন্ত লাভার মতো গলতে শুরু করবে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "আমাদের পরম বন্ধু এই সূর্য কি একদিন সত্যি সত্যিই"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "warning",
+            "say": "নিজের সন্তানদের গিলে ফেলা এক দানব হয়ে উঠবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "হাইড্রোজেন",
+              "হিলিয়াম"
+            ],
+            "value": "৬০ কোটি টন",
+            "say": "প্রতি সেকেন্ডে সূর্য তার পেটে প্রায় ষাট কোটি টন হাইড্রোজেন গ্যাস পুড়িয়ে হিলিয়াম বানাচ্ছে,"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "other": "sun surface",
+            "say": "ঠিক যেমন উনুনে কয়লা জ্বলে তাপ দেয়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "কেন্দ্র",
+              "জ্বালানি"
+            ],
+            "mark": "cross",
+            "say": "এই অবিরাম পারমাণবিক জ্বালানি সূর্যের ভেতর অনন্তকাল থাকবে না।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "value": "৫০০ কোটি বছর",
+            "say": "পাঁচশো কোটি বছর পর সূর্যের কেন্দ্রের সমস্ত হাইড্রোজেন সম্পূর্ণ শেষ হয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "earth",
+            "mark": "down",
+            "say": "জ্বালানি ফুরিয়ে যেতেই ভারী কেন্দ্রটি নিজের মহাকর্ষের টানে প্রচণ্ড চাপে সংকুচিত হতে থাকবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "sun",
+            "say": "ভেতরের সেই তীব্র চাপে বাইরের গ্যাসীয় স্তরটি এক দানবীয় লাল বেলুনের মতো ফুলতে শুরু করবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "আমাদের পরিচিত শান্ত সোনালী সূর্যটি তখন রূপ নেবে এক রক্তবর্ণ নক্ষত্র বা রেড জায়ান্টে।"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 200.0,
+            "small_label": "বর্তমান সূর্য",
+            "big_label": "রেড জায়ান্ট",
+            "value": "২০০ গুণ",
+            "say": "সূর্যের এই নতুন শরীর বর্তমান আকারের চেয়ে প্রায় দুইশো গুণ বেশি ফুলে উঠবে।"
+          },
+          {
+            "type": "footage",
+            "query": "sun atmospheric horizon",
+            "other": "solar prominence",
+            "say": "সেই সময় আপনি পৃথিবীতে দাঁড়িয়ে থাকলে আকাশজুড়ে শুধু এক জ্বলন্ত আগুনের দেওয়াল দেখতে পাবেন।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "red sunset sky",
+            "other": "dusty atmosphere",
+            "say": "মাথার ওপরের চেনা নীল আকাশ মুছে গিয়ে গোটা চরাচর ঢেকে যাবে ভয়াল রক্তিম ধোঁয়ায়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "warning",
+            "say": "অসহ্য উত্তাপে পৃথিবীর সব নদী আর মহাসাগরের পানি ফুটন্ত কেটলির বাষ্পের মতো উবে যাবে।"
+          },
+          {
+            "type": "footage",
+            "query": "melting glacier water",
+            "other": "glacier ice",
+            "say": "মুহূর্তেই গলে বাষ্প হবে হিমালয়ের বরফ,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "molten rock lava",
+            "other": "lava field",
+            "say": "শক্ত পাথুরে পাহাড়গুলো বইতে থাকবে তরল কাচের মতো।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "mercury",
+            "from_label": "রেড জায়ান্ট",
+            "to_label": "বুধ",
+            "say": "সূর্যের এগিয়ে আসা আগুনের জিহ্বা প্রথমে এক নিমেষে গ্রাস করবে সবচেয়ে কাছের বুধ গ্রহকে।"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "venus",
+            "from_label": "রেড জায়ান্ট",
+            "to_label": "শুক্র",
+            "say": "এর ঠিক পরেই বাষ্প হয়ে সূর্যের পেটে তলিয়ে যাবে নরকতুল্য গরম শুক্র গ্রহ।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "mark": "question",
+            "say": "বিজ্ঞানীরা আগে ভাবতেন, সূর্যের ভর কমে যাওয়ায় মহাকর্ষ হালকা হয়ে পৃথিবী হয়তো দূরে পিছিয়ে বেঁচে যাবে।"
+          },
+          {
+            "type": "footage",
+            "query": "computer simulation space",
+            "other": "supercomputer server",
+            "say": "তবে আধুনিক মহাকাশ সিমুলেশন এক চরম নির্মম সত্য সামনে এনেছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "earth",
+            "mark": "down",
+            "say": "সূর্যের বাইরের ছড়িয়ে থাকা পাতলা গ্যাসের সাথে ঘষা লেগে পৃথিবীর ঘোরার গতি ক্রমশ কমে আসবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "earth",
+            "say": "সুতো কাটা নাটাইয়ের মতো ঘুরতে ঘুরতে"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "red_star",
+            "from_label": "পৃথিবী",
+            "to_label": "রেড জায়ান্ট",
+            "mark": "arrow",
+            "say": "আমাদের এই পৃথিবী ধীরে ধীরে সূর্যের ভেতরেই টেনে নামবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "অবশেষে সূর্যের টগবগে প্লাজমার সাগরে আছড়ে পড়ে"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "earth",
+            "mark": "cross",
+            "say": "পৃথিবী পুরোপুরি বাষ্পীভূত হয়ে শূন্যে মিলিয়ে যাবে।"
+          },
+          {
+            "type": "footage",
+            "query": "ancient ruins city",
+            "other": "metropolis skyline",
+            "say": "মানুষের হাজার হাজার বছরের ইতিহাস, স্মৃতি আর দালানকোঠা",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "এক লহমায় সূর্যের পরমাণুতে পরিণত হবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "check",
+            "say": "স্বস্তির বিষয় হলো, এই মহাপ্রলয় দেখার জন্য আপনাকে আজই আতঙ্কিত হতে হবে না।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "সূর্য এতটা হিংস্র রূপ ধারণ করার কোটি কোটি বছর আগেই"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "ভবিষ্যৎ মানবজাতি মহাকাশযানে চড়ে হয়তো অন্য কোনো বাসযোগ্য গ্রহে পাড়ি জমাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "নিজের জন্মদাতার হাতেই এক গ্রহের এমন মর্মান্তিক সমাপ্তি মহাবিশ্বের এক আশ্চর্য নাটকীয় সত্য।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "question",
+            "say": "আপনি কি মনে করেন মানুষ সত্যিই সূর্যের ধ্বংসযজ্ঞের আগেই অন্য সৌরজগতে পালাতে পারবে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্য পৃথিবীকে গিলে খাবে!",
+          "badge": "৫০০ কোটি বছর",
+          "body": "red_star"
+        },
+        "mood": "tense",
+        "setting": "fire",
+        "music": "Static Motion",
+        "credits": [
+          "volcan01010blog (CC BY 3.0), Sampling basalt lava, Holuhraun, Bárðarbunga, Iceland..webm",
+          "Docfirerock (CC BY-SA 4.0), PlanePassingThunderCloud.ogv",
+          "Pseudopanax  at  English Wikipedia (CC BY 3.0), Close-up of lower Tasman Glacier and pools of",
+          "Giles Laurent (CC BY-SA 4.0), 007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 641,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 645,
+      "video_file_id": "BAACAgUAAxkDAAIChWsmEC8wPxf9vIaRx_6BkzapTsvKAALQIwACp4gxVckrfnun7F_SPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-19T03:02:37+00:00",
-        "tries": 2
-      }
+        "tries": 2,
+        "file_id": "CQACAgUAAxkDAAICg2smBeEj02hyGRwIEevcM_8y8ekdAAK2IwACp4gxVX_-CPxoGnLCPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICg2smBeEj02hyGRwIEevcM_8y8ekdAAK2IwACp4gxVX_-CPxoGnLCPQQ",
+      "video_run": "50442785047",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIChmsmEDEFUXFjL946uV1DbChafpkUAALRIwACp4gxVSl6sSLNlMG-PQQ"
     }
   }
 }
