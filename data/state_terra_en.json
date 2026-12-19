@@ -2751,7 +2751,7 @@
     },
     "11": {
       "id": "11",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T05:20:45+00:00",
       "script": {
         "topic": "The Singing Ice of Lake Baikal",
@@ -2777,18 +2777,153 @@
           "ice fracture",
           "Baikal seal",
           "frozen landscape"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "A giant sheet of glass cracks beneath your feet, and a low, haunting moan echoes through the empty air.",
+            "query": "cracked lake ice",
+            "other": "ice cracks",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "You stand on the thickest lake ice on Earth, watching massive fractures tear across the surface."
+          },
+          {
+            "type": "footage",
+            "say": "Why does this frozen giant constantly groan and sing beneath the freezing Siberian sky?",
+            "query": "Lake Baikal ice",
+            "other": "frozen lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "That sound is born from a violent battle between extreme winter cold and rushing liquid water.",
+            "query": "winter ice storm",
+            "other": "frozen landscape",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 53.5587,
+            "lon": 108.165,
+            "label": "Lake Baikal",
+            "say": "First, you need to picture an inland sea so deep that the Empire State Building could sink beneath it four times and still vanish."
+          },
+          {
+            "type": "bars",
+            "say": "Empire State Building",
+            "items": [
+              {
+                "label": "Empire State",
+                "value": 443.0,
+                "display": "443 m"
+              },
+              {
+                "label": "Lake Depth",
+                "value": 1642.0,
+                "display": "1,642 m"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "Winter arrives with temperatures that plunge fifty degrees below zero, freezing the top layer into a rigid armor of crystal.",
+            "value": "-50°C"
+          },
+          {
+            "type": "footage",
+            "say": "Underneath that roof, hidden currents push warm water against the barrier, creating immense internal pressure.",
+            "query": "underwater current",
+            "other": "deep water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The ice sheet wants to expand, but the freezing shores trap it tight like a drum skin.",
+            "query": "frozen shoreline",
+            "other": "frozen lake edge",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Day after day, the trapped ice builds up stress until a hidden fault line snaps open in a single second.",
+            "query": "ice fracture",
+            "other": "cracking ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Picture a jagged crack shooting across your field of view with astonishing swiftness, splitting the silence.",
+            "query": "fast ice crack",
+            "other": "ice splitting",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "That sudden split releases shockwaves that vibrate through the air, creating a rich musical chord that rings like a church bell.",
+            "query": "sound waves vibration",
+            "other": "resonant frequency",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists discovered that these vocal fractures actually create vital breathing holes that save local seals from suffocation.",
+            "query": "Baikal seal",
+            "other": "seal on ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You realize this massive frozen desert is not dead at all, but a living instrument playing a song of survival.",
+            "query": "vast frozen landscape",
+            "other": "winter wilderness",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "What is the wildest sound you have ever heard in nature?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Sinking Ice",
+          "badge": "1,642 m",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Vanishing",
+        "credits": [
+          "Bering Land Bridge National Preserve (CC BY 2.0), Frozen Lake Cracks and Bubbles (8289012974)",
+          "Sharon Mollerus (CC BY 2.0), Cracked Ice (438553803)",
+          "Simon Matzinger  from Austria (CC BY 2.0), Frozen Lake Baikal. (32419140034)",
+          "Махнин Илья Алексеевич (CC BY 4.0), Голубые глаза",
+          "BurakovaLP (CC BY 4.0), Байкальская нерпа",
+          "Honza Soukup  from Czech Republic (CC BY 2.0), Lake Baikal VI. (2399670039)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 140,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 144,
+      "video_file_id": "BAACAgUAAxkDAAOQayYwQFmkCDd9V458V9MAAWQemF0DAAItIQAC_lsxVVIhaw0wtYTlPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-19T05:20:46+00:00"
-      }
+        "requested": "2026-12-19T05:20:46+00:00",
+        "file_id": "CQACAgUAAxkDAAOOayYle2S0pLS5V4bQAdW5EWXAMSMAAiEhAAL-WzFVIrhQpGaPU5A9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOOayYle2S0pLS5V4bQAdW5EWXAMSMAAiEhAAL-WzFVIrhQpGaPU5A9BA",
+      "video_run": "50455178929",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAORayYwQZcHMumJG-dGB2T_YvCZzmEAAi4hAAL-WzFVSzIGSS6Po-U9BA"
     }
   }
 }
