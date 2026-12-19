@@ -2929,7 +2929,7 @@
     },
     "12": {
       "id": "12",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T10:25:45+00:00",
       "script": {
         "topic": "Deep-Sea Brine Pools",
@@ -2955,18 +2955,361 @@
           "dead spider crab",
           "deep sea mussels",
           "methane seep"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 25.0,
+            "lon": -90.0,
+            "label": "Gulf of Mexico",
+            "say": "Imagine diving into the pitch-black Gulf of Mexico,"
+          },
+          {
+            "type": "footage",
+            "query": "research submarine",
+            "other": "submersible underwater",
+            "say": "switching on your submarine headlights,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "brine pool",
+            "label": "Underwater Lake",
+            "other": "underwater lake",
+            "value": "1,000 m",
+            "say": "and discovering a sandy shoreline with rippling waves one thousand meters beneath the sea.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "question",
+            "say": "How can an actual lake exist inside the ocean,"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea crab",
+            "other": "spider crab ocean",
+            "mark": "warning",
+            "say": "and why does nearly everything that enters its water never come out alive?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea halocline",
+            "other": "underwater brine pool",
+            "say": "Float your sub downward, and you watch ripples glide across a dark, glassy surface",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater pool wide",
+            "other": "seafloor lake",
+            "say": "that stretches out as wide as a football field.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "submarine robotic arm",
+            "other": "rov mechanical claw",
+            "say": "Lower a mechanical arm to touch it,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rov arm underwater",
+            "other": "submersible sampling",
+            "say": "and the metal claw bounces right off the surface tension before finally breaking through.",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Ocean Water",
+                "value": 35.0,
+                "display": "3.5%"
+              },
+              {
+                "label": "Brine Pool",
+                "value": 140.0,
+                "display": "14%"
+              }
+            ],
+            "say": "Inside this hidden lake, the water is four times saltier than the ocean around you."
+          },
+          {
+            "type": "footage",
+            "query": "dense brine liquid",
+            "other": "saline water layer",
+            "say": "That intense concentration makes the brine so extraordinarily heavy",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater density barrier",
+            "other": "halocline ocean",
+            "mark": "lock",
+            "say": "that it simply cannot mix with ordinary seawater.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ancient rock strata",
+            "other": "sedimentary rock layers",
+            "value": "200,000,000 yrs",
+            "say": "This liquid barrier formed two hundred million years ago,",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "when the ancient sea here evaporated under a scorching sun."
+          },
+          {
+            "type": "footage",
+            "query": "salt flats aerial",
+            "other": "giant salt formation",
+            "say": "It left behind a salt layer thicker than ten city buses stacked end to end.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "Heavy ocean mud slowly buried that mineral bed over eons,"
+          },
+          {
+            "type": "footage",
+            "query": "underwater fault fissure",
+            "other": "ocean floor crack",
+            "mark": "arrow",
+            "say": "squeezing the salt until the crust cracked wide open.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salt dome geological",
+            "other": "underground salt dome",
+            "say": "Modern ocean water seeped into the fissures, dissolved the underground salt domes,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cold seep underwater",
+            "other": "methane cold seep",
+            "say": "and burst back out onto the seafloor as liquid rock-salt syrup.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea crater",
+            "other": "ocean floor depression",
+            "mark": "down",
+            "say": "Because ordinary water cannot absorb it, the heavy brine collected in craters,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater river canyon",
+            "other": "submarine canyon",
+            "say": "carving real riverbanks and quiet lagoons beneath the abyss.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "submarine porthole view",
+            "other": "deep sea window",
+            "say": "Look closely at the shoreline through your porthole.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dead spider crab",
+            "other": "crab skeleton seafloor",
+            "say": "Skeletons of giant spider crabs, cutthroat eels, and deep-sea fish",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "preserved deep sea",
+            "other": "fish skeleton ocean",
+            "mark": "target",
+            "say": "lie perfectly preserved on the sandy rim.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "anoxic ocean floor",
+            "other": "deep ocean abyss",
+            "value": "0% oxygen",
+            "mark": "cross",
+            "say": "The pool contains zero dissolved oxygen",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane gas bubbles",
+            "other": "seafloor gas seep",
+            "mark": "warning",
+            "say": "and toxic levels of dissolved methane.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea fish",
+            "other": "abyssal fish swimming",
+            "say": "Any fish that chases prey across that invisible surface boundary",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "stunned fish seafloor",
+            "other": "deep sea eel",
+            "mark": "warning",
+            "say": "instantly suffocates and goes into toxic shock.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "brine preserved crab",
+            "other": "pickled crab ocean",
+            "say": "The brutal salt concentration immediately pickles their tissues,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "calcified sea creature",
+            "other": "preserved ocean fossil",
+            "mark": "lock",
+            "say": "freezing their corpses in place for decades without rotting.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hydrothermal vent ecosystem",
+            "other": "deep sea vent",
+            "say": "Here comes the strangest twist. Life did not flee this toxic pool;",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea mussels",
+            "label": "Bathymodiolin Mussels",
+            "other": "chemosynthetic mussels",
+            "say": "life built an empire on its shores.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mussel bed colony",
+            "other": "dense mussel bank",
+            "mark": "target",
+            "say": "Hundreds of thousands of mussels cluster along the deadly rim,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mussel reef deep",
+            "other": "ocean mussel layer",
+            "say": "stacked on top of each other like stones in a castle wall.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pitch black ocean",
+            "other": "abyssal plain darkness",
+            "mark": "cross",
+            "say": "They do not eat food or need sunlight to survive.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bubbling cold seep",
+            "other": "methane seep bubbles",
+            "say": "Special bacteria inside their gills feed directly on the bubbling methane plumes,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bacterial mat seafloor",
+            "other": "chemosynthetic bacteria",
+            "mark": "check",
+            "say": "turning poison into fuel for their cells.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep ocean abyss",
+            "other": "abyssal underwater dark",
+            "mark": "warning",
+            "say": "A single breath of this water would kill you in seconds,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea life",
+            "other": "abyssal creatures",
+            "say": "yet this lake sustains an alien ecosystem flourishing in total darkness.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "Discoveries like this prove that life does not need the Sun to rule the Earth."
+          },
+          {
+            "type": "footage",
+            "query": "submarine diving deep",
+            "other": "deep sea exploration",
+            "mark": "question",
+            "say": "If you had your own submarine, would you dare peer into this underwater abyss?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Lake Inside The Ocean",
+          "badge": "1,000m deep!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Lost Frontier",
+        "credits": [
+          "Главархив Москвы (CC BY 4.0), Severyanka submarine on Barents Sea",
+          "A. D. Rogers  et al. (CC BY 2.5), Dense mass of anomuran crab Kiwa around deep-",
+          "null (CC BY 4.0), Modiole profonde des Açores (Bathymodiolus az",
+          "James St. John (CC BY 2.0), Rock salt (halitite) (Holocene; seafloor of t",
+          "null (CC BY 4.0), Campagne HYDRONAUT - Prélèvement de vers par ",
+          "null   null (CC BY 4.0), Le Nautile effectuant des opérations de maintenance en environnement p",
+          "null (CC BY 4.0), Modioles des Açores (Bathymodiolus azoricus) ",
+          "JarrahTree (CC BY 2.5 au), Useless loop from the air 2008",
+          "Hadi Karimi (CC BY 3.0), Salt Dome of Khoorab گنبد نمکی خوراب - panora",
+          "null (CC BY 4.0), Affleurement d'hydrates de gaz et moules (Bat",
+          "Olivier Dugornay (IFREMER, Pôle Images,  (CC BY 4.0), Emanations de méthane en mer Noire (Ifremer 0",
+          "null (CC BY 4.0), Modioles et crustacés de la dorsale médio-atl",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 149,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 153,
+      "video_file_id": "BAACAgUAAxkDAAOZayaFFJ-sNd_RsoCh41mco2RZ87IAAukhAAL-WzFVnPfSnpRMjzA9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-19T10:25:47+00:00"
-      }
+        "requested": "2026-12-19T10:25:47+00:00",
+        "file_id": "CQACAgUAAxkDAAOXayZ6ayzHON2Te815HkFxPv3kklIAAtchAAL-WzFV_StAr1IGMsc9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOXayZ6ayzHON2Te815HkFxPv3kklIAAtchAAL-WzFV_StAr1IGMsc9BA",
+      "video_run": "50488240676",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOaayaFFZWb2uT74vNXZqVuq8EEZBIAAuohAAL-WzFVYCAfAR-_Di89BA"
     }
   }
 }
