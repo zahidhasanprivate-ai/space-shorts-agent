@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383620,
+  "telegram_offset": 824383621,
   "next_job_id": 13,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -2849,7 +2849,7 @@
     },
     "12": {
       "id": "12",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T10:34:24+00:00",
       "script": {
         "topic": "Underwater Waterfall of Mauritius",
@@ -3158,7 +3158,7 @@
       "script_msg_id": 135,
       "video_msg_id": 139,
       "video_file_id": "BAACAgUAAxkDAAOLayZ-VBDUhuSdkQaijJLd_0rkhGUAAoIhAAL4cjFVWw4MaTGPPp09BA",
-      "youtube_id": null,
+      "youtube_id": "Fqu7MqmkBew",
       "parts": [],
       "part_voices": {},
       "clone": {
