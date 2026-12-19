@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818150,
-  "next_job_id": 30,
+  "next_job_id": 31,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -30,7 +30,8 @@
     "Oumuamua the Interstellar Visitor",
     "HD 189733b the glass rain planet",
     "Io: Jupiter's Volcanic Moon",
-    "The Sun expanding into a Red Giant"
+    "The Sun expanding into a Red Giant",
+    "The edge of the Solar System and Voyager's path to interstellar space"
   ],
   "slots_done": {
     "2026-12-13": [
@@ -64,7 +65,8 @@
       "16:10"
     ],
     "2026-12-19": [
-      "06:10"
+      "06:10",
+      "11:10"
     ]
   },
   "jobs": {
@@ -6457,6 +6459,47 @@
       "video_run": "50442785047",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIChmsmEDEFUXFjL946uV1DbChafpkUAALRIwACp4gxVSl6sSLNlMG-PQQ"
+    },
+    "30": {
+      "id": "30",
+      "status": "cloning",
+      "created": "2026-12-19T05:22:14+00:00",
+      "script": {
+        "topic": "The edge of the Solar System and Voyager's path to interstellar space",
+        "title": "সূর্যের রাজ্য ছাড়িয়ে মহাকাশের সেই অদ্ভুত সীমানায়",
+        "script": "আপনার ঘরের ছাদ থেকে দেখা আকাশটা আসলে একটা বিশাল অদৃশ্য ঘেরাটোপের ছোট অংশ মাত্র। সূর্যের এই বিশাল সাম্রাজ্য শেষ হয় কোথায় আর মহাশূন্যের শুরুই বা হয় কোন জাদুকরী জায়গায়? এই প্রশ্নের উত্তর খুঁজতে আজ আমরা পাড়ি দেব এক অচিন ঠিকানায়। প্রতি সেকেন্ডে সতেরো কিলোমিটার বেগে ছুটে চলা এক মানবনির্মিত যান ছাড়িয়ে গেছে সেই সীমানা আগেই। আপনার হাতের মুঠোয় থাকা স্মার্টফোনের চেয়েও বহু গুণ পুরনো এই যন্ত্রটি পার করেছে এক জ্বলন্ত সৌরঝড়ের শেষ প্রান্ত। সূর্যের বাতাস ফুরিয়ে গিয়ে সেখানে শুরু হয়েছে গভীর ও ঘুটঘুটে অন্ধকার। আপনি যদি সেখানে ভাসতেন, তবে দেখতে পেতেন রূপালি আলোর চাদর হঠাৎ করেই হারিয়ে গেছে। তাপমাত্রা নেমে গেছে হাড়কাঁপানো মাইনাস দুইশো সত্তর ডিগ্রির নিচে। চারপাশের তারাগুলো জ্বলছে একদম স্থির হয়ে মহাশূন্যের নিস্তব্ধ কালো বুকে। মহাকাশে ছুটে চলা এই যানের সাথে পৃথিবীর যোগাযোগের সময় লাগে প্রায় বাইশ ঘণ্টা। ভয়ে আপনার রক্ত জমে যাওয়ার কথা থাকলেও যন্ত্রটি কিন্তু অবিরাম সিগন্যাল পাঠিয়ে চলেছে। সূর্যের আসল মায়া কাটানোর ঠিক এই জায়গাতেই লুকিয়ে আছে আমাদের পুরো সৌরজগতের জন্মের আসল রহস্য। আপনি কী মনে করেন, এই অদৃশ্য দেওয়াল ভেদ করে একদিন মানুষও কি পাড়ি দেবে অন্য কোনো নক্ষত্রের দেশে?",
+        "description": "সূর্যের অদৃশ্য সীমানা আর সৌরজগতের শেষ প্রান্তের রহস্য নিয়ে একটি আকর্ষণীয় ভিডিও। চলুন জানি ভয়ে কাঁপানো সেই গভীর মহাশূন্যের গল্প।",
+        "tags": [
+          "Voyager 1",
+          "Solar System edge",
+          "Interstellar space",
+          "মহাকাশ",
+          "সৌরজগৎ",
+          "বিজ্ঞান",
+          "Mystery",
+          "Universe",
+          "Space exploration",
+          "Bangla science"
+        ],
+        "image_queries": [
+          "Voyager spacecraft",
+          "Sun corona",
+          "Deep space",
+          "Kuiper belt",
+          "Interstellar space",
+          "Milky Way galaxy"
+        ]
+      },
+      "script_msg_id": 650,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-19T05:22:15+00:00"
+      }
     }
   }
 }
