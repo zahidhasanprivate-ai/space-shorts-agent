@@ -6462,7 +6462,7 @@
     },
     "30": {
       "id": "30",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T05:22:14+00:00",
       "script": {
         "topic": "The edge of the Solar System and Voyager's path to interstellar space",
@@ -6488,19 +6488,175 @@
           "Kuiper belt",
           "Interstellar space",
           "Milky Way galaxy"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনার ঘরের ছাদ থেকে দেখা আকাশটা",
+            "query": "Milky Way time-lapse",
+            "other": "night sky timelapse",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "আসলে একটা বিশাল অদৃশ্য ঘেরাটোপের ছোট অংশ মাত্র।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "সূর্যের এই বিশাল সাম্রাজ্য শেষ হয় কোথায়"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "question",
+            "say": "আর মহাশূন্যের শুরুই বা হয় কোন জাদুকরী জায়গায়?"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "এই প্রশ্নের উত্তর খুঁজতে আজ আমরা পাড়ি দেব এক অচিন ঠিকানায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "value": "১৭ কিমি/সে.",
+            "say": "প্রতি সেকেন্ডে সতেরো কিলোমিটার বেগে ছুটে চলা"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "check",
+            "say": "এক মানবনির্মিত যান ছাড়িয়ে গেছে সেই সীমানা আগেই।"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার হাতের মুঠোয় থাকা স্মার্টফোনের চেয়েও বহু গুণ পুরনো এই যন্ত্রটি",
+            "query": "Voyager spacecraft",
+            "label": "ভয়েজার ১",
+            "other": "space probe",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "পার করেছে এক জ্বলন্ত সৌরঝড়ের শেষ প্রান্ত।",
+            "query": "solar flare",
+            "label": "সৌরঝড়",
+            "other": "sun eruption",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "pluto",
+            "say": "সূর্যের বাতাস ফুরিয়ে গিয়ে সেখানে শুরু হয়েছে গভীর ও ঘুটঘুটে অন্ধকার।"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "আপনি যদি সেখানে ভাসতেন, তবে দেখতে পেতেন রূপালি আলোর চাদর হঠাৎ করেই হারিয়ে গেছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "pluto",
+            "value": "-২৭০° সে.",
+            "mark": "down",
+            "say": "তাপমাত্রা নেমে গেছে হাড়কাঁপানো মাইনাস দুইশো সত্তর ডিগ্রির নিচে।"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশের তারাগুলো জ্বলছে একদম স্থির হয়ে মহাশূন্যের নিস্তব্ধ কালো বুকে।",
+            "query": "Pillars of Creation",
+            "label": "ঈগল নীহারিকা",
+            "other": "Hubble deep space",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "pluto",
+            "from_label": "পৃথিবী",
+            "to_label": "সীমানা",
+            "value": "২২ ঘণ্টা",
+            "say": "মহাকাশে ছুটে চলা এই যানের সাথে পৃথিবীর যোগাযোগের সময় লাগে প্রায় বাইশ ঘণ্টা।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "warning",
+            "say": "ভয়ে আপনার রক্ত জমে যাওয়ার কথা থাকলেও"
+          },
+          {
+            "type": "footage",
+            "say": "যন্ত্রটি কিন্তু অবিরাম সিগন্যাল পাঠিয়ে চলেছে।",
+            "query": "radio telescope",
+            "label": "ডিপ স্পেস অ্যান্টেনা",
+            "mark": "check",
+            "other": "telescope dish",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "helix",
+            "say": "সূর্যের আসল মায়া কাটানোর ঠিক এই জায়গাতেই লুকিয়ে আছে আমাদের পুরো সৌরজগতের জন্মের আসল রহস্য।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "আপনি কী মনে করেন, এই অদৃশ্য দেওয়াল ভেদ করে"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "question",
+            "say": "একদিন মানুষও কি পাড়ি দেবে অন্য কোনো নক্ষত্রের দেশে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশের শেষ সীমানা",
+          "badge": "১৭ কিমি/সেকেন্ড",
+          "body": "sun"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Vanishing",
+        "credits": [
+          "Greg Brown (CC BY 3.0), Time-lapse of lighthouse and Milky Way.webm",
+          "NASA, ESA, and the Hubble Heritage Team  (CC BY 4.0), New view of the Pillars of Creation — infrare",
+          "NASA, ESA, CSA, STScI, J. DePasquale (ST (CC BY 4.0), Pillars of Creation (NIRCam and MIRI Composit",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 650,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 654,
+      "video_file_id": "BAACAgUAAxkDAAICjmsmQilUoP8h6yA4HCME2tfdL86hAAJlJAACp4gxVW9QeJmVd3dLPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-19T06:49:42+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAICjGsmO8ZFcS5kXjzhsT4f-HaVJf6iAAJQJAACp4gxVVOOq2QpDtn4PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICjGsmO8ZFcS5kXjzhsT4f-HaVJf6iAAJQJAACp4gxVVOOq2QpDtn4PQQ",
+      "video_run": "50463736852",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICj2smQip_b_UzOijEAmlOUAc9m9CiAAJmJAACp4gxVXIwfA96NhJRPQQ"
     }
   }
 }
