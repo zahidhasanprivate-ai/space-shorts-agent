@@ -2942,7 +2942,7 @@
     },
     "12": {
       "id": "12",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T10:16:48+00:00",
       "script": {
         "topic": "The destruction of Phobos and the future rings of Mars",
@@ -2968,18 +2968,319 @@
           "Moon Earth orbit",
           "Saturn rings",
           "Mars night sky"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "mars",
+            "orbiter": "asteroid",
+            "say": "Mars is slowly dragging its own moon toward a violent death."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "value": "3 times/day",
+            "say": "Right now, Phobos circles Mars three times every single day,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "mars",
+            "to": "asteroid",
+            "from_label": "Mars",
+            "to_label": "Phobos",
+            "say": "skimming closer to the surface than any other moon in our solar system."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "mark": "warning",
+            "say": "Every single orbit pulls it deeper into danger,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "question",
+            "say": "but how does an entire world break apart without hitting the ground?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "value": "22 km",
+            "say": "Phobos is a lumpy chunk of dark rock, only twenty-two kilometers wide."
+          },
+          {
+            "type": "footage",
+            "query": "city aerial view",
+            "other": "city skyline from above",
+            "say": "If you dropped it on a typical city,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 579.0,
+            "small_label": "Phobos",
+            "big_label": "Earth",
+            "say": "it would easily cover every neighborhood from one end to the other."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "say": "High-resolution orbiters studying Mars revealed"
+          },
+          {
+            "type": "footage",
+            "query": "Phobos moon",
+            "label": "Phobos",
+            "other": "Mars moon Phobos",
+            "say": "long, parallel grooves carved into its powdery dust.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy observatory",
+            "label": "Observatory",
+            "other": "telescope dome",
+            "say": "For decades, astronomers believed these deep trenches",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "asteroid",
+            "say": "were scars left behind by ancient asteroid collisions."
+          },
+          {
+            "type": "footage",
+            "query": "supercomputer simulation",
+            "other": "computer data visualization",
+            "say": "Newer computer models suggest something far creepier:",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "mars",
+            "orbiter": "asteroid",
+            "mark": "warning",
+            "say": "the moon may be stretching like a cracked egg."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "asteroid",
+            "orbiter": "mars",
+            "say": "Gravity never pulls evenly on a large object."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "mars",
+            "to": "asteroid",
+            "from_label": "Mars",
+            "to_label": "Phobos",
+            "say": "The side of Phobos facing the red dust of Mars"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "arrow",
+            "say": "feels a much fiercer tug than the side facing the cold dark of space."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "Our own Moon feels this exact same tug from Earth, yet it sits comfortably far away,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "Earth",
+            "to_label": "Moon",
+            "value": "4 cm/year",
+            "mark": "up",
+            "say": "drifting outward by four centimeters every year,"
+          },
+          {
+            "type": "footage",
+            "query": "human fingernails",
+            "other": "hand close up",
+            "say": "roughly the speed your fingernails grow.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "mark": "cross",
+            "say": "Phobos does the exact opposite."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "mars",
+            "orbiter": "asteroid",
+            "mark": "down",
+            "say": "Because it races faster than Mars spins, tidal friction constantly drags it down,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "mars",
+            "to": "asteroid",
+            "from_label": "Mars",
+            "to_label": "Phobos",
+            "value": "2 m/century",
+            "mark": "down",
+            "say": "dropping it two meters closer every century."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "say": "You might expect this death spiral to end in a cataclysmic impact,"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "mars",
+            "say": "smashing into the Martian surface like a mountain-sized bullet."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "mars",
+            "orbiter": "asteroid",
+            "say": "The laws of gravity have a much stranger ending planned."
+          },
+          {
+            "type": "footage",
+            "query": "Mars surface panorama",
+            "label": "Martian desert",
+            "other": "Curiosity Mars photo",
+            "say": "Long before Phobos can hit the rocky desert,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "mars",
+            "orbiter": "asteroid",
+            "mark": "lock",
+            "say": "it will pass an invisible tipping point known as the Roche limit."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "mars",
+            "orbiter": "asteroid",
+            "say": "At this threshold, the gravitational grip of Mars becomes stronger than the moon's own internal glue."
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "mars",
+            "say": "Tides will rip the rock to shreds within a few hours."
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "mars",
+            "say": "Billions of tons of jagged boulders and dust will spread out into an enormous, glittering halo."
+          },
+          {
+            "type": "footage",
+            "query": "Mars planet globe",
+            "label": "Mars",
+            "other": "red planet Mars",
+            "say": "Instead of a desolate red planet,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "mars",
+            "say": "Mars will suddenly wear a razor-thin ring system wider than our entire Earth."
+          },
+          {
+            "type": "footage",
+            "query": "Martian landscape rover",
+            "label": "Gale Crater",
+            "other": "Mars landscape",
+            "say": "If you stood on the Martian sand looking up,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "mars",
+            "say": "you would see a bright silver arch cutting clean across your night sky,"
+          },
+          {
+            "type": "footage",
+            "query": "meteor shower night sky",
+            "label": "Meteors",
+            "other": "shooting stars",
+            "say": "showering meteors every few seconds.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "astronaut on Mars",
+            "label": "Mars mission",
+            "other": "spacesuit Mars surface",
+            "say": "Would you travel to Mars just to see those rings with your own eyes?",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Mars Moon Dying",
+          "badge": "Rings of Mars",
+          "body": "mars"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Crypto",
+        "credits": [
+          "European Space Agency (CC BY-SA 3.0 igo), Flight over the Mars 2020 Perseverance rover landing site ESA441709.we",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 185,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 189,
+      "video_file_id": "BAACAgUAAxkDAAO9ayZ_t2qXy305O6I02qK9ggELaUsAAqonAALJAAE4VYUU38z547TGPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-19T10:16:50+00:00"
-      }
+        "requested": "2026-12-19T10:16:50+00:00",
+        "file_id": "CQACAgUAAxkDAAO7ayZ1kD3Ioa6zZq314Xn11yQFJ28AAo0nAALJAAE4VdD4mmRS0_o5PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAO7ayZ1kD3Ioa6zZq314Xn11yQFJ28AAo0nAALJAAE4VdD4mmRS0_o5PQQ",
+      "video_run": "50486391815",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAO-ayZ_ufZV1AN39M6-SdqiVwIOo0sAAqsnAALJAAE4VXwJgsHqZrmkPQQ"
     }
   },
   "reading": {
