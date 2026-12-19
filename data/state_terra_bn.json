@@ -2436,7 +2436,7 @@
     },
     "10": {
       "id": "10",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T00:27:08+00:00",
       "script": {
         "topic": "Siberian Batagaika Crater",
@@ -2461,19 +2461,148 @@
           "mammoth bones ice",
           "satellite crater view",
           "Siberian tundra"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 67.58,
+            "lon": 140.35,
+            "label": "বাটাগাইকা ক্র্যাটার",
+            "say": "আপনার পায়ের নিচের মাটি হঠাৎ যদি এক সেকেন্ডে তিনতলা বাড়ির সমান গভীরে ধসে পড়ে, কেমন লাগবে?"
+          },
+          {
+            "type": "footage",
+            "query": "Siberia crater aerial",
+            "other": "sinkhole frozen ground",
+            "say": "সাইবেরিয়ার বিশাল বরফের বুকে এমন এক বিশাল গর্ত তৈরি হয়েছে, স্থানীয়রা যাকে ডাকে পাতালের দরজা বলে।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "বিজ্ঞানীরা এই জায়গার নাম দিয়েছেন বাটাগাইকা ক্র্যাটার।"
+          },
+          {
+            "type": "footage",
+            "query": "Siberia deforestation",
+            "other": "forest cutting",
+            "say": "ষাটের দশকে বন কাটার পরেই এই বিপর্যয় শুরু হয়েছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "melting permafrost Siberia",
+            "other": "ice melting mud",
+            "say": "মাটি দ্রুত গরম হয়ে ভেতরের বরফ গলে জল হয়ে উবে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sinkhole collapse landslide",
+            "other": "mud falling cliff",
+            "say": "ফলে ওপরের ভার ধরে রাখতে না পেরে মাটি বিশাল শব্দে নিচে ভেঙে পড়ে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "erosion cliff face",
+            "other": "crater edge widening",
+            "value": "৩০ ফুট",
+            "say": "প্রতি বছর এই গর্তটি আরও প্রায় তিরিশ ফুট করে বড় হচ্ছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "satellite view earth",
+            "other": "Google Earth aerial view",
+            "say": "গুগল আর্থের স্যাটেলাইট ছবিতেও এই বিশাল ক্ষত স্পষ্টভাবে দেখা যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice layers glacier",
+            "other": "ancient ice core",
+            "say": "ভেতরে নামলে আপনি দেখতে পাবেন হাজার হাজার বছর ধরে জমে থাকা প্রাচীন বরফের স্তর।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mammoth bone ice",
+            "other": "fossils in ice",
+            "say": "এমনকি বরফের দেয়ালের গায়ে আটকে আছে হাজার বছর আগে হারিয়ে যাওয়া পশমযুক্ত ম্যামথের হাড়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "soil layers excavation",
+            "other": "ancient soil strata",
+            "value": "৬,৫০,০০০ বছর",
+            "say": "মাটি খুঁড়ে বিজ্ঞানীরা অবাক হয়ে দেখলেন, এর নিচে লুকিয়ে আছে সাড়ে-ছয় লাখ বছরের পুরনো প্রাচীন বনভূমির মাটি।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "climate change ice melt",
+            "other": "melting glacier water",
+            "say": "বরফ গলার এই রহস্যময় প্রক্রিয়া এখন পুরো পৃথিবীর জলবায়ু বদলে দেওয়ার হুমকি দিচ্ছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crater edge looking down",
+            "other": "deep sinkhole view",
+            "say": "আপনি যদি আজ সেখানে দাঁড়িয়ে নিচের দিকে তাকান, তবে শুনতে পাবেন হাজার বছরের জমে থাকা বরফ ভেঙে পড়ার গম্ভীর আওয়াজ।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "এই বিশাল দানবীয় গর্তটি আগামী দিনে আমাদের চিরচেনা পৃথিবীকে কোথায় নিয়ে যাবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 67.58,
+            "lon": 140.35,
+            "label": "বাটাগাইকা",
+            "say": "কমেন্টে জানান আপনার মতামত।"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাতালের রহস্যময় দরজা",
+          "badge": "৬,৫০,০০০ বছর",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Courtin, J., Perfumo, A., Andreev, A. A. (CC BY 4.0), Batagaika Crater (cropped)",
+          "James Mann  from Moncton, New Brunswick, (CC BY 2.0), Alien Landscape - Petitcodiac Riverbanks Melt",
+          "Google Earth  Timelapse (Google, Landsat, Copernicus) (CC BY 3.0), Lake Urmia Google Earth Timelapse 1984–2018.webm",
+          "NASA ICE (CC BY 2.0), Miles Glacier",
+          "Ninaras (CC BY 4.0), Siberian tundra 02",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 117,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 121,
+      "video_file_id": "BAACAgUAAxkDAAN5ayX57SkGtB7O_3IR6wLfer_ZlYEAAh4gAAL4cjFV4jyFgziE2yU9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-19T02:19:28+00:00",
-        "tries": 2
-      }
+        "tries": 2,
+        "file_id": "CQACAgUAAxkDAAN3ayX1yEe3x91dwQXFIf6TE7kGGz8AAnEiAAKXuzFVaKZ8PcxvhyY9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAN3ayX1yEe3x91dwQXFIf6TE7kGGz8AAnEiAAKXuzFVaKZ8PcxvhyY9BA",
+      "video_run": "50436150192",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAN6ayX57vXS0ZSeY1kLwYxRUha3EjsAAh8gAAL4cjFVK1kr3DUOSx49BA"
     }
   }
 }
