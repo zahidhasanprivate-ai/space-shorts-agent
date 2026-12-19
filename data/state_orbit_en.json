@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182632,
+  "telegram_offset": 265182633,
   "next_job_id": 13,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -2942,7 +2942,7 @@
     },
     "12": {
       "id": "12",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T10:16:48+00:00",
       "script": {
         "topic": "The destruction of Phobos and the future rings of Mars",
@@ -3268,7 +3268,7 @@
       "script_msg_id": 185,
       "video_msg_id": 189,
       "video_file_id": "BAACAgUAAxkDAAO9ayZ_t2qXy305O6I02qK9ggELaUsAAqonAALJAAE4VYUU38z547TGPQQ",
-      "youtube_id": null,
+      "youtube_id": "b3pcYwLsWG0",
       "parts": [],
       "part_voices": {},
       "clone": {
