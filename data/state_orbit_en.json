@@ -2785,7 +2785,7 @@
     },
     "11": {
       "id": "11",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T05:20:40+00:00",
       "script": {
         "topic": "Time Dilation Near Black Holes",
@@ -2810,18 +2810,133 @@
           "event horizon",
           "Milky Way galaxy",
           "spiral galaxy"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "Your watch is currently ticking faster than a clock resting right next to a black hole."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "earth",
+            "say": "Imagine holding that clock near the edge of a monstrous gravity well while you stand far away."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "earth",
+            "say": "Heavy masses bend the fabric of space and time together like a bowling ball sagging a soft trampoline."
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "say": "Light struggles to climb out of that deep gravity pit and loses energy on the way up.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Each light wave stretches out into a longer redder signal before it finally reaches your eyes."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "That stretching effect slows down every tick of the clock until time itself practically freezes."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "Step across the invisible boundary called the event horizon and your future merges with the center."
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "say": "To a friend watching from a safe distance, you appear to slow down and fade into a red ghost.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "They will watch you hover there for eternity while you plunge inward toward the crushing singularity."
+          },
+          {
+            "type": "footage",
+            "query": "astronaut spacewalk",
+            "say": "Physics demands that you feel completely normal during your final seconds despite the nightmare outside.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Your own heartbeat still paces off time at the exact same rhythm you have always known."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Yet the universe above you never races into the far future at any dizzying speed."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "Earth and everyone you ever loved will not age millions of years while your clock counts mere minutes."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "Gravity never steals your tomorrow to spend it all on the outside world."
+          },
+          {
+            "type": "footage",
+            "query": "Milky Way time-lapse",
+            "say": "You cannot trade fifty years of your life to see the end of human history in an instant.",
+            "other": "",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Time Slows Down",
+          "badge": "99%",
+          "body": "black_hole"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "River of Io",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 176,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 180,
+      "video_file_id": "BAACAgUAAxkDAAO0ayYu1wn6YwWTyVzAd0S7ckM8hY4AAtYkAALJAAEwVWweI9R5efaJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-19T05:20:42+00:00"
-      }
+        "requested": "2026-12-19T05:20:42+00:00",
+        "file_id": "CQACAgUAAxkDAAOyayYoEPaL0mPjek1csD-ncBsCd0gAAqQkAALJAAEwVbTzOUNKS2p8PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOyayYoEPaL0mPjek1csD-ncBsCd0gAAqQkAALJAAEwVbTzOUNKS2p8PQQ",
+      "video_run": "50456220361",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAO1ayYu2Ao8Lb7WvzMRPVdGkPDKzt0AAtckAALJAAEwVW9AcTmHpAmHPQQ"
     }
   },
   "reading": {
