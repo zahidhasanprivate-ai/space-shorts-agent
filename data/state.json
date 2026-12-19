@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818150,
+  "telegram_offset": 284818151,
   "next_job_id": 32,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -6662,7 +6662,7 @@
     },
     "31": {
       "id": "31",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T10:14:36+00:00",
       "script": {
         "topic": "Asteroid Apophis 2029 Close Encounter",
@@ -6936,7 +6936,7 @@
       "script_msg_id": 657,
       "video_msg_id": 661,
       "video_file_id": "BAACAgUAAxkDAAIClWsmfbSyKAHOnyro3Ek2q78MZYPNAAJ1JQACp4gxVfRY4Jsn1yLUPQQ",
-      "youtube_id": null,
+      "youtube_id": "b9S0igDyV1E",
       "parts": [],
       "part_voices": {},
       "clone": {
