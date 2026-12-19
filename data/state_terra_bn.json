@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383619,
+  "telegram_offset": 824383620,
   "next_job_id": 12,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -2608,7 +2608,7 @@
     },
     "11": {
       "id": "11",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T05:38:49+00:00",
       "script": {
         "topic": "The Fish of Lençóis Maranhenses Desert",
@@ -2831,7 +2831,7 @@
       "script_msg_id": 126,
       "video_msg_id": 130,
       "video_file_id": "BAACAgUAAxkDAAOCayYy5rj6MXJW9tXpUgWgLF1ZYmoAArAgAAL4cjFVk2uz_dt4qBc9BA",
-      "youtube_id": null,
+      "youtube_id": "QfFcWSvAj0k",
       "parts": [],
       "part_voices": {},
       "clone": {
