@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818149,
+  "telegram_offset": 284818150,
   "next_job_id": 30,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -6151,7 +6151,7 @@
     },
     "29": {
       "id": "29",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T00:13:29+00:00",
       "script": {
         "topic": "The Sun expanding into a Red Giant",
@@ -6443,7 +6443,7 @@
       "script_msg_id": 641,
       "video_msg_id": 645,
       "video_file_id": "BAACAgUAAxkDAAIChWsmEC8wPxf9vIaRx_6BkzapTsvKAALQIwACp4gxVckrfnun7F_SPQQ",
-      "youtube_id": null,
+      "youtube_id": "ctVBO7QG9zs",
       "parts": [],
       "part_voices": {},
       "clone": {
