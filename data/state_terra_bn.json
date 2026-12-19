@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383618,
-  "next_job_id": 10,
+  "next_job_id": 11,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -10,7 +10,8 @@
     "Kawah Ijen Blue Fire Volcano",
     "The Boiling River of the Amazon",
     "Cave of the Crystals in Naica",
-    "The Eternal Lightning of Catatumbo"
+    "The Eternal Lightning of Catatumbo",
+    "Siberian Batagaika Crater"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -28,6 +29,9 @@
       "06:25",
       "11:25",
       "16:25"
+    ],
+    "2026-12-19": [
+      "06:25"
     ]
   },
   "jobs": {
@@ -2429,6 +2433,46 @@
       "video_run": "50299893735",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAANvayU2OPyZo0hvoDVJmVrDVsB-4kgAAnogAAKXuylV-dUx8ibALrc9BA"
+    },
+    "10": {
+      "id": "10",
+      "status": "cloning",
+      "created": "2026-12-19T00:27:08+00:00",
+      "script": {
+        "topic": "Siberian Batagaika Crater",
+        "title": "পাতাল ফুঁড়ে বের হওয়া পৃথিবীর বিশাল রহস্যময় ক্ষত",
+        "script": "আপনার পায়ের নিচের মাটি হঠাৎ যদি এক সেকেন্ডে তিনতলা বাড়ির সমান গভীরে ধসে পড়ে, কেমন লাগবে? সাইবেরিয়ার বিশাল বরফের বুকে এমন এক বিশাল গর্ত তৈরি হয়েছে, স্থানীয়রা যাকে ডাকে পাতালের দরজা বলে। বিজ্ঞানীরা এই জায়গার নাম দিয়েছেন বাটাগাইকা ক্র্যাটার। ষাটের দশকে বন কাটার পরেই এই বিপর্যয় শুরু হয়েছিল। মাটি দ্রুত গরম হয়ে ভেতরের বরফ গলে জল হয়ে উবে যায়। ফলে ওপরের ভার ধরে রাখতে না পেরে মাটি বিশাল শব্দে নিচে ভেঙে পড়ে। প্রতি বছর এই গর্তটি আরও প্রায় তিরিশ ফুট করে বড় হচ্ছে। গুগল আর্থের স্যাটেলাইট ছবিতেও এই বিশাল ক্ষত স্পষ্টভাবে দেখা যায়। ভেতরে নামলে আপনি দেখতে পাবেন হাজার হাজার বছর ধরে জমে থাকা প্রাচীন বরফের স্তর। এমনকি বরফের দেয়ালের গায়ে আটকে আছে হাজার বছর আগে হারিয়ে যাওয়া পশমযুক্ত ম্যামথের হাড়। মাটি খুঁড়ে বিজ্ঞানীরা অবাক হয়ে দেখলেন, এর নিচে লুকিয়ে আছে সাড়ে-ছয় লাখ বছরের পুরনো প্রাচীন বনভূমির মাটি। বরফ গলার এই রহস্যময় প্রক্রিয়া এখন পুরো পৃথিবীর জলবায়ু বদলে দেওয়ার হুমকি দিচ্ছে। আপনি যদি আজ সেখানে দাঁড়িয়ে নিচের দিকে তাকান, তবে শুনতে পাবেন হাজার বছরের জমে থাকা বরফ ভেঙে পড়ার গম্ভীর আওয়াজ। এই বিশাল দানবীয় গর্তটি আগামী দিনে আমাদের চিরচেনা পৃথিবীকে কোথায় নিয়ে যাবে? কমেন্টে জানান আপনার মতামত।",
+        "description": "সাইবেরিয়ার বিশাল বাটাগাইকা ক্র্যাটার কীভাবে দিনে দিনে বড় হচ্ছে এবং এর নিচে লুকিয়ে থাকা প্রাচীন রহস্য জানুন এই ভিডিওতে।",
+        "tags": [
+          "Batagaika Crater",
+          "Siberia mystery",
+          "climate change",
+          "permafrost thaw",
+          "earth mysteries",
+          "science bangla",
+          "বাটাগাইকা",
+          "সাইবেরিয়া",
+          "রহস্যময় পৃথিবী"
+        ],
+        "image_queries": [
+          "Batagaika Crater aerial view",
+          "Siberia permafrost landscape",
+          "melting ice cliff",
+          "mammoth bones ice",
+          "satellite crater view",
+          "Siberian tundra"
+        ]
+      },
+      "script_msg_id": 117,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-19T00:27:09+00:00"
+      }
     }
   }
 }
