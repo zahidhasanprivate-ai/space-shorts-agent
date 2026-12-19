@@ -2849,7 +2849,7 @@
     },
     "12": {
       "id": "12",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T10:34:24+00:00",
       "script": {
         "topic": "Underwater Waterfall of Mauritius",
@@ -2875,18 +2875,302 @@
           "ocean drop off",
           "underwater sand cascade",
           "scuba diver coral"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "ভারত মহাসাগরের মরিশাস দ্বীপের ওপর দিয়ে উড়লে মনে হবে,",
+            "query": "Mauritius underwater waterfall aerial",
+            "label": "মরিশাস",
+            "other": "Mauritius aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সমুদ্রের বুক চিরে এক অনন্ত অতল গহ্বরে আছড়ে পড়ছে কোটি কোটি লিটার পানি।",
+            "query": "underwater waterfall illusion",
+            "other": "ocean chasm aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখের সামনে এক বিশাল নীল সমুদ্র যেন নিজেই নিজেকে অতলে গিলে খাচ্ছে।",
+            "query": "ocean vortex aerial",
+            "other": "turquoise ocean abyss",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "কিন্তু পানির নিচে কি আসলেই জলপ্রপাত তৈরি হওয়া সম্ভব?",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "আর যদি পানি পড়েই, তবে সেই অনন্ত পানি সাগরের কোথায় হারিয়ে যাচ্ছে?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "মরিশাসের দক্ষিণ-পশ্চিম উপকূলে, সুবিশাল ল্য মর্ন ব্রাবান্ত পর্বতের ঠিক পাশেই এই অদ্ভুত দৃশ্য দেখা যায়।",
+            "query": "Le Morne Brabant aerial",
+            "label": "ল্য মর্ন ব্রাবান্ত",
+            "other": "Mauritius mountain aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি সেখানে সৈকতের অগভীর পানিতে নামেন,",
+            "query": "shallow turquoise beach",
+            "other": "Mauritius lagoon beach",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "সবকিছু একদম শান্ত ও নিরাপদ মনে হবে।"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার কোমরসমান স্বচ্ছ পানিতে ভেসে থাকবে নরম সাদা বালু আর রঙিন প্রবালের অপরূপ বাগান।",
+            "query": "coral reef shallow clear water",
+            "other": "underwater coral garden",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে দাঁড়িয়ে আপনি কোনো বিপদের বিন্দুমাত্র আঁচও করতে পারবেন না।",
+            "query": "calm crystal clear lagoon",
+            "other": "peaceful tropical water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক এই শান্ত জায়গা থেকেই যদি একটি ড্রোন মাত্র পাঁচশো মিটার ওপরে তোলেন,",
+            "query": "drone rising over beach",
+            "value": "৫০০ মিটার",
+            "mark": "up",
+            "other": "aerial drone climb coast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দৃশ্যটি পুরোপুরি পাল্টে যাবে।",
+            "query": "Mauritius coast aerial high altitude",
+            "other": "ocean drop off aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখের পলকে ভেসে উঠবে সমুদ্রের বুকে তৈরি হওয়া এক দানবীয় ও ভয়ংকর নীল অতল গহ্বর।",
+            "query": "underwater waterfall high aerial",
+            "mark": "warning",
+            "other": "deep blue ocean trench aerial",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -20.3484,
+            "lon": 57.5522,
+            "label": "মরিশাস",
+            "say": "এই বিভ্রান্তিকর প্রাকৃতিক ধাঁধার আসল বৈজ্ঞানিক রহস্য লুকিয়ে আছে সমুদ্রের তলদেশের অদ্ভুত গঠনে।"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "মরিশাস দাঁড়িয়ে আছে ভারত মহাসাগরের একটি তরুণ আগ্নেয় ওশানিক মালভূমির ওপর।"
+          },
+          {
+            "type": "footage",
+            "say": "দ্বীপটি গড়ে উঠেছে মাত্র আশি লাখ বছর আগে,",
+            "query": "volcanic island basalt rock",
+            "value": "৮০ লাখ বছর",
+            "other": "volcanic rock coast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা পৃথিবীর ইতিহাসে খুবই সাম্প্রতিক।",
+            "query": "ancient basalt formation ocean",
+            "other": "oceanic crust geology",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই দ্বীপের চারপাশ ঘিরে রয়েছে অগভীর এক বালুময় তাক,",
+            "query": "underwater sand shelf lagoon",
+            "other": "ocean sand bank",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যার গভীরতা সর্বত্র মাত্র আট থেকে দশ মিটার।",
+            "query": "shallow ocean turquoise reef",
+            "value": "৮-১০ মিটার",
+            "other": "shallow sea shelf",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "এই শান্ত তাকটি কয়েকশো মিটার যাওয়ার পরই"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "হঠাৎ এক খাড়া ডুবোপাহাড়ের মতো নিচে ভেঙে পড়েছে।",
+            "mark": "down"
+          },
+          {
+            "type": "bars",
+            "say": "সেখানে সমুদ্রের মেঝে চোখের পলকে দশ মিটার থেকে খাড়া নেমে যায় চার হাজার মিটারে!",
+            "items": [
+              {
+                "label": "উপকূলীয় তাক",
+                "value": 10.0,
+                "display": "১০ মিটার"
+              },
+              {
+                "label": "সমুদ্রের তলদেশ",
+                "value": 4000.0,
+                "display": "৪,০০০ মিটার"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এটি দশটি আইফেল টাওয়ারকে একের ওপর এক রাখলেও তার চেয়ে অনেক বেশি গভীর।",
+            "query": "deep sea abyss darkness",
+            "value": "৪,০০০ মিটার",
+            "mark": "down",
+            "other": "underwater drop off",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "পানির ঘনত্ব সমান থাকায় এখানে সমুদ্রের পানি কিন্তু আলাদা কোনো জলপ্রপাত তৈরি করছে না।",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "এই খাদ দিয়ে মূলত অনবরত গড়িয়ে পড়ছে উপকূলের লাখ লাখ টন চিকন সাদা বালু আর পলির স্রোত।",
+            "query": "underwater sandfall",
+            "label": "বালুর স্রোত",
+            "other": "sand cascading underwater",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "শক্তিশালী সামুদ্রিক ঢেউ আর জোয়ারের টানে"
+          },
+          {
+            "type": "footage",
+            "say": "এই বালুর কণাগুলো খাড়া খাদ বেয়ে তীব্র গতিতে চার কিলোমিটার নিচে পিছলে পড়ে।",
+            "query": "underwater sediment flow",
+            "value": "৪ কিমি",
+            "mark": "down",
+            "other": "sand cascading deep ocean",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বালুর এই অবিরাম নিম্নমুখী প্রবাহ এবং সেখানে পড়া সূর্যের আলো মিলে",
+            "query": "sunlight rays underwater turquoise",
+            "other": "underwater light refraction",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পানির রঙকে হালকা ফিরোজা থেকে হঠাৎ ঘন কালচে নীল করে দেয়।",
+            "query": "turquoise water meeting dark blue abyss",
+            "other": "ocean gradient turquoise to navy",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক এই রঙের নাটকীয় পরিবর্তনই মানুষের মস্তিষ্কে এক জীবন্ত জলপ্রপাতের নিখুঁত দৃষ্টিবিভ্রম তৈরি করে।",
+            "query": "Mauritius underwater waterfall phenomeno",
+            "mark": "target",
+            "other": "Mauritius aerial optical illusion",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "আপনি সেখানে ডাইভ দিলে অতলে তলিয়ে যাবেন না,"
+          },
+          {
+            "type": "footage",
+            "say": "বরং সমুদ্রের তলায় বালুর এক শান্ত ধূলিঝড় দেখতে পাবেন।",
+            "query": "underwater sand vortex diver",
+            "other": "scuba diver underwater sandfall",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই অবিশ্বাস্য মায়াজাল নিজ চোখে দেখতে আপনি কি মরিশাসে যেতে চান?",
+            "query": "Mauritius island Le Morne lagoon",
+            "other": "Mauritius coast scenic drone",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "সমুদ্রের নিচে জলপ্রপাত?",
+          "badge": "৪০০০ মিটার গভীর!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Vanishing",
+        "credits": [
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the underwater waterfall in Ma",
+          "\"dronepicr\" (CC BY 2.0), Underwater waterfall in Mauritius (5369778625",
+          "\"dronepicr\" (CC BY 2.0), Underwater waterfall at the southwest tip of ",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the west coast of Mauritius (5",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the peninsula Le Morne in Maur",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the village of Le Morne, Mauri",
+          "Vyacheslav Argenberg (CC BY 4.0), Malapascua (island), Tropical beach, Philippi",
+          "AlexeiAVA (CC BY 4.0), Coral garden",
+          "Vyacheslav Argenberg (CC BY 4.0), Koh Lipe (island), Tropical beach, Thailand",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest coastline of Mau",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the turquoise waters of the In",
+          "Olivier Dugornay (Ifremer) (CC BY 4.0), Biodiversité sur un tombant rocheux à Ouessan",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the Indian Ocean of Mauritius ",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the west coastline of Mauritiu",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest coast of Mauriti",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest of Mauritius (53",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of yachts at Le Morne Beach in Ma",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 135,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 139,
+      "video_file_id": "BAACAgUAAxkDAAOLayZ-VBDUhuSdkQaijJLd_0rkhGUAAoIhAAL4cjFVWw4MaTGPPp09BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-19T10:34:25+00:00"
-      }
+        "requested": "2026-12-19T10:34:25+00:00",
+        "file_id": "CQACAgUAAxkDAAOJayZylQJgYqQmR49MenzJzJJ-WO8AAnYhAAL4cjFVuH18plAgamk9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOJayZylQJgYqQmR49MenzJzJJ-WO8AAnYhAAL4cjFVuH18plAgamk9BA",
+      "video_run": "50485160195",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOMayZ-VdWsJZ2lzNHvxBxIuXdvPIAAAoMhAAL4cjFVwpdnn3PkJGM9BA"
     }
   }
 }
