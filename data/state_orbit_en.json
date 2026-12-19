@@ -2464,7 +2464,7 @@
     },
     "10": {
       "id": "10",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T00:23:32+00:00",
       "script": {
         "topic": "Hypervelocity Stars",
@@ -2490,18 +2490,296 @@
           "binary star system",
           "Large Magellanic Cloud",
           "Milky Way galaxy"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "Right now, a giant star twenty times larger than our Sun",
+            "shot": "compare",
+            "small": "sun",
+            "big": "blue_star",
+            "ratio": 20.0,
+            "small_label": "Sun",
+            "big_label": "Rogue Star"
+          },
+          {
+            "type": "shot",
+            "say": "is screaming through space at two million miles per hour,",
+            "shot": "planet",
+            "body": "blue_star",
+            "value": "2,000,000 mph",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "heading straight out of our galaxy forever.",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "What could possibly possess enough raw power",
+            "query": "solar flare",
+            "other": "sun prominence",
+            "mark": "question",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "to kick a massive ball of burning gas out of its home galaxy?",
+            "shot": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine throwing a baseball so hard",
+            "query": "rocket launch",
+            "other": "space rocket",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "that it breaks through Earth's gravity and flies into deep space.",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "That is precisely what happened to a runaway star",
+            "shot": "planet",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "soaring through the outer edges of space.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "Astronomers spotted this stellar speed demon",
+            "query": "Hubble Space Telescope",
+            "label": "Hubble",
+            "other": "space telescope",
+            "mark": "target",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "using the Hubble Space Telescope.",
+            "query": "Milky Way time-lapse",
+            "other": "night sky stars",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "Its incredible velocity shattered every rule of normal star movement.",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "Stars usually circle the galactic center in orderly loops,",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "like riders spinning on a giant cosmic carousel.",
+            "shot": "galaxy",
+            "place": false
+          },
+          {
+            "type": "shot",
+            "say": "This runaway rogue was cutting straight across those lanes,",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "say": "moving fast enough to cross from New York to London in less than two seconds.",
+            "shot": "distance",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "New York",
+            "to_label": "London",
+            "value": "< 2 seconds"
+          },
+          {
+            "type": "shot",
+            "say": "To understand how this happened, step back a hundred million years.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "A pair of twin stars spun around each other in a tight gravitational dance.",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "They slowly drifted too close to the monster lurking at the center of the galaxy,",
+            "shot": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "a supermassive black hole four million times heavier than our Sun.",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "blue_star",
+            "value": "4,000,000x Sun",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "As the twin stars approached, the black hole pulled them into a violent gravitational trap.",
+            "shot": "black_hole",
+            "victim": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "It snapped the closer star into its jaw,",
+            "shot": "black_hole",
+            "victim": "red_star",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "say": "swallowing it whole in a flash of immense gravity.",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "That sudden theft broke the gravitational rope holding the two stars together.",
+            "shot": "magnetic",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "The surviving star absorbed all that stolen orbital energy in a single heartbeat.",
+            "shot": "planet",
+            "body": "blue_star",
+            "mark": "up"
+          },
+          {
+            "type": "shot",
+            "say": "It shot outward like a stone released from a snapped rubber band.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "Here is the twist that shocked astronomers when they recalculated its path.",
+            "query": "telescope",
+            "other": "astronomy dome",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "The star did not originate in our galaxy at all.",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "It was launched out of a neighboring satellite galaxy,",
+            "shot": "collision"
+          },
+          {
+            "type": "shot",
+            "say": "shot across the empty void of space,",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "shot",
+            "say": "and is now slicing right through our Milky Way like a cosmic bullet.",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "say": "If our Sun suffered the same fate, your night sky would change within a single human lifetime.",
+            "shot": "helix"
+          },
+          {
+            "type": "footage",
+            "say": "Constellations would stretch and break,",
+            "query": "Pillars of Creation",
+            "other": "nebula stars",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "the glowing band of the Milky Way would shrink into a tiny distant dot,",
+            "shot": "galaxy",
+            "place": false,
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "say": "and total darkness would swallow every star around you.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "You would drift through an endless ocean of black forever.",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Would you rather live on a planet inside a crowded galaxy,",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "say": "or on a world wandering alone in deep space?",
+            "shot": "planet",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "Escaping The Galaxy",
+          "badge": "2,000,000 MPH",
+          "body": "blue_star"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "The Complex",
+        "credits": [
+          "Mike Wetzel (CC BY 3.0), Milky Way in Glen Canyon National Recreation Area.webm",
+          "division,  CSIRO (CC BY 3.0), CSIRO ScienceImage 4350 CSIROs Parkes Radio T",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 167,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 171,
+      "video_file_id": "BAACAgUAAxkDAAOrayX1tc9_zOwbP1dC4W7aYODXn9UAAiokAALpzSlVXq8TiqglaDM9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-19T00:23:34+00:00"
-      }
+        "requested": "2026-12-19T00:23:34+00:00",
+        "file_id": "CQACAgUAAxkDAAOpayXqfVqclt6zN10WEl7DXr2hH_YAAhQkAALpzSlVxxhkl3pViKU9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOpayXqfVqclt6zN10WEl7DXr2hH_YAAhQkAALpzSlVxxhkl3pViKU9BA",
+      "video_run": "50431326470",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOsayX1t_rEIH6zv2tKZ6A2IrdoOp8AAiskAALpzSlVQ-g1JPbjwJI9BA"
     }
   },
   "reading": {
