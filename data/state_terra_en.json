@@ -2506,7 +2506,7 @@
     },
     "10": {
       "id": "10",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-19T00:23:58+00:00",
       "script": {
         "topic": "The Sailing Stones of Death Valley",
@@ -2531,19 +2531,221 @@
           "thin lake ice",
           "floating ice sheets",
           "Death Valley boulder"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "Stones weighing as most as a fully grown man are dragging themselves across a bone-dry desert,"
+          },
+          {
+            "type": "footage",
+            "query": "desert trail rocks",
+            "other": "barren desert mud",
+            "say": "carving winding trenches into the dirt with nobody touching them.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 36.6828,
+            "lon": -117.5362,
+            "label": "Death Valley",
+            "say": "For nearly a century, geologists walked these cracked mudflats and asked the same baffling question:"
+          },
+          {
+            "type": "footage",
+            "query": "cracked mud flat",
+            "other": "dry lake bed",
+            "say": "what invisible force pushes hundreds of pounds of solid dolomite across ground as flat as a kitchen table?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Death Valley Racetrack Playa",
+            "other": "desert playa",
+            "say": "You are standing in Racetrack Playa, a dried lakebed trapped between barren mountains in Death Valley.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rocks with tracks desert",
+            "other": "sliding rocks trail",
+            "say": "Scattered across the yellow clay, hundreds of dark boulders sit at the ends of long, scraped trails.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "long desert track",
+            "other": "rock trail mud",
+            "say": "Some tracks measure as long as two football fields.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "curved rock trail",
+            "other": "desert trail curve",
+            "say": "Others make sharp right-angle turns, or loop in graceful circles,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rock trails diverging",
+            "other": "desert rocks",
+            "say": "while neighboring stones turn in completely different directions.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "strong desert wind",
+            "other": "dust storm",
+            "say": "Early visitors blamed gale-force desert winds blowing over slippery mud.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "hurricane",
+            "say": "Yet calculations showed that even a storm blowing at three hundred miles per hour could never budge a seven-hundred-pound rock.",
+            "value": "300 mph"
+          },
+          {
+            "type": "footage",
+            "query": "fault line desert",
+            "other": "earthquake crack",
+            "say": "Other researchers wondered if mysterious magnetic anomalies or underground earthquakes were jerking the valley floor.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "GPS tracking device",
+            "other": "scientific equipment",
+            "say": "To crack the riddle, scientists in twenty-eleven hauled fifteen calibrated stone decoys fitted with customized global positioning units directly onto the playa.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "motion camera desert",
+            "other": "trail camera",
+            "say": "They set up motion-triggered cameras on the ridges and settled in for a wait that could have lasted decades.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert time lapse",
+            "other": "barren landscape",
+            "say": "Two years passed before the desert sprang its trap.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert rain puddle",
+            "other": "rain on sand",
+            "say": "A rare winter storm dumped rain across the valley, creating an open puddle barely ankle-deep.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "Freezing night air then skimmed that shallow pool with a sheet of ice as fragile as window glass, thinner than a dinner plate."
+          },
+          {
+            "type": "footage",
+            "query": "sun over desert",
+            "other": "sunrise landscape",
+            "say": "When midday sun warmed the lakebed, the ice cracked into giant floating rafts spanning hundreds of feet across.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "gentle wind ripple water",
+            "other": "light breeze water",
+            "say": "A gentle afternoon breeze began to blow, barely nine miles per hour, no stronger than a light puff of wind against your cheek.",
+            "value": "9 mph",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice sheets floating",
+            "other": "thin ice water",
+            "say": "Those floating ice rafts caught the breeze like the sails of a ship.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice pushing rock",
+            "other": "submerged boulder",
+            "say": "They pushed against the base of the submerged boulders with immense collective surface area.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "camera trap desert",
+            "other": "automated camera",
+            "say": "Right before the automated cameras, the heavy rocks began to slide.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rock moving mud",
+            "other": "slow sliding rock",
+            "say": "They crawled forward at roughly two inches every second, no faster than the pace of a walking tortoise.",
+            "value": "2 in/sec",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "wet mud groove",
+            "other": "muddy track",
+            "say": "The mud beneath was soft enough to take a clean groove, yet firm enough to hold the mark once the desert baked dry.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cracked dry mud",
+            "other": "desert clay",
+            "say": "The secret was not brute rage, but exquisite delicacy.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "Would you spend a freezing winter night in Death Valley just to watch a boulder crawl?"
+          }
+        ],
+        "thumbnail": {
+          "text": "MOVING STONES",
+          "badge": "700 LBS",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Mirage",
+        "credits": [
+          "Jason Hickey (CC BY 3.0), Racing rock at Racetrack Playa, 2011",
+          "Jason Hickey (CC BY 3.0), Racetrack playa at sunrise - panoramio",
+          "John Fowler  from Placitas, NM, USA (CC BY 2.0), Racetrack 2013 (35436407496)",
+          "Jason Hickey (CC BY 3.0), Racing rock at Racetrack Playa ^2 - panoramio",
+          "NASA Goddard Space Flight Center (CC BY 2.0), Mysterious Roving Rocks of Racetrack Playa",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 131,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 135,
+      "video_file_id": "BAACAgUAAxkDAAOHayYH18WvEslWkxLbUgvGCmX6FxIAArogAAL-WzFV83B7lBrN2gI9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-19T02:05:07+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAOFayX9O2vle8Esy32UpQT-8BJgoyoAAkcgAAL-WzFVIYRXq8OsIKI9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOFayX9O2vle8Esy32UpQT-8BJgoyoAAkcgAAL-WzFVIYRXq8OsIKI9BA",
+      "video_run": "50439268470",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOIayYH2DZKwZvglO5MmSni_E6N0iUAArsgAAL-WzFVlGJPHHwBH6M9BA"
     }
   }
 }
