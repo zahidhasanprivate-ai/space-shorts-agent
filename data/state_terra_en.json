@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235186,
+  "telegram_offset": 749235187,
   "next_job_id": 13,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -2929,7 +2929,7 @@
     },
     "12": {
       "id": "12",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-19T10:25:45+00:00",
       "script": {
         "topic": "Deep-Sea Brine Pools",
@@ -3297,7 +3297,7 @@
       "script_msg_id": 149,
       "video_msg_id": 153,
       "video_file_id": "BAACAgUAAxkDAAOZayaFFJ-sNd_RsoCh41mco2RZ87IAAukhAAL-WzFVnPfSnpRMjzA9BA",
-      "youtube_id": null,
+      "youtube_id": "hOaudHcndW4",
       "parts": [],
       "part_voices": {},
       "clone": {
