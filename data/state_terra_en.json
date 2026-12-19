@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235184,
-  "next_job_id": 10,
+  "next_job_id": 11,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -10,7 +10,8 @@
     "The Mystery of Blood Falls",
     "The Boiling River of the Amazon",
     "The Giant Crystal Cave of Naica",
-    "The petrifying waters of Lake Natron"
+    "The petrifying waters of Lake Natron",
+    "The Sailing Stones of Death Valley"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -28,6 +29,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-19": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -2499,6 +2503,46 @@
       "video_run": "50329163288",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAN_ayVeeBCa5K-JIS5Q5eifBBJv31oAAngkAAL4hChVu1aZ3pYojX89BA"
+    },
+    "10": {
+      "id": "10",
+      "status": "cloning",
+      "created": "2026-12-19T00:23:58+00:00",
+      "script": {
+        "topic": "The Sailing Stones of Death Valley",
+        "title": "Why Do Giant Boulders Move by Themselves?",
+        "script": "Stones weighing as much as a fully grown man are dragging themselves across a bone-dry desert, carving winding trenches into the dirt with nobody touching them. For nearly a century, geologists walked these cracked mudflats and asked the same baffling question: what invisible force pushes hundreds of pounds of solid dolomite across ground as flat as a kitchen table? You are standing in Racetrack Playa, a dried lakebed trapped between barren mountains in Death Valley. Scattered across the yellow clay, hundreds of dark boulders sit at the ends of long, scraped trails. Some tracks measure as long as two football fields. Others make sharp right-angle turns, or loop in graceful circles, while neighboring stones turn in completely different directions. Early visitors blamed gale-force desert winds blowing over slippery mud. Yet calculations showed that even a storm blowing at three hundred miles per hour could never budge a seven-hundred-pound rock. Other researchers wondered if mysterious magnetic anomalies or underground earthquakes were jerking the valley floor. To crack the riddle, scientists in twenty-eleven hauled fifteen calibrated stone decoys fitted with customized global positioning units directly onto the playa. They set up motion-triggered cameras on the ridges and settled in for a wait that could have lasted decades. Two years passed before the desert sprang its trap. A rare winter storm dumped rain across the valley, creating an open puddle barely ankle-deep. Freezing night air then skimmed that shallow pool with a sheet of ice as fragile as window glass, thinner than a dinner plate. When midday sun warmed the lakebed, the ice cracked into giant floating rafts spanning hundreds of feet across. A gentle afternoon breeze began to blow, barely nine miles per hour, no stronger than a light puff of wind against your cheek. Those floating ice rafts caught the breeze like the sails of a ship. They pushed against the base of the submerged boulders with immense collective surface area. Right before the automated cameras, the heavy rocks began to slide. They crawled forward at roughly two inches every second, no faster than the pace of a walking tortoise. The mud beneath was soft enough to take a clean groove, yet firm enough to hold the mark once the desert baked dry. The secret was not brute rage, but exquisite delicacy. Would you spend a freezing winter night in Death Valley just to watch a boulder crawl?",
+        "description": "In the sun-baked basin of Death Valley, massive boulders glide across dry clay and carve long trails behind them. For decades nobody could catch them in motion, until a hidden trap revealed nature's strangest trick. Here is the true science behind the sailing stones.",
+        "tags": [
+          "sailing stones",
+          "racetrack playa",
+          "death valley",
+          "geology",
+          "natural phenomena",
+          "earth science",
+          "physics",
+          "mysteries of earth",
+          "nature documentary"
+        ],
+        "image_queries": [
+          "Racetrack Playa",
+          "sailing rock trail",
+          "GPS tracking gear",
+          "thin lake ice",
+          "floating ice sheets",
+          "Death Valley boulder"
+        ]
+      },
+      "script_msg_id": 131,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T00:24:00+00:00"
+      }
     }
   }
 }
