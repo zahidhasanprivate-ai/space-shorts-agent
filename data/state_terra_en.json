@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235185,
-  "next_job_id": 11,
+  "next_job_id": 12,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -11,7 +11,8 @@
     "The Boiling River of the Amazon",
     "The Giant Crystal Cave of Naica",
     "The petrifying waters of Lake Natron",
-    "The Sailing Stones of Death Valley"
+    "The Sailing Stones of Death Valley",
+    "The Singing Ice of Lake Baikal"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -31,7 +32,8 @@
       "16:20"
     ],
     "2026-12-19": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -2746,6 +2748,47 @@
       "video_run": "50439268470",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOIayYH2DZKwZvglO5MmSni_E6N0iUAArsgAAL-WzFVlGJPHHwBH6M9BA"
+    },
+    "11": {
+      "id": "11",
+      "status": "cloning",
+      "created": "2026-12-19T05:20:45+00:00",
+      "script": {
+        "topic": "The Singing Ice of Lake Baikal",
+        "title": "Why the Ice of Siberia Sings to You",
+        "script": "A giant sheet of glass cracks beneath your feet, and a low, haunting moan echoes through the empty air. You stand on the thickest lake ice on Earth, watching massive fractures tear across the surface. Why does this frozen giant constantly groan and sing beneath the freezing Siberian sky? That sound is born from a violent battle between extreme winter cold and rushing liquid water. First, you need to picture an inland sea so deep that the Empire State Building could sink beneath it four times and still vanish. Winter arrives with temperatures that plunge fifty degrees below zero, freezing the top layer into a rigid armor of crystal. Underneath that roof, hidden currents push warm water against the barrier, creating immense internal pressure. The ice sheet wants to expand, but the freezing shores trap it tight like a drum skin. Day after day, the trapped ice builds up stress until a hidden fault line snaps open in a single second. Picture a jagged crack shooting across your field of view with astonishing swiftness, splitting the silence. That sudden split releases shockwaves that vibrate through the air, creating a rich musical chord that rings like a church bell. Scientists discovered that these vocal fractures actually create vital breathing holes that save local seals from suffocation. You realize this massive frozen desert is not dead at all, but a living instrument playing a song of survival. What is the wildest sound you have ever heard in nature?",
+        "description": "Discover why the thick ice of Siberia's Lake Baikal produces loud groaning and singing sounds during the freezing winter months.",
+        "tags": [
+          "Lake Baikal",
+          "Siberia ice",
+          "singing ice",
+          "frozen lake",
+          "nature mysteries",
+          "extreme winter",
+          "ice cracks",
+          "Siberian nature",
+          "earth sounds",
+          "frozen wonders"
+        ],
+        "image_queries": [
+          "Lake Baikal ice",
+          "frozen lake cracks",
+          "Siberian winter",
+          "ice fracture",
+          "Baikal seal",
+          "frozen landscape"
+        ]
+      },
+      "script_msg_id": 140,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-19T05:20:46+00:00"
+      }
     }
   }
 }
