@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182633,
-  "next_job_id": 14,
+  "next_job_id": 15,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -14,7 +14,8 @@
     "Hypervelocity Stars",
     "Time Dilation Near Black Holes",
     "The destruction of Phobos and the future rings of Mars",
-    "The Carrington Event and Solar Superstorms"
+    "The Carrington Event and Solar Superstorms",
+    "The Brightest Gamma-Ray Burst in History"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -39,7 +40,8 @@
       "16:15"
     ],
     "2026-12-20": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -3507,6 +3509,47 @@
       "video_run": "50570122102",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPHaydH8R52XUP0LCxUI-wsfVHI5wcAAl8oAALJAAE4VdQ7U6q4klm0PQQ"
+    },
+    "14": {
+      "id": "14",
+      "status": "cloning",
+      "created": "2026-12-20T05:22:52+00:00",
+      "script": {
+        "topic": "The Brightest Gamma-Ray Burst in History",
+        "title": "The Blast That Bent Earth's Atmosphere From Billions of Light-Years Away",
+        "script": "On October ninth, twenty twenty-two, a pulse of invisible energy struck your body, passed through your living room, and bent Earth's upper atmosphere. Instruments in orbit saturated instantly, leaving scientists asking what could trigger an explosion bright enough to shake our entire planet from deep space. The answer reveals a cosmic death ray that almost tore away our sky. Two point four billion years ago, a massive star forty times heavier than our Sun ran out of fuel. Its core collapsed into a black hole in a fraction of a second. The falling gas blasted two narrow beams of plasma outward through space at ninety-nine point nine-nine percent the speed of light. One of those beams pointed straight toward Earth like a laser pointer aimed across a dark football field. The beam rushed across the cosmos for billions of years while life on Earth evolved from single cells into you. When the beam arrived, it carried more energy than our Sun will emit in its entire ten-billion-year life. Satellites in Earth orbit saturated with light and failed to record the peak intensity. The pulse hammered our atmosphere, forcing electric currents to surge through the ground beneath your feet. You did not feel a single thing during your morning cup of tea because the beam traveled from far across the distant cosmos. But if this exact burst had erupted inside our own galaxy, just one thousand light-years away, the story changes completely. The flash would instantly outshine the full Moon in broad daylight. Ultraviolet radiation would scorch the sky, breaking atmospheric molecules apart within minutes. The protective ozone layer would dissolve like sugar in hot water. Solar radiation would then bake the surface, killing plants and plankton before you could finish your evening sleep. Cosmic rays would shower down, rewriting the chemical code inside every living cell. Luckily, space is mostly empty, and giant stars usually aim their killer jets away from our tiny blue home. This cosmic monster was the brightest explosion recorded since human civilization began. It showed us that Earth floats in a cosmic shooting gallery where target practice takes billions of years. If you could watch a dying star explode from a safe distance, would you look?",
+        "description": "On October 9, 2022, the most energetic light pulse ever recorded hit Earth after traveling 2.4 billion years across space. Known as GRB 221009A, this colossal explosion flooded satellite detectors and altered Earth's atmosphere. Learn how this giant blast occurred and what would happen if one exploded closer to home.",
+        "tags": [
+          "space",
+          "astronomy",
+          "gamma ray burst",
+          "supernova",
+          "black hole",
+          "universe",
+          "science",
+          "physics",
+          "cosmos",
+          "earth"
+        ],
+        "image_queries": [
+          "gamma ray burst",
+          "supernova explosion",
+          "black hole jet",
+          "earth atmosphere",
+          "sun surface",
+          "star cluster"
+        ]
+      },
+      "script_msg_id": 201,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T05:22:54+00:00"
+      }
     }
   },
   "reading": {
