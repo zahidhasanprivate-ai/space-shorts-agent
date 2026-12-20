@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182635,
+  "telegram_offset": 265182636,
   "next_job_id": 16,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -3833,7 +3833,7 @@
     },
     "15": {
       "id": "15",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T10:20:41+00:00",
       "script": {
         "topic": "How Sunlight Escapes the Sun",
@@ -4182,7 +4182,7 @@
       "script_msg_id": 212,
       "video_msg_id": 216,
       "video_file_id": "BAACAgUAAxkDAAPYayfXOcd9BCpdzCXiyoIUwkbzZdkAAkgpAALJAAFAVf4_rofam6JwPQQ",
-      "youtube_id": null,
+      "youtube_id": "GPp1bZmCl5k",
       "parts": [],
       "part_voices": {},
       "clone": {
