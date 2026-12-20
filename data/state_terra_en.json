@@ -3317,7 +3317,7 @@
     },
     "13": {
       "id": "13",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T00:24:17+00:00",
       "script": {
         "topic": "The Underwater River of Cenote Angelita",
@@ -3343,18 +3343,352 @@
           "cenote halocline",
           "hydrogen sulfide layer",
           "cave diver flashlight"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine diving thirty meters down into a crystal-clear jungle sinkhole,",
+            "query": "cenote diving",
+            "other": "cenote diver",
+            "value": "30 m",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "only to watch a thick flowing river appear right beneath your swimming fins.",
+            "query": "Cenote Angelita",
+            "label": "Cenote Angelita",
+            "other": "underwater river",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How can an actual river, complete with muddy banks, fallen trees, and drifting white mist,",
+            "query": "underwater cloud",
+            "other": "halocline",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "flow deep beneath the surface of the water?",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "say": "You are hovering inside Cenote Angelita,",
+            "shot": "globe",
+            "lat": 20.138,
+            "lon": -87.579,
+            "label": "Cenote Angelita"
+          },
+          {
+            "type": "footage",
+            "say": "a flooded limestone pit hidden deep within Mexico's Yucatan jungle.",
+            "query": "Yucatan cenote",
+            "other": "sinkhole jungle",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Above your head, the water stays sweet, cold,",
+            "query": "clear cave water",
+            "other": "crystal water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and as clear as a glass filled straight from your kitchen tap.",
+            "query": "freshwater spring",
+            "other": "tap water glass",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Beneath your chest, the scenery shifts into an eerie underwater graveyard.",
+            "query": "underwater cavern",
+            "other": "limestone cave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "A dense blanket of milky gray fog stretches across the thirty-meter pit like a frozen lake.",
+            "query": "underwater halocline",
+            "other": "sulfur layer",
+            "value": "30 m",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Dead, leafless branches poke up through this smoky floor,",
+            "query": "submerged dead trees",
+            "other": "sunken tree",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "looking like a forest drowned after an ancient flood.",
+            "query": "sunken forest",
+            "other": "drowned forest",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you glide downward and plunge your hands through that misty layer,",
+            "query": "diver descending",
+            "other": "cave diver",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "the transparent world vanishes in a heartbeat.",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "footage",
+            "say": "Your dive light bounces straight back into your eyes,",
+            "query": "underwater flashlight",
+            "other": "dive torch",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "blinded by a choking chemical soup that smells faintly of rotten eggs.",
+            "query": "murky cave water",
+            "other": "sulfur water",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "For decades, explorers wondered if deep volcanic vents were pumping toxic fumes up from the mantle.",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "say": "Scientific water samples finally exposed a far stranger balance of physics and biology.",
+            "query": "water testing",
+            "other": "water sample",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Over hundreds of years, tons of decaying leaves dropped from the rainforest ceiling",
+            "query": "jungle canopy",
+            "other": "rainforest trees",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and drifted straight down into the stillness.",
+            "query": "falling autumn leaves",
+            "other": "leaves in water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Microscopic bacteria devour this sunken jungle matter without using any oxygen.",
+            "query": "anaerobic bacteria",
+            "other": "bacteria microscope",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "In the process, those microbes produce massive clouds of dense, dissolved hydrogen sulfide.",
+            "query": "sulfur gas bubbles",
+            "other": "yellow sulfur",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Meanwhile, dense ocean saltwater pushes inland through underground porous stone,",
+            "query": "underground sea cave",
+            "other": "ocean cave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "creeping underneath the freshwater pool.",
+            "query": "flooded cave passage",
+            "other": "cave tunnel",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Because salty seawater is significantly heavier than rain,",
+            "query": "ocean waves crashing",
+            "other": "stormy sea",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "the two layers refuse to mix.",
+            "query": "halocline layer",
+            "other": "freshwater saltwater",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The sulfur layer becomes trapped directly in the razor-thin junction between them,",
+            "query": "liquid fog cave",
+            "other": "cenote mist",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "creating a false floor of liquid fog.",
+            "query": "milky underwater river",
+            "other": "underwater smoke",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Dropping completely beneath this layer plunges you into total darkness,",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "where no daylight ever reaches.",
+            "query": "dark underwater cave",
+            "other": "deep sea cave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The water down here turns pitch-black and salty,",
+            "query": "pitch black diving",
+            "other": "night diving",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "preserving wooden branches for centuries without rot.",
+            "query": "ancient submerged wood",
+            "other": "underwater logs",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "A single gulp of that sulfur layer outside your regulator would poison you within seconds,",
+            "query": "scuba regulator",
+            "other": "scuba diving mouth",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "yet swimming three feet higher puts you back in water pure enough to drink.",
+            "query": "diver swimming up",
+            "other": "diver ascending",
+            "value": "3 feet",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "When you gently kick your fins against this ghostly stream,",
+            "query": "scuba fins swimming",
+            "other": "diver kicking",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ripples roll across the gray surface like waves on a pond.",
+            "query": "halocline disturbance",
+            "other": "underwater wave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The entire underwater river is pure illusion,",
+            "query": "ghostly underwater river",
+            "other": "cenote smoke",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "born from two clashing waters that cannot touch.",
+            "query": "water boundary line",
+            "other": "density fluid",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Passing through it takes you from sparkling jungle rainwater into pitch-black brine,",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "footage",
+            "say": "all within the span of a single arm stroke.",
+            "query": "swimming cave diver",
+            "other": "diver in cave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to switch off your dive flashlight inside that sulfur cloud?",
+            "query": "diver turning light",
+            "other": "dark cave diving",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The River Underwater",
+          "badge": "30m Under",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Willow and the Light",
+        "credits": [
+          "dronepicr (CC BY 2.0), Diving the Cenotes in Yucatan, Mexico (417918",
+          "Michaela Yos Niki Loxa (CC BY 4.0), Mexico cenotes Angelita Tom Sladek",
+          "H2OWE (CC BY 3.0), Submerged caves of Yucatan.webm",
+          "Sillerkiil (CC BY-SA 4.0), Drone video of Saula sacrificial spring in Estonia (January 2022).webm",
+          "Maximovich Nikolay (CC BY 3.0), In Ordinskaya cave",
+          "Totty Miyakojima (CC BY 4.0), Devils Palace Maou no Kyuden dive site Shimoj",
+          "Luna929e9 (CC BY 4.0), Bosque Sumergido, Villa Traful, Patagonia Arg",
+          "Hi-Res Images of   Chemical Elements (CC BY 3.0), Sulfur (16 S)",
+          "Rennett Stowe  from USA (CC BY 2.0), Jungle Canopy (3384934701)",
+          "Serge Melki  from Indianapolis, USA (CC BY 2.0), Angelita Cenote - Tulum (5496252624)",
+          "Vyacheslav Argenberg (CC BY 4.0), Coastal karst cave, Bacuit Bay, Palawan, Phil",
+          "James St. John (CC BY 2.0), Solution pockets (Gothic Avenue, Mammoth Cave",
+          "FrankBanalis (CC BY 4.0), Atlantic ocean waves and wind patterns",
+          "Sharon Hahn Darlin (CC BY 2.0), Cenote Zaci, Valladolid, Yucatan, Mexico 30 M",
+          "null (CC BY 4.0), Fumeur (Ifremer 00548-66006)",
+          "edenpictures (CC BY 2.0), Mouth of the Cenote",
+          "eileenmak (CC BY 4.0), Cenote walls - detail - Yaal Utzil, Yucatán M",
+          "Dennis Sylvester Hurd (CC BY 2.0), Cenote Samula, Yucatan 27 enero 2021 01",
+          "Sharon Hahn Darlin (CC BY 2.0), Cenote Santa Barbara, Homun, Yucatan, Mexico ",
+          "edenpictures (CC BY 2.0), Cenote Entrance",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 158,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 162,
+      "video_file_id": "BAACAgUAAxkDAAOiaydIrUORuBvYYcIQX0oPJwUl6gEAAl4iAAL-WzlVtcmPsk9RTYs9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T00:24:19+00:00"
-      }
+        "requested": "2026-12-20T00:24:19+00:00",
+        "file_id": "CQACAgUAAxkDAAOgayc8DYfJ8JiNLxZX4Gi0_MzrKmcAAkkiAAL-WzlVr1VFjo8pm049BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOgayc8DYfJ8JiNLxZX4Gi0_MzrKmcAAkkiAAL-WzlVr1VFjo8pm049BA",
+      "video_run": "50570122100",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOjaydIrombPNrwmOLdsMu8yAKXTLYAAl8iAAL-WzlVMATdz3VoN349BA"
     }
   }
 }
