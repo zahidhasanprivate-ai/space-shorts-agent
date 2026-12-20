@@ -7275,7 +7275,7 @@
     },
     "33": {
       "id": "33",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T05:19:43+00:00",
       "script": {
         "topic": "Theia Giant Impact Hypothesis and Formation of the Moon",
@@ -7301,18 +7301,216 @@
           "molten lava",
           "Apollo moon rock",
           "planet Earth"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "ধরুন, আপনি এমন এক অদ্ভুত পৃথিবীর মাটিতে দাঁড়িয়ে আছেন, যেখানে আকাশে কোনো চাঁদ নেই",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "এবং একটি পুরো দিন শেষ হতে সময় লাগে মাত্র ছয় ঘণ্টা।",
+            "value": "৬ ঘণ্টা"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "আমাদের আজকের এই শান্ত, সুন্দর পৃথিবী আর রাতের আকাশে হাসিমুখের চাঁদের জন্ম কীভাবে হয়েছিল?"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "এই প্রশ্নের উত্তর লুকিয়ে আছে মহাজাগতিক ইতিহাসের সবচেয়ে হিংস্র এক দুর্ঘটনার মাঝে।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "আজ থেকে প্রায় সাড়ে চারশ কোটি বছর আগে আমাদের সৌরজগৎ ছিল এক ফুটন্ত যুদ্ধক্ষেত্র।",
+            "value": "৪৫০ কোটি বছর"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "mars",
+            "say": "সদ্য জন্ম নেওয়া তরুণ পৃথিবীর খুব কাছেই সূর্যের চারদিকে ঘুরছিল আরেকটি পথহারা আদিম গ্রহ,"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "mars",
+            "big": "earth",
+            "ratio": 1.88,
+            "small_label": "থিয়া",
+            "big_label": "পৃথিবী",
+            "say": "যার আকার ছিল প্রায় মঙ্গল গ্রহের সমান।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "mars",
+            "say": "বিজ্ঞানীরা এই হারিয়ে যাওয়া রহস্যময় গ্রহটির নাম দিয়েছেন ‘থিয়া’।",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "say": "একদিন হঠাৎ কক্ষপথ বদলে গিয়ে ঘণ্টায় প্রায় চল্লিশ হাজার কিলোমিটার অবিশ্বাস্য গতিতে থিয়া সরাসরি আছড়ে পড়ে পৃথিবীর বুকে।"
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "একটি দ্রুতগতির ট্রেনের সাথে অন্য ট্রেনের মুখোমুখি প্রচণ্ড ধাক্কা লাগলে যা ঘটে, ঠিক তেমনই চূর্ণবিচূর্ণ হয়ে যায় দুটি গ্রহেরই দেহ।"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "earth",
+            "say": "সেই ভয়ংকর বিস্ফোরণে ছিটকে ওঠা উত্তাপে পৃথিবীর সব পাথর গলে লাল টগবগে লাভায় পরিণত হয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "চারপাশের তাপমাত্রা মুহূর্তে কয়েক হাজার ডিগ্রি সেলসিয়াসে উঠে যায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "ফুটন্ত লাভার বিশাল মহাসাগর যেন মহাকাশের শূন্যতায় বাষ্প হয়ে ছড়িয়ে পড়ে।"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "earth",
+            "labels": [
+              "ভূত্বক",
+              "ম্যান্টল",
+              "কেন্দ্র"
+            ],
+            "say": "থিয়ার লোহার ভারী কেন্দ্রটি পৃথিবীর গর্ভে চিরতরে তলিয়ে যায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "earth",
+            "say": "তবে মহাকাশে ছড়িয়ে পড়া কোটি কোটি টন জ্বলন্ত পাথরের টুকরো হারিয়ে যায়নি।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "asteroid",
+            "say": "এগুলো পৃথিবীর চারপাশে শনি গ্রহের মতো একটি উজ্জ্বল বলয় তৈরি করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "মহাকর্ষ বলের টানে সেই ভাঙা টুকরোগুলো খুব দ্রুত একে অপরের সাথে জোড়া লাগতে শুরু করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "অবিশ্বাস্য হলেও সত্যি, মাত্র কয়েক বছরের মধ্যে সেই জ্বলন্ত ধ্বংসাবশেষ জমাট বেঁধে তৈরি করে আমাদের চাঁদ।"
+          },
+          {
+            "type": "footage",
+            "query": "Moon rocks Apollo",
+            "other": "telescope",
+            "label": "অ্যাপোলোর পাথর",
+            "say": "মানুষ এই অবিশ্বাস্য রহস্যের খোঁজ পেল কীভাবে? অ্যাপোলো অভিযানের নভোচারীরা চাঁদের বুক থেকে যে পাথর এনেছিলেন,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "moon",
+            "big": "earth",
+            "ratio": 3.67,
+            "small_label": "চাঁদ",
+            "big_label": "পৃথিবী",
+            "say": "বিজ্ঞানীরা পরীক্ষা করে দেখেন সেগুলোর গঠন পৃথিবীর মাটির উপাদানের সাথে হুবহু মিলে যায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "এমনকি বিজ্ঞানীদের ধারণা, পৃথিবীর গভীর ভূগর্ভে আফ্রিকা ও প্রশান্ত মহাসাগরের নিচে থাকা দুটি মহাদেশের সমান স্তর সম্ভবত থিয়া গ্রহেরই সমাধি।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "সেই প্রাচীন সংঘর্ষ না ঘটলে পৃথিবী নিজের অক্ষে লাটিমের মতো উন্মাদের মতো ঘুরত।"
+          },
+          {
+            "type": "footage",
+            "query": "violent storm Earth",
+            "other": "wind",
+            "label": "বিধ্বংসী ঝড়",
+            "say": "বাতাসে বয়ে যেত ঘণ্টায় কয়েকশ কিলোমিটার বেগে বিধ্বংসী ঝড়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "চাঁদের মহাকর্ষই লাগাম টেনে ধরে আমাদের দিনকে করেছে চব্বিশ ঘণ্টার এবং এনেছে শান্ত চার ঋতু।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "একটি আস্ত গ্রহের আত্মাহুতিই শেষ পর্যন্ত এই নীল গ্রহে আপনার আমার বেঁচে থাকার পথ তৈরি করেছিল।",
+            "mark": "check"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "মহাজাগতিক এই হিংস্র ধ্বংসযজ্ঞ না ঘটলে কি সুন্দর পৃথিবী সৃষ্টি হতে পারত?"
+          }
+        ],
+        "thumbnail": {
+          "text": "আমাদের চাঁদের জন্ম",
+          "badge": "৪৫০ কোটি বছর",
+          "body": "earth"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 673,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 679,
+      "video_file_id": "BAACAgUAAxkDAAICp2sngmAoRHBhvOvqWhVumcCnLjq1AAJPJgACp4g5VXoSa6lxelC1PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-20T05:19:46+00:00"
-      }
+        "requested": "2026-12-20T05:19:46+00:00",
+        "file_id": "CQACAgUAAxkDAAICpWsneFUywyo9BJzxsQP-G9JVOu0KAAIyJgACp4g5VfrBW8CMLwTPPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICpWsneFUywyo9BJzxsQP-G9JVOu0KAAIyJgACp4g5VfrBW8CMLwTPPQQ",
+      "video_run": "50592493815",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICqGsngmEz-YITVZYKOX86OkukYZY8AAJQJgACp4g5VYldOET3rUsmPQQ"
     }
   }
 }
