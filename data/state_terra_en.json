@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235189,
-  "next_job_id": 15,
+  "next_job_id": 16,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -15,7 +15,8 @@
     "The Singing Ice of Lake Baikal",
     "Deep-Sea Brine Pools",
     "The Underwater River of Cenote Angelita",
-    "The Catatumbo Lightning Storm"
+    "The Catatumbo Lightning Storm",
+    "The Underwater Waterfall of Mauritius"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -41,7 +42,8 @@
     ],
     "2026-12-20": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -3951,6 +3953,45 @@
       "video_run": "50591748088",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOsayd9j9gyAWP2tCIHVB0FGvmuCoEAAtkiAAL-WzlVQPyWZIX2E9g9BA"
+    },
+    "15": {
+      "id": "15",
+      "status": "cloning",
+      "created": "2026-12-20T10:27:58+00:00",
+      "script": {
+        "topic": "The Underwater Waterfall of Mauritius",
+        "title": "Why the Ocean Has an Underwater Waterfall",
+        "script": "Off the southwest tip of Mauritius, you look out a helicopter window and see the ocean floor split open into a bottomless drop. Massive torrents of turquoise water seem to plunge straight down into an endless black void, as if someone pulled a colossal drain plug in the seabed. How can an ocean fall into itself without ever emptying? From above, this underwater waterfall looks larger than seventy Niagara Falls stacked on top of each other. You watch pale ribbons of water race over a sudden precipice into an abyss four thousand meters deep. That sheer drop is taller than nine Empire State Buildings stacked end to end, plunging into shadows where sunlight cannot reach. If you jumped from a boat and paddled out directly over that terrifying ledge, your heart would hammer against your ribs. You would expect a violent whirlpool to suck you downward into the dark unknown. Instead, your body simply floats in calm, sunlit water as gentle waves drift past. The roaring cataract beneath your kicking feet is a magnificent geological trick. Millions of years ago, an undersea volcanic hotspot punched through Earth’s crust, lifting a massive formation known as the Mascarene Plateau above the waves. Mauritius sits perched on the absolute edge of this shallow shelf, like a glass pushed to the very corner of a dinner table. Relentless coastal waves constantly grind the island’s coral reefs into fine, pale sediment. Strong ocean currents then push this slurry across the shallow reef flat toward the shelf’s sharp rim. When the heavy sediment hits the edge, gravity seizes it. Dense grains of sand and crushed coral tumble down steep submarine canyons into the icy black depths below. Sunlight striking this tumbling avalanche reflects brightly back through the crystal-clear sea. Your eyes confuse the moving white sediment and changing shades of blue with a roaring, falling river of water. But this breathtaking illusion hides a quiet, unstoppable destruction. The fake waterfall acts as a giant conveyor belt, steadily stripping away the island’s sandy pedestal. Every single day, thousands of tons of coastline slide down these underwater ravines into an oceanic grave. Over millions of years, this steady leakage will swallow the plateau entirely, pulling Mauritius beneath the surface of the sea forever. The planet is literally eroding its own island from below, disguised as a spectacular optical wonder. Would you dare swim right across the edge of that drop?",
+        "description": "Off the coast of Mauritius lies what looks like a terrifying underwater waterfall plunging into a bottomless abyss. Discover the strange geological mechanism creating this massive optical illusion and how it is slowly consuming the island.",
+        "tags": [
+          "underwater waterfall",
+          "mauritius",
+          "ocean mysteries",
+          "earth science",
+          "geology",
+          "optical illusion",
+          "marine geology",
+          "deep ocean"
+        ],
+        "image_queries": [
+          "Mauritius aerial",
+          "underwater waterfall Mauritius",
+          "swimmer coral reef",
+          "underwater sand canyon",
+          "ocean sediment plume",
+          "Le Morne Brabant"
+        ]
+      },
+      "script_msg_id": 176,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T10:27:59+00:00"
+      }
     }
   }
 }
