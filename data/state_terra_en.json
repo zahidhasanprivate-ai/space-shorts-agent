@@ -3956,7 +3956,7 @@
     },
     "15": {
       "id": "15",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T10:27:58+00:00",
       "script": {
         "topic": "The Underwater Waterfall of Mauritius",
@@ -3980,18 +3980,341 @@
           "underwater sand canyon",
           "ocean sediment plume",
           "Le Morne Brabant"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -20.4,
+            "lon": 57.3,
+            "label": "Mauritius",
+            "say": "Off the southwest tip of Mauritius, you look out a helicopter window"
+          },
+          {
+            "type": "footage",
+            "query": "underwater waterfall Mauritius",
+            "label": "Mauritius",
+            "other": "Mauritius aerial",
+            "say": "and see the ocean floor split open into a bottomless drop.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater canyon aerial",
+            "label": "Underwater Waterfall",
+            "other": "Mauritius lagoon aerial",
+            "mark": "down",
+            "say": "Massive torrents of turquoise water seem to plunge straight down into an endless black void,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "whirlpool ocean",
+            "other": "water drain vortex",
+            "say": "as if someone pulled a colossal drain plug in the seabed.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ocean turquoise water",
+            "other": "tropical lagoon aerial",
+            "mark": "question",
+            "say": "How can an ocean fall into itself without ever emptying?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Niagara Falls aerial",
+            "other": "Niagara Falls",
+            "value": "70x Niagara",
+            "say": "From above, this underwater waterfall looks larger than seventy Niagara Falls stacked on top of each other.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Mauritius reef edge",
+            "other": "coral reef dropoff",
+            "say": "You watch pale ribbons of water race over a sudden precipice",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "value": "4,000 m",
+            "say": "into an abyss four thousand meters deep."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Empire State",
+                "value": 443.0,
+                "display": "443 m"
+              },
+              {
+                "label": "9 Buildings",
+                "value": 3987.0,
+                "display": "3,987 m"
+              },
+              {
+                "label": "Drop",
+                "value": 4000.0,
+                "display": "4,000 m"
+              }
+            ],
+            "say": "That sheer drop is taller than nine Empire State Buildings stacked end to end,"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "plunging into shadows where sunlight cannot reach."
+          },
+          {
+            "type": "footage",
+            "query": "swimmer over reef",
+            "other": "paddleboard clear water",
+            "say": "If you jumped from a boat and paddled out directly over that terrifying ledge,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep dropoff ocean",
+            "other": "blue hole diver",
+            "mark": "warning",
+            "say": "your heart would hammer against your ribs.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater vortex",
+            "other": "whirlpool sea",
+            "say": "You would expect a violent whirlpool to suck you downward into the dark unknown.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "swimmer floating ocean",
+            "other": "calm tropical sea",
+            "mark": "check",
+            "say": "Instead, your body simply floats in calm, sunlit water",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "as gentle waves drift past."
+          },
+          {
+            "type": "footage",
+            "query": "Mauritius aerial reef",
+            "other": "underwater waterfall",
+            "say": "The roaring cataract beneath your kicking feet is a magnificent geological trick.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "say": "Millions of years ago, an undersea volcanic hotspot punched through Earth’s crust,",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "lifting a massive formation known as the Mascarene Plateau above the waves."
+          },
+          {
+            "type": "footage",
+            "query": "Mauritius island coast",
+            "label": "Le Morne Brabant",
+            "other": "Mauritius coast aerial",
+            "mark": "target",
+            "say": "Mauritius sits perched on the absolute edge of this shallow shelf,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "continental shelf edge",
+            "other": "ocean shelf dropoff",
+            "say": "like a glass pushed to the very corner of a dinner table.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "waves breaking reef",
+            "other": "coral reef waves",
+            "say": "Relentless coastal waves constantly grind the island’s coral reefs into fine, pale sediment.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater sand current",
+            "other": "sand drifting underwater",
+            "mark": "arrow",
+            "say": "Strong ocean currents then push this slurry across the shallow reef flat toward the shelf’s sharp rim.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "down",
+            "say": "When the heavy sediment hits the edge, gravity seizes it."
+          },
+          {
+            "type": "footage",
+            "query": "underwater sandfall",
+            "other": "sand cascade underwater",
+            "say": "Dense grains of sand and crushed coral tumble down steep submarine canyons",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "into the icy black depths below."
+          },
+          {
+            "type": "footage",
+            "query": "sunbeams underwater",
+            "other": "sunlight shallow ocean",
+            "say": "Sunlight striking this tumbling avalanche reflects brightly back through the crystal-clear sea.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater waterfall lagoon",
+            "other": "Mauritius sandfall aerial",
+            "say": "Your eyes confuse the moving white sediment and changing shades of blue",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "waterfall roaring",
+            "other": "rushing river cascade",
+            "say": "with a roaring, falling river of water.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater reef dropoff",
+            "other": "ocean abyss aerial",
+            "mark": "warning",
+            "say": "But this breathtaking illusion hides a quiet, unstoppable destruction.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater sand drift",
+            "other": "sandfall ocean",
+            "say": "The fake waterfall acts as a giant conveyor belt,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "eroding coral reef",
+            "other": "underwater sand movement",
+            "say": "steadily stripping away the island’s sandy pedestal.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "submarine canyon",
+            "other": "underwater slope",
+            "say": "Every single day, thousands of tons of coastline slide down these underwater ravines",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "into an oceanic grave."
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "Over millions of years, this steady leakage will swallow the plateau entirely,"
+          },
+          {
+            "type": "footage",
+            "query": "submerged reef aerial",
+            "other": "atoll aerial ocean",
+            "say": "pulling Mauritius beneath the surface of the sea forever.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "coastal erosion waves",
+            "other": "waves hitting cliffs",
+            "say": "The planet is literally eroding its own island from below,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Mauritius underwater waterfall aerial",
+            "label": "Mauritius",
+            "other": "Mauritius lagoon",
+            "say": "disguised as a spectacular optical wonder.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "swimmer over ocean dropoff",
+            "other": "diver ocean abyss",
+            "mark": "question",
+            "say": "Would you dare swim right across the edge of that drop?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Ocean Falls Inward",
+          "badge": "4,000 m deep!",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "credits": [
+          "\"dronepicr\" (CC BY 2.0), Underwater waterfall in Mauritius (5369778625",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest coastline of Mau",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Niagara Falls- another aerial view (276178148",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the Indian Ocean of Mauritius ",
+          "Dmitry Domrin (CC BY 4.0), Four butterfly fish swim over a coral reef. V",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the west coastline of Mauritiu",
+          "otterboris (CC BY 3.0), MAURITIUS ISLAND, LE MORNE MOUTAIN, OCTOBER 2",
+          "Vyacheslav Argenberg (CC BY 4.0), Marabut, Philippines, Tropical sky in Pacific",
+          "\"dronepicr\" (CC BY 2.0), Le Morne Beach with Le Morne Brabant Mountain",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest coast of Mauriti",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the west coast of Mauritius (5",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest of Mauritius (53",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the landscape of Mauritius (53",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of Wolmar Beach on the west coast",
+          "otterboris (CC BY 3.0), MAURITIUS LAGOON NEXT TO LE MORNE 3 - panoram",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the southwest tip of Mauritius",
+          "\"dronepicr\" (CC BY 2.0), Le Morne Beach in Mauritius (53698123559)",
+          "\"dronepicr\" (CC BY 2.0), Aerial view of the underwater waterfall in Ma",
+          "otterboris (CC BY 3.0), VIEW ON LE MORNE OF MAURITIUS ISLAND 9 - pano",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 176,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 180,
+      "video_file_id": "BAACAgUAAxkDAAO0ayfYCbnncIX4hnbU-15X0rcwmlYAAiIjAAL-W0FVYhv_CLx_qUY9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T10:27:59+00:00"
-      }
+        "requested": "2026-12-20T10:27:59+00:00",
+        "file_id": "CQACAgUAAxkDAAOyayfLJrjebPwQ1czKBTGM717s554AAhgjAAL-W0FVVo4hf5PVHm09BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOyayfLJrjebPwQ1czKBTGM717s554AAhgjAAL-W0FVVo4hf5PVHm09BA",
+      "video_run": "50625806352",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAO1ayfYChItN8KMw59NfFAwK3v07yYAAiMjAAL-W0FVp-KkB155_sM9BA"
     }
   }
 }
