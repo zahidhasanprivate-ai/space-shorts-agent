@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383623,
+  "telegram_offset": 824383624,
   "next_job_id": 16,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -3836,7 +3836,7 @@
     },
     "15": {
       "id": "15",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T10:27:48+00:00",
       "script": {
         "topic": "Underwater River of Cenote Angelita",
@@ -4184,7 +4184,7 @@
       "script_msg_id": 162,
       "video_msg_id": 166,
       "video_file_id": "BAACAgUAAxkDAAOmayfPhZjG6Kk15cgaLqhbBv8gqOAAArojAAL4cjlVLF6IHQKIkjI9BA",
-      "youtube_id": null,
+      "youtube_id": "86uzkoywRtU",
       "parts": [],
       "part_voices": {},
       "clone": {
