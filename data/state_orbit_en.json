@@ -3833,7 +3833,7 @@
     },
     "15": {
       "id": "15",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T10:20:41+00:00",
       "script": {
         "topic": "How Sunlight Escapes the Sun",
@@ -3859,18 +3859,342 @@
           "solar granules",
           "solar eclipse",
           "Earth atmosphere"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "The morning light warming your skin right now was not born eight minutes ago.",
+            "query": "sunrise over Earth",
+            "other": "morning sunrise",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "Sun",
+            "to_label": "Earth",
+            "say": "It was born over one hundred thousand years ago, before modern humans ever built a single hut.",
+            "value": "100,000 years"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "If light travels at three hundred thousand kilometers every single second,",
+            "value": "300,000 km/s"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "why did this photon take longer to escape our own star than the entire rise of human civilization?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "To see the answer, dive straight into the raging furnace of the Sun.",
+            "query": "solar flare",
+            "other": "sun surface close",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "Corona",
+              "Radiative zone",
+              "Core"
+            ],
+            "say": "Deep at the center, fifteen million degrees of heat",
+            "value": "15,000,000 °C"
+          },
+          {
+            "type": "footage",
+            "say": "crush hydrogen atoms together until they fuse into helium.",
+            "query": "tokamak plasma",
+            "other": "nuclear fusion plasma",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "Every single squeeze releases a burst of pure energy,",
+            "mark": "up"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "a newborn particle of light called a photon."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "mercury",
+            "from_label": "Core",
+            "to_label": "Surface",
+            "say": "At full speed, this photon should shoot out into open space in just over two seconds,",
+            "value": "2.3 s"
+          },
+          {
+            "type": "footage",
+            "say": "faster than you can tie your shoe.",
+            "query": "solar prominence",
+            "other": "sun corona",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "Yet it immediately slams into an impossible wall.",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "Photosphere",
+              "Convection zone",
+              "Core"
+            ],
+            "say": "The solar core packs matter thirteen times denser than solid lead,",
+            "value": "13x lead"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "mercury",
+            "say": "trapping the newborn light in a relentless labyrinth.",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "In that thick soup of crushed atoms, your photon cannot travel in a straight line.",
+            "query": "sunspot magnetic field",
+            "other": "solar surface granules",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "It flies less than a millimeter before it smacks head-on into a free electron",
+            "value": "< 1 mm"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "and ricochets away in a completely random direction."
+          },
+          {
+            "type": "footage",
+            "say": "Imagine trying to sprint across a football stadium packed with millions of shoulder-to-shoulder fans,",
+            "query": "packed stadium crowd",
+            "other": "crowd from above",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "bouncing backward with every step."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "You push forward with all your strength,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "but you zig, zag, rebound, and barely gain a single inch of ground.",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "Inside the Sun, this frantic pinball game happens trillions of times every second.",
+            "query": "solar dynamics observatory",
+            "other": "sun timelapse NASA",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "Surface",
+              "Radiative zone",
+              "Core"
+            ],
+            "say": "For tens of thousands of years, the trapped particle drifts blindly upward,",
+            "value": "100,000 years"
+          },
+          {
+            "type": "footage",
+            "say": "like a drop of ink creeping through cold honey.",
+            "query": "ink in water macro",
+            "other": "fluid dynamics colorful",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "Here is the twist that keeps you alive.",
+            "mark": "check"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Every violent collision robs the photon of its lethal power.",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "When it first ignited, it was a terrifying gamma ray",
+            "query": "gamma ray burst",
+            "other": "supernova remnant",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "capable of shredding human DNA in a fraction of a heartbeat.",
+            "query": "aurora borealis space",
+            "other": "radiation belt earth",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "All those countless crashes slowly cooled it down,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "Gamma",
+            "to_label": "Light",
+            "say": "stretching its wavelength until it became harmless visible light."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "Without this ancient obstacle course,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "the Sun would blast Earth with deadly radiation",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "and boil our entire world away in an afternoon."
+          },
+          {
+            "type": "footage",
+            "say": "Instead, the exhausted particle finally bursts through the surface,",
+            "query": "solar flare eruption",
+            "other": "sun surface eruption",
+            "mark": "up",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "enters empty space,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "Sun",
+            "to_label": "Earth",
+            "say": "and races across the darkness to brush your cheek in just eight minutes.",
+            "value": "8 minutes"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "Which thought amazes you more:",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "Photosphere",
+              "Interior",
+              "Core"
+            ],
+            "say": "the hundred-thousand-year struggle inside the star,",
+            "value": "100,000 yr core"
+          },
+          {
+            "type": "footage",
+            "say": "or the gentle sunlight touching your face?",
+            "query": "sunlight through trees",
+            "other": "golden hour sun",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Sunlight Is Ancient",
+          "badge": "100,000 years!",
+          "body": "sun"
+        },
+        "mood": "wonder",
+        "setting": "fire",
+        "music": "Infinite Perspective",
+        "credits": [
+          "Trougnouf (Benoit Brummer) (CC BY 4.0), Sunrise over a valley in Capileira, Sierra Ne",
+          "SimonWaldherr (CC BY 4.0), Wendelstein 7-X",
+          "Vikramdeep Sidhu  from Jhajjar, India (CC BY 2.0), Sunlight coming through trees (8243675337)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 212,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 216,
+      "video_file_id": "BAACAgUAAxkDAAPYayfXOcd9BCpdzCXiyoIUwkbzZdkAAkgpAALJAAFAVf4_rofam6JwPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T10:20:42+00:00"
-      }
+        "requested": "2026-12-20T10:20:42+00:00",
+        "file_id": "CQACAgUAAxkDAAPWayfKOHA6NoB2rv2YKHopMD2eacYAAgYpAALJAAFAVVbnl5fBQQIpPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPWayfKOHA6NoB2rv2YKHopMD2eacYAAgYpAALJAAFAVVbnl5fBQQIpPQQ",
+      "video_run": "50625302037",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPZayfXOjjR7voDaycjsyRejwosyqkAAkkpAALJAAFAVZP75b2lbRYMPQQ"
     }
   },
   "reading": {
