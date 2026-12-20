@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235187,
-  "next_job_id": 14,
+  "next_job_id": 15,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -14,7 +14,8 @@
     "The Sailing Stones of Death Valley",
     "The Singing Ice of Lake Baikal",
     "Deep-Sea Brine Pools",
-    "The Underwater River of Cenote Angelita"
+    "The Underwater River of Cenote Angelita",
+    "The Catatumbo Lightning Storm"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -39,7 +40,8 @@
       "16:20"
     ],
     "2026-12-20": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -3689,6 +3691,47 @@
       "video_run": "50570122100",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOjaydIrombPNrwmOLdsMu8yAKXTLYAAl8iAAL-WzlVMATdz3VoN349BA"
+    },
+    "14": {
+      "id": "14",
+      "status": "cloning",
+      "created": "2026-12-20T05:25:21+00:00",
+      "script": {
+        "topic": "The Catatumbo Lightning Storm",
+        "title": "The Venezuelan Storm That Never Dies",
+        "script": "Lightning illuminates your window twenty-eight times every single minute for ten hours straight. You are standing on the dark swamp shores of Lake Maracaibo in Venezuela. Night after night, a violent firestorm lights up the clouds as heavy sheets of rain soak through your skin. For centuries, passing sailors used this ghostly beacon to cross the Caribbean Sea in total darkness. Storm clouds tower fifteen kilometers high into the night sky like glowing mountains of ice. Warm Caribbean winds crash straight into the freezing wall of the Andes mountains overhead. This violent collision traps moist air inside a giant atmospheric blender. Billions of ice crystals collide inside the churning clouds to build up massive electrical charges. Methane gas bubbling up from rotting marsh plants below was once wrongly blamed for the sparks. Rivers of purple fire split the sky in half every two seconds. You would hear a relentless, deafening rumble that sounds like a freight train passing through your living room. Scientists spent decades blaming uranium rocks and oil fields for the endless flash. Data from high-flying satellites finally proved that geography alone builds this eternal engine. One single bolt striking the lake surface releases more energy than your phone flashlight uses in centuries. This storm generates enough electricity every single night to light up every house in the country. You look up and realize the earth beneath your feet is plugging itself into the stars. What natural wonder in your country lights up the night sky?",
+        "description": "Discover the science behind Venezuela's Catatumbo lightning, an endless storm that lights up Lake Maracaibo every night.",
+        "tags": [
+          "Catatumbo lightning",
+          "Lake Maracaibo",
+          "natural wonders",
+          "extreme weather",
+          "lightning storm",
+          "earth mysteries",
+          "science shorts",
+          "geography facts",
+          "atmospheric phenomena",
+          "planet earth"
+        ],
+        "image_queries": [
+          "Lake Maracaibo",
+          "thunderstorm clouds",
+          "Andes mountains",
+          "lightning strike",
+          "marsh swamp",
+          "night sky"
+        ]
+      },
+      "script_msg_id": 165,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T05:25:23+00:00"
+      }
     }
   }
 }
