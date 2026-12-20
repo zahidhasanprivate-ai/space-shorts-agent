@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235188,
+  "telegram_offset": 749235189,
   "next_job_id": 15,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -3694,7 +3694,7 @@
     },
     "14": {
       "id": "14",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T05:25:21+00:00",
       "script": {
         "topic": "The Catatumbo Lightning Storm",
@@ -3938,7 +3938,7 @@
       "script_msg_id": 165,
       "video_msg_id": 171,
       "video_file_id": "BAACAgUAAxkDAAOrayd9jklrKdPpkdh79gkLqD1tGUAAAtgiAAL-WzlVxBtZAAFI3X1ePQQ",
-      "youtube_id": null,
+      "youtube_id": "xuWngKde-cw",
       "parts": [],
       "part_voices": {},
       "clone": {
