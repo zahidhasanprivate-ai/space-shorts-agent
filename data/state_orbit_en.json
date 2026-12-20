@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182633,
+  "telegram_offset": 265182634,
   "next_job_id": 15,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -3290,7 +3290,7 @@
     },
     "13": {
       "id": "13",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T00:19:18+00:00",
       "script": {
         "topic": "The Carrington Event and Solar Superstorms",
@@ -3496,7 +3496,7 @@
       "script_msg_id": 194,
       "video_msg_id": 198,
       "video_file_id": "BAACAgUAAxkDAAPGaydH8HS9T4_SBKrWzld5brT76FEAAl4oAALJAAE4VZO7uJH6NbJUPQQ",
-      "youtube_id": null,
+      "youtube_id": "pKxli8IMqvg",
       "parts": [],
       "part_voices": {},
       "clone": {
