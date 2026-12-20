@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235187,
-  "next_job_id": 13,
+  "next_job_id": 14,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -13,7 +13,8 @@
     "The petrifying waters of Lake Natron",
     "The Sailing Stones of Death Valley",
     "The Singing Ice of Lake Baikal",
-    "Deep-Sea Brine Pools"
+    "Deep-Sea Brine Pools",
+    "The Underwater River of Cenote Angelita"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -36,6 +37,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-20": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -3310,6 +3314,47 @@
       "video_run": "50488240676",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOaayaFFZWb2uT74vNXZqVuq8EEZBIAAuohAAL-WzFVYCAfAR-_Di89BA"
+    },
+    "13": {
+      "id": "13",
+      "status": "cloning",
+      "created": "2026-12-20T00:24:17+00:00",
+      "script": {
+        "topic": "The Underwater River of Cenote Angelita",
+        "title": "The Ghostly River Flowing Underwater",
+        "script": "Imagine diving thirty meters down into a crystal-clear jungle sinkhole, only to watch a thick flowing river appear right beneath your swimming fins. How can an actual river, complete with muddy banks, fallen trees, and drifting white mist, flow deep beneath the surface of the water? You are hovering inside Cenote Angelita, a flooded limestone pit hidden deep within Mexico's Yucatan jungle. Above your head, the water stays sweet, cold, and as clear as a glass filled straight from your kitchen tap. Beneath your chest, the scenery shifts into an eerie underwater graveyard. A dense blanket of milky gray fog stretches across the thirty-meter pit like a frozen lake. Dead, leafless branches poke up through this smoky floor, looking like a forest drowned after an ancient flood. If you glide downward and plunge your hands through that misty layer, the transparent world vanishes in a heartbeat. Your dive light bounces straight back into your eyes, blinded by a choking chemical soup that smells faintly of rotten eggs. For decades, explorers wondered if deep volcanic vents were pumping toxic fumes up from the mantle. Scientific water samples finally exposed a far stranger balance of physics and biology. Over hundreds of years, tons of decaying leaves dropped from the rainforest ceiling and drifted straight down into the stillness. Microscopic bacteria devour this sunken jungle matter without using any oxygen. In the process, those microbes produce massive clouds of dense, dissolved hydrogen sulfide. Meanwhile, dense ocean saltwater pushes inland through underground porous stone, creeping underneath the freshwater pool. Because salty seawater is significantly heavier than rain, the two layers refuse to mix. The sulfur layer becomes trapped directly in the razor-thin junction between them, creating a false floor of liquid fog. Dropping completely beneath this layer plunges you into total darkness, where no daylight ever reaches. The water down here turns pitch-black and salty, preserving wooden branches for centuries without rot. A single gulp of that sulfur layer outside your regulator would poison you within seconds, yet swimming three feet higher puts you back in water pure enough to drink. When you gently kick your fins against this ghostly stream, ripples roll across the gray surface like waves on a pond. The entire underwater river is pure illusion, born from two clashing waters that cannot touch. Passing through it takes you from sparkling jungle rainwater into pitch-black brine, all within the span of a single arm stroke. Would you dare to switch off your dive flashlight inside that sulfur cloud?",
+        "description": "Hidden beneath the jungle of Mexico lies Cenote Angelita, a natural pit where a bizarre underwater river seems to flow thirty meters below the surface. Discover how clashing bodies of fresh and salt water trap a ghostly cloud of hydrogen sulfide to create this stunning illusion.",
+        "tags": [
+          "Cenote Angelita",
+          "underwater river",
+          "scuba diving",
+          "halocline",
+          "ocean mysteries",
+          "geology wonders",
+          "sinkholes",
+          "Yucatan cenotes",
+          "earth mysteries",
+          "nature facts"
+        ],
+        "image_queries": [
+          "Cenote Angelita",
+          "cenote scuba diving",
+          "underwater tree branches",
+          "cenote halocline",
+          "hydrogen sulfide layer",
+          "cave diver flashlight"
+        ]
+      },
+      "script_msg_id": 158,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T00:24:19+00:00"
+      }
     }
   }
 }
