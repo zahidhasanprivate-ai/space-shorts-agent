@@ -3512,7 +3512,7 @@
     },
     "14": {
       "id": "14",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T05:22:52+00:00",
       "script": {
         "topic": "The Brightest Gamma-Ray Burst in History",
@@ -3538,18 +3538,296 @@
           "earth atmosphere",
           "sun surface",
           "star cluster"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "On October ninth, twenty twenty-two, a pulse of invisible energy struck your body,",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "passed through your living room, and bent Earth's upper atmosphere.",
+            "shot": "magnetic",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instruments in orbit saturated instantly,",
+            "query": "satellite orbit",
+            "other": "space telescope",
+            "mark": "lock",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "leaving scientists asking what could trigger an explosion bright enough",
+            "shot": "explosion",
+            "body": "blue_star",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "say": "to shake our entire planet from deep space.",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "The answer reveals a cosmic death ray that almost tore away our sky.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "shot",
+            "say": "Two point four billion years ago, a massive star forty times heavier than our Sun",
+            "shot": "compare",
+            "small": "sun",
+            "big": "blue_star",
+            "ratio": 40.0,
+            "small_label": "Sun",
+            "big_label": "Giant Star",
+            "value": "40x Sun"
+          },
+          {
+            "type": "shot",
+            "say": "ran out of fuel.",
+            "shot": "planet",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "Its core collapsed into a black hole in a fraction of a second.",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "black_hole",
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "say": "The falling gas blasted two narrow beams of plasma outward through space",
+            "shot": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "at ninety-nine point nine-nine percent the speed of light.",
+            "shot": "travel",
+            "vehicle": "light",
+            "value": "99.99% c"
+          },
+          {
+            "type": "shot",
+            "say": "One of those beams pointed straight toward Earth",
+            "shot": "distance",
+            "from": "black_hole",
+            "to": "earth",
+            "from_label": "GRB Source",
+            "to_label": "Earth",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "say": "like a laser pointer aimed across a dark football field.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "The beam rushed across the cosmos for billions of years",
+            "shot": "travel",
+            "vehicle": "light",
+            "value": "2.4B years"
+          },
+          {
+            "type": "footage",
+            "say": "while life on Earth evolved from single cells into you.",
+            "query": "stromatolites fossil",
+            "other": "microscopic cell division",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "When the beam arrived, it carried more energy",
+            "query": "solar flare eruption",
+            "other": "sun corona",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "than our Sun will emit in its entire ten-billion-year life.",
+            "shot": "planet",
+            "body": "sun",
+            "value": "10B years"
+          },
+          {
+            "type": "footage",
+            "say": "Satellites in Earth orbit saturated with light",
+            "query": "Fermi space telescope",
+            "other": "space telescope",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "and failed to record the peak intensity.",
+            "query": "ISS auroral light",
+            "other": "aurora from space",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "The pulse hammered our atmosphere,",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "down"
+          },
+          {
+            "type": "shot",
+            "say": "forcing electric currents to surge through the ground beneath your feet.",
+            "shot": "magnetic",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You did not feel a single thing during your morning cup of tea",
+            "query": "city morning sunrise",
+            "other": "morning mist valley",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "because the beam traveled from far across the distant cosmos.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "But if this exact burst had erupted inside our own galaxy,",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "just one thousand light-years away, the story changes completely.",
+            "shot": "distance",
+            "from": "blue_star",
+            "to": "earth",
+            "from_label": "Supernova",
+            "to_label": "Earth",
+            "value": "1000 ly"
+          },
+          {
+            "type": "shot",
+            "say": "The flash would instantly outshine the full Moon in broad daylight.",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "say": "Ultraviolet radiation would scorch the sky,",
+            "query": "extreme thunderstorm lightning",
+            "other": "storm sky",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "breaking atmospheric molecules apart within minutes.",
+            "shot": "layers",
+            "body": "earth",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Core"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The protective ozone layer would dissolve like sugar in hot water.",
+            "query": "Earth atmosphere limb",
+            "other": "stratosphere space",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "Solar radiation would then bake the surface,",
+            "query": "desert drought cracked earth",
+            "other": "desert dunes",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "killing plants and plankton before you could finish your evening sleep.",
+            "query": "bioluminescent plankton ocean",
+            "other": "ocean waves night",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "Cosmic rays would shower down, rewriting the chemical code inside every living cell.",
+            "shot": "magnetic",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Luckily, space is mostly empty, and giant stars usually aim their killer jets away from our tiny blue home.",
+            "shot": "system",
+            "body": "earth",
+            "mark": "check"
+          },
+          {
+            "type": "shot",
+            "say": "This cosmic monster was the brightest explosion recorded since human civilization began.",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "It showed us that Earth floats in a cosmic shooting gallery where target practice takes billions of years.",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "If you could watch a dying star explode from a safe distance, would you look?",
+            "shot": "nebula",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Cosmic Death Ray",
+          "badge": "2.4B Light-Years",
+          "body": "earth"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Hero Down",
+        "credits": [
+          "James St. John (jsj1771)  https://www.fl (CC BY 2.0), Stromatolite Fossils in Banded Iron Formation",
+          "Shiv's fotografia (CC BY-SA 4.0), Indian Desert Jird Life Beyond the Dunes 02.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 201,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 207,
+      "video_file_id": "BAACAgUAAxkDAAPPayeMkFBbKL0nIiwlxdpa1STflo4AAhIoAALJAAFAVbcjKEh1BT6rPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T05:22:54+00:00"
-      }
+        "requested": "2026-12-20T05:22:54+00:00",
+        "file_id": "CQACAgUAAxkDAAPNayeCP5fsYVvmRDpQp7TP9En5a8sAAgIoAALJAAFAVS1oII-xGmcqPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPNayeCP5fsYVvmRDpQp7TP9En5a8sAAgIoAALJAAFAVS1oII-xGmcqPQQ",
+      "video_run": "50596130373",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPQayeMkW_dQ4QQMLtBluFNd-io1FIAAhMoAALJAAFAVVj-pPbNZ8I_PQQ"
     }
   },
   "reading": {
