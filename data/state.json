@@ -6951,7 +6951,7 @@
     },
     "32": {
       "id": "32",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T00:14:00+00:00",
       "script": {
         "topic": "Stephenson 2-18: The Largest Star in the Universe",
@@ -6977,18 +6977,299 @@
           "Saturn",
           "red supergiant",
           "supernova remnant"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "ভাবুন, আপনি একটি সাধারণ যাত্রীবাহী জেটে চড়ে বিরতিহীনভাবে একটি তারাকে একবার প্রদক্ষিণ করতে বের হলেন—"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "asteroid",
+            "value": "১,২০০ বছর",
+            "mark": "warning",
+            "say": "এই অবিরাম উড়াল শেষ করতে আপনার সময় লাগবে পুরো এক হাজার দুই শত বছর!"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "question",
+            "say": "মহাবিশ্বের বুকে কোনো একক নক্ষত্র ঠিক কতটা দানবীয় হতে পারে?"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "say": "কেনই বা এত বিপুল আকার পাওয়ার পর তারাটি নিজের তীব্র ভরের চাপেই দুমড়েমুচড়ে ধ্বংস হয়ে যায় না?"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "আমাদের ছায়াপথের গভীর অন্ধকারে লুকিয়ে থাকা 'স্টিফেনসন ২-১৮' নামের এক লাল অতিদানব"
+          },
+          {
+            "type": "footage",
+            "query": "supercomputer simulation",
+            "other": "astronomy laboratory",
+            "mark": "cross",
+            "say": "বিজ্ঞানীদের সমস্ত পূর্ববর্তী হিসেব সম্পূর্ণ উল্টে দিয়েছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "red_star",
+            "from_label": "পৃথিবী",
+            "to_label": "স্টিফেনসন ২-১৮",
+            "value": "১৯,০০০ আলোকবর্ষ",
+            "say": "নক্ষত্রটি পৃথিবী থেকে প্রায় উনিশ হাজার আলোকবর্ষ দূরে স্কুটাম তারামণ্ডলে জ্বলছে।"
+          },
+          {
+            "type": "footage",
+            "query": "night sky stars",
+            "other": "Milky Way time-lapse",
+            "mark": "cross",
+            "say": "আপনি যদি সাধারণ চোখে রাতের আকাশে তাকান, তবে এই দানবকে দেখতেই পাবেন না,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "কারণ মহাজাগতিক ধূলির চাদর একে আড়াল করে রেখেছে।"
+          },
+          {
+            "type": "footage",
+            "query": "infrared telescope",
+            "other": "space telescope",
+            "say": "কিন্তু ইনফ্রারেড টেলিস্কোপ দিয়ে বিজ্ঞানীরা যখন প্রথম এর আকার মাপলেন,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "James Webb telescope",
+            "other": "Hubble telescope",
+            "mark": "target",
+            "say": "তাঁদের চোখ কপালে উঠল।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "value": "২,১৫০ গুণ",
+            "say": "তারাটির ব্যাস আমাদের সূর্যের চেয়ে দুই হাজার একশত পঞ্চাশ গুণ বড়!",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "other": "sun surface",
+            "say": "আমাদের সূর্যকে আমরা সুবিশাল মনে করি,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "sun",
+            "ratio": 109.0,
+            "small_label": "পৃথিবী",
+            "big_label": "সূর্য",
+            "value": "১৩,০০,০০০ পৃথিবী",
+            "mark": "up",
+            "say": "যার পেটে অনায়াসে তেরো লক্ষ পৃথিবী ঢুকে যেতে পারে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "সেই সূর্যকে যদি আপনি হাতের তালুতে রাখা একটি ছোট মার্বেল কল্পনা করেন,"
+          },
+          {
+            "type": "footage",
+            "query": "soccer stadium",
+            "other": "stadium aerial view",
+            "say": "তবে স্টিফেনসন ২-১৮ হবে একটি আস্ত ফুটবল স্টেডিয়ামের সমান!",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "value": "১০০০ কোটি সূর্য",
+            "mark": "up",
+            "say": "এর পেটের ভেতর প্রায় এক হাজার কোটি সূর্যকে পাশাপাশি গুঁজে রাখা সম্ভব।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "value": "৩,০০,০০০ কিমি/সে",
+            "say": "সেকেন্ডে তিন লক্ষ কিলোমিটার গতিতে ছুটে চলা আলোর কণার"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "mercury",
+            "value": "১৪.৫ সেকেন্ড",
+            "say": "আমাদের সূর্যকে একবার চক্কর দিতে সময় লাগে মাত্র সাড়ে চৌদ্দ সেকেন্ড।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "mercury",
+            "say": "অবিশ্বাস্য হলেও সত্য, এই দানব তারার চারপাশ ঘুরে আসতে"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "value": "৯ ঘণ্টা",
+            "mark": "warning",
+            "say": "একই আলোর সময় লাগবে প্রায় নয় ঘণ্টা—"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space night",
+            "other": "night lights Earth",
+            "say": "যা আপনার এক রাতের গভীর আরামের ঘুমের সমান!",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "red_star",
+            "say": "এই মহাজাগতিক রাক্ষসকে যদি আমাদের সৌরজগতের কেন্দ্রে সূর্যের জায়গায় বসিয়ে দেওয়া হয়,"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "mark": "warning",
+            "say": "তবে মুহূর্তে মহাপ্রলয় ঘটে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "mercury",
+            "to": "mars",
+            "from_label": "বুধ",
+            "to_label": "মঙ্গল",
+            "say": "চোখের পলকে এটি বুধ, শুক্র, পৃথিবী আর মঙ্গল গ্রহকে"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "mars",
+            "say": "আগুনে পুড়িয়ে ছাই করে গিলে ফেলবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "jupiter",
+            "say": "বৃহস্পতির বিশাল কক্ষপথ অনায়াসে পেরিয়ে"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "saturn",
+            "say": "এর উত্তাল শিখা সরাসরি গিয়ে আছড়ে পড়বে বলয়ঘেরা শনি গ্রহের সীমানায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "বাষ্পীয় মেঘ",
+              "অভ্যন্তরীণ কেন্দ্র"
+            ],
+            "say": "আসল রহস্যটি লুকিয়ে আছে এর অদ্ভুত গঠনের গভীরে।"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "বাইরে থেকে নিরেট মনে হলেও, তারাটির বাইরের অংশ আসলে ফুটন্ত ধোঁয়াটে বাষ্পের অতি পাতলা এক রক্তিম মেঘ।"
+          },
+          {
+            "type": "footage",
+            "query": "solar prominence",
+            "other": "supernova remnant",
+            "say": "নক্ষত্রের ভেতরের বিধ্বংসী তেজ নিজের ওপরের স্তরকেই মহাকাশের দিকে প্রবল শক্তিতে ছিটকে বের করে দিচ্ছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "mark": "down",
+            "say": "মহাকর্ষ বল আর এই উন্মত্ত দানবকে এক সাথে ধরে রাখতে পারছে না।"
+          },
+          {
+            "type": "footage",
+            "query": "Crab Nebula",
+            "other": "planetary nebula",
+            "say": "ফলে প্রতি মুহূর্তে কোটি কোটি টন গ্যাস ছড়িয়ে পড়ছে মহাশূন্যে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "black_hole",
+            "mark": "warning",
+            "say": "চরম সীমায় কাঁপতে থাকা এই তারাটি যেকোনো সময় মহাবিস্ফোরণে চুরমার হয়ে"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "জন্ম দেবে এক অতল অন্ধকারের।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "mark": "question",
+            "say": "মহাবিশ্বের এমন অবিশ্বাস্য আকারের সামনে দাঁড়ালে নিজেকে কি একদম ধূলিকণার মতো মনে হয় না?"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাবিশ্বের বৃহত্তম দানব!",
+          "badge": "২,১৫০ গুণ বড়!",
+          "body": "red_star"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Magistar",
+        "credits": [
+          "ESO (CC BY 4.0), ESOcast 217 Light.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 666,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 670,
+      "video_file_id": "BAACAgUAAxkDAAICnmsnQPhv0Eg5kCC5CUC7yaqppxexAAKAJQACp4g5VcCQoluqu7LdPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-20T00:14:02+00:00"
-      }
+        "requested": "2026-12-20T00:14:02+00:00",
+        "file_id": "CQACAgUAAxkDAAICnGsnMoHx8toP8tcB_UplB3rl-m5fAAJhJQACp4g5Vb59cHfscPCSPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICnGsnMoHx8toP8tcB_UplB3rl-m5fAAJhJQACp4g5Vb59cHfscPCSPQQ",
+      "video_run": "50566431285",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICn2snQPnAb-UVEm4lZaeYk7cRL1W-AAKBJQACp4g5VTdkjL9wKaUFPQQ"
     }
   }
 }
