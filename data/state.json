@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818152,
+  "telegram_offset": 284818153,
   "next_job_id": 34,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -7275,7 +7275,7 @@
     },
     "33": {
       "id": "33",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T05:19:43+00:00",
       "script": {
         "topic": "Theia Giant Impact Hypothesis and Formation of the Moon",
@@ -7498,7 +7498,7 @@
       "script_msg_id": 673,
       "video_msg_id": 679,
       "video_file_id": "BAACAgUAAxkDAAICp2sngmAoRHBhvOvqWhVumcCnLjq1AAJPJgACp4g5VXoSa6lxelC1PQQ",
-      "youtube_id": null,
+      "youtube_id": "ng_uaUbpfyk",
       "parts": [],
       "part_voices": {},
       "clone": {
