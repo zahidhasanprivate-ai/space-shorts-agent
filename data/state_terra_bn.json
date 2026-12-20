@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383621,
+  "telegram_offset": 824383622,
   "next_job_id": 15,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -3180,7 +3180,7 @@
     },
     "13": {
       "id": "13",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T00:34:48+00:00",
       "script": {
         "topic": "The Growing Stones of Romania (Trovants)",
@@ -3521,7 +3521,7 @@
       "script_msg_id": 144,
       "video_msg_id": 148,
       "video_file_id": "BAACAgUAAxkDAAOUaydEnCoJNyBY5_MAAX5lmk_OSp1SAAKSIQAC-HI5VeL37lWNuAn-PQQ",
-      "youtube_id": null,
+      "youtube_id": "lZoCCF121Rg",
       "parts": [],
       "part_voices": {},
       "clone": {
