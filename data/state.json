@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818151,
+  "telegram_offset": 284818152,
   "next_job_id": 34,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -6953,7 +6953,7 @@
     },
     "32": {
       "id": "32",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T00:14:00+00:00",
       "script": {
         "topic": "Stephenson 2-18: The Largest Star in the Universe",
@@ -7259,7 +7259,7 @@
       "script_msg_id": 666,
       "video_msg_id": 670,
       "video_file_id": "BAACAgUAAxkDAAICnmsnQPhv0Eg5kCC5CUC7yaqppxexAAKAJQACp4g5VcCQoluqu7LdPQQ",
-      "youtube_id": null,
+      "youtube_id": "KU5hh7Ivrzc",
       "parts": [],
       "part_voices": {},
       "clone": {
