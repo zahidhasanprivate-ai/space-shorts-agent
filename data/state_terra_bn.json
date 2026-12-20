@@ -3537,7 +3537,7 @@
     },
     "14": {
       "id": "14",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T05:32:15+00:00",
       "script": {
         "topic": "Movile Cave Isolated Ecosystem",
@@ -3563,19 +3563,274 @@
           "albino cave spider",
           "sulfur microbial mat",
           "Movile Cave centipede"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "dark limestone cave",
+            "say": "মাটির নিচে এমন এক গোপন জগৎ আছে,",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave stalactites darkness",
+            "say": "যা গত ৫৫ লাখ বছর ধরে বাইরের আলো কিংবা এক ফোঁটা তাজা বাতাস স্পর্শ করেনি।",
+            "value": "৫৫ লাখ বছর",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "toxic volcanic gas",
+            "say": "সেই বাতাসে নিঃশ্বাস নিলে মানুষের ফুসফুস কয়েক মিনিটের মধ্যেই বিষাক্ত গ্যাসে অকেজো হয়ে পড়বে।",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave insects crawling",
+            "say": "তাহলে এমন প্রাণঘাতী নরকে হাজার হাজার বিচিত্র জীব শতাব্দীর পর শতাব্দী ধরে টিকে রইল কীভাবে?",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 43.826,
+            "lon": 28.561,
+            "label": "মুভিলে গুহা, রোমানিয়া",
+            "say": "১৯৮৬ সালে রোমানিয়ার কৃষ্ণসাগরের কাছে শ্রমিকরা নতুন বিদ্যুৎকেন্দ্রের মাটি পরীক্ষা করতে গিয়ে হঠাৎ এক গভীর ফাটল খুঁজে পান।"
+          },
+          {
+            "type": "footage",
+            "query": "steam rising ground fissure",
+            "say": "সেখান থেকে ভকভক করে বের হয়ে আসছিল তীব্র গন্ধযুক্ত গরম বাষ্প।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "caving speleologist descending",
+            "say": "বিজ্ঞানীরা বিশেষ সুরক্ষাপোশাক ও অক্সিজেন মাস্ক পরে প্রায় বিশ মিটার সরু পাইপ বেয়ে নিচে নেমে যান।",
+            "value": "২০ মিটার",
+            "mark": "down",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep dark cave entrance",
+            "say": "সেটি একটি সাধারণ তিনতলা দালানের সমান গভীর এক অন্ধকার গুহা, যার নাম মুভিলে কেভ।",
+            "label": "মুভিলে গুহা",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sulfur vent smoke",
+            "say": "পা রাখতেই নাকে এসে লাগে তীব্র পচা ডিমের গন্ধ।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "মুভিলে গুহা",
+                "value": 10.0,
+                "display": "৭-১০%"
+              },
+              {
+                "label": "সাধারণ বাতাস",
+                "value": 21.0,
+                "display": "২১%"
+              }
+            ],
+            "say": "ভেতরের বাতাসে অক্সিজেনের মাত্রা মাত্র সাত থেকে দশ শতাংশ, যা আমাদের সাধারণ বাতাসের অর্ধেকেরও কম।",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "query": "gas bubbling sulfur spring",
+            "say": "বাকি জায়গা দখল করে আছে প্রাণঘাতী হাইড্রোজেন সালফাইড আর কার্বন ডাই-অক্সাইড।",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underground cave lake",
+            "say": "ভেতরে রয়েছে কুচকুচে কালো ও সালফারযুক্ত উষ্ণ পানির একটি ভূগর্ভস্থ হ্রদ।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flashlight beam cave wall",
+            "say": "গবেষকরা ভারী টর্চের আলো ফেলতেই পাথরের গায়ে এক অবিশ্বাস্য দৃশ্য ভেসে ওঠে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave centipede crawling",
+            "say": "দেওয়াল বেয়ে কিলবিল করে হেঁটে বেড়াচ্ছে অদ্ভুত সব মাকড়সা, কেন্নো আর কাঁকড়াবিছা।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "translucent white cave creature",
+            "say": "তাদের কারো শরীরে কোনো রঙ নেই, সবই ধবধবে সাদা কিংবা কাঁচের মতো স্বচ্ছ।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "blind cave spider macro",
+            "say": "লাখ লাখ বছর ঘুটঘুটে অন্ধকারে থাকায় বিবর্তনের নিয়মে এদের চোখ সম্পূর্ণ নিশ্চিহ্ন হয়ে গেছে।",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "insect antennae macro",
+            "say": "চোখের অভাব পূরণ করতে তাদের শরীরে গজিয়েছে শরীরের দ্বিগুণ লম্বা লম্বা শুঁড়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "predatory spider attack",
+            "say": "সামান্যতম বাতাস নড়লেই তারা বিদ্যুৎগতিতে শিকারের ওপর ঝাঁপিয়ে পড়ে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sunlight forest canopy",
+            "say": "স্কুলজীবন থেকেই আমরা জানি, পৃথিবীর যেকোনো প্রাণের প্রাথমিক শক্তি আসে সূর্যের আলো থেকে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pitch black cave rocks",
+            "say": "কিন্তু এই পাতালপুরীতে কখনো কোনো রোদ পৌঁছায়নি, জন্মায়নি সবুজ কোনো ঘাসের ডালও।",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microbial mat cave water",
+            "say": "রহস্য উন্মোচন হলো যখন গবেষকরা পানির ওপর ভাসমান ঘন ফেনার মতো আস্তরণ পরীক্ষা করলেন।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bacteria biofilm microscope",
+            "say": "সেখানে কোটি কোটি অণুজীব বা ব্যাকটেরিয়া বাস করে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane bubbles under water",
+            "say": "তারা সালোকসংশ্লেষণ নয়, বরং বিষাক্ত হাইড্রোজেন সালফাইড ও মিথেন গ্যাস হজম করে রাসায়নিক শক্তি তৈরি করছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave snail crawling rock",
+            "say": "এই ব্যাকটেরিয়া খেয়েই বাঁচে অন্ধ শামুক ও পোকারা,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave spider hunting insect",
+            "say": "আর তাদেরকে শিকার করে বেঁচে আছে বিষাক্ত মাকড়সাগুলো।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "barren earth desert landscape",
+            "say": "আজ থেকে পুরো পৃথিবীর উপরিভাগ ধ্বংস হয়ে গেলেও পাতালপুরীর এই বাস্তুতন্ত্রের চুল পরিমাণ ক্ষতি হবে না।",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underground cave cavern",
+            "say": "মুভিলে গুহা বিজ্ঞানীদের ধারণা বদলে দিয়েছে;",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cave ecosystem underground water",
+            "say": "সূর্যালোক ছাড়াও কেবল বিষাক্ত পাথুরে রসায়ন দিয়েও পৃথিবীতে প্রাণের এক স্বয়ংসম্পূর্ণ সাম্রাজ্য গড়ে ওঠা সম্ভব।",
+            "mark": "check",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark cave abyss hole",
+            "say": "আপনি কি কখনো সুযোগ পেলে পৃথিবীর সবচেয়ে বিচ্ছিন্ন এই পাতালজগতে এক পা ফেলতে সাহস করবেন?",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাতালের বিষাক্ত নরক!",
+          "badge": "৫৫ লাখ বছর!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Willow and the Light",
+        "credits": [
+          "James St. John (CC BY 2.0), Dripping Rock Cave - oolitic calcarenitic lim",
+          "Alasdair Turner, GOLF 4-3-9 Antarctica E (CC BY 4.0), SaunaIceTower",
+          "Kecko (CC BY 2.0), St. Margrethenberg - Underground Lake (905214",
+          "James St. John (CC BY 2.0), Fountain Paint Pots (14 August 2010) 57",
+          "James St. John (CC BY 2.0), Big Anemone Geyser erupting (14 August 2010) ",
+          "James St. John (CC BY 2.0), Knobby geyserite, Big Anemone Geyser (afterno",
+          "P. Horálek /ESO (CC BY 4.0), A barren landscape (2017 11 17 Desert 360Pano",
+          "scott1346 (CC BY 2.0), Luray cavern",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 151,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 157,
+      "video_file_id": "BAACAgUAAxkDAAOdayepRPUBSgLcBOifdBTiMQycFzoAAkoiAAL4cjlVUx6GPbAh0cA9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-20T08:05:36+00:00",
-        "tries": 7
-      }
+        "tries": 7,
+        "file_id": "CQACAgUAAxkDAAObayehnJ6in5h8QRIM_adSX9ZObgoAAjMiAAL4cjlVqZBlXKkeluE9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAObayehnJ6in5h8QRIM_adSX9ZObgoAAjMiAAL4cjlVqZBlXKkeluE9BA",
+      "video_run": "50608488285",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOeayepUJ5vDQVrCE2tOQbum_Sj4q4AAksiAAL4cjlVPomnfR1lfr09BA"
     }
   }
 }
