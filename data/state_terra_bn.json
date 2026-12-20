@@ -3836,7 +3836,7 @@
     },
     "15": {
       "id": "15",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T10:27:48+00:00",
       "script": {
         "topic": "Underwater River of Cenote Angelita",
@@ -3862,18 +3862,341 @@
           "hydrogen sulfide cloud",
           "underwater cave tree",
           "deep cenote diving"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মেক্সিকোর গভীর জঙ্গলে মাটির নিচে সাঁতার কাটতে কাটতে হঠাৎ আপনার চোখে পড়বে পানির নিচে বয়ে চলা আরেকটা আস্ত নদী!",
+            "query": "cenote underwater river",
+            "other": "underwater river cave",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেই নদীর দুই পাড়ে গাছের শুকনো গুঁড়ি পড়ে আছে,",
+            "query": "cenote sunken trees",
+            "other": "underwater dead trees",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর পানির ওপর ভেসে উঠছে ধবধবে সাদা কুয়াশা।",
+            "query": "cenote angelita cloud",
+            "other": "underwater mist cloud",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "পানির নিচে আবার আস্ত একটি নদী কীভাবে বইতে পারে?",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 20.138,
+            "lon": -87.578,
+            "label": "ইউকাটান উপদ্বীপ",
+            "say": "এই অবিশ্বাস্য রহস্য লুকিয়ে আছে মেক্সিকোর ইউকাটান উপদ্বীপের"
+          },
+          {
+            "type": "footage",
+            "say": "‘সিনোটে অ্যাঞ্জেলিতা’ নামের এক ভয়ংকর সুন্দর পাতাল গুহায়।",
+            "query": "cenote angelita",
+            "other": "cenote aerial view",
+            "label": "সিনোটে অ্যাঞ্জেলিতা",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "উপর থেকে দেখলে এটি সাধারণ একটি গোল পানির কুয়ো,",
+            "query": "cenote sinkhole aerial",
+            "other": "mexico cenote hole",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যার চওড়া মাপ একটি মাঝারি পুকুরের সমান।",
+            "query": "cenote surface water",
+            "other": "jungle sinkhole pond",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অক্সিজেন সিলিন্ডার পিঠে নিয়ে আপনি যখন এর কাচের মতো স্বচ্ছ পানিতে ডুব দেবেন,",
+            "query": "scuba diver cenote",
+            "other": "diver entering cenote",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "তখন আসল রোমাঞ্চ শুরু হবে।"
+          },
+          {
+            "type": "footage",
+            "say": "প্রথম একশ ফুট বা ত্রিশ মিটার নামা পর্যন্ত আপনার মনে হবে আপনি শূন্যে ভাসছেন।",
+            "query": "cenote clear water diver",
+            "other": "cave diver floating",
+            "value": "৩০ মিটার",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক ত্রিশ মিটার গভীরে পৌঁছাতেই ওপরের মিষ্টি রোদ হঠাৎ উধাও হয়ে যায়,",
+            "query": "underwater light rays fading",
+            "other": "deep dive sunlight fading",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নেমে আসে রহস্যময় অন্ধকার।",
+            "query": "dark underwater cave",
+            "other": "cave diving darkness",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখের সামনে হঠাৎ দৃশ্যমান হয় এক অদ্ভুত ধোঁয়াটে স্তর,",
+            "query": "cenote hydrogen sulfide layer",
+            "other": "underwater fog layer",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা দেখলে মনে হবে মেঘের চাদরে ঢাকা পাহাড়ি নদী।",
+            "query": "cenote angelita diver cloud",
+            "other": "misty underwater river",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নদীর দুই ধারে কিনারার মতো বালির ঢাল আর পড়ে থাকা গাছের ডালপালা দেখে",
+            "query": "underwater riverbank branches",
+            "other": "submerged tree trunks",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখকে বিশ্বাস করানো অসম্ভব হয়ে পড়ে।",
+            "query": "cenote angelita diving",
+            "other": "diver over underwater cloud",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এটি কোনো রূপকথার নদী নয়,",
+            "query": "cenote underwater river",
+            "other": "cenote angelita",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরং প্রকৃতির এক বিরল রাসায়নিক যুদ্ধ।",
+            "query": "halocline underwater",
+            "other": "water density boundary",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "গুহার ওপরের অংশে জমে থাকে বৃষ্টির হালকা মিষ্টি পানি,",
+            "query": "freshwater cenote cave",
+            "other": "crystal clear cenote water",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর নিচের অংশে থাকে সমুদ্রের ভারী নোনা পানি।",
+            "query": "saltwater cave ocean",
+            "other": "deep saltwater cave",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দুই ধরনের পানির ঘনত্ব আলাদা হওয়ায়",
+            "query": "halocline water mixing",
+            "other": "liquid density layer",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তারা কখনোই একে অপরের সাথে সহজে মিশে যেতে পারে না।",
+            "query": "halocline shimmering boundary",
+            "other": "water layer boundary",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জঙ্গল থেকে পড়ে থাকা লাখ লাখ শুকনো পাতা",
+            "query": "jungle leaves falling pond",
+            "other": "forest leaves decaying water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাজার বছর ধরে নিচে পচে তৈরি করেছে বিষাক্ত হাইড্রোজেন সালফাইড গ্যাস।",
+            "query": "underwater sulfur gas cloud",
+            "other": "cenote hydrogen sulfide",
+            "label": "হাইড্রোজেন সালফাইড",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই ভারী গ্যাস দুটি পানির মিলনস্থলে",
+            "query": "halocline thick cloud",
+            "other": "underwater thick smoke",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রায় দশ ফুট পুরু এক ধূসর মেঘের দেয়াল তৈরি করে রেখেছে।",
+            "query": "cenote angelita thick layer",
+            "other": "underwater cloud layer",
+            "value": "১০ ফুট",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি হাত বাড়ান, তবে অনুভব করবেন আপনার হাত কোনো বরফশীতল নরম ধোঁয়ার ভেতর হারিয়ে যাচ্ছে।",
+            "query": "diver hand in underwater cloud",
+            "other": "diver entering halocline",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই মেঘের স্তর ভেদ করে নিচে নামলেই অপেক্ষা করছে চরম গা ছমছমে এক দৃশ্য।",
+            "query": "diver descending into darkness",
+            "other": "cave diver going deeper",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "সেখানে সূর্যের আলো পৌঁছায় না,"
+          },
+          {
+            "type": "footage",
+            "say": "আর এক ফোঁটা অক্সিজেনও অবশিষ্ট থাকে না।",
+            "query": "anoxic underwater cave",
+            "other": "pitch black cave diving",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "পুরো জগতটাই তখন ঘুটঘুটে কালো এবং ভীষণ নিস্তব্ধ,"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন থাকে মহাশূন্যের অচিন কোনো গ্রহে।",
+            "query": "deep dark underwater abyss",
+            "other": "abyssal ocean trench",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অক্সিজেন না থাকায় সাধারণ পচন থমকে যাওয়ায়",
+            "query": "preserved wood underwater",
+            "other": "ancient submerged timber",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ডুবে থাকা শতবর্ষী গাছের ডালগুলো আজও অবিকল রয়ে গেছে।",
+            "query": "underwater preserved branches cenote",
+            "other": "submerged petrified trees",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যে নদীটিকে বয়ে যেতে দেখা যায়, তা আসলে ঘন বিষাক্ত গ্যাসের তৈরি এক অবিশ্বাস্য অপটিক্যাল ইলিউশন বা দৃষ্টিভ্রম।",
+            "query": "cenote angelita wide shot",
+            "other": "underwater illusion river",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শ্বাস নেওয়ার সরঞ্জামে বিভ্রাট ঘটলে বা সিলিন্ডারের গ্যাস ফুরিয়ে গেলে",
+            "query": "scuba diver regulator underwater",
+            "other": "diver scuba gear failure",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিষাক্ত পাতালপুরী যে কাউকেই চিরতরে আটকে রাখবে।",
+            "query": "dark cave diving dangers",
+            "other": "underwater cave depth",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতি কীভাবে পানির অতলে আরেক রূপকথার জগৎ বানিয়ে রেখেছে, তা দেখলে গায়ে কাঁটা দিয়ে ওঠে।",
+            "query": "cenote angelita mystical view",
+            "other": "scuba diver above cloud cenote",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো সাহস করে এই পানির নিচের গোপন নদীতে ডুব দিতে চাইবেন?",
+            "query": "diver exploring cenote angelita",
+            "other": "cenote river diving",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পানির নিচে আস্ত নদী!",
+          "badge": "৩০ মিটার নিচে!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "credits": [
+          "Sharon Hahn Darlin (CC BY 2.0), Cenote Zaci, Valladolid, Yucatan, Mexico 30 M",
+          "edenpictures (CC BY 2.0), Mouth of the Cenote",
+          "Michaela Yos Niki Loxa (CC BY 4.0), Mexico cenotes Angelita Tom Sladek",
+          "Tony Hisgett  from Birmingham, UK (CC BY 2.0), Cenote 1 (4367518273)",
+          "eileenmak (CC BY 4.0), Cenote walls - detail - Yaal Utzil, Yucatán M",
+          "edenpictures (CC BY 2.0), Exiting the Cenote",
+          "Sharon Hahn Darlin (CC BY 2.0), Cenote Santa Barbara, Homun, Yucatan, Mexico ",
+          "Dennis Sylvester Hurd (CC BY 2.0), Cenote Samula, Yucatan 27 enero 2021 01",
+          "edenpictures (CC BY 2.0), Cenote Platform",
+          "edenpictures (CC BY 2.0), Cenote Interior",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 162,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 166,
+      "video_file_id": "BAACAgUAAxkDAAOmayfPhZjG6Kk15cgaLqhbBv8gqOAAArojAAL4cjlVLF6IHQKIkjI9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-20T10:27:50+00:00"
-      }
+        "requested": "2026-12-20T10:27:50+00:00",
+        "file_id": "CQACAgUAAxkDAAOkayfD5fhha7Al0AoleyBKxReLU50AAoYjAAL4cjlVpHq94GRNRP09BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOkayfD5fhha7Al0AoleyBKxReLU50AAoYjAAL4cjlVpHq94GRNRP09BA",
+      "video_run": "50622667047",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOnayfPhqFsbec-J3eBttsaVrQUeVAAArsjAAL4cjlVVrPaAaTFbJM9BA"
     }
   }
 }
