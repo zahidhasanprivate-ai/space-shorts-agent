@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235187,
+  "telegram_offset": 749235188,
   "next_job_id": 15,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -3319,7 +3319,7 @@
     },
     "13": {
       "id": "13",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T00:24:17+00:00",
       "script": {
         "topic": "The Underwater River of Cenote Angelita",
@@ -3678,7 +3678,7 @@
       "script_msg_id": 158,
       "video_msg_id": 162,
       "video_file_id": "BAACAgUAAxkDAAOiaydIrUORuBvYYcIQX0oPJwUl6gEAAl4iAAL-WzlVtcmPsk9RTYs9BA",
-      "youtube_id": null,
+      "youtube_id": "7hFfUnKbF3M",
       "parts": [],
       "part_voices": {},
       "clone": {
