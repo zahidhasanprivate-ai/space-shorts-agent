@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235189,
+  "telegram_offset": 749235190,
   "next_job_id": 16,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -3956,7 +3956,7 @@
     },
     "15": {
       "id": "15",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T10:27:58+00:00",
       "script": {
         "topic": "The Underwater Waterfall of Mauritius",
@@ -4302,7 +4302,7 @@
       "script_msg_id": 176,
       "video_msg_id": 180,
       "video_file_id": "BAACAgUAAxkDAAO0ayfYCbnncIX4hnbU-15X0rcwmlYAAiIjAAL-W0FVYhv_CLx_qUY9BA",
-      "youtube_id": null,
+      "youtube_id": "-DwoS1W2uMU",
       "parts": [],
       "part_voices": {},
       "clone": {
