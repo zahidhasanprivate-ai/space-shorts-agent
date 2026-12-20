@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182634,
+  "telegram_offset": 265182635,
   "next_job_id": 15,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -3512,7 +3512,7 @@
     },
     "14": {
       "id": "14",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T05:22:52+00:00",
       "script": {
         "topic": "The Brightest Gamma-Ray Burst in History",
@@ -3815,7 +3815,7 @@
       "script_msg_id": 201,
       "video_msg_id": 207,
       "video_file_id": "BAACAgUAAxkDAAPPayeMkFBbKL0nIiwlxdpa1STflo4AAhIoAALJAAFAVbcjKEh1BT6rPQQ",
-      "youtube_id": null,
+      "youtube_id": "BK7NoDla0-8",
       "parts": [],
       "part_voices": {},
       "clone": {
