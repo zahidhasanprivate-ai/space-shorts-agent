@@ -7516,7 +7516,7 @@
     },
     "34": {
       "id": "34",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T10:17:18+00:00",
       "script": {
         "topic": "Enceladus and its hidden ocean",
@@ -7542,18 +7542,277 @@
           "Saturn E ring",
           "hydrothermal vent",
           "Saturn rings"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "say": "ভাবুন, একটি বরফের গোলক মহাকাশের শূন্যতায় দাঁড়িয়ে অবিরাম গরম পানির ফোয়ারা ছুঁড়ে দিচ্ছে।",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "enceladus",
+            "say": "শনির এই ছোট্ট চাঁদ এনসেলাডাসের গভীরে এমন কী রহস্য ফুটছে, যা বিজ্ঞানীদের রাতের ঘুম কেড়ে নিয়েছে?",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "Enceladus surface",
+            "other": "icy moon",
+            "say": "বাইরে থেকে দেখলে এটি শুধুই একটি জমাট বাঁধা, নিস্তব্ধ বরফের রাজ্য।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "value": "৫০০ কিমি",
+            "say": "এর পুরো বিস্তার মাত্র পাঁচশো কিলোমিটার,"
+          },
+          {
+            "type": "footage",
+            "query": "highway bus driving",
+            "other": "bus journey road",
+            "say": "যা আপনি একটি সাধারণ বাসে চেপে এক দিনের ভেতরেই পাড়ি দিতে পারবেন।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "enceladus",
+            "big": "moon",
+            "ratio": 7.0,
+            "small_label": "এনসেলাডাস",
+            "big_label": "চাঁদ",
+            "say": "আকারে এটি আমাদের চেনা চাঁদের মাত্র সাত ভাগের এক ভাগ।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "mark": "cross",
+            "say": "এমন এক ক্ষুদ্র জগতে কোনো তাপ বা প্রাণের আশা কেউ কোনোদিন করেনি।"
+          },
+          {
+            "type": "footage",
+            "query": "Cassini spacecraft",
+            "label": "ক্যাসিনি",
+            "other": "space probe",
+            "value": "১৭৫ কিমি",
+            "say": "২০০৫ সালে নাসার ক্যাসিনি মহাকাশযান এই বরফের রাজ্যের পৌনে দুইশো কিলোমিটার ওপর দিয়ে উড়ে যায়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Enceladus plume Cassini",
+            "other": "ice geysers Enceladus",
+            "say": "তখন ক্যামেরায় ধরা পড়ে এক দমবন্ধ করা দৃশ্য।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "mark": "up",
+            "say": "এনসেলাডাসের দক্ষিণ মেরুর বিশাল নীলচে ফাটলগুলো থেকে দানবীয় ফোয়ারার মতো মহাকাশে ছিটকে বের হচ্ছে হাজারো কণা।"
+          },
+          {
+            "type": "footage",
+            "query": "geyser eruption",
+            "other": "water geyser Iceland",
+            "value": "২০০ কেজি/সেকেন্ড",
+            "say": "প্রতি সেকেন্ডে প্রায় দুইশো কেজি নোনা পানি আর বরফের বাষ্প মহাশূন্যে উঠে যাচ্ছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "enceladus",
+            "say": "এই গতি এতটাই তীব্র যে, ফোয়ারাগুলো চাঁদের মাটি ছাড়িয়ে কয়েকশো কিলোমিটার উঁচুতে ছড়িয়ে পড়ছে।"
+          },
+          {
+            "type": "footage",
+            "query": "Saturn rings",
+            "other": "Cassini Saturn rings",
+            "say": "নিক্ষিপ্ত বরফের এই কুয়াশাই বছরের পর বছর ধরে শনি গ্রহের চারপাশে এক সুবিশাল রূপালি বলয় বুনে চলেছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "value": "-২০০° সেলসিয়াস",
+            "mark": "question",
+            "say": "মাইনাস দুইশো ডিগ্রি সেলসিয়াসের জমে পাথর হওয়া এক শূন্যতায় তরল সাগর এলো কোথা থেকে?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "saturn",
+            "mark": "target",
+            "say": "রহস্যটি লুকিয়ে আছে স্বয়ং শনি গ্রহের দানবীয় আকর্ষণের ভেতরে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "saturn",
+            "orbiter": "enceladus",
+            "say": "শনির প্রচণ্ড মহাকর্ষ এই চাঁদকে একটি রাবারের বলের মতো অবিরাম চেপে ধরে এবং আবার টানে।"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "enceladus",
+            "labels": [
+              "বরফের স্তর",
+              "গোপন সমুদ্র",
+              "উত্তপ্ত পাথুরে কেন্দ্র"
+            ],
+            "say": "প্রতিটি কক্ষপথে এই প্রচণ্ড চাপ আর ঘর্ষণে চাঁদের পেটের ভেতর জন্ম নেয় অগ্নিকুণ্ডের মতো তাপ।"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "enceladus",
+            "labels": [
+              "বরফের খোলস",
+              "তরল সাগর",
+              "সিলিকন কোর"
+            ],
+            "say": "সেই গোপন তাপে পুরো চাঁদের শক্ত বরফের খোলসের নিচে তৈরি হয়েছে এক অতল সমুদ্র।"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "মারিয়ানা ট্রেঞ্চ (পৃথিবী)",
+                "value": 11.0,
+                "display": "১১ কিমি"
+              },
+              {
+                "label": "এনসেলাডাস সাগর",
+                "value": 30.0,
+                "display": "৩০ কিমি"
+              }
+            ],
+            "say": "আমাদের পৃথিবীর সবচেয়ে গভীর মহাসাগরের চেয়েও এই লুকানো সাগরের গভীরতা অনেক বেশি।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "say": "ক্যাসিনি মহাকাশযান সরাসরি এই বরফ-ফোয়ারার ভেতর দিয়ে উড়ে গিয়ে পানি পরীক্ষা করে।"
+          },
+          {
+            "type": "footage",
+            "query": "spectrometry graph space",
+            "other": "Cassini data",
+            "say": "সেখানে শুধু লবণাক্ত পানি নয়, ধরা পড়ে মিথেন, নাইট্রোজেন",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "organic molecules 3D",
+            "other": "carbon molecular structure",
+            "mark": "check",
+            "say": "এবং জীবনের প্রধান ভিত্তি জটিল জৈব অণু।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "hydrothermal vent ocean",
+            "label": "উত্তপ্ত প্রস্রবণ",
+            "other": "deep sea vents",
+            "say": "সমুদ্রের তলদেশে ফুটছে পৃথিবীর গভীর সমুদ্রের মতো উত্তপ্ত খনিজ প্রস্রবণ।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "say": "যদি আপনি আজ এই বরফের ওপর গিয়ে দাঁড়ান,"
+          },
+          {
+            "type": "footage",
+            "query": "ice cracking glacier",
+            "other": "cracked ice sheet",
+            "mark": "warning",
+            "say": "পায়ের নিচে কাঁপন অনুভব করবেন",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Saturn from Enceladus",
+            "other": "Saturn view surface",
+            "say": "আর ওপরে দেখবেন আকাশজোড়া শনির বলয়।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "value": "৩টি শর্ত",
+            "say": "জীবন গড়ে ওঠার জন্য প্রয়োজনীয় তিনটি জিনিসই এখানে আছে:"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea underwater life",
+            "other": "ocean thermal vents",
+            "mark": "check",
+            "say": "তরল পানি, শক্তি আর জৈব উপাদান।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "enceladus",
+            "say": "আমাদের চেনা পৃথিবীর বাইরে প্রাণের সবচেয়ে আদর্শ ঠিকানা হয়তো এই বরফের সাগরের নিচেই লুকিয়ে রয়েছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "saturn",
+            "mark": "question",
+            "say": "আপনার কি মনে হয়, এনসেলাডাসের এই অতল সাগরে সত্যি কোনো এলিয়েন জীবনের অস্তিত্ব রয়েছে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "শনির চাঁদে লুকিয়ে থাকা সমুদ্র",
+          "badge": "জীবন্ত সমুদ্র?",
+          "body": "enceladus"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Magic Forest",
+        "credits": [
+          "Artyom Svetlov (CC BY 4.0), Moscow bus 11148 2008-10 1223911837 Korovinsk",
+          "Andrea Luck (CC BY 2.0), Video - Spinning Saturn - Cassini (51784196854).webm",
+          "G. Edward Johnson (CC BY 3.0), Castle geyser 20190714 072044 VID.webm",
+          "Lunar and Planetary Institute  from Hous (CC BY 2.0), Rings of Saturn -2 (4078016073)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 684,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 688,
+      "video_file_id": "BAACAgUAAxkDAAICsGsnzi3a7Mg8qxI54VQDqC8ScwtLAALWKAACp4hBVZXtt7QjhikLPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-20T10:17:20+00:00"
-      }
+        "requested": "2026-12-20T10:17:20+00:00",
+        "file_id": "CQACAgUAAxkDAAICrmsnv5LjsTJpVKQ71oHrwZ_2V5fFAAKlKAACp4hBVd8nokqPn2idPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICrmsnv5LjsTJpVKQ71oHrwZ_2V5fFAAKlKAACp4hBVd8nokqPn2idPQQ",
+      "video_run": "50620780692",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICsWsnzi6otN045Hj-qrNk-6RI87DAAALXKAACp4hBVW9zm4CJjMIEPQQ"
     }
   }
 }
