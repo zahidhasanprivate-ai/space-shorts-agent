@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182633,
-  "next_job_id": 13,
+  "next_job_id": 14,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -13,7 +13,8 @@
     "Where Gold Comes From",
     "Hypervelocity Stars",
     "Time Dilation Near Black Holes",
-    "The destruction of Phobos and the future rings of Mars"
+    "The destruction of Phobos and the future rings of Mars",
+    "The Carrington Event and Solar Superstorms"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -36,6 +37,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-20": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -3281,6 +3285,47 @@
       "video_run": "50486391815",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAO-ayZ_ufZV1AN39M6-SdqiVwIOo0sAAqsnAALJAAE4VXwJgsHqZrmkPQQ"
+    },
+    "13": {
+      "id": "13",
+      "status": "cloning",
+      "created": "2026-12-20T00:19:18+00:00",
+      "script": {
+        "topic": "The Carrington Event and Solar Superstorms",
+        "title": "What If the Sun Struck Earth with a Superstorm?",
+        "script": "A blinding flash of white light erupts across the surface of the Sun, and seventeen hours later, night skies all across Earth catch fire. In September eighteen fifty-nine, startled gold miners in the Rocky Mountains woke up at two in the morning, cooked bacon over campfires, and thought dawn had arrived under a blood-red sky. How could our familiar, lifegiving star suddenly turn into a cosmic weapon capable of crippling an entire world? Deep inside the solar furnace, boiling rivers of electrified gas twist magnetic field lines into giant, invisible springs under crushing tension. As these magnetic coils knot together over dark sunspots, they lock away more raw energy than a billion nuclear warheads detonating together. Suddenly, the stressed magnetic rubber bands snap, break, and violently reconnect. A billion tons of superheated plasma tears free into the void, roaring toward Earth at eight million kilometers per hour. Typically, a solar storm like this crawls across the void for three full days, giving planetary defenses time to react. Yet an earlier eruption had already swept the cosmic highway clean, letting this supersonic monster cover ninety-three million miles in the span of a single day. When the plasma wall smashed into Earth's magnetic bubble, it squashed our planetary shield flat like a stepped-on tennis ball. Massive spikes of induced ground current surged directly into telegraph cables, shocking operators from their chairs and sparking fires across wooden desks. Even after terrified technicians disconnected every battery, bright electrical arcs continued leaping across terminals, tapping out ghostly messages on burning paper. You might dismiss this catastrophe as a quaint relic from an era of iron rails and steam engines. Here lies the terrifying twist: our Sun hurls one of these direct hits toward Earth roughly once every five hundred years, completely without warning. In July twenty-twelve, an equally massive solar superstorm ripped directly through Earth's orbital path, missing our fragile blue home by only nine days. If that electromagnetic tsunami slammed into us today, it would fry high-voltage transformers worldwide, instantly knocking out electricity grids across entire continents. Water taps would run dry by nightfall, grocery shelves would empty within forty-eight hours, and communication satellites would burn out in orbital silence. Modern human society relies entirely on thin copper wires strung beneath an unpredictable cosmic volcano. Could you survive even one year if the entire modern world lost power tonight?",
+        "description": "In 1859, a massive solar superstorm known as the Carrington Event set skies on fire and ignited telegraph wires. Discover how solar magnetic fields unleash these monster eruptions and what would happen if one struck our modern power grid today.",
+        "tags": [
+          "Carrington Event",
+          "solar flare",
+          "coronal mass ejection",
+          "Sun",
+          "space weather",
+          "solar storm",
+          "aurora",
+          "astronomy",
+          "space documentary",
+          "solar physics"
+        ],
+        "image_queries": [
+          "solar flare",
+          "red aurora",
+          "sunspot",
+          "coronal mass ejection",
+          "Earth magnetosphere",
+          "power grid"
+        ]
+      },
+      "script_msg_id": 194,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T00:19:20+00:00"
+      }
     }
   },
   "reading": {
