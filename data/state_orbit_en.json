@@ -3288,7 +3288,7 @@
     },
     "13": {
       "id": "13",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T00:19:18+00:00",
       "script": {
         "topic": "The Carrington Event and Solar Superstorms",
@@ -3314,18 +3314,199 @@
           "coronal mass ejection",
           "Earth magnetosphere",
           "power grid"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "A blinding flash of white light erupts across the surface of the Sun,",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "query": "aurora from space",
+            "say": "and seventeen hours later, night skies all across Earth catch fire.",
+            "value": "17 hours",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "gold mining",
+            "label": "Rocky Mountains",
+            "say": "In September eighteen fifty-nine, startled gold miners in the Rocky Mountains woke up at two in the morning,",
+            "value": "1859",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "campfire night",
+            "say": "cooked bacon over campfires, and thought dawn had arrived under a blood-red sky.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "How could our familiar, lifegiving star suddenly turn into a cosmic weapon capable of crippling an entire world?",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "sun",
+            "labels": [
+              "corona",
+              "radiative zone",
+              "core"
+            ],
+            "say": "Deep inside the solar furnace, boiling rivers of electrified gas twist magnetic field lines into giant, invisible springs under crushing tension."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "As these magnetic coils knot together over dark sunspots, they lock away more raw energy than a billion nuclear warheads detonating together."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "sun",
+            "say": "Suddenly, the stressed magnetic rubber bands snap, break, and violently reconnect.",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "Sun",
+            "to_label": "Earth",
+            "say": "A billion tons of superheated plasma tears free into the void, roaring toward Earth at eight million kilometers per hour.",
+            "value": "8M km/h"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "Typically, a solar storm like this crawls across the void for three full days, giving planetary defenses time to react.",
+            "value": "3 days"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Yet an earlier eruption had already swept the cosmic highway clean, letting this supersonic monster cover ninety-three million miles in the span of a single day.",
+            "value": "93M miles"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "say": "When the plasma wall smashed into Earth's magnetic bubble, it squashed our planetary shield flat like a stepped-on tennis ball."
+          },
+          {
+            "type": "footage",
+            "query": "telegraph machine",
+            "say": "Massive spikes of induced ground current surged directly into telegraph cables, shocking operators from their chairs and sparking fires across wooden desks.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "burning paper",
+            "say": "Even after terrified technicians disconnected every battery, bright electrical arcs continued leaping across terminals, tapping out ghostly messages on burning paper.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "steam engine",
+            "say": "You might dismiss this catastrophe as a quaint relic from an era of iron rails and steam engines.",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "Here lies the terrifying twist: our Sun hurls one of these direct hits toward Earth roughly once every five hundred years, completely without warning.",
+            "value": "500 years",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "In July twenty-twelve, an equally massive solar superstorm ripped directly through Earth's orbital path, missing our fragile blue home by only nine days.",
+            "value": "9 days"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "If that electromagnetic tsunami slammed into us today, it would fry high-voltage transformers worldwide, instantly knocking out electricity grids across entire continents."
+          },
+          {
+            "type": "footage",
+            "query": "empty grocery shelves",
+            "say": "Water taps would run dry by nightfall, grocery shelves would empty within forty-eight hours, and communication satellites would burn out in orbital silence.",
+            "value": "48 hours",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "Modern human society relies entirely on thin copper wires strung beneath an unpredictable cosmic volcano."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Could you survive even one year if the entire modern world lost power tonight?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "Solar Superstorm",
+          "badge": "1859",
+          "body": "sun"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Simplex",
+        "credits": [
+          "Virginia State Parks (CC BY 2.0), Campfire at night - Claytor Lake State Park - video.webm",
+          "Sound Recordist: Konrad Gutkowski, Photograper: Konrad Gutkowski, Video recordis (CC BY 3.0), The electric teleprinter Automatik Lo 133.webm",
+          "Sound Recordist: Konrad Gutkowski, Photograper: Konrad Gutkowski, Video recordis (CC BY 3.0), The electric teleprinter Automatik Lo 133 (2).webm",
+          "Jedimentat44 (CC BY 2.0), 2020-03-09 — Empty shelves NJ 03",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 194,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 198,
+      "video_file_id": "BAACAgUAAxkDAAPGaydH8HS9T4_SBKrWzld5brT76FEAAl4oAALJAAE4VZO7uJH6NbJUPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T00:19:20+00:00"
-      }
+        "requested": "2026-12-20T00:19:20+00:00",
+        "file_id": "CQACAgUAAxkDAAPEayc8DuNv38CgS2NgUCLAkOHp480AAkQoAALJAAE4VX8pVkytyoFPPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPEayc8DuNv38CgS2NgUCLAkOHp480AAkQoAALJAAE4VX8pVkytyoFPPQQ",
+      "video_run": "50570122102",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPHaydH8R52XUP0LCxUI-wsfVHI5wcAAl8oAALJAAE4VdQ7U6q4klm0PQQ"
     }
   },
   "reading": {
