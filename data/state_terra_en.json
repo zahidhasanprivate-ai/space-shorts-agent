@@ -3694,7 +3694,7 @@
     },
     "14": {
       "id": "14",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-20T05:25:21+00:00",
       "script": {
         "topic": "The Catatumbo Lightning Storm",
@@ -3720,18 +3720,237 @@
           "lightning strike",
           "marsh swamp",
           "night sky"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Lightning illuminates your window twenty-eight times every single minute",
+            "query": "lightning strike window",
+            "other": "catatumbo lightning",
+            "value": "28 / min",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "for ten hours straight.",
+            "query": "night thunderstorm timelapse",
+            "other": "lightning storm",
+            "value": "10 hours",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "You are standing on the dark swamp shores of Lake Maracaibo in Venezuela.",
+            "shot": "globe",
+            "lat": 9.8,
+            "lon": -71.56,
+            "label": "Lake Maracaibo",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "Night after night, a violent firestorm lights up the clouds",
+            "query": "Catatumbo lightning",
+            "other": "storm clouds lightning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "as heavy sheets of rain soak through your skin.",
+            "query": "torrential rain lake",
+            "other": "heavy rain storm",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "For centuries, passing sailors used this ghostly beacon",
+            "query": "historic sailing ship",
+            "other": "sailboat night storm",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "to cross the Caribbean Sea in total darkness.",
+            "shot": "ocean",
+            "look": "storm"
+          },
+          {
+            "type": "footage",
+            "say": "Storm clouds tower fifteen kilometers high into the night sky",
+            "query": "cumulonimbus cloud aerial",
+            "other": "massive storm cloud",
+            "value": "15 km",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "like glowing mountains of ice.",
+            "query": "illuminated thunderhead",
+            "other": "lightning cloud inside",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Warm Caribbean winds crash straight into the freezing wall of the Andes mountains overhead.",
+            "shot": "mountain"
+          },
+          {
+            "type": "shot",
+            "say": "This violent collision traps moist air inside a giant atmospheric blender.",
+            "shot": "hurricane",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "Billions of ice crystals collide inside the churning clouds",
+            "query": "ice crystals macro",
+            "other": "hailstorm cloud",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "to build up massive electrical charges.",
+            "query": "electrical spark discharge",
+            "other": "plasma electrical arcs",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Methane gas bubbling up from rotting marsh plants below",
+            "query": "swamp methane bubbles",
+            "other": "marsh water bubbling",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "was once wrongly blamed for the sparks.",
+            "query": "night swamp lightning",
+            "other": "dark wetland marsh",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Rivers of purple fire split the sky in half every two seconds.",
+            "query": "purple lightning bolt",
+            "other": "multiple lightning strikes",
+            "value": "2 seconds",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You would hear a relentless, deafening rumble",
+            "query": "severe thunderstorm flash",
+            "other": "dark storm lightning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that sounds like a freight train passing through your living room.",
+            "query": "freight train speeding",
+            "other": "train night tracks",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists spent decades blaming uranium rocks and oil fields for the endless flash.",
+            "query": "lake oil rigs",
+            "label": "Lake Maracaibo Oil Field",
+            "other": "oil extraction platform",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Data from high-flying satellites finally proved that geography alone builds this eternal engine.",
+            "query": "weather satellite radar",
+            "other": "satellite earth storm",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "One single bolt striking the lake surface releases more energy",
+            "query": "lightning hitting water",
+            "other": "lake lightning strike",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "than your phone flashlight uses in centuries.",
+            "query": "smartphone flashlight beam",
+            "other": "phone flashlight dark",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This storm generates enough electricity every single night",
+            "query": "power substation night",
+            "other": "high voltage lines",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "to light up every house in the country.",
+            "query": "illuminated city aerial",
+            "other": "city lights night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You look up and realize the earth beneath your feet is plugging itself into the stars.",
+            "query": "night sky lightning",
+            "other": "milky way storm",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "What natural wonder in your country lights up the night sky?",
+            "query": "aurora borealis reflection",
+            "other": "night sky wonder",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Never-Ending Storm",
+          "badge": "28 bolts/min!",
+          "body": "earth"
+        },
+        "mood": "epic",
+        "setting": "storm",
+        "credits": [
+          "Fernando Flores (CC BY 3.0), Catatumbo Lightning (127737829)",
+          "Wikitarisch (CC BY 4.0), Hermine (ship, 1904) 07",
+          "Baccharus (CC BY 3.0), Lightning storm2",
+          "spurekar (CC BY 2.0), Ice Crystals - Flickr - spurekar",
+          "Heeps of Wiki (CC BY 4.0), Powell Marsh underwater drainage",
+          "Jaymcbride Photos (CC BY 3.0), Bolt 3 (98807583)",
+          "---=XEON=--- (CC BY 3.0), Ships In Gatun Lake, Waiting To Join In Gatun",
+          "Andrew Parlette  from Elkridge,MD, US (CC BY 4.0), Lightning over the Atlantic - Flickr - aparle",
+          "David Shankbone  from USA (CC BY 2.0), Hurricane Sandy Flooding Avenue C 2012 - Flic",
+          "Maxime Raynal  from France (CC BY 2.0), Port and lighthouse overnight storm with ligh",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 165,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 171,
+      "video_file_id": "BAACAgUAAxkDAAOrayd9jklrKdPpkdh79gkLqD1tGUAAAtgiAAL-WzlVxBtZAAFI3X1ePQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-20T05:25:23+00:00"
-      }
+        "requested": "2026-12-20T05:25:23+00:00",
+        "file_id": "CQACAgUAAxkDAAOpayd2vkfp6QeAeE07LDvlkw35JTgAAtAiAAL-WzlVgQjXbh8dsyg9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOpayd2vkfp6QeAeE07LDvlkw35JTgAAtAiAAL-WzlVgQjXbh8dsyg9BA",
+      "video_run": "50591748088",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOsayd9j9gyAWP2tCIHVB0FGvmuCoEAAtkiAAL-WzlVQPyWZIX2E9g9BA"
     }
   }
 }
