@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182635,
-  "next_job_id": 15,
+  "next_job_id": 16,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -15,7 +15,8 @@
     "Time Dilation Near Black Holes",
     "The destruction of Phobos and the future rings of Mars",
     "The Carrington Event and Solar Superstorms",
-    "The Brightest Gamma-Ray Burst in History"
+    "The Brightest Gamma-Ray Burst in History",
+    "How Sunlight Escapes the Sun"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -41,7 +42,8 @@
     ],
     "2026-12-20": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -3828,6 +3830,47 @@
       "video_run": "50596130373",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPQayeMkW_dQ4QQMLtBluFNd-io1FIAAhMoAALJAAFAVVj-pPbNZ8I_PQQ"
+    },
+    "15": {
+      "id": "15",
+      "status": "cloning",
+      "created": "2026-12-20T10:20:41+00:00",
+      "script": {
+        "topic": "How Sunlight Escapes the Sun",
+        "title": "Why Sunlight Is 100,000 Years Older Than You Think",
+        "script": "The morning light warming your skin right now was not born eight minutes ago. It was born over one hundred thousand years ago, before modern humans ever built a single hut. If light travels at three hundred thousand kilometers every single second, why did this photon take longer to escape our own star than the entire rise of human civilization? To see the answer, dive straight into the raging furnace of the Sun. Deep at the center, fifteen million degrees of heat crush hydrogen atoms together until they fuse into helium. Every single squeeze releases a burst of pure energy, a newborn particle of light called a photon. At full speed, this photon should shoot out into open space in just over two seconds, faster than you can tie your shoe. Yet it immediately slams into an impossible wall. The solar core packs matter thirteen times denser than solid lead, trapping the newborn light in a relentless labyrinth. In that thick soup of crushed atoms, your photon cannot travel in a straight line. It flies less than a millimeter before it smacks head-on into a free electron and ricochets away in a completely random direction. Imagine trying to sprint across a football stadium packed with millions of shoulder-to-shoulder fans, bouncing backward with every step. You push forward with all your strength, but you zig, zag, rebound, and barely gain a single inch of ground. Inside the Sun, this frantic pinball game happens trillions of times every second. For tens of thousands of years, the trapped particle drifts blindly upward, like a drop of ink creeping through cold honey. Here is the twist that keeps you alive. Every violent collision robs the photon of its lethal power. When it first ignited, it was a terrifying gamma ray capable of shredding human DNA in a fraction of a heartbeat. All those countless crashes slowly cooled it down, stretching its wavelength until it became harmless visible light. Without this ancient obstacle course, the Sun would blast Earth with deadly radiation and boil our entire world away in an afternoon. Instead, the exhausted particle finally bursts through the surface, enters empty space, and races across the darkness to brush your cheek in just eight minutes. Which thought amazes you more: the hundred-thousand-year struggle inside the star, or the gentle sunlight touching your face?",
+        "description": "The light warming your face today did not start its journey eight minutes ago. Discover why a newborn photon spends over one hundred thousand years trapped inside the Sun before escaping to Earth. Learn how this ancient journey actually protects all life on our planet from deadly radiation.",
+        "tags": [
+          "Sun",
+          "astronomy",
+          "space science",
+          "photons",
+          "solar physics",
+          "physics",
+          "space facts",
+          "how the sun works",
+          "sunlight",
+          "solar core"
+        ],
+        "image_queries": [
+          "morning sun",
+          "Sun",
+          "solar flare",
+          "solar granules",
+          "solar eclipse",
+          "Earth atmosphere"
+        ]
+      },
+      "script_msg_id": 212,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-20T10:20:42+00:00"
+      }
     }
   },
   "reading": {
