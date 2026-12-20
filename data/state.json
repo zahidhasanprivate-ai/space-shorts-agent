@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818153,
+  "telegram_offset": 284818155,
   "next_job_id": 35,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -7516,7 +7516,7 @@
     },
     "34": {
       "id": "34",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-20T10:17:18+00:00",
       "script": {
         "topic": "Enceladus and its hidden ocean",
@@ -7800,7 +7800,7 @@
       "script_msg_id": 684,
       "video_msg_id": 688,
       "video_file_id": "BAACAgUAAxkDAAICsGsnzi3a7Mg8qxI54VQDqC8ScwtLAALWKAACp4hBVZXtt7QjhikLPQQ",
-      "youtube_id": null,
+      "youtube_id": "0eLLArw48f8",
       "parts": [],
       "part_voices": {},
       "clone": {
