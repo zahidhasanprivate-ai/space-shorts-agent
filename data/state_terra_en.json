@@ -4648,7 +4648,7 @@
     },
     "17": {
       "id": "17",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T05:25:01+00:00",
       "script": {
         "topic": "The Fire Ice of the Ocean Floor",
@@ -4674,19 +4674,345 @@
           "microscopic plankton",
           "undersea landslide",
           "ocean methane bubbles"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "Deep beneath the ocean floor, locked inside pitch-black mud,"
+          },
+          {
+            "type": "footage",
+            "query": "burning ice hydrate",
+            "other": "methane hydrate fire",
+            "say": "lies a pale white ice that bursts into flames the moment a spark touches it.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flaming ice lump",
+            "other": "burning ice",
+            "say": "How can solid ice burn with a bright orange flame",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "question",
+            "say": "while resting inside freezing seawater?"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "value": "4,000 m",
+            "mark": "down",
+            "say": "Imagine diving down four thousand meters"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea trench",
+            "other": "abyssal plain",
+            "say": "into the absolute blackness of the ocean bottom.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "submersible hull",
+            "other": "deep sea submarine",
+            "say": "The water pressure down here squeezes",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "city bus street",
+            "other": "heavy bus",
+            "say": "with the weight of five heavy city buses resting on your chest.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane hydrate seafloor",
+            "other": "cold seep ocean",
+            "mark": "target",
+            "say": "Your flashlight beam strikes a white mound poking out from the dark mud.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "freezer frost ice",
+            "other": "white frost crystals",
+            "say": "It looks exactly like normal frost from your kitchen freezer.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rov robotic arm",
+            "other": "underwater rov manipulator",
+            "say": "When deep-sea robotic arms scoop up a chunk",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "burning methane ice",
+            "other": "methane ice fire",
+            "say": "and bring it into the air, the slush ignites like gasoline.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic marine bacteria",
+            "other": "microbes microscope",
+            "say": "The secret hides inside millions of tiny microscopic sea microbes",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ocean floor sediment",
+            "other": "deep sea mud",
+            "say": "living deep beneath the seabed.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "marine plankton microscope",
+            "other": "plankton microscope",
+            "say": "These tiny organisms swallow ancient dead plankton buried in the ocean sediment.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep ocean sediment",
+            "other": "seabed core sample",
+            "say": "As they digest this ancient waste,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater gas seep",
+            "other": "methane bubbles ocean",
+            "say": "the microbes belch out massive clouds of invisible methane gas.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "mark": "up",
+            "say": "Normally, gas floats straight up and escapes into the sky."
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "Here, the crushing weight of miles of water"
+          },
+          {
+            "type": "footage",
+            "query": "ice crystal structure",
+            "other": "crystal lattice microscope",
+            "say": "forces water molecules to freeze into tiny microscopic cages.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "clathrate crystal model",
+            "other": "molecular crystal cage",
+            "mark": "lock",
+            "say": "Each frozen cage snaps shut around a molecule of gas,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane hydrate crystals",
+            "other": "gas hydrate crystal",
+            "mark": "lock",
+            "say": "locking it inside a solid crystal prison.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane hydrate lab",
+            "label": "Methane hydrate",
+            "other": "methane clathrate sample",
+            "say": "Scientists call this strange material methane hydrate.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice cube beaker",
+            "other": "ice in glass",
+            "say": "One single cup of this solid ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "gas flame burner",
+            "other": "natural gas flame",
+            "value": "160x",
+            "mark": "up",
+            "say": "packs inside itself over one hundred and sixty cups of explosive natural gas.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "holding burning ice",
+            "other": "burning ice hand",
+            "say": "You can hold a burning lump in your palm,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "water droplet glass",
+            "other": "melting ice drop",
+            "say": "and it will flame until only a small drop of clean water remains.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "storm",
+            "mark": "warning",
+            "say": "Here comes the terrifying twist hidden beneath the waves."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "All fossil fuels",
+                "value": 5000.0,
+                "display": "Fossil fuels"
+              },
+              {
+                "label": "Methane hydrates",
+                "value": 10000.0,
+                "display": "Gas hydrates"
+              }
+            ],
+            "say": "These massive icy deposits hold more energy than all the oil, coal, and gas reserves on Earth combined."
+          },
+          {
+            "type": "footage",
+            "query": "continental slope seabed",
+            "other": "submarine canyon",
+            "mark": "lock",
+            "say": "They act as a frozen anchor, pinning millions of tons of ocean floor firmly in place.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "value": "2 °C",
+            "mark": "warning",
+            "say": "If the deep water warms up by even two degrees,"
+          },
+          {
+            "type": "footage",
+            "query": "melting hydrate bubbles",
+            "other": "decomposing gas hydrate",
+            "say": "the solid ice cages melt into thin air.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater landslide simulation",
+            "other": "turbidity current ocean",
+            "say": "The trapped gas expands instantly, ripping apart entire underwater cliffs in gigantic undersea landslides.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "methane eruption ocean",
+            "other": "gas bubbles sea",
+            "mark": "up",
+            "say": "Massive bubbles of methane race toward the surface like runaway hot air balloons.",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "value": "28x",
+            "items": [
+              {
+                "label": "Carbon dioxide",
+                "value": 1.0,
+                "display": "1x"
+              },
+              {
+                "label": "Methane gas",
+                "value": 28.0,
+                "display": "28x"
+              }
+            ],
+            "say": "Once in the sky, methane traps atmospheric heat twenty-eight times more than carbon dioxide over one human lifetime."
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 0.0,
+            "lon": -140.0,
+            "label": "Warming Pacific",
+            "say": "A sudden release of these frozen reserves could warm the entire planet faster than anything seen in human history."
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "warning",
+            "say": "The ocean floor is not just cold mud; it is a ticking planet-wide furnace frozen in ice."
+          },
+          {
+            "type": "footage",
+            "query": "match igniting flame",
+            "other": "lighting a match",
+            "mark": "question",
+            "say": "Would you dare to light a match near a chunk of ice fresh from the ocean floor?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Burning Deep Ocean Ice",
+          "badge": "160x gas!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Penumbra",
+        "credits": [
+          "null   null (CC BY 4.0), Le Nautile effectuant des opérations de maintenance en environnement p",
+          "Gyrostat (CC BY-SA 4.0), Bus Tisséo nov14 unedited.webm",
+          "null (CC BY 4.0), Echantillonnage d'un bout de carbonate à l'ai",
+          "Pyre42 (CC BY 4.0), Marine Algae",
+          "Hannes Grobe /AWI (CC BY 3.0), PS1376-2 surface hg",
+          "Nobody16w (CC BY-SA 4.0), Isochrysis galbana.ogg",
+          "Nobody16w (CC BY-SA 4.0), Tetraselmis suecica in a vegetative non-motile stage. 02.ogg",
+          "null (CC BY 4.0), Affleurement d'hydrates de gaz et moules (Bat",
+          "Pink Sherbet Photography  from USA (CC BY 2.0), Lovelight Texture -29 Golden Water Droplets C",
+          "null (CC BY 4.0), Hydrate de gaz dans la pince du ROV Victor 60",
+          "Stephane Lesbats (Ifremer) (CC BY 4.0), Campagne GHASS2 - Hydrates de gaz (Ifremer 00",
+          "null (CC BY 4.0), Affleurement d'hydrates de gaz et moules (Bat",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 194,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 198,
+      "video_file_id": "BAACAgUAAxkDAAPGayjqIAGRfmHHI0UsEP4aFyadcb4AAmckAAKczkhVG9xVfmk40TM9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-21T05:47:51+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAPEayjcPKBkplQfsFPeJ-xUxzoHHXoAAj4kAAKczkhV6cS-byIdNqw9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPEayjcPKBkplQfsFPeJ-xUxzoHHXoAAj4kAAKczkhV6cS-byIdNqw9BA",
+      "video_run": "50755929271",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPHayjqIm2jdwE-C_9TtWCtvr35GF0AAmgkAAKczkhVZvqf1WD5B5M9BA"
     }
   }
 }
