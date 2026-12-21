@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182636,
+  "telegram_offset": 265182637,
   "next_job_id": 17,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -4202,7 +4202,7 @@
     },
     "16": {
       "id": "16",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T00:23:44+00:00",
       "script": {
         "topic": "The Boötes Void: The Emptiest Place in Space",
@@ -4513,7 +4513,7 @@
       "script_msg_id": 221,
       "video_msg_id": 225,
       "video_file_id": "BAACAgUAAxkDAAPhayib587AQAZU-I7cDuEPc6YPboYAAkghAAKKA0hVacAJpewyMM09BA",
-      "youtube_id": null,
+      "youtube_id": "vNfHrpjW3T4",
       "parts": [],
       "part_voices": {},
       "clone": {
