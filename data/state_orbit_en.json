@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182637,
+  "telegram_offset": 265182638,
   "next_job_id": 18,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -4531,7 +4531,7 @@
     },
     "17": {
       "id": "17",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T05:19:42+00:00",
       "script": {
         "topic": "The sideways glass rain on exoplanet HD 189733 b",
@@ -4870,7 +4870,7 @@
       "script_msg_id": 230,
       "video_msg_id": 234,
       "video_file_id": "BAACAgUAAxkDAAPqayjeQTABvNl_6ZM3Tf4mkBFqOvUAAvQhAAKKA0hVKbuC5zJCaVE9BA",
-      "youtube_id": null,
+      "youtube_id": "gQ_kht8Ik4g",
       "parts": [],
       "part_voices": {},
       "clone": {
