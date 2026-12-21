@@ -304,29 +304,29 @@ def footage_check(job_id: str) -> None:
     else:  # no job yet (a new channel): write a new script just for this check
         script = writer.write_script(state["topics_done"])
         print(f"  new script: {script['title']}\n{script['script']}\n  tags: {script['tags']}", flush=True)
-    # a job's own scenes if it has them: shows what "new footage" would find, without asking Gemini
-    board = script if script.get("scenes") and script.get("thumbnail") else writer.storyboard(script)
+    script.pop("scenes", None), script.pop("thumbnail", None)
+    board = writer.storyboard(script)
     print("  thumbnail:", board["thumbnail"], flush=True)
     for s in board["scenes"]:
-        print("   ", json.dumps({k: v for k, v in s.items() if k != "say"}, ensure_ascii=False)[:160], flush=True)
-    print("  background:", bool(imagery.backdrop(int(time.time()) % 1000)), flush=True)
-    scenes, t = board["scenes"], 0.0
-    for s in scenes:
-        s["start"], s["end"] = t, t + max(3.0, len(s.get("say", "").split()) / 2.4)
-        t = s["end"]
+        print("   ", json.dumps(s, ensure_ascii=False)[:420], flush=True)
     kinds = {}
-    for s in scenes:
-        kinds[s["type"]] = kinds.get(s["type"], 0) + 1
-    print(f"  {len(scenes)} scenes: {kinds}", flush=True)
+    for s in board["scenes"]:
+        kinds[s.get("show") or s.get("shot") or s["type"]] = kinds.get(s.get("show") or s.get("shot") or s["type"], 0) + 1
+    print(f"  {len(board['scenes'])} scenes: {kinds}", flush=True)
+    # the whole film without a voice, two pictures a second: enough to see what will be on screen
+    from . import animate, video
+
     work = config.WORK_DIR / "footcheck"
-    clips = footage.prepare(scenes, work, budget=900)
-    for i, s in enumerate(scenes):
-        if s["type"] == "footage":
-            n = len(clips.get(i, []))
-            print(f"  scene {i} '{s['query']}': {s['end'] - s['start']:.1f} s needed, {n / 30:.1f} s found", flush=True)
-    print("  credits:", footage.used_credits(), flush=True)
-    names = {"galaxy", "asteroid", "rocket", "neutron_star", "universe", "red_star"}
-    print("  photos:", sorted(imagery.planet_photos(names)), flush=True)
+    work.mkdir(parents=True, exist_ok=True)
+    silence = work / "silence.wav"
+    video.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anoisesrc=a=0.001:d="
+               + str(round(len(script["script"].split()) / 2.15)), str(silence)])
+    config.FPS = 2
+    film = animate.build(silence, dict(script, **board, variant=int(job_id or 7) + 1000), work)
+    sheet = config.WORK_DIR / "sheet"
+    sheet.mkdir(parents=True, exist_ok=True)
+    video.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(film), "-vf",
+               "fps=1/2,scale=216:-1,tile=10x5:padding=4", str(sheet / "check%d.jpg")])
 
 
 def _forwarded(mid: int) -> dict:

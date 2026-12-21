@@ -604,12 +604,13 @@ when the narrator names another person, or a file that only shares a word with t
 cave as hot as a kettle, a spaceship for "body", a university for a scientist). Where the words are only a comparison, choose the story's own subject. Where a scene has a label, the file must show exactly
 the thing the label names. An empty list is better than a wrong picture.
 
-Also give "any": up to 20 further files, the best first, that show the story's own subject (its place, its animals, the
+Also give "any": up to 40 further files, the best first, that show the story's own subject (its place, its animals, the
 very thing it is about or the same thing elsewhere), for scenes that end up without a picture.
 
 Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}], "any": ["p7"]}}"""
 
-LOOK_PROMPT = """This sheet shows numbered pictures chosen for a short documentary.
+LOOK_PROMPT = """This sheet shows pictures chosen for a short documentary. The number of each picture stands in the grey
+strip ABOVE it; the strip and its number are not part of the picture.
 
 Story: {title}
 
@@ -626,17 +627,20 @@ street or a person unrelated to the story (musicians, performers, tourists posin
 A picture with a label must show exactly the thing the label names: a moon labelled "gold ring" is
 "mislabelled". A picture of an animal must be of the animal spoken of or a close relative.
 
-"problem" is one of: "drawing", "text" (coin, document, text, several panels, things drawn on it), "statue", "nudity", "person",
+"problem" is one of: "drawing", "text" (coin, document, several panels, letters or arrows drawn on it; then give those letters in "words"), "statue", "nudity", "person",
 "building", "bars", "dark", "mislabelled", or "" if there is none.
 
 "anywhere": true if the picture could also stand in other parts of this story (it shows the story's subject or
 place), false if it only makes sense with its own words (a hair under a microscope, dew on grass, an elephant in a story about a cave).
 
+"same": the number of an earlier picture on this sheet that looks almost the same to a viewer (the same view, animal or thing in
+the same way), otherwise 0.
+
 Also "poster": the number of the one picture that would make the best poster of this story: at a glance it shows the
 very thing the title is about, large and clear. 0 if none does.
 
 Return ONLY JSON, with a row for every picture:
-{{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": "", "anywhere": true}}], "poster": 1}}"""
+{{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": "", "words": "", "anywhere": true, "same": 0}}], "poster": 1}}"""
 
 
 def _candidates(s: dict, each: int = 5) -> list:
@@ -675,7 +679,7 @@ def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
                 out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:4]
         if not any(out.values()):
             raise ValueError("no files chosen")
-        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:20]
+        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:40]
         return out
 
     return _ask_gemini(CHOOSE_PROMPT.format(
@@ -689,6 +693,17 @@ def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
 HARD = ("drawing", "text", "statue", "nudity", "person", "building", "bars", "dark", "mislabelled")
 
 
+PANELS = re.compile(r"\b(text|letter|label|caption|title|document|page|poster|map|chart|graph|diagram|coin|stamp|panel|collage|"
+                    r"screenshot|logo|sign|arrow|annotat\w*|watermark|slide|figure|pattern)s?\b", re.I)
+
+
+def _number(v) -> int:
+    try:
+        return int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
 def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
     """Gemini looks at the pictures themselves; returns {position: fit} of those that don't belong (fit 1:
     loosely related, better than nothing). Marks the picture that suits the thumbnail best."""
@@ -698,17 +713,17 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
 
     from .writer import _ask_gemini
 
-    wide, tall, cols = 270, 480, 6
-    sheet = Image.new("RGB", (wide * cols, tall * ((len(pieces) - 1) // cols + 1)), "white")
+    wide, tall, strip, cols = 270, 480, 52, 6
+    row = tall + strip
+    sheet = Image.new("RGB", (wide * cols, row * ((len(pieces) - 1) // cols + 1)), "#d8d8d8")
     pen = ImageDraw.Draw(sheet)
     for n, piece in enumerate(pieces):
         img = Image.open(piece["frames"][len(piece["frames"]) // 2]).convert("RGB")
         w = min(img.width, int(img.height * 9 / 16))  # the part that is seen
         img = img.crop(((img.width - w) // 2, 0, (img.width + w) // 2, img.height)).resize((wide - 6, tall - 6))
-        x, y = n % cols * wide, n // cols * tall
-        sheet.paste(img, (x, y))
-        pen.rectangle((x, y, x + 74, y + 54), fill="white")
-        pen.text((x + 8, y + 4), str(n + 1), fill="black", font=ImageFont.load_default(size=42))
+        x, y = n % cols * wide, n // cols * row
+        sheet.paste(img, (x, y + strip))
+        pen.text((x + 8, y + 2), str(n + 1), fill="black", font=ImageFont.load_default(size=42))
     data = BytesIO()
     sheet.save(data, "JPEG", quality=85)
     (workdir / "chosen.jpg").write_bytes(data.getvalue())
@@ -719,7 +734,7 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
     def check(d):
         d = d if isinstance(d, dict) else {"pictures": d}
         rows = {int(x["picture"]) - 1: (int(x.get("fit", 0)), str(x.get("problem") or ""), str(x.get("shows", "")),
-                                           x.get("anywhere", True) is not False)
+                                           x.get("anywhere", True) is not False, _number(x.get("same")) - 1, str(x.get("words") or ""))
                 for x in d["pictures"]}
         if len([n for n in rows if 0 <= n < len(pieces)]) < len(pieces) * 0.8:
             raise ValueError("not every picture was looked at")
@@ -728,8 +743,14 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
     seen = _ask_gemini(LOOK_PROMPT.format(title=title, lines=lines), check,
                       "check of the pictures", images=[data.getvalue()], light=True, sharp=True)
     bad = {}
-    for n, (fit, problem, shows, anywhere) in seen["rows"].items():
+    for n, (fit, problem, shows, anywhere, same, words) in sorted(seen["rows"].items()):
         if not 0 <= n < len(pieces):
+            continue
+        if problem == "text" and fit >= 2 and not re.search(r"[^\W\d]{2}", words) and not PANELS.search(shows):
+            problem = ""  # no letters named and nothing of the kind described: a plain picture
+        if 0 <= same < n and same not in bad and pieces[same]["scene"] != pieces[n]["scene"]:
+            bad[n] = 0
+            print(f"  '{scenes[pieces[n]['scene']]['query']}' looks like picture {same + 1}: {shows[:80]}", flush=True)
             continue
         pieces[n].update(fit=fit, anywhere=anywhere)
         if problem == "mislabelled":
@@ -790,6 +811,28 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
     return _prepare_by_title(scenes, workdir, budget, shuffle)
 
 
+def _twin(got: list, prints: dict, scene: int) -> int:
+    """Scene number + 1 whose picture this one repeats (the same photo under another name, another cut
+    of the same film), or 0. Compares tiny grey versions; remembers this one if it is new."""
+    from PIL import Image
+
+    try:
+        img = Image.open(got[len(got) // 2]).convert("L")
+        w = min(img.width, int(img.height * 9 / 16))
+        small = list(img.crop(((img.width - w) // 2, 0, (img.width + w) // 2, img.height)).resize((9, 16)).getdata())
+        rows = [small[k:k + 9] for k in range(0, 144, 9)]
+        bits = [a > b for r in rows for a, b in zip(r, r[1:])]
+    except (OSError, TypeError, ValueError):
+        return 0
+    if not 8 < sum(bits) < len(bits) - 8:  # next to nothing in it to tell it by
+        return 0
+    for other, (where, seen) in prints.items():
+        if where != scene and len(bits) == len(seen) and sum(a != b for a, b in zip(bits, seen)) <= 8:
+            return where + 1
+    prints[str(got[0])] = (scene, bits)
+    return 0
+
+
 def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, title: str, subject: list) -> dict:
     import random
 
@@ -839,7 +882,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
     pieces, count, loose = {i: [] for i in wanted}, 0, {}
-    for turn in range(3):
+    prints = {}  # what every picture kept so far looks like
+    for turn in range(4):
         new = []
         for i in wanted:
             seconds = scenes[i]["end"] - scenes[i]["start"] + 0.6
@@ -860,6 +904,9 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                     still = _fetch_photo(ref, workdir / f"photo{i}_{count}.jpg")
                     got = [still] * int(min(left, 6.0) * 30 + 1) if still else []
                 used.add(ref)
+                if got and (twin := _twin(got, prints, i)):
+                    print(f"  already seen in this video, for '{scenes[twin - 1]['query']}': {ABOUT.get(ref, '')[:80]}", flush=True)
+                    got = []
                 if got:
                     piece = {"scene": i, "ref": ref, "frames": got}
                     pieces[i].append(piece)

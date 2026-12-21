@@ -69,6 +69,55 @@ def caption_groups(words: list, max_words: int = 3, max_chars: int = 22) -> list
     return out
 
 
+def _plain(word: str) -> str:
+    return re.sub(r"[^\w\u0980-\u09ff]", "", str(word).lower())
+
+
+def cue_words(s: dict, words: list) -> None:
+    """s["cues"]: the second of the scene at which each part of its drawing is spoken of; s["vat"]: when
+    its number is said. The storyboard names the words ("on"); a part without one is left to the drawing."""
+    if s["type"] not in ("explain", "shot", "footage"):
+        return
+    said, d = [_plain(w["w"]) for w in words], s["end"] - s["start"]
+
+    def when(phrase, after=0):
+        want = [x for x in map(_plain, str(phrase or "").split()) if x]
+        for k in range(after, len(said)):
+            if want and said[k:k + len(want)] == want or want and len(want[0]) > 3 and said[k].startswith(want[0]):
+                return k
+        return None
+
+    def second(k):
+        return round(min(max(0.15, words[k]["s"] - s["start"] - 0.1), max(0.15, d - 1.0)), 2)
+
+    on = s.get("on") or []
+    if s.get("value") and s["type"] != "explain":
+        k = when(on[0]) if on else None
+        if k is None:
+            k = next((j for j, w in enumerate(said) if re.search(r"[0-9০-৯]", w)), None)
+        if k is not None:
+            s["vat"] = second(k)
+        return
+    if not on and not s.get("items"):
+        return
+    parts = len(s.get("items") or s.get("labels") or on)
+    cues, after = [], 0
+    for i in range(parts):
+        k = when(on[i], after) if i < len(on) else None
+        if k is None and s.get("items"):  # the words of the part itself
+            k = when(str(s["items"][i].get("text", "")).split(" ")[0], after)
+        cues.append(None if k is None else second(k))
+        after = after if k is None else k + 1
+    if any(c is not None for c in cues):  # parts without a word come between their neighbours
+        for i, c in enumerate(cues):
+            if c is None:
+                left = cues[i - 1] if i else 0.3
+                gap = next((j for j in range(i, parts) if cues[j] is not None), None)
+                right = cues[gap] if gap is not None else max(left, d - 1.0)
+                cues[i] = round(left + (right - left) / ((gap if gap is not None else parts) - i + 1), 2) if i else round(min(0.3, right), 2)
+        s["cues"] = cues
+
+
 def timeline(plan: dict, total: float) -> dict:
     """Place every scene at the moment its part of the script is spoken."""
     script = plan["script"]
@@ -81,9 +130,12 @@ def timeline(plan: dict, total: float) -> dict:
         idx = min(n - 1, round(cum / sum(counts) * n))
         starts.append(0.0 if not starts else words[idx]["s"] - 0.15)
         cum += c
+    cum = 0
     for i, s in enumerate(scenes):
         s["start"] = max(0.0, starts[i])
         s["end"] = starts[i + 1] if i + 1 < len(scenes) else total
+        first, cum = round(cum / sum(counts) * n), cum + counts[i]
+        cue_words(s, words[max(0, first - 1):round(cum / sum(counts) * n) + 1])
     return {
         "duration": total,
         "brand": config.CHANNEL_NAME,
@@ -452,10 +504,11 @@ def sound_events(data: dict) -> list:
         if s.get("tr") in TRANSITION_SOUNDS:
             name, db = TRANSITION_SOUNDS[s["tr"]]
             add(max(0.0, t0 - 0.1), name, db)
-        if s.get("value"):
+        if s.get("value") and kind != "explain":
+            at = t0 + s.get("vat", 0.25)
             for k in range(6):
-                add(t0 + 0.3 + k * 0.13, "tick", -6)
-            add(t0 + 1.25, "boom", -8)
+                add(at + 0.05 + k * 0.13, "tick", -6)
+            add(at + 1.0, "boom", -8)
         if s.get("mark"):
             add(t0 + 0.4, "pop", -2)
         if kind == "shot":
@@ -480,6 +533,24 @@ def sound_events(data: dict) -> list:
                 add(t0 + 0.2, "zip", -6)
             else:
                 add(t0 + 0.1, "air", -2)
+        elif kind == "explain":
+            show, parts = s["show"], len(s.get("items") or [0, 0])
+            cues = s.get("cues") or [0.35 + k * max(0.7, (d - 1) / parts) for k in range(parts)]
+            if show in ("meter", "share"):
+                add(t0 + cues[0], "pop", -4)
+                for k in range(8):
+                    add(t0 + cues[-1] + k * 0.15, "tick", -5)
+                add(t0 + cues[-1] + 1.3, "boom", -6)
+            elif show in ("particles", "forces"):
+                add(t0 + cues[0], "zip", -6)
+                add(t0 + cues[-1], "riser", -6)
+            else:
+                for k, c in enumerate(cues):
+                    add(t0 + c, "pop", -3)
+                    if k and show in ("chain", "cycle", "history"):
+                        add(t0 + c - 0.25, "whoosh", -12)
+                if show == "flow":
+                    add(t0 + cues[-1], "air", -2)
         elif kind == "hook":
             add(t0 + 0.15, "boom", -4)
             add(t0 + 0.8, "chime", -6)
@@ -690,6 +761,44 @@ def cinematic(scenes: list) -> list:
 
 
 SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
+SUNS = {"moon": "earth", "exoplanet": "red_star", "io": "jupiter", "europa": "jupiter", "ganymede": "jupiter", "callisto": "jupiter",
+        "titan": "saturn", "enceladus": "saturn", "triton": "neptune"}
+
+
+def vary(scenes: list, queries: list, style: int) -> None:
+    """The last guard against the same picture again and again (the storyboard is asked to avoid it):
+    another real clip of the subject on Earth channels, another kind of shot in space."""
+    from .writer import repeats
+
+    queries = [q for q in queries or [] if q.lower() not in {str(s.get("query", "")).lower() for s in scenes}]
+    for turn in range(3):
+        again = repeats(scenes)
+        if not again:
+            return
+        for i in again:
+            s, body = scenes[i], scenes[i].get("body") or "galaxy"
+            if s["type"] == "explain":
+                continue  # another drawing of the same kind is still another picture
+            if config.TOPIC == "earth" or s["type"] == "footage":
+                if queries and turn == 0:
+                    s.update(type="footage", query=queries.pop(0), other="")
+                    s.pop("shot", None)
+                    continue
+                if config.TOPIC == "earth":
+                    continue
+            solid = body not in ("galaxy", "nebula", "universe", "black_hole", "rocket")
+            choices = [{"shot": "orbit", "center": SUNS.get(body, "sun"), "orbiter": body}] if solid and body not in ("sun", "red_star", "blue_star") else []
+            choices += [{"shot": "gravity", "body": body, "orbiter": "asteroid"}] if solid or body == "black_hole" else []
+            choices += [{"shot": "magnetic", "body": body}] if solid and body in ("sun", "earth", "jupiter", "saturn", "neutron_star", "red_star") else []
+            choices += [{"shot": k} for k in ("nebula", "universe", "galaxy", "travel")]
+            if turn or style % 2:
+                choices = choices[1:] + choices[:1]
+            for c in choices:
+                trial = {k: v for k, v in s.items() if k not in (*SAME_SHOT, "query", "other", "labels", "ratio", "label")}
+                trial.update(c, type="shot")
+                if i not in repeats([*scenes[:i], trial, *scenes[i + 1:]]):
+                    scenes[i] = trial
+                    break
 
 
 def join_shots(scenes: list, style: int) -> None:
@@ -699,7 +808,7 @@ def join_shots(scenes: list, style: int) -> None:
         if s["type"] != "shot":
             first = None
             continue
-        if first and all(s.get(k) == (first["asked"] if k == "shot" else first.get(k)) for k in SAME_SHOT) and s["end"] - first["g0"] < 16:
+        if first and all(s.get(k) == (first["asked"] if k == "shot" else first.get(k)) for k in SAME_SHOT) and s["end"] - first["g0"] < 11:
             s["g0"], s["v"], s["cam"] = first["g0"], first["v"], first["cam"]
             s["shot"] = first["shot"]
         else:
@@ -752,7 +861,28 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
     fill = [j for j, (i, _) in enumerate(stills) if not scenes[i].get("own")]
     if len(fill) < 3:  # too few pictures of the subject itself
         fill = list(range(len(stills)))
-    sharp, soft, turn = {}, {}, {}
+    sharp, soft, turn, shown = {}, {}, {}, set()
+
+    def views(j) -> list:
+        """The parts of a still that have not been on screen: (left, top, right, bottom). The scene it was
+        found for shows its middle."""
+        w, h = stills[j][1].size
+        tall, parts = int(h * 9 / 16), []
+        if w > tall * 2:
+            parts = [(int((w - tall) * x), 0, int((w - tall) * x) + tall, h) for x in (0.1, 0.9)]
+        if h >= 1500 and w >= 900:  # large enough to look closer at a corner of it
+            q = int(min(h * 0.5, w * 16 / 9 * 0.5))
+            parts += [(int((w - q * 9 / 16) * x), int((h - q) * y), int((w - q * 9 / 16) * x + q * 9 / 16), int((h - q) * y) + q)
+                      for x, y in ((0.08, 0.1), (0.92, 0.9))]
+        return [v for v in parts if (j, v) not in shown]
+
+    def fresh(i: int) -> int | None:
+        """A still with something unseen left, close to scene i but not the one shown right beside it."""
+        order = sorted((j for j in fill if views(j)), key=lambda j: (turn.get(j, 0), abs(stills[j][0] - i) < 2, abs(stills[j][0] - i)))
+        if not order:
+            return nearest(i)
+        turn[order[0]] = turn.get(order[0], 0) + 1
+        return order[0]
 
     def nearest(i: int, spread: int = 0) -> int | None:
         """The still closest to scene i that has been used least."""
@@ -763,18 +893,15 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         return order[0]
 
     def pic(j, again: bool = True):
-        """A still for the whole screen. The scene it was found for shows the middle of it, so a wide
-        photo used again shows its left side, then its right side: not the same view twice."""
+        """A still for the whole screen: a part of it that has not been seen yet, if there is one."""
         if j is None:
             return None
-        img = stills[j][1]
-        tall = int(img.height * 9 / 16)
-        view = turn.get(j, 0) % 3 if again and img.width > tall * 2 else 0
+        left = views(j) if again else []
+        view = left[0] if left else None
+        if view:
+            shown.add((j, view))
         if (j, view) not in sharp:
-            if view:
-                x = int((img.width - tall) * (0.1 if view == 1 else 0.9))
-                img = img.crop((x, 0, x + tall, img.height))
-            sharp[j, view] = add(img, False)
+            sharp[j, view] = add(stills[j][1].crop(view) if view else stills[j][1], False)
         return sharp[j, view]
 
     def ground(j):
@@ -799,10 +926,10 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
             if s["type"] == "hook":
                 s["pic"] = pic(best, again=False)
             elif s["type"] in ("body", "outro", "diagram", "footage"):
-                s["pic"] = pic(nearest(i))
+                s["pic"] = pic(fresh(i))
             if s["type"] == "steps":
                 for st in s.get("steps") or []:
-                    st["pic"] = pic(nearest(i))
+                    st["pic"] = pic(fresh(i))
             s["bg"] = ground(nearest(i))
         else:
             if best is not None and ((s["type"] == "hook" and variant % 2) or (s["type"] == "outro" and variant % 3 == 0)):
@@ -856,6 +983,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["style"] = style
     data["topic"] = config.TOPIC
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
+    if cinema:
+        vary(data["scenes"], plan.get("image_queries"), style)
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=900,
@@ -868,6 +997,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
                 s.pop(key, None)
             if config.TOPIC != "earth" or not clips:
                 s.update(cinematic([dict(s, type="body", query=None)])[0])
+        if empty and config.TOPIC != "earth":
+            vary(data["scenes"], [], style + 1)
         if empty:
             join_shots(data["scenes"], style)
     import json as _json

@@ -1178,7 +1178,7 @@ function overlay(s, p, d, a) {
   const q = (a && a.at) || { x: W / 2, y: 820, r: 120 }, r = Math.min(q.r, 420), t = p;
   if (s.mark) sign(s.mark, clamp(q.x, 140, W - 140), clamp(q.y, 420, 1150) + (s.value && /up|lock|question|warning/.test(s.mark) ? Math.min(2 * r, 420) + 190 : 0), a ? r : 60, p - 0.35, t);
   if (a && a.marks && s.labels) s.labels.slice(0, 3).forEach((l, i) => {  // names down the right side, each with a line to its layer
-    const m = a.marks[Math.min(i, a.marks.length - 1)], k = easeOut((p - 0.9 - i * 0.6) / 0.5); if (!m || k <= 0) return;
+    const m = a.marks[Math.min(i, a.marks.length - 1)], k = easeOut((p - (s.cues ? s.cues[Math.min(i, s.cues.length - 1)] : 0.9 + i * 0.6)) / 0.5); if (!m || k <= 0) return;
     const y = 1180 + i * 78 - 39 * (s.labels.length - 1), x = 560; X.save(); X.globalAlpha *= k; X.strokeStyle = YELLOW; X.fillStyle = YELLOW; X.lineWidth = 4;
     X.beginPath(); X.arc(m.x, m.y, 10, 0, 7); X.fill(); X.beginPath(); X.moveTo(m.x, m.y); X.lineTo(lerp(m.x, 240 + i * 70, k), lerp(m.y, y, k)); X.lineTo(lerp(m.x, x - 20, k), lerp(m.y, y, k)); X.stroke(); X.restore();
     X.font = font(58); glowText(bnDigits(l), x, y, Math.min(58, 58 * (W - x - 50) / X.measureText(bnDigits(l)).width), WHITE, k, "left");
@@ -1186,7 +1186,7 @@ function overlay(s, p, d, a) {
   else if (a && (s.from_label || s.small_label)) { nameTag(s.from_label || s.small_label, a.at, r, p, 0.3, -1, !!s.value); if (a.at2 && (a.k == null || a.k > 0.45)) nameTag(s.to_label || s.big_label, a.at2, Math.min(a.at2.r, 420), p, 0.3, 1, !!s.value); }
   else if (s.label) { if (a && (s.shot === "globe" || s.place)) nameTag(s.label, a.at, 20, p, s.place ? 0.6 : Math.min(2, d * 0.45)); else { const k = easeOut((p - 0.3) / 0.5); X.save(); X.globalAlpha *= k; X.fillStyle = YELLOW; X.font = font(50); const w = X.measureText(bnDigits(s.label)).width; X.fillRect(W / 2 - w / 2 * k, 1352, w * k, 4); X.restore(); glowText(bnDigits(s.label), W / 2, 1312, 50, WHITE, k); } }
   if (s.value) {
-    const k = backOut((p - 0.25) / 0.4), str = counting(s.value, easeOut((p - 0.25) / 1.1)); X.font = font(150);
+    const at = s.vat ?? 0.25, k = backOut((p - at) / 0.4), str = counting(s.value, easeOut((p - at) / 1.1)); X.font = font(150);
     const full = X.measureText(bnDigits(String(s.value))).width, size = Math.min(150, 150 * 930 / full), y = a ? clamp(q.y - r - 150, 330, 1150) : 470;
     if (k > 0) glowText(str, W / 2, y, size * (0.7 + 0.3 * k), CORALS, clamp(k));
   }
@@ -2151,5 +2151,6 @@ window.frame = function (t) {
   return true;
 };
 </script>
+<script src="explain.js"></script>
 </body>
 </html>

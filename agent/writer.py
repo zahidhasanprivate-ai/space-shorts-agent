@@ -23,6 +23,9 @@ Vary how sentences begin: at most three in the whole script may begin with "So" 
 describes something that happens and can be shown (something moves, falls, grows, swallows, breaks). Make people feel it is about
 them: compare sizes, times and dangers with things from everyday life (a playing field, a bus ride,
 a cup of tea, the length of one sleep), say what they would see, hear or feel if they stood there.
+Never only state a surprising fact: explain it. For every "what", say why or how it happens, one cause
+at a time in plain words (this heats up, so that melts, so it rises), with a comparison people can picture, so
+that a child of twelve could retell how it works. At least a third of the script is this explaining.
 Keep every sentence short. {voice_rules} Keep the science accurate: no made-up numbers, no myths stated as fact,
 every year, temperature and size as the sources give it, every comparison worked out.
 End with one short line that invites a comment (a question to the viewer).
@@ -197,7 +200,23 @@ def write_script(topics_done: list) -> dict:
     done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
     lo, hi = (330, 380) if config.LANG == "bn" else (370, 420)
     prompt = PROMPT.format(done=done, min_words=lo, max_words=hi, n_images=config.IMAGES_PER_VIDEO, **_words())
-    return check_script(_ask_gemini(prompt, _validate, "script"))
+    short = []
+
+    def long_enough(data):
+        data, n = _validate(data), len(str(data["script"]).split())
+        if n < 0.85 * lo:  # the smaller models stop early: half a story explains nothing
+            short.append((n, data))
+            raise WriterError(f"only {n} words, asked for {lo}-{hi}")
+        return data
+
+    try:
+        script = _ask_gemini(prompt, long_enough, "script")
+    except WriterError:
+        if not short:
+            raise
+        n, script = max(short, key=lambda x: x[0])
+        print(f"  no script was long enough: using the longest, {n} words", flush=True)
+    return check_script(script)
 
 
 CHECK_PROMPT = """You are the fact checker and copy editor of a science channel. Check this {language} narration.
@@ -293,7 +312,7 @@ def default_body() -> str:
 
 
 SETTINGS = ("ocean", "ice", "fire", "forest", "desert", "cave", "storm", "sky", "space")
-SCENE_TYPES = ("shot", "hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
+SCENE_TYPES = ("shot", "explain", "hook", "body", "number", "distance", "compare", "bars", "travel", "orbit", "explosion",
                "zoom", "list", "footage", "diagram", "steps", "timeline", "outro")
 
 SHOTS = {
@@ -331,6 +350,52 @@ SHOTS = {
 }
 MARKS = ("up", "down", "lock", "target", "arrow", "cross", "check", "question", "warning")
 
+SCENE_KINDS = """Scene types:
+- "shot": a moving 3D shot. fields: shot (one of the list below) and that shot's own fields.
+{shots}
+- "footage": real video filling the screen. fields: query (1-3 plain English words naming a real
+  object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
+  the name of the place, animal or thing, only when viewers can't know it), other (a second, simpler
+  query for the same idea, in case nothing is found). Every footage scene gets
+  a DIFFERENT, concrete query; never a vague one like "deep space void". Free libraries have photos of
+  places, animals, rocks, weather, machines; they have nothing for feelings, for what happens inside a body, or for
+  "explorer sweating". When the words are about such a thing, or only a comparison, show the story's
+  own subject instead (its place, its rocks, its water), seen from another side.
+- "explain": a drawing that explains, growing part by part exactly while the words are spoken. Such a scene
+  may be longer (up to 9 seconds of speech), so that its parts are said one after another. fields: show (one of
+  the list below) with that one's own fields, and "on": for every part, in order, the exact word of "say" at
+  which it must appear (copied letter by letter).
+    "meter": a thermometer or dial climbs from what everybody knows to this. fields: what (temperature, speed, pressure,
+      depth, height, weight, time or force), value and ref_value (plain numbers in the same unit), display and ref_display
+      (with the unit), label and ref_label (what each one is). parts: the known one, this one
+    "particles": molecules in a box, one state turning into another. fields: from, to (gas, liquid or solid), kind (water, or
+      leave out), squeeze (true if pressure does it), hot (true if it stays hot), from_label, to_label. parts: before, the change
+    "forces": arrows pulling in against arrows pushing out. fields: body or icon (the thing in the middle), in_label, out_label
+      (one may be left out), wins (in, out or leave out). parts: in, out
+    "flow": something streams from one thing to another. fields: kind (heat, light, gas, water, lava, electricity, matter), from and
+      to (each {{"body" or "icon", "text"}}), label. parts: from, to, label
+    "chain": 2-4 causes, each leading to the next. fields: items: [{{"icon" or "body", "text"}}]
+    "cycle": 3-4 steps that come round again and again. fields: items as in chain
+    "versus": two things compared. fields: items: 2 of {{"icon" or "body", "text", "display" (optional number)}}
+    "section": the ground, sea, ice or air cut open, a marker going down through it. fields: kind (ground, ocean, ice, air),
+      items: 2-5 of {{"text", "display" (optional depth or height)}}, the top one first
+    "share": a hundred dots, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
+    "history": 2-4 moments on a line. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
+  "icon" is one single emoji that shows the thing itself. Every "text" and label is 1-4 {language} words.
+- "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
+  [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
+
+Any shot or footage scene may also have:
+- "on": for "value", a list with the exact word of "say" at which the number is spoken; for the labels of
+  "layers", the word at which each one is named.
+- "value": the number being said in that scene, very short, with its unit ({ex_measure}, {ex_speed});
+  it appears glowing over the picture. At most 16 characters, only numbers from the narration.
+- "mark": one sign that shows what is said: up, down, lock (stuck, fixed), target (this one here),
+  arrow (look at this), cross (wrong, not so), check (true), question, warning. Use it in about one
+  scene in four, only where it really fits.
+
+"""
+
 STORYBOARD_PROMPT = """You are the director of a YouTube Shorts channel in {language} about {about}.
 Work like the best animated science Shorts: there are no titles or text cards. The picture itself
 tells the story: while a phrase is spoken, exactly THAT is happening on screen. If the narration
@@ -344,33 +409,16 @@ Title: {title}
 Narration:
 {script}
 
-Scene types:
-- "shot": a moving 3D shot. fields: shot (one of the list below) and that shot's own fields.
-{shots}
-- "footage": real video filling the screen. fields: query (1-3 plain English words naming a real
-  object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
-  the name of the place, animal or thing, only when viewers can't know it), other (a second, simpler
-  query for the same idea, in case nothing is found). Every footage scene gets
-  a DIFFERENT, concrete query; never a vague one like "deep space void". Free libraries have photos of
-  places, animals, rocks, weather, machines; they have nothing for feelings, for what happens inside a body, or for
-  "explorer sweating". When the words are about such a thing, or only a comparison, show the story's
-  own subject instead (its place, its rocks, its water), seen from another side.
-- "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
-  [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
-
-Any shot or footage scene may also have:
-- "value": the number being said in that scene, very short, with its unit ({ex_measure}, {ex_speed});
-  it appears glowing over the picture. At most 16 characters, only numbers from the narration.
-- "mark": one sign that shows what is said: up, down, lock (stuck, fixed), target (this one here),
-  arrow (look at this), cross (wrong, not so), check (true), question, warning. Use it in about one
-  scene in four, only where it really fits.
-
-{mix}
-Cut often, but let a thought continue: two neighbouring scenes may use the same shot with the same
-fields (then the camera simply goes on, and only value or mark changes). Otherwise change the shot
-every time, and use as many different shots as the story allows. The first scene must be the most
+""" + SCENE_KINDS + """{mix}
+Explain while it is told: wherever the narrator says how or why something happens, how big, hot, deep or fast it is,
+what it is made of, or what leads to what, use "explain" (or bars, compare, layers, gravity, orbit), so the viewer SEES the
+reason at that very word. At least a quarter of the scenes explain in this way, with at least four different kinds of "show",
+none more than twice, never three explaining scenes in a row.
+Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
+goes on, only value or mark changes), never three. Otherwise change the shot every time, and use as many different
+shots as the story allows; the same shot with the same fields comes back at most once, much later. The first scene must be the most
 striking picture of the whole video; the last one a picture that stays in the mind. Show the same
-single object ("planet" with the same body) in at most four scenes: show what it DOES instead (its
+single object ("planet" with the same body) in at most three scenes: show what it DOES instead (its
 gravity, its magnetism, its inside, what it swallows or burns, how big it is next to something known).
 "compare" is only for the true SIZES of two worlds or stars (never a black hole, galaxy or cloud); its labels are just their names.
 A label must name exactly the thing drawn. A planet of another star is always "exoplanet", never Jupiter or another planet we know.
@@ -417,7 +465,168 @@ def storyboard(script: dict) -> dict:
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
         n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], **_words(),
     )
-    return _ask_gemini(prompt, _validate_scenes, "storyboard")
+    return _more_varied(script, _ask_gemini(prompt, _validate_scenes, "storyboard"))
+
+
+LIMITS = {"planet": 3, "globe": 1}  # how often one shot of the same thing may come; two is the rule
+SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
+OLD_SHOTS = {"orbit": "orbit", "distance": "distance", "compare": "compare", "travel": "travel", "explosion": "explosion"}
+EXPLAINING = ("explain", "bars", "number", "diagram", "steps", "timeline")
+
+
+def repeats(scenes: list) -> list:
+    """The scenes (by position) that show again what the viewer has already seen enough of."""
+    out, seen, run, last = [], {}, 0, None
+    for i, s in enumerate(scenes):
+        kind = s.get("shot") if s["type"] == "shot" else OLD_SHOTS.get(s["type"])
+        if kind or s["type"] in ("body", "hook", "outro"):
+            kind = kind or "planet"
+            key = (kind, *(str(s.get(k)) for k in SAME_SHOT[1:]))
+        elif s["type"] == "footage":
+            kind, key = "footage", ("footage", str(s.get("query", "")).lower())
+        elif s["type"] == "explain":
+            kind, key = "explain", ("explain", s["show"])
+        else:
+            last = None
+            continue
+        run = run + 1 if key == last and kind != "footage" else 1
+        last = key
+        if run == 1:
+            seen[key] = seen.get(key, 0) + 1
+        most = 1 if kind == "footage" else LIMITS.get(kind, 2)
+        if run > 2 or seen[key] > most:
+            out.append(i)
+            if run == 1:
+                seen[key] -= 1
+            last, run = (last, run) if run > 1 else (None, 0)
+    return out
+
+
+VARY_PROMPT = """You are the director of a YouTube Shorts channel in {language} about {about}. The storyboard
+below shows some pictures again and again, which bores the viewer. Give the scenes listed at the end NEW pictures.
+
+Title: {title}
+Storyboard (scene number, what is shown, the words spoken):
+{board}
+
+{kinds}
+{mix}
+"moon" is only our own Moon. A planet of another star is always "exoplanet". "body", "center", "orbiter", "victim", "from", "to",
+"small", "big" must be one of: {bodies}.
+All text in {language}. Never invent facts: only numbers from the narration, or ones everybody knows (water boils at 100 degrees).
+
+Change exactly these scenes: {change}. {why}
+Each must show what its own words say, and none may repeat a picture used anywhere else in the storyboard.
+Return ONLY JSON: {{"scenes": [{{"scene": 7, "type": "...", ...its fields}}]}} without "say"."""
+
+
+def _more_varied(script: dict, board: dict) -> dict:
+    """Ask once or twice for other pictures where the storyboard repeats itself or explains too little."""
+    for _ in range(2):
+        scenes = board["scenes"]
+        again = repeats(scenes)
+        few = max(0, max(4, round(len(scenes) * 0.2)) - sum(s["type"] in EXPLAINING for s in scenes))
+        plain = [i for i, s in enumerate(scenes) if 0 < i < len(scenes) - 1 and i not in again and s["type"] not in EXPLAINING
+                 and s.get("shot") not in ("compare", "layers", "gravity", "orbit", "globe")] if few > len(again) else []
+        plain = plain[::max(1, len(plain) // max(1, few - len(again)))][: few - len(again)] if plain else []
+        change = sorted({*again, *plain})
+        if len(change) < 2 and not again:
+            break
+        print(f"  {len(again)} scenes repeat a picture, {few} more should explain: asking for {len(change)} new ones", flush=True)
+
+        def look(s):
+            return ", ".join(f"{k}={v}" for k, v in s.items() if k not in ("say", "on"))[:160]
+
+        def merge(data):
+            rows = data["scenes"] if isinstance(data, dict) else data
+            new = {int(r["scene"]): {k: v for k, v in r.items() if k not in ("scene", "say")} for r in rows if isinstance(r, dict)}
+            merged = [dict(new[i], say=s["say"]) if i in change and i in new else s for i, s in enumerate(scenes)]
+            done = _validate_scenes(dict(board, scenes=json.loads(json.dumps(merged))))
+            if len(done["scenes"]) != len(scenes) or len(repeats(done["scenes"])) > len(again):
+                raise WriterError("the new pictures are no better")
+            return dict(board, scenes=done["scenes"])
+
+        why = "At least %d of them must be of the type explain." % few if few else ""
+        try:
+            board = _ask_gemini(VARY_PROMPT.format(
+                title=script["title"], board="\n".join(f"{i}. [{look(s)}] {s['say']}" for i, s in enumerate(scenes)),
+                kinds=SCENE_KINDS.format(shots="\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items()), **_words()),
+                mix=MIX[config.TOPIC], bodies=", ".join(b for b in bodies() if b != "rocket"), change=", ".join(map(str, change)),
+                why=why, **_words()), merge, "more varied pictures", light=True, sharp=True)
+        except WriterError as e:
+            print(f"  the pictures stay as they are: {str(e)[:200]}", flush=True)
+            break
+    return board
+
+
+SHOWS = ("meter", "particles", "forces", "flow", "chain", "cycle", "versus", "section", "share", "history")
+HOW_MANY = {"chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4)}
+
+
+def _tidy_explain(s: dict) -> bool:
+    """Keep what the drawing can use; False if it cannot be drawn from this."""
+    def words(v, most=34):
+        return re.sub(r"\s+", " ", str(v or "")).strip()[:most]
+
+    def part(x):  # {"icon" or "body", "text", "display"}
+        x = x if isinstance(x, dict) else {"text": x}
+        out = {k: words(x.get(k), n) for k, n in (("text", 40), ("display", 18)) if words(x.get(k))}
+        if x.get("body") in bodies() and (config.TOPIC == "space" or x["body"] in EARTH_BODIES):
+            out["body"] = x["body"]
+        icon = re.sub(r"[\x00-\x7f\s\u0980-\u09ff]", "", str(x.get("icon") or ""))
+        if icon and len(icon) <= 7:
+            out["icon"] = icon
+        return out
+
+    show = s.get("show")
+    if show not in SHOWS:
+        return False
+    for key in ("label", "ref_label", "from_label", "to_label", "in_label", "out_label"):
+        if key in s:
+            s[key] = words(s[key])
+            if not s[key]:
+                s.pop(key)
+    for key in ("display", "ref_display"):
+        if key in s:
+            s[key] = words(s[key], 18)
+    s.pop("mark", None)
+    if show in HOW_MANY:
+        lo, hi = HOW_MANY[show]
+        items = [part(x) for x in (s.get("items") if isinstance(s.get("items"), list) else [])]
+        s["items"] = [x for x in items if x.get("text") or x.get("display")][:hi]
+        return len(s["items"]) >= lo
+    if show == "meter":
+        s["value"] = _num(s.get("value"), float("nan"))
+        ref = _num(s.get("ref_value"), float("nan"))
+        if s["value"] != s["value"] or not s.get("display") or not re.search(r"[0-9০-৯]", s["display"]):
+            return False
+        if ref != ref or not s.get("ref_display") or not s.get("ref_label") or ref == s["value"]:
+            for key in ("ref_value", "ref_display", "ref_label"):
+                s.pop(key, None)
+        else:
+            s["ref_value"] = ref
+        if s.get("what") != "temperature" and (s["value"] <= 0 or s.get("ref_value", 1) < 0):
+            return False
+        return "ref_value" in s or s.get("what") == "temperature"
+    if show == "share":
+        s["value"] = _num(s.get("value"))
+        s["display"] = s.get("display") or f"{s['value']:g}%"
+        return 1 <= s["value"] <= 99
+    if show == "particles":
+        states = ("gas", "liquid", "solid")
+        s["from"] = s.get("from") if s.get("from") in states else "gas"
+        s["to"] = s.get("to") if s.get("to") in states else s["from"]
+        return s["from"] != s["to"] or bool(s.get("squeeze") or s.get("hot"))
+    if show == "forces":
+        thing = part(s)
+        for key in ("body", "icon"):
+            s.pop(key, None)
+        s.update({k: thing[k] for k in ("body", "icon") if k in thing})
+        if s.get("wins") not in ("in", "out"):
+            s.pop("wins", None)
+        return bool((s.get("body") or s.get("icon")) and (s.get("in_label") or s.get("out_label")))
+    s["from"], s["to"] = part(s.get("from")), part(s.get("to"))  # flow
+    return all(x.get("body") or x.get("icon") for x in (s["from"], s["to"]))
 
 
 def _num(v, default=0.0) -> float:
@@ -487,6 +696,16 @@ def _validate_scenes(data: dict) -> dict:
             s["type"] = "footage" if s.get("query") else "body"
         if s["type"] in ("shot", "footage", "body"):
             _tidy_shot(s)
+        if isinstance(s.get("on"), str):
+            s["on"] = [s["on"]]
+        if not isinstance(s.get("on"), list):
+            s.pop("on", None)
+        if s["type"] == "explain":
+            if _tidy_explain(s):
+                clean.append(s)
+                continue
+            s = {"type": "footage" if s.get("query") else "body", "say": s["say"], "query": s.get("query", ""),
+                 "body": s.get("body") if s.get("body") in bodies() else default_body()}
         if config.TOPIC == "earth" and s["type"] in ("travel", "orbit", "explosion", "zoom", "distance", "compare"):
             s["type"] = "footage" if s.get("query") else "body"  # space animations don't fit an Earth story
         for key in ("body", "from", "to", "small", "big", "center", "orbiter", "remnant", "victim"):
@@ -555,7 +774,10 @@ def _validate_scenes(data: dict) -> dict:
     if len(clean) < 3:
         raise WriterError("storyboard has too few usable scenes")
     thumb = data.get("thumbnail") if isinstance(data.get("thumbnail"), dict) else {}
-    _right_letters([str(s.get(k, "")) for s in clean for k in ("label", "value", "small_label", "big_label", "labels", "items")]
+    _right_letters([str(s.get(k, "")) for s in clean for k in ("label", "value", "small_label", "big_label", "labels", "display", "ref_display",
+                                                                    "ref_label", "from_label", "to_label", "in_label", "out_label")]
+                   + [str(x.get(k, "")) for s in clean for x in [*(s.get("items") or []), s.get("from"), s.get("to")] if isinstance(x, dict)
+                      for k in ("text", "display", "label", "when")]
                    + [thumb.get("text"), thumb.get("badge")])
     hook = clean[0]
     thumb = {
