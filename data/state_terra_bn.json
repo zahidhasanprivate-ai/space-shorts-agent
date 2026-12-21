@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 824383627,
-  "next_job_id": 19,
+  "telegram_offset": 824383628,
+  "next_job_id": 20,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -19,7 +19,8 @@
     "Underwater River of Cenote Angelita",
     "Waitomo Glowworm Caves",
     "Screaming Ice of the Antarctic Ice Shelf",
-    "Sailing Stones of Racetrack Playa"
+    "Sailing Stones of Racetrack Playa",
+    "Sponge Reefs of British Columbia"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -4867,6 +4868,46 @@
       "video_run": "50799397252",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPCayklWpo8vn-sKBKTTGHmph3rPqgAAjgeAAIS7lBVU0RBaHg36nQ9BA"
+    },
+    "19": {
+      "id": "19",
+      "status": "cloning",
+      "created": "2026-12-21T13:46:22+00:00",
+      "script": {
+        "topic": "Sponge Reefs of British Columbia",
+        "title": "পানির নিচে কাঁচের তৈরি প্রাচীন এক ভুতুড়ে শহর",
+        "script": "কানাডার প্রশান্ত মহাসাগরীয় উপকূলে ডুব দিলে আপনার মনে হবে আপনি বুঝি কোনো কাঁচের প্রাসাদের ধ্বংসস্তূপের ওপর ভাসছেন। বিশালাকার এই সাদা গম্বুজগুলো আসলে মৃত কোনো সভ্যতার ইমারত নয়, বরং জীবিত প্রাণীর দেহাবশেষ। কিন্তু এত বিশাল এই কাঠামো কীভাবে এবং কার দ্বারা তৈরি হলো? আশ্চর্যের বিষয় হলো, এর কারিগররা হলো কাঁচ বা সিলিকা দিয়ে তৈরি বিশেষ এক ধরনের স্পঞ্জ। আপনি যদি এদের গায়ে হাত দেন, তবে কাঁচের তৈরি ভঙ্গুর প্লেটের মতো শব্দ শুনতে পাবেন। কোটি কোটি বছর আগে ডাইনোসরের আমলেও এরা সমুদ্রের তলদেশে রাজত্ব করেছে। বিজ্ঞানীরা দীর্ঘদিন ভেবেছিলেন এই কাঁচের স্পঞ্জগুলো পৃথিবী থেকে চিরতরে হারিয়ে গেছে। কিন্তু গত শতকের শেষ দিকে কানাডার গভীর ঠান্ডা জলে এদের জীবন্ত কলোনি খুঁজে পাওয়া যায়। সমুদ্রের অতল গভীরে এরা কীভাবে এই তীব্র চাপ সহ্য করে টিকে থাকে? তাদের নরম শরীর সিলিকা সংগ্রহ করে নিজেদের চারপাশে এই শক্ত পাথুরে কাঁচের দেয়াল বুনে তোলে। এক একটি স্পঞ্জের উচ্চতা আপনার ঘরের ছাদ ছাড়িয়ে একটি দোতলা বাড়ির সমান হতে পারে। এদের এই বিশাল জালিকা আসলে শত শত সামুদ্রিক মাছ ও কাঁকড়ার নিরাপদ আশ্রয়স্থল। অথচ এই কাঁচের প্রাসাদগুলো এক সময় উষ্ণ হতে থাকা সমুদ্রের পানির কারণে ধ্বংসের মুখে পড়ছে। আপনি যদি আজ সেখানে দাঁড়িয়ে থমকে যান, তবে চোখের সামনে দেখতে পাবেন কীভাবে সমুদ্রের একটি প্রাচীন রাজ্য নিঃশব্দে গলে যাচ্ছে। এই কাঁচের শহর রক্ষা না পেলে আমাদের সমুদ্রের পুরো খাদ্যজাল ভেঙে পড়বে। আপনার কি মনে হয় মানুষ সমুদ্রের এই কাঁচের জগতকে বাঁচাতে পারবে?",
+        "description": "কানাডার ঠান্ডায় ঘেরা গভীর সমুদ্রে লুকিয়ে আছে কাঁচ দিয়ে তৈরি প্রাচীন স্পঞ্জ রিফ। কীভাবে তৈরি হলো এই কাঁচের শহর এবং কেন এটি এখন বিপদের মুখে?",
+        "tags": [
+          "Glass Sponges",
+          "British Columbia",
+          "Deep Sea",
+          "Ocean Mystery",
+          "Marine Life",
+          "Science Bangla",
+          "গভীর সমুদ্র",
+          "রহস্য",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "glass sponge reef",
+          "British Columbia underwater",
+          "deep sea sponge",
+          "ocean bottom",
+          "marine ecosystem",
+          "coral and sponge"
+        ]
+      },
+      "script_msg_id": 198,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-21T13:46:24+00:00"
+      }
     }
   }
 }
