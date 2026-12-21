@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818155,
+  "telegram_offset": 284818156,
   "next_job_id": 36,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -7815,7 +7815,7 @@
     },
     "35": {
       "id": "35",
-      "status": "waiting_voice",
+      "status": "cloning",
       "created": "2026-12-21T00:16:13+00:00",
       "script": {
         "topic": "Asteroid 16 Psyche: The metal asteroid worth quintillions",
@@ -7848,7 +7848,11 @@
       "video_file_id": null,
       "youtube_id": null,
       "parts": [],
-      "part_voices": {}
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-21T04:09:51+00:00"
+      }
     }
   }
 }
