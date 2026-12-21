@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383625,
-  "next_job_id": 17,
+  "next_job_id": 18,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -17,7 +17,8 @@
     "The Growing Stones of Romania (Trovants)",
     "Movile Cave Isolated Ecosystem",
     "Underwater River of Cenote Angelita",
-    "Waitomo Glowworm Caves"
+    "Waitomo Glowworm Caves",
+    "Screaming Ice of the Antarctic Ice Shelf"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -47,7 +48,8 @@
       "16:25"
     ],
     "2026-12-21": [
-      "06:25"
+      "06:25",
+      "11:25"
     ]
   },
   "jobs": {
@@ -4501,6 +4503,48 @@
       "video_run": "50712341372",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAOwayiTrA7DxB9SWmU4FhelL6cus2oAAkItAAIS7khVe0ZRjxjaJSo9BA"
+    },
+    "17": {
+      "id": "17",
+      "status": "cloning",
+      "created": "2026-12-21T05:30:20+00:00",
+      "script": {
+        "topic": "Screaming Ice of the Antarctic Ice Shelf",
+        "title": "বরফের নিচের এই অদ্ভুত আওয়াজ শুনলে বুক কেঁপে উঠবে!",
+        "script": "আপনি এখন এমন এক মহাশূন্যের মতো নিঃশব্দ সাদা প্রান্তরে দাঁড়িয়ে আছেন, যেখান থেকে হঠাৎ একটা গোঙানির শব্দ আপনার পায়ের নিচ থেকে ভেসে আসে। এই আওয়াজটা কোনো ভৌতিক গল্প নয়, বরং কয়েকশো মিটার গভীর বরফের চাঁইয়ের নিজের শরীরের ভেতরে ঘটে চলা এক প্রাকৃতিক ভাঙন। হিমবাহগুলো কি তবে জীবন্ত কোনো দানব, নাকি তারা অদৃশ্য কোনো টানে ধীরে ধীরে গলে শেষ হয়ে যাচ্ছে? আপনি যদি হাত বাড়ান, তবে অনুভব করবেন আপনার হাতের চামড়া মুহূর্তেই বরফের মতো শক্ত হয়ে আটকে যাচ্ছে। বিজ্ঞানীরা এই শব্দের উৎস খুঁজতে গিয়ে বরফের গভীরে বিশেষ মাইক্রোফোন নামিয়ে এক অদ্ভুত সত্য আবিষ্কার করেছেন। সেই মাইক্রোফোনে ধরা পড়েছে এক নিরবচ্ছিন্ন সুর, যা প্রতি মুহূর্তে পাল্টে যায় বাতাসের তাপমাত্রার সাথে। সূর্যের আলো যখন বরফের বুকে পড়ে, তখন ওপরের স্তর সামান্য গলে গিয়ে ভেতরে সূক্ষ্ম ফাটল ধরায়। সেই ফাটলগুলো সময়ের সাথে সাথে অনেক বেশি চওড়া ও গভীর হয়ে নিচে নেমে যায়। আপনি যদি ঠিক ওই ফাটলের পাশে দাঁড়িয়ে থাকেন, তবে পায়ের নিচের বরফ ধসে পড়ার আতঙ্ক আপনাকে আচ্ছন্ন করবে। প্রতি বছর এভাবে হাজার হাজার বর্গকিলোমিটার বরফ আলাদা হয়ে সমুদ্রের দিকে ভেসে যায়। এই বরফগুলো গলে গেলে আপনার পরিচিত উপকূলীয় শহরগুলো এক কাপ চায়ের পেয়ালায় জলের মতো তলিয়ে যাবে। আপনি কি কখনো ভেবে দেখেছেন, এই বরফ গলার শব্দ আপনার আগামী দিনগুলোকে কতটা বদলে দিতে পারে? কমেন্টে জানান, আপনি কি কখনো বরফের রাজ্যে যাওয়ার সাহস পাবেন?",
+        "description": "অ্যান্টার্কটিকার বরফের চাঁইয়ের ভেতর থেকে ভেসে আসা রহস্যময় গোঙানির শব্দ এবং এর পেছনের ভয়ঙ্কর বৈজ্ঞানিক সত্য জানুন এই ভিডিওতে। বরফ কীভাবে কথা বলে এবং এর ফলে আমাদের পৃথিবীর ভবিষ্যৎ কী হতে চলেছে, তা দেখুন এক নজরে।",
+        "tags": [
+          "Antarctica ice",
+          "Screaming ice",
+          "Glacier sounds",
+          "Earth mysteries",
+          "برফ",
+          "অ্যান্টার্কটিকা",
+          "বিজ্ঞান রহস্য",
+          "nature mysteries",
+          "ice shelf",
+          "global warming facts",
+          "bangla science"
+        ],
+        "image_queries": [
+          "Antarctica ice sheet",
+          "glacier crevasse",
+          "ice crack",
+          "iceberg melting",
+          "polar landscape",
+          "blue glacier ice"
+        ]
+      },
+      "script_msg_id": 180,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-21T05:30:21+00:00"
+      }
     }
   }
 }
