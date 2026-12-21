@@ -24,6 +24,7 @@ const EX = (() => {
       X.beginPath(); X.arc(0, 0, r, 0, 7); X.fill(); X.stroke(); X.shadowBlur = 0;
       if (it.icon) { X.font = `${Math.round(r * 1.08)}px 'Noto Color Emoji', 'Apple Color Emoji', sans-serif`; X.textAlign = "center"; X.textBaseline = "middle"; X.fillStyle = "#fff"; X.fillText(it.icon, 0, r * 0.07 + 5 * Math.sin(t * 2.2)); }
     }
+    if (!it.body && !it.icon && it.no) { X.font = font(r * 0.95); X.textAlign = "center"; X.textBaseline = "middle"; X.fillStyle = color; X.fillText(bnDigits(it.no), 0, r * 0.06); }
     X.restore();
   }
   function arrow(x1, y1, x2, y2, k, color, w = 14) {
@@ -160,4 +161,4 @@ const EX = (() => {
   };
   return { SHOW };
 })();
-SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (EX.SHOW[s.show] || EX.SHOW.chain)(s, p, d, t); };
+SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || EX.SHOW.chain)(s, p, d, t); };

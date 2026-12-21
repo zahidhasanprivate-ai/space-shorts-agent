@@ -348,6 +348,8 @@ SHOTS = {
         "hurricane": "a giant storm turning, seen from above. no fields",
     },
 }
+PLANETS = ("earth moon mercury venus mars jupiter saturn uranus neptune pluto exoplanet asteroid comet "
+           "io europa ganymede callisto titan enceladus triton").split()
 MARKS = ("up", "down", "lock", "target", "arrow", "cross", "check", "question", "warning")
 
 SCENE_KINDS = """Scene types:
@@ -381,7 +383,8 @@ SCENE_KINDS = """Scene types:
       items: 2-5 of {{"text", "display" (optional depth or height)}}, the top one first
     "share": a hundred dots, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
     "history": 2-4 moments on a line. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
-  "icon" is one single emoji that shows the thing itself. Every "text" and label is 1-4 {language} words.
+  "icon" is one single emoji that shows the thing itself (water 💧, heat 🔥, a volcano 🌋, a city 🏙️), a different
+  one for every part; give "body" instead only where the text is the name of that world or star. Every "text" and label is 1-4 {language} words.
 - "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
   [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
 
@@ -578,7 +581,14 @@ def _tidy_explain(s: dict) -> bool:
         icon = re.sub(r"[\x00-\x7f\s\u0980-\u09ff]", "", str(x.get("icon") or ""))
         if icon and len(icon) <= 7:
             out["icon"] = icon
+            out.pop("body", None)  # the little picture says more than the world again
         return out
+
+    def distinct(parts):  # the same world beside every line says nothing: numbers instead
+        same = [x["body"] for x in parts if x.get("body")]
+        for x in parts:
+            if x.get("body") and same.count(x["body"]) > 1:
+                x.pop("body")
 
     show = s.get("show")
     if show not in SHOWS:
@@ -596,6 +606,7 @@ def _tidy_explain(s: dict) -> bool:
         lo, hi = HOW_MANY[show]
         items = [part(x) for x in (s.get("items") if isinstance(s.get("items"), list) else [])]
         s["items"] = [x for x in items if x.get("text") or x.get("display")][:hi]
+        distinct(s["items"])
         if show == "versus" and len({x.get("display") for x in s["items"]}) < 2:  # equal numbers compare nothing
             for x in s["items"]:
                 x.pop("display", None)
@@ -631,6 +642,7 @@ def _tidy_explain(s: dict) -> bool:
             s.pop("wins", None)
         return bool((s.get("body") or s.get("icon")) and (s.get("in_label") or s.get("out_label")))
     s["from"], s["to"] = part(s.get("from")), part(s.get("to"))  # flow
+    distinct([s["from"], s["to"]])
     return all(x.get("body") or x.get("icon") for x in (s["from"], s["to"]))
 
 
@@ -669,6 +681,9 @@ def _tidy_shot(s: dict) -> None:
         s.update(shot=cloudy[0], body=cloudy[0])
     if s["shot"] == "gravity" and s.get("orbiter") in ("sun", "red_star", "blue_star", "white_dwarf") and s.get("body") not in ("black_hole", "neutron_star"):
         s["orbiter"] = "asteroid"  # a star doesn't circle a planet
+    if s["shot"] == "explosion" and s.get("body") in PLANETS or s["shot"] == "magnetic" and s.get("body") in (
+            "venus", "mars", "moon", "pluto", "asteroid", "comet", "io", "europa", "callisto", "titan", "enceladus", "triton"):
+        s["shot"] = "planet"  # planets don't blow up like stars, and these have no such field
     if s["shot"] == "system" and s.get("body") == "exoplanet":  # that one is not in our solar system
         s.pop("body")
         s.update(shot="orbit", center="red_star", orbiter="exoplanet")
