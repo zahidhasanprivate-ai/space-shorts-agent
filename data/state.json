@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818157,
+  "telegram_offset": 284818158,
   "next_job_id": 37,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -8048,7 +8048,7 @@
     },
     "36": {
       "id": "36",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T05:14:06+00:00",
       "script": {
         "topic": "TON 618: The Largest Black Hole in the Universe",
@@ -8234,7 +8234,7 @@
       "script_msg_id": 696,
       "video_msg_id": 707,
       "video_file_id": "BAACAgUAAxkDAAICw2so266bRxAxWWANwvunyZwQTJIWAAK0KwACOkNIVZ6ZT44kTl9RPQQ",
-      "youtube_id": null,
+      "youtube_id": "-c5dNhQoobU",
       "parts": [],
       "part_voices": {},
       "clone": {
