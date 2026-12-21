@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182638,
+  "telegram_offset": 265182639,
   "next_job_id": 19,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -4888,7 +4888,7 @@
     },
     "18": {
       "id": "18",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T10:25:46+00:00",
       "script": {
         "topic": "The Runaway Greenhouse Effect on Venus",
@@ -5239,7 +5239,7 @@
       "script_msg_id": 239,
       "video_msg_id": 243,
       "video_file_id": "BAACAgUAAxkDAAPzaykp0LIzOJ50IFJtEJx8iTAGcEYAAhAiAAKKA1BVB3Quhj1Qs589BA",
-      "youtube_id": null,
+      "youtube_id": "VRW3JY-cuzo",
       "parts": [],
       "part_voices": {},
       "clone": {
