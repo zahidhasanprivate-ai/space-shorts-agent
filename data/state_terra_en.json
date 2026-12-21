@@ -4322,7 +4322,7 @@
     },
     "16": {
       "id": "16",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T00:29:58+00:00",
       "script": {
         "topic": "The Blue Fire Volcano of Kawah Ijen",
@@ -4348,18 +4348,301 @@
           "blue fire volcano",
           "yellow sulfur rock",
           "extremophile bacteria"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine hiking up an active volcano at midnight,",
+            "query": "active volcano night",
+            "other": "volcano hiking night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "only to watch neon blue lava pour down the jagged black rock like glowing paint.",
+            "query": "blue fire volcano",
+            "label": "Kawah Ijen",
+            "other": "blue lava",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Why does this Indonesian mountain bleed electric blue fire instead of orange magma?",
+            "query": "blue volcano flame",
+            "mark": "question",
+            "other": "sulfur fire night",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "You are standing on the rim of Kawah Ijen in East Java.",
+            "shot": "globe",
+            "lat": -8.058,
+            "lon": 114.242,
+            "label": "Kawah Ijen, Java"
+          },
+          {
+            "type": "footage",
+            "say": "The chilly midnight wind hits your face, smelling sharply like burnt matches.",
+            "query": "volcano crater rim",
+            "other": "volcanic steam night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Every breath scratches your throat, because you are inhaling droplets of toxic sulfuric acid.",
+            "query": "toxic volcanic gas",
+            "mark": "warning",
+            "other": "sulfur fumes crater",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Right below your boots rests the largest acid lake in the world,",
+            "query": "acid crater lake",
+            "label": "Kawah Ijen Acid Lake",
+            "other": "volcanic lake aerial",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "filled with turquoise water so corrosive",
+            "query": "turquoise crater lake",
+            "other": "acidic volcano lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that a metal spoon drops in and dissolves before your morning coffee cools down.",
+            "query": "acid corrosion",
+            "other": "acid lake water",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Deep beneath this toxic water,",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "shot",
+            "say": "immense subterranean pressure squeezes massive reservoirs of sulfur gas against pockets of magma.",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "say": "Magma bakes the trapped gas until its temperature surges past six hundred degrees Celsius,",
+            "query": "glowing lava rock",
+            "value": "600°C",
+            "other": "magma vent",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "six times the temperature of boiling water.",
+            "items": [
+              {
+                "label": "Boiling Water",
+                "value": 100.0,
+                "display": "100°C"
+              },
+              {
+                "label": "Sulfur Gas",
+                "value": 600.0,
+                "display": "600°C"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This superheated gas forces its way through narrow cracks in the rock wall.",
+            "query": "volcanic fumarole vent",
+            "other": "steam vent rock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The moment it punches into cool air, the sulfur ignites instantly.",
+            "query": "sulfur fire igniting",
+            "other": "blue flame night",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It does not produce ordinary red fire.",
+            "query": "red fire burning",
+            "mark": "cross",
+            "other": "flames burning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Pure sulfur burns with an eerie, electric blue flame",
+            "query": "electric blue sulfur flame",
+            "mark": "check",
+            "other": "blue volcano fire",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that leaps sixteen feet into the dark sky,",
+            "query": "blue flame leaping",
+            "value": "16 ft",
+            "other": "glowing sulfur flames",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "taller than a double-decker city bus.",
+            "query": "double decker bus",
+            "other": "city bus",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Part of this flaming gas condenses into a glowing liquid.",
+            "query": "burning liquid sulfur",
+            "other": "blue glowing liquid",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It cascades down the steep cliffs like melted candle wax,",
+            "query": "blue fire flow",
+            "other": "glowing liquid flow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "making the entire mountainside appear to bleed blue lava into the abyss.",
+            "query": "blue lava mountain night",
+            "other": "kawah ijen blue fire",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But when the sun rises, the entire spectacle vanishes.",
+            "query": "volcano sunrise",
+            "other": "crater sunrise",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Daylight masks the blue wavelength completely,",
+            "query": "volcano crater daylight",
+            "other": "kawah ijen daylight",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "leaving behind only yellow crusts of solid rock",
+            "query": "sulfur rock crust",
+            "other": "yellow sulfur deposits",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and thick, choking white clouds.",
+            "query": "volcanic sulfur smoke",
+            "other": "white smoke volcano",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists exploring this deadly crater uncovered an even bigger surprise hidden inside the burning acid.",
+            "query": "volcano scientist crater",
+            "other": "geologist sampling rock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Microscopic single-celled organisms live directly inside the extreme acid lake.",
+            "query": "microscopic bacteria",
+            "other": "single cell organism",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "These microbes feed on raw sulfur and thrive without any sunlight at all.",
+            "query": "extremophile bacteria",
+            "other": "volcanic microbes",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Astrobiologists now study these tough volcanic microbes",
+            "query": "laboratory microscope research",
+            "other": "microscope research",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "to understand how the very first cells survived on the violent, poisonous crust of young Earth four billion years ago.",
+            "query": "early earth volcano",
+            "value": "4 billion years",
+            "other": "ancient volcanic earth",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The terrifying blue flames are not just a strange light show;",
+            "query": "glowing blue flame night",
+            "other": "sulfur flame volcano",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "they reveal the exact chemical conditions that allowed life to conquer our world.",
+            "query": "prehistoric ocean earth",
+            "other": "earth primitive landscape",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to hike down toward these glowing blue flames in total darkness?",
+            "query": "blue lava volcano night",
+            "mark": "question",
+            "other": "blue sulfur fire",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Bleeding Blue Fire",
+          "badge": "600°C!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "fire",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Christian Gloor  from Wakatobi Dive Reso (CC BY 2.0), Kawah Ijen (48140807781)",
+          "Trougnouf (CC BY-SA 4.0), Kīlauea volcano - Halemaʻumaʻu crater eruption in 2023 (C0608).webm",
+          "Alasdair Turner, GOLF 4-3-9 Antarctica E (CC BY 4.0), SaunaIceTower",
+          "Avenue (CC BY-SA 4.0), White Island fumarole.ogv",
+          "DANIEL JULIE  from Paris, France (CC BY 2.0), DSC00329 Java East Ijen Volcano Upper Point (",
+          "Steinninn (CC BY 4.0), Road to Blue Lagoon damaged after lava",
+          "James St. John (CC BY 2.0), Native sulfur (Vodinskoe Deposit; quarry near",
+          "Korinna (CC BY 4.0), Bacteria yeast and fungi 04",
+          "Shixart1985 (CC BY 2.0), Close-up of the ocular lenses of a microscope",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 185,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 189,
+      "video_file_id": "BAACAgUAAxkDAAO9ayiVRdudCJwWLmzEooVA9OSaLk8AAq4jAAKczkhVS6p1PDUZ8sw9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-21T00:30:00+00:00"
-      }
+        "requested": "2026-12-21T00:30:00+00:00",
+        "file_id": "CQACAgUAAxkDAAO7ayiNwlCz3_lCovfQhqO37tHPlNQAAk0kAAKczkBVPp_s9FccH2o9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAO7ayiNwlCz3_lCovfQhqO37tHPlNQAAk0kAAKczkBVPp_s9FccH2o9BA",
+      "video_run": "50714111710",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAO-ayiVRjB4BM4Lqcd7eMmgH6i4ttsAAq8jAAKczkhVbGDbKpJg-609BA"
     }
   }
 }
