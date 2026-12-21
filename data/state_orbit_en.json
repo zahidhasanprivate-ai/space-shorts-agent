@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182638,
-  "next_job_id": 18,
+  "next_job_id": 19,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -18,7 +18,8 @@
     "The Brightest Gamma-Ray Burst in History",
     "How Sunlight Escapes the Sun",
     "The Boötes Void: The Emptiest Place in Space",
-    "The sideways glass rain on exoplanet HD 189733 b"
+    "The sideways glass rain on exoplanet HD 189733 b",
+    "The Runaway Greenhouse Effect on Venus"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -49,7 +50,8 @@
     ],
     "2026-12-21": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -4883,6 +4885,47 @@
       "video_run": "50750416376",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPrayjeQ5Wxyjnlv6eCmFJ4AAEr-Y0UAAL1IQACigNIVcwKH8dcfxWcPQQ"
+    },
+    "18": {
+      "id": "18",
+      "status": "cloning",
+      "created": "2026-12-21T10:25:46+00:00",
+      "script": {
+        "topic": "The Runaway Greenhouse Effect on Venus",
+        "title": "How Earth's Twin Sister Turned Into Pure Hell",
+        "script": "If you stepped onto the surface of Venus right now, the air would crush your body flat like an empty soda can. The pressure equals standing one kilometer under the ocean, deep enough to crack the thick steel hull of a submarine. How did a world built from the exact same cosmic dust as Earth turn into our solar system's ultimate torture chamber? You would look around and see dark volcanic basalt resting under a suffocating, yellow sky. The air temperature reaches four hundred and sixty-five degrees Celsius, hot enough to melt a car's lead battery into liquid soup. We know this hellish landscape because robotic explorers went there and died for us. In nineteen eighty-two, the Soviet lander Venera thirteen landed onto the baking rock, snapped a few colored photographs, and died in just two hours as the extreme heat fried its computer brain. Yet four billion years ago, you could have sailed a wooden boat across Venus. Planetary scientists found chemical signatures suggesting that liquid oceans once splashed against its ancient shores. The young planet enjoyed cool clouds, temperate rain, and blue skies nearly identical to our home. Then, the warming Sun sparked a fatal chain reaction. Because Venus orbits closer to the Sun than we do, its surface took in slightly more heat. This extra warmth evaporated thin layers of seawater into the sky. Water vapor traps heat far better than carbon dioxide, so the sky clamped down like a glass lid on a boiling pot. Trapped heat forced more water out of the sea, which trapped even more heat in an unstoppable runaway loop. High above the clouds, fierce ultraviolet rays broke those water molecules into pieces, and outer space stripped away the lighter hydrogen forever. Without water to lubricate moving rock, the planet's tectonic plates froze solid. Trapped underground gas blew through the surface as thousands of volcanoes erupted at once, choking the atmosphere with heavy carbon dioxide. With no oceans left to dissolve this gas, the blanket became permanent. This nightmare is not just Venus's past, but Earth's future. As our own Sun slowly swells and warms over the next billion years, Earth will step onto this exact same runway to oblivion. Would you ever live in a floating city above Venus's clouds?",
+        "description": "Venus may have once been an ocean world with temperate skies and liquid water, almost identical to early Earth. Discover the runaway greenhouse catastrophe that boiled its oceans and turned our twin planet into a lead-melting furnace. Learn what this terrifying planetary collapse means for the distant future of Earth.",
+        "tags": [
+          "Venus",
+          "astronomy",
+          "space exploration",
+          "runaway greenhouse effect",
+          "solar system",
+          "Venera lander",
+          "space science",
+          "future of Earth",
+          "exoplanets",
+          "NASA"
+        ],
+        "image_queries": [
+          "Venus planet",
+          "submarine underwater",
+          "Venera 13 surface",
+          "ocean waves",
+          "active volcano",
+          "Sun solar flare"
+        ]
+      },
+      "script_msg_id": 239,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T10:25:48+00:00"
+      }
     }
   },
   "reading": {
