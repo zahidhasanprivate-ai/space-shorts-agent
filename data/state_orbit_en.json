@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182637,
-  "next_job_id": 17,
+  "next_job_id": 18,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -17,7 +17,8 @@
     "The Carrington Event and Solar Superstorms",
     "The Brightest Gamma-Ray Burst in History",
     "How Sunlight Escapes the Sun",
-    "The Boötes Void: The Emptiest Place in Space"
+    "The Boötes Void: The Emptiest Place in Space",
+    "The sideways glass rain on exoplanet HD 189733 b"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -47,7 +48,8 @@
       "16:15"
     ],
     "2026-12-21": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -4526,6 +4528,47 @@
       "video_run": "50715047605",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPiayib6CQh2rUAAQjsuoTgyoyOrUFZAAJJIQACigNIVd2z1u661exuPQQ"
+    },
+    "17": {
+      "id": "17",
+      "status": "cloning",
+      "created": "2026-12-21T05:19:42+00:00",
+      "script": {
+        "topic": "The sideways glass rain on exoplanet HD 189733 b",
+        "title": "The Planet Where It Rains Molten Glass Sideways",
+        "script": "A gorgeous sapphire blue planet sixty-four light-years away looks almost identical to Earth, yet stepping into its breeze would instantly shred your body to pieces. Why does the most peaceful-looking gem in the cosmos conceal the deadliest weather ever discovered? This world is exoplanet HD 189733 b, a boiling gas giant floating in the constellation Vulpecula. Astronomers discovered this sphere by watching its parent star flicker every time the planet crossed in front of it. Instruments on the Hubble Space Telescope then captured starlight filtering through the planetary haze, unlocking its terrifying secrets. The planet circles thirty times closer to its host star than Earth circles the Sun. One complete year there passes in just over two Earth days, shorter than a single long weekend. Brutal gravity locks the world in place, forcing one face into eternal daylight while the opposite side stays trapped in freezing darkness. Its dayside roasts at nearly two thousand degrees Fahrenheit, hot enough to melt solid brass into glowing soup. Its nightside plunges thousands of degrees colder, opening a monstrous temperature divide across the swirling clouds. That immense divide powers screaming winds that blast around the equator at five thousand four hundred miles per hour. That is seven times the speed of sound, fast enough to race across an entire football field in the blink of an eye. You might expect these winds to push harmless clouds across a peaceful blue sky. The horrifying reality behind that blue color turns the entire world into an active nightmare. Earth looks blue because gentle sunlight scatters across vast liquid oceans. This alien world holds zero water. Its sky glows deep cobalt because the upper atmosphere is choked with mineral grains of silicate rock. Fierce heat cooks this rock into boiling vapor that condenses into trillions of scorching glass droplets. The supersonic winds catch these molten beads and fire them horizontally across the horizon. Rain does not fall down on this planet. Instead, it whips sideways as billions of razor-sharp glass needles traveling faster than rifle bullets. If you stepped outside, the air would deafen you with a roar louder than a jet engine at takeoff. A single gust would punch through a steel ship and strip a passenger bus to dust in three seconds. Nature has painted the ultimate cosmic meat-grinder to look like a tranquil paradise. Would you dare take a look at this beautiful killer through a telescope?",
+        "description": "Sixty-four light-years from Earth lies HD 189733 b, a deceptively gorgeous blue world that looks like a serene ocean planet. In reality, it hosts five-thousand-mile-per-hour winds that whip molten glass sideways through its scorching atmosphere. Here is how scientists uncovered the deadliest weather in the known galaxy.",
+        "tags": [
+          "exoplanets",
+          "HD 189733b",
+          "space exploration",
+          "astronomy",
+          "Hubble Space Telescope",
+          "extreme weather",
+          "alien worlds",
+          "astrophysics",
+          "deep space",
+          "science facts"
+        ],
+        "image_queries": [
+          "exoplanet",
+          "Hubble Space Telescope",
+          "hot Jupiter",
+          "solar wind",
+          "sandstorm",
+          "optical telescope"
+        ]
+      },
+      "script_msg_id": 230,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T05:19:44+00:00"
+      }
     }
   },
   "reading": {
