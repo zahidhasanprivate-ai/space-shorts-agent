@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235191,
+  "telegram_offset": 749235192,
   "next_job_id": 18,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -4648,7 +4648,7 @@
     },
     "17": {
       "id": "17",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T05:25:01+00:00",
       "script": {
         "topic": "The Fire Ice of the Ocean Floor",
@@ -4999,7 +4999,7 @@
       "script_msg_id": 194,
       "video_msg_id": 198,
       "video_file_id": "BAACAgUAAxkDAAPGayjqIAGRfmHHI0UsEP4aFyadcb4AAmckAAKczkhVG9xVfmk40TM9BA",
-      "youtube_id": null,
+      "youtube_id": "iT3S2F-f4Hk",
       "parts": [],
       "part_voices": {},
       "clone": {
