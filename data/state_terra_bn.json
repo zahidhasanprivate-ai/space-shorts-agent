@@ -4506,7 +4506,7 @@
     },
     "17": {
       "id": "17",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T05:30:20+00:00",
       "script": {
         "topic": "Screaming Ice of the Antarctic Ice Shelf",
@@ -4533,18 +4533,172 @@
           "iceberg melting",
           "polar landscape",
           "blue glacier ice"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "আপনি এখন এমন এক মহাশূন্যের মতো নিঃশব্দ সাদা প্রান্তরে দাঁড়িয়ে আছেন,"
+          },
+          {
+            "type": "footage",
+            "query": "glacier ice crack",
+            "other": "frozen tundra",
+            "say": "যেখান থেকে হঠাৎ একটা গোঙানির শব্দ আপনার পায়ের নিচ থেকে ভেসে আসে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice cave interior",
+            "other": "glacier tunnel",
+            "say": "এই আওয়াজটা কোনো ভৌতিক গল্প নয়,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "glacier calving",
+            "other": "ice collapse",
+            "say": "বরং কয়েকশো মিটার গভীর বরফের চাঁইয়ের নিজের শরীরের ভেতরে ঘটে চলা এক প্রাকৃতিক ভাঙন।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "massive glacier",
+            "other": "ice wall",
+            "mark": "question",
+            "say": "হিমবাহগুলো কি তবে জীবন্ত কোনো দানব,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "glacier melting water",
+            "other": "ice waterfall",
+            "mark": "down",
+            "say": "নাকি তারা অদৃশ্য কোনো টানে ধীরে ধীরে গলে শেষ হয়ে যাচ্ছে?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "frost ice freeze",
+            "other": "ice crystal formation",
+            "mark": "lock",
+            "say": "আপনি যদি হাত বাড়ান, তবে অনুভব করবেন আপনার হাতের চামড়া মুহূর্তেই বরফের মতো শক্ত হয়ে আটকে যাচ্ছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "antarctica scientists",
+            "other": "polar expedition",
+            "say": "বিজ্ঞানীরা এই শব্দের উৎস খুঁজতে গিয়ে বরফের গভীরে বিশেষ মাইক্রোফোন নামিয়ে",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "mark": "target",
+            "say": "এক অদ্ভুত সত্য আবিষ্কার করেছেন।"
+          },
+          {
+            "type": "footage",
+            "query": "hydrophone ice recording",
+            "other": "glacier research equipment",
+            "say": "সেই মাইক্রোফোনে ধরা পড়েছে এক নিরবচ্ছিন্ন সুর,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "blizzard wind snow",
+            "other": "arctic storm",
+            "say": "যা প্রতি মুহূর্তে পাল্টে যায় বাতাসের তাপমাত্রার সাথে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sunlight ice melt",
+            "other": "glacier sun reflection",
+            "say": "সূর্যের আলো যখন বরফের বুকে পড়ে, তখন ওপরের স্তর সামান্য গলে গিয়ে ভেতরে সূক্ষ্ম ফাটল ধরায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep glacier crevasse",
+            "other": "ice abyss",
+            "mark": "arrow",
+            "say": "সেই ফাটলগুলো সময়ের সাথে সাথে অনেক বেশি চওড়া ও গভীর হয়ে নিচে নেমে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crevasse edge worker",
+            "other": "glacier dangerous cliff",
+            "mark": "warning",
+            "say": "আপনি যদি ঠিক ওই ফাটলের পাশে দাঁড়িয়ে থাকেন, তবে পায়ের নিচের বরফ ধসে পড়ার আতঙ্ক আপনাকে আচ্ছন্ন করবে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "iceberg floating ocean",
+            "other": "sea ice drifting",
+            "say": "প্রতি বছর এভাবে হাজার হাজার বর্গকিলোমিটার বরফ আলাদা হয়ে সমুদ্রের দিকে ভেসে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "coastal city flooding",
+            "other": "ocean storm wave city",
+            "mark": "warning",
+            "say": "এই বরফগুলো গলে গেলে আপনার পরিচিত উপকূলীয় শহরগুলো এক কাপ চায়ের পেয়ালায় জলের মতো তলিয়ে যাবে।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "storm",
+            "say": "আপনি কি কখনো ভেবে দেখেছেন, এই বরফ গলার শব্দ আপনার আগামী দিনগুলোকে কতটা বদলে দিতে পারে?"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "কমেন্টে জানান, আপনি কি কখনো বরফের রাজ্যে যাওয়ার সাহস পাবেন?"
+          }
+        ],
+        "thumbnail": {
+          "text": "বরফের পেটে ভয়ংকর সুর!",
+          "badge": "গোপন রহস্য!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "River of Io",
+        "credits": [
+          "amanderson2 (CC BY 2.0), Closeup of cracks in ice Perito Moreno Glacie",
+          "https://www.flickr.com/photos/gails_pictures/ (CC BY 2.0), Margerie Glacier calving video.webm",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Paneo a Glaciar Perito Moreno.webm",
+          "Henk Monster (CC BY 3.0), Melting down Mont Mine glacier with enormous ",
+          "Michael Pardo  from Niagara, Canada (CC BY 2.0), Fire and Ice (16677202315)",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Muro de hielo del Glaciar Perito Moreno en el Lago Argentino.webm",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Muro de hielo del Glaciar Perito Moreno.webm",
+          "Arthur T. LaBar  from Central Kentucky,  (CC BY 2.0), Ground Blizzard - Flickr - Ted LaBar",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Desprendimiento de iceberg en glaciar Perito Moreno.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 180,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 184,
+      "video_file_id": "BAACAgUAAxkDAAO4ayjSPEWTGxoyVFmn_6zUb-WhXfkAAiUuAAIS7khVmLP1Fdgjc9o9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-21T05:30:21+00:00"
-      }
+        "requested": "2026-12-21T05:30:21+00:00",
+        "file_id": "CQACAgUAAxkDAAO2ayjKiHHMNAIEazNXl4CePYyERyQAAv4tAAIS7khVohwqzVrOGKI9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAO2ayjKiHHMNAIEazNXl4CePYyERyQAAv4tAAIS7khVohwqzVrOGKI9BA",
+      "video_run": "50745348814",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAO5ayjSPQqq7T1jEd3v2DLA0tyk4HYAAiYuAAIS7khVyMTAgSCaCGY9BA"
     }
   }
 }
