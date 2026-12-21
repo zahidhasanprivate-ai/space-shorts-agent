@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383625,
+  "telegram_offset": 824383626,
   "next_job_id": 18,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -4506,7 +4506,7 @@
     },
     "17": {
       "id": "17",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T05:30:20+00:00",
       "script": {
         "topic": "Screaming Ice of the Antarctic Ice Shelf",
@@ -4686,7 +4686,7 @@
       "script_msg_id": 180,
       "video_msg_id": 184,
       "video_file_id": "BAACAgUAAxkDAAO4ayjSPEWTGxoyVFmn_6zUb-WhXfkAAiUuAAIS7khVmLP1Fdgjc9o9BA",
-      "youtube_id": null,
+      "youtube_id": "iolQYXxHZl8",
       "parts": [],
       "part_voices": {},
       "clone": {
