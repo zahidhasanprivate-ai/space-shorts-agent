@@ -115,6 +115,8 @@ def cue_words(s: dict, words: list) -> None:
                 gap = next((j for j in range(i, parts) if cues[j] is not None), None)
                 right = cues[gap] if gap is not None else max(left, d - 1.0)
                 cues[i] = round(left + (right - left) / ((gap if gap is not None else parts) - i + 1), 2) if i else round(min(0.3, right), 2)
+        if s.get("show") not in ("meter", "particles", "forces", "share", None):
+            cues[0] = min(cues[0], 0.4)  # never an empty screen
         s["cues"] = cues
 
 
@@ -996,7 +998,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             for key in ("label", "mark"):  # they named what the missing picture showed
                 s.pop(key, None)
             if config.TOPIC != "earth" or not clips:
-                s.update(cinematic([dict(s, type="body", query=None)])[0])
+                subject = (plan.get("thumbnail") or {}).get("body")
+                s.update(cinematic([dict(s, type="body", query=None, body=subject if subject and s.get("body") == "galaxy" else s.get("body"))])[0])
         if empty and config.TOPIC != "earth":
             vary(data["scenes"], [], style + 1)
         if empty:

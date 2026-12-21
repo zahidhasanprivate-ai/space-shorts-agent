@@ -413,7 +413,8 @@ Narration:
 Explain while it is told: wherever the narrator says how or why something happens, how big, hot, deep or fast it is,
 what it is made of, or what leads to what, use "explain" (or bars, compare, layers, gravity, orbit), so the viewer SEES the
 reason at that very word. At least a quarter of the scenes explain in this way, with at least four different kinds of "show",
-none more than twice, never three explaining scenes in a row.
+none more than twice, never three explaining scenes in a row. Every part of a drawing must be true and say what the narrator
+says there: real causes, real forces, real numbers. Where he only asks a question or sets a mood, show a picture, not a drawing.
 Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
 goes on, only value or mark changes), never three. Otherwise change the shot every time, and use as many different
 shots as the story allows; the same shot with the same fields comes back at most once, much later. The first scene must be the most
@@ -566,11 +567,12 @@ HOW_MANY = {"chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5
 def _tidy_explain(s: dict) -> bool:
     """Keep what the drawing can use; False if it cannot be drawn from this."""
     def words(v, most=34):
-        return re.sub(r"\s+", " ", str(v or "")).strip()[:most]
+        v = re.sub(r"\s+", " ", str(v or "")).strip()
+        return v if len(v) <= most else v[:most + 1].rsplit(" ", 1)[0][:most]  # never half a word
 
     def part(x):  # {"icon" or "body", "text", "display"}
         x = x if isinstance(x, dict) else {"text": x}
-        out = {k: words(x.get(k), n) for k, n in (("text", 40), ("display", 18)) if words(x.get(k))}
+        out = {k: words(x.get(k), n) for k, n in (("text", 40), ("display", 24)) if words(x.get(k))}
         if x.get("body") in bodies() and (config.TOPIC == "space" or x["body"] in EARTH_BODIES):
             out["body"] = x["body"]
         icon = re.sub(r"[\x00-\x7f\s\u0980-\u09ff]", "", str(x.get("icon") or ""))
@@ -588,12 +590,15 @@ def _tidy_explain(s: dict) -> bool:
                 s.pop(key)
     for key in ("display", "ref_display"):
         if key in s:
-            s[key] = words(s[key], 18)
+            s[key] = words(s[key], 24)
     s.pop("mark", None)
     if show in HOW_MANY:
         lo, hi = HOW_MANY[show]
         items = [part(x) for x in (s.get("items") if isinstance(s.get("items"), list) else [])]
         s["items"] = [x for x in items if x.get("text") or x.get("display")][:hi]
+        if show == "versus" and len({x.get("display") for x in s["items"]}) < 2:  # equal numbers compare nothing
+            for x in s["items"]:
+                x.pop("display", None)
         return len(s["items"]) >= lo
     if show == "meter":
         s["value"] = _num(s.get("value"), float("nan"))
@@ -662,6 +667,11 @@ def _tidy_shot(s: dict) -> None:
         for k in ("small", "big", "small_label", "big_label", "ratio"):
             s.pop(k, None)
         s.update(shot=cloudy[0], body=cloudy[0])
+    if s["shot"] == "gravity" and s.get("orbiter") in ("sun", "red_star", "blue_star", "white_dwarf") and s.get("body") not in ("black_hole", "neutron_star"):
+        s["orbiter"] = "asteroid"  # a star doesn't circle a planet
+    if s["shot"] == "system" and s.get("body") == "exoplanet":  # that one is not in our solar system
+        s.pop("body")
+        s.update(shot="orbit", center="red_star", orbiter="exoplanet")
     if s["shot"] == "compare":
         s["ratio"] = max(1.05, min(1000.0, _num(s.get("ratio"), 3.0)))
         wrong = r"[0-9০-৯]|field|energy|mass|power|light|year|quake|speed|temp"
@@ -683,6 +693,9 @@ def _validate_scenes(data: dict) -> dict:
     scenes = data.get("scenes") if isinstance(data, dict) else None
     if not isinstance(scenes, list) or len(scenes) < 3:
         raise WriterError("storyboard has too few scenes")
+    # what the story is about: stands in wherever a scene names nothing that can be drawn
+    main = data["thumbnail"].get("body") if isinstance(data.get("thumbnail"), dict) else None
+    main = main if main in bodies() and main != "rocket" else default_body()
     clean = []
     for s in scenes[:45]:
         if not isinstance(s, dict) or not str(s.get("say", "")).strip():
@@ -692,6 +705,8 @@ def _validate_scenes(data: dict) -> dict:
             s["shot"], s["type"] = s["type"], "shot"
         if s.get("type") not in SCENE_TYPES:
             s["type"] = "body"
+        if config.TOPIC == "space" and s.get("shot") not in SHOTS["space"] and s.get("shot") in bodies():  # a body's name as the shot
+            s.update(type="shot", body=s["shot"], shot="planet")
         if s["type"] == "shot" and s.get("shot") not in SHOTS[config.TOPIC]:
             s["type"] = "footage" if s.get("query") else "body"
         if s["type"] in ("shot", "footage", "body"):
@@ -705,19 +720,19 @@ def _validate_scenes(data: dict) -> dict:
                 clean.append(s)
                 continue
             s = {"type": "footage" if s.get("query") else "body", "say": s["say"], "query": s.get("query", ""),
-                 "body": s.get("body") if s.get("body") in bodies() else default_body()}
+                 "body": s.get("body") if s.get("body") in bodies() else main}
         if config.TOPIC == "earth" and s["type"] in ("travel", "orbit", "explosion", "zoom", "distance", "compare"):
             s["type"] = "footage" if s.get("query") else "body"  # space animations don't fit an Earth story
         for key in ("body", "from", "to", "small", "big", "center", "orbiter", "remnant", "victim"):
             if key in s and s[key] not in bodies():
-                s[key] = default_body()
+                s[key] = main
         if s["type"] == "body":
-            s.setdefault("body", default_body())
+            s.setdefault("body", main)
         if s["type"] == "number":
             s["value"] = _num(s.get("value"))
             if s["value"] <= 0 or s["value"] >= 10_000_000:
                 s["type"] = "body"
-                s.setdefault("body", default_body())
+                s.setdefault("body", main)
         if s["type"] == "compare":
             s["ratio"] = max(1.0, min(1000.0, _num(s.get("ratio"), 2.0)))
         if s["type"] == "bars":
@@ -728,21 +743,21 @@ def _validate_scenes(data: dict) -> dict:
             if len(items) < 2 or max(i["value"] for i in items) < 1.2 * min(i["value"] for i in items) \
                     or max(i["value"] for i in items) > 500 * min(i["value"] for i in items):
                 s["type"] = "body"
-                s.setdefault("body", default_body())
+                s.setdefault("body", main)
             s["items"] = items[:4]
         if s["type"] == "zoom":
             items = [i for i in s.get("items") or [] if isinstance(i, dict)]
             for i in items:
                 if i.get("body") not in bodies():
-                    i["body"] = default_body()
+                    i["body"] = main
             if len(items) < 2:
                 s["type"] = "body"
-                s.setdefault("body", items[0]["body"] if items else default_body())
+                s.setdefault("body", items[0]["body"] if items else main)
             s["items"] = items[:4]
         if s["type"] == "footage":
             s["query"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("query", ""))).strip()[:40]
             s["other"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("other", ""))).strip()[:40]
-            s.setdefault("body", default_body())
+            s.setdefault("body", main)
             if not s["query"]:
                 s["type"] = "body"
         if s["type"] == "diagram":
@@ -754,22 +769,22 @@ def _validate_scenes(data: dict) -> dict:
             steps = [x for x in s.get("steps") or [] if isinstance(x, dict) and str(x.get("text", "")).strip()]
             for x in steps:
                 if x.get("body") not in bodies():
-                    x["body"] = default_body()
+                    x["body"] = main
             s["steps"] = steps[:3]
             if len(steps) < 2:
                 s["type"] = "body"
-                s.setdefault("body", default_body())
+                s.setdefault("body", main)
         if s["type"] == "timeline":
             items = [x for x in s.get("items") or [] if isinstance(x, dict) and (x.get("when") or x.get("text"))]
             s["items"] = items[:4]
             if len(items) < 2:
                 s["type"] = "body"
-                s.setdefault("body", default_body())
+                s.setdefault("body", main)
         if s["type"] == "list":
             s["items"] = [str(i) for i in s.get("items") or [] if str(i).strip()][:3]
             if not s["items"]:
                 s["type"] = "body"
-                s.setdefault("body", default_body())
+                s.setdefault("body", main)
         clean.append(s)
     if len(clean) < 3:
         raise WriterError("storyboard has too few usable scenes")
@@ -783,7 +798,7 @@ def _validate_scenes(data: dict) -> dict:
     thumb = {
         "text": str(thumb.get("text") or hook.get("text") or hook.get("heading") or "").strip()[:40],
         "badge": str(thumb.get("badge") or "").strip()[:30],
-        "body": thumb.get("body") if thumb.get("body") in bodies() else hook.get("body", default_body()),
+        "body": thumb.get("body") if thumb.get("body") in bodies() else hook.get("body", main),
     }
     from .music import MOODS
 

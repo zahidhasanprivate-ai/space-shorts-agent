@@ -881,6 +881,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     plan = _choose(scenes, pools, title, extra)
     started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
+    if config.TOPIC == "space":  # a story about an icy planet needs no icebergs: a 3D shot fits better
+        spare = []
     pieces, count, loose = {i: [] for i in wanted}, 0, {}
     prints = {}  # what every picture kept so far looks like
     for turn in range(4):
