@@ -5018,7 +5018,7 @@
     },
     "18": {
       "id": "18",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T10:27:23+00:00",
       "script": {
         "topic": "The Moving Asphalt of Pitch Lake",
@@ -5044,18 +5044,281 @@
           "fossilized wood",
           "petroleum bacteria",
           "Pitch Lake"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine stepping onto what looks like solid black rock,",
+            "query": "asphalt lake",
+            "other": "tar pit",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "only to feel the ground slowly sink beneath your shoes like warm chewing gum.",
+            "query": "black tar",
+            "other": "viscous liquid",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 10.2396,
+            "lon": -61.6375,
+            "label": "Trinidad",
+            "say": "This is Pitch Lake on the Caribbean island of Trinidad, the largest natural deposit of liquid asphalt on Earth.",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "Why has this massive cauldron of black sludge refused to dry out for thousands of years,",
+            "query": "Pitch Lake Trinidad",
+            "other": "asphalt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and why does it swallow objects only to spit them back up centuries later?",
+            "query": "tar pit bubbles",
+            "other": "bubbling tar",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "labels": [
+              "crust",
+              "mantle",
+              "core"
+            ],
+            "say": "The secret begins deep underground, where two tectonic plates grind against one another.",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "Fierce Earth heat cooks ancient marine fossils, transforming them into pools of crude oil.",
+            "query": "crude oil",
+            "other": "oil reservoir",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Tremendous gas pressure forces this petroleum up through deep cracks in the crust, straight toward daylight.",
+            "query": "oil well gusher",
+            "other": "petroleum",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "On its journey up, the oil churns with subterranean mud and salty water.",
+            "query": "mud volcano",
+            "other": "mud bubbling",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Once it spills into the open basin, the sun bakes away its lighter liquids.",
+            "query": "asphalt drying sun",
+            "other": "tar surface",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Football fields",
+                "value": 70.0,
+                "display": "70 fields"
+              },
+              {
+                "label": "Pitch Lake",
+                "value": 100.0,
+                "display": "Larger"
+              }
+            ],
+            "say": "A heavy, viscous black expanse remains, stretching across an area larger than seventy football fields."
+          },
+          {
+            "type": "footage",
+            "say": "Step onto the rim, and the dark crust feels like firm rubber.",
+            "query": "hardened asphalt",
+            "other": "tar crust",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Walk toward the center, and the surface turns soft and sticky.",
+            "query": "sticky tar",
+            "other": "soft asphalt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Gas bubbles the size of tea kettles swell from the tar and burst, venting sulfur into the tropical breeze.",
+            "query": "gas bubbles tar",
+            "other": "bubbling pitch",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Underneath your feet, the entire lake is circulating in slow motion.",
+            "query": "convection current",
+            "other": "swirling liquid",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Convection currents drive warm, fresh asphalt upward at the core, while cooler tar sinks at the edges.",
+            "query": "asphalt flow",
+            "other": "tar movement",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This slow churning turns the basin into an active time machine.",
+            "query": "geological strata",
+            "other": "time machine",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Fallen trees, wooden markers, and wandering animals sink into the black mire, swallowed whole over a few months.",
+            "query": "sunken log",
+            "other": "tree branch",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Centuries later, the lake rolls them back up to the surface.",
+            "query": "ancient wood",
+            "other": "petrified wood",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Miners have uncovered four-thousand-year-old prehistoric tree trunks",
+            "value": "4,000 yrs",
+            "query": "ancient tree trunk",
+            "other": "fossil wood",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and ancient stone spearheads, preserved as if they fell in yesterday.",
+            "query": "stone spearhead",
+            "other": "artifact",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The thick pitch seals out all oxygen, locking decay in its tracks.",
+            "query": "sealed tar",
+            "other": "preserved amber",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Yet the lake is far from sterile.",
+            "query": "microscopic view",
+            "other": "bacteria cells",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Biologists sampling tiny droplets of trapped water discovered thriving communities of microscopic life.",
+            "query": "water droplets",
+            "other": "microscope",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Standard soil",
+                "value": 1.0,
+                "display": "1 gram"
+              },
+              {
+                "label": "Pitch Lake tar",
+                "value": 10.0,
+                "display": "10 million"
+              }
+            ],
+            "say": "Each gram of tar hosts up to ten million bacteria, thriving without sunlight or fresh air."
+          },
+          {
+            "type": "footage",
+            "say": "They survive by breaking down heavy hydrocarbons, breathing minerals instead of oxygen.",
+            "query": "bacteria under microscope",
+            "other": "microbes",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "These bacteria completely rewrite what biologists thought possible about Earth's deep biosphere.",
+            "query": "deep biosphere",
+            "other": "underground life",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Toxic petroleum reservoirs buried deep inside the crust may shelter massive ecosystems that never see the sun.",
+            "query": "underground cave ecosystem",
+            "other": "deep oil",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Our planet proves that even inside a suffocating sea of black pitch, life carves out a home.",
+            "query": "extremophile bacteria",
+            "other": "life in extreme",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to take a walk across this lake that never forgets?",
+            "query": "Pitch Lake path",
+            "other": "walking on tar",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Lake That Swallows Forests",
+          "badge": "4000 yrs",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Toniher (CC BY-SA 4.0), Mud volcano Paclele mici.webm",
+          "James St. John (CC BY 2.0), Fossiliferous asphaltic limestone (Buckhorn A",
+          "Jim Linwood (CC BY 2.0), Artificial Geological Strata at Crystal Palac",
+          "Sheila Sund  from Salem, United States (CC BY 4.0), Little Crater Lake - Flickr - docoverachiever",
+          "Michael Gäbler (CC BY 3.0), Polished slice of petrified wood",
+          "Dornik2337 (CC BY 4.0), Ancient Scars on the Bark",
+          "고려 (CC BY 4.0), Stone Arrowhead, Stone Spearhead (2)",
+          "Alexander Klepnev (CC BY 4.0), Коломенское москва река бактерии — копия.webm",
+          "Galya Malanchuk (CC BY 4.0), Deep well pumping unit for oil extraction. Bo",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 203,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 207,
+      "video_file_id": "BAACAgUAAxkDAAPPaykosZ-QQoCjQktMSVtZ1ph6Q3AAAuskAAKczkhVpe8975iIkb89BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-21T10:27:25+00:00"
-      }
+        "requested": "2026-12-21T10:27:25+00:00",
+        "file_id": "CQACAgUAAxkDAAPNaykdtqHwUm_ywy_0y_2kK-Je5pkAAtokAAKczkhVkxVUzE-3XtI9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPNaykdtqHwUm_ywy_0y_2kK-Je5pkAAtokAAKczkhVkxVUzE-3XtI9BA",
+      "video_run": "50802635070",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPQaykotQ4kKnmBIwTRYBUPBg1G99QAAuwkAAKczkhVE6whw-Vu0V49BA"
     }
   }
 }
