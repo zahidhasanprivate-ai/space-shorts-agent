@@ -4202,7 +4202,7 @@
     },
     "16": {
       "id": "16",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T00:23:44+00:00",
       "script": {
         "topic": "The Boötes Void: The Emptiest Place in Space",
@@ -4228,18 +4228,304 @@
           "cosmic microwave background",
           "galaxy filament",
           "Milky Way"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "If our planet sat in the center of the Boötes Void,",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "we would not have known other galaxies existed until the nineteen sixties.",
+            "query": "telescope dome",
+            "other": "astronomical observatory",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "You would look up into the night sky",
+            "query": "night sky stars",
+            "other": "stargazer night",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "and see only pure, suffocating pitch black.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "How did a hole in space spanning three hundred thirty million light-years across",
+            "shot": "universe",
+            "value": "330M light-years",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "say": "become almost completely drained of matter?",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "In nineteen eighty-one, astronomers aimed their telescopes toward the constellation Boötes",
+            "query": "large optical telescope",
+            "other": "telescope mirrors",
+            "mark": "target",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "and realized they were staring into an unimaginable abyss.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "A normal patch of space this huge should contain roughly ten thousand giant galaxies like our Milky Way.",
+            "shot": "galaxy",
+            "place": false,
+            "value": "10,000 galaxies"
+          },
+          {
+            "type": "bars",
+            "say": "Instead, this entire desert holds only about sixty lonely survivors.",
+            "items": [
+              {
+                "label": "Boötes Void",
+                "value": 60.0,
+                "display": "60"
+              },
+              {
+                "label": "Normal space",
+                "value": 10000.0,
+                "display": "10,000"
+              }
+            ],
+            "value": "60 galaxies"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine standing on the grass of an empty football stadium at midnight,",
+            "query": "empty football stadium",
+            "other": "stadium at night",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "holding just a single grain of sand.",
+            "query": "sand grain macro",
+            "other": "sand grains",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "That solitary speck represents all the visible light in the entire arena.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "shot",
+            "say": "If you floated out there inside a spacecraft,",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "shot",
+            "say": "the dead silence would swallow you whole.",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "footage",
+            "say": "Turn off your cabin lights, and your eyes would meet pure nothingness.",
+            "query": "astronaut in space",
+            "other": "spacewalk helmet",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "No distant stars would twinkle outside.",
+            "shot": "universe",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "No glowing nebulas would drift past your reinforced glass.",
+            "shot": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "Even waiting the length of a long night's sleep",
+            "query": "sleeping astronaut",
+            "other": "iss astronaut",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "would not bring a single stray photon to your view.",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "Everything began just after the Big Bang, thirteen point eight billion years ago.",
+            "shot": "universe",
+            "value": "13.8B years"
+          },
+          {
+            "type": "shot",
+            "say": "Primordial matter spread across space like cream gently stirred into a warm cup of tea.",
+            "shot": "nebula"
+          },
+          {
+            "type": "shot",
+            "say": "Tiny differences in density quickly created stronger gravitational pulls in certain spots.",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "nebula"
+          },
+          {
+            "type": "shot",
+            "say": "These heavier zones acted like cosmic vacuum cleaners,",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "nebula"
+          },
+          {
+            "type": "shot",
+            "say": "aggressively dragging nearby gas toward themselves.",
+            "shot": "black_hole",
+            "victim": "nebula"
+          },
+          {
+            "type": "shot",
+            "say": "The great void did not start as one giant, hollow cave.",
+            "shot": "universe",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "It formed as dozens of tiny, separate bubbles of empty space.",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "Over billions of years, these bubbles bumped into each other and merged,",
+            "shot": "collision"
+          },
+          {
+            "type": "footage",
+            "say": "exactly like soapy foam pooling together in a kitchen sink.",
+            "query": "soap bubbles macro",
+            "other": "foam bubbles",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "As they joined, their growing emptiness shoved matter outward,",
+            "shot": "universe",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "say": "herding galaxies into razor-thin sheets along the edges.",
+            "shot": "galaxy",
+            "place": false
+          },
+          {
+            "type": "footage",
+            "say": "This cosmic sponge actually made our own lives possible.",
+            "query": "Earth from space",
+            "other": "blue planet Earth",
+            "mark": "check",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "Our Milky Way sits perched on the border of another hollow called the Local Void.",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "say": "That expanding empty region actively pushes us,",
+            "shot": "universe",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "say": "shoving our home galaxy across space at millions of miles per day.",
+            "shot": "galaxy",
+            "place": true
+          },
+          {
+            "type": "shot",
+            "say": "Without vast voids clearing the cosmic slate, matter would have stayed spread thin,",
+            "shot": "nebula"
+          },
+          {
+            "type": "shot",
+            "say": "never clumping together to ignite stars,",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "say": "forge rocky worlds,",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "or build you.",
+            "query": "human eye close-up",
+            "other": "eye iris",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "Would you dare spend a single night floating in the deepest dark of the cosmos?",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Terrifying Void",
+          "badge": "Only 60 Galaxies",
+          "body": "universe"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Mirage",
+        "credits": [
+          "ESO (CC BY-SA 4.0), The TRAPPIST telescope in its dome at La Silla.webm",
+          "Paul VanDerWerf  from Brunswick, Maine,  (CC BY 2.0), Soap Bubbles (41493399275)",
+          "Matt Ming  from Beijing, China (CC BY 2.0), Iris Macro, Eye close-up (11622304153)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 221,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 225,
+      "video_file_id": "BAACAgUAAxkDAAPhayib587AQAZU-I7cDuEPc6YPboYAAkghAAKKA0hVacAJpewyMM09BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-21T00:23:45+00:00"
-      }
+        "requested": "2026-12-21T00:23:45+00:00",
+        "file_id": "CQACAgUAAxkDAAPfayiPpUOPTb3OXDQzPIKJuTZIpeoAAiQhAAKKA0hVZ3_XjQ3iMzY9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPfayiPpUOPTb3OXDQzPIKJuTZIpeoAAiQhAAKKA0hVZ3_XjQ3iMzY9BA",
+      "video_run": "50715047605",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPiayib6CQh2rUAAQjsuoTgyoyOrUFZAAJJIQACigNIVd2z1u661exuPQQ"
     }
   },
   "reading": {
