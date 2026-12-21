@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235190,
+  "telegram_offset": 749235191,
   "next_job_id": 17,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -4322,7 +4322,7 @@
     },
     "16": {
       "id": "16",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T00:29:58+00:00",
       "script": {
         "topic": "The Blue Fire Volcano of Kawah Ijen",
@@ -4630,7 +4630,7 @@
       "script_msg_id": 185,
       "video_msg_id": 189,
       "video_file_id": "BAACAgUAAxkDAAO9ayiVRdudCJwWLmzEooVA9OSaLk8AAq4jAAKczkhVS6p1PDUZ8sw9BA",
-      "youtube_id": null,
+      "youtube_id": "R7cEXhIe6nI",
       "parts": [],
       "part_voices": {},
       "clone": {
