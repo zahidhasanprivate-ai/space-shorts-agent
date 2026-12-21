@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818156,
+  "telegram_offset": 284818157,
   "next_job_id": 37,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -7817,7 +7817,7 @@
     },
     "35": {
       "id": "35",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T00:16:13+00:00",
       "script": {
         "topic": "Asteroid 16 Psyche: The metal asteroid worth quintillions",
@@ -8032,7 +8032,7 @@
       "script_msg_id": 693,
       "video_msg_id": 700,
       "video_file_id": "BAACAgUAAxkDAAICvGsoxx6zIuT3YuLfXQZB6asK2SOqAAKLKwACOkNIVSiUxJ-WPQF6PQQ",
-      "youtube_id": null,
+      "youtube_id": "7pKGxyq6kJY",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -8048,7 +8048,7 @@
     },
     "36": {
       "id": "36",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T05:14:06+00:00",
       "script": {
         "topic": "TON 618: The Largest Black Hole in the Universe",
@@ -8074,18 +8074,179 @@
           "Quasar",
           "Milky Way",
           "Black hole"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আপনি যদি আমাদের পুরো সৌরজগতের সব গ্রহ, চাঁদ আর সূর্যকে এক সারিতে রাখেন, মহাবিশ্বের এই চরম দানবের সামনে তা নিছক এক কণা বালির মতো হারিয়ে যাবে।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "sun",
+            "value": "৬৬ বিলিয়ন",
+            "say": "বিজ্ঞানীরা একে দেখে স্তম্ভিত হয়ে গিয়েছিলেন: একটিমাত্র ব্ল্যাকহোল কীভাবে ৬৬ বিলিয়ন সূর্যের ভর একা নিজের পেটে পুরে নিতে পারল?"
+          },
+          {
+            "type": "footage",
+            "query": "deep space",
+            "label": "টন ৬১৮",
+            "say": "এই মহাজাগতিক রাক্ষসের নাম টন ৬১৮।",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "black_hole",
+            "from_label": "পৃথিবী",
+            "to_label": "টন ৬১৮",
+            "value": "১৮০০ কোটি",
+            "say": "এটি পৃথিবী থেকে প্রায় এক হাজার আটশো কোটি আলোকবর্ষ দূরে অতল মহাকাশে বসে আছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "প্রথমে জ্যোতির্বিজ্ঞানীরা ভেবেছিলেন এটি হয়তো অতি উজ্জ্বল কোনো সাধারণ নীল নক্ষত্র।"
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "label": "টেলিস্কোপ",
+            "say": "টেলিস্কোপের লেন্সে এর আলো বিশ্লেষণ করতেই বেরিয়ে এল চমকে দেওয়ার মতো এক সত্য।",
+            "other": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "এটি কোনো তারা নয়, মহাবিশ্বের জানা ইতিহাসের সবচেয়ে বড় আল্ট্রাম্যাসিভ ব্ল্যাকহোল।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "এর আয়তন কল্পনা করতে আপনার মাথা ঘুরে যাবে। আমাদের সূর্য থেকে প্লুটোর দূরত্বের কথা ভাবুন, যা পাড়ি দিতে সাধারণ রকেটের প্রায় দশ বছর সময় লাগে।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "টন ৬১৮-এর এক প্রান্ত থেকে অন্য প্রান্তে সেই দূরত্ব অনায়াসে চল্লিশ বারের বেশি এঁটে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আলো প্রতি সেকেন্ডে তিন লাখ কিলোমিটার বেগে ছুটেও এর ছায়া পার হতে টানা কয়েক সপ্তাহ সময় নেবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "বাহির থেকে দেখলে মনে হবে মহাশূন্যের বুকে জ্বলে ওঠা এক ভয়ংকর বাতিঘর।"
+          },
+          {
+            "type": "body",
+            "shot": "accretion_disk",
+            "say": "এর দানবীয় পেটের চারধারে গ্যাসের এক সুবিশাল চাকতি আলোর গতির কাছাকাছি বেগে ঘুরছে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "প্রচণ্ড ঘর্ষণে সেই গ্যাস কোটি ডিগ্রি সেলসিয়াস তাপমাত্রায় ফুটছে এবং অন্ধ করে দেওয়া তীব্র বিকিরণ ছড়াচ্ছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "milky_way",
+            "say": "আমাদের পুরো মিল্কিওয়ে ছায়াপথের সব তারা একসাথে যে আলো দেয়, টন ৬১৮ তার চেয়ে এক হাজার চারশো গুণ বেশি উজ্জ্বল আলো তৈরি করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "মহাজাগতিক এই জ্বলন্ত ঘূর্ণিকে বলা হয় কোয়েসার।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "یہখানেই ঘটে আসল ধাক্কা, যা পদার্থবিজ্ঞানীদের সব হিসাব উল্টে দিয়েছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "বিগ ব্যাং বা মহাবিশ্ব সৃষ্টির এত কম সময়ের মধ্যে একটি একক বস্তু কীভাবে এত অবিশ্বাস্য বড় হতে পারে?"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "neutron_star",
+            "say": "সাধারণ ব্ল্যাকহোল মরে যাওয়া তারার পতন থেকে জন্মায়, কিন্তু টন ৬১৮ সেভাবে বড় হওয়ার পর্যাপ্ত সময় পেত না।"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "গবেষকদের ধারণা, আদিম মহাবিশ্বের বিশালাকার গ্যাস মেঘ নক্ষত্র না হয়েই সরাসরি নিজের ওজনে ধসে গিয়ে জন্ম দিয়েছিল এই মহাদানবকে।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "আপনি যদি একটি মহাকাশযানে বসে এর মুখোমুখি হন, দেখবেন অন্ধকারের এমন এক গভীর দেওয়াল, যার পাশে দাঁড়িয়ে গোটা মানব ইতিহাস নিছক এক মুহূর্ত মনে হবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "earth",
+            "say": "এর প্রবল মহাকর্ষ স্থান এবং কালকে এমনভাবে দুমড়ে-মুচড়ে দেয় যে, আপনার চোখের পলক ফেলার আগেই অনন্তকাল পার হয়ে যেতে পারে।"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "black_hole",
+            "to": "earth",
+            "from_label": "টন ৬১৮",
+            "to_label": "পৃথিবী",
+            "say": "এমন অবিশ্বাস্য মহাদানব মহাবিশ্বে বহুদূরে একা রাজত্ব করছে বলেই আজ আমরা পৃথিবীতে নিরাপদে বেঁচে আছি।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "মহাবিশ্বের এই আদিম অন্ধকারের মুখোমুখি দাঁড়ালে আপনার মনে কি ভয় জাগবে, নাকি মুগ্ধ বিস্ময়?"
+          }
+        ],
+        "thumbnail": {
+          "text": "সবচেয়ে বড় মহাদানব",
+          "badge": "৬৬ বিলিয়ন",
+          "body": "black_hole"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Majestic Hills",
+        "credits": [
+          "NASA, ESA, K. Nyland (United States Nava (CC BY 4.0), Quasar J0742+2704 (opo2504)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 696,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 707,
+      "video_file_id": "BAACAgUAAxkDAAICw2so266bRxAxWWANwvunyZwQTJIWAAK0KwACOkNIVZ6ZT44kTl9RPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-21T05:14:08+00:00"
-      }
+        "requested": "2026-12-21T05:14:08+00:00",
+        "file_id": "CQACAgUAAxkDAAICv2so0TsWiJXSwATwAnsaPTWiQ261AAKnKwACOkNIVWX9v46LMLXAPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICv2so0TsWiJXSwATwAnsaPTWiQ261AAKnKwACOkNIVWX9v46LMLXAPQQ",
+      "video_run": "50749322451",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICxGso26_vmLmQ87UPRumORDK4RdYIAAK1KwACOkNIVSXmgAQLBMruPQQ"
     }
   }
 }
