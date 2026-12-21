@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235191,
-  "next_job_id": 17,
+  "next_job_id": 18,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -17,7 +17,8 @@
     "The Underwater River of Cenote Angelita",
     "The Catatumbo Lightning Storm",
     "The Underwater Waterfall of Mauritius",
-    "The Blue Fire Volcano of Kawah Ijen"
+    "The Blue Fire Volcano of Kawah Ijen",
+    "The Fire Ice of the Ocean Floor"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -47,7 +48,8 @@
       "16:20"
     ],
     "2026-12-21": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -4643,6 +4645,47 @@
       "video_run": "50714111710",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAO-ayiVRjB4BM4Lqcd7eMmgH6i4ttsAAq8jAAKczkhVbGDbKpJg-609BA"
+    },
+    "17": {
+      "id": "17",
+      "status": "cloning",
+      "created": "2026-12-21T05:25:01+00:00",
+      "script": {
+        "topic": "The Fire Ice of the Ocean Floor",
+        "title": "The Strange Ice on the Ocean Floor That Catches Fire",
+        "script": "Deep beneath the ocean floor, locked inside pitch-black mud, lies a pale white ice that bursts into flames the moment a spark touches it. How can solid ice burn with a bright orange flame while resting inside freezing seawater? Imagine diving down four thousand meters into the absolute blackness of the ocean bottom. The water pressure down here squeezes with the weight of five heavy city buses resting on your chest. Your flashlight beam strikes a white mound poking out from the dark mud. It looks exactly like normal frost from your kitchen freezer. When deep-sea robotic arms scoop up a chunk and bring it into the air, the slush ignites like gasoline. The secret hides inside millions of tiny microscopic sea microbes living deep beneath the seabed. These tiny organisms swallow ancient dead plankton buried in the ocean sediment. As they digest this ancient waste, the microbes belch out massive clouds of invisible methane gas. Normally, gas floats straight up and escapes into the sky. Here, the crushing weight of miles of water forces water molecules to freeze into tiny microscopic cages. Each frozen cage snaps shut around a molecule of gas, locking it inside a solid crystal prison. Scientists call this strange material methane hydrate. One single cup of this solid ice packs inside itself over one hundred and sixty cups of explosive natural gas. You can hold a burning lump in your palm, and it will flame until only a small drop of clean water remains. Here comes the terrifying twist hidden beneath the waves. These massive icy deposits hold more energy than all the oil, coal, and gas reserves on Earth combined. They act as a frozen anchor, pinning millions of tons of ocean floor firmly in place. If the deep water warms up by even two degrees, the solid ice cages melt into thin air. The trapped gas expands instantly, ripping apart entire underwater cliffs in gigantic undersea landslides. Massive bubbles of methane race toward the surface like runaway hot air balloons. Once in the sky, methane traps atmospheric heat twenty-eight times more than carbon dioxide over one human lifetime. A sudden release of these frozen reserves could warm the entire planet faster than anything seen in human history. The ocean floor is not just cold mud; it is a ticking planet-wide furnace frozen in ice. Would you dare to light a match near a chunk of ice fresh from the ocean floor?",
+        "description": "Deep beneath the ocean sediment lies methane hydrate, a strange white ice that ignites into bright flames upon contact with a spark. Discover how immense deep-sea pressure traps massive reserves of natural gas inside icy molecular cages and why this frozen seabed material poses a staggering climate threat.",
+        "tags": [
+          "methane hydrate",
+          "fire ice",
+          "ocean mysteries",
+          "deep sea exploration",
+          "earth science",
+          "geology",
+          "marine biology",
+          "strange ocean phenomena",
+          "deep ocean",
+          "climate mystery"
+        ],
+        "image_queries": [
+          "deep sea mud",
+          "methane hydrate",
+          "deep sea submersible",
+          "microscopic plankton",
+          "undersea landslide",
+          "ocean methane bubbles"
+        ]
+      },
+      "script_msg_id": 194,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T05:25:03+00:00"
+      }
     }
   }
 }
