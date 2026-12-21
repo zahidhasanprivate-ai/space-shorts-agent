@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235190,
-  "next_job_id": 16,
+  "next_job_id": 17,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -16,7 +16,8 @@
     "Deep-Sea Brine Pools",
     "The Underwater River of Cenote Angelita",
     "The Catatumbo Lightning Storm",
-    "The Underwater Waterfall of Mauritius"
+    "The Underwater Waterfall of Mauritius",
+    "The Blue Fire Volcano of Kawah Ijen"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -44,6 +45,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-21": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -4315,6 +4319,47 @@
       "video_run": "50625806352",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAO1ayfYChItN8KMw59NfFAwK3v07yYAAiMjAAL-W0FVp-KkB155_sM9BA"
+    },
+    "16": {
+      "id": "16",
+      "status": "cloning",
+      "created": "2026-12-21T00:29:58+00:00",
+      "script": {
+        "topic": "The Blue Fire Volcano of Kawah Ijen",
+        "title": "The Volcano That Bleeds Electric Blue Fire",
+        "script": "Imagine hiking up an active volcano at midnight, only to watch neon blue lava pour down the jagged black rock like glowing paint. Why does this Indonesian mountain bleed electric blue fire instead of orange magma? You are standing on the rim of Kawah Ijen in East Java. The chilly midnight wind hits your face, smelling sharply like burnt matches. Every breath scratches your throat, because you are inhaling droplets of toxic sulfuric acid. Right below your boots rests the largest acid lake in the world, filled with turquoise water so corrosive that a metal spoon drops in and dissolves before your morning coffee cools down. Deep beneath this toxic water, immense subterranean pressure squeezes massive reservoirs of sulfur gas against pockets of magma. Magma bakes the trapped gas until its temperature surges past six hundred degrees Celsius, six times the temperature of boiling water. This superheated gas forces its way through narrow cracks in the rock wall. The moment it punches into cool air, the sulfur ignites instantly. It does not produce ordinary red fire. Pure sulfur burns with an eerie, electric blue flame that leaps sixteen feet into the dark sky, taller than a double-decker city bus. Part of this flaming gas condenses into a glowing liquid. It cascades down the steep cliffs like melted candle wax, making the entire mountainside appear to bleed blue lava into the abyss. But when the sun rises, the entire spectacle vanishes. Daylight masks the blue wavelength completely, leaving behind only yellow crusts of solid rock and thick, choking white clouds. Scientists exploring this deadly crater uncovered an even bigger surprise hidden inside the burning acid. Microscopic single-celled organisms live directly inside the extreme acid lake. These microbes feed on raw sulfur and thrive without any sunlight at all. Astrobiologists now study these tough volcanic microbes to understand how the very first cells survived on the violent, poisonous crust of young Earth four billion years ago. The terrifying blue flames are not just a strange light show; they reveal the exact chemical conditions that allowed life to conquer our world. Would you dare to hike down toward these glowing blue flames in total darkness?",
+        "description": "Deep in East Java, Indonesia, the Kawah Ijen volcano appears to spew rivers of electric blue lava into the midnight sky. Discover the strange chemistry behind this rare phenomenon and the shocking forms of life thriving in its extreme acid lake.",
+        "tags": [
+          "Kawah Ijen",
+          "blue fire volcano",
+          "volcano",
+          "geology",
+          "sulfur volcano",
+          "acid lake",
+          "extremophiles",
+          "Earth mysteries",
+          "science facts",
+          "nature wonders"
+        ],
+        "image_queries": [
+          "Kawah Ijen",
+          "acid crater lake",
+          "sulfur gas vent",
+          "blue fire volcano",
+          "yellow sulfur rock",
+          "extremophile bacteria"
+        ]
+      },
+      "script_msg_id": 185,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T00:30:00+00:00"
+      }
     }
   }
 }
