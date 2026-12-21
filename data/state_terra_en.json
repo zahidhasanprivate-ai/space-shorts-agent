@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235192,
+  "telegram_offset": 749235193,
   "next_job_id": 19,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -5018,7 +5018,7 @@
     },
     "18": {
       "id": "18",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T10:27:23+00:00",
       "script": {
         "topic": "The Moving Asphalt of Pitch Lake",
@@ -5306,7 +5306,7 @@
       "script_msg_id": 203,
       "video_msg_id": 207,
       "video_file_id": "BAACAgUAAxkDAAPPaykosZ-QQoCjQktMSVtZ1ph6Q3AAAuskAAKczkhVpe8975iIkb89BA",
-      "youtube_id": null,
+      "youtube_id": "FE3Q0WpH9ps",
       "parts": [],
       "part_voices": {},
       "clone": {
