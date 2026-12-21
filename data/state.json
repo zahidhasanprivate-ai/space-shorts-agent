@@ -7817,7 +7817,7 @@
     },
     "35": {
       "id": "35",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T00:16:13+00:00",
       "script": {
         "topic": "Asteroid 16 Psyche: The metal asteroid worth quintillions",
@@ -7843,18 +7843,208 @@
           "molten metal",
           "Earth core",
           "Psyche spacecraft"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "মহাকাশে ভাসছে এমন একটি ধাতব জগৎ, যার ভেতরের সম্পদ পৃথিবীর পুরো অর্থনীতির চেয়েও বহু গুণ বেশি!"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "মঙ্গল আর বৃহস্পতির মাঝামাঝি ঘুরে বেড়ানো এই অদ্ভুত বস্তুটি আসলে কী দিয়ে তৈরি?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "এর নাম ১৬ সাইকি।"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "asteroid",
+            "ratio": 1.05,
+            "small_label": "সাইকি",
+            "big_label": "সাইকি",
+            "value": "২২০ কিমি",
+            "say": "এটি প্রায় ২২০ কিলোমিটার চওড়া একটি বিশালাকার গ্রহাণু, যা ঢাকা থেকে চট্টগ্রামের দূরত্বের সমান।"
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "label": "টেলিস্কোপ",
+            "other": "astronomy observatory",
+            "say": "টেলিস্কোপ দিয়ে তাকালে অন্য সব গ্রহাণুকে দেখায় সাধারণ ধূলিময় পাথরের মতো।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "সাইকি তাদের মতো নয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "এর শরীর পাথর কিংবা বরফে ঢাকা থাকে না।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "রাডারের সংকেত এবং আলোর প্রতিফলন থেকে বিজ্ঞানীরা জেনেছেন, সাইকি প্রায় সম্পূর্ণটাই নিরেট লোহা আর নিকেল দিয়ে গড়া।"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "asteroid",
+            "labels": [
+              "লোহা",
+              "সোনা",
+              "প্ল্যাটিনাম"
+            ],
+            "say": "এর গভীরে সোনা আর প্ল্যাটিনামের মতো মূল্যবান ধাতু লুকিয়ে আছে বলে বিজ্ঞানীরা ধারণা করেন।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "সৌরজগতের একেবারে শুরুতে এটি একটি পূর্ণাঙ্গ গ্রহ হওয়ার পথে এগিয়ে যাচ্ছিল।"
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "অন্য কোনো মহাজাগতিক দানবের সাথে প্রচণ্ড মুখোমুখি সংঘর্ষে এর বাইরের পাথুরে খোলসটি মহাকাশে ছিটকে যায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "ভ ভেতরে অবশিষ্ট রয়ে যায় কেবল নগ্ন, ধাতব কেন্দ্রটি।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "asteroid",
+            "orbiter": "asteroid",
+            "say": "আমরা যেন কোনো অনাগত গ্রহের শক্ত ধাতব হৃদপিণ্ডকেই মহাকাশে ভাসতে দেখছি!"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "পৃথিবীর সব খনি থেকে আজ পর্যন্ত তোলা ধাতুর চেয়েও এতে হাজার গুণ বেশি ধাতু জমা হয়ে আছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "কেউ যদি এই গ্রহাণুটিকে পৃথিবীতে টেনে আনতে পারে, তবে তার ধাতব সম্পদের মূল্য দাঁড়াবে প্রায় দশ হাজার কোয়াড্রিলিয়ন ডলার!"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "বর্তমান অর্থনীতি",
+                "value": 100.0,
+                "display": "১ বিলিয়ন"
+              },
+              {
+                "label": "সাইকি সম্পদ",
+                "value": 1000.0,
+                "display": "১০ হাজার কোয়াড্রিলিয়ন"
+              }
+            ],
+            "say": "সেই অর্থ সমানভাবে ভাগ করে দিলে পৃথিবীর প্রতিটি মানুষ রাতারাতি প্রায় এক বিলিয়ন ডলারের মালিক হয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "বাস্তবে কি এমন ধনসম্পদ মানুষের কাজে আসবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "অর্থনীতির অমোঘ নিয়মে বাজারে কোনো জিনিসের জোগান হঠাৎ উপচে পড়লে তার দাম মুহূর্তেই শূন্যে নেমে আসে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "লোহা বা সোনার মতো ধাতুর কোনো মূল্য আর অবশিষ্ট থাকবে না, ভেঙে পড়বে বৈশ্বিক অর্থনৈতিক ব্যবস্থা।"
+          },
+          {
+            "type": "footage",
+            "query": "NASA logo",
+            "label": "নাসা",
+            "other": "space agency",
+            "say": "নাসার বিজ্ঞানীরা অবশ্য সোনার লোভে এই গ্রহাণুর পেছনে ছোটেননি।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "আমাদের পৃথিবীর ঠিক কেন্দ্রস্থলে রয়েছে ফুটন্ত লোহার এক সাগর, প্রচণ্ড উত্তাপ আর চাপের কারণে যেখানে মানুষ কখনো পৌঁছাতে পারবে না।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "সাইকি আমাদের সেই সুযোগ দিচ্ছে, যেখানে সরাসরি কোনো গ্রহের অন্তরের গোপন রহস্য পরখ করা সম্ভব।"
+          },
+          {
+            "type": "footage",
+            "query": "rocket launch",
+            "label": "রকেট উৎক্ষেপণ",
+            "other": "spacecraft launch",
+            "value": "২০২৩",
+            "say": "২০২৩ সালে নাসা সাইকি মহাকাশযান পাঠিয়েছে, যা চারশ কোটি কিলোমিটার পথ পাড়ি দিয়ে ২০২৯ সালে এই ধাতব দৈত্যের কক্ষপথে পৌঁছাবে।",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "মহাকাশের এই রহস্যময় ধাতব জগৎ সম্পর্কে আপনার অনুভূতি কী?"
+          }
+        ],
+        "thumbnail": {
+          "text": "কোটিপতি বানাবে গ্রহাণু?",
+          "badge": "১০ হাজার কোয়াড্রিলিয়ন",
+          "body": "asteroid"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Universal",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 693,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 700,
+      "video_file_id": "BAACAgUAAxkDAAICvGsoxx6zIuT3YuLfXQZB6asK2SOqAAKLKwACOkNIVSiUxJ-WPQF6PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-21T04:09:51+00:00"
-      }
+        "requested": "2026-12-21T04:09:51+00:00",
+        "file_id": "CQACAgUAAxkDAAICumsovN9va7-pzODqBmMRwJ4hWJmGAAKCKwACOkNIVSNhd9ij0LWIPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICumsovN9va7-pzODqBmMRwJ4hWJmGAAKCKwACOkNIVSNhd9ij0LWIPQQ",
+      "video_run": "50737784780",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICvWsoxx_vovij3s5wr5BYMVJosqwXAAKMKwACOkNIVXhNK6y9jeaaPQQ"
     },
     "36": {
       "id": "36",
