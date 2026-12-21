@@ -4531,7 +4531,7 @@
     },
     "17": {
       "id": "17",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T05:19:42+00:00",
       "script": {
         "topic": "The sideways glass rain on exoplanet HD 189733 b",
@@ -4557,18 +4557,332 @@
           "solar wind",
           "sandstorm",
           "optical telescope"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "value": "64 ly",
+            "say": "A gorgeous sapphire blue planet sixty-four light-years away looks almost identical to Earth,"
+          },
+          {
+            "type": "footage",
+            "query": "hurricane storm winds",
+            "other": "severe windstorm",
+            "mark": "warning",
+            "say": "yet stepping into its breeze would instantly shred your body to pieces.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "question",
+            "say": "Why does the most peaceful-looking gem in the cosmos conceal the deadliest weather ever discovered?"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "Earth",
+            "to_label": "HD 189733 b",
+            "mark": "target",
+            "say": "This world is exoplanet HD 189733 b,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "say": "a boiling gas giant floating in the constellation Vulpecula."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "mark": "arrow",
+            "say": "Astronomers discovered this sphere by watching its parent star flicker every time the planet crossed in front of it."
+          },
+          {
+            "type": "footage",
+            "query": "Hubble Space Telescope",
+            "other": "space telescope orbit",
+            "say": "Instruments on the Hubble Space Telescope then captured starlight filtering through the planetary haze,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "unlocking its terrifying secrets."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "value": "30x closer",
+            "say": "The planet circles thirty times closer to its host star than Earth circles the Sun."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "exoplanet",
+            "value": "2.2 days",
+            "say": "One complete year there passes in just over two Earth days,"
+          },
+          {
+            "type": "footage",
+            "query": "calendar time lapse",
+            "other": "sunset timelapse ocean",
+            "say": "shorter than a single long weekend.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet",
+            "mark": "lock",
+            "say": "Brutal gravity locks the world in place,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "forcing one face into eternal daylight"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "lock",
+            "say": "while the opposite side stays trapped in freezing darkness."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "value": "2,000 F",
+            "mark": "up",
+            "say": "Its dayside roasts at nearly two thousand degrees Fahrenheit,"
+          },
+          {
+            "type": "footage",
+            "query": "molten metal pouring",
+            "other": "foundry molten bronze",
+            "say": "hot enough to melt solid brass into glowing soup.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "down",
+            "say": "Its nightside plunges thousands of degrees colder,"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "exoplanet",
+            "labels": [
+              "wind layer",
+              "silicate cloud deck",
+              "metallic core"
+            ],
+            "say": "opening a monstrous temperature divide across the swirling clouds."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "value": "5,400 mph",
+            "say": "That immense divide powers screaming winds that blast around the equator at five thousand four hundred miles per hour."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Speed of sound",
+                "value": 767.0,
+                "display": "767 mph"
+              },
+              {
+                "label": "HD 189733 b wind",
+                "value": 5400.0,
+                "display": "5,400 mph"
+              }
+            ],
+            "say": "That is seven times the speed of sound,"
+          },
+          {
+            "type": "footage",
+            "query": "football stadium aerial",
+            "other": "empty football field",
+            "say": "fast enough to race across an entire football field in the blink of an eye.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "blue sky clouds",
+            "other": "cumulus clouds timelapse",
+            "say": "You might expect these winds to push harmless clouds across a peaceful blue sky.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "The horrifying reality behind that blue color turns the entire world into an active nightmare."
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "other": "blue ocean planet",
+            "mark": "check",
+            "say": "Earth looks blue because gentle sunlight scatters across vast liquid oceans.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "mark": "cross",
+            "say": "This alien world holds zero water.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "Its sky glows deep cobalt because the upper atmosphere is choked with mineral grains of silicate rock."
+          },
+          {
+            "type": "footage",
+            "query": "volcano lava boiling",
+            "other": "molten rock bubbling",
+            "say": "Fierce heat cooks this rock into boiling vapor",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "molten glass blowing",
+            "other": "liquid glass drop",
+            "say": "that condenses into trillions of scorching glass droplets.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "The supersonic winds catch these molten beads"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "arrow",
+            "say": "and fire them horizontally across the horizon."
+          },
+          {
+            "type": "footage",
+            "query": "rain drops falling",
+            "other": "heavy rain storm",
+            "mark": "cross",
+            "say": "Rain does not fall down on this planet.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "shattered glass macro",
+            "other": "broken glass flying",
+            "mark": "warning",
+            "say": "Instead, it whips sideways as billions of razor-sharp glass needles",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "bullet slow motion",
+            "other": "rifle firing sparks",
+            "value": "Mach 7",
+            "say": "traveling faster than rifle bullets.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "jet engine takeoff",
+            "other": "fighter jet afterburner",
+            "say": "If you stepped outside, the air would deafen you with a roar louder than a jet engine at takeoff.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "sandblasting steel rust",
+            "other": "metal sheet shredding",
+            "say": "A single gust would punch through a steel ship",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "dust storm engulfing",
+            "other": "desert sandstorm car",
+            "value": "3 seconds",
+            "say": "and strip a passenger bus to dust in three seconds.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "Nature has painted the ultimate cosmic meat-grinder to look like a tranquil paradise."
+          },
+          {
+            "type": "footage",
+            "query": "astronomy telescope dome",
+            "other": "telescope night sky",
+            "mark": "question",
+            "say": "Would you dare take a look at this beautiful killer through a telescope?",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "Glass Rain Sideways",
+          "badge": "5,400 mph winds!",
+          "body": "exoplanet"
+        },
+        "mood": "tense",
+        "setting": "storm",
+        "music": "Stay the Course",
+        "credits": [
+          "Frokor (CC BY-SA 4.0), Wind storm Nina.ogv",
+          "Cure3013 (CC BY-SA 4.0), Zeitraffer vom Sonnenuntergang über dem Meer (Juli 2024).webm",
+          "Igor da Bari (CC BY 4.0), Clouds transformation.webm",
+          "Carlos Ebert  from São Paulo, BrazilGRU (CC BY 2.0), Rain drops falling on my car (38355395042)",
+          "James St. John (CC BY 2.0), Basaltic lava flow top 2",
+          "James St. John (CC BY 2.0), Oxidized basalt",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 230,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 234,
+      "video_file_id": "BAACAgUAAxkDAAPqayjeQTABvNl_6ZM3Tf4mkBFqOvUAAvQhAAKKA0hVKbuC5zJCaVE9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-21T05:19:44+00:00"
-      }
+        "requested": "2026-12-21T05:19:44+00:00",
+        "file_id": "CQACAgUAAxkDAAPoayjTPPElENQBKt7jiQ75ZATD5K8AAuMhAAKKA0hVU37p-sjn6iQ9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPoayjTPPElENQBKt7jiQ75ZATD5K8AAuMhAAKKA0hVU37p-sjn6iQ9BA",
+      "video_run": "50750416376",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPrayjeQ5Wxyjnlv6eCmFJ4AAEr-Y0UAAL1IQACigNIVcwKH8dcfxWcPQQ"
     }
   },
   "reading": {
