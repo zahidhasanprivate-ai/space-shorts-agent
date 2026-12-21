@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383626,
-  "next_job_id": 18,
+  "next_job_id": 19,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -18,7 +18,8 @@
     "Movile Cave Isolated Ecosystem",
     "Underwater River of Cenote Angelita",
     "Waitomo Glowworm Caves",
-    "Screaming Ice of the Antarctic Ice Shelf"
+    "Screaming Ice of the Antarctic Ice Shelf",
+    "Sailing Stones of Racetrack Playa"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -49,7 +50,8 @@
     ],
     "2026-12-21": [
       "06:25",
-      "11:25"
+      "11:25",
+      "16:25"
     ]
   },
   "jobs": {
@@ -4699,6 +4701,47 @@
       "video_run": "50745348814",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAO5ayjSPQqq7T1jEd3v2DLA0tyk4HYAAiYuAAIS7khVyMTAgSCaCGY9BA"
+    },
+    "18": {
+      "id": "18",
+      "status": "cloning",
+      "created": "2026-12-21T10:48:01+00:00",
+      "script": {
+        "topic": "Sailing Stones of Racetrack Playa",
+        "title": "চলমান পাথর: রহস্যময় মরুভূমির হেঁটে বেড়ানো শিলা",
+        "script": "আপনার পায়ের নিচের শক্ত পাথরটি যদি হঠাৎ হেঁটে চলা শুরু করে, কেমন লাগবে? আমেরিকার ডেথ ভ্যালির এক শুকনো হ্রদের তলায় এই অদ্ভুত ঘটনা ঘটে চলেছে যুগ যুগ ধরে। ভারী ও ভারী পাথরগুলো নরম মাটিতে লম্বা দাগ কেটে নিজে থেকেই সরে যায় দূরে। বিজ্ঞানীরা বহু বছর ধরে এই রহস্যের কোনো কুলকিনারা করতে পারেননি। পাথরগুলো তো আর পায়ে হেঁটে চলে না, তবে কে তাদের ঠেলে নিয়ে যায়? এই প্রশ্নের উত্তর খুঁজতে গিয়ে গবেষকরা পাথরের গায়ে জিপিএস ক্যামেরা লাগিয়ে বসে রইলেন বছরের পর বছর। শীতের রাতে হ্রদের ওপর হঠাৎ জমে যায় বরফের এক সূক্ষ্ম পাতলা স্তর। সকালের দিকে বরফ গলে গিয়ে যখন হালকা জলের স্রোত তৈরি হয়, তখন হ্রদের মৃদু বাতাস সেই বরফের চাদরগুলোকে ধাক্কা মারে। বরফের সেই বিশাল চাদরগুলো পালের নৌকার মতো জলের ওপর ভেসে পাথরগুলোকে সামনে ঠেলে দেয়। আপনার হাতের চায়ের কাপে বরফ যেমন ভেসে বেড়ায়, ঠিক তেমন করেই বরফের টুকরো ভারী পাথরগুলোকে স্লাইড করিয়ে নিয়ে যায়। এই ধীরগতির চলাচল এতটাই মন্থর যে মানুষের চোখে তা ধরা পড়ে না বললেই চলে। আপনি যদি সেখানে দাঁড়িয়ে থাকেন, কেবল দেখতে পাবেন পাথরগুলোর পেছনে পড়ে আছে দীর্ঘ দাগ। প্রকৃতির এক সামান্য বরফ আর বাতাসের খেলাই বিজ্ঞানীদের বছরের পর বছর ধাঁধায় ফেলে রেখেছিল। এমন আর কোন রহস্য আমাদের চোখের আড়ালে লুকিয়ে আছে বলুন তো?",
+        "description": "আমেরিকার ডেথ ভ্যালির চলমান পাথরের রহস্য কীভাবে বিজ্ঞানীরা ভেদ করলেন, তা জানুন এই ভিডিওতে। প্রকৃতির এক অদ্ভুত খেলায় বরফ কীভাবে ভারী পাথরকে সরিয়ে নেয়, তা এখানে সহজভাবে ব্যাখ্যা করা হয়েছে।",
+        "tags": [
+          "Sailing Stones",
+          "Death Valley",
+          "nature mystery",
+          "science facts",
+          "earth wonders",
+          "running stones",
+          "mystery of earth",
+          "Bangla science",
+          "geology mystery",
+          "amazing nature"
+        ],
+        "image_queries": [
+          "Racetrack Playa",
+          "sliding rocks Death Valley",
+          "desert mud cracks",
+          "thin ice sheet lake",
+          "GPS tracker on stone",
+          "desert wind storm"
+        ]
+      },
+      "script_msg_id": 189,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-21T10:48:03+00:00"
+      }
     }
   }
 }
