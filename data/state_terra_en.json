@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235192,
-  "next_job_id": 18,
+  "next_job_id": 19,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -18,7 +18,8 @@
     "The Catatumbo Lightning Storm",
     "The Underwater Waterfall of Mauritius",
     "The Blue Fire Volcano of Kawah Ijen",
-    "The Fire Ice of the Ocean Floor"
+    "The Fire Ice of the Ocean Floor",
+    "The Moving Asphalt of Pitch Lake"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -49,7 +50,8 @@
     ],
     "2026-12-21": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -5013,6 +5015,47 @@
       "video_run": "50755929271",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPHayjqIm2jdwE-C_9TtWCtvr35GF0AAmgkAAKczkhVZvqf1WD5B5M9BA"
+    },
+    "18": {
+      "id": "18",
+      "status": "cloning",
+      "created": "2026-12-21T10:27:23+00:00",
+      "script": {
+        "topic": "The Moving Asphalt of Pitch Lake",
+        "title": "The Lake That Swallows Forests and Spits Them Back",
+        "script": "Imagine stepping onto what looks like solid black rock, only to feel the ground slowly sink beneath your shoes like warm chewing gum. This is Pitch Lake on the Caribbean island of Trinidad, the largest natural deposit of liquid asphalt on Earth. Why has this massive cauldron of black sludge refused to dry out for thousands of years, and why does it swallow objects only to spit them back up centuries later? The secret begins deep underground, where two tectonic plates grind against one another. Fierce Earth heat cooks ancient marine fossils, transforming them into pools of crude oil. Tremendous gas pressure forces this petroleum up through deep cracks in the crust, straight toward daylight. On its journey up, the oil churns with subterranean mud and salty water. Once it spills into the open basin, the sun bakes away its lighter liquids. A heavy, viscous black expanse remains, stretching across an area larger than seventy football fields. Step onto the rim, and the dark crust feels like firm rubber. Walk toward the center, and the surface turns soft and sticky. Gas bubbles the size of tea kettles swell from the tar and burst, venting sulfur into the tropical breeze. Underneath your feet, the entire lake is circulating in slow motion. Convection currents drive warm, fresh asphalt upward at the core, while cooler tar sinks at the edges. This slow churning turns the basin into an active time machine. Fallen trees, wooden markers, and wandering animals sink into the black mire, swallowed whole over a few months. Centuries later, the lake rolls them back up to the surface. Miners have uncovered four-thousand-year-old prehistoric tree trunks and ancient stone spearheads, preserved as if they fell in yesterday. The thick pitch seals out all oxygen, locking decay in its tracks. Yet the lake is far from sterile. Biologists sampling tiny droplets of trapped water discovered thriving communities of microscopic life. Each gram of tar hosts up to ten million bacteria, thriving without sunlight or fresh air. They survive by breaking down heavy hydrocarbons, breathing minerals instead of oxygen. These bacteria completely rewrite what biologists thought possible about Earth's deep biosphere. Toxic petroleum reservoirs buried deep inside the crust may shelter massive ecosystems that never see the sun. Our planet proves that even inside a suffocating sea of black pitch, life carves out a home. Would you dare to take a walk across this lake that never forgets?",
+        "description": "Hidden on the island of Trinidad lies Pitch Lake, a churning cauldron of natural asphalt that swallows ancient objects and spits them back out centuries later. Deep beneath its surface, intense geological pressure creates a moving conveyor belt of black pitch where surprising microscopic life thrives. Discover how Earth created this bizarre, self-replenishing sea of tar.",
+        "tags": [
+          "Pitch Lake",
+          "Trinidad",
+          "natural wonders",
+          "geology",
+          "asphalt lake",
+          "earth mysteries",
+          "extremophiles",
+          "strange nature",
+          "science facts",
+          "nature documentary"
+        ],
+        "image_queries": [
+          "Pitch Lake Trinidad",
+          "oil seep",
+          "asphalt bubble",
+          "fossilized wood",
+          "petroleum bacteria",
+          "Pitch Lake"
+        ]
+      },
+      "script_msg_id": 203,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T10:27:25+00:00"
+      }
     }
   }
 }
