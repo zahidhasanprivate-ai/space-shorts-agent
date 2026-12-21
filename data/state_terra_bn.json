@@ -4704,7 +4704,7 @@
     },
     "18": {
       "id": "18",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T10:48:01+00:00",
       "script": {
         "topic": "Sailing Stones of Racetrack Playa",
@@ -4730,18 +4730,143 @@
           "thin ice sheet lake",
           "GPS tracker on stone",
           "desert wind storm"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 36.4614,
+            "lon": -116.8655,
+            "label": "ডেথ ভ্যালি",
+            "say": "আপনার পায়ের নিচের শক্ত পাথরটি যদি হঠাৎ হেঁটে চলা শুরু করে, কেমন লাগবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "আমেরিকার ডেথ ভ্যালির এক শুকনো হ্রদের তলায় এই অদ্ভুত ঘটনা ঘটে চলেছে যুগ যুগ ধরে।"
+          },
+          {
+            "type": "footage",
+            "query": "sliding rocks death valley",
+            "label": "রেসট্র্যাক প্লায়া",
+            "other": "desert rocks",
+            "mark": "target",
+            "say": "ভারী ও ভারী পাথরগুলো নরম মাটিতে লম্বা দাগ কেটে নিজে থেকেই সরে যায় দূরে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert dry lakebed",
+            "label": "শুকনো হ্রদ",
+            "other": "cracked mud",
+            "say": "বিজ্ঞানীরা বহু বছর ধরে এই রহস্যের কোনো কুলকিনারা করতে পারেননি।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "পাথরগুলো তো আর পায়ে হেঁটে চলে না, তবে কে তাদের ঠেলে নিয়ে যায়?"
+          },
+          {
+            "type": "footage",
+            "query": "gps tracker science",
+            "label": "বিজ্ঞানীদের গবেষণা",
+            "other": "scientific research",
+            "mark": "question",
+            "say": "এই প্রশ্নের উত্তর খুঁজতে গিয়ে গবেষকরা পাথরের গায়ে জিপিএস ক্যামেরা লাগিয়ে বসে রইলেন বছরের পর বছর।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "শীতের রাতে হ্রদের ওপর হঠাৎ জমে যায় বরফের এক সূক্ষ্ম পাতলা স্তর।"
+          },
+          {
+            "type": "footage",
+            "query": "melting ice sheet",
+            "label": "বরফ গলা",
+            "other": "thin ice",
+            "say": "সকালের দিকে বরফ গলে গিয়ে যখন হালকা জলের স্রোত তৈরি হয়, তখন হ্রদের মৃদু বাতাস সেই বরফের চাদরগুলোকে ধাক্কা মারে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "floating ice sheets",
+            "label": "ভাসমান বরফ",
+            "other": "ice chunks",
+            "say": "বরফের সেই বিশাল চাদরগুলো পালের নৌকার মতো জলের ওপর ভেসে পাথরগুলোকে সামনে ঠেলে দেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice cube in water",
+            "label": "জলে ভাসমান বরফ",
+            "other": "floating ice",
+            "say": "আপনার হাতের চায়ের কাপে বরফ যেমন ভেসে বেড়ায়, ঠিক তেমন করেই বরফের টুকরো ভারী পাথরগুলোকে স্লাইড করিয়ে নিয়ে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "এই ধীরগতির চলাচল এতটাই মন্থর যে মানুষের চোখে তা ধরা পড়ে না বললেই চলে।"
+          },
+          {
+            "type": "footage",
+            "query": "rock trail desert",
+            "label": "পাথরের দাগ",
+            "other": "stone track",
+            "mark": "arrow",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকেন, কেবল দেখতে পাবেন পাথরগুলোর পেছনে পড়ে আছে দীর্ঘ দাগ।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "wind and ice desert",
+            "label": "প্রকৃতির খেলা",
+            "other": "desert wind",
+            "say": "প্রকৃতির এক সামান্য বরফ আর বাতাসের খেলাই বিজ্ঞানীদের বছরের পর বছর ধাঁধায় ফেলে রেখেছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "mark": "question",
+            "say": "এমন আর কোন রহস্য আমাদের চোখের আড়ালে লুকিয়ে আছে বলুন তো?"
+          }
+        ],
+        "thumbnail": {
+          "text": "চলমান পাথর রহস্য",
+          "badge": "ডেথ ভ্যালি",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Penumbra",
+        "credits": [
+          "Jason Hickey (CC BY 3.0), Racetrack playa at sunrise - panoramio",
+          "Jason Hickey (CC BY 3.0), Racing rock at Racetrack Playa, 2011",
+          "Wikimedia Commons (CC BY 2.0), Racetrack Playa (Pirate Scott)",
+          "Annette Teng (CC BY 3.0), Racetrack 2004 - panoramio",
+          "John Fowler  from Placitas, NM, USA (CC BY 2.0), Racetrack 2013 (35436407496)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 189,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 193,
+      "video_file_id": "BAACAgUAAxkDAAPBayklWTjOv8HqM1seRegtDdwkx2kAAjceAAIS7lBVbjNTPDY-hW49BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-21T10:48:03+00:00"
-      }
+        "requested": "2026-12-21T10:48:03+00:00",
+        "file_id": "CQACAgUAAxkDAAO_aykZZsB0mCL_F4uK8F1xw73LyfkAAvYuAAIS7khVwua9A-0rRDg9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAO_aykZZsB0mCL_F4uK8F1xw73LyfkAAvYuAAIS7khVwua9A-0rRDg9BA",
+      "video_run": "50799397252",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPCayklWpo8vn-sKBKTTGHmph3rPqgAAjgeAAIS7lBVU0RBaHg36nQ9BA"
     }
   }
 }
