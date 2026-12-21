@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818158,
+  "telegram_offset": 284818159,
   "next_job_id": 38,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -8252,7 +8252,7 @@
     },
     "37": {
       "id": "37",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T10:26:31+00:00",
       "script": {
         "topic": "Gliese 436 b: The burning ice planet",
@@ -8508,7 +8508,7 @@
       "script_msg_id": 712,
       "video_msg_id": 716,
       "video_file_id": "BAACAgUAAxkDAAICzGspIwTo0cjhbNIBbv26VPhogVFkAAJZJgACOkNQVXJrLvlLs4v7PQQ",
-      "youtube_id": null,
+      "youtube_id": "3_JZZEJR5Rk",
       "parts": [],
       "part_voices": {},
       "clone": {
