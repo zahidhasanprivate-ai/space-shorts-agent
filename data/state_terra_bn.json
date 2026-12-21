@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383628,
+  "telegram_offset": 824383629,
   "next_job_id": 20,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -4871,7 +4871,7 @@
     },
     "19": {
       "id": "19",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-21T13:46:22+00:00",
       "script": {
         "topic": "Sponge Reefs of British Columbia",
@@ -5032,7 +5032,7 @@
       "script_msg_id": 198,
       "video_msg_id": 202,
       "video_file_id": "BAACAgUAAxkDAAPKaylKFB7LqfTwLKkbWjWczAUsXa4AAlweAAIS7lBVz8a5Cx6g2OQ9BA",
-      "youtube_id": null,
+      "youtube_id": "pS7hNEz9k80",
       "parts": [],
       "part_voices": {},
       "clone": {
