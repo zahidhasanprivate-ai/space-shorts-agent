@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383626,
+  "telegram_offset": 824383627,
   "next_job_id": 19,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -4704,7 +4704,7 @@
     },
     "18": {
       "id": "18",
-      "status": "waiting_approval",
+      "status": "rejected",
       "created": "2026-12-21T10:48:01+00:00",
       "script": {
         "topic": "Sailing Stones of Racetrack Playa",
