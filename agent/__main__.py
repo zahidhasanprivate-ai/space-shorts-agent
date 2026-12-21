@@ -452,9 +452,19 @@ def main() -> None:
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
         state = st.load()
         job = state["jobs"][os.environ["JOB_ID"].strip()]
+        if job["status"] == st.UPLOADED and job.get("youtube_id"):  # again, only if the owner deleted it there
+            from . import youtube
+
+            if not youtube.is_gone(job["youtube_id"]):
+                sys.exit(f"#{job['id']} is still on YouTube")
+            job.setdefault("deleted_ids", []).append(job.pop("youtube_id"))
+            job["status"] = st.WAITING_APPROVAL
         if job["status"] != st.WAITING_APPROVAL or job.get("youtube_id"):
             sys.exit(f"#{job['id']} is not waiting to be uploaded")
-        tg.remove_buttons(job["video_msg_id"])
+        try:
+            tg.remove_buttons(job["video_msg_id"])
+        except Exception as e:  # they are gone already
+            print(f"  buttons: {str(e)[:100]}", flush=True)
         flow.publish(job)
         st.save(state)
     elif cmd == "greeting":

@@ -24,7 +24,7 @@ on:
           - voice-styles # quick: the same lines read by several expressive Gemini voices, to choose one
           - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
           - greeting # make a greeting video (job_id = its name in agent/greetings.py, e.g. victory-day)
-          - upload # upload a video that is waiting for approval (job_id below)
+          - upload # upload a video that is waiting for approval, or again if you deleted it on YouTube (job_id below)
           - voice-read # send the English texts to read aloud, to teach your English voice (channel orbit_en)
           - bot-check # can the channel's bot reach you and hear you (sends nothing)
           - youtube-check # is the upload permission right for the channel (uploads nothing)

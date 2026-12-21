@@ -80,6 +80,13 @@ def upload(path: Path, title: str, description: str, tags: list) -> str:
     return response["id"]
 
 
+def is_gone(video_id: str) -> bool:
+    """Has this video been deleted? (Asked as its owner, so a private one still counts as there.)"""
+    client = _client()
+    check_channel(client)
+    return not client.videos().list(part="id", id=video_id).execute().get("items")
+
+
 def set_thumbnail(video_id: str, path: Path, wait: float = 480) -> None:
     """A Short takes a custom thumbnail only once YouTube has finished processing the video."""
     from googleapiclient.http import MediaFileUpload
