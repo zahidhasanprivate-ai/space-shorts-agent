@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182636,
-  "next_job_id": 16,
+  "next_job_id": 17,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -16,7 +16,8 @@
     "The destruction of Phobos and the future rings of Mars",
     "The Carrington Event and Solar Superstorms",
     "The Brightest Gamma-Ray Burst in History",
-    "How Sunlight Escapes the Sun"
+    "How Sunlight Escapes the Sun",
+    "The Boötes Void: The Emptiest Place in Space"
   ],
   "slots_done": {
     "2026-12-15": [
@@ -44,6 +45,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-21": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -4195,6 +4199,47 @@
       "video_run": "50625302037",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPZayfXOjjR7voDaycjsyRejwosyqkAAkkpAALJAAFAVZP75b2lbRYMPQQ"
+    },
+    "16": {
+      "id": "16",
+      "status": "cloning",
+      "created": "2026-12-21T00:23:44+00:00",
+      "script": {
+        "topic": "The Boötes Void: The Emptiest Place in Space",
+        "title": "The Terrifying Emptiness of the Boötes Void",
+        "script": "If our planet sat in the center of the Boötes Void, we would not have known other galaxies existed until the nineteen sixties. You would look up into the night sky and see only pure, suffocating pitch black. How did a hole in space spanning three hundred thirty million light-years across become almost completely drained of matter? In nineteen eighty-one, astronomers aimed their telescopes toward the constellation Boötes and realized they were staring into an unimaginable abyss. A normal patch of space this huge should contain roughly ten thousand giant galaxies like our Milky Way. Instead, this entire desert holds only about sixty lonely survivors. Imagine standing on the grass of an empty football stadium at midnight, holding just a single grain of sand. That solitary speck represents all the visible light in the entire arena. If you floated out there inside a spacecraft, the dead silence would swallow you whole. Turn off your cabin lights, and your eyes would meet pure nothingness. No distant stars would twinkle outside. No glowing nebulas would drift past your reinforced glass. Even waiting the length of a long night's sleep would not bring a single stray photon to your view. Everything began just after the Big Bang, thirteen point eight billion years ago. Primordial matter spread across space like cream gently stirred into a warm cup of tea. Tiny differences in density quickly created stronger gravitational pulls in certain spots. These heavier zones acted like cosmic vacuum cleaners, aggressively dragging nearby gas toward themselves. The great void did not start as one giant, hollow cave. It formed as dozens of tiny, separate bubbles of empty space. Over billions of years, these bubbles bumped into each other and merged, exactly like soapy foam pooling together in a kitchen sink. As they joined, their growing emptiness shoved matter outward, herding galaxies into razor-thin sheets along the edges. This cosmic sponge actually made our own lives possible. Our Milky Way sits perched on the border of another hollow called the Local Void. That expanding empty region actively pushes us, shoving our home galaxy across space at millions of miles per day. Without vast voids clearing the cosmic slate, matter would have stayed spread thin, never clumping together to ignite stars, forge rocky worlds, or build you. Would you dare spend a single night floating in the deepest dark of the cosmos?",
+        "description": "Spanning hundreds of millions of light-years, the Boötes Void is one of the largest and emptiest structures in the universe. Discover how this terrifying cosmic desert formed and why its bizarre emptiness made our own galaxy possible. Find out what you would actually experience if you drifted into the dead center of cosmic nothingness.",
+        "tags": [
+          "astronomy",
+          "space",
+          "bootes void",
+          "cosmology",
+          "milky way",
+          "universe",
+          "deep space",
+          "cosmic web",
+          "supervoid",
+          "science shorts"
+        ],
+        "image_queries": [
+          "night sky",
+          "galaxy cluster",
+          "deep field",
+          "cosmic microwave background",
+          "galaxy filament",
+          "Milky Way"
+        ]
+      },
+      "script_msg_id": 221,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-21T00:23:45+00:00"
+      }
     }
   },
   "reading": {
