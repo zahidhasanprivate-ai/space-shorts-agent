@@ -8236,7 +8236,6 @@
       "script_msg_id": 696,
       "video_msg_id": 707,
       "video_file_id": "BAACAgUAAxkDAAICw2so266bRxAxWWANwvunyZwQTJIWAAK0KwACOkNIVZ6ZT44kTl9RPQQ",
-      "youtube_id": "-c5dNhQoobU",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -8248,7 +8247,11 @@
       "voice_file_id": "CQACAgUAAxkDAAICv2so0TsWiJXSwATwAnsaPTWiQ261AAKnKwACOkNIVWX9v46LMLXAPQQ",
       "video_run": "50749322451",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAICxGso26_vmLmQ87UPRumORDK4RdYIAAK1KwACOkNIVSXmgAQLBMruPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAICxGso26_vmLmQ87UPRumORDK4RdYIAAK1KwACOkNIVSXmgAQLBMruPQQ",
+      "deleted_ids": [
+        "-c5dNhQoobU"
+      ],
+      "youtube_id": "yxOx6NEtL8A"
     },
     "37": {
       "id": "37",
