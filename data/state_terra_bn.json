@@ -4204,7 +4204,7 @@
     },
     "16": {
       "id": "16",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T00:31:11+00:00",
       "script": {
         "topic": "Waitomo Glowworm Caves",
@@ -4229,18 +4229,278 @@
           "glowworm silk threads",
           "insect trapped web",
           "Waitomo glowworm cave"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "ঘুটঘুটে অন্ধকার এক পাতাল গুহায় ছোট নৌকায় ভেসে চলেছেন আপনি।",
+            "query": "dark cave boat",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশে পিনপতন নীরবতা, শুধু দাঁড়ের হালকা ছলাৎ ছলাৎ শব্দ।",
+            "query": "underground cave river",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হঠাৎ ওপরের দিকে তাকাতেই চোখ ধাঁধিয়ে যাবে।",
+            "query": "glowworm cave illumination",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মনে হবে, মাঝরাতে কোনো খোলা মাঠে শুয়ে আকাশের দিকে তাকিয়ে আছেন।",
+            "query": "night sky stars",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাথার ঠিক কয়েক ফুট ওপরে টিমটিম করে জ্বলছে হাজার হাজার নীলচে সবুজ তারা।",
+            "query": "bioluminescent cave ceiling",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাটির শত ফুট নিচে নিরেট পাথরের ছাদে আস্ত এক ছায়াপথ এলো কোথা থেকে?",
+            "query": "glowworm cave interior",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "এই অলৌকিক দৃশ্যের দেখা মেলে নিউজিল্যান্ডের উত্তর দ্বীপের বিখ্যাত ওয়াইটোমো গুহায়।",
+            "shot": "globe",
+            "lat": -38.26,
+            "lon": 175.11,
+            "label": "ওয়াইটোমো গুহা"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশের নিকষ কালো আঁধারে নিজের হাতটুকুও দেখার উপায় নেই।",
+            "query": "pitch black cave",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অথচ ছাদের দিকে তাকালে মনে হয় মহাবিশ্বের কোনো অচেনা গ্যালাক্সিতে হারিয়ে গেছেন।",
+            "query": "glowworm cave ceiling view",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একটু কাছে গিয়ে খেয়াল করলেই পুরোপুরি বদলে যাবে আপনার ধারণা।",
+            "query": "glowworms macro shot",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাথার ওপর জ্বলতে থাকা এই তারারা কোনো নির্জীব পাথর বা খনিজ নয়।",
+            "query": "cave rock ceiling",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরা প্রত্যেকেই এক একটি জীবন্ত এবং ভীষণ ক্ষুধার্ত প্রাণী।",
+            "query": "glowworm larva close up",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এদের বিজ্ঞানসম্মত নাম অ্যারাকনোক্যাম্পা লুমিনোসা,",
+            "query": "glowworm macro",
+            "label": "Arachnocampa luminosa",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা বিশেষ প্রজাতির এক মাছিজাতীয় পতঙ্গের শূককীট বা লার্ভা।",
+            "query": "fungus gnat larva",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাত্র একটি দিয়াশলাইয়ের কাঠির সমান এই পোকাগুলো",
+            "query": "matchstick size comparison",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জীবনের বেশিরভাগ সময় গুহার পাথুরে ছাদে ঝুলে কাটায়।",
+            "query": "glowworm hanging cave ceiling",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এদের পেটের পেছনে থাকা বিশেষ অঙ্গে লুসিফেরিন নামের রাসায়নিক পদার্থ অক্সিজেনের সাথে মিশে তৈরি করে এই তীব্র শীতল দ্যুতি।",
+            "query": "bioluminescent tail glowing",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই মায়াবী আলোর উদ্দেশ্য মোটেও কোনো রূপকথার সৌন্দর্য ছড়ানো নয়।",
+            "query": "glowworm glowing blue light",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি প্রকৃতির পাতা নিখুঁত এক মৃত্যুফাঁদ।",
+            "query": "glowworm sticky silk threads",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতিটি লার্ভা নিজের শরীর থেকে রেশমের মতো সূক্ষ্ম সুতো তৈরি করে নিচের দিকে ঝুলিয়ে দেয়।",
+            "query": "hanging silk threads glowworm",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একেকটি পোকা প্রায় চল্লিশ থেকে পঞ্চাশটি সুতো নামিয়ে রাখে,",
+            "query": "glowworm silk droplets",
+            "value": "৪০-৫০ টি",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা প্রাপ্তবয়স্ক মানুষের হাতের সমান লম্বা হতে পারে।",
+            "query": "long glowworm silk lines",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতিটি সুতোর গায়ে আঠালো তরল মুক্তোর দানার মতো ঝুলতে থাকে।",
+            "query": "sticky dew drops macro",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "গুহার ভেতরে পথ হারানো ছোট কীটপতঙ্গ এই নীল আলোকে বাইরের রাতের আকাশ ভেবে ভুল করে।",
+            "query": "flying moth dark cave",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মুক্তির আশায় তারা ওপরের দিকে ডানা মেলে উড়ে যায়।",
+            "query": "insect flying towards light",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সোজা গিয়ে আটকে পড়ে সেই ঝুলন্ত আঠালো ফাঁদের ওপর।",
+            "query": "insect trapped in sticky web",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শিকারের ছটফটানিতে সুতো কেঁপে উঠতেই ওপরে থাকা লার্ভা তা বুঝে ফেলে।",
+            "query": "glowing larva web movement",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বড়শি দিয়ে মাছ তোলার মতো করে সে ধীরে ধীরে রেশমি দড়ি টেনে শিকারকে ওপরে তোলে।",
+            "query": "glowworm pulling up thread",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরপর জ্যান্ত পোকাটিকে চিবিয়ে নিজের পেটে চালান করে দেয়।",
+            "query": "glowworm eating prey macro",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "খাবারের অভাব হলে এরা নির্দ্বিধায় পাশের সঙ্গী লার্ভাকেও টেনে তুলে গিলে ফেলে।",
+            "query": "glowworm cannibalism macro",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দূর থেকে যে দৃশ্যকে আপনি রূপকথার ছায়াপথ ভাববেন,",
+            "query": "waitomo cave starry ceiling",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পোকামাকড়ের জন্য সেটিই এই গ্রহের সবচেয়ে নিষ্ঠুর মরণফাঁদ।",
+            "query": "glowworm trap dark cave",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এমন সুন্দর অথচ ভয়ংকর ফাঁদ আপনি কি নিজ চোখে দেখতে চান?",
+            "query": "waitomo glowworm cave boat tour",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "মাটির নিচে জ্বলন্ত ছায়াপথ!",
+          "badge": "ওয়াইটোমো গুহা",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Magic Forest",
+        "credits": [
+          "caveman0043 (CC BY 3.0), Dimnice Jama (SLO).webm",
+          "Николай Максимович (CC BY 3.0), Waitomo Caves - panoramio",
+          "Judy Gallagher (CC BY 2.0), Predaceous Fungus Gnat larva - Keroplatidae f",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 171,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 175,
+      "video_file_id": "BAACAgUAAxkDAAOvayiTqjYMz-QYlhe9ynSNG8JVJykAAkEtAAIS7khVmpS6HTpxIvc9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-21T00:31:13+00:00"
-      }
+        "requested": "2026-12-21T00:31:13+00:00",
+        "file_id": "CQACAgUAAxkDAAOtayiKIXd49mWn-rF6tGVgwlGlwcIAAh4tAAIS7khVsnNJwTvhUg49BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAOtayiKIXd49mWn-rF6tGVgwlGlwcIAAh4tAAIS7khVsnNJwTvhUg49BA",
+      "video_run": "50712341372",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAOwayiTrA7DxB9SWmU4FhelL6cus2oAAkItAAIS7khVe0ZRjxjaJSo9BA"
     }
   }
 }
