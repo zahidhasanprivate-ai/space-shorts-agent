@@ -4888,7 +4888,7 @@
     },
     "18": {
       "id": "18",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-21T10:25:46+00:00",
       "script": {
         "topic": "The Runaway Greenhouse Effect on Venus",
@@ -4914,18 +4914,344 @@
           "ocean waves",
           "active volcano",
           "Sun solar flare"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "venus",
+            "mark": "warning",
+            "say": "If you stepped onto the surface of Venus right now,"
+          },
+          {
+            "type": "footage",
+            "query": "hydraulic press crush",
+            "label": "crushing pressure",
+            "other": "crushing machine",
+            "say": "the air would crush your body flat like an empty soda can.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea dive",
+            "label": "ocean abyss",
+            "other": "underwater ocean",
+            "value": "1 km",
+            "say": "The pressure equals standing one kilometer under the ocean,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "submarine underwater",
+            "label": "submarine hull",
+            "other": "submersible dive",
+            "say": "deep enough to crack the thick steel hull of a submarine.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "venus",
+            "big": "earth",
+            "ratio": 1.05,
+            "small_label": "Venus",
+            "big_label": "Earth",
+            "say": "How did a world built from the exact same cosmic dust as Earth"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "venus",
+            "mark": "question",
+            "say": "turn into our solar system's ultimate torture chamber?"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic basalt",
+            "label": "basalt rock",
+            "other": "lava field",
+            "say": "You would look around and see dark volcanic basalt",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "sulfur cloud",
+            "label": "toxic atmosphere",
+            "other": "yellow smog",
+            "say": "resting under a suffocating, yellow sky.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "venus",
+            "value": "465 °C",
+            "mark": "warning",
+            "say": "The air temperature reaches four hundred and sixty-five degrees Celsius,"
+          },
+          {
+            "type": "footage",
+            "query": "molten lead",
+            "label": "melting metal",
+            "other": "liquid metal",
+            "say": "hot enough to melt a car's lead battery into liquid soup.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "space probe",
+            "label": "robotic lander",
+            "other": "planetary probe",
+            "say": "We know this hellish landscape because robotic explorers went there and died for us.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Venera lander",
+            "label": "Venera 13",
+            "other": "Soviet spacecraft",
+            "value": "1982",
+            "say": "In nineteen eighty-two, the Soviet lander Venera thirteen landed onto the baking rock,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "Venus surface panorama",
+            "label": "Venera 13 photo",
+            "other": "Venus surface",
+            "say": "snapped a few colored photographs,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "venus",
+            "labels": [
+              "crust",
+              "mantle",
+              "core"
+            ],
+            "value": "2 hours",
+            "mark": "cross",
+            "say": "and died in just two hours as the extreme heat fried its computer brain."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "venus",
+            "value": "4 billion yrs",
+            "say": "Yet four billion years ago, you could have sailed a wooden boat across Venus."
+          },
+          {
+            "type": "footage",
+            "query": "spectrometer laser",
+            "label": "spectral analysis",
+            "other": "laboratory laser",
+            "say": "Planetary scientists found chemical signatures",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "ocean waves crashing",
+            "label": "ancient ocean",
+            "other": "sea shoreline",
+            "say": "suggesting that liquid oceans once splashed against its ancient shores.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "check",
+            "say": "The young planet enjoyed cool clouds, temperate rain, and blue skies nearly identical to our home."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "mark": "warning",
+            "say": "Then, the warming Sun sparked a fatal chain reaction."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "venus",
+            "say": "Because Venus orbits closer to the Sun than we do,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "venus",
+            "from_label": "Sun",
+            "to_label": "Venus",
+            "mark": "up",
+            "say": "its surface took in slightly more heat."
+          },
+          {
+            "type": "footage",
+            "query": "evaporating water",
+            "label": "steam rising",
+            "other": "boiling water steam",
+            "say": "This extra warmth evaporated thin layers of seawater into the sky.",
+            "body": "galaxy"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "CO2",
+                "value": 25.0,
+                "display": "Traps Heat"
+              },
+              {
+                "label": "H2O Vapor",
+                "value": 75.0,
+                "display": "Traps 3x Heat"
+              }
+            ],
+            "say": "Water vapor traps heat far better than carbon dioxide,"
+          },
+          {
+            "type": "footage",
+            "query": "boiling pot",
+            "label": "steaming lid",
+            "other": "boiling water",
+            "say": "so the sky clamped down like a glass lid on a boiling pot.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "ocean evaporation",
+            "label": "drying sea",
+            "other": "steam geyser",
+            "mark": "up",
+            "say": "Trapped heat forced more water out of the sea,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "venus",
+            "say": "which trapped even more heat in an unstoppable runaway loop."
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "label": "solar UV radiation",
+            "other": "sun corona",
+            "say": "High above the clouds, fierce ultraviolet rays broke those water molecules into pieces,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "venus",
+            "mark": "cross",
+            "say": "and outer space stripped away the lighter hydrogen forever."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "venus",
+            "labels": [
+              "frozen crust",
+              "mantle",
+              "core"
+            ],
+            "mark": "lock",
+            "say": "Without water to lubricate moving rock, the planet's tectonic plates froze solid."
+          },
+          {
+            "type": "footage",
+            "query": "volcano erupting lava",
+            "label": "massive eruption",
+            "other": "volcanic explosion",
+            "say": "Trapped underground gas blew through the surface as thousands of volcanoes erupted at once,",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic ash cloud",
+            "label": "dense ash",
+            "other": "volcano smoke",
+            "say": "choking the atmosphere with heavy carbon dioxide.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "venus",
+            "orbiter": "mercury",
+            "say": "With no oceans left to dissolve this gas, the blanket became permanent."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "venus",
+            "big": "earth",
+            "ratio": 1.05,
+            "small_label": "Venus",
+            "big_label": "Earth",
+            "mark": "warning",
+            "say": "This nightmare is not just Venus's past, but Earth's future."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "value": "1 billion yrs",
+            "mark": "up",
+            "say": "As our own Sun slowly swells and warms over the next billion years,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "arrow",
+            "say": "Earth will step onto this exact same runway to oblivion."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "ship",
+            "mark": "question",
+            "say": "Would you ever live in a floating city above Venus's clouds?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Earth's Evil Twin",
+          "badge": "465°C Hell",
+          "body": "venus"
+        },
+        "mood": "tense",
+        "setting": "fire",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "James St. John (CC BY 2.0), Basaltic lava flow eruption (early morning, 23 March 2021) (Geldingada",
+          "Stolbovsky (CC BY 4.0), Luna 16 Space Probe 03",
+          "Solar System Scope (CC BY 4.0), Solarsystemscope texture 2k venus surface",
+          "Giles Laurent (CC BY-SA 4.0), 007 Volcano eruption of Litli-Hrútur in Iceland in 2023 Video by Giles",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 239,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 243,
+      "video_file_id": "BAACAgUAAxkDAAPzaykp0LIzOJ50IFJtEJx8iTAGcEYAAhAiAAKKA1BVB3Quhj1Qs589BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-21T10:25:48+00:00"
-      }
+        "requested": "2026-12-21T10:25:48+00:00",
+        "file_id": "CQACAgUAAxkDAAPxaykc5mU4-9lwZkyjJFhBR_-E8nIAArkiAAKKA0hVgjTX4dRLWA89BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPxaykc5mU4-9lwZkyjJFhBR_-E8nIAArkiAAKKA0hVgjTX4dRLWA89BA",
+      "video_run": "50801823975",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAP0aykp0b-qv8rKjGyZbEkgGsr7I5wAAhEiAAKKA1BVcqtdTfhxcVQ9BA"
     }
   },
   "reading": {
