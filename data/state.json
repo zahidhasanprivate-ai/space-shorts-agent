@@ -9345,7 +9345,7 @@
     },
     "41": {
       "id": "41",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T15:13:28+00:00",
       "script": {
         "topic": "The Great Oxidation Event",
@@ -9373,18 +9373,228 @@
           "earth atmosphere",
           "ozone layer graphic",
           "early life evolution"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "warning",
+            "say": "কল্পনা করুন, আপনি শ্বাস নিচ্ছেন আর সেই বাতাসই আপনার শরীরকে ভেতর থেকে বিষিয়ে তুলছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "value": "২৪০ কোটি বছর",
+            "on": [
+              "২৪০"
+            ],
+            "say": "আজ থেকে প্রায় ২৪০ কোটি বছর আগে পৃথিবীর সব প্রাণের জন্য অক্সিজেন ছিল এক প্রাণঘাতী বিষ।"
+          },
+          {
+            "type": "footage",
+            "query": "cyanobacteria micro organisms",
+            "label": "আদিম অণুজীব",
+            "other": "microscopic bacteria",
+            "say": "তখন পৃথিবীতে কেবল এমন জীবাণুরা ছিল যারা অক্সিজেন ছাড়াই বেঁচে থাকতে পারত।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cyanobacteria bloom ocean",
+            "label": "সায়ানোব্যাকটেরিয়া",
+            "other": "ocean phytoplankton",
+            "say": "হঠাৎ সমুদ্রের নীল জলে সায়ানোব্যাকটেরিয়া নামে এক ক্ষুদ্র অণুজীবের জন্ম হলো।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "সূর্যরশ্মি",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "সায়ানোব্যাকটেরিয়া",
+              "icon": "🦠"
+            },
+            "label": "সালোকসংশ্লেষণ",
+            "say": "এরা সূর্যের আলোকে খাবারে পরিণত করতে শিখল"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "সায়ানোব্যাকটেরিয়া",
+              "icon": "🦠"
+            },
+            "to": {
+              "text": "অক্সিজেন",
+              "icon": "🫧"
+            },
+            "label": "অক্সিজেন নির্গমন",
+            "say": "এবং উপজাত হিসেবে অক্সিজেন ত্যাগ করতে শুরু করল।"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "এই অক্সিজেন তখন ছিল এক শক্তিশালী জারকের মতো।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "অক্সিজেন",
+                "icon": "🫧"
+              },
+              {
+                "text": "সমুদ্রের লোহা",
+                "icon": "🧲"
+              },
+              {
+                "text": "রঙিন স্তর",
+                "icon": "🪨"
+              }
+            ],
+            "say": "লোহা বা মরিচা পড়ার মতো এই গ্যাস সমুদ্রের ধাতব উপাদানগুলোকে জারিত করে রঙিন স্তরে পরিণত করতে লাগল।"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "সমুদ্রের জল"
+              },
+              {
+                "text": "লাল আয়রন পলি",
+                "display": "সমুদ্র তলদেশ"
+              }
+            ],
+            "say": "সমুদ্রের নিচে হাজার হাজার বছর ধরে লাল রঙের পলি জমতে শুরু করল।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "আপনি যদি তখন সমুদ্রের ধারে দাঁড়িয়ে থাকতেন, তবে দেখতেন আকাশ আর জল ধীরে ধীরে বদলে যাচ্ছে।"
+          },
+          {
+            "type": "body",
+            "say": "অক্সিজেন বাতাসের সাথে মিশে বায়ুমণ্ডলের চেহারা সম্পূর্ণ বদলে দিল।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 95.0,
+            "display": "৯৫%",
+            "label": "মৃত অণুজীব",
+            "parts": {
+              "the_whole": "পৃথিবীর",
+              "the_share": "গণহারে"
+            },
+            "say": "অক্সিজেন সহ্য করতে না পেরে পৃথিবীর সেই আদিম অণুজীবেরা গণহারে মারা যেতে শুরু করল।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "cross",
+            "say": "এটিই ইতিহাসের সবচেয়ে বড় ম্যাস এক্সটিঙ্কশন বা গণবিলুপ্তি।"
+          },
+          {
+            "type": "footage",
+            "query": "stormy ocean waves",
+            "label": "আদিম ধ্বংসযজ্ঞ",
+            "other": "rough sea background",
+            "say": "আমাদের ফুসফুসে যে বাতাস প্রাণ জোগায়, সেই একই অক্সিজেন তখন এক বিশাল ধ্বংসযজ্ঞ ডেকে এনেছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "earth atmosphere space",
+            "label": "ওজোন স্তর",
+            "other": "earth atmosphere glow",
+            "body": "earth",
+            "say": "এরপর এই বিষাক্ত গ্যাস থেকেই ওজোন স্তর তৈরি হলো,"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "mark": "check",
+            "say": "যা সূর্যের ক্ষতিকর রশ্মি থেকে পৃথিবীকে ঢেকে রাখল।"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "এককোষী প্রাণ",
+                "display": "২৪০ কোটি বছর",
+                "icon": "🦠"
+              },
+              {
+                "text": "জটিল প্রাণ",
+                "display": "৫০ কোটি বছর",
+                "icon": "🐟"
+              }
+            ],
+            "say": "এর ফলে প্রাণ আরও জটিল হওয়ার সুযোগ পেল,"
+          },
+          {
+            "type": "footage",
+            "query": "human silhouette sun",
+            "label": "মানুষের আবির্ভাব",
+            "other": "human evolution silhouette",
+            "say": "যা শেষ পর্যন্ত আমাদের আজকের মানুষের জন্ম দিল।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "mark": "question",
+            "say": "ভাবুন তো, অক্সিজেন না থাকলে আজ পৃথিবী কেমন হতো?"
+          }
+        ],
+        "thumbnail": {
+          "text": "পৃথিবীর প্রথম গণহত্যা!",
+          "badge": "২৪০ কোটি বছর আগে",
+          "body": "earth"
+        },
+        "mood": "tense",
+        "setting": "ocean",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "Sirota-Madi A, Olender T, Helman Y, Ingham C, Brainis I, Roth D, Hagi E, Brodsky (CC BY 2.0), Genome-sequence-of-the-pattern-forming-Paenibacillus-vortex-bacterium-",
+          "th_norge (CC BY 4.0), Stormy day - Faroe Islands",
+          "Ilana Shkolnik (CC BY 2.5), PikiWiki Israel 20547 A stormy sea",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 751,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 755,
+      "video_file_id": "BAACAgUAAxkDAAIC82sqsbOcQo9ptJsNv72YDaaYvcwSAALHIwACm6tZVbuXPJJzYVbpPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T15:13:30+00:00"
-      }
+        "requested": "2026-12-22T15:13:30+00:00",
+        "file_id": "CQACAgUAAxkDAAIC8WsqqhevvlHm_qRIjIDiyQlGnqMZAAK_IwACm6tZVSXAal1Vhvf1PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIC8WsqqhevvlHm_qRIjIDiyQlGnqMZAAK_IwACm6tZVSXAal1Vhvf1PQQ",
+      "video_run": "51114605948",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIC9GsqsbUdiVjJyizEDJekd6ay4wbkAALIIwACm6tZVUYzU1dOPjXnPQQ"
     }
   }
 }
