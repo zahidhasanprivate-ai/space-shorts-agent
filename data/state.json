@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818159,
+  "telegram_offset": 284818160,
   "next_job_id": 39,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -8526,7 +8526,7 @@
     },
     "38": {
       "id": "38",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T00:20:11+00:00",
       "script": {
         "topic": "The Great Filter",
@@ -8816,7 +8816,7 @@
       "script_msg_id": 723,
       "video_msg_id": 727,
       "video_file_id": "BAACAgUAAxkDAAIC12sp3VNhY_uYnfCYmLY9z3TJA9MtAAIoJwACOkNQVdOFpTKBM8lvPQQ",
-      "youtube_id": null,
+      "youtube_id": "BnXd15MUT0E",
       "parts": [],
       "part_voices": {},
       "clone": {
