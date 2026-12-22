@@ -5049,7 +5049,7 @@
     },
     "20": {
       "id": "20",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T00:31:40+00:00",
       "script": {
         "topic": "The Immortal Jellyfish Turritopsis dohrnii",
@@ -5075,19 +5075,292 @@
           "marine ecosystem coral reef",
           "sea creature glowing",
           "ocean bottom scenery"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি জেলিফিশ যদি মৃত্যুর আগে নিজের সময়কে উল্টো দিকে ঘুরিয়ে শৈশবে ফিরে যেতে পারত, তবে কী হতো?",
+            "query": "turritopsis dohrnii",
+            "label": "তুরিতোপসিস",
+            "other": "immortal jellyfish",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "সমুদ্রের গভীরে এমন এক অবিশ্বাস্য প্রাণী আছে যা কোনোদিন বার্ধক্যে মারা যায় না।",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "check"
+          },
+          {
+            "type": "footage",
+            "say": "এই জেলিফিশটির নাম তুরিতোপসিস দোর্নি।",
+            "query": "hydrozoan jellyfish",
+            "label": "তুরিতোপসিস দোর্নি",
+            "other": "tiny jellyfish",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এক নজরে দেখলে একে একটি ছোট প্লাস্টিক ব্যাগের মতো মনে হয়।",
+            "query": "microscopic jellyfish",
+            "other": "transparent jellyfish",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই স্বচ্ছ শরীরটি প্রকৃতির সব নিয়মকে বুড়ো আঙুল দেখায়।",
+            "query": "bioluminescent jellyfish",
+            "other": "glowing jellyfish",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "যখনই এই প্রাণীটির কোনো অঙ্গ আঘাত পায় বা সে খুব অসুস্থ হয়ে পড়ে,",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "তখন সে তার বেঁচে থাকার কৌশল বদলে ফেলে।",
+            "query": "jellyfish contracting",
+            "other": "jellyfish swimming",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "নিজের সব কোষকে সে পুনরায় সাজাতে শুরু করে।",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "from_label": "পুরনো কোষ",
+            "to_label": "নতুন কোষ",
+            "on": [
+              "নিজের",
+              "পুনরায়"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "বিষয়টি অনেকটা এমন, যেন আপনি একটি আস্ত মুরগির রোস্ট থেকে আবার কাঁচা ডিমে ফিরে যাচ্ছেন।",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "পূর্ণাঙ্গ রূপ",
+              "icon": "🍗"
+            },
+            "to": {
+              "text": "শুরুর ডিম",
+              "icon": "🥚"
+            },
+            "label": "উল্টো চক্র",
+            "on": [
+              "মুরগির",
+              "ডিমে",
+              "ফিরে"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এটি তার জীবনচক্রকে বারবার শুরুর বিন্দুতে নিয়ে আসে।",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "প্রাপ্তবয়স্ক",
+                "icon": "🪼"
+              },
+              {
+                "text": "কোষ রূপান্তর",
+                "icon": "🫧"
+              },
+              {
+                "text": "পলিপ দশা",
+                "icon": "🌱"
+              }
+            ],
+            "on": [
+              "জীবনচক্রকে",
+              "বারবার",
+              "বিন্দুতে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সাধারণ কোষে যে ডিএনএ থাকে, এই প্রাণীটি সেই ডিএনএ-র নিয়ন্ত্রণ নিজের হাতে তুলে নেয়।",
+            "query": "dna double helix",
+            "label": "কোষের ডিএনএ",
+            "other": "microscope cell division",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তার শরীরের প্রতিটি কোষ তখন এক বিশেষ অবস্থায় রূপান্তরিত হয়।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "ক্ষতবিক্ষত কোষ",
+                "icon": "🔬"
+              },
+              {
+                "text": "ডিএনএ পুনর্গঠন",
+                "icon": "🧬"
+              },
+              {
+                "text": "নতুন রূপান্তর",
+                "icon": "✨"
+              }
+            ],
+            "on": [
+              "শরীরের",
+              "কোষ",
+              "রূপান্তরিত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "একে বলা হয় ট্রান্স-ডিফারেনসিয়েশন।",
+            "query": "cellular regeneration",
+            "label": "ট্রান্স-ডিফারেনসিয়েশন",
+            "other": "microscopic biology",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "অর্থাৎ, একটি সাধারণ কোষ থেকে সে নিজেকে পুরোপুরি নতুন ভ্রূণে পরিণত করতে পারে।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সাধারণ কোষ",
+                "icon": "🔴"
+              },
+              {
+                "text": "নতুন ভ্রূণ",
+                "icon": "🟢"
+              }
+            ],
+            "on": [
+              "সাধারণ",
+              "নতুন"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "সমুদ্রের প্রবল ঢেউয়ে যখন তার শরীর ছিন্নভিন্ন হওয়ার উপক্রম হয়,",
+            "shot": "ocean",
+            "look": "storm",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "তখনই সে এই জাদুকরী প্রক্রিয়ায় নিজেকে বাঁচিয়ে তোলে।",
+            "query": "jellyfish pulsating ocean",
+            "other": "hydrozoan colony",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি লেন্স দিয়ে তার দিকে তাকান, তবে দেখবেন সে নিজের পুরনো চামড়া খোলস হিসেবে ঝরিয়ে ফেলছে।",
+            "query": "macro jellyfish tentacles",
+            "other": "microscope marine plankton",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "এরপর সে সমুদ্রের তলদেশে একটি পাথরের সাথে নিজেকে আটকে নেয়।",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে সে দীর্ঘ সময় নিশ্চল হয়ে পড়ে থাকে।",
+            "query": "polyp colony rock",
+            "label": "পলিপ স্টেজ",
+            "other": "sea anemone rock",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "ঠিক যেন এক গভীর ঘুমে সে নিজের অতীতকে ভুলে নতুনভাবে জন্ম নিচ্ছে।",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "body",
+            "say": "আমাদের শরীর যেমন বয়সের সাথে ক্ষয়প্রাপ্ত হয়, এই জেলিফিশের শরীর তেমনটা হয় না।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সে যেন একই সাথে একটি পুরনো মানুষ এবং একটি নবজাতক শিশু।",
+            "query": "medusa jellyfish drifting",
+            "other": "small medusa",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এভাবে সে কোটি কোটি বছর ধরে সমুদ্রে বেঁচে আছে।",
+            "query": "deep sea coral",
+            "other": "ancient ocean life",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "এই অমরত্ব আমাদের কাছে বিস্ময়কর হলেও প্রকৃতির জন্য এটি একটি চমৎকার টিকে থাকার উপায়।",
+            "shot": "ocean",
+            "look": "calm",
+            "mark": "check"
+          },
+          {
+            "type": "footage",
+            "say": "জেলিফিশের এই অদ্ভুত ক্ষমতা সম্পর্কে আপনার কী মনে হয়, মানুষ কি কখনো এমন অমরত্বের রহস্য খুঁজে পাবে?",
+            "query": "turritopsis dohrnii macro",
+            "other": "translucent jellyfish glowing",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "মৃত্যুকে হার মানায়!",
+          "badge": "অমর প্রাণী",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "music": "Night Vigil",
+        "credits": [
+          "N i c o l a  from Fiumicino (Rome), Ital (CC BY 2.0), Jellyfish (21958647269)",
+          "Marie-Noelle De Casamajor (CC BY 4.0), Hydrozoaire de l'estran de la côte basque (If",
+          "Grendelkhan (CC BY-SA 4.0), Chrysaora achlyos swimming downwards in tank.gk.webm",
+          "Maximilian Paradiz  from Amsterdam, Neth (CC BY 2.0), Jellyfish (4002305433)",
+          "Ihvt (CC BY 4.0), Yellow Jellyfish Sobela Ocean Aquarium",
+          "James St. John (CC BY 2.0), Physalia phyalis (Portuguese man-of-war) (San",
+          "Spanishdiver (CC BY-SA 4.0), Chrysaora hysoscella - Compass Jellyfish - Medusa Aguamar.ogv",
+          "MasterfulNerd (CC BY 4.0), Phantom Jellyfish Off of the Melchior Islands.webm",
+          "Eric Polk (CC BY-SA 4.0), Hormiphora californiensis swimming - MBA.webm",
+          "Eric Polk (CC BY-SA 4.0), Lobed comb jelly swimming - MBA.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 207,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 211,
+      "video_file_id": "BAACAgUAAxkDAAPTayoDE6nGwzDaDs3apJxYIFPPYkQAAuUjAAIVDFBVJMoLwSI1F3E9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-22T03:13:27+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAPRayn6EOn1vDYQqLvq_jgC8VCLpgEAAs0jAAIVDFBVuUBRjcosY-o9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPRayn6EOn1vDYQqLvq_jgC8VCLpgEAAs0jAAIVDFBVuUBRjcosY-o9BA",
+      "video_run": "50970917589",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPUayoDFPUiBGRE7UjJbDQdszJkW6cAAuYjAAIVDFBVIzhCblQjGtY9BA"
     }
   }
 }
