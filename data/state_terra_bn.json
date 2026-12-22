@@ -5366,7 +5366,7 @@
     },
     "21": {
       "id": "21",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T05:37:16+00:00",
       "script": {
         "topic": "The Dancing Forests of Kaliningrad",
@@ -5392,18 +5392,336 @@
           "Forest canopy view",
           "Curonian Spit landscape",
           "Mysterious twisted trees"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 55.0,
+            "lon": 20.8,
+            "label": "কালিনিনগ্রাদ",
+            "say": "রাশিয়ার কালিনিনগ্রাদে এমন এক পাইন বন আছে"
+          },
+          {
+            "type": "footage",
+            "query": "crooked forest",
+            "other": "curved trees",
+            "say": "যেখানে প্রতিটি গাছ যেন অদৃশ্য কারো ছন্দে নেচে অদ্ভুতভাবে বেঁকে গেছে!",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "forest path walking",
+            "other": "pine forest walk",
+            "say": "আপনি এই বনের ভেতরে হাঁটলে দেখবেন",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "twisted tree trunk",
+            "other": "dancing forest",
+            "mark": "arrow",
+            "say": "প্রতিটি গাছের কান্ড মাটির কাছে এসে কোনো বোতলের মতো প্যাঁচ খেয়ে",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pine forest canopy",
+            "other": "tall pine trees",
+            "say": "আবার ওপরের দিকে সোজা হয়ে উঠেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "স্বাভাবিক পাইন",
+                "icon": "🌲"
+              },
+              {
+                "text": "বাঁকানো পাইন",
+                "icon": "🌀"
+              }
+            ],
+            "on": [
+              "স্বাভাবিক",
+              "বাঁকানো"
+            ],
+            "say": "সাধারণত পাইন গাছ সূর্যের আলোর দিকে সোজা বেড়ে ওঠে,"
+          },
+          {
+            "type": "footage",
+            "query": "curonian spit forest",
+            "other": "dancing forest russia",
+            "mark": "question",
+            "say": "তবে এখানকার হাজার হাজার গাছ কেন এমন গোল আকৃতি ধারণ করল?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "scientists in forest",
+            "other": "botanist field work",
+            "say": "বিজ্ঞানীরা দীর্ঘদিন এই রহস্য নিয়ে কাজ করার পর",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "botanist examining tree",
+            "other": "tree trunk close up",
+            "mark": "target",
+            "say": "এর পেছনে সম্ভাব্য কিছু কারণ খুঁজে পেয়েছেন।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "spiral tree trunk",
+            "other": "twisted trunk",
+            "say": "বনের এই বাঁকানো গাছগুলো অনেকটা আপনার হাতের আঙুলের মতো প্যাঁচানো,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "প্রাকৃতিক চাপ",
+            "out_label": "গাছের প্রতিরোধ",
+            "wins": "in",
+            "on": [
+              "বিশাল",
+              "চাপ"
+            ],
+            "say": "যা দেখলে মনে হয় যেন কেউ এদের ওপর বিশাল কোনো চাপ দিয়েছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pine sapling growing",
+            "other": "young pine tree",
+            "say": "আসলে এই বিশেষ পাইন গাছগুলো যখন ছোট থাকে,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pine shoot moth",
+            "other": "tree pest caterpillar",
+            "mark": "warning",
+            "say": "তখন একধরণের পোকা বা পরিবেশগত প্রভাবে",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "damaged tree bark",
+            "other": "insect on tree",
+            "say": "এদের কান্ডের ভেতরের অংশ ক্ষতিগ্রস্ত হতে পারে বলে অনেকে অনুমান করেন।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "পোকার আক্রমণ",
+                "icon": "🐛"
+              },
+              {
+                "text": "কোষের ক্ষতি",
+                "icon": "🌱"
+              },
+              {
+                "text": "একদিকে ঝুঁকে বৃদ্ধি",
+                "icon": "↩️"
+              }
+            ],
+            "on": [
+              "পোকাগুলো",
+              "কোষগুলোকে",
+              "ঝুঁকে"
+            ],
+            "say": "এই পোকাগুলো বা প্রাকৃতিক চাপ গাছের বাড়ন্ত কোষগুলোকে নষ্ট করে দেয়,"
+          },
+          {
+            "type": "footage",
+            "query": "bent tree sapling",
+            "other": "curved growing tree",
+            "mark": "down",
+            "say": "ফলে গাছটি একদিকে ঝুঁকে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "ক্ষত অংশ",
+              "icon": "🪵"
+            },
+            "to": {
+              "text": "নতুন কোষ",
+              "icon": "🌿"
+            },
+            "label": "পুনরুদ্ধার",
+            "on": [
+              "সেরে",
+              "বেড়ে",
+              "ক্ষমতা"
+            ],
+            "say": "গাছের এই অংশটি সেরে ওঠার সময় কোষগুলো আবার নতুন করে বেড়ে ওঠে,"
+          },
+          {
+            "type": "footage",
+            "query": "spiral pine trunk",
+            "other": "dancing forest kaliningrad",
+            "mark": "lock",
+            "say": "কিন্তু ততক্ষণে গাছটি তার সোজা হওয়ার ক্ষমতা হারিয়ে ফেলে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "misty pine forest",
+            "other": "foggy woods",
+            "say": "আপনি যদি এখন সেখানে যান, তবে দেখবেন",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "silent woods",
+            "other": "gloomy pine forest",
+            "say": "গাছগুলোর গোল আকৃতির ভেতরে অদ্ভুত এক নিস্তব্ধতা বিরাজ করছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "wind blowing through pine trees",
+            "other": "windy forest",
+            "say": "বাতাসের শোঁ শোঁ শব্দ ছাড়া সেখানে কোনো পাখির ডাক শোনা যায় না।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark mystical forest",
+            "other": "eerie woods",
+            "say": "স্থানীয় মানুষেরা বিশ্বাস করেন যে এই বনটি একসময় অভিশপ্ত ছিল",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "old twisted pine tree",
+            "other": "ancient crooked tree",
+            "say": "এবং এই বাঁকানো গাছগুলো তাদের অতীতের ভুলের সাক্ষী।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "straight pine forest",
+            "other": "normal pine trees",
+            "mark": "cross",
+            "say": "মজার ব্যাপার হলো, এই বনের পাশের কোনো গাছে কিন্তু এমন অদ্ভুত রূপ দেখা যায় না।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 20.0,
+            "value": 5.0,
+            "ref_display": "২০°সে",
+            "display": "৫°সে",
+            "ref_label": "স্বাভাবিক",
+            "label": "স্থানীয় ঠান্ডা",
+            "on": [
+              "তাপমাত্রা",
+              "আর্দ্রতা"
+            ],
+            "say": "এটি প্রমাণ করে যে গাছগুলোর আকৃতির পেছনে স্থানীয় পরিবেশের তাপমাত্রা এবং মাটির আর্দ্রতা বড় ভূমিকা রাখে।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "অঙ্কুরোদগম",
+                "icon": "🌱"
+              },
+              {
+                "text": "সোজা বৃদ্ধি",
+                "icon": "🌲"
+              },
+              {
+                "text": "পরিপক্কতা",
+                "icon": "🍂"
+              }
+            ],
+            "on": [
+              "আমাদের",
+              "নির্দিষ্ট",
+              "হস্তক্ষেপ"
+            ],
+            "say": "আমাদের জানা প্রতিটি গাছের একটি নির্দিষ্ট জীবনচক্র থাকে,"
+          },
+          {
+            "type": "footage",
+            "query": "windswept pine dunes",
+            "other": "baltic sea coast pine",
+            "say": "কিন্তু প্রকৃতির এই নানা ফ্যাক্টর যখন গাছের বৃদ্ধি প্রক্রিয়ায় হস্তক্ষেপ করে,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dancing forest panorama",
+            "other": "curonian spit landscape",
+            "say": "তখন পৃথিবী পায় এমন এক জাদুকরী দৃশ্য।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dancing forest sunset",
+            "other": "magical crooked forest",
+            "mark": "question",
+            "say": "আপনি কি কখনো এমন কোনো রহস্যময় জায়গা দেখেছেন যা আপনাকে অবাক করে দিয়েছে?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "নাচছে এই বন?",
+          "badge": "রহস্যময় গাছ",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Vik Nanda (CC BY 2.0), Twisted tree trunk 2",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Forest path",
+          "Carl Wycoff (CC BY 2.0), Spiral trunk, Shelby Farms, Iowa",
+          "Patrick Clement  from West Midlands, Eng (CC BY 2.0), 49.305 BF1210 Pine Shoot Moth, Rhyacionia buo",
+          "Rosser1954 (CC BY 4.0), Woodpecker sap drill holes on Lime tree bark,",
+          "Carlquist, Sherwin John, 1930-2021 (CC BY 4.0), (Curved trees in Shirahama, Japan) - DPLA - d",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Dancing forest 11",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Dancing forest 8",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Dancing forest 2",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Dancing forest 13",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Forest way",
+          "Alexander Grebenkov (CC BY 3.0), Curonian Spit - Forest near Muller Height",
+          "ALGeo23 (CC BY 4.0), Дорожка в лесу Куршская коса ЮНЕСКО Красивый ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 214,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 218,
+      "video_file_id": "BAACAgUAAxkDAAPaayonKw0NYyDHpRvkOJ_EmtGGLjAAAlUkAAIVDFBVzrrkXkhDOfc9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T05:37:18+00:00"
-      }
+        "requested": "2026-12-22T05:37:18+00:00",
+        "file_id": "CQACAgUAAxkDAAPYayofY8QB7QN5KKEfoxhF-VyN8pYAAkkkAAIVDFBVSCvw5ZcmtQs9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPYayofY8QB7QN5KKEfoxhF-VyN8pYAAkkkAAIVDFBVSCvw5ZcmtQs9BA",
+      "video_run": "50995457326",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPbayonLIdEQulfOQj6asTGW5esRqsAAlYkAAIVDFBV1t70fN7maGo9BA"
     }
   }
 }
