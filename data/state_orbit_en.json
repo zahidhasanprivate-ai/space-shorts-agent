@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182639,
-  "next_job_id": 19,
+  "next_job_id": 20,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -19,12 +19,10 @@
     "How Sunlight Escapes the Sun",
     "The Boötes Void: The Emptiest Place in Space",
     "The sideways glass rain on exoplanet HD 189733 b",
-    "The Runaway Greenhouse Effect on Venus"
+    "The Runaway Greenhouse Effect on Venus",
+    "The Great Oxidation Event"
   ],
   "slots_done": {
-    "2026-12-15": [
-      "11:00"
-    ],
     "2026-12-16": [
       "11:00"
     ],
@@ -52,6 +50,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-22": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -5252,6 +5253,49 @@
       "video_run": "50801823975",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAP0aykp0b-qv8rKjGyZbEkgGsr7I5wAAhEiAAKKA1BVcqtdTfhxcVQ9BA"
+    },
+    "19": {
+      "id": "19",
+      "status": "cloning",
+      "created": "2026-12-22T00:20:40+00:00",
+      "script": {
+        "topic": "The Great Oxidation Event",
+        "title": "When Oxygen Almost Killed All Life",
+        "script": "The very air in your lungs is a deadly poison that once wiped out almost every living thing on Earth. Imagine walking through a world painted in shades of murky green and orange, where the sky is a thick, hazy brown. You take a breath, but instead of the crisp air you know, you inhale toxic gases that would make you collapse in seconds. This was Earth two and a half billion years ago, a planet ruled by tiny microbes that thrived on carbon dioxide. Then, a new kind of life evolved, a microscopic accident that changed the chemical makeup of our entire world forever. These early cyanobacteria discovered how to trap sunlight and turn it into food, releasing a strange, sharp-smelling gas as waste. This gas was oxygen. At first, the Earth acted like a giant sponge, soaking up every bit of the stuff as it reacted with iron in the oceans, turning the water into rust. You would see the sea floors turning blood-red as layers of iron oxide piled up like rust on an old abandoned car. Eventually, the sponge became full. The oxygen had nowhere left to hide, so it began to leak into the atmosphere. The world turned against the creatures that lived there because oxygen is highly reactive, tearing apart the delicate proteins that held their bodies together. It was a planetary meltdown, a silent extinction that burned through the old biosphere like a forest fire. Life didn't just disappear; it was forced to retreat into the dark, oxygen-free cracks of the deep crust. This purge paved the way for something entirely new. Because oxygen is an incredibly efficient fuel, it allowed life to grow complex, big, and eventually, human. The very element that once acted as a lethal gas became the engine that powers your heartbeat and your thoughts every single day. You are the byproduct of an ancient disaster that turned the world toxic to save it. Without this slow-motion catastrophe, you wouldn't be here to read these words. If you were an organism living in that ancient world, would you have survived the Great Oxidation?",
+        "description": "Discover how the rise of oxygen transformed Earth from a toxic, anaerobic world into the vibrant planet we call home. Learn why this vital gas was once a deadly threat to all existing life.",
+        "tags": [
+          "Earth history",
+          "Great Oxidation Event",
+          "Cyanobacteria",
+          "Evolution",
+          "Astrobiology",
+          "Atmosphere",
+          "Early Earth",
+          "Biology",
+          "Science",
+          "Extinction",
+          "Oxygen",
+          "Precambrian"
+        ],
+        "image_queries": [
+          "cyanobacteria under microscope",
+          "ancient iron formation",
+          "Earth from space",
+          "rusty iron rocks",
+          "microscopic life",
+          "human lungs"
+        ]
+      },
+      "script_msg_id": 248,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T00:20:42+00:00"
+      }
     }
   },
   "reading": {
