@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818160,
+  "telegram_offset": 284818161,
   "next_job_id": 40,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -8834,7 +8834,7 @@
     },
     "39": {
       "id": "39",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T05:16:01+00:00",
       "script": {
         "topic": "The Great Attractor",
@@ -9021,7 +9021,7 @@
       "script_msg_id": 732,
       "video_msg_id": 736,
       "video_file_id": "BAACAgUAAxkDAAIC4GsqHtJQw4U-FqW2sGHlFfNFVCMkAAKEJgACm6tRVfaL_eC5AaaMPQQ",
-      "youtube_id": null,
+      "youtube_id": "1DRqn3JDZnI",
       "parts": [],
       "part_voices": {},
       "clone": {
