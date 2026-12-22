@@ -5480,7 +5480,7 @@
     },
     "20": {
       "id": "20",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T05:18:34+00:00",
       "script": {
         "topic": "The Loneliness of the Last Star",
@@ -5507,18 +5507,369 @@
           "hydrogen gas nebula",
           "cold dark space",
           "starlit night sky"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "Imagine standing on a cold, barren rock billions of years from now,"
+          },
+          {
+            "type": "footage",
+            "query": "night sky stars",
+            "other": "night sky",
+            "say": "watching the sky go pitch black for the very last time.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "exoplanet",
+            "to": "red_star",
+            "from_label": "Barren world",
+            "to_label": "Last star",
+            "say": "You are waiting for the final light in the entire universe to blink out,"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "leaving you in an endless, absolute void."
+          },
+          {
+            "type": "footage",
+            "query": "Hubble Ultra Deep Field",
+            "label": "Hubble Deep Field",
+            "other": "deep space galaxies",
+            "say": "How could the cosmos, once filled with trillions of burning suns,",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "question",
+            "say": "end up with just one lonely ember glowing in the dark?"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "label": "Active Sun",
+            "other": "Sun surface",
+            "say": "To understand this, we must look at how stars actually live and die.",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Gravity",
+            "out_label": "Fusion pressure",
+            "wins": "out",
+            "on": [
+              "massive",
+              "burning"
+            ],
+            "say": "Stars are like massive, high-pressure factories burning through their fuel supplies.",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "target",
+            "say": "Small red dwarfs are the most frugal workers of this cosmic operation."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Hydrogen",
+              "icon": "⚛️"
+            },
+            "to": {
+              "text": "Helium fusion",
+              "icon": "🔥"
+            },
+            "label": "Slow convection",
+            "on": [
+              "burn",
+              "hydrogen",
+              "slowly"
+            ],
+            "say": "They burn their hydrogen so slowly"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "red_star",
+            "big": "sun",
+            "ratio": 10.0,
+            "small_label": "Red dwarf",
+            "big_label": "Sun",
+            "say": "that they can stay lit for trillions of years."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "sun",
+            "remnant": "white_dwarf",
+            "say": "While our own Sun will exhaust itself in a few billion,"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "red_star",
+            "say": "these tiny, dim red dwarfs just keep on humming."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "black_hole",
+            "say": "As the galaxies age, the bigger, brighter stars burn out first,"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "mark": "arrow",
+            "say": "leaving behind only these dim, quiet survivors."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "Eventually, gas clouds run out,"
+          },
+          {
+            "type": "footage",
+            "query": "Pillars of Creation",
+            "label": "Star nursery",
+            "other": "Eagle Nebula",
+            "say": "and no new stars can ever be born again.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "The universe enters a long era where the only remaining lights are these red dwarfs,"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "ref_value": 10.0,
+            "value": 10000.0,
+            "ref_display": "10 billion yr",
+            "display": "10 trillion yr",
+            "ref_label": "Sun lifespan",
+            "label": "Red dwarf lifespan",
+            "on": [
+              "dimming",
+              "vast"
+            ],
+            "say": "slowly dimming over vast stretches of time."
+          },
+          {
+            "type": "footage",
+            "query": "supernova remnant",
+            "label": "Supernova blast",
+            "other": "Crab Nebula",
+            "say": "You might imagine the end is sudden,",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "down",
+            "say": "but it is a slow, agonizing fade."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "Hydrogen gas",
+            "to_label": "Degenerate helium",
+            "on": [
+              "even",
+              "exhaust"
+            ],
+            "say": "One by one, even these tiny stars exhaust their fuel,"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "white_dwarf",
+            "labels": [
+              "Helium envelope",
+              "Degenerate core"
+            ],
+            "on": [
+              "cold",
+              "helium"
+            ],
+            "say": "turning into cold, dark hulks of helium."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "white_dwarf",
+            "to": "black_hole",
+            "from_label": "Dead dwarf",
+            "to_label": "Black void",
+            "say": "Imagine looking up and seeing the last red speck in the sky"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "red_star",
+            "say": "finally flicker and die."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "mark": "lock",
+            "say": "The silence would be absolute because there is no light left to stir the atoms."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "white_dwarf",
+            "say": "You would feel the weight of a trillion years pressing down on the darkness."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Living Era",
+                "icon": "🌿"
+              },
+              {
+                "text": "Degenerate Era",
+                "icon": "🪨"
+              }
+            ],
+            "on": [
+              "transition",
+              "stops"
+            ],
+            "say": "This transition marks the point where the universe stops being a place of chemistry and life"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "warning",
+            "say": "and becomes a cold, lifeless graveyard."
+          },
+          {
+            "type": "footage",
+            "query": "Keck Observatory",
+            "label": "Telescope array",
+            "other": "observatory",
+            "say": "We know this is the inevitable future",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Finite fuel",
+                "icon": "⛽"
+              },
+              {
+                "text": "Entropy rises",
+                "icon": "📉"
+              },
+              {
+                "text": "Heat death",
+                "icon": "❄️"
+              }
+            ],
+            "on": [
+              "physics",
+              "finite",
+              "entropy"
+            ],
+            "say": "because physics dictates that fuel is finite and entropy always wins."
+          },
+          {
+            "type": "footage",
+            "query": "Milky Way time-lapse",
+            "label": "Starlight era",
+            "other": "night sky stars",
+            "say": "Every action in your life right now is part of the fleeting, golden age of starlight",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "helix",
+            "say": "that we are lucky enough to witness."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "mark": "warning",
+            "say": "The darkness is coming,"
+          },
+          {
+            "type": "footage",
+            "query": "Earth from space",
+            "label": "Sunlit Earth",
+            "other": "ISS sunrise",
+            "say": "but for now, we are surrounded by a brilliant, burning fire.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "mark": "question",
+            "say": "Does knowing the lights will eventually go out change how you see the night sky today?"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Very Last Star",
+          "badge": "Trillions of years",
+          "body": "red_star"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Equatorial Complex",
+        "credits": [
+          "Thomas Bresson (CC BY 3.0), Starry sky with North Star circled.webm",
+          "ESO/M. Kornmesser (CC BY 4.0), 3D data visualisation of the Pillars of Creation (eso1518a).webm",
+          "CTIO/NOIRLab/DOE/NSF/AURA   Image Proces (CC BY 4.0), Vela Supernova Remnant - Noirlab2406a",
+          "Mike Wetzel (CC BY 3.0), Milky Way in Glen Canyon National Recreation Area.webm",
+          "Johann Mynhardt  from Johannesburg, South Africa (CC BY 2.0), Milky Way Night Sky.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 257,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 261,
+      "video_file_id": "BAACAgUAAxkDAAIBBWsqK5PcMTccg6i6mZFalgZYpLBHAAK3IAACbP5ZVTIVs-rUOOdMPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T05:18:37+00:00"
-      }
+        "requested": "2026-12-22T05:18:37+00:00",
+        "file_id": "CQACAgUAAxkDAAIBA2sqH0SY-7n7UNfHHNNR25UjVZyCAAKMIAACbP5ZVfYN_Z-gKtnKPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBA2sqH0SY-7n7UNfHHNNR25UjVZyCAAKMIAACbP5ZVfYN_Z-gKtnKPQQ",
+      "video_run": "50995235307",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBBmsqK5RXlEhWITUUOH9aKHadr7lZAAK4IAACbP5ZVaxT60UQvLKPPQQ"
     }
   },
   "reading": {
