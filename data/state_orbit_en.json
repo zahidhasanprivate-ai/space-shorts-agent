@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182641,
+  "telegram_offset": 265182642,
   "next_job_id": 22,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -5875,7 +5875,7 @@
     },
     "21": {
       "id": "21",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T10:29:34+00:00",
       "script": {
         "topic": "Saturn's Ring Rain and the Death of its Rings",
@@ -6290,7 +6290,7 @@
       "script_msg_id": 266,
       "video_msg_id": 270,
       "video_file_id": "BAACAgUAAxkDAAIBDmsqgaW9ShzYWDjhqlmdtryxnNAZAAKxIQACbP5ZVVOOrzR1suTJPQQ",
-      "youtube_id": null,
+      "youtube_id": "vMSOj8POXCk",
       "parts": [],
       "part_voices": {},
       "clone": {
