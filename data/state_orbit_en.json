@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182641,
-  "next_job_id": 21,
+  "next_job_id": 22,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -21,7 +21,8 @@
     "The sideways glass rain on exoplanet HD 189733 b",
     "The Runaway Greenhouse Effect on Venus",
     "The Great Oxidation Event",
-    "The Loneliness of the Last Star"
+    "The Loneliness of the Last Star",
+    "Saturn's Ring Rain and the Death of its Rings"
   ],
   "slots_done": {
     "2026-12-16": [
@@ -54,7 +55,8 @@
     ],
     "2026-12-22": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -5870,6 +5872,47 @@
       "video_run": "50995235307",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBBmsqK5RXlEhWITUUOH9aKHadr7lZAAK4IAACbP5ZVaxT60UQvLKPPQQ"
+    },
+    "21": {
+      "id": "21",
+      "status": "cloning",
+      "created": "2026-12-22T10:29:34+00:00",
+      "script": {
+        "topic": "Saturn's Ring Rain and the Death of its Rings",
+        "title": "Saturn Is Drinking Its Own Rings to Death",
+        "script": "Right now, Saturn is drinking its own magnificent rings to death. If these dazzling halos have circled the gas giant for eons, what invisible force is suddenly draining them out of the sky? Stand beneath Saturn's cream-colored clouds, and you would not look up into peaceful silence. You would hear a relentless, roaring downpour of icy slush slamming into the sky above you. Every thirty minutes, Saturn swallows enough frozen water from its rings to fill an Olympic-sized swimming pool. NASA's Cassini spacecraft uncovered this cosmic robbery in two thousand seventeen during its final suicidal dive between the planet and its rings. To see why this happens, picture the rings not as solid disks, but as a swirling highway of billions of dirty snowballs. Some are tiny specks the size of sugar grains, while others are jagged boulders as big as a city bus. Each chunk races along at forty thousand miles per hour, locked in a delicate balance where speed keeps it up and gravity pulls it down. Then, intense ultraviolet light from the Sun strikes the exposed ice. This radiation knocks electrons free from the water molecules, giving the floating ice particles a positive electric charge. Suddenly, ordinary gravity loses full control. Saturn generates an enormous magnetic field, stretching out through space like giant invisible curved wires. These magnetic lines grab the newly electrified ice particles like beads sliding along a string. The magnetic grip pulls the ice out of its calm circular path and steers it down into a steep dive. Drawn along these magnetic highways, trillions of tons of ice plunge directly into Saturn's upper atmosphere as ring rain. This falling frozen slush reacts chemically with the clouds, dimming their glow and hollowing out the rings from the inside. Astronomers long believed these iconic rings were ancient relics born alongside the planets four and a half billion years ago. Measurements now reveal they are temporary newcomers, likely the wreckage of an icy moon torn apart just one hundred million years ago. Dinosaurs were walking across Earth when Saturn was completely naked in the dark. In about three hundred million years, the rings will be completely consumed, gone forever. You happen to live in the brief, fortunate window of cosmic history where Saturn wears its crown. If you could preserve Saturn's rings forever or witness their final dramatic collapse, which would you pick?",
+        "description": "Saturn is rapidly devouring its iconic rings in a violent process known as ring rain. Discover how sunlight and magnetic fields are pulling tons of ice into the planet every half hour, and why the rings are far younger than scientists once believed.",
+        "tags": [
+          "Saturn",
+          "Saturn rings",
+          "ring rain",
+          "Cassini",
+          "astronomy",
+          "space science",
+          "solar system",
+          "NASA",
+          "planetary science",
+          "space documentary"
+        ],
+        "image_queries": [
+          "Saturn rings",
+          "Cassini spacecraft",
+          "Saturn atmosphere",
+          "Sun ultraviolet",
+          "aurora",
+          "Saturn"
+        ]
+      },
+      "script_msg_id": 266,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T10:29:36+00:00"
+      }
     }
   },
   "reading": {
