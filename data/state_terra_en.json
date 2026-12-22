@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235193,
-  "next_job_id": 19,
+  "next_job_id": 20,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -19,12 +19,10 @@
     "The Underwater Waterfall of Mauritius",
     "The Blue Fire Volcano of Kawah Ijen",
     "The Fire Ice of the Ocean Floor",
-    "The Moving Asphalt of Pitch Lake"
+    "The Moving Asphalt of Pitch Lake",
+    "The Immortal Jellyfish"
   ],
   "slots_done": {
-    "2026-12-15": [
-      "13:00"
-    ],
     "2026-12-16": [
       "13:00"
     ],
@@ -52,6 +50,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-22": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -5319,6 +5320,47 @@
       "video_run": "50802635070",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPQaykotQ4kKnmBIwTRYBUPBg1G99QAAuwkAAKczkhVE6whw-Vu0V49BA"
+    },
+    "19": {
+      "id": "19",
+      "status": "cloning",
+      "created": "2026-12-22T00:28:43+00:00",
+      "script": {
+        "topic": "The Immortal Jellyfish",
+        "title": "The Animal That Refuses To Die",
+        "script": "Imagine waking up one day as an elderly person, only to shrink back into a playful child by dinner time. This is a bizarre reality for a creature the size of your pinky nail that has mastered the art of biological time travel. Most animals live, age, and eventually reach their final chapter, but the Turritopsis dohrnii jellyfish defies this fundamental rule. How can a simple blob of jelly literally delete its own life history? First, consider how you grow. Your cells divide and specialize to build bones, skin, and organs in a one-way path. These jellyfish follow this same path until they face a crisis like hunger, sickness, or physical damage. Instead of dying, the jellyfish triggers a secret reset button. It retracts its tentacles and reabsorbs its own body into a tiny, rounded ball of transforming cells. This process is called transdifferentiation. Think of it like taking a finished LEGO castle, pulling the bricks apart, and rebuilding them directly into an entirely new toy space station. Once it reaches this state, it attaches to a surface and begins its life cycle all over again. It sprouts into a polyp, then a young jellyfish, and finally matures back into its adult form. The jellyfish is effectively reborn as a fresh copy of itself. Geneticists have found that its DNA does not degrade like ours does during cell division. This means the cycle can repeat indefinitely, as if the creature is constantly flipping a calendar back to January first. If a predator eats it, the cycle ends, but by natural causes alone, it is functionally immortal. You might wonder if this means the ocean is overflowing with these tiny time-travelers. Populations stay checked because they are snacks for almost every fish in the sea. Their immortality protects them from the clock, but not from being in the wrong place at the wrong time. If you could press a biological reset button to start your life over with all your memories intact, would you choose to do it?",
+        "description": "Discover the incredible secret of the Turritopsis dohrnii, an immortal jellyfish that can revert its own cells to an earlier stage of life. This video explains the fascinating biological process of transdifferentiation and why this tiny creature has no natural expiration date.",
+        "tags": [
+          "immortal jellyfish",
+          "nature",
+          "science",
+          "biology",
+          "marine life",
+          "ocean",
+          "evolution",
+          "discovery",
+          "wildlife",
+          "curiosity"
+        ],
+        "image_queries": [
+          "jellyfish swimming",
+          "jellyfish polyp",
+          "microscopic cell division",
+          "jellyfish in ocean",
+          "underwater reef",
+          "ocean depths"
+        ]
+      },
+      "script_msg_id": 212,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T00:28:44+00:00"
+      }
     }
   }
 }
