@@ -5875,7 +5875,7 @@
     },
     "21": {
       "id": "21",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T10:29:34+00:00",
       "script": {
         "topic": "Saturn's Ring Rain and the Death of its Rings",
@@ -5901,18 +5901,408 @@
           "Sun ultraviolet",
           "aurora",
           "Saturn"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "Right now, Saturn is drinking its own magnificent rings to death.",
+            "shot": "planet",
+            "body": "saturn",
+            "mark": "warning"
+          },
+          {
+            "type": "explain",
+            "say": "If these dazzling halos have circled the gas giant for eons,",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Gas Giant",
+                "icon": "🪐"
+              },
+              {
+                "text": "Dazzling Halos",
+                "icon": "⭕"
+              },
+              {
+                "text": "Eons",
+                "icon": "⏳"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "what invisible force is suddenly draining them out of the sky?",
+            "shot": "magnetic",
+            "body": "saturn",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "Stand beneath Saturn's cream-colored clouds,",
+            "query": "Saturn clouds",
+            "label": "Saturn Atmosphere",
+            "other": "gas giant atmosphere",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "say": "and you would not look up into peaceful silence.",
+            "query": "storm clouds",
+            "label": "Atmospheric Downpour",
+            "other": "thunderstorm sky",
+            "body": "saturn"
+          },
+          {
+            "type": "explain",
+            "say": "You would hear a relentless, roaring downpour of icy slush",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Ring Ice",
+              "icon": "🧊"
+            },
+            "to": {
+              "text": "Clouds",
+              "icon": "☁️"
+            },
+            "label": "Slush Downpour"
+          },
+          {
+            "type": "shot",
+            "say": "slamming into the sky above you.",
+            "shot": "belt",
+            "body": "saturn"
+          },
+          {
+            "type": "explain",
+            "say": "Every thirty minutes, Saturn swallows enough frozen water from its rings",
+            "show": "meter",
+            "what": "time",
+            "value": 30.0,
+            "ref_value": 60.0,
+            "display": "30 min",
+            "ref_display": "60 min",
+            "label": "Drain Rate",
+            "ref_label": "One Hour"
+          },
+          {
+            "type": "footage",
+            "say": "to fill an Olympic-sized swimming pool.",
+            "query": "Olympic swimming pool",
+            "label": "Olympic Pool",
+            "other": "swimming pool",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "say": "NASA's Cassini spacecraft uncovered this cosmic robbery in two thousand seventeen",
+            "query": "Cassini spacecraft",
+            "label": "Cassini Probe",
+            "other": "space probe",
+            "value": "2017",
+            "on": [
+              "seventeen"
+            ],
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "say": "during its final suicidal dive between the planet and its rings.",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "shot",
+            "say": "To see why this happens, picture the rings not as solid disks,",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "asteroid",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "but as a swirling highway of billions of dirty snowballs.",
+            "shot": "belt",
+            "body": "saturn"
+          },
+          {
+            "type": "explain",
+            "say": "Some are tiny specks the size of sugar grains,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Sugar Grain",
+                "icon": "🧂"
+              },
+              {
+                "text": "Tiny Speck",
+                "icon": "🧊"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "while others are jagged boulders as big as a city bus.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "City Bus",
+                "icon": "🚌"
+              },
+              {
+                "text": "Jagged Boulder",
+                "icon": "🪨"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Each chunk races along at forty thousand miles per hour,",
+            "query": "asteroid fast motion",
+            "label": "Orbital Speed",
+            "other": "asteroid flight",
+            "value": "40,000 mph",
+            "on": [
+              "forty"
+            ],
+            "body": "saturn"
+          },
+          {
+            "type": "explain",
+            "say": "locked in a delicate balance where speed keeps it up and gravity pulls it down.",
+            "show": "forces",
+            "in_label": "Gravity Pull",
+            "out_label": "Orbital Speed",
+            "icon": "🧊"
+          },
+          {
+            "type": "shot",
+            "say": "Then, intense ultraviolet light from the Sun strikes the exposed ice.",
+            "shot": "distance",
+            "from": "sun",
+            "to": "saturn",
+            "from_label": "Sun",
+            "to_label": "Saturn"
+          },
+          {
+            "type": "explain",
+            "say": "This radiation knocks electrons free from the water molecules,",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "kind": "water",
+            "squeeze": false,
+            "hot": true,
+            "from_label": "Water Molecules",
+            "to_label": "Free Electrons"
+          },
+          {
+            "type": "shot",
+            "say": "giving the floating ice particles a positive electric charge.",
+            "shot": "belt",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "say": "Suddenly, ordinary gravity loses full control.",
+            "shot": "gravity",
+            "body": "saturn",
+            "orbiter": "asteroid",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "Saturn generates an enormous magnetic field,",
+            "shot": "magnetic",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "say": "stretching out through space like giant invisible curved wires.",
+            "query": "aurora from space",
+            "label": "Magnetic Lines",
+            "other": "polar lights",
+            "body": "saturn"
+          },
+          {
+            "type": "explain",
+            "say": "These magnetic lines grab the newly electrified ice particles like beads sliding along a string.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Electrified Ice",
+                "icon": "⚡"
+              },
+              {
+                "text": "Magnetic Lines",
+                "icon": "🧲"
+              },
+              {
+                "text": "Bead Motion",
+                "icon": "📿"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "The magnetic grip pulls the ice out of its calm circular path",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "and steers it down into a steep dive.",
+            "shot": "gravity",
+            "body": "saturn",
+            "orbiter": "asteroid",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "Drawn along these magnetic highways, trillions of tons of ice",
+            "query": "aurora borealis space",
+            "label": "Ice Stream",
+            "other": "green aurora",
+            "on": [
+              "trillions"
+            ],
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "saturn",
+            "say": "plunge directly into Saturn's upper atmosphere as ring rain."
+          },
+          {
+            "type": "footage",
+            "say": "This falling frozen slush reacts chemically with the clouds,",
+            "query": "glowing gas nebula",
+            "label": "Cloud Reaction",
+            "other": "space gas",
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "comet",
+            "say": "dimming their glow and hollowing out the rings from the inside."
+          },
+          {
+            "type": "footage",
+            "say": "Astronomers long believed these iconic rings were ancient relics",
+            "query": "telescope night sky",
+            "label": "Astronomical Study",
+            "other": "observatory telescope",
+            "body": "saturn"
+          },
+          {
+            "type": "body",
+            "say": "born alongside the planets four and a half billion years ago.",
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "say": "Measurements now reveal they are temporary newcomers,",
+            "shot": "compare",
+            "small": "earth",
+            "big": "saturn",
+            "ratio": 9.5,
+            "small_label": "Earth",
+            "big_label": "Saturn",
+            "mark": "target"
+          },
+          {
+            "type": "explain",
+            "say": "likely the wreckage of an icy moon torn apart just one hundred million years ago.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Icy Moon",
+                "body": "enceladus"
+              },
+              {
+                "text": "Torn Apart",
+                "icon": "💥"
+              },
+              {
+                "text": "Ring Wreckage",
+                "icon": "🪐"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Dinosaurs were walking across Earth when Saturn was completely naked in the dark.",
+            "query": "Tyrannosaurus rex fossil",
+            "label": "Dinosaur Era",
+            "other": "dinosaur skeleton",
+            "body": "saturn"
+          },
+          {
+            "type": "body",
+            "say": "In about three hundred million years, the rings will be completely consumed, gone forever.",
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "say": "You happen to live in the brief, fortunate window of cosmic history",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "saturn",
+            "say": "where Saturn wears its crown."
+          },
+          {
+            "type": "footage",
+            "say": "If you could preserve Saturn's rings forever",
+            "query": "Saturn rings photo",
+            "label": "Saturn Rings",
+            "other": "Saturn Hubble",
+            "mark": "lock",
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "saturn",
+            "say": "or witness their final dramatic collapse, which would you pick?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Saturn Is Dying",
+          "badge": "30 min pool!",
+          "body": "saturn"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Infinite Perspective",
+        "credits": [
+          "ESA/Hubble and NASA (CC BY 4.0), Hubble Observes Glowing, Fiery Shells of Gas",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 266,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 270,
+      "video_file_id": "BAACAgUAAxkDAAIBDmsqgaW9ShzYWDjhqlmdtryxnNAZAAKxIQACbP5ZVVOOrzR1suTJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T10:29:36+00:00"
-      }
+        "requested": "2026-12-22T10:29:36+00:00",
+        "file_id": "CQACAgUAAxkDAAIBDGsqdDooNwdUrsMHQlz97uO-141fAAKOIQACbP5ZVUdjRJEvKCB2PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBDGsqdDooNwdUrsMHQlz97uO-141fAAKOIQACbP5ZVUdjRJEvKCB2PQQ",
+      "video_run": "51063918183",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBD2sqgadm7o5aF-x1rOgCmDySN48NAAKyIQACbP5ZVW8n77JVZyHDPQQ"
     }
   },
   "reading": {
