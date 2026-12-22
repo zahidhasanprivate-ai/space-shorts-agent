@@ -8526,7 +8526,7 @@
     },
     "38": {
       "id": "38",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T00:20:11+00:00",
       "script": {
         "topic": "The Great Filter",
@@ -8554,18 +8554,281 @@
           "nuclear explosion",
           "space void",
           "earth globe"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "রাতের আকাশের দিকে তাকালে কোটি কোটি নক্ষত্র আপনার দিকে চেয়ে আছে।",
+            "shot": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "অথচ কোথাও কোনো প্রাণের স্পন্দন নেই, নেই কোনো উন্নত সভ্যতার ইশারা।",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "এই নীরবতা আমাদের জন্য এক বড় বিপদের সংকেত হতে পারে।",
+            "shot": "travel",
+            "vehicle": "light",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশ বিজ্ঞানীরা একে বলছেন গ্রেট ফিল্টার।",
+            "query": "radio telescope",
+            "other": "telescope",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "কল্পনা করুন আপনি একটি বিশাল সিঁড়ি দিয়ে উপরে উঠছেন।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "প্রথম ধাপ",
+                "icon": "🪜"
+              },
+              {
+                "text": "উত্থান",
+                "icon": "🧗"
+              }
+            ],
+            "on": [
+              "সিঁড়ি",
+              "উঠছেন"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "প্রতিটি ধাপে রয়েছে একটি কঠিন পরীক্ষা যা সভ্যতাকে পার করতে হয়।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সভ্যতা",
+                "icon": "🏙️"
+              },
+              {
+                "text": "কঠিন পরীক্ষা",
+                "icon": "🧱"
+              }
+            ],
+            "on": [
+              "প্রতিটি",
+              "পরীক্ষা"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "প্রাণের উৎপত্তি থেকে শুরু করে প্রযুক্তি তৈরি, সবকিছুই কি তবে একটা গণ্ডিতে বাঁধা?",
+            "show": "chain",
+            "items": [
+              {
+                "text": "প্রাণের উৎপত্তি",
+                "icon": "🦠"
+              },
+              {
+                "text": "প্রযুক্তি",
+                "icon": "💻"
+              },
+              {
+                "text": "সীমারেখা",
+                "icon": "🚧"
+              }
+            ],
+            "on": [
+              "প্রাণের",
+              "প্রযুক্তি",
+              "গণ্ডিতে"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "হয়তো এমন কোনো বাধা আছে যা কোনো সভ্যতাই পার হতে পারে না।",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "lock"
+          },
+          {
+            "type": "shot",
+            "say": "এই বাধাটা কোথায়?",
+            "shot": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "পৃথিবী",
+            "to_label": "অচেনা গ্রহ",
+            "mark": "question"
+          },
+          {
+            "type": "explain",
+            "say": "আমরা কি সেটা পার হয়ে এসেছি, নাকি সেটা আমাদের সামনে অপেক্ষা করছে?",
+            "show": "history",
+            "items": [
+              {
+                "text": "পেছনে বাধা",
+                "display": "অতীত",
+                "icon": "🌱"
+              },
+              {
+                "text": "সামনে বাধা",
+                "display": "ভবিষ্যৎ",
+                "icon": "⚠️"
+              }
+            ],
+            "on": [
+              "এসেছি",
+              "অপেক্ষা"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "যদি আমরা সেই বাধার আগে থাকি, তবে আমাদের ধ্বংস হওয়া কেবল সময়ের ব্যাপার।",
+            "shot": "black_hole",
+            "victim": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "ধরুন, পারমাণবিক যুদ্ধ কিংবা কৃত্রিম বুদ্ধিমত্তার নিয়ন্ত্রনহীনতা হলো সেই ফিল্টার।",
+            "query": "nuclear explosion",
+            "other": "robotics laboratory",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আপনি যদি দেখেন মহাবিশ্বে আমরাই প্রথম, তবে এর অর্থ হলো কোনো এক ভয়াবহ পরিণতি আমাদের জন্য অপেক্ষায় আছে।",
+            "show": "forces",
+            "in_label": "ভয়াবহ বিপদ",
+            "out_label": "মানবজাতি",
+            "wins": "in",
+            "on": [
+              "মহাবিশ্বে",
+              "ভয়াবহ"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "প্রাণের বিকাশ সহজ হতে পারে, কিন্তু সেই প্রাণ টিকে থাকাটাই অসম্ভব কঠিন।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "প্রাণের সূচনা",
+                "icon": "🌱"
+              },
+              {
+                "text": "টিকে থাকার লড়াই",
+                "icon": "💀"
+              }
+            ],
+            "on": [
+              "সহজ",
+              "কঠিন"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "অনেকটা একটি সরু সুড়ঙ্গের ভেতর দিয়ে দৌড়ানোর মতো, যেখানে শেষ পর্যন্ত পৌঁছাতে গেলেই কোনো এক অদৃশ্য দেয়ালে ধাক্কা লাগে।",
+            "shot": "belt",
+            "body": "asteroid",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "আমাদের পৃথিবী একটি দামী কাঁচের গ্লাসের মতো, যা যেকোনো মুহূর্তে ভেঙে যেতে পারে।",
+            "shot": "planet",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "মহাবিশ্ব যে এত শান্ত, তার কারণ হয়তো এটাই যে, যারা আমাদের আগে জন্মেছিল, তারা সবাই কোনো না কোনো ফিল্টারে আটকে গেছে।",
+            "shot": "planet",
+            "body": "mars",
+            "mark": "lock"
+          },
+          {
+            "type": "explain",
+            "say": "আমরা হয়তো সেই বিরল ভাগ্যবান সভ্যতা যারা এখনো টিকে আছি।",
+            "show": "share",
+            "value": 1.0,
+            "display": "১%",
+            "label": "টিকে থাকা সভ্যতা",
+            "on": [
+              "বিরল",
+              "টিকে"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "তবে এই ভাগ্য চিরস্থায়ী হওয়ার কোনো নিশ্চয়তা নেই।",
+            "shot": "impact",
+            "body": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "explain",
+            "say": "আমাদের প্রযুক্তিগত সক্ষমতা যত বাড়ছে, ততই বাড়ছে আমাদের ঝুঁকি।",
+            "show": "meter",
+            "what": "force",
+            "ref_value": 20.0,
+            "ref_display": "২০%",
+            "ref_label": "আদিম ঝুঁকি",
+            "value": 90.0,
+            "display": "৯০%",
+            "label": "আধুনিক ঝুঁকি",
+            "on": [
+              "বাড়ছে",
+              "ঝুঁকি"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আজ আমাদের কাজ হলো সেই অদৃশ্য দেওয়াল চিনে নেওয়া।",
+            "query": "Earth from space",
+            "other": "astronaut spacewalk",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "আপনি কি মনে করেন আমরা শেষ পর্যন্ত এই বাধা পার হতে পারব?",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাবিশ্ব কেন খালি?",
+          "badge": "গ্রেট ফিল্টার!",
+          "body": "earth"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Redletter",
+        "credits": [
+          "u/Much-Effective2911 (CC BY 4.0), Barič explosion from 30km away",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 723,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 727,
+      "video_file_id": "BAACAgUAAxkDAAIC12sp3VNhY_uYnfCYmLY9z3TJA9MtAAIoJwACOkNQVdOFpTKBM8lvPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T00:20:13+00:00"
-      }
+        "requested": "2026-12-22T00:20:13+00:00",
+        "file_id": "CQACAgUAAxkDAAIC1Wsp1VZKHF8FOz1HFbu9aynEKFhXAAIYJwACOkNQVZjylIjpgsx9PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIC1Wsp1VZKHF8FOz1HFbu9aynEKFhXAAIYJwACOkNQVZjylIjpgsx9PQQ",
+      "video_run": "50947146088",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIC2Gsp3VRpQ5Wl9_8pSk6jPGMk3vxDAAIpJwACOkNQVS0AAanCou3bHj0E"
     }
   }
 }
