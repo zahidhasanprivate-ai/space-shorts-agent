@@ -1,0 +1,40 @@
+name: Voice listen (measure readings of earlier voice runs; sends nothing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'JSON list of "channel:run id" of voice-clone runs, e.g. ["orbit_bn:51036239248"]'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        item: ${{ fromJSON(inputs.runs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ITEM: ${{ matrix.item }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q --uploaded-prior-to=2026-12-17T12:00:00Z -r requirements.txt librosa soundfile faster-whisper
+      - name: Listen
+        run: |
+          gh run download "${ITEM##*:}" -R "$GITHUB_REPOSITORY" -n clone-in -D /tmp/reading
+          CHANNEL="${ITEM%%:*}" python -m agent.clonetest check /tmp/reading

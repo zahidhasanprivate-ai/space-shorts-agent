@@ -137,6 +137,68 @@ def _pitch(wav: Path) -> float:
     return float(np.nanmedian(f0[voiced])) if voiced.any() else 150.0
 
 
+def pitch_track(wav: Path):
+    """The pitch of every voiced moment: (seconds, Hz) as two arrays."""
+    import librosa
+
+    y, sr = librosa.load(str(wav), sr=16000)
+    f0, voiced, _ = librosa.pyin(y, fmin=60, fmax=400, sr=sr)
+    return librosa.times_like(f0, sr=sr)[voiced], f0[voiced]
+
+
+def pitch_near(track, start: float, end: float, wide: float = 32.0) -> float | None:
+    """The usual pitch around start-end: over at least `wide` seconds, so that one excited sentence
+    keeps its excitement, but a voice that has slowly become another one is noticed."""
+    import numpy as np
+
+    times, hz = track
+    extra = max(0.0, wide - (end - start)) / 2
+    a, b = start - extra, end + extra
+    if a < times[0]:
+        a, b = times[0], b + times[0] - a
+    if b > times[-1]:
+        a, b = a - (b - times[-1]), times[-1]
+    near = hz[(times >= a) & (times <= b)]
+    return float(np.median(near)) if len(near) > 60 else None
+
+
+def semitones(a: float, b: float) -> float:
+    import math
+
+    return 12 * math.log2(a / b)
+
+
+def uneven(wavs: list) -> str:
+    """Is a reading one voice, at an even flow? "" if it is, otherwise what is wrong. On 22 December 2026
+    gemini-3.8-flash-tts read #40 in a high voice for a minute and a low one afterwards, halting after every
+    few words: two different people, once it was changed to the owner's voice."""
+    from .align import speech_parts
+
+    try:
+        levels, silent, stops, total = [], 0.0, 0, 0.0
+        for wav in wavs:
+            track, length = pitch_track(wav), duration(wav)
+            levels += [x for t in range(0, max(1, int(length) - 15), 8) if (x := pitch_near(track, t, t + 8, 24))]
+            speech = speech_parts(wav)
+            silent += max(0.0, length - sum(b - a for a, b in speech))
+            stops += len(speech) - 1
+            total += length
+        drift = semitones(max(levels), min(levels)) if levels else 0.0
+        print(f"  evenness: pitch {min(levels):.0f}-{max(levels):.0f} Hz ({drift:.1f} semitones), "
+              f"{stops / total * 60:.0f} pauses a minute, {silent / total:.0%} silent", flush=True)
+    except Exception as e:  # an extra check only
+        print(f"  could not measure the reading: {str(e)[:150]}", flush=True)
+        return ""
+    if drift > MOST_DRIFT:
+        return f"the voice changes on the way ({drift:.1f} semitones)"
+    if silent / total > MOST_SILENT:
+        return f"halts too often ({silent / total:.0%} silent)"
+    return ""
+
+
+MOST_DRIFT, MOST_SILENT = 4.0, 0.17
+
+
 def way_a(text: str, ref: Path, ref_text: str, workdir: Path) -> Path:
     import numpy as np
     import soundfile as sf
@@ -225,7 +287,8 @@ def tts_models() -> list:
     names = [m["name"].split("/", 1)[1] for m in requests.get(
         f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
     ).json().get("models", []) if "tts" in m["name"] and "lite" not in m["name"]]
-    names.sort(key=lambda n: ("flash" not in n, [-x for x in _version(n)]))
+    # 3.8 last: since 18 December 2026 it reads the notes aloud, halts, or changes its voice on the way
+    names.sort(key=lambda n: ("flash" not in n, "3.8" in n, [-x for x in _version(n)]))
     print(f"  Gemini speech models: {names}", flush=True)
     return names
 
@@ -255,6 +318,10 @@ def misread(wav: Path, text: str, style: str) -> str:
         print(f"  could not listen to the reading: {str(e)[:150]}", flush=True)
         return ""
     print(f"  heard: {heard.strip()[:160]}", flush=True)
+    if config.LANG != "en":
+        wrong = _misread_bangla(raw, text)
+        if wrong:
+            return wrong
     words, notes = [[x for x in map(_letters, t.split()) if x] for t in (heard, style)]
     phrases = {tuple(notes[i:i + 4]) for i in range(len(notes) - 3)}
     said = sum(tuple(words[i:i + 4]) in phrases for i in range(len(words) - 3))
@@ -268,6 +335,37 @@ def misread(wav: Path, text: str, style: str) -> str:
     return ""
 
 
+LEAST_BANGLA = 0.5  # of the letters
+
+
+def _misread_bangla(raw: bytes, text: str) -> str:
+    """The whole Bangla reading against the script, letter by letter (small.en only knows English)."""
+    import difflib
+
+    from .align import _letters
+
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+
+        if "bangla" not in LISTENER:
+            LISTENER["bangla"] = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+        began = time.time()
+        segments, _ = LISTENER["bangla"].transcribe(np.frombuffer(raw, dtype=np.float32), language="bn", beam_size=1,
+                                                    condition_on_previous_text=False)
+        heard = " ".join(s.text for s in segments)
+        script, said = _letters(text), _letters(heard)
+        same = sum(m.size for m in difflib.SequenceMatcher(None, script, said, autojunk=False).get_matching_blocks())
+    except Exception as e:
+        print(f"  could not listen to the Bangla: {str(e)[:150]}", flush=True)
+        return ""
+    print(f"  {same / max(1, len(script)):.0%} of the Bangla letters heard, {len(said)} for {len(script)}, "
+          f"in {time.time() - began:.0f} s: {heard.strip()[:120]}", flush=True)
+    if same < LEAST_BANGLA * len(script):
+        return f"does not say the script (only {same / len(script):.0%} of its letters)"
+    return ""
+
+
 class Misread(RuntimeError):
     """The reading says something else than the script, or is so long that it must."""
 
@@ -277,6 +375,7 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
     like two different readers. A model that is only busy is waited for; if it can't read every part,
     the next model reads them all from the start. longest: seconds all parts together may take; some
     models now and then read at half speed, which no speeding up can hide."""
+    spare = None  # whole and correct, but not even: better than no video if nobody reads it well
     errors, words = [], max(1, sum(len(c.split()) for c in chunks))
     for model in tts_models():
         parts, notes = [], style
@@ -306,8 +405,18 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
             if len(parts) <= i:
                 break
         if len(parts) == len(chunks):
-            return parts
+            wrong = uneven(parts)
+            if not wrong:
+                return parts
+            errors.append(f"{model}: {wrong}")
+            print(f"  {errors[-1]}; trying the next one", flush=True)
+            if spare is None:
+                spare = [p.rename(p.with_name(f"spare{i}.wav")) for i, p in enumerate(parts)]
+            continue
         print(f"  {model} could not read the whole script; trying the next one", flush=True)
+    if spare:
+        print("  no model read it evenly: using the first whole reading", flush=True)
+        return spare
     raise RuntimeError("no Gemini voice could read the whole script: " + " | ".join(errors[-2:])[:400])
 
 
@@ -426,6 +535,17 @@ def _send(path: Path, title: str, caption: str = "") -> None:
     tg.send_audio(voice.for_telegram(path, path.with_suffix(".m4a")), title, caption=caption)
 
 
+def check_reading(folder: Path) -> None:
+    """Measure and listen to a reading an earlier run made (voice-listen.yml); sends nothing."""
+    import json
+
+    text = json.loads((folder / "meta.json").read_text())["text"]
+    wav = folder / "source.wav"
+    print(f"  {duration(wav):.0f} s, {len(text.split())} words, your pitch {_pitch(folder / 'ref.wav'):.0f} Hz", flush=True)
+    print("  uneven:", uneven([wav]) or "no", flush=True)
+    print("  misread:", misread(wav, text, dramatic_style()) or "no", flush=True)
+
+
 def main() -> None:
     state = st.load()
     job = _source_job(state)
@@ -481,4 +601,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    check_reading(Path(sys.argv[2])) if sys.argv[1:2] == ["check"] else main()

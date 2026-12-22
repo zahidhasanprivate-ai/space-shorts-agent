@@ -100,6 +100,8 @@ def _reuse(outdir: Path, target: str, text: str, model: str) -> bool:
         if (meta["job"], meta["text"], meta["voice"]) != (target, text, VOICE) or not all(
                 f.stat().st_size > 1000 for f in files):
             return False
+        if not meta.get("shifts"):  # made before the pitch followed the reader
+            return False
         if meta.get("source_seconds", 0) > MAX_SOURCE * 1.05:  # read far too slowly: never again
             print(f"  the earlier reading is {meta['source_seconds']:.0f} s long: reading anew", flush=True)
             return False
@@ -167,13 +169,20 @@ def prepare(outdir: Path) -> None:
     else:
         text = os.environ.get("CLONE_TEXT") or ct._test_text(state, words=50)
         src = ct.gemini_speak(text, VOICE, outdir / "source.wav", style=ct.dramatic_style())
-    # one pitch shift for every piece (from the source's pitch to yours), so all pieces match
-    shift = round(12 * math.log2(ct._pitch(ref) / ct._pitch(src)))
-    files = _pieces(src, outdir)
-    meta = {"text": text, "pieces": len(files), "shift": shift, "source_seconds": duration(src),
+    # from the source's pitch to yours. Every piece follows the pitch of the half minute around it: if the
+    # reader slowly becomes higher or lower, the finished voice is still yours all along
+    yours, track = ct._pitch(ref), ct.pitch_track(src)
+    shift = round(12 * math.log2(yours / ct._pitch(src)))
+    files, shifts, t = _pieces(src, outdir), [], 0.0
+    for f in files:
+        near = ct.pitch_near(track, t, t + duration(f))
+        exact = 12 * math.log2(yours / near) if near else shift
+        shifts.append(round(max(shift - 6, min(shift + 6, exact))))
+        t += duration(f)
+    meta = {"text": text, "pieces": len(files), "shift": shift, "shifts": shifts, "pitch": yours, "source_seconds": duration(src),
             "job": target, "voice": VOICE, "model": _model(state)}
     (outdir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
-    print(f"  {len(files)} pieces, pitch shift {shift} semitones", flush=True)
+    print(f"  {len(files)} pieces, pitch shift {shift} semitones, piece by piece {shifts}", flush=True)
     _announce(len(files))
 
 
@@ -195,7 +204,7 @@ def piece(index: int, indir: Path, outdir: Path) -> None:
         [sys.executable, "inference.py", "--source", str(src), "--target", str(indir / "ref.wav"),
          "--output", str(tmp), "--diffusion-steps", os.environ.get("CLONE_STEPS", "40"),
          "--length-adjust", "1.0", "--inference-cfg-rate", "0.7", "--f0-condition", "True",
-         "--auto-f0-adjust", "False", "--semi-tone-shift", str(meta["shift"]), "--fp16", "False", *model]
+         "--auto-f0-adjust", "False", "--semi-tone-shift", str((meta.get("shifts") or {index: meta["shift"]})[index]), "--fp16", "False", *model]
     )
     for attempt in (1, 2, 3):  # one machine that can't reach the model's page must not cost the whole voice
         try:
@@ -246,6 +255,14 @@ def finish(indir: Path, piecedir: Path) -> None:
     enhanced = all(next(piecedir.glob(f"**/out{i:02d}.enhanced"), None) for i in range(meta["pieces"]))
     final = joined if enhanced else (ct.ai_enhance(joined, work / "joined_ai.wav") or joined)
     final = ct.studio(final, work / "final.wav")
+    if meta.get("pitch"):
+        try:
+            track, end = ct.pitch_track(final), duration(final)
+            off = [round(ct.semitones(x, meta["pitch"]), 1) for t in range(0, max(1, int(end) - 15), 16)
+                   if (x := ct.pitch_near(track, t, t + 16, 24))]
+            print(f"  finished voice against yours, every 16 s, in semitones: {off}", flush=True)
+        except Exception as e:
+            print(f"  could not measure the finished voice: {str(e)[:120]}", flush=True)
     if meta.get("job"):
         return _deliver(meta, final, work)
     if config.LANG == "en":
