@@ -191,12 +191,12 @@ def uneven(wavs: list) -> str:
         return ""
     if drift > MOST_DRIFT:
         return f"the voice changes on the way ({drift:.1f} semitones)"
-    if silent / total > MOST_SILENT:
+    if silent / total > MOST_SILENT[config.LANG]:
         return f"halts too often ({silent / total:.0%} silent)"
     return ""
 
 
-MOST_DRIFT, MOST_SILENT = 4.0, 0.17
+MOST_DRIFT, MOST_SILENT = 6.0, {"bn": 0.19, "en": 0.26}  # the calm English reading pauses more; a smaller drift is taken out piece by piece (clonejob.prepare)
 
 
 def way_a(text: str, ref: Path, ref_text: str, workdir: Path) -> Path:
@@ -336,6 +336,22 @@ def misread(wav: Path, text: str, style: str) -> str:
 
 
 LEAST_BANGLA, SURE_BANGLA = 0.5, 0.7  # of the letters
+MOST_ADDED = 45  # letters, about five seconds
+
+
+def added(script: str, said: str) -> str:
+    """The longest stretch that was said but is not in the script ("" if there is none). On 22 December 2026
+    gemini-3.8-flash-tts opened #40 with half a minute of its own about another planet."""
+    import difflib
+
+    worst, a, b = "", 0, 0
+    blocks = [m for m in difflib.SequenceMatcher(None, script, said, autojunk=False).get_matching_blocks() if m.size > 2]
+    for x, y, n in [*((m.a, m.b, m.size) for m in blocks), (len(script), len(said), 0)]:
+        more = (y - b) - (x - a)  # a misheard sentence is about as long as the one in the script
+        if more >= MOST_ADDED and y - b > len(worst):
+            worst = said[b:y]
+        a, b = x + n, y + n
+    return worst
 
 
 def _misread_bangla(raw: bytes, text: str) -> str:
@@ -362,11 +378,12 @@ def _misread_bangla(raw: bytes, text: str) -> str:
             return sum(m.size for m in blocks)
 
         heard = listen(samples)
-        same = count(heard)
-        if same < SURE_BANGLA * len(script):  # the listener itself sometimes leaves out half a minute of Bangla
+        same, extra = count(heard), added(script, _letters(heard))
+        if extra or same < SURE_BANGLA * len(script):  # the listener itself sometimes leaves out half a minute of Bangla
             print(f"  {same / max(1, len(script)):.0%} heard at once; listening again in pieces", flush=True)
             step = 16000 * 14
             again = " ".join(listen(samples[i:i + step]) for i in range(0, len(samples), step))
+            extra = extra and added(script, _letters(again))  # heard both times: really said
             if count(again) > same:
                 heard, same = again, count(again)
         said = _letters(heard)
@@ -377,6 +394,8 @@ def _misread_bangla(raw: bytes, text: str) -> str:
         return ""
     print(f"  {same / max(1, len(script)):.0%} of the Bangla letters heard, {len(said)} for {len(script)}, "
           f"in {time.time() - began:.0f} s: {heard.strip()[:120]}", flush=True)
+    if extra:
+        return f"says things that are not in the script ({len(extra)} letters: {extra[:60]})"
     if same < LEAST_BANGLA * len(script):
         return f"does not say the script (only {same / len(script):.0%} of its letters)"
     return ""
