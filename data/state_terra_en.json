@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235195,
-  "next_job_id": 21,
+  "next_job_id": 22,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -21,7 +21,8 @@
     "The Fire Ice of the Ocean Floor",
     "The Moving Asphalt of Pitch Lake",
     "The Immortal Jellyfish",
-    "The Immortal Forest of Pando"
+    "The Immortal Forest of Pando",
+    "The Giant Siphonophore of Ningaloo"
   ],
   "slots_done": {
     "2026-12-16": [
@@ -54,7 +55,8 @@
     ],
     "2026-12-22": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -5984,6 +5986,47 @@
       "video_run": "50999614480",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPiayowcbNSQBjeWQ-QBYvSdb9xsEMAAnMuAAJ8XlBVMzo_kBcB0qI9BA"
+    },
+    "21": {
+      "id": "21",
+      "status": "cloning",
+      "created": "2026-12-22T10:28:05+00:00",
+      "script": {
+        "topic": "The Giant Siphonophore of Ningaloo",
+        "title": "The 150-Foot Monster Hiding in the Deep Ocean",
+        "script": "You are drifting six hundred meters deep in pitch-black ocean water when your submarine beam hits a glowing white spiral wider than a tennis court. Stretched out straight, this pale ribbon measures nearly one hundred fifty feet long, making it longer than the largest blue whale on Earth. Yet if you touch it, this deep-sea colossus does not bleed. It instantly breaks apart into thousands of independent pieces, raising a baffling mystery: is this creature one single animal, or an entire drifting colony?\n\nIn twenty-twenty, a robotic submarine explored the frigid canyons off Western Australia and filmed this ghostly giant drifting in mid-water. Scientists identified it as an Apolemia, a deep-sea siphonophore related to jellyfish.\n\nTo build a body longer than a four-story building, this creature breaks every rule of animal growth. It starts life as a single fertilized egg drifting in the dark. As it grows, it does not simply get bigger like a human child. Instead, it clones itself, budding off an identical twin that stays glued to its tail. That clone then buds another clone, repeating this process thousands of times until they form a living rope.\n\nEach clone gives up its independence to perform only one specific task. Clones at the front act like tiny jet engines, squeezing water out of their bell-shaped bodies to steer the entire chain. Behind them, feeding clones open wide red mouths, swallowing prey and digesting it into liquid soup that flows through a shared pipe to feed the rest. Trailing underneath, fishing clones dangle venomous tentacles that shock and paralyze passing fish. None of these specialized clones can survive alone. A swimming clone has no mouth and will starve within hours. A feeding clone has no bells and will sink into the dark abyss.\n\nMost ocean hunters must constantly chase down food to survive, but this giant behaves like a living spiderweb. It locks its muscles and coils into a massive spiral that hangs completely motionless in the frigid water. By drifting in place, it uses almost zero energy while its stinging curtains catch anything that bumps into the trap.\n\nThis answers the deep-sea puzzle. It is neither a standard animal nor a random swarm, but thousands of bodies acting as one single mind.\n\nWould you consider this floating giant a single living creature, or an army?",
+        "description": "Deep beneath the coast of Australia lies a creature longer than any blue whale, yet it is made of thousands of tiny clones. Discover the strange biology of Apolemia, the siphonophore that redefines what it means to be an individual animal. Learn how this deep-sea predator coordinates its cloned body parts to hunt in the pitch-black abyss.",
+        "tags": [
+          "siphonophore",
+          "deep sea creature",
+          "ocean mystery",
+          "Apolemia",
+          "marine biology",
+          "deep sea exploration",
+          "ningaloo canyon",
+          "ocean wonders",
+          "extreme nature",
+          "giant siphonophore"
+        ],
+        "image_queries": [
+          "deep sea submarine",
+          "Apolemia siphonophore",
+          "underwater robot ROV",
+          "siphonophore zooids",
+          "deep ocean canyon",
+          "bioluminescent siphonophore"
+        ]
+      },
+      "script_msg_id": 230,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T10:28:07+00:00"
+      }
     }
   }
 }
