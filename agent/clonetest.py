@@ -335,7 +335,7 @@ def misread(wav: Path, text: str, style: str) -> str:
     return ""
 
 
-LEAST_BANGLA = 0.5  # of the letters
+LEAST_BANGLA, SURE_BANGLA = 0.5, 0.7  # of the letters
 
 
 def _misread_bangla(raw: bytes, text: str) -> str:
@@ -350,12 +350,28 @@ def _misread_bangla(raw: bytes, text: str) -> str:
 
         if "bangla" not in LISTENER:
             LISTENER["bangla"] = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-        began = time.time()
-        segments, _ = LISTENER["bangla"].transcribe(np.frombuffer(raw, dtype=np.float32), language="bn", beam_size=1,
-                                                    condition_on_previous_text=False)
-        heard = " ".join(s.text for s in segments)
-        script, said = _letters(text), _letters(heard)
-        same = sum(m.size for m in difflib.SequenceMatcher(None, script, said, autojunk=False).get_matching_blocks())
+        began, samples, script = time.time(), np.frombuffer(raw, dtype=np.float32), _letters(text)
+
+        def listen(part):
+            segments, _ = LISTENER["bangla"].transcribe(part, language="bn", beam_size=1,
+                                                        condition_on_previous_text=False)
+            return " ".join(s.text for s in segments)
+
+        def count(heard):
+            blocks = difflib.SequenceMatcher(None, script, _letters(heard), autojunk=False).get_matching_blocks()
+            return sum(m.size for m in blocks)
+
+        heard = listen(samples)
+        same = count(heard)
+        if same < SURE_BANGLA * len(script):  # the listener itself sometimes leaves out half a minute of Bangla
+            print(f"  {same / max(1, len(script)):.0%} heard at once; listening again in pieces", flush=True)
+            step = 16000 * 14
+            again = " ".join(listen(samples[i:i + step]) for i in range(0, len(samples), step))
+            if count(again) > same:
+                heard, same = again, count(again)
+        said = _letters(heard)
+        if os.environ.get("LISTEN_ALL"):
+            print("  ALL " + heard, flush=True)
     except Exception as e:
         print(f"  could not listen to the Bangla: {str(e)[:150]}", flush=True)
         return ""

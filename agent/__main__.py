@@ -483,6 +483,8 @@ def main() -> None:
                 tg.send_message(f"✏️ ভিডিও #{job['id']}-এর স্ক্রিপ্টে ভুল ঠিক করলাম:\n\n{job['script']['script']}")
             job["script"].pop("scenes", None)  # a new storyboard: more real footage
             job["script"].pop("thumbnail", None)
+        if job.get("youtube_id"):  # a better version of an uploaded video: offered again, and put in its place
+            job["replaces"] = job.pop("youtube_id")
         flow.start_clone(job, config.CLONE_VOICE)
         st.save(state)
     elif cmd == "voice-styles":

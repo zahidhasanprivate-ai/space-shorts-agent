@@ -24,6 +24,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ITEM: ${{ matrix.item }}
       PYTHONUNBUFFERED: "1"
+      LISTEN_ALL: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -967,6 +967,22 @@ def publish(job: dict) -> None:
 
     from . import youtube  # imported only when needed
 
+    if job.get("replaces"):  # the same story twice on the channel helps nobody: the old one goes first
+        again = tg.buttons([("✅ মুছেছি, নতুনটা আপলোড করুন", f"approve:{job['id']}")])
+        try:
+            gone = youtube.is_gone(job["replaces"])
+        except Exception as e:
+            print(f"could not ask YouTube about {job['replaces']}: {e}", flush=True)
+            tg.send_message(f"⚠️ ভিডিও #{job['id']}: আগেরটা মোছা হয়েছে কিনা YouTube থেকে জানতে পারলাম না। "
+                            "একটু পরে আবার চাপুন।", markup=again)
+            return
+        if not gone:
+            tg.send_message(f"ℹ️ ভিডিও #{job['id']}-এর আগের সংস্করণটা এখনো YouTube-এ আছে:\n"
+                            f"https://youtube.com/shorts/{job['replaces']}\n\n"
+                            "আগে YouTube থেকে ওটা মুছে দিন, তারপর নিচের বাটনে চাপুন।",
+                            markup=again)
+            return
+        job.setdefault("deleted_ids", []).append(job.pop("replaces"))
     workdir = config.WORK_DIR / f"job{job['id']}"
     workdir.mkdir(parents=True, exist_ok=True)
     tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
