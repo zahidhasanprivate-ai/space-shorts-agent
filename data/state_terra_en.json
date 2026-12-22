@@ -5692,7 +5692,7 @@
     },
     "20": {
       "id": "20",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T05:28:55+00:00",
       "script": {
         "topic": "The Immortal Forest of Pando",
@@ -5719,18 +5719,271 @@
           "Forest floor sprout",
           "Aerial view forest",
           "Deer in forest"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine standing in a lush forest where every single tree is actually the same living organism.",
+            "query": "lush green forest",
+            "other": "dense woods",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "You look across the clearing and see forty thousand individual trunks rising toward the sun,",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "yet they share one giant root system deep underground.",
+            "query": "tree roots underground",
+            "other": "root system",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "How does a single set of roots survive for eighty thousand years while individual trees constantly die and regrow?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "To find the answer, you must dig into the hidden, ancient architecture of Pando.",
+            "query": "forest soil roots",
+            "other": "underground dirt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Each trunk you see is a clone, an exact genetic copy of the others,",
+            "query": "aspen trees identical",
+            "other": "forest trees",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "connected by a massive, sprawling web of wooden fibers.",
+            "query": "interconnected tree roots",
+            "other": "root network",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Think of it like a human with forty thousand limbs spread over a hundred acres.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "When one trunk withers and falls,",
+            "query": "fallen dead tree",
+            "other": "rotting log",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "the root network simply stays dormant,",
+            "query": "roots in soil",
+            "other": "underground roots",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "gathering energy until the conditions are perfect for a new sprout to push through the soil.",
+            "query": "forest green sprout",
+            "other": "new plant",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "summer sun",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "root battery",
+              "icon": "🔋"
+            },
+            "label": "starch storage",
+            "parts": [
+              "summer",
+              "battery",
+              "winter"
+            ],
+            "say": "The roots act as a massive battery, storing starch and nutrients from the sunlit days of summer to power the next generation during the harsh, frozen winter."
+          },
+          {
+            "type": "footage",
+            "say": "This allows the colony to survive forest fires that would wipe out a normal stand of trees,",
+            "query": "forest fire smoke",
+            "other": "wildfire woods",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "because the vital, living heart of the organism remains safely tucked beneath the dirt.",
+            "query": "soil underground roots",
+            "other": "dirt layer",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You feel the ground beneath your boots,",
+            "query": "hiking boots forest floor",
+            "other": "walking dirt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "unaware that you are walking on the back of a beast that predates human civilization.",
+            "query": "mossy forest floor",
+            "other": "ancient ground",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "Great Pyramids",
+                "display": "4,500 years",
+                "icon": "🏗️"
+              },
+              {
+                "text": "Pando forest",
+                "display": "80,000 years",
+                "icon": "🌲"
+              }
+            ],
+            "say": "While your neighbors might live to be eighty, this forest is seventeen times older than the Great Pyramids of Egypt."
+          },
+          {
+            "type": "footage",
+            "say": "It stays alive by sacrificing the individual to ensure the survival of the collective,",
+            "query": "aspen trees trunk",
+            "other": "woods trees",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "new sprout",
+                "icon": "🌱"
+              },
+              {
+                "text": "mature trunk",
+                "icon": "🌳"
+              },
+              {
+                "text": "decaying wood",
+                "icon": "🍂"
+              }
+            ],
+            "say": "a strategy that has kept it thriving for millennia."
+          },
+          {
+            "type": "footage",
+            "say": "Scientists worry that browsing deer and shifting climates are now preventing new sprouts from reaching maturity,",
+            "query": "deer eating plants",
+            "other": "wild deer",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "effectively aging the forest without a way to replace its lost limbs.",
+            "query": "aging dead trees",
+            "other": "dry forest",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If the cycle breaks,",
+            "query": "broken dead branch",
+            "other": "failing tree",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "deer browsing",
+                "icon": "🦌"
+              },
+              {
+                "text": "no new growth",
+                "icon": "📉"
+              },
+              {
+                "text": "colony collapse",
+                "icon": "💀"
+              }
+            ],
+            "say": "the world loses one of its oldest and largest living wonders in just a few decades."
+          },
+          {
+            "type": "footage",
+            "say": "You are witnessing a slow-motion struggle between an ancient giant and a changing modern world.",
+            "query": "sunlight through trees",
+            "other": "forest light",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Look closely at the next tree you see and wonder,",
+            "query": "bark tree close up",
+            "other": "tree bark",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "could it be part of something much larger?",
+            "query": "vast forest canopy",
+            "other": "wide woods",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "The 80,000 Year Tree",
+          "badge": "40,000 trunks",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Odyssey",
+        "credits": [
+          "Ken Marshall (CC BY 2.0), Neidong Waterfall rushing over rocks in lush ",
+          "CookBooc (CC BY 4.0), Roots looking for Soil",
+          "John Rusk  from Berkeley, CA, United Sta (CC BY 2.0), N20141222-0063—Populus tremuloides—RPBG (1628",
+          "USDA APHIS PPQ Archive (CC BY 3.0), Striga root connections",
+          "Downie H, Holden N, Otten W, Spiers A, Valentine T, Dupuy L (CC BY 2.5), Transparent-Soil-for-Imaging-the-Rhizosphere-pone.0044276.s003.ogv",
+          "G. Edward Johnson (CC BY 4.0), Pika Fire from Glacier Point Yosemite CA 2023-07-15 18-46-56 1.webm",
+          "Bouke ten Cate (CC BY 4.0), Old-growth deciduous forest Northeast Poland",
+          "Bouke ten Cate (CC BY 4.0), Old-growth beech forest (Fagus sylvatica) - P",
+          "Treefender K (CC BY 4.0), Old Growth Western Hemlock Forest",
+          "Petro jugo (CC BY 4.0), 100 Acre Wood Old Growth Forest, Rossland BC",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 221,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 225,
+      "video_file_id": "BAACAgUAAxkDAAPhayowcM08IOcVCdJfmLeNEh4z6L8AAnIuAAJ8XlBVi6els9_HA_Q9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T05:28:57+00:00"
-      }
+        "requested": "2026-12-22T05:28:57+00:00",
+        "file_id": "CQACAgUAAxkDAAPfayolRlXYjv0jFH0_Unx-V07P-TIAAlMuAAJ8XlBVMG-CTFT2HzA9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPfayolRlXYjv0jFH0_Unx-V07P-TIAAlMuAAJ8XlBVMG-CTFT2HzA9BA",
+      "video_run": "50999614480",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPiayowcbNSQBjeWQ-QBYvSdb9xsEMAAnMuAAJ8XlBVMzo_kBcB0qI9BA"
     }
   }
 }
