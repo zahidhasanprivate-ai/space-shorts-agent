@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235193,
+  "telegram_offset": 749235194,
   "next_job_id": 20,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -5323,7 +5323,7 @@
     },
     "19": {
       "id": "19",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T00:28:43+00:00",
       "script": {
         "topic": "The Immortal Jellyfish",
@@ -5674,7 +5674,7 @@
       "script_msg_id": 212,
       "video_msg_id": 216,
       "video_file_id": "BAACAgUAAxkDAAPYaynsFuKnsylyrxB90QG88YpYAhIAArMgAAKczlBVXcPQgCECYdk9BA",
-      "youtube_id": null,
+      "youtube_id": "nYXfi6Gn2MU",
       "parts": [],
       "part_voices": {},
       "clone": {
