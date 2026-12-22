@@ -5727,7 +5727,7 @@
     },
     "22": {
       "id": "22",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T10:29:19+00:00",
       "script": {
         "topic": "The Pistol Shrimp Sonic Weapon",
@@ -5753,18 +5753,325 @@
           "underwater shockwave",
           "military submarine",
           "coral reef shrimp"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনার হাতের কনিষ্ঠ আঙুলের সমান একটি খুদে সামুদ্রিক প্রাণী পানির নিচে সূর্যের পৃষ্ঠের সমান উত্তাপ তৈরি করতে পারে।",
+            "query": "pistol shrimp underwater",
+            "other": "snapping shrimp macro",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কোনো আগুন, বারুদ বা বিদ্যুৎ ছাড়া এই নরম শরীর কীভাবে এমন ধ্বংসাত্মক বিস্ফোরণ ঘটায়?",
+            "query": "shrimp claw macro",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সাগরের রহস্যময় এই শিকারির নাম পিস্তল চিংড়ি।",
+            "query": "pistol shrimp claw",
+            "label": "পিস্তল চিংড়ি",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "দৈর্ঘ্যে এটি মাত্র তিন থেকে পাঁচ সেন্টিমিটার, যা আপনার ঘরের একটি চাবির সমান।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পিস্তল চিংড়ি",
+                "display": "৪ সেমি",
+                "icon": "🦐"
+              },
+              {
+                "text": "ঘরের চাবি",
+                "display": "৫ সেমি",
+                "icon": "🔑"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "প্রবাল প্রাচীরের ফাটলে লুকিয়ে থাকা এই প্রাণীর দুটি দাঁড়া একেবারেই এক রকম নয়।",
+            "shot": "underwater",
+            "look": "clear"
+          },
+          {
+            "type": "footage",
+            "say": "একটি দাঁড়া বেশ সাধারণ, যা দিয়ে সে খাবার মুখে তোলে।",
+            "query": "shrimp feeding underwater",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "দ্বিতীয় দাঁড়াটি দানবীয়, যা তার শরীরের মোট ওজনের প্রায় অর্ধেক।",
+            "show": "share",
+            "value": 50.0,
+            "display": "৫০%",
+            "label": "দাঁড়ার ওজন",
+            "on": [
+              "শরীরের",
+              "অর্ধেক।"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এই বিশেষ দাঁড়াটি সাধারণ কাঁকড়ার মতো চিমটি কাটার জন্য নয়।",
+            "query": "crab claw pinch",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি প্রকৃতিতে তৈরি পৃথিবীর সবচেয়ে নিখুঁত ও ক্ষুদ্রতম পানির বন্দুক।",
+            "query": "pistol shrimp snapped claw",
+            "mark": "check",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চিংড়িটি শিকারের সময় দাঁড়ার ওপরের অংশটিকে পেছনের দিকে নব্বই ডিগ্রি কোণে টেনে তোলে।",
+            "query": "pistol shrimp cocking claw",
+            "other": "snapping shrimp claw open",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "গোড়ায় থাকা বিশেষ পেশি শক্ত স্প্রিংয়ের মতো টানটান হয়ে খাঁজে আটকে যায়।",
+            "show": "forces",
+            "in_label": "পেশির টান",
+            "out_label": "স্প্রিং লক",
+            "on": [
+              "বিশেষ",
+              "আটকে"
+            ],
+            "icon": "🦐"
+          },
+          {
+            "type": "footage",
+            "say": "শিকার সামনে আসামাত্রই সেই পেশির লক এক পলকে খুলে যায়।",
+            "query": "small goby fish",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "চোখের পলক ফেলতে মানুষের যেখানে এক সেকেন্ডের তিন ভাগের এক ভাগ সময় লাগে,",
+            "show": "meter",
+            "what": "time",
+            "ref_value": 0.33,
+            "ref_display": "০.৩৩ সেকেন্ড",
+            "ref_label": "চোখের পলক",
+            "value": 0.0003,
+            "display": "০.০০০৩ সেকেন্ড",
+            "label": "দাঁড়া বন্ধের সময়",
+            "on": [
+              "মানুষের",
+              "লাগে,"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এই চিংড়ি তার চেয়ে এক হাজার গুণ দ্রুত দাঁড়াটি বন্ধ করে।",
+            "query": "pistol shrimp snapping high speed",
+            "mark": "arrow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দাঁড়ার খাঁজ থেকে ঘণ্টায় একশ কিলোমিটারেরও বেশি বেগে এক ফোঁটা পানি বুলেটের মতো সামনে ছিটকে বের হয়।",
+            "query": "water jet high speed",
+            "value": "১০০ কিমি/ঘণ্টা",
+            "on": [
+              "একশ"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "পানি এত অবিশ্বাস্য গতিতে ছুটে যাওয়ার কারণে ঠিক পেছনে এক চরম শূন্যতা তৈরি হয়।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তীব্র গতি",
+                "icon": "💧"
+              },
+              {
+                "text": "চরম শূন্যতা",
+                "icon": "💨"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানের নিয়মে সেখানে পানির চাপ হঠাৎ শূন্যের নিচে নেমে যায়।",
+            "query": "cavitation bubble laboratory",
+            "mark": "down",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "চাপ কমে যাওয়ায় পানির কণাগুলো মুহূর্তে বাষ্পে রূপ নিয়ে একটি ছোট বুদ্বুদ তৈরি করে।",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "kind": "water",
+            "from_label": "পানি",
+            "to_label": "বাষ্প বুদ্বুদ",
+            "on": [
+              "চাপ",
+              "বুদ্বুদ"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "বুদ্বুদটি তৈরি হতেই সাগরের বিপুল পানির চাপ তাকে চারপাশ থেকে পিষে ফেলে।",
+            "show": "forces",
+            "in_label": "পানির চাপ",
+            "wins": "in",
+            "on": [
+              "তৈরি",
+              "পিষে"
+            ],
+            "icon": "🫧"
+          },
+          {
+            "type": "explain",
+            "say": "ভেতরের বাষ্প এত তীব্র চাপে সংকুচিত হয় যে এক মুহূর্তেই তাপমাত্রা চার হাজার সাতশ ডিগ্রি সেলসিয়াসে পৌঁছে যায়।",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 100.0,
+            "ref_display": "১০০° সেলসিয়াস",
+            "ref_label": "ফুটন্ত পানি",
+            "value": 4700.0,
+            "display": "৪,৭০০° সেলসিয়াস",
+            "label": "বুদ্বুদের তাপ",
+            "on": [
+              "ভেতরের",
+              "চার"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "ফুটন্ত চায়ের কাপের চেয়ে এটি প্রায় পঞ্চাশ গুণ বেশি গরম, যা সূর্যের উপরিভাগের প্রায় সমান।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "ফুটন্ত চা",
+                "display": "১০০° সে.",
+                "icon": "☕"
+              },
+              {
+                "text": "সূর্যের পৃষ্ঠ",
+                "display": "৫,৫০০° সে.",
+                "body": "sun"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "একই সাথে সেখানে আলোর ঝলকানি দেখা দেয় এবং দুইশ আঠারো ডেসিবেলের বিকট শব্দতরঙ্গ জন্ম নেয়।",
+            "query": "sonoluminescence flash laboratory",
+            "value": "২১৮ ডেসিবেল",
+            "on": [
+              "দুইশ"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "শব্দটি আকাশে উড়ন্ত একটি সুপারসনিক জেট বিমানের চেয়েও তীব্র।",
+            "items": [
+              {
+                "label": "জেট বিমান",
+                "value": 150.0,
+                "display": "১৫০ dB"
+              },
+              {
+                "label": "চিংড়ির বুদ্বুদ",
+                "value": 218.0,
+                "display": "২১৮ dB"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেই শকওয়েভের মরণঘাতী ধাক্কায় কয়েক সেন্টিমিটার দূরের শিকার এক নিমেষেই অবশ হয়ে পড়ে।",
+            "query": "crab stunned underwater",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দ্বিতীয় বিশ্বযুদ্ধের সময় সাগরের লাখ লাখ চিংড়ির এই কানফাটা শব্দকে ঢাল বানিয়ে সাবমেরিনগুলো শত্রুর সোনার ফাঁকি দিত।",
+            "query": "submarine underwater military",
+            "other": "historic submarine ocean",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আজ চিকিৎসা বিজ্ঞানীরা চিংড়ির এই কৌশল নকল করে সুঁই ছাড়া ওষুধ দেওয়ার বিস্ময়কর প্রযুক্তি তৈরি করছেন।",
+            "query": "microfluidics medical laboratory",
+            "other": "needle free injection research",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই খুদে কামানের অবিশ্বাস্য ক্ষমতা সম্পর্কে আপনার মতামত কী?",
+            "query": "pistol shrimp reef closeup",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "খুদে চিংড়ির পানির কামান!",
+          "badge": "৪,৭০০° সেলসিয়াস!",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "music": "Ascending the Vale",
+        "credits": [
+          "Dan Schofield (CC BY 4.0), Alpheus bellulus 57108149",
+          "Oscar Dove (CC BY 4.0), Alpheus richardsoni 200940455",
+          "aquarist.me (CC BY 2.0), Standing Watch",
+          "Andrew Allen (CC BY 4.0), Alpheus richardsoni 119095776",
+          "Rickard Zerpe (CC BY 2.0), Flagfin shrimpgoby (Mahidolia mystacina) and ",
+          "FMNLab (CC BY 4.0), Microfluidic chip for point-of-care medical d",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 223,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 227,
+      "video_file_id": "BAACAgUAAxkDAAPjaypyJDUsTikVBzcTnjFvlgqWNWAAAnwlAAIVDFBVna3W-wABpPj1PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T10:29:21+00:00"
-      }
+        "requested": "2026-12-22T10:29:21+00:00",
+        "file_id": "CQACAgUAAxkDAAPhaypnCg5pHMK_PPu9zeS-u1uE9dkAAiYlAAIVDFBVpf3X0CQRO4o9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPhaypnCg5pHMK_PPu9zeS-u1uE9dkAAiYlAAIVDFBVpf3X0CQRO4o9BA",
+      "video_run": "51052795980",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPkaypyJvdM9zNw6zJWBWYke-U6k9wAAn0lAAIVDFBVM7awLE5YkMY9BA"
     }
   }
 }
