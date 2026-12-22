@@ -8834,7 +8834,7 @@
     },
     "39": {
       "id": "39",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T05:16:01+00:00",
       "script": {
         "topic": "The Great Attractor",
@@ -8861,18 +8861,179 @@
           "dust clouds space",
           "gravity field space",
           "galaxy collision"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "outer",
+            "say": "আপনার ঘরের দেয়ালটা কি স্থির? আসলে আপনি এই মুহূর্তে ঘণ্টায় প্রায় ২১ লক্ষ কিলোমিটার বেগে মহাকাশে ছুটে চলছেন!"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "মিল্কিওয়ে ছায়াপথ",
+                "icon": "🌌"
+              },
+              {
+                "text": "অদৃশ্য বিশাল শক্তি",
+                "icon": "🧲"
+              }
+            ],
+            "say": "আমাদের ছায়াপথ অর্থাৎ মিল্কিওয়ে একা নেই, এটি একটি অদৃশ্য বিশাল শক্তির দিকে প্রবল বেগে ধাবিত হচ্ছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "galaxy",
+            "say": "এই রহস্যময় শক্তিটি কী, যা পুরো ছায়াপথকে কোনো এক অচেনা গন্তব্যের দিকে টেনে নিচ্ছে?"
+          },
+          {
+            "type": "footage",
+            "query": "water glass ripples",
+            "say": "আপনি কল্পনা করুন একটি বিশাল ফুটবল মাঠের মাঝখানে এক গ্লাস জল রাখা আছে।",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "earth",
+            "say": "সেই মাঠের ওপারে কেউ যদি একটি শক্তিশালী ভ্যাকুয়াম মেশিন চালু করে, তবে জলগুলো যেমন দ্রুত বাইরের দিকে টান খেতে থাকবে,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "galaxy",
+            "say": "আমাদের ছায়াপথও ঠিক সেভাবেই এক মহাজাগতিক গর্তের দিকে টেনে নিয়ে যাওয়া হচ্ছে।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "distance",
+            "value": 25.0,
+            "ref_value": 0.0,
+            "display": "২৫ কোটি আলোকবর্ষ",
+            "ref_display": "০",
+            "label": "দূরত্ব",
+            "ref_label": "শুরু",
+            "say": "একে বিজ্ঞানীরা নাম দিয়েছেন 'গ্রেট অ্যাট্রাক্টর'। এটি আমাদের থেকে প্রায় ২৫ কোটি আলোকবর্ষ দূরে অবস্থিত।"
+          },
+          {
+            "type": "body",
+            "say": "এখন প্রশ্ন হলো, কেন আমরা এটি দেখতে পাই না? আমাদের নিজস্ব ছায়াপথের ধুলিকণা এবং গ্যাসের পুরু পর্দা এই মহাজাগতিক দানবকে আমাদের চোখের আড়াল করে রেখেছে।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "outer",
+            "say": "এটি হাজার হাজার ছায়াপথকে নিজের দিকে চুম্বকের মতো টানছে।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "লক্ষ কোটি সূর্য",
+                "display": "১০^১২",
+                "icon": "☀️"
+              },
+              {
+                "text": "একটি ছায়াপথ",
+                "display": "১",
+                "icon": "🌌"
+              }
+            ],
+            "say": "একটি আস্ত ছায়াপথের ভর লক্ষ কোটি সূর্যের সমান।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "galaxy",
+            "say": "এত বিপুল ভরের কোনো বস্তুকে সরানো মানে সাধারণ বিষয় নয়। মহাবিশ্বের প্রসারণের বিপরীতে গিয়ে এটি যে পরিমাণ শক্তি প্রয়োগ করছে, তা কল্পনার বাইরে।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "আপনি যদি সেখানে থাকতেন, তবে নিজেকে একটি বিশাল রোলার কোস্টারে বসিয়ে দিতে পারতেন যা কোনো বাধা ছাড়াই অন্ধকারের গভীরে তলিয়ে যাচ্ছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "সেখানে মাধ্যাকর্ষণ এতটাই শক্তিশালী যে আলো পর্যন্ত বেঁকে যেতে বাধ্য হয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "galaxy",
+            "say": "এটি আমাদের ছায়াপথকে ধীরগতিতে সেই নির্দিষ্ট বিন্দুর দিকে নিয়ে যাচ্ছে।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "কোটি বছর টান",
+                "icon": "⏳"
+              },
+              {
+                "text": "বাঁক নিয়ে প্রস্থান",
+                "icon": "🌀"
+              },
+              {
+                "text": "অক্ষুণ্ণ অস্তিত্ব",
+                "icon": "✨"
+              }
+            ],
+            "say": "কোটি কোটি বছর ধরে এই টান অব্যাহত থাকলেও, আমাদের ছায়াপথ তাতে বিলীন হবে না বরং এর পাশ দিয়ে একটি বড় বাঁক নিয়ে বেরিয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "মহাকাশের এই বিশাল অদৃশ্য জাল আমাদের অস্তিত্বের এক নতুন রহস্য উন্মোচন করেছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আপনি কি ভয় পাচ্ছেন যে আমাদের ছায়াপথ কোনো এক বিশাল মহাজাগতিক গর্তে তলিয়ে যাবে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "অদৃশ্য দানব!",
+          "badge": "২৫ কোটি আলো",
+          "body": "black_hole"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 732,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 736,
+      "video_file_id": "BAACAgUAAxkDAAIC4GsqHtJQw4U-FqW2sGHlFfNFVCMkAAKEJgACm6tRVfaL_eC5AaaMPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T05:16:03+00:00"
-      }
+        "requested": "2026-12-22T05:16:03+00:00",
+        "file_id": "CQACAgUAAxkDAAIC3msqFyMnxTYzywJIgyr9Fot-uU_7AAJtJgACm6tRVdktaiyy3AAB9j0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIC3msqFyMnxTYzywJIgyr9Fot-uU_7AAJtJgACm6tRVdktaiyy3AAB9j0E",
+      "video_run": "50989801634",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIC4WsqHtM_d-8SZSGCDnr0uaPdIfs-AAKFJgACm6tRVQe9jxMp4ieFPQQ"
     }
   }
 }
