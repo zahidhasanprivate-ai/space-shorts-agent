@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818163,
+  "telegram_offset": 284818164,
   "next_job_id": 42,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -9345,7 +9345,7 @@
     },
     "41": {
       "id": "41",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T15:13:28+00:00",
       "script": {
         "topic": "The Great Oxidation Event",
@@ -9582,7 +9582,7 @@
       "script_msg_id": 751,
       "video_msg_id": 755,
       "video_file_id": "BAACAgUAAxkDAAIC82sqsbOcQo9ptJsNv72YDaaYvcwSAALHIwACm6tZVbuXPJJzYVbpPQQ",
-      "youtube_id": null,
+      "youtube_id": "vwMfEQy3VK4",
       "parts": [],
       "part_voices": {},
       "clone": {
