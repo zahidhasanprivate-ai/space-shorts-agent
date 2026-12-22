@@ -5323,7 +5323,7 @@
     },
     "19": {
       "id": "19",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T00:28:43+00:00",
       "script": {
         "topic": "The Immortal Jellyfish",
@@ -5349,18 +5349,344 @@
           "jellyfish in ocean",
           "underwater reef",
           "ocean depths"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "Imagine waking up one day as an elderly person,"
+          },
+          {
+            "type": "footage",
+            "query": "jellyfish swimming",
+            "other": "medusa jellyfish",
+            "mark": "arrow",
+            "say": "only to shrink back into a playful child by dinner time.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tiny jellyfish macro",
+            "other": "small jellyfish",
+            "label": "Turritopsis dohrnii",
+            "mark": "target",
+            "say": "This is a bizarre reality for a creature the size of your pinky nail",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "that has mastered the art of biological time travel."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Birth",
+                "icon": "🐣"
+              },
+              {
+                "text": "Maturity",
+                "icon": "🌿"
+              },
+              {
+                "text": "Death",
+                "icon": "🪦"
+              }
+            ],
+            "on": [
+              "live",
+              "age",
+              "final"
+            ],
+            "say": "Most animals live, age, and eventually reach their final chapter,"
+          },
+          {
+            "type": "footage",
+            "query": "transparent jellyfish",
+            "other": "glowing jellyfish",
+            "mark": "cross",
+            "say": "but the Turritopsis dohrnii jellyfish defies this fundamental rule.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hydrozoan polyp",
+            "other": "marine invertebrate",
+            "mark": "question",
+            "say": "How can a simple blob of jelly literally delete its own life history?",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "First, consider how you grow."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Stem cells",
+              "icon": "🔬"
+            },
+            "to": {
+              "text": "Organs",
+              "icon": "🫀"
+            },
+            "label": "Cell specialization",
+            "on": [
+              "cells",
+              "organs",
+              "path"
+            ],
+            "say": "Your cells divide and specialize to build bones, skin, and organs in a one-way path."
+          },
+          {
+            "type": "footage",
+            "query": "damaged jellyfish",
+            "other": "dying jellyfish",
+            "mark": "warning",
+            "say": "These jellyfish follow this same path until they face a crisis like hunger, sickness, or physical damage.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "jellyfish contracting",
+            "other": "sea anemone retracting",
+            "mark": "check",
+            "say": "Instead of dying, the jellyfish triggers a secret reset button.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "It retracts its tentacles and reabsorbs its own body"
+          },
+          {
+            "type": "footage",
+            "query": "cyst sphere sea",
+            "other": "coral polyp ball",
+            "mark": "target",
+            "say": "into a tiny, rounded ball of transforming cells.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Specialized cell",
+                "icon": "🛑"
+              },
+              {
+                "text": "Stem-like state",
+                "icon": "🔄"
+              }
+            ],
+            "on": [
+              "process",
+              "transdifferentiation"
+            ],
+            "say": "This process is called transdifferentiation."
+          },
+          {
+            "type": "footage",
+            "query": "coral reef macro",
+            "other": "sea floor rocks",
+            "say": "Think of it like taking a finished LEGO castle,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic plankton",
+            "other": "marine microbes",
+            "say": "pulling the bricks apart,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "marine biology lab",
+            "other": "underwater research",
+            "body": "earth",
+            "say": "and rebuilding them directly into an entirely new toy space station."
+          },
+          {
+            "type": "footage",
+            "query": "underwater rock surface",
+            "other": "sea floor polyp",
+            "mark": "down",
+            "say": "Once it reaches this state, it attaches to a surface and begins its life cycle all over again.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Polyp colony",
+                "icon": "🌱"
+              },
+              {
+                "text": "Young medusa",
+                "icon": "🪼"
+              },
+              {
+                "text": "Cyst ball",
+                "icon": "⚪"
+              }
+            ],
+            "on": [
+              "polyp",
+              "young",
+              "adult"
+            ],
+            "say": "It sprouts into a polyp, then a young jellyfish, and finally matures back into its adult form."
+          },
+          {
+            "type": "footage",
+            "query": "cloned jellyfish",
+            "other": "small medusa",
+            "mark": "check",
+            "say": "The jellyfish is effectively reborn as a fresh copy of itself.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Telomere decay",
+                "icon": "📉"
+              },
+              {
+                "text": "DNA preserved",
+                "icon": "🛡️"
+              }
+            ],
+            "on": [
+              "DNA",
+              "cell"
+            ],
+            "say": "Geneticists have found that its DNA does not degrade like ours does during cell division."
+          },
+          {
+            "type": "body",
+            "say": "This means the cycle can repeat indefinitely,",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "as if the creature is constantly flipping a calendar back to January first."
+          },
+          {
+            "type": "footage",
+            "query": "sea turtle eating",
+            "other": "fish eating jellyfish",
+            "mark": "cross",
+            "say": "If a predator eats it, the cycle ends,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Ageing",
+            "out_label": "Rejuvenation",
+            "wins": "out",
+            "on": [
+              "natural",
+              "immortal"
+            ],
+            "say": "but by natural causes alone, it is functionally immortal.",
+            "icon": "🪼"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "storm",
+            "mark": "question",
+            "say": "You might wonder if this means the ocean is overflowing with these tiny time-travelers."
+          },
+          {
+            "type": "footage",
+            "query": "school of fish feeding",
+            "other": "predator fish reef",
+            "say": "Populations stay checked because they are snacks for almost every fish in the sea.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "mark": "lock",
+            "say": "Their immortality protects them from the clock,"
+          },
+          {
+            "type": "footage",
+            "query": "open ocean pelagic",
+            "other": "deep blue sea",
+            "mark": "warning",
+            "say": "but not from being in the wrong place at the wrong time.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "If you could press a biological reset button to start your life over with all your memories intact,"
+          },
+          {
+            "type": "footage",
+            "query": "bioluminescent jellyfish",
+            "other": "floating medusa ocean",
+            "mark": "question",
+            "say": "would you choose to do it?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Never Dies",
+          "badge": "Immortal!",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "music": "Frozen Star",
+        "credits": [
+          "Maximilian Paradiz  from Amsterdam, Neth (CC BY 2.0), Jellyfish ? (4002297219)",
+          "Peter van Rodijnen (CC BY-SA 3.0 nl), Tweekleurige slingerzakpijp als kleurrijke tapijtjes op de rotsen-4931",
+          "James St. John (CC BY 2.0), Anthopleura xanthogrammica (giant green anemo",
+          "James St. John (CC BY 2.0), Anthopleura xanthogrammica (giant green anemo",
+          "Maximilian Paradiz  from Amsterdam, Neth (CC BY 2.0), Jellyfish (4002305433)",
+          "Spanishdiver (CC BY-SA 4.0), Chrysaora hysoscella - Compass Jellyfish - Medusa Aguamar.ogv",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Last look at the Medusa jellyfish (2786496548",
+          "Rob Upchurch (CC BY 3.0), Tiny Medusa (68352589)",
+          "Ciacho5 (CC BY-SA 4.0), Jellyfish A 474.ogv",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Medusa- another type of jellyfish",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 212,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 216,
+      "video_file_id": "BAACAgUAAxkDAAPYaynsFuKnsylyrxB90QG88YpYAhIAArMgAAKczlBVXcPQgCECYdk9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T00:28:44+00:00"
-      }
+        "requested": "2026-12-22T00:28:44+00:00",
+        "file_id": "CQACAgUAAxkDAAPWayncxb6pqBDUNHAFIPOtPLs7azIAApsgAAKczlBVIF_DN2RLqTM9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPWayncxb6pqBDUNHAFIPOtPLs7azIAApsgAAKczlBVIF_DN2RLqTM9BA",
+      "video_run": "50952064261",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPZaynsGCb_xO6qupgDEkYzAAHiQdCvAAK0IAACnM5QVYE4j9CCSKuTPQQ"
     }
   }
 }
