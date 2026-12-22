@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235194,
-  "next_job_id": 20,
+  "next_job_id": 21,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -20,7 +20,8 @@
     "The Blue Fire Volcano of Kawah Ijen",
     "The Fire Ice of the Ocean Floor",
     "The Moving Asphalt of Pitch Lake",
-    "The Immortal Jellyfish"
+    "The Immortal Jellyfish",
+    "The Immortal Forest of Pando"
   ],
   "slots_done": {
     "2026-12-16": [
@@ -52,7 +53,8 @@
       "16:20"
     ],
     "2026-12-22": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -5687,6 +5689,48 @@
       "video_run": "50952064261",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPZaynsGCb_xO6qupgDEkYzAAHiQdCvAAK0IAACnM5QVYE4j9CCSKuTPQQ"
+    },
+    "20": {
+      "id": "20",
+      "status": "cloning",
+      "created": "2026-12-22T05:28:55+00:00",
+      "script": {
+        "topic": "The Immortal Forest of Pando",
+        "title": "The Forest That Never Dies",
+        "script": "Imagine standing in a lush forest where every single tree is actually the same living organism. You look across the clearing and see forty thousand individual trunks rising toward the sun, yet they share one giant root system deep underground. How does a single set of roots survive for eighty thousand years while individual trees constantly die and regrow? To find the answer, you must dig into the hidden, ancient architecture of Pando. Each trunk you see is a clone, an exact genetic copy of the others, connected by a massive, sprawling web of wooden fibers. Think of it like a human with forty thousand limbs spread over a hundred acres. When one trunk withers and falls, the root network simply stays dormant, gathering energy until the conditions are perfect for a new sprout to push through the soil. The roots act as a massive battery, storing starch and nutrients from the sunlit days of summer to power the next generation during the harsh, frozen winter. This allows the colony to survive forest fires that would wipe out a normal stand of trees, because the vital, living heart of the organism remains safely tucked beneath the dirt. You feel the ground beneath your boots, unaware that you are walking on the back of a beast that predates human civilization. While your neighbors might live to be eighty, this forest is seventeen times older than the Great Pyramids of Egypt. It stays alive by sacrificing the individual to ensure the survival of the collective, a strategy that has kept it thriving for millennia. Scientists worry that browsing deer and shifting climates are now preventing new sprouts from reaching maturity, effectively aging the forest without a way to replace its lost limbs. If the cycle breaks, the world loses one of its oldest and largest living wonders in just a few decades. You are witnessing a slow-motion struggle between an ancient giant and a changing modern world. Look closely at the next tree you see and wonder, could it be part of something much larger?",
+        "description": "Discover the secret of Pando, an eighty-thousand-year-old forest that is actually a single, giant living organism. Learn how its massive root system allows it to survive through the ages.",
+        "tags": [
+          "Pando",
+          "Aspen grove",
+          "Nature",
+          "Forest mysteries",
+          "Ancient trees",
+          "Biology",
+          "Ecology",
+          "Utah",
+          "Botany",
+          "Amazing nature",
+          "Earth science"
+        ],
+        "image_queries": [
+          "Quaking Aspen forest",
+          "Aspen tree roots",
+          "Old growth forest",
+          "Forest floor sprout",
+          "Aerial view forest",
+          "Deer in forest"
+        ]
+      },
+      "script_msg_id": 221,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T05:28:57+00:00"
+      }
     }
   }
 }
