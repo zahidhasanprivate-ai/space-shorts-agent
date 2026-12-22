@@ -5989,7 +5989,7 @@
     },
     "21": {
       "id": "21",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T10:28:05+00:00",
       "script": {
         "topic": "The Giant Siphonophore of Ningaloo",
@@ -6015,18 +6015,401 @@
           "siphonophore zooids",
           "deep ocean canyon",
           "bioluminescent siphonophore"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "You are drifting six hundred meters deep in pitch-black ocean water",
+            "look": "deep",
+            "value": "600 m",
+            "on": [
+              "six"
+            ],
+            "shot": "underwater"
+          },
+          {
+            "type": "footage",
+            "say": "when your submarine beam hits a glowing white spiral wider than a tennis court.",
+            "query": "deep sea siphonophore",
+            "label": "Giant Siphonophore",
+            "mark": "target",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "Stretched out straight, this pale ribbon measures nearly one hundred fifty feet long,",
+            "show": "meter",
+            "what": "height",
+            "value": 45.0,
+            "ref_value": 30.0,
+            "display": "45 m",
+            "ref_display": "30 m",
+            "label": "Siphonophore length",
+            "ref_label": "Blue whale"
+          },
+          {
+            "type": "footage",
+            "say": "making it longer than the largest blue whale on Earth.",
+            "query": "blue whale swimming",
+            "label": "Blue Whale",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "Yet if you touch it, this deep-sea colossus does not bleed.",
+            "look": "deep",
+            "mark": "cross",
+            "shot": "underwater"
+          },
+          {
+            "type": "footage",
+            "say": "It instantly breaks apart into thousands of independent pieces,",
+            "query": "siphonophore zooids",
+            "other": "jellyfish colony",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "deep sea camera ROV",
+            "label": "Ocean Mystery",
+            "mark": "question",
+            "other": "deep sea mystery exploration",
+            "body": "earth",
+            "say": "raising a baffling mystery:"
+          },
+          {
+            "type": "explain",
+            "say": "is this creature one single animal, or an entire drifting colony?",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Single Animal",
+                "icon": "🪼"
+              },
+              {
+                "text": "Drifting Colony",
+                "icon": "🪸"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "In twenty-twenty, a robotic submarine explored the frigid canyons off Western Australia",
+            "lat": -21.8,
+            "lon": 113.8,
+            "label": "Ningaloo Canyons",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "say": "and filmed this ghostly giant drifting in mid-water.",
+            "query": "apolemia siphonophore",
+            "label": "Apolemia",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Scientists identified it as an Apolemia, a deep-sea siphonophore related to jellyfish.",
+            "query": "deep sea jellyfish",
+            "label": "Jellyfish relative",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "To build a body longer than a four-story building,",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "Ocean Surface",
+                "display": "0 m"
+              },
+              {
+                "text": "4-Story Building",
+                "display": "12 m"
+              },
+              {
+                "text": "Apolemia Giant",
+                "display": "45 m"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "query": "siphonophore stem chain",
+            "label": "Clonal Growth",
+            "mark": "warning",
+            "other": "marine organism cloning",
+            "body": "earth",
+            "say": "this creature breaks every rule of animal growth."
+          },
+          {
+            "type": "footage",
+            "say": "It starts life as a single fertilized egg drifting in the dark.",
+            "query": "plankton egg",
+            "other": "microscopic egg",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "As it grows, it does not simply get bigger like a human child.",
+            "query": "human child growing",
+            "mark": "cross",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "Instead, it clones itself, budding off an identical twin that stays glued to its tail.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Egg",
+                "icon": "🥚"
+              },
+              {
+                "text": "First Zooid",
+                "icon": "🪼"
+              },
+              {
+                "text": "Glued Clone",
+                "icon": "👥"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That clone then buds another clone,",
+            "query": "coral budding",
+            "other": "cell division",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "repeating this process thousands of times until they form a living rope.",
+            "query": "long siphonophore rope",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "siphonophore zooid microscopic",
+            "label": "Specialized Zooids",
+            "mark": "target",
+            "other": "deep sea colony units",
+            "body": "earth",
+            "say": "Each clone gives up its independence to perform only one specific task."
+          },
+          {
+            "type": "footage",
+            "say": "Clones at the front act like tiny jet engines,",
+            "query": "nectophore jet propulsion",
+            "other": "jellyfish swimming",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "squeezing water out of their bell-shaped bodies to steer the entire chain.",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Swimming Bell",
+              "icon": "🔔"
+            },
+            "to": {
+              "text": "Water Jet",
+              "icon": "🌊"
+            },
+            "label": "Propulsion"
+          },
+          {
+            "type": "footage",
+            "say": "Behind them, feeding clones open wide red mouths,",
+            "query": "siphonophore gastrozooid",
+            "other": "deep sea mouth",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "swallowing prey and digesting it into liquid soup",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "Solid Prey",
+            "to_label": "Liquid Soup"
+          },
+          {
+            "type": "explain",
+            "say": "that flows through a shared pipe to feed the rest.",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Feeding Mouth",
+              "icon": "👄"
+            },
+            "to": {
+              "text": "Shared Stem",
+              "icon": "🪵"
+            },
+            "label": "Nutrient Flow"
+          },
+          {
+            "type": "footage",
+            "say": "Trailing underneath, fishing clones dangle venomous tentacles",
+            "query": "siphonophore tentacles",
+            "label": "Stinging Dactylozooids",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "that shock and paralyze passing fish.",
+            "query": "deep sea fish swimming",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "detached jellyfish tentacle",
+            "label": "Dependent Clone",
+            "mark": "cross",
+            "other": "drifting zooid unit",
+            "body": "earth",
+            "say": "None of these specialized clones can survive alone."
+          },
+          {
+            "type": "footage",
+            "say": "A swimming clone has no mouth and will starve within hours.",
+            "query": "transparent jellyfish bell",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "deep ocean abyss wall",
+            "label": "Dark Ocean Abyss",
+            "mark": "down",
+            "other": "sinking marine snow",
+            "body": "earth",
+            "say": "A feeding clone has no bells and will sink into the dark abyss."
+          },
+          {
+            "type": "footage",
+            "say": "Most ocean hunters must constantly chase down food to survive,",
+            "query": "shark swimming ocean",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "but this giant behaves like a living spiderweb.",
+            "query": "spider web spiral",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "It locks its muscles and coils into a massive spiral",
+            "query": "apolemia spiral coil",
+            "label": "Coiled Apolemia",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "motionless deep sea creature",
+            "label": "Frozen Spiral",
+            "mark": "lock",
+            "other": "still deep ocean water",
+            "body": "earth",
+            "say": "that hangs completely motionless in the frigid water."
+          },
+          {
+            "type": "explain",
+            "say": "By drifting in place, it uses almost zero energy",
+            "show": "share",
+            "value": 1.0,
+            "display": "1%",
+            "label": "Energy Used"
+          },
+          {
+            "type": "footage",
+            "say": "while its stinging curtains catch anything that bumps into the trap.",
+            "query": "bioluminescent tentacles",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ROV submersible spotlight",
+            "label": "Ocean Solved",
+            "mark": "check",
+            "other": "deep ocean puzzle discovery",
+            "body": "earth",
+            "say": "This answers the deep-sea puzzle."
+          },
+          {
+            "type": "footage",
+            "say": "It is neither a standard animal nor a random swarm,",
+            "query": "fish school swarm",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "but thousands of bodies acting as one single mind.",
+            "show": "forces",
+            "in_label": "Colony Clones",
+            "out_label": "Single Giant",
+            "wins": "in",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you consider this floating giant a single living creature, or an army?",
+            "query": "giant siphonophore deep sea",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "150-Foot Ocean Monster",
+          "badge": "150 FEET!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Lost Frontier",
+        "credits": [
+          "James St. John (CC BY 2.0), Physalia phyalis (Portuguese man-of-war) (San",
+          "null (CC BY 4.0), Sébaste-chèvre (Helicolenus dactylopterus) (I",
+          "Stephane Lesbats (Ifremer) (CC BY 4.0), Mise à l'eau du ROV Victor 6000 depuis L'Atal",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 230,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 234,
+      "video_file_id": "BAACAgUAAxkDAAPqayqAQUd7nvZTbe2kK2V3dyibqxEAAncvAAJ8XlBVi-rrL47HSqg9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T10:28:07+00:00"
-      }
+        "requested": "2026-12-22T10:28:07+00:00",
+        "file_id": "CQACAgUAAxkDAAPoaypx7eJHSdrxzHB1Namh4fcrZZoAAl0vAAJ8XlBVoUfif-RBBn09BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPoaypx7eJHSdrxzHB1Namh4fcrZZoAAl0vAAJ8XlBVoUfif-RBBn09BA",
+      "video_run": "51061960874",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPrayqAQqqy_HXbkPa1M4otB9TLL7UAAngvAAJ8XlBVjdv19gx0gQk9BA"
     }
   }
 }
