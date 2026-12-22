@@ -5256,7 +5256,7 @@
     },
     "19": {
       "id": "19",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T00:20:40+00:00",
       "script": {
         "topic": "The Great Oxidation Event",
@@ -5284,18 +5284,197 @@
           "rusty iron rocks",
           "microscopic life",
           "human lungs"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "The very air in your lungs is a deadly poison that once wiped out almost every living thing on Earth."
+          },
+          {
+            "type": "footage",
+            "query": "green swamp",
+            "say": "Imagine walking through a world painted in shades of murky green and orange, where the sky is a thick, hazy brown.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "You take a breath, but instead of the crisp air you know, you inhale toxic gases that would make you collapse in seconds."
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "Ancient Earth",
+                "display": "2.5B yrs",
+                "icon": "🌍"
+              },
+              {
+                "text": "CO2 Ruled",
+                "display": "Microbes",
+                "icon": "🦠"
+              }
+            ],
+            "say": "This was Earth two and a half billion years ago, a planet ruled by tiny microbes that thrived on carbon dioxide."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Then, a new kind of life evolved, a microscopic accident that changed the chemical makeup of our entire world forever."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Cyanobacteria",
+                "icon": "🦠"
+              },
+              {
+                "text": "Trap Sunlight",
+                "icon": "☀️"
+              },
+              {
+                "text": "Release Gas",
+                "icon": "💨"
+              }
+            ],
+            "say": "These early cyanobacteria discovered how to trap sunlight and turn it into food, releasing a strange, sharp-smelling gas as waste."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "This gas was oxygen."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "Dissolved Iron",
+            "to_label": "Iron Rust",
+            "say": "At first, the Earth acted like a giant sponge, soaking up every bit of the stuff as it reacted with iron in the oceans, turning the water into rust."
+          },
+          {
+            "type": "footage",
+            "query": "red rock canyon",
+            "label": "Iron Oxide",
+            "say": "You would see the sea floors turning blood-red as layers of iron oxide piled up like rust on an old abandoned car.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Eventually, the sponge became full."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "The oxygen had nowhere left to hide, so it began to leak into the atmosphere."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "The world turned against the creatures that lived there because oxygen is highly reactive, tearing apart the delicate proteins that held their bodies together."
+          },
+          {
+            "type": "footage",
+            "query": "forest fire",
+            "say": "It was a planetary meltdown, a silent extinction that burned through the old biosphere like a forest fire.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Life didn't just disappear; it was forced to retreat into the dark, oxygen-free cracks of the deep crust."
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "This purge paved the way for something entirely new."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Oxygen Fuel",
+            "out_label": "Complex Life",
+            "wins": "out",
+            "say": "Because oxygen is an incredibly efficient fuel, it allowed life to grow complex, big, and eventually, human.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "The very element that once acted as a lethal gas became the engine that powers your heartbeat and your thoughts every single day."
+          },
+          {
+            "type": "footage",
+            "query": "green nebula",
+            "say": "You are the byproduct of an ancient disaster that turned the world toxic to save it.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Without this slow-motion catastrophe, you wouldn't be here to read these words."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "If you were an organism living in that ancient world, would you have survived the Great Oxidation?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Deadly Air",
+          "badge": "2.5 Billion",
+          "body": "earth"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Satiate - only strings",
+        "credits": [
+          "PJeganathan (CC BY 4.0), Forest fire in uttarkhashi JEG8058",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 248,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 252,
+      "video_file_id": "BAACAgUAAxkDAAP8ayni5aeBIasyY5f0Njqu3WYuFQwAAiIjAAKKA1BVw-Ubw-mIjIE9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-22T00:20:42+00:00"
-      }
+        "requested": "2026-12-22T00:20:42+00:00",
+        "file_id": "CQACAgUAAxkDAAP6aynb-lXrOh8oTB8g2p4zabCyCxwAAgojAAKKA1BVpqtBbLEUkU49BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAP6aynb-lXrOh8oTB8g2p4zabCyCxwAAgojAAKKA1BVpqtBbLEUkU49BA",
+      "video_run": "50951579375",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAP9ayni5iBtv8I4R1w1b-KtDdkw9a4AAiMjAAKKA1BVy8Ql7G87kBA9BA"
     }
   },
   "reading": {
