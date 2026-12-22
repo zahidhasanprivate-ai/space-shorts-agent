@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182640,
+  "telegram_offset": 265182641,
   "next_job_id": 21,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -5480,7 +5480,7 @@
     },
     "20": {
       "id": "20",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T05:18:34+00:00",
       "script": {
         "topic": "The Loneliness of the Last Star",
@@ -5857,7 +5857,7 @@
       "script_msg_id": 257,
       "video_msg_id": 261,
       "video_file_id": "BAACAgUAAxkDAAIBBWsqK5PcMTccg6i6mZFalgZYpLBHAAK3IAACbP5ZVTIVs-rUOOdMPQQ",
-      "youtube_id": null,
+      "youtube_id": "loYBcAa4Zmc",
       "parts": [],
       "part_voices": {},
       "clone": {
