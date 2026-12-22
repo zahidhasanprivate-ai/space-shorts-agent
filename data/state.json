@@ -9039,7 +9039,7 @@
     },
     "40": {
       "id": "40",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-22T10:38:43+00:00",
       "script": {
         "topic": "Eyeball planets and tidal locking",
@@ -9063,18 +9063,284 @@
           "scorched desert",
           "glacier ice sheet",
           "habitable exoplanet"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "কল্পনা করুন, আপনি এমন এক গ্রহে পা রাখলেন যেখানে সূর্য কখনো অস্ত যায় না,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "আকাশের ঠিক মাঝখানে রক্তবর্ণ এক চোখ হয়ে জ্বলছে।"
+          },
+          {
+            "type": "footage",
+            "query": "Antarctica ice sheet",
+            "other": "glacier ice landscape",
+            "say": "একটু পেছনে ফিরলেই ঘুটঘুটে অন্ধকার আর হাড় কাঁপানো ঠান্ডা।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "mark": "target",
+            "say": "মহাবিশ্বে এই অদ্ভুত জগতগুলোকে বলা হয় আইবল প্ল্যানেট বা চোখের মতো দেখতে গ্রহ।"
+          },
+          {
+            "type": "footage",
+            "query": "space telescope",
+            "other": "astronomy observatory",
+            "mark": "question",
+            "say": "কেন এমন বিচিত্র চেহারা হয় এদের?",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "সূর্যোদয়",
+                "icon": "☀️"
+              },
+              {
+                "text": "দুপুর",
+                "icon": "🏙️"
+              },
+              {
+                "text": "রাত",
+                "icon": "🌙"
+              }
+            ],
+            "say": "পৃথিবী প্রতি চব্বিশ ঘণ্টায় নিজের অক্ষে একবার পাক খায়, তাই আমরা দিন ও রাতের পর্যায়ক্রমিক আলো পাই।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "say": "লাল বামন তারার খুব কাছে থাকা গ্রহগুলোতে ঘটে এক অবিশ্বাস্য ঘটনা।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet",
+            "mark": "arrow",
+            "say": "তারার প্রচণ্ড মহাকর্ষীয় টান গ্রহটিকে সাইকেলের চাকায় ব্রেক ধরার মতো চেপে ধরে।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তীব্র টান",
+                "icon": "🧲"
+              },
+              {
+                "text": "গতি হ্রাস",
+                "icon": "⏱️"
+              },
+              {
+                "text": "স্থির অক্ষ",
+                "icon": "🔒"
+              }
+            ],
+            "say": "কোটি কোটি বছর ধরে এই তীব্র টান গ্রহটির ঘূর্ণন গতি আস্তে আস্তে কমিয়ে দেয়।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "নিজের অক্ষে ঘূর্ণন",
+                "icon": "🔄"
+              },
+              {
+                "text": "তারার কক্ষপথ",
+                "icon": "⭕"
+              }
+            ],
+            "say": "একপর্যায়ে গ্রহটি নিজের অক্ষে ঠিক ততটা সময়েই ঘোরে, যতটা সময়ে সে তারাকে একবার প্রদক্ষিণ করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "mark": "lock",
+            "say": "বিজ্ঞানের ভাষায় একে বলে টাইডাল লকিং,"
+          },
+          {
+            "type": "footage",
+            "query": "Moon from space",
+            "other": "lunar surface orbit",
+            "say": "ঠিক যেভাবে আমাদের চাঁদের মাত্র একটি পিঠ সবসময় পৃথিবীর দিকে মুখ করে থাকে।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "এর ফলে গ্রহটির সামনের পিঠে অনন্তকাল ধরে খরতাপের দুপুর চলে।"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "kind": "water",
+            "hot": true,
+            "from_label": "পানি",
+            "to_label": "বাষ্প",
+            "on": [
+              "বরফ",
+              "বাষ্পে"
+            ],
+            "say": "প্রচণ্ড তাপে সামনের দিকের সব বরফ ও নদী শুকিয়ে বাষ্পে পরিণত হয়।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "উত্তপ্ত দিন",
+              "icon": "🔥"
+            },
+            "to": {
+              "text": "বরফ রাত",
+              "icon": "❄️"
+            },
+            "label": "তীব্র বাতাস",
+            "on": [
+              "উত্তপ্ত",
+              "বিপরীত",
+              "ছুটে"
+            ],
+            "say": "উত্তপ্ত বাতাস হালকা হয়ে তীব্র গতিতে গ্রহের বিপরীত পাশে ছুটে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "Earth night aurora",
+            "other": "night planet space",
+            "say": "পেছনের পিঠ তারার আলো কোনোদিন চোখে দেখে না,",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 0.0,
+            "ref_display": "০°C",
+            "ref_label": "হিমবিন্দু",
+            "value": -100.0,
+            "display": "-১০০°C",
+            "label": "পেছনের পিঠ",
+            "on": [
+              "শূন্যের",
+              "একশো"
+            ],
+            "say": "তাপমাত্রা শূন্যের নিচে একশো ডিগ্রি সেলসিয়াসের চেয়েও কমে নেমে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "glacier ice mountains",
+            "other": "iceberg melting arctic",
+            "say": "সেখানে জমা হওয়া জলীয় বাষ্প বরফ হয়ে কোটি কোটি টন ওজনের হিমবাহ তৈরি করে।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "exoplanet",
+            "big": "exoplanet",
+            "ratio": 1.5,
+            "small_label": "উত্তপ্ত দিন",
+            "big_label": "বরফ রাত",
+            "say": "ঠিক এই দুই চরম সীমার মাঝে জন্ম নেয় এক অদ্ভুত সরু বলয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "exoplanet",
+            "mark": "target",
+            "say": "এই অঞ্চলটিকে বলে টার্মিনেটর জোন, যা দেখতে দূর থেকে ঠিক চোখের আইরিশের মতো লাগে।"
+          },
+          {
+            "type": "footage",
+            "query": "sunset time-lapse",
+            "other": "dusk sky golden",
+            "say": "এখানে সূর্য দিগন্তের ঠিক ওপরে স্থির দাঁড়িয়ে থাকে, যেন অনন্ত এক গোধূলি।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "গলিত বরফ",
+              "icon": "🧊"
+            },
+            "to": {
+              "text": "শান্ত সমুদ্র",
+              "icon": "🌊"
+            },
+            "label": "তরল পানি",
+            "on": [
+              "হিমবাহ",
+              "তরল",
+              "রাখে"
+            ],
+            "say": "পেছনের হিমবাহ ধীরে ধীরে গলে সামনের দিকে আসে, আর সামনের উত্তপ্ত বাতাস তাকে তরল বানিয়ে রাখে।"
+          },
+          {
+            "type": "footage",
+            "query": "mountain river flow",
+            "other": "green valley stream",
+            "mark": "check",
+            "say": "বিজ্ঞানীরা ধারণা করছেন, এই বলয়েই হয়তো তরল পানির নদী বয়ে চলে এবং প্রাণ টিকে থাকার আদর্শ পরিবেশ তৈরি হয়।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "এমন এক শান্ত গোধূলির দেশে ঘর বানাতে আপনার কেমন লাগবে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "অদ্ভুত আইবল গ্রহ",
+          "badge": "একপাশে দিন!",
+          "body": "exoplanet"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Ascending the Vale",
+        "credits": [
+          "https://www.youtube.com/user/Editor (CC BY 3.0), Clouds at sunset (time lapse).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 741,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 745,
+      "video_file_id": "BAACAgUAAxkDAAIC6Wsqc_jfBo1qXsSFGLFWwPZIyObGAALdJwACm6tRVatE4VDuPv73PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-22T10:38:45+00:00"
-      }
+        "requested": "2026-12-22T10:38:45+00:00",
+        "file_id": "CQACAgUAAxkDAAIC52sqaIKBZ1mB8GvuL3YSyJSuzAgDAAKiJwACm6tRVfDt279dee_DPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIC52sqaIKBZ1mB8GvuL3YSyJSuzAgDAAKiJwACm6tRVfDt279dee_DPQQ",
+      "video_run": "51054019931",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIC6msqc_mkvUIeioTrAAFSJe1AvUMg0QAC3icAApurUVUXOCbRFUJ9ez0E"
     }
   }
 }
