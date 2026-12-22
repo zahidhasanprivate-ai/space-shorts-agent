@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383629,
+  "telegram_offset": 824383631,
   "next_job_id": 22,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -5366,7 +5366,7 @@
     },
     "21": {
       "id": "21",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-22T05:37:16+00:00",
       "script": {
         "topic": "The Dancing Forests of Kaliningrad",
@@ -5709,7 +5709,7 @@
       "script_msg_id": 214,
       "video_msg_id": 218,
       "video_file_id": "BAACAgUAAxkDAAPaayonKw0NYyDHpRvkOJ_EmtGGLjAAAlUkAAIVDFBVzrrkXkhDOfc9BA",
-      "youtube_id": null,
+      "youtube_id": "2RPLmwM_bTA",
       "parts": [],
       "part_voices": {},
       "clone": {
