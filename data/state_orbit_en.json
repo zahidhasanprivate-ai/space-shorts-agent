@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182640,
-  "next_job_id": 20,
+  "next_job_id": 21,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -20,7 +20,8 @@
     "The Boötes Void: The Emptiest Place in Space",
     "The sideways glass rain on exoplanet HD 189733 b",
     "The Runaway Greenhouse Effect on Venus",
-    "The Great Oxidation Event"
+    "The Great Oxidation Event",
+    "The Loneliness of the Last Star"
   ],
   "slots_done": {
     "2026-12-16": [
@@ -52,7 +53,8 @@
       "16:15"
     ],
     "2026-12-22": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -5475,6 +5477,48 @@
       "video_run": "50951579375",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAP9ayni5iBtv8I4R1w1b-KtDdkw9a4AAiMjAAKKA1BVy8Ql7G87kBA9BA"
+    },
+    "20": {
+      "id": "20",
+      "status": "cloning",
+      "created": "2026-12-22T05:18:34+00:00",
+      "script": {
+        "topic": "The Loneliness of the Last Star",
+        "title": "The Last Star to Ever Shine",
+        "script": "Imagine standing on a cold, barren rock billions of years from now, watching the sky go pitch black for the very last time. You are waiting for the final light in the entire universe to blink out, leaving you in an endless, absolute void. How could the cosmos, once filled with trillions of burning suns, end up with just one lonely ember glowing in the dark? To understand this, we must look at how stars actually live and die. Stars are like massive, high-pressure factories burning through their fuel supplies. Small red dwarfs are the most frugal workers of this cosmic operation. They burn their hydrogen so slowly that they can stay lit for trillions of years. While our own Sun will exhaust itself in a few billion, these tiny, dim red dwarfs just keep on humming. As the galaxies age, the bigger, brighter stars burn out first, leaving behind only these dim, quiet survivors. Eventually, gas clouds run out, and no new stars can ever be born again. The universe enters a long era where the only remaining lights are these red dwarfs, slowly dimming over vast stretches of time. You might imagine the end is sudden, but it is a slow, agonizing fade. One by one, even these tiny stars exhaust their fuel, turning into cold, dark hulks of helium. Imagine looking up and seeing the last red speck in the sky finally flicker and die. The silence would be absolute because there is no light left to stir the atoms. You would feel the weight of a trillion years pressing down on the darkness. This transition marks the point where the universe stops being a place of chemistry and life and becomes a cold, lifeless graveyard. We know this is the inevitable future because physics dictates that fuel is finite and entropy always wins. Every action in your life right now is part of the fleeting, golden age of starlight that we are lucky enough to witness. The darkness is coming, but for now, we are surrounded by a brilliant, burning fire. Does knowing the lights will eventually go out change how you see the night sky today?",
+        "description": "Discover the fate of the final star in the universe. We explore how red dwarfs outlast all other celestial bodies before the cosmos descends into permanent darkness.",
+        "tags": [
+          "astronomy",
+          "space",
+          "red dwarf",
+          "universe",
+          "cosmology",
+          "future",
+          "stars",
+          "science",
+          "astrophysics",
+          "heat death",
+          "cosmos"
+        ],
+        "image_queries": [
+          "barren planet surface",
+          "red dwarf star",
+          "star cluster",
+          "hydrogen gas nebula",
+          "cold dark space",
+          "starlit night sky"
+        ]
+      },
+      "script_msg_id": 257,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-22T05:18:37+00:00"
+      }
     }
   },
   "reading": {
