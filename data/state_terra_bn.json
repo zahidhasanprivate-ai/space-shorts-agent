@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383634,
+  "telegram_offset": 824383635,
   "next_job_id": 26,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -6666,7 +6666,7 @@
     },
     "25": {
       "id": "25",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T10:41:26+00:00",
       "script": {
         "topic": "The Lonar Crater Lake",
@@ -6875,7 +6875,7 @@
       "script_msg_id": 250,
       "video_msg_id": 260,
       "video_file_id": "BAACAgUAAxkDAAIBBGsr3ZkqiyvqZ3fpGIqn0SXxP954AALRJQACFQxYVUzmfzBwKSODPQQ",
-      "youtube_id": null,
+      "youtube_id": "D0dtBK5RT-8",
       "parts": [],
       "part_voices": {},
       "clone": {
