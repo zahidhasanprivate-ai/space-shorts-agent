@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383633,
+  "telegram_offset": 824383634,
   "next_job_id": 25,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -6441,7 +6441,7 @@
     },
     "24": {
       "id": "24",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T05:31:57+00:00",
       "script": {
         "topic": "The singing sands of Badain Jaran Desert",
@@ -6648,7 +6648,7 @@
       "script_msg_id": 241,
       "video_msg_id": 245,
       "video_file_id": "BAACAgUAAxkDAAP1ayt2RvFLHNI82U6L_0m26im9sUMAAjAkAAIVDFhVTZtTOpRTaxo9BA",
-      "youtube_id": null,
+      "youtube_id": "2bbZseGljdM",
       "parts": [],
       "part_voices": {},
       "clone": {
