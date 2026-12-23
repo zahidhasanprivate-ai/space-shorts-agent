@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818165,
+  "telegram_offset": 284818166,
   "next_job_id": 43,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -9646,7 +9646,7 @@
     },
     "42": {
       "id": "42",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T00:16:08+00:00",
       "script": {
         "topic": "The Kármán line and the edge of space",
@@ -9882,7 +9882,7 @@
       "script_msg_id": 766,
       "video_msg_id": 770,
       "video_file_id": "BAACAgUAAxkDAAIDAmsrMDepQlsOEqcM3GUVHHtD3WXkAAKXJAACm6tZVb34c7-3zLgEPQQ",
-      "youtube_id": null,
+      "youtube_id": "gOj6VKfOEwM",
       "parts": [],
       "part_voices": {},
       "clone": {
