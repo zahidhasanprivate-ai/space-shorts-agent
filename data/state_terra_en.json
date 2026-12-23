@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235198,
+  "telegram_offset": 749235199,
   "next_job_id": 25,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -6997,7 +6997,7 @@
     },
     "24": {
       "id": "24",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T10:26:08+00:00",
       "script": {
         "topic": "The Frozen Methane Bubbles of Lake Abraham",
@@ -7262,7 +7262,7 @@
       "script_msg_id": 257,
       "video_msg_id": 261,
       "video_file_id": "BAACAgUAAxkDAAIBBWsryfr7eVb-AhuFhTTkgQOm3njnAAL_JAACfF5gVXOZ6cuRzzbPPQQ",
-      "youtube_id": null,
+      "youtube_id": "7p7xiD_uOCM",
       "parts": [],
       "part_voices": {},
       "clone": {
