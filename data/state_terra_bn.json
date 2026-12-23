@@ -6666,7 +6666,7 @@
     },
     "25": {
       "id": "25",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T10:41:26+00:00",
       "script": {
         "topic": "The Lonar Crater Lake",
@@ -6697,33 +6697,197 @@
         ],
         "mood": "mystery",
         "setting": "forest",
-        "music": "Willow and the Light",
+        "music": "Mirage",
         "credits": [
-          "Third Coast Drone (CC BY 3.0), Lake Frankston and Lake Pineywoods Back and Forth Drone Fly Over.webm",
-          "G. Edward Johnson (CC BY 4.0), Cliff above Frijoles Canyon Bandelier Nationa",
-          "James St. John (CC BY 2.0), Shattercones (Middle Miocene, 15 Ma; Steinhei",
-          "Vyacheslav Argenberg (CC BY 4.0), Gokyo Lake, Arakamtse, Cholatse, Nepal, Himal",
-          "Giuseppe Milo (CC BY 3.0), Upper Lake In Glendalough Wicklow Ireland Lan",
-          "Glenn Scofield Williams (CC BY 2.0), Phantom Ship rises above the surface of Crate",
-          "Rhetos (CC BY-SA 4.0), Wasserwellen (Tropfenimpakt).webm",
+          "Yukinobu Zengame  from Cupertino, United (CC BY 2.0), Limestone towers at Mono Lake, California",
+          "Arjun Datta ( https://imaggeo.egu.eu/use (CC BY 3.0), Folded Rock Layers in India 1",
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Another of those mysterious caves (3591029074",
+          "Vyacheslav Argenberg (CC BY 4.0), Olkhon Island, Capes, cliffs at sunset, Lake ",
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "lat": 19.9739,
+            "lon": 76.5056,
+            "label": "লোনাড় লেক",
+            "say": "পৃথিবীর বুকে হঠাৎ করে নেমে আসা এক আগুনের গোলা মাটির গভীরে তৈরি করেছিল প্রায় দুই কিলোমিটার চওড়া এক গভীর ক্ষত।",
+            "value": "২ কিমি",
+            "shot": "globe"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "আগ্নেয়গিরি",
+                "icon": "🌋"
+              },
+              {
+                "text": "উল্কাপিণ্ড",
+                "icon": "☄️"
+              }
+            ],
+            "say": "এই বিশালাকার গর্তটি কি কোনো আগ্নেয়গিরির জ্বালামুখ,"
+          },
+          {
+            "type": "footage",
+            "query": "meteorite crater",
+            "label": "উল্কাপিণ্ড",
+            "other": "falling star",
+            "say": "নাকি আকাশ থেকে ছিটকে আসা কোনো দানবীয় পাথর?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Lonar crater lake aerial",
+            "label": "লোনাড় লেক",
+            "other": "green lake",
+            "say": "ভারতের মহারাষ্ট্রে অবস্থিত লোনাড় লেকের দিকে তাকালে আপনার মনে হবে যেন কোনো বিশাল উল্কাপিণ্ড ঠিক এই মুহূর্তেই মাটিতে আছড়ে পড়েছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crater lake rim aerial",
+            "label": "লোনাড় লেক",
+            "other": "aerial lake view",
+            "say": "চারপাশের সবুজ বনভূমির মাঝখানে হঠাৎ করে জেগে ওঠা এই হ্রদটি এক অদ্ভুত নীলচে-সবুজ রঙের পানির আধার।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cliff edge view",
+            "label": "পাহাড়ের কিনার",
+            "other": "rocky cliff",
+            "say": "আপনি যদি এর কিনারায় দাঁড়িয়ে নিচের দিকে তাকান,",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "steep rock wall",
+            "label": "খাড়া দেওয়াল",
+            "other": "canyon wall",
+            "say": "তবে দেখবেন চারপাশের পাথরের দেওয়ালগুলো খাড়াভাবে নিচে নেমে গেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "depth",
+            "value": 150.0,
+            "ref_value": 100.0,
+            "display": "১৫০ মিটার",
+            "ref_display": "১০০ মিটার",
+            "label": "হ্রদের গভীরতা",
+            "ref_label": "ফুটবল মাঠ",
+            "parts": [
+              "১০০",
+              "১৫০"
+            ],
+            "say": "এর গভীরতা প্রায় ১৫০ মিটার, যা একটি ফুটবল মাঠ লম্বালম্বিভাবে খাড়া করে দিলে যত বড় হয় তার চেয়েও বেশি।"
+          },
+          {
+            "type": "footage",
+            "query": "alkaline lake water",
+            "label": "পানির নমুনা",
+            "other": "water ripples",
+            "say": "বিজ্ঞানীরা অবাক হয়েছিলেন যখন দেখলেন, এখানকার পানি সাধারণ পানির চেয়েও অনেক বেশি ক্ষারীয়।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এর কারণ হলো, হ্রদটি আবদ্ধ হওয়ায় পানি বের হতে পারে না এবং চারপাশের শিলার খনিজ বাষ্পীভবনের মাধ্যমে জমা হয়েছে।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": true,
+            "from_label": "পাথর",
+            "to_label": "তরল কাঁচ",
+            "parts": [
+              "পাথর",
+              "তরল"
+            ],
+            "say": "উল্কাপাতের প্রচণ্ড তাপ ও চাপে এখানকার পাথর মুহূর্তের মধ্যে কাঁচের মতো তরল হয়ে ছড়িয়ে পড়লেও,"
+          },
+          {
+            "type": "footage",
+            "query": "rippling lake surface",
+            "label": "ক্ষারীয় পানি",
+            "other": "water reflection",
+            "say": "পানির এমন ক্ষারীয় বৈশিষ্ট্যের পেছনে কাজ করেছে দীর্ঘদিনের প্রাকৃতিক প্রক্রিয়া।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "touching water surface",
+            "label": "স্পর্শ",
+            "other": "water drop",
+            "say": "আপনি যদি সেই পানির একটি ফোঁটা আঙুলে নেন, তবে অনুভব করবেন সেটি সাবানের মতো পিচ্ছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ancient rock strata",
+            "label": "প্রাচীন শিলা",
+            "other": "geological layers",
+            "say": "লক্ষ বছর আগেকার সেই প্রলয়ংকরী সংঘর্ষ আজও এই হ্রদটিকে পৃথিবীর অন্যান্য জলাশয় থেকে আলাদা করে রেখেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mysterious dark water",
+            "label": "রহস্যময় পানি",
+            "other": "deep lake",
+            "say": "অথচ, এত বছর পরও এই পানির রহস্য পুরোপুরি সমাধান করা আজও বিজ্ঞানীদের জন্য একটি বড় চ্যালেঞ্জ।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "small village pond",
+            "label": "সাধারণ পুকুর",
+            "other": "country pond",
+            "say": "মানুষ মনে করেছিল এটি কোনো সাধারণ পুকুর, কিন্তু এটি আসলে মহাকাশ থেকে আসা এক বিশাল উপহারের স্মৃতিচিহ্ন।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Lonar crater sunset",
+            "label": "লোনাড় লেক",
+            "other": "sunset lake",
+            "say": "পৃথিবীর বুকে থাকা এই রহস্যময় গর্তটি কি আপনার কাছে ভিনগ্রহের কোনো সংকেত বলে মনে হয়?",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশের রহস্যময় গর্ত",
+          "badge": "১৫০ মিটার",
+          "body": "earth"
+        }
       },
       "script_msg_id": 250,
-      "video_msg_id": 254,
-      "video_file_id": "BAACAgUAAxkDAAP-ayvFBLC__CFxexjwEFcZr35yy0cAAkAlAAIVDFhVUwSF0EimH2Q9BA",
+      "video_msg_id": 260,
+      "video_file_id": "BAACAgUAAxkDAAIBBGsr3ZkqiyvqZ3fpGIqn0SXxP954AALRJQACFQxYVUzmfzBwKSODPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-23T12:57:54+00:00"
+        "requested": "2026-12-23T12:57:54+00:00",
+        "file_id": "CQACAgUAAxkDAAIBAmsr1UoYVFZqP0x6p2bC1NgBEA47AAKSJQACFQxYVWfUDv6wWoqTPQQ"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAP8ayu35DheYxy5p2biE4RBGKT84KcAAgslAAIVDFhVDK7bxKe7ZDY9BA",
-      "video_run": "51327245111",
+      "voice_file_id": "CQACAgUAAxkDAAIBAmsr1UoYVFZqP0x6p2bC1NgBEA47AAKSJQACFQxYVWfUDv6wWoqTPQQ",
+      "video_run": "51351792439",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAP_ayvFBfHXlwclkLU6KFam6Q2bcXcAAkElAAIVDFhVB7E9V2G24oA9BA"
+      "thumb_file_id": "BQACAgUAAxkDAAIBBWsr3Zu_A2c9EOaf7h-TGE-Rp6UfAALSJQACFQxYVVEVDCbuKIEhPQQ"
     }
   }
 }
