@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235198,
-  "next_job_id": 24,
+  "next_job_id": 25,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -24,7 +24,8 @@
     "The Immortal Forest of Pando",
     "The Giant Siphonophore of Ningaloo",
     "The Morning Glory Cloud",
-    "The Immortal Hydras"
+    "The Immortal Hydras",
+    "The Frozen Methane Bubbles of Lake Abraham"
   ],
   "slots_done": {
     "2026-12-17": [
@@ -59,7 +60,8 @@
     ],
     "2026-12-23": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -6992,6 +6994,47 @@
       "video_run": "51271588687",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAP9ayt5gs2nJszhNU7SxcVrLo2IStIAArYjAAJ8XlhVWiwvetGu3XA9BA"
+    },
+    "24": {
+      "id": "24",
+      "status": "cloning",
+      "created": "2026-12-23T10:26:08+00:00",
+      "script": {
+        "topic": "The Frozen Methane Bubbles of Lake Abraham",
+        "title": "The Frozen Lake That Explodes in Blue Fire",
+        "script": "You step onto a crystal-clear sheet of ice, look down, and see thousands of frozen white discs stacked beneath your boots like giant glowing coins. If you drill a small hole into this ice and light a match, a blue flame shoots high into the air. Where do these magical frozen pillars come from, and what secret power are they hiding beneath your feet? This happens every winter on Lake Abraham in Canada. During warm summers, leaves and plants die and sink to the dark lake floor. Deep under water, tiny bacteria consume this rotting plant matter. As the bacteria eat, they release methane gas. Methane is lighter than water, so it forms round bubbles that float upward like fizz in a cup of soda. During summer, these bubbles reach the surface, pop, and vanish into the air. Winter changes everything. Freezing arctic winds sweep down the mountain slopes and drop the surface temperature far below zero. The top layer of the lake freezes into a thick glass lid. Now, when a gas bubble rises, it hits this hard ice ceiling and gets trapped. The intense cold turns the water around the top of the bubble into solid ice, locking it in place. A second bubble rises right behind it and hits the frozen bottom of the first bubble. Cold water turns to ice again, trapping the second bubble directly beneath the first one. Day after day, thousands of bubbles stack up under each other. They form white frozen towers reaching several feet deep into the dark water. Scientists used to think these bubbles were just a strange cold-weather curiosity. But these ice formations are actually massive gas storage tanks. Methane traps twenty-five times more heat in our atmosphere than carbon dioxide. Every winter, millions of northern lakes lock up millions of tons of this gas under ice. As winter grows shorter, the ice thaws early. The trapped bubbles break free and release huge clouds of methane all at once. That extra gas warms the air, which melts more lake ice, releasing even more trapped gas in a continuous loop. If you stood on Lake Abraham today, you would feel the bitter wind while standing on a giant natural engine that helps control the temperature of our whole planet. Would you dare to light a match above one of these frozen bubbles?",
+        "description": "Discover the incredible mystery behind Lake Abraham's frozen methane bubbles in Canada. Learn how gas created by bacteria underwater gets trapped in ice stacks and what happens when they ignite. Uncover how these beautiful frozen formations play a massive role in regulating Earth's climate.",
+        "tags": [
+          "Lake Abraham",
+          "frozen bubbles",
+          "methane ice",
+          "nature mysteries",
+          "geology",
+          "earth wonders",
+          "Canada travel",
+          "extreme ice",
+          "natural phenomena",
+          "climate science"
+        ],
+        "image_queries": [
+          "Lake Abraham",
+          "methane ice bubbles",
+          "underwater lake bed",
+          "frozen lake ice",
+          "stacked ice bubbles",
+          "methane ice flame"
+        ]
+      },
+      "script_msg_id": 257,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T10:26:09+00:00"
+      }
     }
   }
 }
