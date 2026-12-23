@@ -6741,7 +6741,7 @@
     },
     "23": {
       "id": "23",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T05:25:05+00:00",
       "script": {
         "topic": "The Immortal Hydras",
@@ -6767,18 +6767,231 @@
           "hydra tentacles",
           "hydra regenerating",
           "pond life"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "freshwater pond",
+            "say": "Imagine a tiny creature that looks like a translucent thread, yet never grows old or dies of natural causes.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Hydra",
+                "icon": "💧"
+              },
+              {
+                "text": "Fingernail",
+                "icon": "🔍"
+              }
+            ],
+            "say": "You are looking at a Hydra, an animal no bigger than your fingernail."
+          },
+          {
+            "type": "body",
+            "say": "How does this creature cheat the very concept of biological aging that governs most other living things on Earth?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "human skin cells",
+            "say": "Most animals, including you, have cells that wear out and lose the ability to divide.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "muscle fatigue",
+            "say": "Your body slowly loses the strength to repair these damaged parts over time.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "hydra tentacles",
+            "say": "A Hydra works differently because its entire body is basically a tube of stem cells.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "These cells act like a group of endlessly active construction workers.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hydra moving",
+            "say": "They constantly divide and push older, used cells toward the tips of the tentacles or the foot.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "water ripples",
+            "say": "These old cells then drop off and float away into the water.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Cell turnover",
+                "icon": "🌱"
+              },
+              {
+                "text": "Constant renewal",
+                "icon": "🔄"
+              },
+              {
+                "text": "Forever young",
+                "icon": "✨"
+              }
+            ],
+            "say": "Because this turnover is constant, the Hydra is never actually living in an old body."
+          },
+          {
+            "type": "body",
+            "say": "It is as if you replaced every single brick in your house once a week, keeping the structure forever brand new.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater plant stems",
+            "say": "You would find these creatures clinging to the stems of underwater plants in freshwater ponds.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "hydra feeding",
+            "say": "They stretch out their sticky tentacles like fishing lines to catch tiny floating snacks.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Cut in pieces",
+                "icon": "✂️"
+              },
+              {
+                "text": "Fragment survives",
+                "icon": "🧩"
+              },
+              {
+                "text": "Complete body",
+                "icon": "🌟"
+              }
+            ],
+            "say": "If you cut a Hydra into tiny pieces, each fragment survives and starts building a new, complete body."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Special genes",
+                "icon": "🧬"
+              },
+              {
+                "text": "Cellular youth",
+                "icon": "🛡️"
+              },
+              {
+                "text": "No decline",
+                "icon": "⏳"
+              }
+            ],
+            "say": "Its secret lies in a special group of genes that keep the cells in a permanent state of youth."
+          },
+          {
+            "type": "footage",
+            "query": "mossy forest floor",
+            "say": "This means the animal does not experience the physical decline that leads to death in humans.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "scientific microscope",
+            "say": "Scientists study these little tubes to understand if we might one day unlock the secrets of cellular repair.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ancient map",
+            "say": "You could be looking at a map for human longevity, written in the body of a creature as simple as a string.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "muddy pond surface",
+            "say": "Yet, this creature remains a wild, living paradox in the middle of a muddy pond.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "green pond plants",
+            "say": "Nature designed a way to bypass the end of life, hiding the proof in plain sight right under our feet.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "rippling water surface",
+            "say": "What do you think would happen if humans shared this ability to regenerate like a Hydra?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "Never Dies",
+          "badge": "0 old",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Floating Cities",
+        "credits": [
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Hidra en gemación.webm",
+          "Thomas Quine (CC BY 2.0), Still life in pond (8697331437)",
+          "Oliversamson1 (CC BY-SA 4.0), Flowing stream with rippling water in Bidibidi Refugee Settlement Zone",
+          "Cheng D, Guo Y, Li Z, Liu Y, Gao X, Gao Y, Cheng X, Hu J, Wang H (CC BY 2.5), Porcine-Induced-Pluripotent-Stem-Cells-Require-LIF-and-Maintain-Their-",
+          "Nowis (CC BY 2.5), Garden pond 2",
+          "Morgan Brown,  CSIRO (CC BY 3.0), CSIRO ScienceImage 11403 Using an Olympus mic",
+          "Wikimedia Commons (CC BY 4.0), Nachet collection; Hartnack microscope Wellco",
+          "Adam Baker  from Houston / Moscow / Toul (CC BY 2.0), Frog in pond among aquatic plants",
+          "Nenad Stojkovic (CC BY 2.0), Blue water ripple surface",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 248,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 252,
+      "video_file_id": "BAACAgUAAxkDAAP8ayt5gP07VFOz1a3-UVMy3ebcRWwAArUjAAJ8XlhVdb5ynHp_qLg9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-23T05:25:06+00:00"
-      }
+        "requested": "2026-12-23T05:25:06+00:00",
+        "file_id": "CQACAgUAAxkDAAP6aytxi3eE6ujEHfP5a3UXI5QnaXIAAqIjAAJ8XlhVw4T25OXWwBI9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAP6aytxi3eE6ujEHfP5a3UXI5QnaXIAAqIjAAJ8XlhVw4T25OXWwBI9BA",
+      "video_run": "51271588687",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAP9ayt5gs2nJszhNU7SxcVrLo2IStIAArYjAAJ8XlhVWiwvetGu3XA9BA"
     }
   }
 }
