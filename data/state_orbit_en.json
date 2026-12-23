@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182644,
+  "telegram_offset": 265182645,
   "next_job_id": 25,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -6793,7 +6793,7 @@
     },
     "24": {
       "id": "24",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T10:31:12+00:00",
       "script": {
         "topic": "Jupiter's Volcanic Moon Io",
@@ -7040,7 +7040,7 @@
       "script_msg_id": 293,
       "video_msg_id": 297,
       "video_file_id": "BAACAgUAAxkDAAIBKWsr0N25mBCykj7kfjlDKkqreVqgAAKTIgACbP5hVbhSdUxkO3F5PQQ",
-      "youtube_id": null,
+      "youtube_id": "X9xXRIm3BZg",
       "parts": [],
       "part_voices": {},
       "clone": {
