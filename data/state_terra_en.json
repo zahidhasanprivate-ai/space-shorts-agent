@@ -6997,7 +6997,7 @@
     },
     "24": {
       "id": "24",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T10:26:08+00:00",
       "script": {
         "topic": "The Frozen Methane Bubbles of Lake Abraham",
@@ -7023,18 +7023,258 @@
           "frozen lake ice",
           "stacked ice bubbles",
           "methane ice flame"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You step onto a crystal-clear sheet of ice, look down, and see thousands of frozen white discs stacked beneath your boots like giant glowing coins.",
+            "query": "frozen methane bubbles",
+            "other": "clear lake ice",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "Ice Hole",
+              "icon": "🧊"
+            },
+            "to": {
+              "text": "Blue Flame",
+              "icon": "🔥"
+            },
+            "label": "Methane Ignition",
+            "say": "If you drill a small hole into this ice and light a match, a blue flame shoots high into the air."
+          },
+          {
+            "type": "footage",
+            "say": "Where do these magical frozen pillars come from, and what secret power are they hiding beneath your feet?",
+            "query": "frozen gas bubbles",
+            "other": "bubbles under ice",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": 52.15,
+            "lon": -116.53,
+            "label": "Lake Abraham",
+            "say": "This happens every winter on Lake Abraham in Canada.",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "say": "During warm summers, leaves and plants die and sink to the dark lake floor.",
+            "query": "decaying leaves lake",
+            "other": "lake bed",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Deep under water, tiny bacteria consume this rotting plant matter.",
+            "query": "lake sediment bacteria",
+            "other": "underwater mud",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "As the bacteria eat, they release methane gas.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Water Weight",
+            "out_label": "Gas Buoyancy",
+            "wins": "out",
+            "say": "Methane is lighter than water, so it forms round bubbles that float upward like fizz in a cup of soda.",
+            "icon": "🫧"
+          },
+          {
+            "type": "footage",
+            "say": "During summer, these bubbles reach the surface, pop, and vanish into the air.",
+            "query": "bubbles rising water",
+            "other": "water surface",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Winter changes everything.",
+            "shot": "ice"
+          },
+          {
+            "type": "footage",
+            "say": "Freezing arctic winds sweep down the mountain slopes and drop the surface temperature far below zero.",
+            "query": "snowy mountain wind",
+            "other": "arctic wind",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The top layer of the lake freezes into a thick glass lid.",
+            "query": "frozen lake surface",
+            "other": "thick ice",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Ice Barrier",
+            "out_label": "Rising Bubble",
+            "wins": "in",
+            "say": "Now, when a gas bubble rises, it hits this hard ice ceiling and gets trapped.",
+            "icon": "🫧"
+          },
+          {
+            "type": "footage",
+            "say": "The intense cold turns the water around the top of the bubble into solid ice, locking it in place.",
+            "query": "freezing water crystal",
+            "other": "ice formation",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "A second bubble rises right behind it and hits the frozen bottom of the first bubble.",
+            "query": "rising bubbles ice",
+            "other": "bubbles under ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Cold water turns to ice again, trapping the second bubble directly beneath the first one.",
+            "query": "stacking ice bubbles",
+            "other": "frozen bubbles",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Day after day, thousands of bubbles stack up under each other.",
+            "query": "methane bubbles stacked",
+            "other": "ice columns",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "from_label": "Gas Bubbles",
+            "to_label": "Frozen Towers",
+            "say": "They form white frozen towers reaching several feet deep into the dark water."
+          },
+          {
+            "type": "footage",
+            "say": "Scientists used to think these bubbles were just a strange cold-weather curiosity.",
+            "query": "frozen lake bubbles",
+            "other": "ice curiosity",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But these ice formations are actually massive gas storage tanks.",
+            "query": "methane gas ice",
+            "other": "gas storage",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Methane traps twenty-five times more heat in our atmosphere than carbon dioxide.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Every winter, millions of northern lakes lock up millions of tons of this gas under ice.",
+            "query": "frozen northern lake",
+            "other": "frozen lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "As winter grows shorter, the ice thaws early.",
+            "query": "melting lake ice",
+            "other": "thawing ice",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The trapped bubbles break free and release huge clouds of methane all at once.",
+            "query": "escaping bubbles gas",
+            "other": "gas release",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Released Methane",
+              "icon": "💨"
+            },
+            "to": {
+              "text": "Melting Ice",
+              "icon": "🧊"
+            },
+            "label": "Warming Loop",
+            "say": "That extra gas warms the air, which melts more lake ice, releasing even more trapped gas in a continuous loop."
+          },
+          {
+            "type": "footage",
+            "say": "If you stood on Lake Abraham today, you would feel the bitter wind while standing on a giant natural engine that helps control the temperature of our whole planet.",
+            "query": "windy frozen lake",
+            "other": "lake abraham",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to light a match above one of these frozen bubbles?",
+            "query": "fire on ice",
+            "other": "match on ice",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Exploding Blue Fire",
+          "badge": "25x",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Magic Forest",
+        "credits": [
+          "Ruth Hartnup  from Vancouver, Canada (CC BY 2.0), Bubbles under the ice (22280072276)",
+          "Larry D. Moore (CC BY 4.0), Dry Lake Bed Somerville Lake SP Texas 2023",
+          "Pseudopanax  at  English Wikipedia (CC BY 4.0), Broken ice on frozen Hooker Glacier Lake in w",
+          "null (CC BY 4.0), Campagne BIOZAIRE 2 - Bulles du méthane monta",
+          "Sam Altenberger (CC BY 4.0), Frozen lake surface fractures",
+          "James St. John (CC BY 2.0), Glaze ice from freezing rain (29 January 2009",
+          "James St. John (CC BY 2.0), Glaze ice from freezing rain (29 January 2009",
+          "Syrio (CC BY-SA 4.0), Air bubbles flowing under ice.webm",
+          "Lorie Shaull  /  Lorie Shaull (CC BY 2.0), Frozen soap bubbles in the shape of Princess ",
+          "Bering Land Bridge National Preserve (CC BY 2.0), Frozen Lake Cracks and Bubbles (8289012974)",
+          "Pierre Markuse  from Hamm, Germany (CC BY 2.0), Abraham Lake 432 pan crop 15 (32421145341)",
+          "Peggy2012CREATIVELENZ (CC BY 2.0), Windy Point on Abraham Lake (explore) - Flick",
+          "Leroylutchavez (CC BY 4.0), Sunrise in Abraham Lake Alberta Canada",
+          "Tony Webster  from Minneapolis, Minnesot (CC BY 2.0), Ice Road on Frozen Birch Lake - Babbitt, Nort",
+          "kuhnmi (CC BY 2.0), Pieces of ice lying on frozen lake Davos (221",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 257,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 261,
+      "video_file_id": "BAACAgUAAxkDAAIBBWsryfr7eVb-AhuFhTTkgQOm3njnAAL_JAACfF5gVXOZ6cuRzzbPPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-23T10:26:09+00:00"
-      }
+        "requested": "2026-12-23T10:26:09+00:00",
+        "file_id": "CQACAgUAAxkDAAIBA2srvnl3ky3EUqUGacLypNRftSRxAAJwJAACfF5YVTZuP6qPXd4aPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBA2srvnl3ky3EUqUGacLypNRftSRxAAJwJAACfF5YVTZuP6qPXd4aPQQ",
+      "video_run": "51332470686",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBBmsryfv41d8xQBzJTnVxjrmJzCULAAMlAAJ8XmBVxjn9vq8k8t89BA"
     }
   }
 }
