@@ -6793,7 +6793,7 @@
     },
     "24": {
       "id": "24",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T10:31:12+00:00",
       "script": {
         "topic": "Jupiter's Volcanic Moon Io",
@@ -6819,18 +6819,240 @@
           "Europa moon",
           "Io lava surface",
           "Io eruption"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "io",
+            "say": "Imagine walking across a world where the solid ground beneath your boots flexes up and down like a giant trampoline, rising high as a five-story building twice every single week."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "jupiter",
+            "orbiter": "io",
+            "say": "This is Io, Jupiter's innermost large moon and the most volcanic place in our solar system."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "io",
+            "say": "How can a tiny rock trapped in the frozen vacuum of deep space generate enough heat to melt solid stone into lakes of glowing yellow lava?"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "sun",
+            "to": "jupiter",
+            "from_label": "Sun",
+            "to_label": "Jupiter",
+            "say": "Distance from the Sun cannot warm it, because sunlight out near Jupiter is twenty-five times weaker than what hits your backyard on Earth."
+          },
+          {
+            "type": "footage",
+            "query": "frozen ice landscape",
+            "label": "Io Surface",
+            "say": "Solar rays barely warm Io's colorful surface past three hundred degrees below zero Fahrenheit.",
+            "body": "io",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "io",
+            "say": "Yet over four hundred active volcanoes rip through its sulfur crust, blasting white-hot fountains of melted rock three hundred miles straight up into space."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "io",
+            "say": "To locate the hidden furnace, you must look at giant Jupiter itself."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "300 Earths",
+                "display": "300",
+                "body": "earth"
+              },
+              {
+                "text": "Giant Jupiter",
+                "display": "1",
+                "body": "jupiter"
+              }
+            ],
+            "say": "Jupiter weighs more than three hundred Earths combined, clutching Io in a gravitational grip so tight that it stretches the moon into an oval shape like a squished lemon."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "jupiter",
+            "orbiter": "io",
+            "say": "If Io orbited Jupiter alone, this stretched shape would stay frozen forever, and the moon would remain dead and cold."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "jupiter",
+            "say": "Europa and Ganymede, Io's neighboring moons, ruin that quiet balance."
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Io 2 Laps",
+                "body": "io"
+              },
+              {
+                "text": "Europa 1 Lap",
+                "body": "europa"
+              },
+              {
+                "text": "Ganymede Half",
+                "body": "ganymede"
+              }
+            ],
+            "say": "Every time Io completes two laps around Jupiter, Europa finishes exactly one, while Ganymede completes half a lap."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "europa",
+            "orbiter": "io",
+            "say": "These outer moons line up and yank Io outward at the exact same spot every time, warping its circular path into an oval track."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "jupiter",
+            "to": "io",
+            "from_label": "Jupiter",
+            "to_label": "Io Orbit",
+            "say": "This warped track changes Io’s distance from giant Jupiter every single day."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "io",
+            "say": "When Io swings closer, Jupiter’s massive gravity grabs the moon harder and stretches its rocky interior outward."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "io",
+            "to": "jupiter",
+            "from_label": "Io",
+            "to_label": "Jupiter",
+            "say": "When Io drifts farther away, that grip relaxes, letting the world snap back toward a sphere."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Squeeze",
+            "out_label": "Snap",
+            "wins": "in",
+            "say": "Picture squishing a heavy rubber ball continuously between your hands.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Friction",
+              "icon": "🔴"
+            },
+            "to": {
+              "text": "Palms",
+              "icon": "✋"
+            },
+            "label": "Internal Heat",
+            "say": "Friction inside the rubber warms your palms after just a few seconds."
+          },
+          {
+            "type": "compare",
+            "small": "moon",
+            "big": "io",
+            "ratio": 1.0,
+            "small_label": "Moon",
+            "big_label": "Io",
+            "say": "Scale that rubber ball up to a world as large as our Moon, and that internal rubbing turns into an absolute inferno."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "io",
+            "say": "That relentless gravitational kneading grinds giant slabs of underground rock against each other."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "kind": "water",
+            "hot": true,
+            "squeeze": false,
+            "from_label": "Rock",
+            "to_label": "Magma",
+            "say": "Friction heats the solid mantle until it liquefies into bubbling magma."
+          },
+          {
+            "type": "footage",
+            "query": "volcano eruption lava",
+            "label": "Magma Chamber",
+            "say": "Pressure builds under the crust, cracking the ground open and shooting molten rivers across the frozen wasteland.",
+            "body": "io",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "jupiter",
+            "say": "Jupiter is flexing Io like a ball of clay, keeping its heart alive using gravity alone."
+          },
+          {
+            "type": "footage",
+            "query": "volcanic lava field",
+            "label": "Io Landscape",
+            "other": "volcano glowing lava",
+            "say": "Would you step onto a world that flexes beneath your feet?",
+            "body": "io"
+          }
+        ],
+        "thumbnail": {
+          "text": "Melting Inside",
+          "badge": "400 volcanoes",
+          "body": "io"
+        },
+        "mood": "epic",
+        "setting": "ice",
+        "music": "Majestic Hills",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 293,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 297,
+      "video_file_id": "BAACAgUAAxkDAAIBKWsr0N25mBCykj7kfjlDKkqreVqgAAKTIgACbP5hVbhSdUxkO3F5PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-23T10:31:14+00:00"
-      }
+        "requested": "2026-12-23T10:31:14+00:00",
+        "file_id": "CQACAgUAAxkDAAIBJ2srxiVK5941lhMJDAnItgABiKr0ugACgSIAAmz-YVUhGxkTeOUqET0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBJ2srxiVK5941lhMJDAnItgABiKr0ugACgSIAAmz-YVUhGxkTeOUqET0E",
+      "video_run": "51338875956",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBKmsr0N785qUhIGF7g_XnyQHaWK-vAAKUIgACbP5hVWyWLZyFvAtdPQQ"
     }
   },
   "reading": {
