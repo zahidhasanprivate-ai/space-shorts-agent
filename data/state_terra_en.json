@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235197,
+  "telegram_offset": 749235198,
   "next_job_id": 24,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -6741,7 +6741,7 @@
     },
     "23": {
       "id": "23",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T05:25:05+00:00",
       "script": {
         "topic": "The Immortal Hydras",
@@ -6979,7 +6979,7 @@
       "script_msg_id": 248,
       "video_msg_id": 252,
       "video_file_id": "BAACAgUAAxkDAAP8ayt5gP07VFOz1a3-UVMy3ebcRWwAArUjAAJ8XlhVdb5ynHp_qLg9BA",
-      "youtube_id": null,
+      "youtube_id": "RffonU4S75o",
       "parts": [],
       "part_voices": {},
       "clone": {
