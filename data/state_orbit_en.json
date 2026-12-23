@@ -6307,7 +6307,7 @@
     },
     "22": {
       "id": "22",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T00:18:45+00:00",
       "script": {
         "topic": "The mystery of Oumuamua",
@@ -6333,18 +6333,237 @@
           "comet tail",
           "space probe",
           "deep space stars"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "An object the size of a skyscraper is currently sprinting through our solar system at speeds that defy gravity."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "You might think this is just another rock, but its strange path suggests something else is happening."
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "surface ice",
+                "display": "0 km"
+              },
+              {
+                "text": "metallic core",
+                "display": "1 km"
+              }
+            ],
+            "on": [
+              "frozen",
+              "metallic"
+            ],
+            "say": "Imagine standing on a frozen lake when a jagged, metallic cigar drifts silently overhead."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "It is longer than three football fields and tumbling end over end like a dying satellite."
+          },
+          {
+            "type": "footage",
+            "query": "astronomy telescope",
+            "label": "telescope discovery",
+            "other": "observatory dome",
+            "say": "Telescopes first caught it in 2017, moving so fast that it had to come from another star entirely.",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "comet",
+            "say": "Most space rocks get pulled in by the Sun, creating a predictable curve."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "exoplanet",
+            "say": "This visitor did not follow the rules."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "It accelerated away from the Sun, gaining speed as if it were using a hidden engine."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "out_label": "boost",
+            "wins": "out",
+            "on": [
+              "Gravity",
+              "alone",
+              "cannot"
+            ],
+            "say": "Gravity alone cannot explain that boost.",
+            "body": "comet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "comet",
+            "say": "You would expect to see a trail of gas or dust behind a comet, but this object left nothing."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "Its surface stayed clean."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "kind": "water",
+            "from_label": "frozen hydrogen",
+            "to_label": "invisible gas",
+            "on": [
+              "chunk",
+              "frozen",
+              "hydrogen"
+            ],
+            "say": "Perhaps it was a chunk of frozen hydrogen, melting away invisibly to push it forward."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "Others argue it could be something artificial, a piece of derelict technology left behind by a civilization we have never met."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "escaping gas",
+                "icon": "🎈"
+              },
+              {
+                "text": "movement",
+                "icon": "🚀"
+              }
+            ],
+            "on": [
+              "think",
+              "of",
+              "a"
+            ],
+            "say": "To understand the motion, think of a balloon."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "mass loss",
+            "out_label": "thrust",
+            "wins": "out",
+            "on": [
+              "air",
+              "escaping"
+            ],
+            "say": "If you blow air into a balloon and release the neck, the escaping gas pushes it in the opposite direction.",
+            "icon": "🚀"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "This visitor is essentially doing the same thing."
+          },
+          {
+            "type": "body",
+            "say": "By losing mass, it gains momentum.",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "comet",
+            "say": "That explains the speed, but the sheer lack of a visible tail remains a baffling puzzle."
+          },
+          {
+            "type": "footage",
+            "query": "ancient history scroll",
+            "label": "all history",
+            "other": "historic archive",
+            "say": "We have never seen an object behave this way in all of human history.",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "telescope view",
+            "label": "camera pixel",
+            "other": "star field",
+            "say": "Even with the best cameras, it appeared only as a single pixel of light that flickered like a candle.",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "It has already slipped back into the dark, leaving us with only questions."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "We are left wondering if this was a natural oddity or a brief glimpse of someone else's cosmic journey."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "exoplanet",
+            "orbiter": "comet",
+            "say": "If you could send a probe to intercept an object from another star, what would you want to find inside?"
+          }
+        ],
+        "thumbnail": {
+          "text": "First Interstellar Visitor",
+          "badge": "2017",
+          "body": "asteroid"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "ESO (CC BY-SA 4.0), The TRAPPIST telescope in its dome at La Silla.webm",
+          "NSF–DOE Vera C. Rubin Observatory/NOIRLa (CC BY 4.0), NSF–DOE Rubin Observatory December 2025 Image",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 275,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 279,
+      "video_file_id": "BAACAgUAAxkDAAIBF2srNYVMXNX29Ej8hSye31PfFk-TAAL4IAACbP5hVSuHdaLa5TncPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-23T00:18:47+00:00"
-      }
+        "requested": "2026-12-23T00:18:47+00:00",
+        "file_id": "CQACAgUAAxkDAAIBFWsrKcZi9naMYwjlmEkh3D68KyagAALrIAACbP5hVaxEj2EpN55UPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBFWsrKcZi9naMYwjlmEkh3D68KyagAALrIAACbP5hVaxEj2EpN55UPQQ",
+      "video_run": "51223001256",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBGGsrNYaZJtnswA1FWdMe9INYQC5uAAL5IAACbP5hVUMIyFAFadjNPQQ"
     }
   },
   "reading": {
