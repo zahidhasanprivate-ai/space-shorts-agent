@@ -6666,7 +6666,7 @@
     },
     "25": {
       "id": "25",
-      "status": "waiting_approval",
+      "status": "cloning",
       "created": "2026-12-23T10:41:26+00:00",
       "script": {
         "topic": "The Lonar Crater Lake",
@@ -6695,149 +6695,6 @@
           "green forest crater rim",
           "Indian meteorite crater"
         ],
-        "scenes": [
-          {
-            "type": "shot",
-            "lat": 19.9739,
-            "lon": 76.5053,
-            "label": "লোনাড় লেক",
-            "say": "পৃথিবীর বুকে হঠাৎ করে নেমে আসা একটি আগুনের গোলা মাটির গভীরে তৈরি করেছিল প্রায় দুই কিলোমিটার চওড়া এক গভীর ক্ষত।",
-            "shot": "globe"
-          },
-          {
-            "type": "explain",
-            "show": "versus",
-            "items": [
-              {
-                "text": "আগ্নেয়গিরি",
-                "icon": "🌋"
-              },
-              {
-                "text": "উল্কাপিণ্ড",
-                "icon": "☄️"
-              }
-            ],
-            "say": "এই বিশালাকার গর্তটি কি কোনো আগ্নেয়গিরির জ্বালামুখ, নাকি আকাশ থেকে ছিটকে আসা কোনো দানবীয় পাথর?"
-          },
-          {
-            "type": "footage",
-            "query": "Lonar lake green water",
-            "label": "লোনাড় লেক",
-            "other": "green lake",
-            "say": "ভারতের মহারাষ্ট্রে অবস্থিত লোনাড় লেকের দিকে তাকালে আপনার মনে হবে যেন কোনো বিশাল উল্কাপিণ্ড ঠিক এই মুহূর্তেই মাটিতে আছড়ে পড়েছে।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "dense forest aerial",
-            "label": "বনভূমি",
-            "other": "green forest",
-            "say": "চারপাশের সবুজ বনভূমির মাঝখানে হঠাৎ করে জেগে ওঠা এই হ্রদটি এক অদ্ভুত নীলচে-সবুজ রঙের পানির আধার।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "canyon wall cliff",
-            "label": "খাড়া দেওয়াল",
-            "other": "rock cliff drop",
-            "say": "আপনি যদি এর কিনারায় দাঁড়িয়ে নিচের দিকে তাকান, তবে দেখবেন চারপাশের পাথরের দেওয়ালগুলো খাড়াভাবে নিচে নেমে গেছে।",
-            "body": "earth"
-          },
-          {
-            "type": "body",
-            "say": "এর গভীরতা প্রায় ১৫০ মিটার, যা একটি ফুটবল মাঠ লম্বালম্বিভাবে খাড়া করে দিলে যত বড় হয় তার চেয়েও বেশি।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "alkaline lake water",
-            "label": "ক্ষারীয় পানি",
-            "other": "lake water",
-            "say": "বিজ্ঞানীরা অবাক হয়েছিলেন যখন দেখলেন, এখানকার পানি সাধারণ পানির চেয়েও অনেক বেশি ক্ষারীয়।",
-            "body": "earth"
-          },
-          {
-            "type": "explain",
-            "show": "flow",
-            "kind": "water",
-            "from": {
-              "text": "আবদ্ধ পানি",
-              "icon": "💧"
-            },
-            "to": {
-              "text": "বাষ্পীভবন",
-              "icon": "☀️"
-            },
-            "label": "খনিজ জমা",
-            "on": [
-              "বের",
-              "জমা"
-            ],
-            "say": "এর কারণ হলো, হ্রদটি আবদ্ধ হওয়ায় পানি বের হতে পারে না এবং চারপাশের শিলার খনিজ বাষ্পীভবনের মাধ্যমে জমা হয়েছে।"
-          },
-          {
-            "type": "footage",
-            "query": "impact crater rocks",
-            "label": "উল্কাপাতের পাথর",
-            "other": "melted rock",
-            "say": "উল্কাপাতের প্রচণ্ড তাপ ও চাপে এখানকার পাথর মুহূর্তের মধ্যে কাঁচের মতো তরল হয়ে ছড়িয়ে পড়লেও, পানির এমন ক্ষারীয় বৈশিষ্ট্যের পেছনে কাজ করেছে দীর্ঘদিনের প্রাকৃতিক প্রক্রিয়া।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "touching water drop",
-            "label": "পানির ফোঁটা",
-            "other": "water drop",
-            "say": "আপনি যদি সেই পানির একটি ফোঁটা আঙুলে নেন, তবে অনুভব করবেন সেটি সাবানের মতো পিচ্ছিল।",
-            "body": "earth"
-          },
-          {
-            "type": "explain",
-            "show": "history",
-            "items": [
-              {
-                "text": "প্রলয়ংকরী সংঘর্ষ",
-                "display": "লক্ষ বছর",
-                "icon": "☄️"
-              },
-              {
-                "text": "অনন্য হ্রদ",
-                "display": "বর্তমান",
-                "icon": "🌊"
-              }
-            ],
-            "say": "লক্ষ বছর আগেকার সেই প্রলয়ংকরী সংঘর্ষ আজও এই হ্রদটিকে পৃথিবীর অন্যান্য জলাশয় থেকে আলাদা করে রেখেছে।"
-          },
-          {
-            "type": "footage",
-            "query": "mysterious lake water",
-            "label": "রহস্যময় পানি",
-            "other": "lake surface",
-            "say": "অথচ, এত বছর পরও এই পানির রহস্য পুরোপুরি সমাধান করা আজও বিজ্ঞানীদের জন্য একটি বড় চ্যালেঞ্জ।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "pond in forest",
-            "label": "সাধারণ পুকুর",
-            "other": "small pond",
-            "say": "মানুষ মনে করেছিল এটি কোনো সাধারণ পুকুর, কিন্তু এটি আসলে মহাকাশ থেকে আসা এক বিশাল উপহারের স্মৃতিচিহ্ন।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "crater from above",
-            "label": "লোনাড় গর্ত",
-            "other": "impact crater",
-            "say": "পৃথিবীর বুকে থাকা এই রহস্যময় গর্তটি কি আপনার কাছে ভিনগ্রহের কোনো সংকেত বলে মনে হয়?",
-            "body": "earth"
-          }
-        ],
-        "thumbnail": {
-          "text": "মহাকাশ থেকে পড়া গর্ত",
-          "badge": "১৫০ মিটার",
-          "body": "earth"
-        },
         "mood": "mystery",
         "setting": "forest",
         "music": "Willow and the Light",
@@ -6860,8 +6717,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-23T10:41:28+00:00",
-        "file_id": "CQACAgUAAxkDAAP8ayu35DheYxy5p2biE4RBGKT84KcAAgslAAIVDFhVDK7bxKe7ZDY9BA"
+        "requested": "2026-12-23T12:57:54+00:00"
       },
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAP8ayu35DheYxy5p2biE4RBGKT84KcAAgslAAIVDFhVDK7bxKe7ZDY9BA",
