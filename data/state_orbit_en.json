@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182642,
-  "next_job_id": 22,
+  "next_job_id": 23,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -22,12 +22,10 @@
     "The Runaway Greenhouse Effect on Venus",
     "The Great Oxidation Event",
     "The Loneliness of the Last Star",
-    "Saturn's Ring Rain and the Death of its Rings"
+    "Saturn's Ring Rain and the Death of its Rings",
+    "The mystery of Oumuamua"
   ],
   "slots_done": {
-    "2026-12-16": [
-      "11:00"
-    ],
     "2026-12-17": [
       "06:15",
       "11:15",
@@ -57,6 +55,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-23": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -6303,6 +6304,47 @@
       "video_run": "51063918183",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBD2sqgadm7o5aF-x1rOgCmDySN48NAAKyIQACbP5ZVW8n77JVZyHDPQQ"
+    },
+    "22": {
+      "id": "22",
+      "status": "cloning",
+      "created": "2026-12-23T00:18:45+00:00",
+      "script": {
+        "topic": "The mystery of Oumuamua",
+        "title": "The First Visitor from Another Star",
+        "script": "An object the size of a skyscraper is currently sprinting through our solar system at speeds that defy gravity. You might think this is just another rock, but its strange path suggests something else is happening. Imagine standing on a frozen lake when a jagged, metallic cigar drifts silently overhead. It is longer than three football fields and tumbling end over end like a dying satellite. Telescopes first caught it in 2017, moving so fast that it had to come from another star entirely. Most space rocks get pulled in by the Sun, creating a predictable curve. This visitor did not follow the rules. It accelerated away from the Sun, gaining speed as if it were using a hidden engine. Gravity alone cannot explain that boost. You would expect to see a trail of gas or dust behind a comet, but this object left nothing. Its surface stayed clean. Perhaps it was a chunk of frozen hydrogen, melting away invisibly to push it forward. Others argue it could be something artificial, a piece of derelict technology left behind by a civilization we have never met. To understand the motion, think of a balloon. If you blow air into a balloon and release the neck, the escaping gas pushes it in the opposite direction. This visitor is essentially doing the same thing. By losing mass, it gains momentum. That explains the speed, but the sheer lack of a visible tail remains a baffling puzzle. We have never seen an object behave this way in all of human history. Even with the best cameras, it appeared only as a single pixel of light that flickered like a candle. It has already slipped back into the dark, leaving us with only questions. We are left wondering if this was a natural oddity or a brief glimpse of someone else's cosmic journey. If you could send a probe to intercept an object from another star, what would you want to find inside?",
+        "description": "Discover the mystery of Oumuamua, the first interstellar object to visit our solar system. We explore why this strange, skyscraper-sized visitor defied standard physics and what it might actually be.",
+        "tags": [
+          "Oumuamua",
+          "astronomy",
+          "interstellar object",
+          "space mystery",
+          "alien technology",
+          "solar system",
+          "astrophysics",
+          "space exploration",
+          "comets",
+          "exoplanets"
+        ],
+        "image_queries": [
+          "interstellar asteroid",
+          "telescope lens",
+          "solar system diagram",
+          "comet tail",
+          "space probe",
+          "deep space stars"
+        ]
+      },
+      "script_msg_id": 275,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T00:18:47+00:00"
+      }
     }
   },
   "reading": {
