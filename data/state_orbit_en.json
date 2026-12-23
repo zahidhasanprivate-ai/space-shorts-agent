@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182644,
-  "next_job_id": 24,
+  "next_job_id": 25,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -24,7 +24,8 @@
     "The Loneliness of the Last Star",
     "Saturn's Ring Rain and the Death of its Rings",
     "The mystery of Oumuamua",
-    "The Kugelblitz: Creating a Black Hole from Light"
+    "The Kugelblitz: Creating a Black Hole from Light",
+    "Jupiter's Volcanic Moon Io"
   ],
   "slots_done": {
     "2026-12-17": [
@@ -59,7 +60,8 @@
     ],
     "2026-12-23": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -6788,6 +6790,47 @@
       "video_run": "51274914106",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBIWsrf-p1juo1PhCE7ffroxCwLqkEAAKtIQACbP5hVWbZ3ItdaUTHPQQ"
+    },
+    "24": {
+      "id": "24",
+      "status": "cloning",
+      "created": "2026-12-23T10:31:12+00:00",
+      "script": {
+        "topic": "Jupiter's Volcanic Moon Io",
+        "title": "The Frozen Moon That Melts From the Inside Out",
+        "script": "Imagine walking across a world where the solid ground beneath your boots flexes up and down like a giant trampoline, rising high as a five-story building twice every single week. This is Io, Jupiter's innermost large moon and the most volcanic place in our solar system. How can a tiny rock trapped in the frozen vacuum of deep space generate enough heat to melt solid stone into lakes of glowing yellow lava?\n\nDistance from the Sun cannot warm it, because sunlight out near Jupiter is twenty-five times weaker than what hits your backyard on Earth. Solar rays barely warm Io's colorful surface past three hundred degrees below zero Fahrenheit. Yet over four hundred active volcanoes rip through its sulfur crust, blasting white-hot fountains of melted rock three hundred miles straight up into space.\n\nTo locate the hidden furnace, you must look at giant Jupiter itself. Jupiter weighs more than three hundred Earths combined, clutching Io in a gravitational grip so tight that it stretches the moon into an oval shape like a squished lemon. If Io orbited Jupiter alone, this stretched shape would stay frozen forever, and the moon would remain dead and cold.\n\nEuropa and Ganymede, Io's neighboring moons, ruin that quiet balance. Every time Io completes two laps around Jupiter, Europa finishes exactly one, while Ganymede completes half a lap. These outer moons line up and yank Io outward at the exact same spot every time, warping its circular path into an oval track.\n\nThis warped track changes Io’s distance from giant Jupiter every single day. When Io swings closer, Jupiter’s massive gravity grabs the moon harder and stretches its rocky interior outward. When Io drifts farther away, that grip relaxes, letting the world snap back toward a sphere.\n\nPicture squishing a heavy rubber ball continuously between your hands. Friction inside the rubber warms your palms after just a few seconds. Scale that rubber ball up to a world as large as our Moon, and that internal rubbing turns into an absolute inferno.\n\nThat relentless gravitational kneading grinds giant slabs of underground rock against each other. Friction heats the solid mantle until it liquefies into bubbling magma. Pressure builds under the crust, cracking the ground open and shooting molten rivers across the frozen wasteland.\n\nJupiter is flexing Io like a ball of clay, keeping its heart alive using gravity alone.\n\nWould you step onto a world that flexes beneath your feet?",
+        "description": "Discover how Jupiter's icy moon Io generates extreme underground heat and hundreds of active volcanoes. Learn how gravitational tidal flexing from Jupiter and neighboring moons squeezes Io's rocky core into liquid magma. Uncover the friction-driven mechanism behind the most volcanic world in the solar system.",
+        "tags": [
+          "Io",
+          "Jupiter",
+          "volcanoes",
+          "astronomy",
+          "space exploration",
+          "tidal flexing",
+          "solar system",
+          "moons of Jupiter",
+          "space science",
+          "astrophysics"
+        ],
+        "image_queries": [
+          "Io moon",
+          "Io volcano",
+          "Jupiter planet",
+          "Europa moon",
+          "Io lava surface",
+          "Io eruption"
+        ]
+      },
+      "script_msg_id": 293,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T10:31:14+00:00"
+      }
     }
   },
   "reading": {
