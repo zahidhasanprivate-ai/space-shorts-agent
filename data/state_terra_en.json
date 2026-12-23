@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235197,
-  "next_job_id": 23,
+  "next_job_id": 24,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -23,7 +23,8 @@
     "The Immortal Jellyfish",
     "The Immortal Forest of Pando",
     "The Giant Siphonophore of Ningaloo",
-    "The Morning Glory Cloud"
+    "The Morning Glory Cloud",
+    "The Immortal Hydras"
   ],
   "slots_done": {
     "2026-12-17": [
@@ -57,7 +58,8 @@
       "16:20"
     ],
     "2026-12-23": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -6736,6 +6738,47 @@
       "video_run": "51225141217",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAP0ays3nwnIJKvOWtzUioLwOZ5nF0UAAtAiAAJ8XlhV5ayoXzHaEKM9BA"
+    },
+    "23": {
+      "id": "23",
+      "status": "cloning",
+      "created": "2026-12-23T05:25:05+00:00",
+      "script": {
+        "topic": "The Immortal Hydras",
+        "title": "The Animal That Refuses To Age",
+        "script": "Imagine a tiny creature that looks like a translucent thread, yet never grows old or dies of natural causes. You are looking at a Hydra, an animal no bigger than your fingernail. How does this creature cheat the very concept of biological aging that governs most other living things on Earth? Most animals, including you, have cells that wear out and lose the ability to divide. Your body slowly loses the strength to repair these damaged parts over time. A Hydra works differently because its entire body is basically a tube of stem cells. These cells act like a group of endlessly active construction workers. They constantly divide and push older, used cells toward the tips of the tentacles or the foot. These old cells then drop off and float away into the water. Because this turnover is constant, the Hydra is never actually living in an old body. It is as if you replaced every single brick in your house once a week, keeping the structure forever brand new. You would find these creatures clinging to the stems of underwater plants in freshwater ponds. They stretch out their sticky tentacles like fishing lines to catch tiny floating snacks. If you cut a Hydra into tiny pieces, each fragment survives and starts building a new, complete body. Its secret lies in a special group of genes that keep the cells in a permanent state of youth. This means the animal does not experience the physical decline that leads to death in humans. Scientists study these little tubes to understand if we might one day unlock the secrets of cellular repair. You could be looking at a map for human longevity, written in the body of a creature as simple as a string. Yet, this creature remains a wild, living paradox in the middle of a muddy pond. Nature designed a way to bypass the end of life, hiding the proof in plain sight right under our feet. What do you think would happen if humans shared this ability to regenerate like a Hydra?",
+        "description": "Discover the biological miracle of the Hydra, a tiny freshwater creature that never ages. This video explains how constant stem cell renewal allows them to cheat death.",
+        "tags": [
+          "Hydra",
+          "biology",
+          "immortality",
+          "nature",
+          "science",
+          "stem cells",
+          "freshwater animals",
+          "longevity",
+          "evolution",
+          "creatures"
+        ],
+        "image_queries": [
+          "Hydra under microscope",
+          "freshwater pond",
+          "stem cells under microscope",
+          "hydra tentacles",
+          "hydra regenerating",
+          "pond life"
+        ]
+      },
+      "script_msg_id": 248,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T05:25:06+00:00"
+      }
     }
   }
 }
