@@ -10212,5 +10212,8 @@
         "requested": "2026-12-23T10:38:55+00:00"
       }
     }
+  },
+  "settings": {
+    "voice_model": "ft"
   }
 }
