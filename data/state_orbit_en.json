@@ -6569,7 +6569,7 @@
     },
     "23": {
       "id": "23",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T05:17:39+00:00",
       "script": {
         "topic": "The Kugelblitz: Creating a Black Hole from Light",
@@ -6595,19 +6595,199 @@
           "black hole",
           "early universe",
           "nebula"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Imagine shining a laser so bright that it collapses into a hole in the fabric of space."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "asteroid",
+            "say": "You are holding a flashlight, but instead of illuminating the room, your beam is so dense it begins to warp reality."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "How could mere light, which has no mass, ever crush itself into a black hole?"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "earth",
+            "say": "Gravity is the key, because mass and energy are two sides of the same coin."
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "say": "According to Einstein, energy exerts a gravitational pull just like solid matter does.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "comet",
+            "say": "If you pack enough energy into one tiny spot, that gravity becomes so intense that space curves around it."
+          },
+          {
+            "type": "footage",
+            "query": "lightning storm",
+            "label": "Ball lightning",
+            "other": "storm",
+            "say": "This is a Kugelblitz, a German word for ball lightning, but far more terrifying.",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "energy",
+            "out_label": "gravity",
+            "wins": "out",
+            "say": "To build one, you would need to focus a staggering amount of light into a sphere smaller than an atom.",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "weight",
+            "value": 1.0,
+            "ref_value": 8.0,
+            "display": "1 nanometer",
+            "ref_display": "8 billion",
+            "label": "Size",
+            "ref_label": "Humans",
+            "say": "Think of all the power produced by every human on Earth, multiplied a billion times, and squeezed into a space far below a nanometer wide."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "The light would get so hot that it would glow brighter than a thousand suns, yet it would stay trapped."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "asteroid",
+            "say": "As you pack more photons into that tiny point, the gravitational pull reaches a breaking point."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "comet",
+            "say": "Suddenly, the light can no longer move outward."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "asteroid",
+            "say": "It orbits itself, trapped by the gravity created by its own energy."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "pure light",
+                "icon": "💡"
+              },
+              {
+                "text": "space folds",
+                "icon": "🌀"
+              },
+              {
+                "text": "infinite density",
+                "icon": "⚫"
+              }
+            ],
+            "say": "The space inside that sphere folds in on itself, forming a point of infinite density."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "sunshine",
+                "icon": "☀️"
+              },
+              {
+                "text": "black hole",
+                "icon": "⚫"
+              }
+            ],
+            "say": "You have created a black hole, not from lead or iron, but from pure, concentrated sunshine."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "asteroid",
+            "say": "This object would then start acting like any other black hole, pulling in dust and gas while slowly evaporating through radiation."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Scientists think these might have formed in the early universe, when heat was concentrated in tiny pockets everywhere."
+          },
+          {
+            "type": "footage",
+            "query": "telescope",
+            "label": "Deep space telescope",
+            "other": "space telescope",
+            "say": "We have never seen one, because the energy required exceeds anything we can currently build.",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "light",
+            "out_label": "gravity cage",
+            "wins": "out",
+            "say": "You are staring at a light that has literally become a cage for itself.",
+            "icon": "💡"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "If you could build a star-sized laser, what would you use it to destroy first?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Light Hole",
+          "badge": "1 atom",
+          "body": "black_hole"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Redletter",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 284,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 288,
+      "video_file_id": "BAACAgUAAxkDAAIBIGsrf-lLpIcb1MMkncFn-fDaPOANAAKsIQACbP5hVR2HRqUP2xkZPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-23T05:40:58+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBHmsrdefmPl8gIk_8nhcjlgg77rDOAAKHIQACbP5hVX5zwaWwHRKuPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBHmsrdefmPl8gIk_8nhcjlgg77rDOAAKHIQACbP5hVX5zwaWwHRKuPQQ",
+      "video_run": "51274914106",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBIWsrf-p1juo1PhCE7ffroxCwLqkEAAKtIQACbP5hVWbZ3ItdaUTHPQQ"
     }
   },
   "reading": {
