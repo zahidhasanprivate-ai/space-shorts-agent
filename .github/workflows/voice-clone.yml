@@ -31,6 +31,10 @@ on:
         description: "Mark of the script version to read (set by the agent)"
         required: false
         default: ""
+      reading_run:
+        description: "For a sample: use the reading of this earlier run (to compare two models on one reading)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -99,6 +103,12 @@ jobs:
             rm -rf work/clone_in
             gh run download "$id" -n clone-in -D work/clone_in 2>/dev/null && echo "reading of run $id" && break
           done < runs.txt || true
+      - name: The reading of another sample
+        if: inputs.job_id == '' && inputs.reading_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          READING_RUN: ${{ inputs.reading_run }}
+        run: gh run download "$READING_RUN" -n clone-in -D work/clone_in
       - id: prep
         env:
           CLONE_TEXT_ID: ${{ inputs.text_id }}

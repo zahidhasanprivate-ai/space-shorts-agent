@@ -124,6 +124,14 @@ def prepare(outdir: Path) -> None:
         state = _state_with(target)
         if _reuse(outdir, target, state["jobs"][target]["script"]["script"], _model(state)):
             return
+    elif (outdir / "meta.json").exists():  # a sample with the reading of an earlier one: only the model differs
+        meta = json.loads((outdir / "meta.json").read_text())
+        if meta["job"]:
+            raise SystemExit("that reading belongs to a video, not to a sample")
+        (outdir / "meta.json").write_text(json.dumps(dict(meta, model=_model(state)), ensure_ascii=False))
+        print(f"  the reading of an earlier sample: {meta['pieces']} pieces", flush=True)
+        _announce(meta["pieces"])
+        return
     shutil.rmtree(outdir, ignore_errors=True)
     outdir.mkdir(parents=True, exist_ok=True)
     work = config.WORK_DIR / "clonejob"
@@ -168,7 +176,7 @@ def prepare(outdir: Path) -> None:
         src = outdir / "source.wav"
     else:
         text = os.environ.get("CLONE_TEXT") or ct._test_text(state, words=50)
-        src = ct.gemini_speak(text, VOICE, outdir / "source.wav", style=ct.dramatic_style())
+        src = shutil.copy(ct.speak_all([text], VOICE, work, ct.dramatic_style())[0], outdir / "source.wav")
     # from the source's pitch to yours. Every piece follows the pitch of the half minute around it: if the
     # reader slowly becomes higher or lower, the finished voice is still yours all along
     yours, track = ct._pitch(ref), ct.pitch_track(src)
