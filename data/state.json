@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818166,
+  "telegram_offset": 284818167,
   "next_job_id": 44,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -9900,7 +9900,7 @@
     },
     "43": {
       "id": "43",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T05:15:49+00:00",
       "script": {
         "topic": "The Great Silence and the Fermi Paradox",
@@ -10154,7 +10154,7 @@
       "script_msg_id": 777,
       "video_msg_id": 781,
       "video_file_id": "BAACAgUAAxkDAAIDDWsreO6SF4XQOCjw6m_lWyoTN5XkAAKAJwACm6tZVZFCQI00zN8GPQQ",
-      "youtube_id": null,
+      "youtube_id": "FYO9BN9THVk",
       "parts": [],
       "part_voices": {},
       "clone": {
