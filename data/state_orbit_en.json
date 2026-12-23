@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182643,
-  "next_job_id": 23,
+  "next_job_id": 24,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -23,7 +23,8 @@
     "The Great Oxidation Event",
     "The Loneliness of the Last Star",
     "Saturn's Ring Rain and the Death of its Rings",
-    "The mystery of Oumuamua"
+    "The mystery of Oumuamua",
+    "The Kugelblitz: Creating a Black Hole from Light"
   ],
   "slots_done": {
     "2026-12-17": [
@@ -57,7 +58,8 @@
       "16:15"
     ],
     "2026-12-23": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -6564,6 +6566,47 @@
       "video_run": "51223001256",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBGGsrNYaZJtnswA1FWdMe9INYQC5uAAL5IAACbP5hVUMIyFAFadjNPQQ"
+    },
+    "23": {
+      "id": "23",
+      "status": "cloning",
+      "created": "2026-12-23T05:17:39+00:00",
+      "script": {
+        "topic": "The Kugelblitz: Creating a Black Hole from Light",
+        "title": "Could You Build a Black Hole Out of Light?",
+        "script": "Imagine shining a laser so bright that it collapses into a hole in the fabric of space. You are holding a flashlight, but instead of illuminating the room, your beam is so dense it begins to warp reality. How could mere light, which has no mass, ever crush itself into a black hole? Gravity is the key, because mass and energy are two sides of the same coin. According to Einstein, energy exerts a gravitational pull just like solid matter does. If you pack enough energy into one tiny spot, that gravity becomes so intense that space curves around it. This is a Kugelblitz, a German word for ball lightning, but far more terrifying. To build one, you would need to focus a staggering amount of light into a sphere smaller than an atom. Think of all the power produced by every human on Earth, multiplied a billion times, and squeezed into a space far below a nanometer wide. The light would get so hot that it would glow brighter than a thousand suns, yet it would stay trapped. As you pack more photons into that tiny point, the gravitational pull reaches a breaking point. Suddenly, the light can no longer move outward. It orbits itself, trapped by the gravity created by its own energy. The space inside that sphere folds in on itself, forming a point of infinite density. You have created a black hole, not from lead or iron, but from pure, concentrated sunshine. This object would then start acting like any other black hole, pulling in dust and gas while slowly evaporating through radiation. Scientists think these might have formed in the early universe, when heat was concentrated in tiny pockets everywhere. We have never seen one, because the energy required exceeds anything we can currently build. You are staring at a light that has literally become a cage for itself. If you could build a star-sized laser, what would you use it to destroy first?",
+        "description": "Discover the Kugelblitz, a theoretical black hole formed entirely from concentrated light. We explore how energy warps spacetime and the immense power required to make one.",
+        "tags": [
+          "Kugelblitz",
+          "Black Holes",
+          "Physics",
+          "General Relativity",
+          "Space",
+          "Light",
+          "Astrophysics",
+          "Energy",
+          "Science Explained",
+          "Universe"
+        ],
+        "image_queries": [
+          "laser beam",
+          "Einstein portrait",
+          "glowing plasma",
+          "black hole",
+          "early universe",
+          "nebula"
+        ]
+      },
+      "script_msg_id": 284,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T05:17:40+00:00"
+      }
     }
   },
   "reading": {
