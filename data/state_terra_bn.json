@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383632,
+  "telegram_offset": 824383633,
   "next_job_id": 24,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -6076,7 +6076,7 @@
     },
     "23": {
       "id": "23",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T00:30:02+00:00",
       "script": {
         "topic": "The Immortal Hydras",
@@ -6423,7 +6423,7 @@
       "script_msg_id": 232,
       "video_msg_id": 236,
       "video_file_id": "BAACAgUAAxkDAAPsays0FeQNvIC1U2yrZoiO5Fim1I8AAvciAAIVDFhVq2oSNwiwfFQ9BA",
-      "youtube_id": null,
+      "youtube_id": "7GxtyGfEXek",
       "parts": [],
       "part_voices": {},
       "clone": {
