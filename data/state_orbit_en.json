@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182643,
+  "telegram_offset": 265182644,
   "next_job_id": 24,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -6569,7 +6569,7 @@
     },
     "23": {
       "id": "23",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T05:17:39+00:00",
       "script": {
         "topic": "The Kugelblitz: Creating a Black Hole from Light",
@@ -6774,7 +6774,7 @@
       "script_msg_id": 284,
       "video_msg_id": 288,
       "video_file_id": "BAACAgUAAxkDAAIBIGsrf-lLpIcb1MMkncFn-fDaPOANAAKsIQACbP5hVR2HRqUP2xkZPQQ",
-      "youtube_id": null,
+      "youtube_id": "xGtuz6UeYHk",
       "parts": [],
       "part_voices": {},
       "clone": {
