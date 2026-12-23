@@ -6414,7 +6414,7 @@
     },
     "22": {
       "id": "22",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T00:22:48+00:00",
       "script": {
         "topic": "The Morning Glory Cloud",
@@ -6440,18 +6440,302 @@
           "roll cloud",
           "glider aircraft",
           "Gulf of Carpentaria"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine standing on an isolated Australian beach as a solid wall of white tube cloud a thousand kilometers long rolls toward you out of the blue sky.",
+            "query": "morning glory cloud",
+            "other": "roll cloud",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -17.4933,
+            "lon": 139.5144,
+            "label": "Gulf of Carpentaria",
+            "say": "This atmospheric wave sweeps through the air at sixty kilometers an hour,",
+            "value": "60 km/h",
+            "on": [
+              "sixty"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "swallowing the morning sun and shaking the palm trees with violent winds.",
+            "query": "palm trees wind",
+            "other": "storm winds",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Pilots travel from across the globe to surf this giant sky wave,",
+            "query": "glider soaring",
+            "other": "sailplane flight",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "yet for decades, atmospheric scientists could not explain why this phenomenon forms almost exclusively over one isolated ocean bay.",
+            "mark": "question"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "say": "What hidden engine rolls millions of tons of air into a perfect spinning cylinder that stretches from one horizon to the other?",
+            "items": [
+              {
+                "text": "sea breeze",
+                "icon": "🌊"
+              },
+              {
+                "text": "air collision",
+                "icon": "💨"
+              },
+              {
+                "text": "rolling cylinder",
+                "icon": "🌀"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": -14.9157,
+            "lon": 143.5953,
+            "label": "Cape York Peninsula",
+            "say": "To see how it works, you must look at a narrow strip of northern land called the Cape York Peninsula."
+          },
+          {
+            "type": "footage",
+            "say": "Every morning in spring, intense tropical sunlight bakes the dry ground.",
+            "query": "desert sun",
+            "other": "sunny dry ground",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "dry ground",
+              "icon": "🏜️"
+            },
+            "label": "heating",
+            "say": "This heat forces the air to expand and surge upward,",
+            "on": [
+              "upward"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "drawing in cool ocean air from two opposite coastlines at the same time.",
+            "query": "ocean waves coast",
+            "other": "coastline aerial",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "east breeze",
+            "out_label": "west breeze",
+            "say": "These two sea breezes rush toward each other like two speeding city buses on a narrow road.",
+            "on": [
+              "other"
+            ],
+            "icon": "🚌"
+          },
+          {
+            "type": "footage",
+            "say": "When they collide over the middle of the peninsula,",
+            "query": "wind convergence",
+            "other": "clouds meeting",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "air collision",
+              "icon": "💨"
+            },
+            "to": {
+              "text": "sky updraft",
+              "icon": "☁️"
+            },
+            "label": "upward rush",
+            "say": "the trapped air has nowhere to go but straight up into the sky.",
+            "on": [
+              "sky"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That explosive updraft punches into the atmosphere,",
+            "query": "cumulus cloud rising",
+            "other": "strong updraft",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "storm",
+            "say": "creating a massive wave of high pressure that rolls westward across the Gulf of Carpentaria.",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "Now watch what happens inside that invisible moving wave.",
+            "query": "roll cloud front",
+            "other": "morning glory cloud",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "water vapor",
+            "to_label": "cloud droplets",
+            "say": "As the front of the wave forces moist air upward, the temperature drops.",
+            "on": [
+              "drops"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That sudden cooling turns invisible water vapor into dense cloud droplets,",
+            "query": "fog forming",
+            "other": "cloud formation",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "building the front edge of a massive white roll.",
+            "query": "roll cloud close",
+            "other": "tube cloud",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "But as the wave moves forward, the air at the back of the crest falls toward the surface.",
+            "query": "downdraft sky",
+            "other": "sinking air",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "kind": "water",
+            "squeeze": false,
+            "hot": true,
+            "from_label": "cloud droplets",
+            "to_label": "invisible gas",
+            "say": "Sinking air heats up fast, causing the liquid droplets to evaporate back into invisible gas.",
+            "on": [
+              "fast"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "So you are not actually watching a cloud moving across the sky like a floating raft.",
+            "query": "cumulus cloud drifting",
+            "other": "cloud sky",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You are watching a localized atmospheric wave where cloud material is born at the front and destroyed at the back every single second.",
+            "query": "wave breaking ocean",
+            "other": "wave crest",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The twist is that the cloud cylinder is continuously vanishing and recreating itself while maintaining its shape.",
+            "query": "roll cloud aerial",
+            "other": "tube cloud sky",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you ride a glider into the rising front wall,",
+            "query": "cockpit view glider",
+            "other": "pilot flying",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "updraft lift",
+            "out_label": "gravity",
+            "wins": "in",
+            "say": "the updraft pushes against your wings like a high-speed elevator,",
+            "on": [
+              "elevator"
+            ],
+            "icon": "✈️"
+          },
+          {
+            "type": "footage",
+            "say": "letting you glide along the rolling cylinder for hundreds of kilometers.",
+            "query": "glider soaring clouds",
+            "other": "sailplane wave",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to fly a glider along the front edge of this giant cloud?",
+            "query": "morning glory cloud sunset",
+            "other": "giant roll cloud",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Giant Sky Wave",
+          "badge": "1,000 km",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "sky",
+        "music": "Shores of Avalon",
+        "credits": [
+          "John D.  from Pasadena, USA (CC BY 2.0), Rising sun at Elephants Knees, Anza Borrego D",
+          "en:User:Tim101 (CC BY 3.0), Roll Cloud 001",
+          "Mark Skipper  from Cambridge, UK (CC BY 2.0), Aerotowing view from glider",
+          "Felix Dance (CC BY 2.0), 20160830061956 - Sunrise clouds in a paddock,",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 239,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 243,
+      "video_file_id": "BAACAgUAAxkDAAPzays3na9Vop8fzlYZDamDIzO1leUAAs8iAAJ8XlhVCGza7huPJbo9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-23T00:22:50+00:00"
-      }
+        "requested": "2026-12-23T00:22:50+00:00",
+        "file_id": "CQACAgUAAxkDAAPxaystH-Gap5zZlbyP-ijN4j9O-kYAAr8iAAJ8XlhVEuq7eAihvwQ9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPxaystH-Gap5zZlbyP-ijN4j9O-kYAAr8iAAJ8XlhVEuq7eAihvwQ9BA",
+      "video_run": "51225141217",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAP0ays3nwnIJKvOWtzUioLwOZ5nF0UAAtAiAAJ8XlhV5ayoXzHaEKM9BA"
     }
   }
 }
