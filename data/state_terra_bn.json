@@ -6441,7 +6441,7 @@
     },
     "24": {
       "id": "24",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T05:31:57+00:00",
       "script": {
         "topic": "The singing sands of Badain Jaran Desert",
@@ -6468,18 +6468,199 @@
           "desert landscape",
           "sandy wind pattern",
           "geology desert science"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "আপনি কি কখনো এমন মরুভূমিতে হেঁটেছেন যেখানে আপনার পায়ের নিচ থেকে অদ্ভুত সুর ভেসে আসে?"
+          },
+          {
+            "type": "body",
+            "globe": {
+              "lat": 38.9,
+              "lon": 102.5,
+              "label": "বাদান জ্যারান"
+            },
+            "say": "চীনের বাদান জ্যারান মরুভূমিতে বিশাল বালিয়াড়িগুলো মাঝে মাঝে তীব্র গর্জন বা বাঁশির মতো শব্দ করে ওঠে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "singing sand dunes",
+            "label": "মরুভূমির বালিয়াড়ি",
+            "other": "desert dunes",
+            "say": "আপনি যখন সেখানে হাঁটবেন, মনে হবে আপনার পায়ের নিচে কোনো বিশাল অর্গান বা বাদ্যযন্ত্র লুকানো আছে।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এই শব্দ কেন হয় তা জানতে চাইলে আপনাকে প্রথমে বালির দানার সূক্ষ্ম গঠনের দিকে তাকাতে হবে। প্রতিটি বালির দানার গায়ে সিলিকার খুব পাতলা আবরণ থাকে। রোদে পুড়ে এই আস্তরণ মসৃণ হয়ে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sand grain microscope",
+            "label": "বালির দানা",
+            "other": "sand particle",
+            "say": "আপনি যখন বালির ওপর পা রাখেন, তখন ঘর্ষণের কারণে দানাগুলো একে অপরের সাথে দ্রুত নড়াচড়া করতে থাকে।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এই ঘর্ষণ থেকে উৎপন্ন কম্পন বাতাসের সাথে মিশে শব্দের জন্ম দেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sand sliding down dune",
+            "label": "বালি ধস",
+            "other": "sand avalanche",
+            "say": "আপনি যদি মরুভূমির ওপর থেকে বালি নিচে গড়িয়ে দেন, তবে দেখবেন সেই বালি যেন সুর তৈরি করছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "guitar strings vibrating",
+            "label": "গিটারের তার",
+            "other": "string vibration",
+            "say": "বিষয়টি অনেকটা গিটারের তার টানলে যেমন শব্দ বের হয়, ঠিক তেমনই।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "বাতাসের গতি",
+                "icon": "💨"
+              },
+              {
+                "text": "শব্দ সৃষ্টি",
+                "icon": "🔊"
+              },
+              {
+                "text": "বিশাল সুর",
+                "icon": "🎶"
+              }
+            ],
+            "say": "হাজার হাজার বালির দানা একসাথে কাঁপতে কাঁপতে বিশাল এক সুরের সৃষ্টি করে।"
+          },
+          {
+            "type": "footage",
+            "query": "airplane engine roar",
+            "label": "উড়োজাহাজের ইঞ্জিন",
+            "other": "jet engine",
+            "say": "বালির এই শব্দ অনেক সময় একটি উড়োজাহাজের ইঞ্জিনের গর্জনকেও হার মানায়।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "আপনি যদি বালিয়াড়ির চূড়ায় দাঁড়িয়ে থাকেন, তবে পায়ের নিচের কম্পন আপনার শরীর পর্যন্ত পৌঁছে যাবে।"
+          },
+          {
+            "type": "footage",
+            "query": "desert rain storm",
+            "label": "মরুভূমির বৃষ্টি",
+            "other": "rain on sand",
+            "say": "তবে বৃষ্টির সময় এই বালু একদম চুপ হয়ে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "আঠালো ভাব",
+            "out_label": "চলন শক্তি",
+            "wins": "in",
+            "say": "পানি বালিকে আঠালো করে ফেলে, ফলে দানাগুলো আর নড়তে পারে না।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "wet sand texture",
+            "label": "ভেজা বালি",
+            "other": "wet sand",
+            "say": "আঠালো বালি দানাগুলো একে অপরের সাথে আটকে থাকায় কোনো সুর তৈরি হতে পারে না।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "শুষ্ক আবহাওয়া",
+                "icon": "☀️"
+              },
+              {
+                "text": "বালি শুকানো",
+                "icon": "🏜️"
+              },
+              {
+                "text": "গান গাওয়া",
+                "icon": "🎵"
+              }
+            ],
+            "say": "শুষ্ক আবহাওয়ায় আবার যখন বালি শুকিয়ে যায়, তখন তারা আবার গান গাইতে শুরু করে।"
+          },
+          {
+            "type": "footage",
+            "query": "musical box mechanism",
+            "label": "মিউজিক বক্স",
+            "other": "music box",
+            "say": "পৃথিবীর কোনো কোনো স্থানে প্রকৃতি নিজেই যেন একটি জীবন্ত মিউজিক বক্স।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মরুভূমির সুর",
+                "display": "১",
+                "icon": "🏜️"
+              },
+              {
+                "text": "সাগরের গর্জন",
+                "display": "২",
+                "icon": "🌊"
+              }
+            ],
+            "say": "আপনি কি কখনো এমন কোনো জায়গা দেখেছেন যেখানে প্রকৃতি অদ্ভুত কোনো শব্দ তৈরি করে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "গান গাওয়া বালি",
+          "badge": "অদ্ভুত সুর",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Lost Frontier",
+        "credits": [
+          "Couch-scratching-cats (CC BY 1.0), Sand Particles",
+          "Great Sand Dunes National Park and Prese (CC BY 2.0), Girls Sand Sledding (15186239719)",
+          "Tony Hisgett  from Birmingham, UK (CC BY 2.0), Eurofighter Jet Engine (5828351160)",
+          "Syrio (CC BY-SA 4.0), Meccanismo di carillon Sankyo in funzione.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 241,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 245,
+      "video_file_id": "BAACAgUAAxkDAAP1ayt2RvFLHNI82U6L_0m26im9sUMAAjAkAAIVDFhVTZtTOpRTaxo9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-23T05:31:58+00:00"
-      }
+        "requested": "2026-12-23T05:31:58+00:00",
+        "file_id": "CQACAgUAAxkDAAPzaytttx9AgINSVZNdZk8f70Fho14AAg4kAAIVDFhVH_A4ouRqUpM9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPzaytttx9AgINSVZNdZk8f70Fho14AAg4kAAIVDFhVH_A4ouRqUpM9BA",
+      "video_run": "51268919458",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAP2ayt2Rxdh4I8hD7sU6qHMpMBbQC0AAjEkAAIVDFhVAAE-4-CHVTSSPQQ"
     }
   }
 }
