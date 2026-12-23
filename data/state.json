@@ -10172,7 +10172,7 @@
     },
     "44": {
       "id": "44",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T10:38:53+00:00",
       "script": {
         "topic": "The Loneliest Black Hole: Wandering Black Holes",
@@ -10202,26 +10202,230 @@
         ],
         "mood": "tense",
         "setting": "space",
-        "music": "Simplex",
+        "music": "Redletter",
         "credits": [
           "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আপনার মাথার ওপরের শান্ত আকাশটি আসলে এক বিশাল শিকারির আড্ডাখানা।"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 99.0,
+            "display": "অদৃশ্য",
+            "label": "গ্যালাক্সির ব্ল্যাক হোল",
+            "parts": [
+              "আমাদের",
+              "গ্যালাক্সিতে"
+            ],
+            "on": [
+              "আমাদের",
+              "গ্যালাক্সিতে"
+            ],
+            "say": "আমাদের গ্যালাক্সিতে লক্ষ লক্ষ ব্ল্যাক হোল লুকিয়ে আছে, যাদের আমরা খালি চোখে দেখতে পাই না।"
+          },
+          {
+            "type": "body",
+            "say": "এই ব্ল্যাক হোলগুলো কি এক জায়গায় স্থির থাকে, নাকি মহাকাশে ঘুরে বেড়ায়?",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "আপনি যদি মহাকাশের গভীর অন্ধকারে ভাসতেন, তবে হয়তো আপনার অজান্তেই এমন এক দানবের মুখোমুখি হতেন।"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "black_hole",
+            "say": "একটি ব্ল্যাক হোল তৈরির সময় যখন বিশাল নক্ষত্রের মৃত্যু ঘটে, তখন প্রচণ্ড বিস্ফোরণ ঘটে।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "neutron_star",
+            "say": "সেই ধাক্কায় নক্ষত্রের মৃতদেহটি উল্টোদিকের গতিতে মহাকাশে ছিটকে পড়ে।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "এটি অনেকটা আগ্নেয়াস্ত্র থেকে বের হওয়া গুলির মতো।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "value": "১০০ কিমি",
+            "say": "আমাদের গ্যালাক্সির কেন্দ্র থেকে প্রতি সেকেন্ডে শত শত কিলোমিটার বেগে ছুটে চলেছে অনেক ব্ল্যাক হোল।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "galaxy",
+            "orbiter": "black_hole",
+            "say": "এদের কোনো নির্দিষ্ট পথ নেই, নেই কোনো নক্ষত্রের আশ্রয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "nebula",
+            "say": "কোনো গ্যাস মেঘের সাথে এদের দেখা হলে এরা সাথে সাথে তা গিলে ফেলে।"
+          },
+          {
+            "type": "footage",
+            "query": "X-ray nebula",
+            "label": "এক্স-রে বিকিরণ",
+            "other": "supernova remnant",
+            "say": "এই খাবার খাওয়ার সময় এরা এক্স-রে রশ্মি ছাড়ে, যা থেকে আমরা এদের অস্তিত্ব বুঝতে পারি।",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পৃথিবী",
+                "body": "earth"
+              },
+              {
+                "text": "ব্ল্যাক হোল",
+                "display": "ছোট আকার",
+                "body": "black_hole"
+              }
+            ],
+            "say": "এদের আকার আমাদের পৃথিবীর চেয়ে ছোট হলেও ভর অনেক বেশি।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "একটি বড় ব্ল্যাক হোলের কাছে একটি ফুটবল মাঠের মতো বস্তু নিয়ে এলে সেটি মুহূর্তেই সুতোর মতো লম্বা হয়ে যাবে।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "কাছাকাছি অবস্থান",
+                "icon": "🌌"
+              },
+              {
+                "text": "প্রথম সেকেন্ড",
+                "icon": "⏳"
+              },
+              {
+                "text": "অবুঝ অবস্থা",
+                "icon": "❓"
+              }
+            ],
+            "say": "আপনি যদি এমন একটি ব্ল্যাক হোলের কাছে থাকতেন, তবে প্রথম কয়েক সেকেন্ডে আপনি কিছুই বুঝতেন না।"
+          },
+          {
+            "type": "body",
+            "say": "মহাকর্ষ বল আপনার শরীরের প্রতিটি অণুকে ছিঁড়ে আলাদা করতে শুরু করত।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "earth",
+            "say": "এক কাপ চা শেষ হওয়ার আগেই আপনার অস্তিত্ব হারিয়ে যেত এই মহাজাগতিক অন্ধকারের গহ্বরে।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "নিঃশব্দ",
+                "icon": "👤"
+              },
+              {
+                "text": "ঘাতক",
+                "icon": "⚔️"
+              },
+              {
+                "text": "ব্ল্যাক হোল",
+                "icon": "⚫"
+              }
+            ],
+            "say": "ব্ল্যাক হোলগুলো আসলে এক একটি নিঃশব্দ ঘাতক।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "Milky Way",
+            "say": "এরা নিঃশব্দে আমাদের গ্যালাক্সির ভেতর দিয়ে ছুটে বেড়াচ্ছে।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "গ্রহ",
+              "body": "earth"
+            },
+            "to": {
+              "text": "ব্ল্যাক হোল",
+              "body": "black_hole"
+            },
+            "label": "চিরতরে হারানো",
+            "say": "পৃথিবীর মতো কোনো গ্রহ যদি এদের সামনে পড়ে, তবে তা চিরতরে হারিয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "sun",
+            "say": "আমাদের সূর্যের মতো নক্ষত্রও এদের কবলে পড়ে ছাই হয়ে যেতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "space telescope",
+            "label": "মহাকাশ টেলিস্কোপ",
+            "other": "observatory",
+            "say": "বিজ্ঞানীরা টেলিস্কোপ দিয়ে এদের গতিবিধি পর্যবেক্ষণ করছেন যাতে বিপদের পূর্বাভাস পাওয়া যায়।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "say": "এই অদৃশ্য দানবরা আমাদের সৌরজগতের পাশ দিয়ে চলে গেলে কী ঘটবে তা এখনো রহস্য।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "এখন প্রশ্ন হলো, আমাদের পৃথিবীর কাছাকাছি কোনো ব্ল্যাক হোল থাকলে আপনি কি তা আগেভাগে টের পাবেন?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "অদৃশ্য খুনি ব্ল্যাক হোল",
+          "badge": "শত শত কিমি বেগে",
+          "body": "black_hole"
+        }
       },
       "script_msg_id": 786,
-      "video_msg_id": 794,
-      "video_file_id": "BAACAgUAAxkDAAIDGmsrxMusbBOURkepbPy2-Ad4ItpaAAKDIwACm6thVS2IpRslSep0PQQ",
+      "video_msg_id": 801,
+      "video_file_id": "BAACAgUAAxkDAAIDIWsr4qQGJqM5ncprXUBPA9rJdWyOAAKxIwACm6thVaL-oz3E3EG5PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-23T12:56:54+00:00"
+        "requested": "2026-12-23T12:56:54+00:00",
+        "file_id": "CQACAgUAAxkDAAIDH2sr16Vak6alQ9htMCvhNcoJHqEWAAKhIwACm6thVaCk4lYrCFB_PQQ"
       },
       "voice_cloned": true,
-      "voice_file_id": "CQACAgUAAxkDAAIDGGsruRSEZdU8-gSqtJ9OYt_fCUAbAAJwIwACm6thVR0Yg_uiRLWOPQQ",
-      "video_run": "51328132175",
+      "voice_file_id": "CQACAgUAAxkDAAIDH2sr16Vak6alQ9htMCvhNcoJHqEWAAKhIwACm6thVaCk4lYrCFB_PQQ",
+      "video_run": "51353819038",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIDG2srxM3kwoTb1mt6R-akD3XGW7sHAAKEIwACm6thVfkpKw4dNRDOPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIDImsr4qZFJ7u4VkA6agkiD36NQ_BlAAKyIwACm6thVQ15P538XL9fPQQ"
     }
   },
   "settings": {
