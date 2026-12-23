@@ -6076,7 +6076,7 @@
     },
     "23": {
       "id": "23",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-23T00:30:02+00:00",
       "script": {
         "topic": "The Immortal Hydras",
@@ -6103,18 +6103,339 @@
           "Pond algae",
           "Microscopic life",
           "DNA helix"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি ছোট স্বচ্ছ প্রাণীকে আপনি যদি হাজার টুকরো করে কেটে ফেলেন,",
+            "query": "hydra vulgaris microscope",
+            "other": "microscopic organism",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তবে কয়েক দিন পর প্রতিটি টুকরোই আবার নতুন একটি প্রাণীতে পরিণত হবে।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "টুকরো দেহ",
+                "icon": "🔪"
+              },
+              {
+                "text": "কোষ বৃদ্ধি",
+                "icon": "🧬"
+              },
+              {
+                "text": "নতুন হাইড্রা",
+                "icon": "🌱"
+              }
+            ],
+            "on": [
+              "কয়েক",
+              "প্রতিটি",
+              "নতুন"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ভাবুন তো, আপনার শরীরের একটি হাত কেটে ফেলে দিলে",
+            "query": "human arm hand",
+            "other": "human body silhouette",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যদি সেখান থেকে হুবহু আপনার মতো অন্য একজন মানুষের জন্ম হতো!",
+            "query": "human reflection mirror",
+            "other": "identical twin people",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতিতে এমন একটি প্রাণী আছে যা কখনোই বার্ধক্যে মারা যায় না,",
+            "label": "হাইড্রা",
+            "query": "hydra freshwater polyp",
+            "other": "green hydra macro",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আর এই অসাধ্য সাধন করার রহস্য লুকিয়ে আছে তার কোষের পুনর্জন্মের ক্ষমতার ভেতরে।",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "পুরনো কোষ",
+                "icon": "🔬"
+              },
+              {
+                "text": "কোষ বিভাজন",
+                "icon": "⚡"
+              },
+              {
+                "text": "নতুন জীবন",
+                "icon": "✨"
+              }
+            ],
+            "on": [
+              "রহস্য",
+              "কোষের",
+              "ভেতরে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "হাইড্রা নামে এই প্রাণীটি লম্বায় মাত্র কয়েক মিলিমিটার,",
+            "on": [
+              "কয়েক"
+            ],
+            "query": "microscopic hydra polyp",
+            "other": "plankton microscope",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "যা একটি সরু সুতোর চেয়েও চিকন।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পাতলা সুতো",
+                "icon": "🧵"
+              },
+              {
+                "text": "হাইড্রার দেহ",
+                "icon": "🪱"
+              }
+            ],
+            "on": [
+              "সরু",
+              "চিকন"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এটি সাধারণত পুকুরের স্থির পানিতে শেওলার গায়ে ঝুলে থাকে।",
+            "query": "pond freshwater algae",
+            "other": "calm pond water",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাইড্রার শরীরের ভেতরে কোনো হার্ট বা মস্তিষ্ক নেই,",
+            "mark": "cross",
+            "query": "transparent hydra tentacles",
+            "other": "jellyfish polyp underwater",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আছে কেবল প্রচুর স্টেম সেল।",
+            "show": "share",
+            "value": 85.0,
+            "display": "৮৫%",
+            "label": "স্টেম সেল",
+            "on": [
+              "প্রচুর",
+              "স্টেম"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এই স্টেম সেলগুলো যেকোনো সময় নিজেদের পরিবর্তন করে শরীরের যেকোনো অঙ্গ তৈরি করে ফেলতে পারে।",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "স্টেম সেল",
+              "icon": "⚪"
+            },
+            "to": {
+              "text": "শরীরের অঙ্গ",
+              "icon": "🪸"
+            },
+            "label": "রূপান্তর",
+            "on": [
+              "নিজেদের",
+              "অঙ্গ",
+              "ফেলতে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যখনই একে কাটবেন, এর কোষগুলো দ্রুত বিভাজিত হতে শুরু করে।",
+            "query": "cell division microscope",
+            "other": "mitosis dividing cells",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন কোনো পুরনো দেয়ালের প্লাস্টার খসে পড়লে রাজমিস্ত্রিরা নতুন করে ইট গেঁথে দেয়,",
+            "query": "brick wall repair",
+            "other": "mason laying bricks",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাইড্রাও ঠিক সেভাবেই নতুন টিস্যু তৈরি করে ফেলে।",
+            "mark": "check",
+            "query": "hydra budding microscope",
+            "other": "regenerating polyp",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এর শরীরে থাকা 'ফক্সো' নামের একটি বিশেষ জিন কোষের বয়সের চাকাকে থামিয়ে রাখে।",
+            "show": "forces",
+            "in_label": "বার্ধক্য রোধ",
+            "out_label": "কোষের ক্ষয়",
+            "wins": "in",
+            "on": [
+              "বিশেষ",
+              "থামিয়ে"
+            ],
+            "icon": "🧬"
+          },
+          {
+            "type": "body",
+            "say": "মানুষ বা অন্য প্রাণীর ক্ষেত্রে বয়স বাড়ার সাথে সাথে কোষের কার্যকারিতা কমে আসে,",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু হাইড্রার কোষগুলো নিজেদের বারবার নতুন করে তৈরি করে।",
+            "query": "stem cells multiplying",
+            "other": "cellular renewal microscope",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে এর শরীরে কোনো ক্ষয়ের ছাপ পড়ে না।",
+            "mark": "lock",
+            "query": "healthy hydra polyp",
+            "other": "freshwater microorganism swimming",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি অনেকটা এমন একটি গাড়ির মতো যার প্রতিটি যন্ত্রাংশ নষ্ট হওয়ার সাথে সাথেই সাথে সাথে নতুন হয়ে যায়।",
+            "query": "car engine parts replacement",
+            "other": "car assembly line",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে হাইড্রা অমর মানেই এই নয় যে সে আঘাত পেলে বা অন্য প্রাণীর পেটে গেলে মারা যাবে না।",
+            "mark": "warning",
+            "query": "fish eating underwater prey",
+            "other": "predator fish striking",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "পরিবেশগত বিপদ বা শিকারির আক্রমণ ছাড়া বার্ধক্যজনিত কারণে এদের মৃত্যু প্রায় অসম্ভব।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "শিকারি",
+                "icon": "🐟"
+              },
+              {
+                "text": "দূষণ",
+                "icon": "🧪"
+              },
+              {
+                "text": "অমর কোষ",
+                "icon": "♾️"
+              }
+            ],
+            "on": [
+              "বিপদ",
+              "আক্রমণ",
+              "অসম্ভব"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এদের এই অসীম প্রাণের রহস্য যদি আমরা মানুষের শরীরে প্রয়োগ করতে পারতাম,",
+            "query": "dna double helix glow",
+            "other": "laboratory genetics research",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে বার্ধক্য হয়তো একটি অতীত স্মৃতি হয়ে যেত।",
+            "query": "smiling elderly person portrait",
+            "other": "happy human face",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "বিজ্ঞানের চোখে এটি বিবর্তনের এক অবিশ্বাস্য খেলা,",
+            "shot": "underwater",
+            "look": "clear"
+          },
+          {
+            "type": "footage",
+            "say": "যা আমাদের শেখায় জীবনের মানে কেবল বড় হওয়া নয়,",
+            "query": "forest stream ripples",
+            "other": "clear pond water plant",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরং বারবার নতুন করে শুরু করা।",
+            "query": "hydra floating in water",
+            "other": "aquatic organism macro",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাইড্রার মতো যদি আপনি আপনার শরীরের কোনো অংশ দিয়ে নতুন করে বেঁচে উঠতে পারতেন,",
+            "query": "human silhouette thinking",
+            "other": "person sitting by lake",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে আপনি প্রথমেই কোনটি তৈরি করতেন?",
+            "mark": "question",
+            "query": "glowing green hydra underwater",
+            "other": "hydra tentacles flowing",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "অমর প্রাণী হাইড্রা",
+          "badge": "কখনো বুড়ো হয় না!",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "music": "Soaring",
+        "credits": [
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Hidra en gemación.webm",
+          "Nobody16w (CC BY-SA 4.0), Isochrysis galbana.ogg",
+          "Andrei Savitsky (CC BY-SA 4.0), Малощетинковий черв'як Aeolosoma.webm",
+          "NOAA Photo Library (CC BY 2.0), Fis01408 (28092473231)",
+          "Raita Futo  from Tokyo, Japan (CC BY 2.0), Calm water (15438988105)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 232,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 236,
+      "video_file_id": "BAACAgUAAxkDAAPsays0FeQNvIC1U2yrZoiO5Fim1I8AAvciAAIVDFhVq2oSNwiwfFQ9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-23T00:30:04+00:00"
-      }
+        "requested": "2026-12-23T00:30:04+00:00",
+        "file_id": "CQACAgUAAxkDAAPqayspe7swthXzTvUcMTcSVwkcF1UAAsAiAAIVDFhVXfD10ANi9tw9BA"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAPqayspe7swthXzTvUcMTcSVwkcF1UAAsAiAAIVDFhVXfD10ANi9tw9BA",
+      "video_run": "51222755157",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAPtays0FrhfJuUgG3JLZMZWrVF3pYEAAvgiAAIVDFhVVbKzykaY2509BA"
     }
   }
 }
