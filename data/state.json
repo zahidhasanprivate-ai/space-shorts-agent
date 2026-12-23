@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818167,
+  "telegram_offset": 284818168,
   "next_job_id": 45,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -10172,7 +10172,7 @@
     },
     "44": {
       "id": "44",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T10:38:53+00:00",
       "script": {
         "topic": "The Loneliest Black Hole: Wandering Black Holes",
@@ -10413,7 +10413,7 @@
       "script_msg_id": 786,
       "video_msg_id": 801,
       "video_file_id": "BAACAgUAAxkDAAIDIWsr4qQGJqM5ncprXUBPA9rJdWyOAAKxIwACm6thVaL-oz3E3EG5PQQ",
-      "youtube_id": null,
+      "youtube_id": "-lUv9XSgk8w",
       "parts": [],
       "part_voices": {},
       "clone": {
