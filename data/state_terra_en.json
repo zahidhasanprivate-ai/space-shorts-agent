@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235196,
-  "next_job_id": 22,
+  "next_job_id": 23,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -22,12 +22,10 @@
     "The Moving Asphalt of Pitch Lake",
     "The Immortal Jellyfish",
     "The Immortal Forest of Pando",
-    "The Giant Siphonophore of Ningaloo"
+    "The Giant Siphonophore of Ningaloo",
+    "The Morning Glory Cloud"
   ],
   "slots_done": {
-    "2026-12-16": [
-      "13:00"
-    ],
     "2026-12-17": [
       "06:20",
       "11:20",
@@ -57,6 +55,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-23": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -6410,6 +6411,47 @@
       "video_run": "51061960874",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAPrayqAQqqy_HXbkPa1M4otB9TLL7UAAngvAAJ8XlBVjdv19gx0gQk9BA"
+    },
+    "22": {
+      "id": "22",
+      "status": "cloning",
+      "created": "2026-12-23T00:22:48+00:00",
+      "script": {
+        "topic": "The Morning Glory Cloud",
+        "title": "The 1,000 km Cloud That Rolls Like a Giant Ocean Wave",
+        "script": "Imagine standing on an isolated Australian beach as a solid wall of white tube cloud a thousand kilometers long rolls toward you out of the blue sky. This atmospheric wave sweeps through the air at sixty kilometers an hour, swallowing the morning sun and shaking the palm trees with violent winds. Pilots travel from across the globe to surf this giant sky wave, yet for decades, atmospheric scientists could not explain why this phenomenon forms almost exclusively over one isolated ocean bay. What hidden engine rolls millions of tons of air into a perfect spinning cylinder that stretches from one horizon to the other? To see how it works, you must look at a narrow strip of northern land called the Cape York Peninsula. Every morning in spring, intense tropical sunlight bakes the dry ground. This heat forces the air to expand and surge upward, drawing in cool ocean air from two opposite coastlines at the same time. These two sea breezes rush toward each other like two speeding city buses on a narrow road. When they collide over the middle of the peninsula, the trapped air has nowhere to go but straight up into the sky. That explosive updraft punches into the atmosphere, creating a massive wave of high pressure that rolls westward across the Gulf of Carpentaria. Now watch what happens inside that invisible moving wave. As the front of the wave forces moist air upward, the temperature drops. That sudden cooling turns invisible water vapor into dense cloud droplets, building the front edge of a massive white roll. But as the wave moves forward, the air at the back of the crest falls toward the surface. Sinking air heats up fast, causing the liquid droplets to evaporate back into invisible gas. So you are not actually watching a cloud moving across the sky like a floating raft. You are watching a localized atmospheric wave where cloud material is born at the front and destroyed at the back every single second. The twist is that the cloud cylinder is continuously vanishing and recreating itself while maintaining its shape. If you ride a glider into the rising front wall, the updraft pushes against your wings like a high-speed elevator, letting you glide along the rolling cylinder for hundreds of kilometers. Would you dare to fly a glider along the front edge of this giant cloud?",
+        "description": "Discover the mysterious Morning Glory Cloud of Australia, a giant rolling cylinder of air over 1,000 kilometers long. Learn how colliding ocean winds create an atmospheric wave that constantly destroys and rebuilds itself as it sweeps across the sky.",
+        "tags": [
+          "morning glory cloud",
+          "weather phenomena",
+          "extreme weather",
+          "meteorology",
+          "australia",
+          "clouds",
+          "roll cloud",
+          "gulf of carpentaria",
+          "science explained",
+          "nature mystery"
+        ],
+        "image_queries": [
+          "Morning Glory Cloud",
+          "Cape York Peninsula",
+          "sea breeze",
+          "roll cloud",
+          "glider aircraft",
+          "Gulf of Carpentaria"
+        ]
+      },
+      "script_msg_id": 239,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-23T00:22:50+00:00"
+      }
     }
   }
 }
