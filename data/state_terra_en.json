@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235196,
+  "telegram_offset": 749235197,
   "next_job_id": 23,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -6414,7 +6414,7 @@
     },
     "22": {
       "id": "22",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-23T00:22:48+00:00",
       "script": {
         "topic": "The Morning Glory Cloud",
@@ -6723,7 +6723,7 @@
       "script_msg_id": 239,
       "video_msg_id": 243,
       "video_file_id": "BAACAgUAAxkDAAPzays3na9Vop8fzlYZDamDIzO1leUAAs8iAAJ8XlhVCGza7huPJbo9BA",
-      "youtube_id": null,
+      "youtube_id": "WCQCPMSmFPs",
       "parts": [],
       "part_voices": {},
       "clone": {
