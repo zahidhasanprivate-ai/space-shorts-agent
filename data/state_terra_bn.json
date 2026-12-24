@@ -7107,7 +7107,7 @@
     },
     "27": {
       "id": "27",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T05:35:43+00:00",
       "script": {
         "topic": "The Immortal Hydras",
@@ -7133,18 +7133,291 @@
           "Hydra under microscope",
           "Freshwater pond",
           "Stem cells illustration"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "freshwater polyp",
+            "label": "হাইড্রা",
+            "view": "close",
+            "say": "কল্পনা করুন এমন এক প্রাণীর কথা,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "hydra zoology",
+            "label": "দ্বিখণ্ডিত হাইড্রা",
+            "say": "যাকে দ্বিখণ্ডিত করলেও সে মরে না,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "বরং প্রতিটি টুকরো থেকে নতুন প্রাণের জন্ম হয়!",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic hydra",
+            "label": "হাইড্রা শরীর",
+            "view": "close",
+            "say": "আপনি কি কখনও ভেবে দেখেছেন,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "কেন হাইড্রার শরীরে বার্ধক্যের কোনো ছাপ পড়ে না?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "transparent jellyfish",
+            "label": "স্বচ্ছ প্রাণী",
+            "view": "wide",
+            "say": "এই ক্ষুদ্র জলজ প্রাণীটি মূলত স্বচ্ছ এক জাদুর মতো,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "যার আকার একটি ছোট পিনের মাথার সমান।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "freshwater polyp tentacles",
+            "label": "নলের মতো শরীর",
+            "view": "close",
+            "say": "এদের শরীর একটি নলের মতো,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "নলের মতো শরীর",
+                "icon": "🦠"
+              },
+              {
+                "text": "আটটি হাত",
+                "icon": "🐙"
+              }
+            ],
+            "say": "যার এক প্রান্তে থাকে আটটি শিকারি হাত।"
+          },
+          {
+            "type": "footage",
+            "query": "hydra catching prey",
+            "label": "শিকার ধরা",
+            "view": "close",
+            "say": "শিকার ধরার জন্য তারা এই হাতগুলো চাবুকের মতো ব্যবহার করে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "aquatic insect swimming",
+            "label": "জলজ পোকা",
+            "view": "close",
+            "say": "যদি কোনো জলজ পোকা এদের কাছাকাছি আসে,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "hydra tentacles wrapping",
+            "label": "শিকার পেঁচানো",
+            "say": "তবে হাইড্রা দ্রুত সেই হাত দিয়ে তাকে পেঁচিয়ে ফেলে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "cells dividing microscopic",
+            "label": "কোষ বিভাজন",
+            "view": "close",
+            "say": "এবার আসল চমকটি শুনুন। এদের শরীরের কোষগুলো সবসময় নতুন কোষে রূপান্তরিত হতে থাকে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "shedding skin reptile",
+            "label": "খসে পড়া",
+            "view": "close",
+            "body": "earth",
+            "say": "পুরনো কোষগুলো খসে পড়ে এবং নতুন কোষ সেই জায়গা দখল করে।",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "changing clothes metaphor",
+            "label": "পোশাক বদল",
+            "view": "close",
+            "say": "এটি অনেকটা আপনার পুরনো পোশাক বদলে নতুন পোশাক পরার মতোই।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "কোষ পুনর্গঠন",
+            "out_label": "জরাজীর্ণতা রোধ",
+            "say": "এর ফলে তাদের শরীরে কোনো জরাজীর্ণ কোষ জমা হতে পারে না।",
+            "icon": "🛡️"
+          },
+          {
+            "type": "footage",
+            "query": "cutting hydra experiment",
+            "label": "পরীক্ষা",
+            "view": "close",
+            "say": "আপনি যদি একটি হাইড্রাকে ধারালো ছুরি দিয়ে দুই ভাগে ভাগ করে দেন,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "দুই ভাগে ভাগ",
+                "icon": "✂️"
+              },
+              {
+                "text": "পূর্ণাঙ্গ হাইড্রা",
+                "icon": "🌿"
+              }
+            ],
+            "say": "তবে কয়েক দিনের মধ্যে সেই দুই ভাগ থেকে দুটি পূর্ণাঙ্গ হাইড্রা তৈরি হবে।"
+          },
+          {
+            "type": "footage",
+            "query": "stem cells microscopic",
+            "label": "স্টেম সেল",
+            "view": "close",
+            "say": "তারা অমরত্বের এই গোপন সূত্রটি পেয়েছে তাদের শরীরে থাকা স্টেম সেল বা মূল কোষের প্রাচুর্যের কারণে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "স্টেম সেল",
+              "icon": "🧱"
+            },
+            "to": {
+              "text": "নতুন টিস্যু",
+              "icon": "🌱"
+            },
+            "label": "তৈরি",
+            "say": "এই কোষগুলো সবসময় নতুন টিস্যু তৈরির জন্য প্রস্তুত থাকে, ঠিক যেমন একটি রাজমিস্ত্রি সারাক্ষণ নতুন ইটের গাঁথুনি দেয়।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মানবদেহ",
+                "icon": "👤"
+              },
+              {
+                "text": "হাইড্রার কোষ",
+                "icon": "💧"
+              }
+            ],
+            "say": "আমাদের শরীরের কোষে বয়স বাড়ার সাথে সাথে ত্রুটি দেখা দেয়, কিন্তু হাইড্রার কোষগুলো নিজেদের বারবার নিখুঁতভাবে কপি করতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "hydra shrinking starvation",
+            "label": "খাবারহীনতা",
+            "view": "close",
+            "say": "যদি আপনি আজ তাদের খাবার দেওয়া বন্ধ করে দেন, তবে তারা কেবল নিজেদের আকার ছোট করে টিকে থাকার শক্তি সঞ্চয় করে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "চিরন্তন জীবন",
+                "icon": "⏳"
+              },
+              {
+                "text": "খাদ্যে পরিণত",
+                "icon": "🐟"
+              }
+            ],
+            "say": "তারা কোনোদিন বার্ধক্যের কারণে মারা যায় না, বরং অন্য কোনো প্রাণীর খাদ্যে পরিণত না হওয়া পর্যন্ত বেঁচে থাকে।"
+          },
+          {
+            "type": "footage",
+            "query": "human DNA science",
+            "label": "বিজ্ঞান",
+            "view": "close",
+            "say": "তবে কি আমরাও এই অমরত্বের রহস্য মানুষের জীবনে কাজে লাগাতে পারব?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "person looking horizon",
+            "label": "ভবিষ্যৎ চিন্তা",
+            "view": "wide",
+            "say": "আপনি কি চান দীর্ঘকাল বেঁচে থাকতে নাকি এটি প্রকৃতির নিয়মেই ছেড়ে দেওয়া উচিত?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মরে না যে প্রাণী",
+          "badge": "অমর",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "চিরসবুজ রহস্য",
+          "badge": "দ্বিখণ্ডিত",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Magic Forest",
+        "credits": [
+          "Olivier Dugornay (Ifremer) (CC BY 4.0), Hydraire sur un caillou de l'estran (Ifremer ",
+          "Sean Hartnett (CC BY 4.0), Hydra viridissima 280554451",
+          "This video was created by  Andrew Butko . Contact infоrmation - e-mail:  abutko@ (CC BY-SA 4.0), 2023-08-23. Медуза VID 20230823 124712.webm",
+          "This video was created by  Andrew Butko . Contact infоrmation - e-mail:  abutko@ (CC BY-SA 4.0), 2023-08-23. Медуза VID 20230823 124722.webm",
+          "Reneferretti1 (CC BY 4.0), Human fibroblast undergoing cytokinesis",
+          "Korinna (CC BY 4.0), Fluorescence microscopy of the DNA of the ora",
+          "Larry D. Moore (CC BY 4.0), Pond Texas Freshwater Fisheries Center 2025",
+          "Brandon Seah (CC BY 4.0), Mesodinium DSC 2444.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 274,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 278,
+      "video_file_id": "BAACAgUAAxkDAAIBFmssyQ1vkSkXGvqoHJ1KzgupLNoKAALmIwACWNhhVcP2BQjyEoxfPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-24T05:35:45+00:00"
-      }
+        "requested": "2026-12-24T05:35:45+00:00",
+        "file_id": "CQACAgUAAxkDAAIBFGsswHO_J_rk9n9XBtD1Hf2jCtpfAALNIwACWNhhVVPM3sXp1duAPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBFGsswHO_J_rk9n9XBtD1Hf2jCtpfAALNIwACWNhhVVPM3sXp1duAPQQ",
+      "video_run": "51531041516",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBF2ssyQ9uJTZ1oRX7ORG9yjZ_OFfMAALnIwACWNhhVYl2NDbYfnnuPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBGGssyRCO1pAavoLZqnMYLyCouiowAALoIwACWNhhVUXoDIF_yg6rPQQ"
     }
   }
 }
