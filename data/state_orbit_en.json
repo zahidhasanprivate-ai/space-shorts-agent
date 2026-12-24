@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182649,
+  "telegram_offset": 265182650,
   "next_job_id": 29,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -8051,7 +8051,7 @@
     },
     "28": {
       "id": "28",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T16:38:56+00:00",
       "script": {
         "topic": "The Fomalhaut b mystery",
@@ -8501,7 +8501,7 @@
       "script_msg_id": 335,
       "video_msg_id": 339,
       "video_file_id": "BAACAgUAAxkDAAIBU2stbVj52Ht_Z5hWzKMYw60MS0bBAAKkKAACVPJoVXxo6woYI_S4PQQ",
-      "youtube_id": null,
+      "youtube_id": "vhbBs32Dd5c",
       "parts": [],
       "part_voices": {},
       "clone": {
