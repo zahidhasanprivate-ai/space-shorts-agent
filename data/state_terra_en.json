@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235205,
+  "telegram_offset": 749235206,
   "next_job_id": 29,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -8632,7 +8632,7 @@
     },
     "28": {
       "id": "28",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T16:37:46+00:00",
       "script": {
         "topic": "The Pink Lake of Hillier",
@@ -8976,7 +8976,7 @@
       "script_msg_id": 297,
       "video_msg_id": 301,
       "video_file_id": "BAACAgUAAxkDAAIBLWsta8yJ_N2tdQe8zPjg0iSUFQ8BAALaIwAC2nNpVUZ9kZwckfVKPQQ",
-      "youtube_id": null,
+      "youtube_id": "hNqTijPsm-I",
       "parts": [],
       "part_voices": {},
       "clone": {
