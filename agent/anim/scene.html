@@ -1196,7 +1196,11 @@ function overlay(s, p, d, a) {
 }
 
 // says honestly what kind of picture this is ("Artist's impression", "not to scale"), small, opposite the logo
-function sceneNote(s, p) { if (s.note) text(s.note, W - 56, 92, { size: 32, align: "right", lines: 1, maxW: 640, alpha: 0.8 * clamp((p - 0.2) / 0.4) }); }
+function sceneNote(s, p) {
+  const a = clamp((p - 0.2) / 0.4); if (!s.note || a <= 0) return;
+  X.save(); X.font = font(32); const w = Math.min(640, X.measureText(s.note).width); X.globalAlpha *= 0.55 * a; X.fillStyle = "#050a16"; roundRect(W - 56 - w - 22, 64, w + 44, 56, 28); X.fill(); X.restore();
+  text(s.note, W - 56, 92, { size: 32, align: "right", lines: 1, maxW: 640, alpha: 0.95 * a });
+}
 
 const SCENES = {
   // a moving 3D shot (space3d.js); the same shot goes on over neighbouring scenes without a break
