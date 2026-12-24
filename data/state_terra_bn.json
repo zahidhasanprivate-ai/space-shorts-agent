@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383637,
+  "telegram_offset": 824383638,
   "next_job_id": 29,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -7468,203 +7468,298 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Icicle"
         ],
+        "music": "Satiate - only strings",
+        "credits": [
+          "David Wilson  from Oak Park, Illinois, U (CC BY 2.0), 19991226 09 Ice on our back porch (7040689387",
+          "Erwan AMICE (CC BY 4.0), Ice tube",
+          "DangerPOM (CC BY 4.0), Antarctica boats",
+          "François Nguyen (CC BY 2.0), Ammonium erbium (III) nitrilotriacetate crystal.webm",
+          "Niteshift  (  talk  ) (CC BY-SA 3.0), Dömitz Eisschollen Elbe 2012-02-05.ogv",
+          "bobistraveling (CC BY 2.0), 23 Ice Closeup Quarry Trail Eno River SP NC 7",
+          "Bavand Keshavarz (CC BY 4.0), Liquid Fishbones",
+          "Sergey A. (CC BY 4.0), 20210328 Ice Moscow spring 01",
+          "yrjö jyske  from Finland (CC BY 2.0), \"Ice - Diamond\" - Flickr - irio.jyske",
+          "Andrejdam (CC BY-SA 4.0), 11. Температурата и вриењето на течност.ogv",
+          "Karim saari (CC BY 4.0), Cotylorhiza tuberculata during an underwater ",
+          "Tero Karppinen  from Finland (CC BY 4.0), (Ice 5) - Flickr - Tero Karppinen",
+          "Marie-Noelle de Casamajor (CC BY 4.0), Analyse de carottes de sédiment (Ifremer 0038",
+          "Jason Auch  – (derivative work:  Avenue  (CC BY 2.0), Seal tracks on ice, from above 2",
+          "owamux (CC BY 2.0), Ice In Antarctica",
+          "fruchtzwerg's world (CC BY 2.0), Sea ice by fruchtzwerg's world",
+          "Jason Auch (CC BY 2.0), Antarctic mountains, pack ice and ice floes",
+          "Christopher Michel (CC BY 2.0), Antarctica 2013 Journey to the Crystal Desert",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
         "scenes": [
           {
             "type": "shot",
+            "say": "অ্যান্টার্কটিকার জমাট বরফের নিচে নামলে দেখতে পাবেন",
             "shot": "underwater",
-            "look": "deep",
-            "say": "অ্যান্টার্কটিকার জমাট বরফের নিচে নামলে দেখতে পাবেন"
+            "look": "clear"
           },
           {
             "type": "footage",
+            "say": "ওপরের বরফের ছাদ থেকে সাগরের অন্ধকারে নেমে আসছে",
+            "query": "under ice canopy",
+            "other": "antarctic sea ice under",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কাঁচের মতো স্বচ্ছ এক বরফের স্তম্ভ।",
             "query": "brinicle forming underwater",
             "other": "ice stalactite underwater",
-            "view": "reveal",
-            "pace": "slow",
-            "say": "ওপরের বরফের ছাদ থেকে সাগরের অন্ধকারে নেমে আসছে কাঁচের মতো স্বচ্ছ এক বরফের স্তম্ভ।",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "underwater ice pipe growing",
-            "other": "ice descending ocean",
-            "view": "follow",
-            "say": "পানির নিচে এই বরফের পাইপ কীভাবে সাপের মতো এঁকেবেঁকে নামে",
-            "body": "earth"
-          },
-          {
-            "type": "footage",
-            "query": "frozen starfish ocean floor",
-            "other": "sea urchin ice freeze",
             "view": "close",
-            "mark": "warning",
-            "say": "এবং সাগরের তলার সব জীবন্ত প্রাণীকে মুহূর্তে পাথর বানিয়ে দেয়?",
+            "mark": "arrow",
             "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পানির নিচে এই বরফের পাইপ কীভাবে সাপের মতো এঁকেবেঁকে নামে",
+            "query": "ice stalactite descending",
+            "other": "brinicle growth underwater",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এবং সাগরের তলার সব জীবন্ত প্রাণীকে মুহূর্তে পাথর বানিয়ে দেয়?",
+            "query": "frozen starfish ocean",
+            "other": "antarctic sea urchin ice",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সমুদ্রের ওপরের পানি যখন মাইনাস চল্লিশ ডিগ্রির প্রচণ্ড বাতাসে বরফ হতে শুরু করে,",
+            "show": "meter",
+            "what": "temperature",
+            "value": -40.0,
+            "ref_value": 0.0,
+            "display": "-৪০°C",
+            "ref_display": "০°C",
+            "label": "মেরু বাতাস",
+            "ref_label": "হিমবিন্দু",
+            "on": [
+              "পানি",
+              "বাতাসে"
+            ]
           },
           {
             "type": "shot",
-            "shot": "globe",
-            "lat": -75.250976,
-            "lon": -0.071389,
-            "label": "অ্যান্টার্কটিকা",
-            "say": "সমুদ্রের ওপরের পানি যখন"
+            "say": "তখন প্রকৃতির এক আজব বৈজ্ঞানিক ঘটনা ঘটে।",
+            "shot": "ocean",
+            "look": "storm"
           },
           {
             "type": "explain",
-            "show": "meter",
-            "what": "temperature",
-            "ref_value": 0.0,
-            "ref_display": "০° সে.",
-            "ref_label": "হিমায়নাঙ্ক",
-            "value": -40.0,
-            "display": "-৪০° সে.",
-            "label": "মেরু বাতাস",
-            "on": [
-              "মাইনাস",
-              "চল্লিশ"
-            ],
-            "say": "মাইনাস চল্লিশ ডিগ্রির প্রচণ্ড বাতাসে বরফ হতে শুরু করে, তখন প্রকৃতির এক আজব বৈজ্ঞানিক ঘটনা ঘটে।"
-          },
-          {
-            "type": "explain",
+            "say": "সাগরের লোনা পানিতে বরফ জমার সময়",
             "show": "particles",
             "from": "liquid",
             "to": "solid",
             "kind": "water",
             "from_label": "লোনা পানি",
-            "to_label": "বিশুদ্ধ বরফ",
+            "to_label": "বরফ",
             "on": [
-              "সাগরের",
-              "লবণ"
-            ],
-            "say": "সাগরের লোনা পানিতে বরফ জমার সময় লবণ কিন্তু সেই বরফের স্ফটিকে জায়গা পায় না।"
+              "লোনা",
+              "জমার"
+            ]
           },
           {
             "type": "footage",
-            "query": "brine rejection sea ice",
-            "other": "microscopic ice channel",
+            "say": "লবণ কিন্তু সেই বরফের স্ফটিকে জায়গা পায় না।",
+            "query": "ice crystal formation",
+            "other": "freezing saltwater microscope",
             "view": "close",
-            "mark": "down",
-            "say": "বরফ তৈরি হওয়ার সাথে সাথে সমস্ত লবণ বরফের ক্ষুদ্র ক্ষুদ্র নালী দিয়ে নিচে ছিটকে বের হয়ে যায়।",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরফ তৈরি হওয়ার সাথে সাথে",
+            "query": "pancake ice forming",
+            "other": "freezing sea surface",
+            "view": "top",
             "body": "earth"
           },
           {
             "type": "explain",
+            "say": "সমস্ত লবণ বরফের ক্ষুদ্র ক্ষুদ্র নালী দিয়ে নিচে ছিটকে বের হয়ে যায়।",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "বরফের নালী",
+              "icon": "🧊"
+            },
+            "to": {
+              "text": "নিচের সাগর",
+              "icon": "🌊"
+            },
+            "label": "লবণের ধারা",
+            "on": [
+              "সমস্ত",
+              "ছিটকে",
+              "বের"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এই বাড়তি লবণের কারণে সেই ছিদ্রের পানি",
+            "query": "brine channel ice",
+            "other": "microscopic sea ice pores",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সাধারণ সাগরের পানির চেয়ে প্রায় চার গুণ বেশি ঘন এবং চরম ঠাণ্ডা হয়ে ওঠে।",
             "show": "versus",
             "items": [
               {
                 "text": "সাধারণ পানি",
                 "display": "১ গুণ",
-                "icon": "🌊"
+                "icon": "💧"
               },
               {
-                "text": "ঘন ব্রাইন",
+                "text": "নোনা ব্রাইন",
                 "display": "৪ গুণ",
                 "icon": "🧂"
               }
             ],
             "on": [
-              "এই",
+              "সাধারণ",
               "চার"
-            ],
-            "say": "এই বাড়তি লবণের কারণে সেই ছিদ্রের পানি সাধারণ সাগরের পানির চেয়ে প্রায় চার গুণ বেশি ঘন এবং চরম ঠাণ্ডা হয়ে ওঠে।"
+            ]
           },
           {
             "type": "explain",
+            "say": "লবণের অতিরিক্ত ঘনত্বের ফলে এই তরল পানি",
             "show": "meter",
             "what": "temperature",
-            "ref_value": 0.0,
-            "ref_display": "০° সে.",
-            "ref_label": "পানি জমে",
             "value": -15.0,
-            "display": "-১৫° সে.",
-            "label": "ব্রাইন তরল",
+            "ref_value": -2.0,
+            "display": "-১৫°C",
+            "ref_display": "-২°C",
+            "label": "অতিঘন ব্রাইন",
+            "ref_label": "সাগরের পানি",
             "on": [
-              "লবণের",
+              "অতিরিক্ত",
+              "তরল"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মাইনাস পনেরো ডিগ্রি সেলসিয়াস শীতেও জমে না।",
+            "query": "supercooled brine underwater",
+            "other": "dense cold liquid sinking",
+            "view": "close",
+            "value": "-১৫° সেলসিয়াস",
+            "on": [
               "মাইনাস"
             ],
-            "say": "লবণের অতিরিক্ত ঘনত্বের ফলে এই তরল পানি মাইনাস পনেরো ডিগ্রি সেলসিয়াস শীতেও জমে না।"
-          },
-          {
-            "type": "explain",
-            "show": "forces",
-            "in_label": "ভারী নোনা তরল",
-            "out_label": "হালকা সাগর পানি",
-            "wins": "in",
-            "on": [
-              "সাধারণ",
-              "তীব্র"
-            ],
-            "say": "সাধারণ সাগরের পানির চেয়ে অনেক বেশি ভারী হওয়ায় এই বিষাক্ত ঠাণ্ডা তরল তীব্র গতিতে নিচের দিকে ডুবতে থাকে।",
-            "icon": "💧"
-          },
-          {
-            "type": "footage",
-            "query": "brine sinking underwater",
-            "other": "cold plume sinking ocean",
-            "view": "follow",
-            "pace": "slow",
-            "say": "বরফের ছাদ থেকে যখন এই তীব্র শীতল নোনা ধারা নিচে ঝরে পড়ে,",
             "body": "earth"
           },
           {
             "type": "footage",
-            "query": "flash freezing water ice",
-            "other": "water freezing instant crystals",
+            "say": "সাধারণ সাগরের পানির চেয়ে অনেক বেশি ভারী হওয়ায়",
+            "query": "dense liquid sinking beaker",
+            "other": "saline density underwater experiment",
             "view": "close",
-            "mark": "lock",
-            "say": "তখন তার সংস্পর্শে আসা আশেপাশের সাধারণ সাগরের পানি চোখের পলকে বরফে রূপ নেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিষাক্ত ঠাণ্ডা তরল তীব্র গতিতে নিচের দিকে ডুবতে থাকে।",
+            "query": "sinking brine plume",
+            "other": "cold saline plume underwater",
+            "view": "follow",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "বরফের ছাদ থেকে যখন এই তীব্র শীতল নোনা ধারা নিচে ঝরে পড়ে,",
+            "shot": "underwater",
+            "look": "clear"
+          },
+          {
+            "type": "footage",
+            "say": "তখন তার সংস্পর্শে আসা আশেপাশের সাধারণ সাগরের পানি",
+            "query": "underwater freezing effect",
+            "other": "ice plume surrounding water",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখের পলকে বরফে রূপ নেয়।",
+            "query": "flash freezing water underwater",
+            "other": "fast ice crystal growth",
+            "view": "close",
+            "pace": "fast",
             "body": "earth"
           },
           {
             "type": "explain",
+            "say": "ভিতর দিয়ে বইতে থাকে অতি-শীতল নোনা স্রোত,",
             "show": "flow",
             "kind": "water",
             "from": {
               "text": "বরফের ছাদ",
-              "icon": "🧊"
+              "icon": "❄️"
             },
             "to": {
-              "text": "সাগরের তলা",
-              "icon": "🌊"
+              "text": "তলদেশ",
+              "icon": "⬇️"
             },
-            "label": "অতি-শীতল ব্রাইন",
+            "label": "অতি-শীতল স্রোত",
             "on": [
               "ভিতর",
-              "বাইরের",
-              "ফাঁপা"
-            ],
-            "say": "ভিতর দিয়ে বইতে থাকে অতি-শীতল নোনা স্রোত, আর তার বাইরের দেওয়াল ঘিরে গড়ে ওঠে বরফের এক ফাঁপা পাইপ।"
+              "বইতে",
+              "অতি-শীতল"
+            ]
           },
           {
             "type": "footage",
-            "query": "boiling water steam reaction",
-            "other": "hot water splash burn",
+            "say": "আর তার বাইরের দেওয়াল ঘিরে গড়ে ওঠে বরফের এক ফাঁপা পাইপ।",
+            "query": "hollow brinicle tube",
+            "other": "ice stalactite shell",
             "view": "close",
-            "mark": "warning",
-            "say": "আপনি যদি ফুটন্ত গরম পানির ধারায় হাত দেন যেমন ত্বক পুড়ে যায়,",
             "body": "earth"
           },
           {
             "type": "footage",
-            "query": "underwater freezing effect",
-            "other": "ice sheath forming water",
+            "say": "আপনি যদি ফুটন্ত গরম পানির ধারায় হাত দেন যেমন ত্বক পুড়ে যায়,",
+            "query": "boiling water pouring",
+            "other": "scalding steam water",
             "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
             "say": "এর ছোঁয়া লাগলে সাগরের পানিও ঠিক সেভাবে তাৎক্ষণিক জমে কঠিন বরফ হয়ে যায়।",
+            "query": "instant freezing ice underwater",
+            "other": "flash freezing brine contact",
+            "view": "close",
             "body": "earth"
           },
           {
             "type": "explain",
+            "say": "ধীরে ধীরে এই বরফের স্তম্ভটি লম্বায় প্রায় দশ মিটার বা একটি তিনতলা ভবনের সমান উঁচু হয়ে নিচের দিকে বাড়ে।",
             "show": "section",
             "kind": "ocean",
             "items": [
               {
                 "text": "বরফের ছাদ",
-                "display": "০ মি."
+                "display": "০ মি"
               },
               {
-                "text": "ব্রিনিকল স্তম্ভ",
-                "display": "১০ মি."
+                "text": "ব্রিনিকল পাইপ",
+                "display": "১০ মি"
               },
               {
                 "text": "সাগরের তলদেশ"
@@ -7674,138 +7769,168 @@
               "ধীরে",
               "দশ",
               "নিচের"
-            ],
-            "say": "ধীরে ধীরে এই বরফের স্তম্ভটি লম্বায় প্রায় দশ মিটার বা একটি তিনতলা ভবনের সমান উঁচু হয়ে নিচের দিকে বাড়ে।"
+            ]
           },
           {
             "type": "footage",
-            "query": "brinicle reaching ocean floor",
-            "other": "ice pillar touching seabed",
-            "view": "wide",
+            "say": "মাত্র পাঁচ থেকে ছয় ঘণ্টার মধ্যে",
+            "query": "brinicle timelapse underwater",
+            "other": "growing brinicle timelapse",
+            "view": "follow",
             "value": "৫-৬ ঘণ্টা",
             "on": [
               "পাঁচ"
             ],
-            "say": "মাত্র পাঁচ থেকে ছয় ঘণ্টার মধ্যে এটি সাগরের তলদেশের মাটিতে এসে সজোরে আঘাত করে।",
             "body": "earth"
           },
           {
             "type": "footage",
-            "query": "ice spreading on seabed",
-            "other": "frozen sheet ocean bottom",
-            "view": "top",
-            "mark": "arrow",
-            "say": "মাটিতে স্পর্শ করার পর এই বরফশীতল তরল একটি আস্ত বাস্কেটবল কোর্টের সমান জায়গায় মেঝের ওপর বরফের সাদা জালের মতো দ্রুত ছড়িয়ে পড়ে।",
+            "say": "এটি সাগরের তলদেশের মাটিতে এসে সজোরে আঘাত করে।",
+            "query": "brinicle hits sea floor",
+            "other": "ice finger touching seabed",
+            "view": "reveal",
+            "mark": "target",
             "body": "earth"
           },
           {
             "type": "footage",
-            "query": "starfish crawling ocean floor",
-            "other": "sea urchin movement underwater",
+            "say": "মাটিতে স্পর্শ করার পর এই বরফশীতল তরল",
+            "query": "supercooled liquid spreading seabed",
+            "other": "cold brine seabed pool",
             "view": "close",
-            "say": "সেখানে হেঁটে চলা ধীরগতির হাজার হাজার তারামাছ এবং সি-আর্চিন পালানোর এক সেকেন্ড সময়ও পায় না।",
             "body": "earth"
           },
           {
             "type": "footage",
-            "query": "starfish encased in ice",
-            "other": "sea urchin frozen underwater",
+            "say": "একটি আস্ত বাস্কেটবল কোর্টের সমান জায়গায় মেঝের ওপর বরফের সাদা জালের মতো দ্রুত ছড়িয়ে পড়ে।",
+            "query": "ice spreading on ocean floor",
+            "other": "freezing sea floor brinicle",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে হেঁটে চলা ধীরগতির হাজার হাজার তারামাছ এবং সি-আর্চিন",
+            "query": "antarctic starfish sea bottom",
+            "other": "sea urchins crawling antarctic",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পালানোর এক সেকেন্ড সময়ও পায় না।",
+            "query": "starfish trapped by ice",
+            "other": "sea urchins frozen seabed",
             "view": "close",
             "mark": "lock",
-            "say": "বরফের সেই জমাট বাঁধা শীতল স্রোত তাদের পুরো শরীর গিলে ফেলে জীবন্ত অবস্থায় পাথরের মতো জমিয়ে দেয়।",
             "body": "earth"
-          },
-          {
-            "type": "explain",
-            "show": "history",
-            "items": [
-              {
-                "text": "বিবিসি ক্যামেরা",
-                "display": "২০১১",
-                "icon": "🎥"
-              },
-              {
-                "text": "মৃত্যুর বরফ আঙুল",
-                "display": "আবিষ্কার",
-                "icon": "❄️"
-              }
-            ],
-            "on": [
-              "২০১১",
-              "প্রথমবারের"
-            ],
-            "say": "২০১১ সালে বিবিসি-র ক্যামেরাম্যানরা অ্যান্টার্কটিকার বরফের নিচে প্রথমবারের মতো এই ভয়ংকর দৃশ্য ক্যামেরাবন্দী করেন।"
           },
           {
             "type": "footage",
-            "query": "brinicle icicle of death",
+            "say": "বরফের সেই জমাট বাঁধা শীতল স্রোত তাদের পুরো শরীর গিলে ফেলে",
+            "query": "brinicle engulfing starfish",
+            "other": "ice creeping over starfish",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জীবন্ত অবস্থায় পাথরের মতো জমিয়ে দেয়।",
+            "query": "encased starfish frozen solid",
+            "other": "frozen sea urchin ice block",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "২০১১ সালে বিবিসি-র ক্যামেরাম্যানরা অ্যান্টার্কটিকার বরফের নিচে প্রথমবারের মতো",
+            "shot": "globe",
+            "lat": -77.85,
+            "lon": 166.66,
+            "label": "রস আইস শেলফ"
+          },
+          {
+            "type": "footage",
+            "say": "এই ভয়ংকর দৃশ্য ক্যামেরাবন্দী করেন।",
+            "query": "antarctic scuba diver camera ice",
+            "other": "underwater filmmaker antarctica",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা এর নাম দিয়েছেন ব্রিনিকল,",
+            "query": "brinicle full view ocean",
             "other": "antarctic brinicle underwater",
             "view": "reveal",
-            "label": "ব্রিনিকল",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে অনেকে একে চেনেন ‘মৃত্যুর বরফ আঙুল’ হিসেবে।",
+            "query": "finger of death brinicle",
+            "other": "underwater icy death stalactite",
+            "view": "follow",
             "mark": "warning",
-            "say": "বিজ্ঞানীরা এর নাম দিয়েছেন ব্রিনিকল, তবে অনেকে একে চেনেন ‘মৃত্যুর বরফ আঙুল’ হিসেবে।",
             "body": "earth"
           },
           {
             "type": "explain",
+            "say": "আমাদের গভীর সমুদ্রে পুষ্টি ও শীতল নোনা পানির ভারসাম্য বজায় রাখতে",
             "show": "cycle",
             "items": [
               {
-                "text": "লবণাক্ত শীতল ব্রাইন",
+                "text": "বরফ গঠন",
                 "icon": "❄️"
               },
               {
-                "text": "গভীর সমুদ্রে গমন",
-                "icon": "⬇️"
+                "text": "ঘন ব্রাইন নিঃসরণ",
+                "icon": "🧂"
               },
               {
-                "text": "পুষ্টি ও স্রোতের ভারসাম্য",
+                "text": "গভীর সমুদ্র স্রোত",
                 "icon": "🌊"
               }
             ],
             "on": [
               "আমাদের",
               "শীতল",
-              "প্রাকৃতিক"
-            ],
-            "say": "আমাদের গভীর সমুদ্রে পুষ্টি ও শীতল নোনা পানির ভারসাম্য বজায় রাখতে এই প্রাকৃতিক ফ্রিজার প্রতিনিয়ত কাজ করে চলেছে।"
+              "ভারসাম্য"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "এই প্রাকৃতিক ফ্রিজার প্রতিনিয়ত কাজ করে চলেছে।"
           },
           {
             "type": "footage",
-            "query": "antarctic ice underwater landscape",
-            "other": "frozen underwater stalactite",
+            "say": "সাগরের নিচে প্রকৃতির এই বরফের মৃত্যুফাঁদ কি আপনার কাছে সুন্দর লাগছে নাকি ভয়ংকর?",
+            "query": "brinicle underwater panoramic view",
+            "other": "frozen antarctic ocean bed",
             "view": "wide",
             "mark": "question",
-            "say": "সাগরের নিচে প্রকৃতির এই বরফের মৃত্যুফাঁদ কি আপনার কাছে সুন্দর লাগছে নাকি ভয়ংকর?",
             "body": "earth"
           }
         ],
         "thumbnail": {
           "text": "মৃত্যুর বরফের আঙুল!",
-          "badge": "১০ মিটার বরফ",
+          "badge": "১০ মিটার বরফস্তম্ভ",
           "body": "earth"
         },
         "thumbnail2": {
           "text": "পানির নিচে বরফফাঁদ?",
-          "badge": "-৪০° তীব্র শীত",
+          "badge": "-৪০° সেলসিয়াস",
           "body": "earth"
         },
-        "mood": "mystery",
-        "setting": "ice",
-        "music": "Ossuary 3 - Words",
-        "credits": [
-          "Frank Productions  for Science for Technological Innovation National Science Cha (CC BY-SA 4.0), Deep Learning in mussel farming.webm",
-          "owamux (CC BY 2.0), Pancake Ice In Ross Sea, Antarctica",
-          "Christine Zenino  from Chicago, US (CC BY 2.0), East Greenland Icesheet (5562551063)",
-          "Gerry Thomasen  from Nanaimo, Canada (CC BY 2.0), Bluest Icicle Ever (357940662)",
-          "No machine-readable author provided.  Pc (CC BY 2.5), Anchor ice under sea ice",
-          "No machine-readable author provided.  Pc (CC BY 2.5), Anchor ice platelets on rope",
-          "Planet maps: Solar System Scope, CC BY 4.0"
-        ]
+        "mood": "tense",
+        "setting": "ice"
       },
       "script_msg_id": 286,
-      "video_msg_id": 290,
-      "video_file_id": "BAACAgUAAxkDAAIBImstJ_cHkmfY4SBbOLI8RxD7OCmKAAJiIgACWNhpVQhThuttAjF-PQQ",
+      "video_msg_id": 297,
+      "video_file_id": "BAACAgUAAxkDAAIBKWstNHQ7puCEX292m26QdnBjeYR0AAKnIgACWNhpVWGn37cjjS2HPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
@@ -7817,10 +7942,11 @@
       },
       "voice_cloned": true,
       "voice_file_id": "CQACAgUAAxkDAAIBIGstHqpGMDDHJSpul-UnGqZPsfXxAAI_IgACWNhpVZo5Et0PkpkBPQQ",
-      "video_run": "51595435987",
+      "video_run": "51602035108",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIBI2stKA85yPJC9LIc1RC5LwSlR5AjAAJlIgACWNhpVb0e2NZjzrqVPQQ",
-      "thumb2_file_id": "BQACAgUAAxkDAAIBJGstKBE2kMx0cgLYaj6cjHMhu0O-AAJmIgACWNhpVRvDs7WN2AnEPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIBKmstNHWZEC3eDooE7WcCu4RewFaxAAKoIgACWNhpValekVHauGSiPQQ",
+      "look": 1,
+      "thumb2_file_id": "BQACAgUAAxkDAAIBK2stNHcVCbqz77OJOlK8jgwT3ckvAAKpIgACWNhpVSQ-wHl5FQRMPQQ"
     }
   },
   "learned": 739974
