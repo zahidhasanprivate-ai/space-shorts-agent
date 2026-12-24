@@ -10669,7 +10669,7 @@
     },
     "46": {
       "id": "46",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T05:25:19+00:00",
       "script": {
         "topic": "The scale and mystery of Voyager 1's Golden Record",
@@ -10695,18 +10695,214 @@
           "DNA helix structure",
           "Deep space stars",
           "Milky Way galaxy"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "golden record voyager",
+            "say": "একটি সোনার রেকর্ড মহাকাশের অসীম অন্ধকারে নিঃশব্দে ভেসে চলেছে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "এই রেকর্ডটি মানুষের তৈরি করা এক মহাজাগতিক টাইম ক্যাপসুল, যা আমাদের অস্তিত্বের বার্তা বহন করছে।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "say": "কিন্তু এমন কী আছে এই রেকর্ডে যা কোটি বছর পরও খুঁজে পাওয়া যাবে?",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "voyager spacecraft model",
+            "say": "মহাকাশযান ভয়েজার ১ যখন পৃথিবী ছেড়ে বেরিয়ে গেল, বিজ্ঞানীরা তাতে জুড়ে দিলেন একটি গোল্ডেন রেকর্ড।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সাধারণ সিডি",
+                "icon": "💿"
+              },
+              {
+                "text": "গোল্ডেন রেকর্ড",
+                "display": "১২ ইঞ্চি",
+                "icon": "🪙"
+              }
+            ],
+            "say": "এটি সাধারণ কোনো সিডি নয়, বরং তামার ওপর সোনা দিয়ে মোড়ানো ১২ ইঞ্চির এক ডিস্ক।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "এর গায়ে খোদাই করা আছে পৃথিবীর মানচিত্র আর ডিএনএ-র নকশা।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "সূঁচ ছোঁয়া",
+                "icon": "🪡"
+              },
+              {
+                "text": "কম্পন সৃষ্টি",
+                "icon": "〰️"
+              },
+              {
+                "text": "শব্দ শোনা",
+                "icon": "🎵"
+              }
+            ],
+            "say": "আপনি যদি এই ডিস্কের গায়ে সূঁচ ছোঁয়ান, তবে শুনতে পাবেন পৃথিবীর স্পন্দন।"
+          },
+          {
+            "type": "footage",
+            "query": "rain forest bird",
+            "say": "রেকর্ডে ভরা আছে বৃষ্টির শব্দ, পাখির ডাক, আর মায়ের আদুরে কণ্ঠ।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "আছে ৫৫টি ভিন্ন ভাষার শুভেচ্ছা বার্তা আর ২৭টি গান।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "classical music sheet",
+            "label": "সঙ্গীতের স্কোর",
+            "say": "এই গানগুলোর তালিকায় বাখ আর মোৎসার্টের সুরের পাশাপাশি স্থান পেয়েছে ভারতীয় সুরও।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "পৃথিবী যদি কোনোদিন ধ্বংস হয়ে যায়, তবে এই রেকর্ডই হয়ে থাকবে আমাদের বেঁচে থাকার শেষ প্রমাণ।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "value": 1000000000.0,
+            "ref_value": 1.0,
+            "display": "১০০ কোটি বছর",
+            "ref_display": "১ বছর",
+            "label": "স্থায়িত্বকাল",
+            "ref_label": "সাধারণ বস্তু",
+            "parts": [
+              {
+                "icon": "⏳",
+                "text": "সাধারণ বস্তু"
+              },
+              {
+                "icon": "🛡️",
+                "text": "মহাকাশ রেকর্ড"
+              }
+            ],
+            "say": "আপনি ভাবছেন এটি নষ্ট হবে না কেন? মহাকাশের প্রচণ্ড শীতল আর তেজস্ক্রিয় পরিবেশে এই রেকর্ড প্রায় ১০০ কোটি বছর টিকে থাকতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "ancient stone inscription",
+            "label": "প্রাচীন লিপি",
+            "say": "এটি কোনো কম্পিউটার ফাইল নয়, বরং মানুষের ইতিহাসের এক জীবন্ত দলিল।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "জ্যামিতিক নকশা",
+                "icon": "📐"
+              },
+              {
+                "text": "দিক নির্দেশনা",
+                "icon": "🧭"
+              },
+              {
+                "text": "চালানোর নিয়ম",
+                "icon": "▶️"
+              }
+            ],
+            "say": "রেকর্ডটির গায়ে আঁকা আছে এটি কীভাবে চালাতে হবে তার জ্যামিতিক নকশা।"
+          },
+          {
+            "type": "footage",
+            "query": "alien signal radio telescope",
+            "label": "ভিনগ্রহের সংকেত",
+            "say": "কোনো ভিনগ্রহী প্রাণী এটি হাতে পেলে মুহূর্তেই বুঝে নেবে আমরা কারা ছিলাম।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "এটি আসলে আমাদের একটি অ্যানালগ বা পারমাণবিক পদচিহ্ন, যা মহাকাশের পাতায় রেখে এসেছি।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "মানুষ আজ হয়তো নশ্বর, কিন্তু আমাদের এই অমর বার্তাটুকু নক্ষত্রের মাঝে অনন্তকাল ঘুরবে।"
+          },
+          {
+            "type": "footage",
+            "query": "spiral galaxy stars",
+            "say": "আপনি যদি অন্য কোনো গ্রহে কোনো এলিয়েন সভ্যতার কাছে একটি মাত্র গান পাঠাতে পারতেন, তবে সেটি কোনটি হতো?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশে সোনার রেকর্ড",
+          "badge": "১০০ কোটি বছর",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "পৃথিবীর গোপন বার্তা",
+          "badge": "৫৬ ভাষা",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Frozen Star",
+        "credits": [
+          "ESA/Hubble &amp; NASA (CC BY 3.0), A loose spiral galaxy",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 815,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 819,
+      "video_file_id": "BAACAgUAAxkDAAIDM2ssxJ6L1-3Ehkj9jLs6kP_f1eOYAAIsIQACZcRoVYh0cARkdQysPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-24T05:25:20+00:00"
-      }
+        "requested": "2026-12-24T05:25:20+00:00",
+        "file_id": "CQACAgUAAxkDAAIDMWssvRIuRjPxCyQpCHb6JXPMqd-GAAITIQACZcRoVfzpEwZQssIQPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDMWssvRIuRjPxCyQpCHb6JXPMqd-GAAITIQACZcRoVfzpEwZQssIQPQQ",
+      "video_run": "51528081517",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDNGssxKDjZTA6KKDW1cKOgqH6_UDYAAItIQACZcRoVbi5hKAbUouVPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDNWssxKEwt1-r0R2hXcu2i6g3WwphAAIuIQACZcRoVYyg5KQ2G54IPQQ"
     }
   },
   "settings": {
