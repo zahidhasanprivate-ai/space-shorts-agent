@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818170,
-  "next_job_id": 47,
+  "next_job_id": 48,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -47,7 +47,8 @@
     "The Great Silence and the Fermi Paradox",
     "The Loneliest Black Hole: Wandering Black Holes",
     "White hole physics",
-    "The scale and mystery of Voyager 1's Golden Record"
+    "The scale and mystery of Voyager 1's Golden Record",
+    "K2-18b Ocean Planet Life Signature"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -82,7 +83,8 @@
     ],
     "2026-12-24": [
       "06:10",
-      "11:10"
+      "11:10",
+      "16:10"
     ]
   },
   "jobs": {
@@ -10903,9 +10905,70 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDNGssxKDjZTA6KKDW1cKOgqH6_UDYAAItIQACZcRoVbi5hKAbUouVPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDNWssxKEwt1-r0R2hXcu2i6g3WwphAAIuIQACZcRoVYyg5KQ2G54IPQQ"
+    },
+    "47": {
+      "id": "47",
+      "status": "cloning",
+      "created": "2026-12-24T10:26:27+00:00",
+      "script": {
+        "topic": "K2-18b Ocean Planet Life Signature",
+        "titles": [
+          "এই মহাসাগরীয় গ্রহে কি সত্যিই এলিয়েন প্রাণ মিলল?",
+          "পৃথিবীর বাইরে কি প্রাণের প্রথম সংকেত দিল K2-18b?",
+          "মহাকাশের রক্তলাল গ্রহ আর তার গোপন এলিয়েন সাগর"
+        ],
+        "thumbnail_ideas": [
+          "A massive blue ocean exoplanet with a giant red dwarf star in space background and strong text 'এলিয়েন প্রাণ?'",
+          "Surface view of alien warm ocean under a deep red sky with glowing microscopic organisms and text 'প্রাণের সংকেত!'"
+        ],
+        "script": "কল্পনা করুন, আপনি ভেসে আছেন এক অসীম মহাসাগরে, যার পানির তাপমাত্রা আপনার গোসলের হালকা গরম পানির মতো, আর আকাশের সূর্যটি ধপধপে রক্তবর্ণ লাল! আমাদের পৃথিবী থেকে ১২৪ আলোকবর্ষ দূরে থাকা এই দূরগ্রহটিতে কি সত্যিই লুকিয়ে রয়েছে ভিনগ্রহের প্রাণের প্রথম বাস্তব প্রমাণ? নাসার জেমস ওয়েব টেলিস্কোপ যখন K2-18b নামের এই গ্রহটির দিকে তার শক্তিশালী ইনফ্রারেড চোখ মেলে ধরল, তখন জ্যোতির্বিজ্ঞানীরা অবাক হয়ে যান। এই গ্রহটি একটি লাল বামন তারা বা রেড ডোয়ার্ফকে ঘিরে ঘুরছে, যার আলো আমাদের সূর্যের মতো তীব্র নয়। গ্রহটি আমাদের পৃথিবীর চেয়ে আকারের দিক থেকে প্রায় আড়াই গুণ বড় এবং ওজনে আট গুণ ভারী। আপনি যদি আমাদের এই সুন্দর পৃথিবীকে একটি ছোট টেনিস বল মনে করেন, তবে K2-18b গ্রহটি হলো একটি বিশাল বাস্কেটবল। এর চারপাশে পেঁচিয়ে রয়েছে হাইড্রোজেন গ্যাসে ভরা এক ঘন মেঘের বায়ুমণ্ডল। জেমস ওয়েব টেলিস্কোপ গ্রহটির বাতাস ছেঁকে সেখানে প্রচুর মিথেন এবং কার্বন ডাই-অক্সাইড গ্যাসের সন্ধান পায়, কিন্তু আশ্চর্যজনকভাবে কোনো অ্যামোনিয়া গ্যাস সেখানে পাওয়া যায়নি। এবার কারণটি সহজভাবে বুঝুন। পানি অ্যামোনিয়া গ্যাসকে খুব দ্রুত নিজের ভেতরে শুষে নেয়, ঠিক যেমন এক কাপ গরম চা মুহূর্তেই চিনিকে গুলিয়ে ফেলে। বাতাসের মেঘে অ্যামোনিয়া অনুপস্থিত থাকার সম্ভাব্য অর্থ হলো, সেই ঘন বায়ুমণ্ডলের ঠিক নিচে পুরো গ্রহটিকে ঘিরে থাকতে পারে তরল পানির এক বিশাল বিশ্বজোড়া মহাসাগর। বিজ্ঞানীরা এমন নতুন ধরনের গ্রহের নাম দিয়েছেন হাইসিয়ান প্ল্যানেট। তবে সবচেয়ে অবিশ্বাস্য আবিষ্কারটি সামনে আসে ঠিক এর পরেই। টেলিস্কোপের আলো বিশ্লেষণ করে সেখানে পাওয়া গেছে ডাইমিথাইল সালফাইড বা ডিএমএস নামের একটি বিরল রাসায়নিক অণু। আমাদের এই পৃথিবীতে প্রাকৃতিকভাবে এই গ্যাসটি কোনো নির্জীব উৎস বা আগ্নেয়গিরি থেকেও তৈরি হতে পারে না। পৃথিবীর সমুদ্রের পানিতে থাকা খালি চোখে দেখা যায় না এমন কোটি কোটি ক্ষুদ্র অণুজীব বা ফাইটোপ্ল্যাঙ্কটন যখন বেঁচে থাকে এবং নিঃশ্বাস ফেলে, কেবল তখনই বাতাসে এই ডিএমএস গ্যাস নির্গত হয়। অবশ্য বিজ্ঞানীরা এখনও এটি নিয়ে পুরোপুরি সিদ্ধান্ত জানাননি, কারণ দূর থেকে পাওয়া সংকেতটি ছিল বেশ সূক্ষ্ম। বর্তমানে জেমস ওয়েব টেলিস্কোপ আবারও আলো মেপে এই সংকেত পুনর্নিরীক্ষণ করছে। যদি এই উপস্থিতি নিশ্চিত হয়, তবে এটিই হবে ইতিহাসে মানবজাতির হাত ধরে আবিষ্কৃত ভিনগ্রহের প্রাণের প্রথম স্পষ্ট ছাপ, যা বদলে দেবে মহাবিশ্বে আমাদের একা থাকার চিন্তাভাবনা। আপনার কি মনে হয়, এই লাল গ্রহের গভীর সমুদ্রে এলিয়েন অণুজীব সত্যিই সাঁতার কাটছে?",
+        "description": "জেমস ওয়েব স্পেস টেলিস্কোপ দূরগ্রহ K2-18b-তে খুঁজে পেয়েছে তরল পানির মহাসাগরের ইঙ্গিত এবং ডাইমিথাইল সালফাইড গ্যাসের সম্ভাব্য উপস্থিতি। পৃথিবীতে মূলত সামুদ্রিক জীবই প্রাকৃতিকভাবে এই গ্যাস তৈরি করে। জানুন কীভাবে এই আবিষ্কার বদলে দিতে পারে ভিনগ্রহের প্রাণের সন্ধান।",
+        "tags": [
+          "K2-18b",
+          "Alien Life",
+          "James Webb Telescope",
+          "Exoplanet",
+          "Hycean Planet",
+          "Space News Bangla",
+          "Astronomy Bangla",
+          "Space Facts",
+          "JWST Discovery",
+          "Extraterrestrial Life"
+        ],
+        "image_queries": [
+          "ocean planet space",
+          "red dwarf star planet orbit",
+          "James Webb Space Telescope",
+          "red dwarf star flare",
+          "exoplanet size comparison Earth",
+          "dense hydrogen atmosphere planet",
+          "spectroscopy starlight atmosphere",
+          "water absorbing gas science",
+          "hycean ocean planet landscape",
+          "dimethyl sulfide molecule structure",
+          "marine phytoplankton ocean",
+          "deep ocean water alien life"
+        ],
+        "title": "এই মহাসাগরীয় গ্রহে কি সত্যিই এলিয়েন প্রাণ মিলল?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/K2-18b",
+          "https://en.wikipedia.org/wiki/List_of_potentially_habitable_exoplanets"
+        ]
+      },
+      "script_msg_id": 827,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-24T10:26:28+00:00"
+      }
     }
   },
   "settings": {
     "voice_model": "ft"
-  }
+  },
+  "learned": 739974
 }
