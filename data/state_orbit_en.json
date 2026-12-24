@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182646,
+  "telegram_offset": 265182647,
   "next_job_id": 27,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -7270,7 +7270,7 @@
     },
     "26": {
       "id": "26",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T05:23:49+00:00",
       "script": {
         "topic": "The Wandering Supermassive Black Holes of Galactic Centers",
@@ -7575,7 +7575,7 @@
       "script_msg_id": 311,
       "video_msg_id": 315,
       "video_file_id": "BAACAgUAAxkDAAIBO2sszhrezoIlppNFeOheB8cX_76uAALfJgACVPJoVXkukrYk3ZxTPQQ",
-      "youtube_id": null,
+      "youtube_id": "obqYwjMJsos",
       "parts": [],
       "part_voices": {},
       "clone": {
