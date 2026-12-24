@@ -6890,7 +6890,7 @@
     },
     "26": {
       "id": "26",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T00:31:25+00:00",
       "script": {
         "topic": "Skaftafell Ice Cave Iceland",
@@ -6916,18 +6916,192 @@
           "melting glacier wall",
           "ice cave ceiling fracture",
           "crystal blue ice blocks"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনি যদি হঠাৎ করে একটি জীবন্ত নীল দৈত্যের পেটের ভেতরে ঢুকে পড়েন, তবে চারপাশের দেয়ালগুলো কেমন দেখতে লাগবে?",
+            "query": "blue ice cave",
+            "other": "ice cave interior",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 64.1466,
+            "lon": -16.9386,
+            "label": "স্কাফতাফেল হিমবাহ",
+            "say": "ঠিক এই রকম একটি জায়গা লুকিয়ে আছে আইসল্যান্ডের স্কাফতাফেল হিমবাহের ঠিক নিচে,"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "সাধারণ বরফ",
+            "to_label": "নীল ক্রিস্টাল",
+            "on": [
+              "সূর্যের",
+              "জ্বলজ্বলে"
+            ],
+            "say": "যেখানে সূর্যের আলো পড়ার পর পুরো গুহাটি জ্বলজ্বলে নীল রঙে ফেটে পড়ে।"
+          },
+          {
+            "type": "footage",
+            "say": "একটি সাধারণ বরফখণ্ড কেন এমন একটি জাদুকরী রঙিন সুড়ঙ্গ হয়ে ওঠে?",
+            "query": "blue glacier ice",
+            "other": "ice wall crystal",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এর পেছনে লুকিয়ে আছে হাজার বছরের এক বিশাল ও নীরব ক্রাশিং মেশিন।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "ওপরের আকাশ থেকে যখন বরফ নিচে নামে, তখন প্রতি বর্গমিটারে শত শত টন ওজনের ভারে তার ভেতরের সব বাতাস বাইরে চিপে বেরিয়ে যায়।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "শিথিল অণু",
+            "to_label": "নিবিড় ক্রিস্টাল",
+            "on": [
+              {
+                "word": "বাতাস",
+                "index": 0
+              },
+              {
+                "word": "স্ফটিকগুলো",
+                "index": 1
+              }
+            ],
+            "say": "বাতাস ফুরিয়ে যাওয়ার কারণে বরফের স্ফটিকগুলো একে অপরের সাথে গায়ে গায়ে মিশে বিশাল ক্রিস্টাল ব্লকে পরিণত হয়।"
+          },
+          {
+            "type": "footage",
+            "say": "এই বিশাল আইস ক্রিস্টালগুলো তখন একটি অদ্ভুত কাজ করে।",
+            "query": "glacier ice crystal",
+            "other": "blue ice texture",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "সাদা আলো",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "নীল আলো",
+              "icon": "🧊"
+            },
+            "label": "আলোর প্রতিফলন",
+            "on": [
+              "রঙের",
+              "বাইরে"
+            ],
+            "say": "তারা লাল ও হলুদ রঙের আলোকরশ্মিকে গিলে খায় এবং কেবল নীল রঙের আলোকেই বাইরে প্রতিফলিত করে ফিরিয়ে দেয়।"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি ঠিক এই মুহূর্তে গুহাটির ভেতরে দাঁড়িয়ে থাকেন, তবে আপনার পায়ের নিচে শুনতে পাবেন হাজার বছরের জমে থাকা বরফের ফাটলের গম্ভীর গোঁ গোঁ আওয়াজ।",
+            "query": "melting glacier cave",
+            "other": "ice cave cracks",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতি বছর বসন্তের সময় এই বরফ গলা শুরু হলে গুহার ছাদ থেকে বড় বড় বরফের টুকরো খসে পড়ে ঠিক আপনার মাথার মাত্র কয়েক ফুট দূরে।",
+            "query": "falling icicles ice",
+            "other": "glacier melting",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "ice",
+            "say": "হিমবাহের এই চলমান নদীটি প্রতি বছর গ্রীষ্মের তাপে কিছুটা গলে যায় এবং শীতের হিমেল হাওয়ায় আবার নতুন করে শক্ত হয়।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "বরফ জমা",
+                "icon": "❄️"
+              },
+              {
+                "text": "বরফ গলা",
+                "icon": "☀️"
+              },
+              {
+                "text": "আকার বদল",
+                "icon": "🌊"
+              }
+            ],
+            "on": [
+              "অবিরাম",
+              "খেলার"
+            ],
+            "say": "এই জন্ম ও মৃত্যুর অবিরাম খেলার কারণেই এই নীল সুড়ঙ্গগুলো প্রতিদিন নিজের আকার বদলে ফেলে।"
+          },
+          {
+            "type": "footage",
+            "say": "বরফের এই তীব্র চাপ এবং আলোর এই অনন্য কারসাজি মিলে আমাদের চোখের সামনে প্রকৃতি তৈরি করে এমন এক ভূগর্ভস্থ প্রাসাদ, যার কোনো স্থায়ী ঠিকানা নেই।",
+            "query": "ice cave pillars",
+            "other": "glacier cavern",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো এমন কোনো জীবন্ত গুহায় হাঁটতে সাহস পাবেন যা আপনার চোখের সামনেই অদৃশ্য হয়ে যেতে পারে?",
+            "query": "blue ice cave exit",
+            "other": "glacier arch",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "নীল বরফের গুহা",
+          "badge": "১০০০ বছর",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "River of Io",
+        "credits": [
+          "Mount Rainier NPS (CC BY 2.0), New cavern - 48481995342",
+          "Mount Rainier NPS (CC BY 2.0), New cavern - 48481993757",
+          "amanderson2 (CC BY 2.0), Arch in Ice Perito Moreno Glacier Los Glaciar",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 265,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 269,
+      "video_file_id": "BAACAgUAAxkDAAIBDWssgcsBk71mfUUiRg256OR6RuSGAALQIgACWNhhVR4U5oQe8qevPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-24T00:31:27+00:00"
-      }
+        "requested": "2026-12-24T00:31:27+00:00",
+        "file_id": "CQACAgUAAxkDAAIBC2sseXTG3NhR9vBBvTcMJ8Jes5wfAALIIgACWNhhVV8-gjJ9hRj_PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBC2sseXTG3NhR9vBBvTcMJ8Jes5wfAALIIgACWNhhVV8-gjJ9hRj_PQQ",
+      "video_run": "51485450539",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBDmssgc3Lr6IeahJiS6rSBmltHxwsAALRIgACWNhhVfl0MCgWH8MRPQQ"
     }
   }
 }
