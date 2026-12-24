@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818168,
+  "telegram_offset": 284818169,
   "next_job_id": 46,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -10428,7 +10428,7 @@
     },
     "45": {
       "id": "45",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T00:11:58+00:00",
       "script": {
         "topic": "White hole physics",
@@ -10651,7 +10651,7 @@
       "script_msg_id": 806,
       "video_msg_id": 810,
       "video_file_id": "BAACAgUAAxkDAAIDKmsshTQDI9xAOwT1ic-axPQtxXuyAALyHwACZcRoVTwaqQhKVUh8PQQ",
-      "youtube_id": null,
+      "youtube_id": "iAQYo4WGQcY",
       "parts": [],
       "part_voices": {},
       "clone": {
