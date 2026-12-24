@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 749235203,
-  "next_job_id": 28,
+  "telegram_offset": 749235204,
+  "next_job_id": 29,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -28,7 +28,8 @@
     "The Frozen Methane Bubbles of Lake Abraham",
     "The Immortal Trees of Pando",
     "The Lonar Crater Lake",
-    "The Deep Sea Hydrothermal Vents That Spew Superheated Water"
+    "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
+    "The Pink Lake of Hillier"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -8628,6 +8629,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBImstOnd2xHBeZv9Qbf87wRdoCvvEAAKEIwAC2nNpVdhuxUZZ8Bk4PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBI2stOninw7yehsVcZ23jkM7HaKDbAAKFIwAC2nNpVYdsrwKZ7ScuPQQ"
+    },
+    "28": {
+      "id": "28",
+      "status": "cloning",
+      "created": "2026-12-24T16:37:46+00:00",
+      "script": {
+        "topic": "The Pink Lake of Hillier",
+        "titles": [
+          "Why is Lake Hillier permanently bubblegum pink?",
+          "The mystery of the bright pink lake in Australia",
+          "Discovering the vibrant pink waters of Middle Island"
+        ],
+        "thumbnail_ideas": [
+          "Vibrant pink lake from above, 'Forever Pink', high contrast",
+          "Close up of pink water in glass, 'Why it stays pink', bright color"
+        ],
+        "script": "Imagine walking along a white sand beach and finding a lake the color of bubblegum. This is Lake Hillier, a body of water that defies the blue of every other lake on Earth. Why does it stay this vivid, shocking pink all year round? To understand this, look at the water surface. It is not dye. It is not light reflection. You are looking at a living, breathing soup of extreme life. The lake is up to ten times saltier than seawater. In this heavy, stinging brine, most fish and plants die instantly. Only a few hardy champions can survive these conditions. One tiny inhabitant is an alga called Dunaliella salina. To protect itself from the intense Australian sun, this alga produces a special red pigment. It acts like a natural sunscreen. Think of it like wearing a hat or using high-factor cream on a beach. As the algae multiply by the millions, they tint the water pink. They are joined by bacteria called Salinibacter ruber. These bacteria also produce red pigments to survive the salt. Together, they turn the entire lake into a giant, rosy reservoir. If you scooped a cup of water, it would still look pink in your hand. The color persists because the high salt keeps the water stable. You are looking at an ecosystem that functions like a tiny, colorful shield. The length of the lake is about six hundred meters, roughly the length of six football fields laid end to end. If you stood on the shore, the silence would be deep, broken only by the wind off the Southern Ocean. You would see a stark contrast against the dark green forest that hugs the water. This pink hue remains consistent even in winter. It is a biological miracle thriving in a place where almost nothing else can live. The salt provides the sanctuary, and the pigment provides the armor. Nature uses these colors to turn a harsh, salty death trap into a permanent floral display. Does the idea of a naturally pink lake surprise you more than a blue one?",
+        "description": "Discover why Lake Hillier in Australia maintains its vibrant pink color year-round. This video explains how extreme salt-loving microorganisms produce pigments to survive the intense sun, turning the lake into a permanent bubblegum-colored wonder.",
+        "tags": [
+          "Lake Hillier",
+          "Pink Lake",
+          "Australia natural wonders",
+          "extreme biology",
+          "salt lakes",
+          "Dunaliella salina",
+          "natural phenomena",
+          "microbiology",
+          "geography",
+          "Middle Island"
+        ],
+        "image_queries": [
+          "Lake Hillier aerial view",
+          "White sand beach Australia",
+          "Salt crystals",
+          "Dead Sea water",
+          "Dunaliella salina algae microscope",
+          "Sunlight hitting ocean",
+          "Red pigment molecules",
+          "Pink water in glass",
+          "Salt flats",
+          "Eucalyptus forest Australia",
+          "Southern Ocean coastline",
+          "Pink lake aerial"
+        ],
+        "title": "Why is Lake Hillier permanently bubblegum pink?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lake_Hillier",
+          "https://en.wikipedia.org/wiki/Pink_lake"
+        ]
+      },
+      "script_msg_id": 297,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T16:37:48+00:00"
+      }
     }
   },
   "learned": 739974
