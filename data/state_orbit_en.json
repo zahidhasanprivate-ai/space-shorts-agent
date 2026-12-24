@@ -7270,7 +7270,7 @@
     },
     "26": {
       "id": "26",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T05:23:49+00:00",
       "script": {
         "topic": "The Wandering Supermassive Black Holes of Galactic Centers",
@@ -7297,18 +7297,298 @@
           "star cluster",
           "deep space",
           "spiral galaxy"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Andromeda galaxy",
+            "view": "wide",
+            "say": "Imagine you are drifting through the vast dark void between galaxies,",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "only to realize you are being stalked by a gravitational ghost",
+            "shot": "universe"
+          },
+          {
+            "type": "body",
+            "say": "weighing millions of suns.",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "query": "deep space",
+            "view": "reveal",
+            "say": "How could something as massive as a star city simply vanish from its home?",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "spiral galaxy",
+            "view": "wide",
+            "say": "You might think black holes are permanently anchored to the hearts of their galaxies",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "like ships tied to a dock.",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "query": "intergalactic space",
+            "view": "wide",
+            "say": "Yet, astronomers have found these titans wandering through the deep empty spaces of the cosmos.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "Think of a black hole like a heavy bowling ball placed on a trampoline;",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "body": "black_hole",
+            "orbiter": "sun",
+            "say": "it curves the fabric of space and drags everything toward its center.",
+            "shot": "gravity"
+          },
+          {
+            "type": "shot",
+            "say": "When two galaxies collide, their central black holes dance around each other in a frantic spiral.",
+            "shot": "collision"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Motion",
+                "icon": "💫"
+              },
+              {
+                "text": "Gravitational waves",
+                "icon": "〰️"
+              }
+            ],
+            "on": [
+              "This",
+              "motion"
+            ],
+            "say": "This intense motion creates gravitational waves,"
+          },
+          {
+            "type": "footage",
+            "query": "spacetime ripples",
+            "view": "wide",
+            "say": "ripples in the fabric of spacetime that bleed energy away from the pair.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Lopsided dance",
+                "icon": "🌀"
+              },
+              {
+                "text": "Ejection",
+                "icon": "🚀"
+              }
+            ],
+            "say": "Sometimes, this dance becomes lopsided,"
+          },
+          {
+            "type": "shot",
+            "say": "sending one black hole shooting out of the galaxy like a stone flicked from a giant slingshot.",
+            "shot": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "on": [
+              "millions"
+            ],
+            "say": "It travels at millions of miles per hour, faster than a speeding bullet fired from a rifle."
+          },
+          {
+            "type": "shot",
+            "victim": "sun",
+            "say": "As it exits, it carries away a cluster of trapped stars and gas,",
+            "shot": "black_hole"
+          },
+          {
+            "type": "shot",
+            "place": true,
+            "say": "a miniature galaxy in tow, ghosting through the universe.",
+            "shot": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "dark space",
+            "view": "close",
+            "say": "You would feel absolutely nothing until the very last second,",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Extreme pull",
+                "icon": "⬇️"
+              },
+              {
+                "text": "Spaghettification",
+                "icon": "⚡"
+              }
+            ],
+            "say": "as the intense gravity would tear your body apart before you even saw the darkness approaching."
+          },
+          {
+            "type": "footage",
+            "query": "glowing accretion disk",
+            "view": "close",
+            "say": "We know these wanderers exist because we see the glowing, superheated gas they drag along with them,",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Chandra X-ray Observatory",
+            "view": "wide",
+            "say": "appearing as bright, isolated flickers in the middle of nowhere.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "milky way galaxy",
+            "view": "wide",
+            "say": "This discovery changes how we view the stability of our own home.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "If we live in a galaxy shaped by these collisions,",
+            "shot": "collision"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Galactic cradle",
+                "icon": "🏗️"
+              },
+              {
+                "text": "Cosmic nomad",
+                "icon": "🏃"
+              }
+            ],
+            "say": "we might be living in a house built by a scavenger that could eventually move on."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Wandering void",
+                "icon": "🚶"
+              },
+              {
+                "text": "Evolving cosmos",
+                "icon": "🔄"
+              }
+            ],
+            "say": "These roaming giants prove that even the most stable structures in our universe are constantly shifting and changing over eons."
+          },
+          {
+            "type": "footage",
+            "query": "galaxy survey",
+            "view": "wide",
+            "say": "Most galaxies we see today are likely the survivors of such cosmic evictions.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "star cluster",
+            "view": "follow",
+            "say": "It makes the static images of space we see in books feel like a frozen frame in a much faster, more violent movie.",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "We are not just passengers on a rock orbiting a star; we are part of a giant, moving puzzle piece in a dark, shifting sea."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Rogue path",
+                "icon": "🕹️"
+              },
+              {
+                "text": "Stellar fate",
+                "icon": "🛡️"
+              }
+            ],
+            "say": "If you could steer a rogue black hole, would you try to save a galaxy or watch it burn?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Galactic Monsters",
+          "badge": "Million Suns",
+          "body": "black_hole"
+        },
+        "thumbnail2": {
+          "text": "The Rogue Titans",
+          "badge": "Millions mph",
+          "body": "galaxy"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "NASA, ESA, J. Dalcanton, B.F. Williams,  (CC BY 4.0), Andromeda Galaxy M31 - Heic1502a Full resolut",
+          "ESO/Digitized Sky Survey 2 (CC BY 4.0), Panning across the southern spiral NGC 300 (ESO 1037a).webm",
+          "andy (CC BY 2.0), The Milky Way and Andromeda Galaxies",
+          "APOD Videos (CC BY 3.0), Celestial Fireworks- Into Star Cluster Westerlund 2.webm",
+          "ESA/Hubble &amp; NASA, A. Sarajedini, F. (CC BY 4.0), Cluster in the Cloud (potw2349a)",
+          "KPNO/NOIRLab/NSF/AURA/M. T. Patterson (N (CC BY 4.0), NGC 2403 - A Galaxy of Birth and Death (iotw2",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 311,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 315,
+      "video_file_id": "BAACAgUAAxkDAAIBO2sszhrezoIlppNFeOheB8cX_76uAALfJgACVPJoVXkukrYk3ZxTPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T05:23:51+00:00"
-      }
+        "requested": "2026-12-24T05:23:51+00:00",
+        "file_id": "CQACAgUAAxkDAAIBOWssw316twgLM_jwJRPNuu2LvpgqAALEJgACVPJoVf2Oi2-2O_rOPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBOWssw316twgLM_jwJRPNuu2LvpgqAALEJgACVPJoVf2Oi2-2O_rOPQQ",
+      "video_run": "51532275431",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBPGsszhvw_XEcnZlhn98Tj13PLWUuAALgJgACVPJoVczdeAXJj4jSPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBPWsszh3Ltrsx56QgYhwOvvaiPAEOAALhJgACVPJoVbHJuvZNyCy8PQQ"
     }
   },
   "reading": {
