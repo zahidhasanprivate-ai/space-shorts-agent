@@ -87,7 +87,7 @@ CAN_BUILD = env("CAN_BUILD", "true").lower() != "false"
 
 # --- Video ---
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "6") or 6)
+IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "12") or 12)
 # Telegram bots can only download files up to 20 MB, so keep the video below that
 VIDEO_MAX_BITRATE = env("VIDEO_MAX_BITRATE", "2000k")
 SUBTITLE_FONT = env("SUBTITLE_FONT", "Noto Sans Bengali" if LANG == "bn" else "Noto Sans")

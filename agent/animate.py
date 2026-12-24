@@ -803,6 +803,37 @@ def vary(scenes: list, queries: list, style: int) -> None:
                     break
 
 
+REAL = {"space": 0.5, "earth": 0.7}  # how much of a video shows the real thing
+PLAIN = ("travel", "universe", "galaxy", "nebula", "planet", "globe", "belt", "system", "black_hole")  # the same in every video
+
+
+def more_real(scenes: list, queries: list) -> None:
+    """The smaller models ask for too little real footage: put some in place of the 3D shots that look the
+    same in every video. queries follow the story, so each goes to the place it belongs to."""
+    asked = {str(s.get("query", "")).lower() for s in scenes if s["type"] == "footage"}
+    queries = [q for q in dict.fromkeys(queries or []) if q.lower() not in asked]
+    need = round(REAL.get(config.TOPIC, 0.5) * len(scenes)) - sum(s["type"] == "footage" for s in scenes)
+    plain, used = [i for i, s in enumerate(scenes) if s["type"] == "shot" and s["shot"] in PLAIN and not s.get("value")], set()
+    first = set()
+    for i in list(plain):  # the first of each kind stays: it is about the story too
+        if scenes[i]["shot"] not in first and scenes[i]["shot"] not in ("travel", "universe", "galaxy"):
+            first.add(scenes[i]["shot"])
+            plain.remove(i)
+    for n, q in enumerate(queries):
+        left = [i for i in plain if i not in used]
+        if need <= 0 or not left:
+            break
+        i = min(left, key=lambda i: abs(i / len(scenes) - (n + 0.5) / len(queries)))
+        used.add(i)
+        need -= 1
+        s = scenes[i]
+        for key in ("shot", "label", "labels", "victim", "place"):
+            s.pop(key, None)
+        s.update(type="footage", query=q, other="")
+    if used:
+        print(f"  real footage instead of {len(used)} 3D shots", flush=True)
+
+
 def join_shots(scenes: list, style: int) -> None:
     """Neighbouring scenes with the same shot become one long take: g0-g1 is when it begins and ends."""
     n, first, seen = 0, None, {}
@@ -986,6 +1017,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["topic"] = config.TOPIC
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
     if cinema:
+        more_real(data["scenes"], plan.get("image_queries"))
         vary(data["scenes"], plan.get("image_queries"), style)
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))

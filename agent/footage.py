@@ -201,7 +201,7 @@ def _commons(params: dict, tries: tuple = (0,), host: str = COMMONS) -> dict | N
         for wait in tries:
             resp = requests.get(host, params=params, headers=UA, timeout=TIMEOUT)
             if resp.status_code == 429:
-                time.sleep(max(wait, 10))
+                time.sleep(max(wait, 12))
                 continue
             try:
                 data = resp.json()
@@ -222,9 +222,9 @@ def _pages(answer: dict | None) -> list:
     return sorted((answer or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
 
 
-def _categories(query: str) -> list:
+def _categories(query: str) -> list | None:
     """Names of Commons categories about the query. Every file on Commons is sorted into categories, and
-    reading one always works, while the search is refused as "too busy" half of the time."""
+    reading one always works, while the search is refused as "too busy" half of the time. None: no answer."""
     words = query.split()
     names = []
 
@@ -245,8 +245,10 @@ def _categories(query: str) -> list:
         add(" ".join(words[-2:]))
         add(" ".join(words[:2]))
     names = names[:16]
-    info = _commons({"titles": "|".join(f"Category:{n}" for n in names), "prop": "categoryinfo"}, (3, 0))
-    size = {p["title"][9:]: p.get("categoryinfo") or {} for p in (info or {}).get("pages", {}).values() if "title" in p}
+    info = _commons({"titles": "|".join(f"Category:{n}" for n in names), "prop": "categoryinfo"}, (3, 6, 10, 0))
+    if info is None:
+        return None
+    size = {p["title"][9:]: p.get("categoryinfo") or {} for p in info.get("pages", {}).values() if "title" in p}
     out = []
     for n in names:
         have = size.get(n) or {}
@@ -254,7 +256,7 @@ def _categories(query: str) -> list:
             out.append(n)
         if have.get("subcats") and have.get("files", 0) < 25 and len(out) < 4:  # a big subject: its largest parts
             parts = _commons({"generator": "categorymembers", "gcmtitle": f"Category:{n}", "gcmtype": "subcat",
-                              "gcmlimit": 50, "prop": "categoryinfo"}, (3, 0))
+                              "gcmlimit": 50, "prop": "categoryinfo"}, (3, 6, 10, 0))
             parts = sorted((parts or {}).get("pages", {}).values(), key=lambda p: -(p.get("categoryinfo") or {}).get("files", 0))
             out += [p["title"][9:] for p in parts[:3] if (p.get("categoryinfo") or {}).get("files")]
         if len(out) >= 4:
@@ -265,13 +267,14 @@ def _categories(query: str) -> list:
 def _ask_commons(query: str, search: str) -> list:
     """The files Wikimedia Commons has for a query, best first: from its search, or from its categories
     while the search is too busy. Each page says in "why" which category it came from."""
-    found = _commons({"generator": "search", "gsrsearch": f"{query} {search}", "gsrnamespace": 6, "gsrlimit": 50, **FILE_INFO}, (2, 0))
+    found = _commons({"generator": "search", "gsrsearch": f"{query} {search}", "gsrnamespace": 6, "gsrlimit": 50, **FILE_INFO}, (3, 0))
     if found is not None:
         return _pages(found)
-    out, answered = [], False
-    for name in _categories(query):
+    names = _categories(query)
+    out, answered = [], names == []  # no category of that name: nothing to wait for
+    for name in names or []:
         files = _commons({"generator": "categorymembers", "gcmtitle": f"Category:{name}", "gcmtype": "file", "gcmlimit": 50,
-                          **FILE_INFO}, (3, 0))
+                          **FILE_INFO}, (3, 6, 10, 0))
         answered = answered or files is not None
         out += [dict(p, why=name) for p in _pages(files)]
     if not answered:
@@ -906,8 +909,8 @@ def _twin(got: list, prints: dict, scene: int, ref: str = "") -> int:
         return 0
     if not 8 < sum(bits) < len(bits) - 8:  # next to nothing in it to tell it by
         return 0
-    for other, (where, seen) in prints.items():
-        if where != scene and len(bits) == len(seen) and sum(a != b for a, b in zip(bits, seen)) <= 8:
+    for other, (where, old) in prints.items():
+        if where != scene and len(bits) == len(old) and sum(a != b for a, b in zip(bits, old)) <= 8:
             return where + 1
     if seen.looks_known(bits):
         return -1
