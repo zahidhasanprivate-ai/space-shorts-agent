@@ -8632,7 +8632,7 @@
     },
     "28": {
       "id": "28",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T16:37:46+00:00",
       "script": {
         "topic": "The Pink Lake of Hillier",
@@ -8677,18 +8677,319 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Lake_Hillier",
           "https://en.wikipedia.org/wiki/Pink_lake"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "white sand beach",
+            "view": "wide",
+            "say": "Imagine walking along a white sand beach and finding a lake the color of bubblegum.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pink water aerial",
+            "label": "Lake Hillier",
+            "view": "top",
+            "say": "This is Lake Hillier, a body of water that defies the blue of every other lake on Earth.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pink lake shore close",
+            "view": "close",
+            "say": "Why does it stay this vivid, shocking pink all year round?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "lake surface ripples close",
+            "view": "close",
+            "say": "To understand this, look at the water surface.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Not dye",
+                "icon": "🧪"
+              },
+              {
+                "text": "Not light",
+                "icon": "☀️"
+              }
+            ],
+            "say": "It is not dye. It is not light reflection."
+          },
+          {
+            "type": "footage",
+            "query": "microscope algae water",
+            "view": "close",
+            "pace": "slow",
+            "say": "You are looking at a living, breathing soup of extreme life.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "salt",
+            "value": 10.0,
+            "ref_value": 1.0,
+            "display": "10x",
+            "ref_display": "1x",
+            "label": "Lake salt",
+            "ref_label": "Seawater",
+            "say": "The lake is up to ten times saltier than seawater."
+          },
+          {
+            "type": "footage",
+            "query": "dead sea salt crystals",
+            "view": "close",
+            "say": "In this heavy, stinging brine, most fish and plants die instantly.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic single cell organism",
+            "view": "close",
+            "say": "Only a few hardy champions can survive these conditions.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "green microalgae cells",
+            "label": "Dunaliella salina",
+            "view": "close",
+            "say": "One tiny inhabitant is an alga called Dunaliella salina.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert sun glare",
+            "view": "wide",
+            "say": "To protect itself from the intense Australian sun, this alga produces a special red pigment.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Sunlight",
+            "out_label": "Pigment armor",
+            "say": "It acts like a natural sunscreen.",
+            "icon": "🛡️"
+          },
+          {
+            "type": "footage",
+            "query": "sun hat beach umbrella",
+            "view": "close",
+            "say": "Think of it like wearing a hat or using high-factor cream on a beach.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Algae multiply",
+                "icon": "🦠"
+              },
+              {
+                "text": "Water turns pink",
+                "icon": "🌸"
+              }
+            ],
+            "say": "As the algae multiply by the millions, they tint the water pink."
+          },
+          {
+            "type": "footage",
+            "query": "halobacteria red colony",
+            "label": "Salinibacter ruber",
+            "view": "close",
+            "say": "They are joined by bacteria called Salinibacter ruber.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "red salt crystals close",
+            "view": "close",
+            "say": "These bacteria also produce red pigments to survive the salt.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pink lake expanse aerial",
+            "view": "top",
+            "say": "Together, they turn the entire lake into a giant, rosy reservoir.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "glass of pink water",
+            "view": "close",
+            "say": "If you scooped a cup of water, it would still look pink in your hand.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "High salt",
+                "icon": "🧂"
+              },
+              {
+                "text": "Stable water",
+                "icon": "💧"
+              },
+              {
+                "text": "Color persists",
+                "icon": "🎨"
+              }
+            ],
+            "say": "The color persists because the high salt keeps the water stable."
+          },
+          {
+            "type": "body",
+            "say": "You are looking at an ecosystem that functions like a tiny, colorful shield.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "length",
+            "value": 600.0,
+            "ref_value": 100.0,
+            "display": "600 m",
+            "ref_display": "100 m",
+            "label": "Lake length",
+            "ref_label": "Football field",
+            "say": "The length of the lake is about six hundred meters, roughly the length of six football fields laid end to end."
+          },
+          {
+            "type": "footage",
+            "query": "coastal shore wind waves",
+            "view": "wide",
+            "say": "If you stood on the shore, the silence would be deep, broken only by the wind off the Southern Ocean.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "green forest edge lake",
+            "view": "wide",
+            "say": "You would see a stark contrast against the dark green forest that hugs the water.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "winter lake landscape aerial",
+            "view": "top",
+            "say": "This pink hue remains consistent even in winter.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic cell survival",
+            "view": "close",
+            "say": "It is a biological miracle thriving in a place where almost nothing else can live.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Salt sanctuary",
+                "icon": "🧂"
+              },
+              {
+                "text": "Pigment armor",
+                "icon": "🎨"
+              }
+            ],
+            "say": "The salt provides the sanctuary, and the pigment provides the armor."
+          },
+          {
+            "type": "footage",
+            "query": "pink lake aerial sunset",
+            "view": "top",
+            "say": "Nature uses these colors to turn a harsh, salty death trap into a permanent floral display.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "vibrant pink lake shore",
+            "view": "wide",
+            "say": "Does the idea of a naturally pink lake surprise you more than a blue one?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Forever Pink",
+          "badge": "10x",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "Why it stays pink",
+          "badge": "100%",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "desert",
+        "music": "Odyssey",
+        "credits": [
+          "dnatheist (CC BY 3.0), Whitehaven Beach - panoramio",
+          "Theo Crazzolara (CC BY 2.0), Whitehaven Beach (45966225695)",
+          "Anagoria (CC BY 3.0), 2018-12-30 125901 Black Swan (Cygnus atratus)",
+          "Bard Anton Zajac (CC BY-SA 4.0), Rädertierchen (Rotifera) an der Wurzel der Wasserlinse 200-fache Vergr",
+          "Abdel-Rahman Khattab (CC BY 4.0), Cellulose degradation by certain microorganis",
+          "Pierre Acobas (CC BY 3.0), 365 306 01 11 2016 Jpg (191229081)",
+          "CSIRO,  CSIRO (CC BY 3.0), CSIRO ScienceImage 7595 Dunaliella",
+          "Красноштан Василь Ігорович (CC BY-SA 4.0), Dissolution of sodium chloride crystal under a microscope.ogv",
+          "zeevveez  from Jerusalem, Israel (CC BY 2.0), Dead Sea Water & Land-1 (10494550964)",
+          "Danny Ionescu, Christian Siebert, Lubos  (CC BY 2.5), Underwater Fresh Water Springs in the Dead Se",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 297,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 301,
+      "video_file_id": "BAACAgUAAxkDAAIBLWsta8yJ_N2tdQe8zPjg0iSUFQ8BAALaIwAC2nNpVUZ9kZwckfVKPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T16:37:48+00:00"
-      }
+        "requested": "2026-12-24T16:37:48+00:00",
+        "file_id": "CQACAgUAAxkDAAIBK2stZQllU6O_ctRy3EHyMrX3mrUdAALXIwAC2nNpVVu0kWUlrCWZPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBK2stZQllU6O_ctRy3EHyMrX3mrUdAALXIwAC2nNpVVu0kWUlrCWZPQQ",
+      "video_run": "51644544345",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBLmsta81kzMTgdl7RHphUeVHVKDwbAALbIwAC2nNpVbBHUERYNb2vPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBL2sta87jGSTAMaC086fYTroq9DyiAALcIwAC2nNpVdd3akRrjykKPQQ"
     }
   },
   "learned": 739974
