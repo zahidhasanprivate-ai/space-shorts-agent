@@ -441,6 +441,11 @@ def main() -> None:
         youtube.check_channel(youtube._client())
         print(f"  YouTube permission is right for {config.CHANNEL}; uploads are {config.YT_PRIVACY}")
         print(f"  phone verified (long uploads): {youtube.long_uploads()}")
+        from . import learn  # only counts here: the numbers themselves are private and this log is public
+
+        rows = learn.numbers(st.load())
+        print(f"  {len(rows)} videos old enough to learn from; watching times of {len(learn.watching(st.load(), rows))} of the best and weakest; "
+              f"advice for the next script: {'yes' if learn.advice(st.load()) else 'not yet'}")
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
     elif cmd == "voice-read":

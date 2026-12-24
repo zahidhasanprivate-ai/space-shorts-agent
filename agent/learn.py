@@ -72,7 +72,7 @@ def watching(state: dict, rows: list) -> list:
                         "lost": _words_at(script, drop[1]), "again": _words_at(script, rise[1]) if rise[0] > 0.02 else ""})
         return out
     except Exception as e:
-        print(f"  no watching times: {type(e).__name__}", flush=True)
+        print(f"  no watching times: {type(e).__name__} {str(getattr(e, 'reason', ''))[:160]}", flush=True)
         return []
 
 
