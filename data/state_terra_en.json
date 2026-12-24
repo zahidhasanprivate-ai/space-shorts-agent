@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235199,
+  "telegram_offset": 749235200,
   "next_job_id": 26,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -7277,7 +7277,7 @@
     },
     "25": {
       "id": "25",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T00:24:54+00:00",
       "script": {
         "topic": "The Immortal Trees of Pando",
@@ -7509,7 +7509,7 @@
       "script_msg_id": 266,
       "video_msg_id": 270,
       "video_file_id": "BAACAgUAAxkDAAIBDmsshcxusnlyEJbgkuayZkU1SAABkwAC-CQAAtpzYVW5sO3HveUjkz0E",
-      "youtube_id": null,
+      "youtube_id": "Je3TcS-0STQ",
       "parts": [],
       "part_voices": {},
       "clone": {
