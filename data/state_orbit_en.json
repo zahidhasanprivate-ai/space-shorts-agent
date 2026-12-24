@@ -7055,7 +7055,7 @@
     },
     "25": {
       "id": "25",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T00:16:24+00:00",
       "script": {
         "topic": "The edge of the heliosphere",
@@ -7079,18 +7079,192 @@
           "Voyager probe",
           "interstellar space",
           "milky way"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "You are flying faster than a rifle bullet through total darkness, fifteen billion miles from the warmth of your kitchen."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "sun",
+            "say": "Why does your tiny metal craft suddenly start shivering against an invisible wall right now?"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Solar wind",
+            "out_label": "Interstellar wind",
+            "wins": "out",
+            "say": "This invisible barrier is the heliopause, the outer skin of our solar system.",
+            "icon": "🛰️"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "label": "Solar activity",
+            "other": "sun surface",
+            "say": "Solar wind particles race outward from our star like water spraying from a garden hose across a driveway.",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "say": "Eventually, interstellar wind from alien stars pushes back against this solar breeze with crushing force."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "Solar breeze",
+            "to_label": "Dense wall",
+            "say": "Imagine blowing through a straw into a basin filled with thick syrup, creating a hollow bubble in the middle."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "value": "1,000,000 mph",
+            "on": [
+              "million"
+            ],
+            "mark": "down",
+            "say": "The solar wind slows down from one million miles per hour to a dead stop in seconds."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "This sudden traffic jam forces the hot solar plasma to pile up into a massive, dense magnetic barrier."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Your metal craft feels this boundary as a sudden wall of trapped, superheated interstellar gas."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "Crossing this threshold means you leave the magnetic protection of our sun entirely behind."
+          },
+          {
+            "type": "footage",
+            "query": "Crab Nebula",
+            "label": "Supernova remnant",
+            "other": "supernova",
+            "say": "Cosmic rays from dead stars slam into your hull with raw, unfiltered fury once you pass through.",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "force",
+            "value": 100.0,
+            "ref_value": 1.0,
+            "display": "100%",
+            "ref_display": "1%",
+            "label": "Impact energy",
+            "ref_label": "Normal space",
+            "say": "These high-energy bullets tear straight through microchips and scramble computer memories in the dark."
+          },
+          {
+            "type": "footage",
+            "query": "rocket launch",
+            "label": "Voyager launch",
+            "other": "spacecraft",
+            "say": "Voyagers one and two crossed this exact boundary and found a surprise waiting for them out there.",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "The solar wind does not simply fade away into nothingness; it bunches up like a rug pushed against a baseboard."
+          },
+          {
+            "type": "body",
+            "say": "Plasma pressure outside the bubble turns out to be much higher than any scientist dared to predict before launch.",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Cross edge",
+                "icon": "🌌"
+              },
+              {
+                "text": "Look back",
+                "icon": "🔭"
+              },
+              {
+                "text": "Sun shrinks",
+                "icon": "✨"
+              }
+            ],
+            "say": "You float past this wrinkled edge and look back toward home to find something startling."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "Our sun no longer looks like a giant golden disc lighting up the black expanse around you."
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "sun",
+            "ratio": 109.0,
+            "small_label": "Sun from edge",
+            "big_label": "Thumb tip",
+            "say": "It shrinks down to a lonely, pale blue speck that you could easily cover with the tip of your thumb."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Which star will your silent metal scout brush against first in the endless night?"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Invisible Wall",
+          "badge": "15 Billion Miles",
+          "body": "sun"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Mirage",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 302,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 306,
+      "video_file_id": "BAACAgUAAxkDAAIBMmssg29uLZGshVp6mjgM03Mgj9X-AAI1IQACVPJgVXqKdsq813epPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T00:16:25+00:00"
-      }
+        "requested": "2026-12-24T00:16:25+00:00",
+        "file_id": "CQACAgUAAxkDAAIBMGssfJWGfL2X8kWEpZP1Fi0OtHHQAAIeIQACVPJgVWxXrPc7u5PMPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBMGssfJWGfL2X8kWEpZP1Fi0OtHHQAAIeIQACVPJgVWxXrPc7u5PMPQQ",
+      "video_run": "51487549848",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBM2ssg3Dy0rndl7AUp4IFQL2qEyKVAAI2IQACVPJgVeUS_m5_xEZVPQQ"
     }
   },
   "reading": {
