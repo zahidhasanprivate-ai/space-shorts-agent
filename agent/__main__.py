@@ -7,7 +7,7 @@ import shutil
 import sys
 import time
 
-from . import animate, config, flow, nasa, state as st, telegram as tg, video, writer
+from . import animate, config, flow, nasa, seen, state as st, telegram as tg, video, writer
 
 SAMPLE_SCRIPT = (
     "ভাবুন তো, সূর্য যদি হঠাৎ নিভে যায়, কী হবে? প্রথম আট মিনিট আপনি কিছুই টের পাবেন না। "
@@ -305,7 +305,8 @@ def footage_check(job_id: str) -> None:
         script = writer.write_script(state["topics_done"])
         print(f"  new script: {script['title']}\n{script['script']}\n  tags: {script['tags']}", flush=True)
     script.pop("scenes", None), script.pop("thumbnail", None)
-    board = writer.storyboard(script)
+    board = writer.storyboard(script, flow._recent_pictures(script))
+    seen.load(job_id, again=True)
     print("  thumbnail:", board["thumbnail"], flush=True)
     for s in board["scenes"]:
         print("   ", json.dumps(s, ensure_ascii=False)[:420], flush=True)

@@ -24,7 +24,7 @@ from pathlib import Path
 
 import requests
 
-from . import config
+from . import config, seen
 from .video import run
 
 SVS = "https://svs.gsfc.nasa.gov/api"
@@ -53,7 +53,9 @@ TIMEOUT = (10, 30)
 # the middle of the picture (a little wider than the tall screen, for camera moves), as sharp as it gets
 TALL = ("crop='min(iw,ih*0.66)':ih,scale=-2:'min(1920,ih*2.5)':flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30")
 MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
+VIDEO_TURN, PHOTO_TURN = 5.5, 3.6  # about this long on screen, then the next picture
 COMMONS = "https://commons.wikimedia.org/w/api.php"
+WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanprivate-ai/space-shorts-agent)"}
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
 CHOOSING = {"on": False}
@@ -160,8 +162,10 @@ def _nasa_movies(query: str) -> list:
     urls = []
     need = len([w for w in query.split() if len(w) > 2])
     need = need - 1 if need >= 3 else need
-    for item in resp.json()["collection"]["items"][:30]:
+    for item in resp.json()["collection"]["items"]:
         title = item["data"][0].get("title", "")
+        if seen.known(item["data"][0].get("nasa_id", ""), title + ". " + item["data"][0].get("description", "")):
+            continue
         if _score(title, query) < need:
             continue
         # only clips that are pictures of space, not people talking about it
@@ -186,36 +190,99 @@ def _nasa_movies(query: str) -> list:
     return urls
 
 
-def _ask_commons(params: dict) -> list:
-    """The pages a Wikimedia Commons search finds, best first. Its search is often "too busy" for a while,
-    so this waits longer each time, and only one search runs at once."""
-    key = json.dumps(params, sort_keys=True)
+def _commons(params: dict, tries: tuple = (0,), host: str = COMMONS) -> dict | None:
+    """One polite question to Wikimedia (one at a time, remembered), or None if it is too busy.
+    tries: seconds to wait after each failed try."""
+    params = {"action": "query", "format": "json", **params}
+    key = host + json.dumps(params, sort_keys=True)
     with COMMONS_TURN:
         if key in COMMONS_SEEN:
             return COMMONS_SEEN[key]
-        for wait in (3, 5, 8, 12, 0):
-            resp = requests.get(COMMONS, params=params, headers=UA, timeout=TIMEOUT)
+        for wait in tries:
+            resp = requests.get(host, params=params, headers=UA, timeout=TIMEOUT)
             if resp.status_code == 429:
-                wait = wait and max(wait, 10)
-            else:
+                time.sleep(max(wait, 10))
+                continue
+            try:
                 data = resp.json()
-                if "error" not in data:
-                    COMMONS_SEEN[key] = sorted((data.get("query") or {}).get("pages", {}).values(),
-                                               key=lambda p: p.get("index", 99))
-                    return COMMONS_SEEN[key]
+            except ValueError:
+                data = {"error": "no JSON"}
+            if "error" not in data:
+                COMMONS_SEEN[key] = data.get("query") or {}
+                return COMMONS_SEEN[key]
             time.sleep(wait)
-    print(f"  Commons is too busy for '{params['gsrsearch'][:60]}'", flush=True)
-    BUSY.append(params["gsrsearch"])
-    return []
+    return None
+
+
+FILE_INFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
+             "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
+
+
+def _pages(answer: dict | None) -> list:
+    return sorted((answer or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+
+
+def _categories(query: str) -> list:
+    """Names of Commons categories about the query. Every file on Commons is sorted into categories, and
+    reading one always works, while the search is refused as "too busy" half of the time."""
+    words = query.split()
+    names = []
+
+    def add(name):
+        name = name[:1].upper() + name[1:]
+        for n in (name, name[:-1] if name.endswith("s") else name + "s"):
+            if n and n not in names:
+                names.append(n)
+
+    add(query)
+    # what Wikipedia calls it ("quaking aspen" is filed under "Populus tremuloides")
+    found = _commons({"list": "search", "srsearch": query, "srlimit": 4}, (2, 0), WIKIPEDIA) or {}
+    for n, hit in enumerate(found.get("search", [])):
+        title = hit.get("title", "")
+        if n == 0 or any(w.lower().rstrip("s") in title.lower() for w in words if len(w) > 3 and w.lower() not in GENERIC):
+            add(title)
+    if len(words) > 2:
+        add(" ".join(words[-2:]))
+        add(" ".join(words[:2]))
+    names = names[:16]
+    info = _commons({"titles": "|".join(f"Category:{n}" for n in names), "prop": "categoryinfo"}, (3, 0))
+    size = {p["title"][9:]: p.get("categoryinfo") or {} for p in (info or {}).get("pages", {}).values() if "title" in p}
+    out = []
+    for n in names:
+        have = size.get(n) or {}
+        if have.get("files"):
+            out.append(n)
+        if have.get("subcats") and have.get("files", 0) < 25 and len(out) < 4:  # a big subject: its largest parts
+            parts = _commons({"generator": "categorymembers", "gcmtitle": f"Category:{n}", "gcmtype": "subcat",
+                              "gcmlimit": 50, "prop": "categoryinfo"}, (3, 0))
+            parts = sorted((parts or {}).get("pages", {}).values(), key=lambda p: -(p.get("categoryinfo") or {}).get("files", 0))
+            out += [p["title"][9:] for p in parts[:3] if (p.get("categoryinfo") or {}).get("files")]
+        if len(out) >= 4:
+            break
+    return list(dict.fromkeys(out))[:4]
+
+
+def _ask_commons(query: str, search: str) -> list:
+    """The files Wikimedia Commons has for a query, best first: from its search, or from its categories
+    while the search is too busy. Each page says in "why" which category it came from."""
+    found = _commons({"generator": "search", "gsrsearch": f"{query} {search}", "gsrnamespace": 6, "gsrlimit": 50, **FILE_INFO}, (2, 0))
+    if found is not None:
+        return _pages(found)
+    out, answered = [], False
+    for name in _categories(query):
+        files = _commons({"generator": "categorymembers", "gcmtitle": f"Category:{name}", "gcmtype": "file", "gcmlimit": 50,
+                          **FILE_INFO}, (3, 0))
+        answered = answered or files is not None
+        out += [dict(p, why=name) for p in _pages(files)]
+    if not answered:
+        print(f"  Commons is too busy for '{query[:60]}'", flush=True)
+        BUSY.append(query)
+    return list({p.get("title"): p for p in out}.values())
 
 
 def _commons_movies(query: str) -> list:
     """Free real videos on Wikimedia Commons (no animations or simulations)."""
-    params = {"action": "query", "format": "json", "generator": "search",
-              "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6, "gsrlimit": 25,
-              "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-              "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|Credit"}
-    pages = _ask_commons(params)
+    pages = _ask_commons(query, "filetype:video")
     out = []
     for page in pages:
         info = (page.get("imageinfo") or [{}])[0]
@@ -223,8 +290,9 @@ def _commons_movies(query: str) -> list:
         title = page.get("title", "")
         desc = re.sub(r"<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
         licence = (meta.get("LicenseShortName") or {}).get("value", "")
-        if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or not _fits(title, desc, query)
+        if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or not _fits(title, f"{desc} {page.get('why', '')}", query)
                 or _off_topic(title + " " + desc, query)
+                or seen.known(info.get("url", ""), title[5:]) or not re.match("video|application/ogg", info.get("mime") or "video")
                 or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
                 or not re.search(r"public domain|cc0|cc by", licence, re.I)):
             continue
@@ -260,6 +328,8 @@ def _pexels_movies(query: str) -> list:
                 continue
             best = min(files, key=lambda f: abs(min(f["width"], f["height"]) - 1080))
             url = best["link"]
+            if seen.known(url):
+                continue
             CREDITS[url] = f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)"
             ABOUT[url] = (v.get("url") or "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
             out.append(url)
@@ -270,7 +340,7 @@ def _pexels_movies(query: str) -> list:
 
 def _nasa_photos(query: str) -> list:
     """Real photographs (no illustrations) matching the query: [(nasa_id, title)]."""
-    resp = requests.get(NASA, params={"q": query, "media_type": "image", "page_size": 60}, timeout=TIMEOUT)
+    resp = requests.get(NASA, params={"q": query, "media_type": "image", "page_size": 100}, timeout=TIMEOUT)
     resp.raise_for_status()
     out = []
     for item in resp.json()["collection"]["items"]:
@@ -278,6 +348,8 @@ def _nasa_photos(query: str) -> list:
         title = d.get("title", "")
         words = title + " " + " ".join(d.get("keywords") or []) + " " + (d.get("description") or "")[:300]
         if BAD_WORDS.search(title) or FAKE.search(words) or not _fits(title, words, query):
+            continue
+        if seen.known(d["nasa_id"], title + ". " + (d.get("description") or "")):
             continue
         # NHQ = NASA headquarters' event photos: people at ceremonies, unless it's a launch
         if d["nasa_id"].upper().startswith("NHQ") and not ABOUT_LAUNCH.search(query):
@@ -296,11 +368,7 @@ def _commons_photos(query: str) -> list:
     """Real photographs on Wikimedia Commons that may be used freely or with credit: [(url, title)].
     By far the best free source for animals, caves, seas and places on Earth."""
     out = []
-    params = {"action": "query", "format": "json", "generator": "search",
-              "gsrsearch": f"{query} filetype:bitmap haslicense:attribution|unrestricted", "gsrnamespace": 6, "gsrlimit": 50,
-              "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
-              "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
-    for page in _ask_commons(params):
+    for page in _ask_commons(query, "filetype:bitmap haslicense:attribution|unrestricted"):
         info = (page.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
         title = re.sub(r"\.\w+$", "", page.get("title", "")[5:]).replace("_", " ")
@@ -309,8 +377,9 @@ def _commons_photos(query: str) -> list:
         if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
                 or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
                 or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
-                or FIGURE.search(title + " " + desc) or NOT_NATURE.search(title) or _off_topic(title + " " + desc, query)
-                or not _fits(title, desc, query)):
+                or FIGURE.search(title + " " + desc) or (config.TOPIC == "earth" and NOT_NATURE.search(title))
+                or _off_topic(title + " " + desc, query) or seen.known(info.get("url", ""), title)
+                or not _fits(title, f"{desc} {page.get('why', '')}", query)):
             continue
         url = info.get("thumburl") or info.get("url", "")
         if licence.lower().startswith("cc by"):
@@ -409,6 +478,7 @@ def photo(query: str, dest: Path, used: set) -> Path | None:
         img.thumbnail((2200, 2200), Image.LANCZOS)
         img.save(dest, "JPEG", quality=90)
         used.add(nasa_id)
+        USED_URLS.append(nasa_id)
         print(f"  photo for '{query}': NASA {nasa_id} ({title[:60]})", flush=True)
         return dest
     return None
@@ -503,7 +573,7 @@ def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
     for q in [query] + ([" ".join(words[:-1])] if len(words) > 1 else []):
         for search in (_svs_movies,):
             try:
-                candidates += [u for u in search(q) if u not in used and u not in candidates]
+                candidates += [u for u in search(q) if u not in used and u not in candidates and not seen.known(u)]
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  footage search '{q}' failed: {e}", flush=True)
         if candidates:
@@ -524,6 +594,7 @@ def clip(query: str, seconds: float, dest: Path, used: set) -> Path | None:
             continue
         if dest.exists() and dest.stat().st_size > 50_000 and _brightness(dest) >= 18:
             used.add(url)
+            USED_URLS.append(url)
             print(f"  footage for '{query}': {url}", flush=True)
             return dest
     print(f"  no footage found for '{query}'", flush=True)
@@ -558,6 +629,12 @@ def used_credits() -> list:
 
 
 USED_URLS: list = []
+
+
+def remember() -> None:
+    """Note what this video shows, for the videos after it."""
+    for ref in USED_URLS:
+        seen.note(ref, ABOUT.get(ref, ""), LOOK_OF.get(ref))
 
 
 def _chosen_photo(p: dict, dest: Path) -> Path | None:
@@ -596,7 +673,7 @@ Scenes:
 Files (v = video, p = photo):
 {files}
 
-For every scene give the files that really show its subject, the best first, at most 4. Judge by what
+For every scene give the files that really show its subject, the best first, at most 6 (the picture changes every 3-4 seconds). Judge by what
 would be SEEN, and by whether it belongs to this story: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
 as well as a photo. You may use files found for another scene. Never choose: drawings, cartoons, concept art, animations, documents, letters, book pages,
 maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, a person
@@ -604,7 +681,7 @@ when the narrator names another person, or a file that only shares a word with t
 cave as hot as a kettle, a spaceship for "body", a university for a scientist). Where the words are only a comparison, choose the story's own subject. Where a scene has a label, the file must show exactly
 the thing the label names. An empty list is better than a wrong picture.
 
-Also give "any": up to 40 further files, the best first, that show the story's own subject (its place, its animals, the
+Also give "any": up to 50 further files, the best first, that show the story's own subject (its place, its animals, the
 very thing it is about or the same thing elsewhere), for scenes that end up without a picture.
 
 Return ONLY JSON: {{"scenes": [{{"scene": 3, "files": ["v12", "p4"]}}], "any": ["p7"]}}"""
@@ -676,10 +753,10 @@ def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
         data = data if isinstance(data, dict) else {"scenes": data}
         for row in data["scenes"]:
             if int(row["scene"]) in pools:
-                out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:4]
+                out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:6]
         if not any(out.values()):
             raise ValueError("no files chosen")
-        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:40]
+        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:50]
         return out
 
     return _ask_gemini(CHOOSE_PROMPT.format(
@@ -811,9 +888,12 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
     return _prepare_by_title(scenes, workdir, budget, shuffle)
 
 
-def _twin(got: list, prints: dict, scene: int) -> int:
+LOOK_OF: dict = {}  # file -> its tiny black and white version
+
+
+def _twin(got: list, prints: dict, scene: int, ref: str = "") -> int:
     """Scene number + 1 whose picture this one repeats (the same photo under another name, another cut
-    of the same film), or 0. Compares tiny grey versions; remembers this one if it is new."""
+    of the same film), -1 if an earlier video showed it, or 0. Compares tiny grey versions; remembers this one if it is new."""
     from PIL import Image
 
     try:
@@ -829,7 +909,10 @@ def _twin(got: list, prints: dict, scene: int) -> int:
     for other, (where, seen) in prints.items():
         if where != scene and len(bits) == len(seen) and sum(a != b for a, b in zip(bits, seen)) <= 8:
             return where + 1
+    if seen.looks_known(bits):
+        return -1
     prints[str(got[0])] = (scene, bits)
+    LOOK_OF[ref] = bits
     return 0
 
 
@@ -857,7 +940,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             pools = dict(zip(wanted, pool.map(find, wanted)))
         # the story's own subject matters most: while Commons is too busy for it, wait and ask again
         for pause in (0, 30, 60, 90, 120):
-            missed = [q for q in found if any(b.startswith(f"{q} filetype:") for b in BUSY)]
+            missed = [q for q in found if q in BUSY]
             if not missed:
                 break
             print(f"  asking again for {missed} in {pause} s", flush=True)
@@ -881,17 +964,21 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     plan = _choose(scenes, pools, title, extra)
     started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
-    if config.TOPIC == "space":  # a story about an icy planet needs no icebergs: a 3D shot fits better
-        spare = []
     pieces, count, loose = {i: [] for i in wanted}, 0, {}
     prints = {}  # what every picture kept so far looks like
-    for turn in range(4):
+    def missing(i) -> float:  # seconds without a picture of their own
+        return scenes[i]["end"] - scenes[i]["start"] + 0.6 - sum(len(p["frames"]) for p in pieces[i]) / 30
+
+    def turn_of(left: float, usual: float) -> float:  # no flash of a second at the end
+        return left if left < usual * 1.45 else usual
+
+    for turn in range(5):
         new = []
         for i in wanted:
-            seconds = scenes[i]["end"] - scenes[i]["start"] + 0.6
             queue = plan.setdefault(i, [])
-            while (queue or (spare and not pieces[i])) and time.time() - started < budget:
-                left = seconds - sum(len(p["frames"]) for p in pieces[i]) / 30
+            # every scene gets one picture before any scene gets a second one of the general ones
+            while (queue or (spare and (not pieces[i] or (turn and missing(i) > 1.5)))) and time.time() - started < budget:
+                left = missing(i)
                 if left <= 0.4:
                     break
                 general = not queue
@@ -900,14 +987,16 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                     continue
                 count += 1
                 if kind == "v":
-                    path = _cut(ref, min(left, MAX_PIECE), workdir / f"footage{i}_{count}.mp4", used, scenes[i]["query"])
-                    got = frames(path, workdir / f"footage{i}_{count}")[: int(min(left, MAX_PIECE) * 30) + 1] if path else []
+                    show = min(turn_of(left, VIDEO_TURN), MAX_PIECE)
+                    path = _cut(ref, show, workdir / f"footage{i}_{count}.mp4", used, scenes[i]["query"])
+                    got = frames(path, workdir / f"footage{i}_{count}")[: int(show * 30) + 1] if path else []
                 else:
                     still = _fetch_photo(ref, workdir / f"photo{i}_{count}.jpg")
-                    got = [still] * int(min(left, 6.0) * 30 + 1) if still else []
+                    got = [still] * int(turn_of(left, PHOTO_TURN) * 30 + 1) if still else []
                 used.add(ref)
-                if got and (twin := _twin(got, prints, i)):
-                    print(f"  already seen in this video, for '{scenes[twin - 1]['query']}': {ABOUT.get(ref, '')[:80]}", flush=True)
+                if got and (twin := _twin(got, prints, i, ref)):
+                    where = f"this video, for '{scenes[twin - 1]['query']}'" if twin > 0 else "an earlier video"
+                    print(f"  already seen in {where}: {ABOUT.get(ref, '')[:80]}", flush=True)
                     got = []
                 if got:
                     piece = {"scene": i, "ref": ref, "frames": got}
@@ -930,7 +1019,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                 pieces[new[n]["scene"]].remove(new[n])
                 if bad[n] == 1:
                     loose.setdefault(new[n]["scene"], new[n])
-        if not bad:
+        if not bad and not (spare and any(missing(i) > 1.5 for i in wanted)):
             break
     # too few good pictures for a whole film: the loosely related ones are better than showing the same few again
     for i in wanted:

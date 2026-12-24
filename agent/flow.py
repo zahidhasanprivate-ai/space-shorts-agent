@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import animate, config, nasa, reading, state as st, telegram as tg, video, writer
+from . import animate, config, nasa, reading, seen, state as st, telegram as tg, video, writer
 
 HELP = (
     f"🚀 {config.CHANNELS[config.CHANNEL]['name']}: Shorts এজেন্ট\n\n"
@@ -228,7 +228,7 @@ def send_greeting(state: dict, name: str) -> None:
 def send_new_script(state: dict, quiet: bool = False) -> bool:
     """False if no script could be written (quiet: without telling you, it is tried again soon)."""
     try:
-        script = writer.write_script(state["topics_done"])
+        script = writer.write_script(state["topics_done"], _sister_topics())
     except writer.WriterError as e:
         print(f"Script writing failed: {e}", flush=True)
         if not quiet:
@@ -644,6 +644,7 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
             [("🎙️ নিজে রেকর্ড করব", f"rerecord:{job['id']}"), ("❌ বাতিল", f"reject:{job['id']}")],
         ),
     )
+    seen.save(job["id"])
     credits = workdir / "credits.json"
     if credits.exists():
         import json as _json
@@ -725,7 +726,7 @@ def scenes_for(script: dict) -> list:
     """The storyboard saved with the script, or a new one; a plain one if Gemini fails."""
     if not script.get("scenes"):
         try:
-            board = writer.storyboard(script)
+            board = writer.storyboard(script, _recent_pictures(script))
             script.update({k: board[k] for k in ("scenes", "thumbnail", "mood", "setting") if k in board})
         except writer.WriterError as e:
             print(f"Storyboard failed, using a simple one: {e}", flush=True)
@@ -760,6 +761,39 @@ def _fit_shorts(voice, strict: bool = False):
     return voice
 
 
+def _sister_topics() -> list:
+    """The latest topics of the channel about the same subject in the other language."""
+    import json as _json
+
+    for name, c in config.CHANNELS.items():
+        if name != config.CHANNEL and c["topic"] == config.TOPIC:
+            path = config.DATA_DIR / ("state.json" if name == "orbit_bn" else f"state_{name}.json")
+            try:
+                return _json.loads(path.read_text(encoding="utf-8")).get("topics_done", [])[-15:]
+            except (OSError, ValueError):
+                return []
+    return []
+
+
+def _recent_pictures(script: dict) -> dict:
+    """What this channel's last videos showed, so that the next one looks different."""
+    jobs = [j["script"] for j in sorted(st.load()["jobs"].values(), key=lambda j: int(j["id"]))
+            if j["script"].get("scenes") and j["script"].get("topic") != script.get("topic")]
+    queries = [s["query"] for x in jobs[-10:] for s in x["scenes"] if s.get("type") == "footage" and s.get("query")]
+    shots = {}
+    for x in jobs[-3:]:
+        for s in x["scenes"]:
+            if s.get("type") == "shot":
+                name = " ".join(filter(None, (s.get("shot"), s.get("body"))))
+                shots[name] = shots.get(name, 0) + 1
+
+    def first(s):
+        return s.get("query") or " ".join(filter(None, (s.get("shot") or s.get("show") or s["type"], s.get("body"))))
+
+    return {"queries": list(dict.fromkeys(queries))[-120:], "shots": sorted(shots, key=lambda k: -shots[k])[:8],
+            "first": list(dict.fromkeys(first(x["scenes"][0]) for x in jobs[-4:]))}
+
+
 def _recent_music() -> list:
     """Titles of the music in this channel's latest videos."""
     jobs = sorted(st.load()["jobs"].values(), key=lambda j: int(j["id"]))[-6:]
@@ -767,6 +801,7 @@ def _recent_music() -> list:
 
 
 def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: bool = False):
+    seen.load(str(variant % 1000), again=variant >= 1000)
     if cloned:  # already studio-clean: only level it
         audio = workdir / "voice.wav"
         video.run(["ffmpeg", "-y", "-i", str(voice_file), "-af", "loudnorm=I=-16:TP=-1.5:LRA=9",

@@ -52,6 +52,13 @@ BACKDROPS = [
 ]
 
 
+SKIES = ["Orion Nebula", "Carina Nebula", "Eagle Nebula", "Tarantula Nebula", "Lagoon Nebula", "Trifid Nebula", "Horsehead Nebula",
+         "Helix Nebula", "Rosette Nebula", "Veil Nebula", "Whirlpool Galaxy", "Andromeda galaxy", "Pinwheel Galaxy",
+         "Sombrero Galaxy", "spiral galaxy", "galaxy cluster", "globular cluster", "star cluster", "star forming region",
+         "supernova remnant", "planetary nebula", "Magellanic Cloud", "Milky Way", "interacting galaxies", "Hubble deep field",
+         "Webb nebula", "dwarf galaxy", "Cygnus", "Rho Ophiuchi", "Cassiopeia A"]
+
+
 def _download(nasa_id: str, sizes=("~large.jpg", "~medium.jpg", "~orig.jpg")) -> Image.Image | None:
     try:
         files = requests.get(ASSET.format(nasa_id), timeout=TIMEOUT).json()["collection"]["items"]
@@ -150,12 +157,22 @@ def backdrop(variant: int) -> str | None:
         found = _earth_backdrop(variant)
         if found:
             return found
+    from . import footage, seen
+
     start = (variant * 7) % len(BACKDROPS)
-    for k in range(4):
-        nasa_id = BACKDROPS[(start + k) % len(BACKDROPS)]
+    choice = [b for k in range(len(BACKDROPS)) if not seen.known(b := BACKDROPS[(start + k) % len(BACKDROPS)]) and b not in seen.SHOWN]
+    for k in range(3):  # all of those have been in a video: others like them, never shown before
+        if len(choice) >= 3:
+            break
+        try:
+            choice += [i for i, _ in footage._nasa_photos(SKIES[(variant + k * 5) % len(SKIES)]) if i not in seen.SHOWN]
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"  no photos of the sky: {e}", flush=True)
+    for nasa_id in [*choice[:6], BACKDROPS[start]]:
         img = _download(nasa_id)
         if img and min(img.size) >= 500:
             img.thumbnail((1600, 1600))
+            seen.note(nasa_id)
             print(f"  background photo: NASA {nasa_id}", flush=True)
             return _data_url(img)
     return None

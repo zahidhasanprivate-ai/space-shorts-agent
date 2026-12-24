@@ -781,8 +781,8 @@ def vary(scenes: list, queries: list, style: int) -> None:
             s, body = scenes[i], scenes[i].get("body") or "galaxy"
             if s["type"] == "explain":
                 continue  # another drawing of the same kind is still another picture
-            if config.TOPIC == "earth" or s["type"] == "footage":
-                if queries and turn == 0:
+            if queries or config.TOPIC == "earth" or s["type"] == "footage":  # something real first
+                if queries and turn < 2:
                     s.update(type="footage", query=queries.pop(0), other="")
                     s.pop("shot", None)
                     continue
@@ -989,7 +989,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         vary(data["scenes"], plan.get("image_queries"), style)
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
-    clips = footage.prepare(data["scenes"], workdir, budget=900,
+    clips = footage.prepare(data["scenes"], workdir, budget=1100,
                             shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "",
                             subject=plan.get("image_queries"))
     if cinema:  # no real picture fits: a 3D shot of what the story is about
@@ -1004,6 +1004,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             vary(data["scenes"], [], style + 1)
         if empty:
             join_shots(data["scenes"], style)
+    footage.remember()
     import json as _json
 
     (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))

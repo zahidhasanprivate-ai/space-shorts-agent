@@ -194,16 +194,49 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
     raise WriterError(f"Could not write the {what}. " + " | ".join(errors[-3:]))
 
 
-def write_script(topics_done: list) -> dict:
+# words that many topics share, so having them in common means nothing
+COMMON = set("""the and for from with into its how why what where when that this near inside under over between beyond our your
+great giant hidden lost secret mystery mysteries mysterious strange deadly deadliest largest biggest brightest coldest loneliest
+loneliness emptiest immortal eternal real true history edge end death life birth origin creating destruction most universe space
+world place planet planets star stars moon moons galaxy galaxies black hole holes white dwarf solar system sun earth ocean sea deep lake
+river cave caves forest forests desert volcano ice island mountain water waters fire stone stones tree trees sand sands animal weapon effect
+event crater paradox blue red volcanic wandering falling mercury venus mars jupiter saturn uranus neptune pluto milky way
+physics rain greeting underwater singing moving object powerful explosion explosions""".split())
+
+
+def _topic_words(topic: str) -> set:
+    words = re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", topic.lower()))
+    return {w[:-1] if w.endswith("s") and len(w) > 4 else w for w in words if (len(w) > 2 or w == "io" or w.isdigit()) and w not in COMMON}
+
+
+def same_topic(topic: str, done: list) -> str:
+    """The earlier topic that this one tells again ("Forest of Pando", "Trees of Pando"), or ""."""
+    new = _topic_words(topic)
+    plain = set(re.findall(r"\w+", topic.lower())) - {"the", "of", "a", "an", "in", "and", "to"}
+    for old in reversed(done):
+        words = _topic_words(old)
+        both = new & words
+        if both and len(both) * 2 >= min(len(new), len(words)):
+            return old
+        if plain and plain == set(re.findall(r"\w+", old.lower())) - {"the", "of", "a", "an", "in", "and", "to"}:
+            return old
+    return ""
+
+
+def write_script(topics_done: list, elsewhere: list = ()) -> dict:
+    """elsewhere: the latest topics of the sister channel, whose footage would be the same."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
-    done = "\n".join(f"- {t}" for t in topics_done[-300:]) or "- (none yet)"
+    avoid = [*elsewhere, *topics_done]
+    done = "\n".join(f"- {t}" for t in avoid[-300:]) or "- (none yet)"
     lo, hi = (330, 380) if config.LANG == "bn" else (370, 420)
     prompt = PROMPT.format(done=done, min_words=lo, max_words=hi, n_images=config.IMAGES_PER_VIDEO, **_words())
     short = []
 
     def long_enough(data):
         data, n = _validate(data), len(str(data["script"]).split())
+        if old := same_topic(str(data["topic"]), avoid):
+            raise WriterError(f"'{data['topic']}' was made before, as '{old}'")
         if n < 0.85 * lo:  # the smaller models stop early: half a story explains nothing
             short.append((n, data))
             raise WriterError(f"only {n} words, asked for {lo}-{hi}")
@@ -418,7 +451,9 @@ what it is made of, or what leads to what, use "explain" (or bars, compare, laye
 reason at that very word. At least a quarter of the scenes explain in this way, with at least four different kinds of "show",
 none more than twice, never three explaining scenes in a row. Every part of a drawing must be true and say what the narrator
 says there: real causes, real forces, real numbers. Where he only asks a question or sets a mood, show a picture, not a drawing.
-Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
+Cut fast at the start: the first four scenes are the shortest of the video (2-3 seconds of speech each), each with a very different
+picture, so nobody scrolls away.
+{seen}Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
 goes on, only value or mark changes), never three. Otherwise change the shot every time, and use as many different
 shots as the story allows; the same shot with the same fields comes back at most once, much later. The first scene must be the most
 striking picture of the whole video; the last one a picture that stays in the mind. Show the same
@@ -449,23 +484,32 @@ Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...
 "scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
 MIX = {
-    "space": "Use 3D shots for about two thirds of the scenes, and real footage for the rest: real things people have "
-             "filmed or photographed (nebulae, the surface of Mars, rockets, telescopes, astronauts). Never more than two "
-             "footage scenes in a row.",
+    "space": "Use real footage for at least half of the scenes: real things people have filmed or photographed, always the very "
+             "object, mission, instrument or place the words are about, by its own name (\"Cygnus X-1\", \"Event Horizon Telescope\", "
+             "\"Voyager spacecraft\", \"Kitt Peak observatory\"), so that no other video could use the same picture. Use 3D shots and "
+             "drawings for what no camera has seen. The same kind of 3D shot comes at most twice in the whole video.",
     "earth": "This is a channel about Earth: use real footage for about three quarters of the scenes, always of the very "
              "thing being talked about, and 3D shots where a camera could not be or where the place must be found on the "
              "globe (one globe shot near the beginning if the story has a place). Never outer space.",
 }
 
 
-def storyboard(script: dict) -> dict:
-    """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}."""
+def storyboard(script: dict, recent: dict | None = None) -> dict:
+    """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}.
+    recent: what the channel's last videos looked like, {"queries": [...], "shots": [...], "first": [...]}."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     words = len(script["script"].split())
-    lo = max(8, round(words / 12))  # about one scene per 5 seconds of speech
+    lo = max(8, round(words / 11))  # about one scene per 4-5 seconds of speech
     shots = "\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items())
+    seen = ""
+    if recent and any(recent.values()):
+        seen = ("Regular viewers have just seen the channel's last videos and are tired of their pictures. This video must look new:\n"
+                f"- footage already shown, never ask for it again: {', '.join(recent.get('queries') or []) or '-'}\n"
+                f"- 3D shots used most lately, only where the story really is about them: {', '.join(recent.get('shots') or []) or '-'}\n"
+                f"- the last videos opened with: {', '.join(recent.get('first') or []) or '-'}. Open this one with something else.\n")
     prompt = STORYBOARD_PROMPT.format(
+        seen=seen,
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
         n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], **_words(),
     )
@@ -473,6 +517,7 @@ def storyboard(script: dict) -> dict:
 
 
 LIMITS = {"planet": 3, "globe": 1}  # how often one shot of the same thing may come; two is the rule
+KINDS = {"planet": 4, "orbit": 3, "globe": 2}  # and one kind of shot, whatever it shows; two is the rule
 SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
 OLD_SHOTS = {"orbit": "orbit", "distance": "distance", "compare": "compare", "travel": "travel", "explosion": "explosion"}
 EXPLAINING = ("explain", "bars", "number", "diagram", "steps", "timeline")
@@ -480,7 +525,7 @@ EXPLAINING = ("explain", "bars", "number", "diagram", "steps", "timeline")
 
 def repeats(scenes: list) -> list:
     """The scenes (by position) that show again what the viewer has already seen enough of."""
-    out, seen, run, last = [], {}, 0, None
+    out, seen, many, run, last = [], {}, {}, 0, None
     for i, s in enumerate(scenes):
         kind = s.get("shot") if s["type"] == "shot" else OLD_SHOTS.get(s["type"])
         if kind or s["type"] in ("body", "hook", "outro"):
@@ -497,11 +542,14 @@ def repeats(scenes: list) -> list:
         last = key
         if run == 1:
             seen[key] = seen.get(key, 0) + 1
+            many[kind] = many.get(kind, 0) + 1
         most = 1 if kind == "footage" else LIMITS.get(kind, 2)
-        if run > 2 or seen[key] > most:
+        crowd = kind not in ("footage", "explain") and many[kind] > KINDS.get(kind, 2)
+        if run > 2 or seen[key] > most or crowd:
             out.append(i)
             if run == 1:
                 seen[key] -= 1
+                many[kind] -= 1
             last, run = (last, run) if run > 1 else (None, 0)
     return out
 
@@ -712,7 +760,7 @@ def _validate_scenes(data: dict) -> dict:
     main = data["thumbnail"].get("body") if isinstance(data.get("thumbnail"), dict) else None
     main = main if main in bodies() and main != "rocket" else default_body()
     clean = []
-    for s in scenes[:45]:
+    for s in scenes[:60]:
         if not isinstance(s, dict) or not str(s.get("say", "")).strip():
             continue
         s = {k: v for k, v in s.items() if v not in (None, "")}

@@ -205,6 +205,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     const P = use("disk", Object.assign({ VP: CAM.VP, C: c, Rt: a, U: b, R: r, time: 0, inner: 0, alpha: 1, L: [0, 9, 0], PC: [0, 0, 0], PR: 0 }, u));
     attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
+  const HOLE = [[[1, .83, .6], [.95, .33, .08]], [[.78, .92, 1], [.16, .42, .95]], [[1, .88, .74], [.85, .12, .2]], [[.95, .85, 1], [.52, .2, .9]], [[1, .97, .85], [.85, .62, .12]]];  // hot gas: every video its own colour
   const GAL = [[[.35, .75, .85], [.1, .35, .55], [1, .75, .65]], [[.5, .55, 1], [.25, .2, .6], [1, .8, .6]], [[.75, .6, .9], [.2, .35, .7], [1, .7, .5]], [[.9, .7, .5], [.3, .3, .6], [1, .85, .6]]];
   function galaxy(c, r, t, o = {}) {
     const A = o.A || [1, 0, 0], B = o.B || [0, 0, 1], g = GAL[(o.look ?? TINT) % GAL.length], a = o.alpha ?? 1;
@@ -341,8 +342,8 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     },
     collision(s, p, d, t, v) { const k = cl(p / d), q = 5.5 * (1 - inOut(k)) + .9; look(polar(13, v + .4 * k, mix(.5, .9, k)), [0, 0, 0]); space(.8); galaxy([-q, .5, 0], 3.6, t, { spin: .3, look: 0, A: norm([1, .4, 0]) }); galaxy([q, -.5, 0], 3, t, { spin: .3, look: 2, A: [1, 0, 0], B: norm([0, .7, .7]) }); sprite([0, 0, 0], 3.5, [1, .7, .6], .5 * k * k, 2.5); return { at: [0, 0, 0], r: 1.5 }; },
     black_hole(s, p, d, t, v) {
-      const k = go(p, d, .35), r = mix([24, 14, 19][v % 3], [13.5, 19, 12][v % 3], k), el = mix([.1, .42, -.16][v % 3], [.2, .12, .07][v % 3], k); look(polar(r, v + .5 * k, el), [0, 0, 0], 55, .18 * (1 - k));
-      blend(null); depth(false, false); const P = use("hole", { tex: SKY, F: CAM.F, U: CAM.U, Rt: CAM.Rt, f: CAM.f, eye: CAM.eye, time: t, gain: 1.1, c1: [1, .83, .6], c2: [.95, .33, .08] }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const k = go(p, d, .35), r = mix([24, 14, 19][v % 3], [13.5, 19, 12][v % 3], k), el = mix([.1, .42, -.16][v % 3], [.2, .12, .07][v % 3], k); look(polar(r, v + .5 * k, el), [0, 0, 0], 55, .18 * (1 - k) + [0, .45, -.35, .2][(v + TINT) % 4]);
+      blend(null); depth(false, false); const P = use("hole", { tex: SKY, F: CAM.F, U: CAM.U, Rt: CAM.Rt, f: CAM.f, eye: CAM.eye, time: t, gain: 1.1, c1: HOLE[TINT % 5][0], c2: HOLE[TINT % 5][1] }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (s.victim && BODY[s.victim]) { const q = cl(p / d), a = v + 1.2 + q * 5, R = mix(9, 1.6, q * q), pos = [Math.cos(a) * R, 0, Math.sin(a) * R]; line(Array.from({ length: 60 }, (_, j) => { const z = Math.max(0, q - (1 - j / 59) * .3), a2 = v + 1.2 + z * 5, R2 = mix(9, 1.6, z * z); return [Math.cos(a2) * R2, 0, Math.sin(a2) * R2]; }), 16, trail(GOLD, .9)); lines(false); if (q < .93) body(s.victim, pos, .6 * (1 - q * .6), t, [0, 0, 0], { amb: .3 }); }
       return { at: [0, 0, 0], r: 5.2 };
     },
