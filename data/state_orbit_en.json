@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182645,
-  "next_job_id": 25,
+  "next_job_id": 26,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -25,14 +25,10 @@
     "Saturn's Ring Rain and the Death of its Rings",
     "The mystery of Oumuamua",
     "The Kugelblitz: Creating a Black Hole from Light",
-    "Jupiter's Volcanic Moon Io"
+    "Jupiter's Volcanic Moon Io",
+    "The edge of the heliosphere"
   ],
   "slots_done": {
-    "2026-12-17": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-18": [
       "06:15",
       "11:15",
@@ -62,6 +58,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-24": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -7053,6 +7052,45 @@
       "video_run": "51338875956",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBKmsr0N785qUhIGF7g_XnyQHaWK-vAAKUIgACbP5hVWyWLZyFvAtdPQQ"
+    },
+    "25": {
+      "id": "25",
+      "status": "cloning",
+      "created": "2026-12-24T00:16:24+00:00",
+      "script": {
+        "topic": "The edge of the heliosphere",
+        "title": "What Happens at the Edge of the Solar System?",
+        "script": "You are flying faster than a rifle bullet through total darkness, fifteen billion miles from the warmth of your kitchen. Why does your tiny metal craft suddenly start shivering against an invisible wall right now? This invisible barrier is the heliopause, the outer skin of our solar system. Solar wind particles race outward from our star like water spraying from a garden hose across a driveway. Eventually, interstellar wind from alien stars pushes back against this solar breeze with crushing force. Imagine blowing through a straw into a basin filled with thick syrup, creating a hollow bubble in the middle. The solar wind slows down from one million miles per hour to a dead stop in seconds. This sudden traffic jam forces the hot solar plasma to pile up into a massive, dense magnetic barrier. Your metal craft feels this boundary as a sudden wall of trapped, superheated interstellar gas. Crossing this threshold means you leave the magnetic protection of our sun entirely behind. Cosmic rays from dead stars slam into your hull with raw, unfiltered fury once you pass through. These high-energy bullets tear straight through microchips and scramble computer memories in the dark. Voyagers one and two crossed this exact boundary and found a surprise waiting for them out there. The solar wind does not simply fade away into nothingness; it bunches up like a rug pushed against a baseboard. Plasma pressure outside the bubble turns out to be much higher than any scientist dared to predict before launch. You float past this wrinkled edge and look back toward home to find something startling. Our sun no longer looks like a giant golden disc lighting up the black expanse around you. It shrinks down to a lonely, pale blue speck that you could easily cover with the tip of your thumb. Which star will your silent metal scout brush against first in the endless night?",
+        "description": "Discover what happens at the violent edge of our solar system where the solar wind slams into interstellar space. Find out how the Voyager probes survived the outer boundary of our sun's magnetic bubble.",
+        "tags": [
+          "heliopause",
+          "solar system edge",
+          "voyager 1",
+          "interstellar space",
+          "solar wind",
+          "space exploration",
+          "astronomy",
+          "heliosphere"
+        ],
+        "image_queries": [
+          "solar wind",
+          "plasma",
+          "cosmic rays",
+          "Voyager probe",
+          "interstellar space",
+          "milky way"
+        ]
+      },
+      "script_msg_id": 302,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T00:16:25+00:00"
+      }
     }
   },
   "reading": {
