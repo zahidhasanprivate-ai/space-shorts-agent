@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182647,
-  "next_job_id": 27,
+  "next_job_id": 28,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -27,7 +27,8 @@
     "The Kugelblitz: Creating a Black Hole from Light",
     "Jupiter's Volcanic Moon Io",
     "The edge of the heliosphere",
-    "The Wandering Supermassive Black Holes of Galactic Centers"
+    "The Wandering Supermassive Black Holes of Galactic Centers",
+    "The egg-shaped planet being eaten by its star"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -62,7 +63,8 @@
     ],
     "2026-12-24": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -7589,6 +7591,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBPGsszhvw_XEcnZlhn98Tj13PLWUuAALgJgACVPJoVczdeAXJj4jSPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBPWsszh3Ltrsx56QgYhwOvvaiPAEOAALhJgACVPJoVbHJuvZNyCy8PQQ"
+    },
+    "27": {
+      "id": "27",
+      "status": "cloning",
+      "created": "2026-12-24T10:25:32+00:00",
+      "script": {
+        "topic": "The egg-shaped planet being eaten by its star",
+        "titles": [
+          "Why Is This Star Eating Its Own Planet?",
+          "The Egg-Shaped Planet Being Eaten Alive",
+          "WASP-12b: The World Trapped in a Death Spiral"
+        ],
+        "thumbnail_ideas": [
+          "A pitch-black egg-shaped planet with gas streaming into a blazing star, and text: EATEN ALIVE",
+          "A deformed black planet skimming across a fiery yellow star, and text: DOOMED WORLD"
+        ],
+        "script": "Imagine floating above a pitch-black world shaped like a stretched egg, watching its own star tear it apart mouthful by mouthful. Why is this giant planet getting pulled out of shape instead of staying round like Earth? The doomed world is called WASP-12b, a scorching gas giant twice the width of Jupiter. It circles a yellow star eight hundred and seventy light-years away from us. You can measure its entire year in just twenty-six hours, barely longer than a single night of sleep. Mercury sits thirty-six million miles from our Sun, yet this planet skims only two million miles above its star's roaring surface. That terrifying closeness unleashes extreme heat. Stellar radiation bakes the planet’s upper atmosphere to twenty-two hundred degrees Celsius, hot enough to melt solid steel into runny liquid. You would expect the world to gleam brightly, yet its clouds swallow starlight like fresh asphalt on a summer highway. Under normal rules, gravity forces any massive planet to become a smooth ball. Self-gravity pulls every pocket of gas inward toward the core, like hands rolling a ball of wet dough. Here, that cosmic rule shatters. Because the planet orbits so close, the star’s gravity pulls far harder on the near side than on the far side. This violent difference stretches the planet out, distorting it into an egg over two hundred thousand miles long. That is wide enough to line up twenty-five Earths side by side. Now the stretched gas reaches a breaking point. Outer layers of atmosphere bulge past an invisible gravitational limit where the planet's core loses control. Fierce stellar gravity seizes this escaped gas, stripping it away into a glowing river across open space. Every single second, the star gulps down six billion tons of atmospheric material. Astronomers recently timed the planet’s crossing and found each orbit arrives slightly earlier than the last. Deep inside the star, massive tidal bulges form, acting like a gravitational friction brake that drains the planet's speed. Dropping lower with every lap, the world is spiraling directly toward its grave. In roughly three million years, the star will swallow the planet whole without leaving a trace. Our own calm solar system turns out to be a peaceful shelter. Would you want to watch a doomed world vanish, or explore one that lasts forever?",
+        "description": "Astronomers discovered WASP-12b, an extreme exoplanet distorted into an egg shape by the gravity of its parent star. Stretched beyond its limits, the planet is leaking billions of tons of gas every second in an inescapable death spiral. Here is how tidal forces are pulling this doomed world apart before it is swallowed whole.",
+        "tags": [
+          "WASP-12b",
+          "exoplanet",
+          "astronomy",
+          "space mysteries",
+          "hot Jupiter",
+          "tidal disruption",
+          "planetary science",
+          "space documentary",
+          "astrophysics",
+          "deep space"
+        ],
+        "image_queries": [
+          "exoplanet",
+          "Earth from space",
+          "Jupiter",
+          "star cluster",
+          "Mercury planet",
+          "solar flare",
+          "molten metal",
+          "black asphalt",
+          "Sun surface",
+          "planetary transit",
+          "binary star",
+          "Solar System"
+        ],
+        "title": "Why Is This Star Eating Its Own Planet?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pancake",
+          "https://en.wikipedia.org/wiki/List_of_Star_Wars_creatures"
+        ]
+      },
+      "script_msg_id": 323,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T10:25:33+00:00"
+      }
     }
   },
   "reading": {
@@ -7632,5 +7694,6 @@
       "16": "AwACAgUAAxkBAAM0ayGPPSL23SnkN5FR7Z6m_A2L4pEAAnAuAAKu1QlVdNBPRm3XuHU9BA",
       "17": "AwACAgUAAxkBAAM1ayGPaItxbm4bgVMN7rfLhyvI30sAAnEuAAKu1QlV9ZtFMkelRFY9BA"
     }
-  }
+  },
+  "learned": 739974
 }
