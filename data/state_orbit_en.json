@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182645,
+  "telegram_offset": 265182646,
   "next_job_id": 26,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -7055,7 +7055,7 @@
     },
     "25": {
       "id": "25",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T00:16:24+00:00",
       "script": {
         "topic": "The edge of the heliosphere",
@@ -7252,7 +7252,7 @@
       "script_msg_id": 302,
       "video_msg_id": 306,
       "video_file_id": "BAACAgUAAxkDAAIBMmssg29uLZGshVp6mjgM03Mgj9X-AAI1IQACVPJgVXqKdsq813epPQQ",
-      "youtube_id": null,
+      "youtube_id": "CtanjF_XiVU",
       "parts": [],
       "part_voices": {},
       "clone": {
