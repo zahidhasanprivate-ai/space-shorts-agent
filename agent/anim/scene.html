@@ -1192,6 +1192,9 @@ function overlay(s, p, d, a) {
   }
 }
 
+// says honestly what kind of picture this is ("Artist's impression", "not to scale"), small, opposite the logo
+function sceneNote(s, p) { if (s.note) text(s.note, W - 56, 92, { size: 32, align: "right", lines: 1, maxW: 640, alpha: 0.8 * clamp((p - 0.2) / 0.4) }); }
+
 const SCENES = {
   // a moving 3D shot (space3d.js); the same shot goes on over neighbouring scenes without a break
   shot(s, p, d, t) {
@@ -1199,6 +1202,7 @@ const SCENES = {
     if (!a) return SCENES.body(Object.assign({}, s, { body: s.body || s.center || s.from || (D.topic === "earth" ? "earth" : "galaxy") }), p, d, t);
     X.drawImage(a.canvas, 0, 0, W, H);
     overlay(s, p, d, a);
+    sceneNote(s, p);
   },
   // the story's own picture filling the screen, with the words over it (hooks, objects and endings)
   picture(s, p, d, t) {

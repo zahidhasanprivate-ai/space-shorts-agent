@@ -395,7 +395,11 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     globe(s, p, d, t, v) {  // the Earth turns to a place and the camera dives towards it
       const lat = (s.lat || 0) * Math.PI / 180, lon = (s.lon ?? 20) * Math.PI / 180, has = s.lat != null && s.lon != null, k = inOut(p / Math.min(2.6, d * .6));
       const dirLocal = [-Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)];
-      const az = Math.atan2(dirLocal[0], dirLocal[2]) + (1 - k) * 1.9 * (v % 2 ? 1 : -1), el = has ? lat * k * .9 : .25; look(polar(mix(6.4, has ? 3 : 4.6, k) - .06 * p, az, el), [0, 0, 0]); space(); const L = add(polar(40, az + .7, .5), [0, 0, 0]); body("earth", [0, 0, 0], 1, 0, L, { tilt: 0, amb: .07 });
+      const az = Math.atan2(dirLocal[0], dirLocal[2]) + (1 - k) * 1.9 * (v % 2 ? 1 : -1), el = has ? lat * k * .9 : .25; look(polar(mix(6.4, has ? (s.path ? 3 + 1.6 * (s.span || .3) : 3) : 4.6, k) - .06 * p, az, el), [0, 0, 0]); space(); const L = add(polar(40, az + .7, .5), [0, 0, 0]); body("earth", [0, 0, 0], 1, 0, L, { tilt: 0, amb: .07 });
+      if (has && s.path && s.path.length > 1) {  // a river, a storm track, a migration: drawn from its first place to its last
+        const at = ([la, lo]) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [-Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]; }, P = s.path.map(at), n = P.length - 1, q = cl((p - 1.1) / Math.max(1.5, d - 2.2)) * n, spot = u => { const i = Math.min(n - 1, Math.floor(u)); return mul(norm(add(mul(P[i], 1 - (u - i)), mul(P[i + 1], u - i))), 1.008); };
+        if (q > 0) { line(Array.from({ length: 80 }, (_, j) => spot(q * j / 79)), 13, [...GOLD, .95]); const e = spot(q), N = norm(e), A = norm(cross(N, [0, 1, .01])); line(circle(e, .02 + .05 * ((p * 1.1) % 1), A, cross(N, A)), 6, [...CORAL, 1 - (p * 1.1) % 1]); lines(); sprite(e, .06, CORAL, 1.6, 1); } return { at: mul(P[0], 1.005), r: .16 };
+      }
       const m = mul(dirLocal, 1.005); if (has && k > .7) { const N = norm(dirLocal), A = norm(cross(N, [0, 1, .01])), B = cross(N, A), q = (p * .9) % 1; sprite(m, .05, CORAL, 1.5, 1); line(circle(m, .04 + .12 * q, A, B), 7, [...CORAL, 1 - q]); line(circle(m, .07, A, B), 6, [...CORAL, .9]); lines(); } return { at: has ? m : [0, 0, 0], r: has ? .16 : 1 };
     },
     volcano(s, p, d, t, v) {

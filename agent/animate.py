@@ -549,8 +549,12 @@ def sound_events(data: dict) -> list:
             else:
                 for k, c in enumerate(cues):
                     add(t0 + c, "pop", -3)
-                    if k and show in ("chain", "cycle", "history"):
+                    if k and show in ("chain", "cycle", "history", "evolve", "depth"):
                         add(t0 + c - 0.25, "whoosh", -12)
+                if show == "terrain":
+                    add(t0 + 0.3, "rumble", -4)
+                    if s.get("kind") in ("erupt", "quake"):
+                        add(t0 + 0.5 * d, "blast", -6)
                 if show == "flow":
                     add(t0 + cues[-1], "air", -2)
         elif kind == "hook":
@@ -993,7 +997,7 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
 def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
     """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
     voice: the cleaned voice alone, to time the subtitles by listening to it."""
-    from . import align, footage, imagery
+    from . import align, checks, footage, imagery
 
     total = duration(audio)
     if voice and not plan.get("words"):
@@ -1065,5 +1069,13 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
     if data.get("thumbnail"):
         data["thumbnail"] = dict(data["thumbnail"], layout=variant % THUMB_LAYOUTS)
+    if cinema:
+        checks.notes(data["scenes"])
+    try:
+        rows = checks.shot_list(data, clips, footage.sources(), sound_events(data))
+        checks.save_list(rows, config.WORK_DIR / "sheet" / f"{config.CHANNEL}_shotlist.csv")
+        (workdir / "shots.json").write_text(_json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    except (OSError, KeyError, ValueError, TypeError) as e:
+        print(f"  no shot list: {e}", flush=True)
     audio = add_effects(audio, data, workdir)
     return render(data, audio, workdir, clips)

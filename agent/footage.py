@@ -60,6 +60,7 @@ UA = {"User-Agent": "OrbitTalesShortsBot/1.0 (https://github.com/zahidhasanpriva
 CREDITS: dict = {}  # url -> credit line, for sources that ask to be credited
 CHOOSING = {"on": False}
 COMMONS_TURN, COMMONS_SEEN, BUSY = threading.Lock(), {}, []
+LICENCE: dict = {}  # address -> how it may be used
 ABOUT: dict = {}  # url or NASA id -> what its page says it shows
 PEXELS = "https://api.pexels.com/videos/search"
 # Earth channels: NASA photos of people and spacecraft don't belong in a nature story
@@ -306,6 +307,7 @@ def _commons_movies(query: str) -> list:
             artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:80]
             CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {page.get('title', '')[5:][:70]}"
         ABOUT[url] = title[5:] + ". " + desc[:160]
+        LICENCE[url] = licence
         out.append(url)
         if len(out) >= 5:
             break
@@ -333,6 +335,7 @@ def _pexels_movies(query: str) -> list:
             url = best["link"]
             if seen.known(url):
                 continue
+            LICENCE[url] = "Pexels licence"
             CREDITS[url] = f"{(v.get('user') or {}).get('name') or 'Pexels'} (Pexels)"
             ABOUT[url] = (v.get("url") or "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
             out.append(url)
@@ -389,6 +392,7 @@ def _commons_photos(query: str) -> list:
             artist = re.sub(r"<[^>]+>|\s+", " ", (meta.get("Artist") or {}).get("value", "")).strip()[:40]
             CREDITS[url] = f"{artist or 'Wikimedia Commons'} ({licence}), {title[:45]}"
         ABOUT[url] = title + ". " + desc[:160]
+        LICENCE[url] = licence
         out.append((url, title))
     out.sort(key=lambda x: -_score(x[1], query))
     kinds = {}  # one of each series ("Black Pit Spring 1", "... 2" look the same)
@@ -624,6 +628,44 @@ def _videos(query: str) -> list:
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  video search '{q}' ({search.__name__}) failed: {e}", flush=True)
     return urls
+
+
+def sources() -> dict:
+    """{file: (what it is, how it may be used)} for the shot list."""
+    return {r: (ABOUT.get(r, ""), LICENCE.get(r) or ("NASA, public domain" if "//" not in r or "nasa.gov" in r else "")) for r in USED_URLS}
+
+
+def _closer(still: Path) -> Path | None:
+    """The same photo from nearer: from the whole view to a detail. None if it is too small for that."""
+    from PIL import Image
+
+    near = still.with_name(still.stem + "_near.jpg")
+    try:
+        img = Image.open(still)
+        w, h = img.size
+        high = int(h * 0.6)
+        if high < 700 or w < high * 9 / 16:
+            return None
+        wide = min(w, int(high * 0.7))
+        left, top = int((w - wide) / 2 + min((w - wide) / 2, h * 0.08)), int((h - high) * 0.42)
+        img.crop((left, top, left + wide, top + high)).save(near, "JPEG", quality=92)
+        return near
+    except (OSError, TypeError, ValueError):
+        return None
+
+
+def _go_closer(frames: list) -> list:
+    """A photo that stays longer than its turn is seen from nearer for the second half of its time."""
+    out, i = [], 0
+    while i < len(frames):
+        j = i
+        while j < len(frames) and frames[j] == frames[i]:
+            j += 1
+        near = _closer(frames[i]) if j - i > PHOTO_TURN * 30 * 1.25 else None
+        half = (j - i) // 2
+        out += [frames[i]] * (j - i - half) + [near or frames[i]] * half
+        i = j
+    return out
 
 
 def used_credits() -> list:
@@ -1037,7 +1079,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             need = int((scenes[i]["end"] - scenes[i]["start"] + 0.6) * 30)
             while len(out[i]) < need:
                 out[i] += out[i][::-1][: need - len(out[i])]
-            refs = [p["ref"] for p in pieces[i]]
+            out[i] = _go_closer(out[i])
+            refs = scenes[i]["refs"] = [p["ref"] for p in pieces[i]]
             scenes[i]["own"] = not any(p.get("anywhere", True) for p in pieces[i])  # no filler for other scenes
             scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
             USED_URLS.extend(r for r in refs if r not in USED_URLS)

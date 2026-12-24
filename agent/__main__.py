@@ -324,6 +324,7 @@ def footage_check(job_id: str) -> None:
                + str(round(len(script["script"].split()) / 2.15)), str(silence)])
     config.FPS = 2
     film = animate.build(silence, dict(script, **board, variant=int(job_id or 7) + 1000), work)
+    print(flow._look_over(film, script, work), flush=True)
     sheet = config.WORK_DIR / "sheet"
     sheet.mkdir(parents=True, exist_ok=True)
     video.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(film), "-vf",

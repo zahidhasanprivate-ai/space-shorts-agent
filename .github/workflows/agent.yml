@@ -246,9 +246,11 @@ jobs:
         if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')
         with:
           name: sheet-${{ matrix.channel }}
-          path: work/sheet/*.jpg
+          path: |
+            work/sheet/*.jpg
+            work/sheet/*_shotlist.csv
           if-no-files-found: ignore
-          retention-days: 3
+          retention-days: 14
 
       - name: Save the agent's memory
         if: always() && (env.ACTION != 'run' || steps.check.outputs.work == 'true')

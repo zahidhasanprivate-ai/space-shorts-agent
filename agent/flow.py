@@ -628,12 +628,13 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     if job.get("youtube_id"):  # you approved the earlier version while this one was being made
         tg.send_message(f"ℹ️ ভিডিও #{job['id']}-এর আগের সংস্করণটা আপলোড হয়ে গেছে, তাই নতুনটা আর পাঠালাম না।")
         return
+    checked = _look_over(out, script, workdir)
     if config.youtube_enabled():
-        caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\nআপলোড করব?"
+        caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n{checked}\n\nআপলোড করব?"
         approve = "✅ আপলোড"
     else:
         caption = (f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n"
-                   "নিচে থাম্বনেইল আর টাইটেল-বর্ণনা আছে। YouTube-এ আপলোড করে ✅ চাপুন।")
+                   f"{checked}\n\nনিচে থাম্বনেইল আর টাইটেল-বর্ণনা আছে। YouTube-এ আপলোড করে ✅ চাপুন।")
         approve = "✅ আপলোড করেছি"
     sent = tg.send_video(
         out,
@@ -664,6 +665,21 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     send_upload_text(job)  # always: you may want to post the video somewhere else yourself
     if config.VOICE_COMPARE and not job.get("voice_cloned"):
         send_voice_comparison(workdir, sent["message_id"])
+
+
+def _look_over(film, script: dict, workdir) -> str:
+    """The check before publishing, as lines for the message; "" if it could not be made."""
+    import json as _json
+
+    from . import checks
+
+    try:
+        rows = _json.loads((workdir / "shots.json").read_text(encoding="utf-8"))
+        found = checks.review(film, rows, script.get("title") or "", workdir)
+        return checks.summary(rows, found, script.get("sources") or [])
+    except Exception as e:  # never keeps a finished video from you
+        print(f"  no check of the finished video: {str(e)[:200]}", flush=True)
+        return ""
 
 
 THUMB_CAPTION = ("🖼️ ভিডিও #{id}-এর থাম্বনেইল।\n"
@@ -960,6 +976,8 @@ def _description(script: dict) -> str:
         lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": " + where]
         lines += [f"• {c}" for c in script.get("credits") or []]
         lines.append("")
+    if script.get("sources"):
+        lines += ["তথ্যসূত্র:" if config.LANG == "bn" else "Read more:", *(f"• {u}" for u in script["sources"]), ""]
     if script.get("music"):
         from . import music
 

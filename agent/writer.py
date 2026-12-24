@@ -30,7 +30,11 @@ Keep every sentence short. {voice_rules} Keep the science accurate: no made-up n
 every year, temperature and size as the sources give it, every comparison worked out.
 End with one short line that invites a comment (a question to the viewer).
 
-Pick ONE new topic yourself. It must be clearly different from every topic in this list of
+Whatever question the opening raises is answered completely before the end, and each part hands over to the next with a
+reason to stay. Where scientists are not sure, say so ("may", "one idea is"); never tell a guess as a fact.
+
+The channel covers: {areas}.
+Pick ONE new topic yourself, from the one of these areas that the last ten topics below have touched least. It must be clearly different from every topic in this list of
 topics already made:
 {done}
 
@@ -80,6 +84,9 @@ TOPICS = {
                             '"Andromeda galaxy", "Earth from space", "rocket launch", "Mars surface", '
                             '"Pillars of Creation", "aurora from space", "Milky Way time-lapse", "telescope"',
         "topic_rule": "",
+        "areas": "planets, moons, the Sun and other stars; black holes, neutron stars and supernovae; galaxies, nebulae and the "
+                 "history of the universe; exoplanets and the chance of life elsewhere; missions, rockets and telescopes; "
+                 "mysteries of space and new discoveries",
     },
     "earth": {
         "about": "the mysteries and wonders of planet Earth: strange places, volcanoes, oceans and deep-sea "
@@ -90,6 +97,9 @@ TOPICS = {
         "footage_examples": '"lava flow", "volcano eruption", "Lake Natron", "deep sea creatures", "coral reef", '
                             '"tornado", "lightning storm", "glacier calving", "sand dunes", "cave interior", '
                             '"Grand Canyon aerial", "geyser eruption", "aurora borealis", "whale breaching"',
+        "areas": "mountains, volcanoes, earthquakes and the inside of the Earth; seas, the deep sea, rivers and waterfalls; "
+                 "forests, deserts, glaciers and natural wonders; animals, plants, fossils and ancient life; weather, storms, "
+                 "climate and natural change; how landscapes formed, natural history and strange places",
         "topic_rule": 'This is a channel about Earth: use only the scene types "footage", "hook", "outro", '
                       '"number", "bars", "list", "steps", "timeline" and "diagram" (with body "earth").',
     },
@@ -259,7 +269,7 @@ Description: {description}
 Narration:
 {script}
 
-1. Facts: check every year, number, size, temperature, speed, name and comparison, and who did what.
+{reference}1. Facts: check every year, number, size, temperature, speed, name and comparison, and who did what.
    For each number, recall the true value and compare (does iron really melt at that temperature? was it
    discovered or photographed in that year? how many elephants is that weight?). A thing scientists only
    suspect must be told as a guess. Simplifications and vivid pictures are fine; wrong statements are not.
@@ -271,10 +281,31 @@ else word for word and the length the same ({words} words). If nothing is wrong,
 Return ONLY JSON: {{"problems": [{{"claim": "...", "truth": "..."}}], "title": "...", "description": "...", "script": "..."}}"""
 
 
+def _reference(topic: str) -> list:
+    """What Wikipedia has on the topic, to check the script against: [(address, text)]."""
+    from . import footage
+
+    out = []
+    try:
+        found = footage._commons({"list": "search", "srsearch": topic, "srlimit": 2}, (2, 5, 0), footage.WIKIPEDIA) or {}
+        for hit in found.get("search", []):
+            page = footage._commons({"titles": hit["title"], "prop": "extracts", "explaintext": 1, "redirects": 1}, (2, 5, 0), footage.WIKIPEDIA) or {}
+            for p in page.get("pages", {}).values():
+                if p.get("extract"):
+                    out.append(("https://en.wikipedia.org/wiki/" + p["title"].replace(" ", "_"), f"[{p['title']}]\n{p['extract'][:9000]}"))
+    except (requests.RequestException, KeyError, ValueError, TypeError) as e:
+        print(f"  no reference text: {str(e)[:120]}", flush=True)
+    print(f"  checked against: {', '.join(u for u, _ in out) or 'nothing found'}", flush=True)
+    return out
+
+
 def check_script(script: dict) -> dict:
     """The script with wrong facts and words corrected by a second, careful reading. Without Gemini
     (its free requests used up) the script stays as it is."""
     words = len(script["script"].split())
+    pages = _reference(script.get("topic") or script["title"])
+    if pages:
+        script = dict(script, sources=[url for url, _ in pages])
 
     def check(data):
         for key in ("title", "description", "script"):
@@ -287,7 +318,9 @@ def check_script(script: dict) -> dict:
 
     try:
         data = _ask_gemini(CHECK_PROMPT.format(title=script["title"], description=script["description"],
-                                               script=script["script"], words=words, **_words()),
+                                               script=script["script"], words=words, reference="" if not pages else (
+                                                   "What the encyclopedia says about it (trust it over your memory; it may hold less than the narration):\n"
+                                                   + "\n\n".join(text for _, text in pages) + "\n\n"), **_words()),
                            check, "fact check", calm=True)
     except (WriterError, requests.RequestException) as e:
         print(f"  the script could not be checked: {str(e)[:200]}", flush=True)
@@ -370,7 +403,7 @@ SHOTS = {
         "universe": "countless galaxies, the cosmic web. no fields",
     },
     "earth": {
-        "globe": "the Earth turns and the camera dives to a place that gets marked. fields: lat, lon (plain numbers, the true place), label (its name)",
+        "globe": "the Earth turns and the camera dives to a place that gets marked. fields: lat, lon (plain numbers, the true place), label (its name), path (optional: 3-8 true [lat, lon] pairs in order, for the course of a river, a storm or a migration; it is drawn along the map)",
         "layers": "the Earth cut open to show crust, mantle and core. fields: labels (2-3, from outside to inside)",
         "volcano": "an erupting volcano, lava running down. no fields",
         "mountain": "flight over high mountains. no fields",
@@ -415,7 +448,9 @@ SCENE_KINDS = """Scene types:
     "section": the ground, sea, ice or air cut open, a marker going down through it. fields: kind (ground, ocean, ice, air),
       items: 2-5 of {{"text", "display" (optional depth or height)}}, the top one first
     "share": a hundred dots, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
-    "history": 2-4 moments on a line. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
+    "evolve": one big thing in the middle turning into the next, over a long time (the life of a star, a coast through the ages).
+      fields: items: 3-4 of {{"body" or "icon", "text", "display" (optional time)}}
+{terrain}    "history": 2-4 moments on a line. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
   "icon" is one single emoji that shows the thing itself (water 💧, heat 🔥, a volcano 🌋, a city 🏙️), a different
   one for every part; give "body" instead only where the text is the name of that world or star. Every "text" and label is 1-4 {language} words.
 - "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
@@ -453,7 +488,10 @@ none more than twice, never three explaining scenes in a row. Every part of a dr
 says there: real causes, real forces, real numbers. Where he only asks a question or sets a mood, show a picture, not a drawing.
 Cut fast at the start: the first four scenes are the shortest of the video (2-3 seconds of speech each), each with a very different
 picture, so nobody scrolls away.
-{seen}Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
+{seen}A good order for one idea: the real thing, then closer, then a drawing that explains it, then a comparison, then on. A volcano that
+erupts is shown for real AND cut open; a layer that is named is pointed at. Only pictures that show what is being said: never one
+just because it is beautiful. A camera move must help to understand (closer to a detail, back to show the size).
+Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
 goes on, only value or mark changes), never three. Otherwise change the shot every time, and use as many different
 shots as the story allows; the same shot with the same fields comes back at most once, much later. The first scene must be the most
 striking picture of the whole video; the last one a picture that stays in the mind. Show the same
@@ -494,6 +532,10 @@ MIX = {
 }
 
 
+def _earth_shows() -> str:
+    return EARTH_SHOWS.replace("{{", "{").replace("}}", "}") if config.TOPIC == "earth" else ""
+
+
 def storyboard(script: dict, recent: dict | None = None) -> dict:
     """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}.
     recent: what the channel's last videos looked like, {"queries": [...], "shots": [...], "first": [...]}."""
@@ -511,7 +553,7 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
     prompt = STORYBOARD_PROMPT.format(
         seen=seen,
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
-        n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], **_words(),
+        n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], terrain=_earth_shows(), **_words(),
     )
     return _more_varied(script, _ask_gemini(prompt, _validate_scenes, "storyboard"))
 
@@ -602,7 +644,7 @@ def _more_varied(script: dict, board: dict) -> dict:
         try:
             board = _ask_gemini(VARY_PROMPT.format(
                 title=script["title"], board="\n".join(f"{i}. [{look(s)}] {s['say']}" for i, s in enumerate(scenes)),
-                kinds=SCENE_KINDS.format(shots="\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items()), **_words()),
+                kinds=SCENE_KINDS.format(shots="\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items()), terrain=_earth_shows(), **_words()),
                 mix=MIX[config.TOPIC], bodies=", ".join(b for b in bodies() if b != "rocket"), change=", ".join(map(str, change)),
                 why=why, **_words()), merge, "more varied pictures", light=True, sharp=True)
         except WriterError as e:
@@ -611,8 +653,23 @@ def _more_varied(script: dict, board: dict) -> dict:
     return board
 
 
-SHOWS = ("meter", "particles", "forces", "flow", "chain", "cycle", "versus", "section", "share", "history")
-HOW_MANY = {"chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4)}
+TERRAIN = {  # drawings of the ground on the move, and what their parts are, in order
+    "collide": "two plates push together and mountains rise (parts: left plate, right plate, mountains)",
+    "subduct": "an ocean plate dives under a continent and feeds volcanoes (parts: ocean plate, continent, magma, volcano)",
+    "rift": "the land is torn apart and a valley or sea opens (parts: torn land, magma, new valley)",
+    "erupt": "magma rises inside a volcano and breaks out (parts: magma chamber, the pipe, eruption)",
+    "quake": "a fault slips and waves run through the ground (parts: fault, focus of the quake, shaking surface)",
+    "island": "a hot spot builds a volcano on the sea floor until it is an island (parts: rising magma, sea floor, island)",
+    "valley": "a river or glacier cuts down into the rock (parts: river, layers of rock, valley); ice (true for a glacier)",
+}
+EARTH_SHOWS = """    "terrain": the ground cut open while it changes. fields: kind (one of: """ + "; ".join(
+    f"{k} = {v}" for k, v in TERRAIN.items()) + """), items: [{{"text"}}] naming those parts in that order, each only 1-3 words. Use it
+      whenever the story tells how a landscape was made or what happens underground.
+    "depth": sinking into the sea while the light goes. fields: items: 2-4 of {{"icon", "text" (who or what is there), "display"
+      (the depth with its unit), "depth" (the depth in meters, a plain number)}}, from the surface down
+"""
+SHOWS = ("terrain", "depth", "evolve", "meter", "particles", "forces", "flow", "chain", "cycle", "versus", "section", "share", "history")
+HOW_MANY = {"chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4), "evolve": (3, 4), "terrain": (2, 4), "depth": (2, 4)}
 
 
 def _tidy_explain(s: dict) -> bool:
@@ -639,7 +696,7 @@ def _tidy_explain(s: dict) -> bool:
                 x.pop("body")
 
     show = s.get("show")
-    if show not in SHOWS:
+    if show not in SHOWS or show in ("terrain", "depth") and config.TOPIC != "earth" or show == "terrain" and s.get("kind") not in TERRAIN:
         return False
     for key in ("label", "ref_label", "from_label", "to_label", "in_label", "out_label"):
         if key in s:
@@ -652,9 +709,18 @@ def _tidy_explain(s: dict) -> bool:
     s.pop("mark", None)
     if show in HOW_MANY:
         lo, hi = HOW_MANY[show]
+        s["items_in"] = [x for x in s["items"] if isinstance(x, dict) and (x.get("text") or x.get("display"))] if isinstance(s.get("items"), list) else []
         items = [part(x) for x in (s.get("items") if isinstance(s.get("items"), list) else [])]
         s["items"] = [x for x in items if x.get("text") or x.get("display")][:hi]
-        distinct(s["items"])
+        if show == "depth":
+            for x, y in zip(s["items"], [y for y in s["items_in"] if isinstance(y, dict)]):
+                x["depth"] = max(0.0, _num(y.get("depth"), -1.0))
+            s["items"] = sorted((x for x in s["items"] if x.get("display")), key=lambda x: x["depth"])
+        s.pop("items_in", None)
+        if show == "evolve" and not all(x.get("body") or x.get("icon") for x in s["items"]):
+            return False
+        if show != "evolve":
+            distinct(s["items"])
         if show == "versus" and len({x.get("display") for x in s["items"]}) < 2:  # equal numbers compare nothing
             for x in s["items"]:
                 x.pop("display", None)
@@ -719,6 +785,12 @@ def _tidy_shot(s: dict) -> None:
             s["lat"], s["lon"] = lat, lon
         else:
             s.pop("lat", None), s.pop("lon", None)
+        path = [[_num(x[0], 999), _num(x[1], 999)] for x in (s.pop("path", None) or []) if isinstance(x, (list, tuple)) and len(x) == 2]
+        path = [x for x in path if abs(x[0]) <= 90 and abs(x[1]) <= 180][:8]
+        wide = max((abs(a[1] - b[1]) for a in path for b in path), default=0)
+        if len(path) >= 2 and wide < 120:
+            s["path"], s["lat"], s["lon"] = path, sum(x[0] for x in path) / len(path), sum(x[1] for x in path) / len(path)
+            s["span"] = round(max(wide, *(abs(a[0] - b[0]) for a in path for b in path)) / 57, 2)
     if s["shot"] == "planet":
         s.setdefault("body", default_body())
         s["shot"] = {"black_hole": "black_hole", "galaxy": "galaxy", "nebula": "nebula", "universe": "universe"}.get(s["body"], "planet")
