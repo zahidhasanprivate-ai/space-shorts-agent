@@ -7277,7 +7277,7 @@
     },
     "25": {
       "id": "25",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T00:24:54+00:00",
       "script": {
         "topic": "The Immortal Trees of Pando",
@@ -7303,18 +7303,225 @@
           "forest floor roots",
           "aspen grove autumn",
           "aerial view forest"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 38.5266,
+            "lon": -111.5463,
+            "label": "Utah Forest",
+            "say": "Imagine walking through a lush forest where every single tree is actually a clone of the one next to it."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Forty thousand trunks",
+                "icon": "🌳"
+              },
+              {
+                "text": "One single organism",
+                "icon": "🌿"
+              }
+            ],
+            "on": [
+              "forty",
+              "single"
+            ],
+            "say": "You look up at forty thousand identical trunks stretching toward the sky, but you are standing inside the body of a single organism."
+          },
+          {
+            "type": "body",
+            "say": "How does one tree grow to cover a hundred acres while keeping its identity a total secret?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "aspen grove Utah",
+            "other": "autumn aspen trees",
+            "label": "Pando Colony",
+            "say": "You are looking at Pando, a quaking aspen colony in Utah that weighs over thirteen million pounds.",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Beneath your boots, the soil hides a massive, tangled root system that connects every trunk like a giant living web.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tree roots underground",
+            "other": "forest roots soil",
+            "label": "Root System",
+            "say": "When one tree dies, the roots send up a new shoot to take its place.",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "This cloning process lets the colony survive for thousands of years, long before human history even began.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "green aspen leaves",
+            "other": "forest foliage",
+            "label": "Genetic Code",
+            "say": "You might think these trees are separate individuals, but they share a genetic code that makes them identical twins on a massive scale.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Skin cells",
+                "icon": "🧬"
+              },
+              {
+                "text": "Constant renewal",
+                "icon": "🔄"
+              },
+              {
+                "text": "Same person",
+                "icon": "👤"
+              }
+            ],
+            "on": [
+              "skin",
+              "renewing",
+              "person"
+            ],
+            "say": "Think of your own skin cells constantly renewing themselves while your body remains the same person."
+          },
+          {
+            "type": "footage",
+            "query": "aspen forest sunlight",
+            "other": "sunlight through trees",
+            "label": "Canopy Regrowth",
+            "say": "The colony functions in this exact way, constantly shedding and regrowing its canopy to stay alive through droughts and fires.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Root System",
+              "icon": "🌱"
+            },
+            "to": {
+              "text": "Canopy Trees",
+              "icon": "🌲"
+            },
+            "label": "Nutrient Sharing",
+            "say": "It breathes as one, shares nutrients through its roots, and resists the decay that kills normal forests."
+          },
+          {
+            "type": "footage",
+            "query": "wind blowing trees",
+            "other": "forest wind",
+            "label": "Rustling Leaves",
+            "say": "If you stood in the center, you would hear the wind rustling leaves that vibrate at the same frequency across the entire grove.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "misty forest morning",
+            "other": "foggy woods",
+            "label": "Grove Harmony",
+            "say": "This harmony is what keeps the organism steady while the climate shifts around it.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dna double helix abstract",
+            "other": "dna strand",
+            "label": "Shared DNA",
+            "say": "The real mystery is how it stays so healthy while sharing the same DNA for millennia without genetic mutations taking over.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "forest branches pattern",
+            "other": "tree branches",
+            "label": "Branch Symmetry",
+            "say": "It manages this by maintaining a perfect balance of root growth and surface maintenance that keeps every branch identical.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ancient forest trees",
+            "other": "old growth forest",
+            "label": "Ancient Giant",
+            "say": "This ancient giant proves that life does not always need complexity to survive for eons.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "forest floor moss",
+            "other": "mossy ground",
+            "label": "Shared Foundation",
+            "say": "It only needs the strength of a shared foundation and the patience to wait out the centuries.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tall trees looking up",
+            "other": "forest upward view",
+            "label": "Passing Time",
+            "say": "Your own life is a blink of an eye compared to the many millennia this forest has spent growing in one spot.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "value": 10000.0,
+            "ref_value": 100.0,
+            "display": "10k years",
+            "ref_display": "100 years",
+            "label": "Pando Age",
+            "ref_label": "Human Life",
+            "say": "If you could live to be ten thousand years old, what part of the world would you choose to guard and watch over?"
+          }
+        ],
+        "thumbnail": {
+          "text": "One Single Tree",
+          "badge": "13 Million Lbs",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Frozen Star",
+        "credits": [
+          "W.carter (CC BY 4.0), Yellow and green aspen leaves by Myrstigen 1",
+          "Havardtl (CC BY 4.0), Trees, Snow, Wind",
+          "Dcrjsr (CC BY 3.0), Duke Forest misty morning h",
+          "DavetheMage (CC BY 3.0), Snowrib branches 04",
+          "Vyacheslav Argenberg (CC BY 4.0), Boxwood (Buxus) and Beech (Fagus) tree forest",
+          "Amaury Laporte (CC BY 2.0), Small Evergreen Growing - Mossy Ground",
+          "Chris Rycroft  from Madison, Wisconsin,  (CC BY 2.0), Looking up at tall trees above the green Scup",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 266,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 270,
+      "video_file_id": "BAACAgUAAxkDAAIBDmsshcxusnlyEJbgkuayZkU1SAABkwAC-CQAAtpzYVW5sO3HveUjkz0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T00:24:56+00:00"
-      }
+        "requested": "2026-12-24T00:24:56+00:00",
+        "file_id": "CQACAgUAAxkDAAIBDGssfrXO7WLXuwUJHX033aIwyNx9AALxJAAC2nNhVe_VSdKJPy1lPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBDGssfrXO7WLXuwUJHX033aIwyNx9AALxJAAC2nNhVe_VSdKJPy1lPQQ",
+      "video_run": "51488805137",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBD2sshc6lzKwU37f4tXgmmznoCcS5AAL5JAAC2nNhVckGwhMjjqhjPQQ"
     }
   }
 }
