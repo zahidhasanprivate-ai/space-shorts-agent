@@ -10908,7 +10908,7 @@
     },
     "47": {
       "id": "47",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T10:26:27+00:00",
       "script": {
         "topic": "K2-18b Ocean Planet Life Signature",
@@ -10953,19 +10953,395 @@
         "sources": [
           "https://en.wikipedia.org/wiki/K2-18b",
           "https://en.wikipedia.org/wiki/List_of_potentially_habitable_exoplanets"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "কল্পনা করুন, আপনি ভেসে আছেন এক অসীম মহাসাগরে,",
+            "query": "alien ocean waters",
+            "other": "tropical ocean surface",
+            "view": "wide",
+            "pace": "slow",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "যার পানির তাপমাত্রা আপনার গোসলের হালকা গরম পানির মতো,",
+            "show": "meter",
+            "what": "temperature",
+            "value": 30.0,
+            "ref_value": 40.0,
+            "display": "৩০° সে",
+            "ref_display": "৪০° সে",
+            "label": "সমুদ্রের পানি",
+            "ref_label": "গরম গোসল"
+          },
+          {
+            "type": "shot",
+            "say": "আর আকাশের সূর্যটি ধপধপে রক্তবর্ণ লাল!",
+            "shot": "planet",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "আমাদের পৃথিবী থেকে ১২৪ আলোকবর্ষ দূরে থাকা এই দূরগ্রহটিতে",
+            "shot": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "পৃথিবী",
+            "to_label": "K2-18b",
+            "value": "১২৪ আলোকবর্ষ"
+          },
+          {
+            "type": "footage",
+            "say": "কি সত্যিই লুকিয়ে রয়েছে ভিনগ্রহের প্রাণের প্রথম বাস্তব প্রমাণ?",
+            "query": "microscopic marine life",
+            "other": "plankton microscope",
+            "view": "close",
+            "mark": "question",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "নাসার জেমস ওয়েব টেলিস্কোপ যখন K2-18b নামের এই গ্রহটির দিকে তার শক্তিশালী ইনফ্রারেড চোখ মেলে ধরল,",
+            "query": "James Webb Telescope",
+            "other": "JWST space",
+            "view": "follow",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "তখন জ্যোতির্বিজ্ঞানীরা অবাক হয়ে যান।",
+            "query": "astronomers control room",
+            "other": "scientists looking screen",
+            "view": "close",
+            "mark": "warning",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "এই গ্রহটি একটি লাল বামন তারা বা রেড ডোয়ার্ফকে ঘিরে ঘুরছে,",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "যার আলো আমাদের সূর্যের মতো তীব্র নয়।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সূর্য",
+                "display": "তীব্র আলো",
+                "body": "sun"
+              },
+              {
+                "text": "রেড ডোয়ার্ফ",
+                "display": "মৃদু আলো",
+                "body": "red_star"
+              }
+            ]
+          },
+          {
+            "type": "bars",
+            "say": "গ্রহটি আমাদের পৃথিবীর চেয়ে আকারের দিক থেকে প্রায় আড়াই গুণ বড় এবং ওজনে আট গুণ ভারী।",
+            "items": [
+              {
+                "label": "পৃথিবীর ওজন",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "K2-18b এর ওজন",
+                "value": 8.0,
+                "display": "৮ গুণ"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি আমাদের এই সুন্দর পৃথিবীকে একটি ছোট টেনিস বল মনে করেন,",
+            "query": "tennis ball holding",
+            "other": "tennis ball close",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "তবে K2-18b গ্রহটি হলো একটি বিশাল বাস্কেটবল।",
+            "query": "basketball close",
+            "other": "basketball ball",
+            "view": "wide",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "এর চারপাশে পেঁচিয়ে রয়েছে হাইড্রোজেন গ্যাসে ভরা এক ঘন মেঘের বায়ুমণ্ডল।",
+            "shot": "layers",
+            "body": "exoplanet",
+            "labels": [
+              "হাইড্রোজেন মেঘ",
+              "বায়ুমণ্ডল",
+              "তরল সাগর"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "জেমস ওয়েব টেলিস্কোপ গ্রহটির বাতাস ছেঁকে সেখানে প্রচুর মিথেন এবং কার্বন ডাই-অক্সাইড গ্যাসের সন্ধান পায়,",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "বায়ুমণ্ডল",
+              "body": "exoplanet"
+            },
+            "to": {
+              "text": "জেমস ওয়েব",
+              "icon": "🛰️"
+            },
+            "label": "মিথেন ও CO2"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু আশ্চর্যজনকভাবে কোনো অ্যামোনিয়া গ্যাস সেখানে পাওয়া যায়নি।",
+            "query": "chemical spectroscopy data",
+            "other": "spectrometer graph",
+            "view": "close",
+            "mark": "cross",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "এবার কারণটি সহজভাবে বুঝুন।",
+            "query": "physics laboratory experiment",
+            "other": "science lab flask",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "পানি অ্যামোনিয়া গ্যাসকে খুব দ্রুত নিজের ভেতরে শুষে নেয়,",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "from_label": "অ্যামোনিয়া গ্যাস",
+            "to_label": "পানিতে দ্রবীভূত"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন এক কাপ গরম চা মুহূর্তেই চিনিকে গুলিয়ে ফেলে।",
+            "query": "stirring tea cup",
+            "other": "sugar dissolving tea",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "বাতাসের মেঘে অ্যামোনিয়া অনুপস্থিত থাকার সম্ভাব্য অর্থ হলো,",
+            "shot": "nebula",
+            "mark": "arrow"
+          },
+          {
+            "type": "explain",
+            "say": "সেই ঘন বায়ুমণ্ডলের ঠিক নিচে পুরো গ্রহটিকে ঘিরে থাকতে পারে তরল পানির এক বিশাল বিশ্বজোড়া মহাসাগর।",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "ঘন বায়ুমণ্ডল",
+                "display": "মেঘের স্তর"
+              },
+              {
+                "text": "বিশ্বজোড়া মহাসাগর",
+                "display": "তরল পানি"
+              },
+              {
+                "text": "পাথুরে কেন্দ্র",
+                "display": "গ্রহের গর্ভ"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা এমন নতুন ধরনের গ্রহের নাম দিয়েছেন হাইসিয়ান প্ল্যানেট।",
+            "query": "ocean planet visualization",
+            "label": "হাইসিয়ান প্ল্যানেট",
+            "other": "water world planet",
+            "view": "wide",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "তবে সবচেয়ে অবিশ্বাস্য আবিষ্কারটি সামনে আসে ঠিক এর পরেই।",
+            "query": "glowing light spectrum",
+            "other": "light diffraction spectrum",
+            "view": "reveal",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "টেলিস্কোপের আলো বিশ্লেষণ করে সেখানে পাওয়া গেছে ডাইমিথাইল সালফাইড বা ডিএমএস নামের একটি বিরল রাসায়নিক অণু।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "টেলিস্কোপের আলো",
+                "icon": "🔭"
+              },
+              {
+                "text": "রাসায়নিক স্পেকট্রাম",
+                "icon": "🧪"
+              },
+              {
+                "text": "ডিএমএস অণু",
+                "icon": "🧬"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আমাদের এই পৃথিবীতে প্রাকৃতিকভাবে এই গ্যাসটি কোনো নির্জীব উৎস বা আগ্নেয়গিরি থেকেও তৈরি হতে পারে না।",
+            "query": "volcanic gas vent",
+            "other": "active volcano crater",
+            "view": "wide",
+            "mark": "cross",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর সমুদ্রের পানিতে থাকা খালি চোখে দেখা যায় না এমন কোটি কোটি ক্ষুদ্র অণুজীব বা ফাইটোপ্ল্যাঙ্কটন যখন বেঁচে থাকে এবং নিঃশ্বাস ফেলে,",
+            "query": "phytoplankton under microscope",
+            "label": "ফাইটোপ্ল্যাঙ্কটন",
+            "other": "microscopic marine algae",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "কেবল তখনই বাতাসে এই ডিএমএস গ্যাস নির্গত হয়।",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "অণুজীব",
+              "icon": "🦠"
+            },
+            "to": {
+              "text": "বাতাস",
+              "icon": "☁️"
+            },
+            "label": "ডিএমএস গ্যাস"
+          },
+          {
+            "type": "footage",
+            "say": "অবশ্য বিজ্ঞানীরা এখনও এটি নিয়ে পুরোপুরি সিদ্ধান্ত জানাননি,",
+            "query": "scientists discussing computer",
+            "other": "researchers looking data",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "কারণ দূর থেকে পাওয়া সংকেতটি ছিল বেশ সূক্ষ্ম।",
+            "query": "digital signal wave",
+            "other": "oscilloscope wave screen",
+            "view": "close",
+            "mark": "lock",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "বর্তমানে জেমস ওয়েব টেলিস্কোপ আবারও আলো মেপে এই সংকেত পুনর্নিরীক্ষণ করছে।",
+            "query": "JWST primary mirror",
+            "other": "gold mirror telescope",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "যদি এই উপস্থিতি নিশ্চিত হয়,",
+            "query": "glowing green bio",
+            "other": "glowing bioluminescent ocean",
+            "view": "wide",
+            "mark": "check",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "তবে এটিই হবে ইতিহাসে মানবজাতির হাত ধরে আবিষ্কৃত ভিনগ্রহের প্রাণের প্রথম স্পষ্ট ছাপ,",
+            "show": "history",
+            "items": [
+              {
+                "text": "সংকেত সনাক্ত",
+                "display": "২০২৩",
+                "icon": "🔭"
+              },
+              {
+                "text": "পুনর্নিরীক্ষণ",
+                "display": "২০২৪",
+                "icon": "🛰️"
+              },
+              {
+                "text": "প্রাণ নিশ্চিত",
+                "display": "ভবিষ্যৎ",
+                "icon": "👽"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "যা বদলে দেবে মহাবিশ্বে আমাদের একা থাকার চিন্তাভাবনা।",
+            "shot": "universe"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার কি মনে হয়, এই লাল গ্রহের গভীর সমুদ্রে এলিয়েন অণুজীব সত্যিই সাঁতার কাটছে?",
+            "query": "underwater bioluminescence ocean",
+            "other": "deep ocean creatures",
+            "view": "wide",
+            "mark": "question",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "এলিয়েন প্রাণ মিলল?",
+          "badge": "১২৪ আলোকবর্ষ",
+          "body": "exoplanet"
+        },
+        "thumbnail2": {
+          "text": "প্রাণের সংকেত!",
+          "badge": "K2-18b",
+          "body": "red_star"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Penumbra",
+        "credits": [
+          "NOAA Photo Library (CC BY 2.0), Fis01408 (28092473231)",
+          "Paul Rivenberg and Mary Pat McNally, MIT (CC BY 3.0), Alcator C-Mod graduate students in control ro",
+          "Shixart1985 (CC BY 2.0), Close-up of a basketball with a blurry backgr",
+          "Saltytog (CC BY 4.0), Bioluminescence in San Diego",
+          "Rob Cruickshank (CC BY 2.0), Bioluminescent bacteria - Flickr - Rob Cruick",
+          "ESA/Webb, NASA &amp; CSA, M. Reiter (CC BY 4.0), Webb opens a Treasure Chest filled with stars",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 827,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 831,
+      "video_file_id": "BAACAgUAAxkDAAIDP2stLm9ui65DZv0hjqS1zAi0q_n2AAJkIgACZcRoVdSiu_gq1dlUPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-24T12:11:24+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIDPWstITHyT1yMSS71JPP_AwkftjykAAJDIgACZcRoVfskFh6PY3VoPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDPWstITHyT1yMSS71JPP_AwkftjykAAJDIgACZcRoVfskFh6PY3VoPQQ",
+      "video_run": "51597290534",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDQGstLnDoEViYF-NGTRV1KRQwTS7tAAJlIgACZcRoVQiV2hkdIMtVPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDQWstLnGOwnzN2NJT1PnDe4v7RIicAAJmIgACZcRoVRjJzdDmHJnhPQQ"
     }
   },
   "settings": {
