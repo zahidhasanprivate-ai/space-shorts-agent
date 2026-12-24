@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818169,
+  "telegram_offset": 284818170,
   "next_job_id": 47,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -10669,7 +10669,7 @@
     },
     "46": {
       "id": "46",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T05:25:19+00:00",
       "script": {
         "topic": "The scale and mystery of Voyager 1's Golden Record",
@@ -10889,7 +10889,7 @@
       "script_msg_id": 815,
       "video_msg_id": 819,
       "video_file_id": "BAACAgUAAxkDAAIDM2ssxJ6L1-3Ehkj9jLs6kP_f1eOYAAIsIQACZcRoVYh0cARkdQysPQQ",
-      "youtube_id": null,
+      "youtube_id": "WKos_6GPfoQ",
       "parts": [],
       "part_voices": {},
       "clone": {
