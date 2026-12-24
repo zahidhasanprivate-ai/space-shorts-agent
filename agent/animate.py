@@ -1062,13 +1062,16 @@ def _stills(data: dict, clips: dict, times: list, workdir: Path) -> list:
     return out
 
 
-def _mend(data: dict, clips: dict, rows: list, title: str, workdir: Path) -> list:
+def _mend(data: dict, clips: dict, rows: list, title: str, workdir: Path, queries: list = ()) -> list:
     """Look at one picture of every scene and find other ones for those that are wrong: [{"start", "why"}]."""
     from . import checks, footage
 
     started = time.time()
-    found = checks.review(_stills(data, clips, [checks.look_at(r) for r in rows], workdir), rows, title, workdir)
-    again = checks.to_mend(found) if found else {}
+    stills = _stills(data, clips, [checks.look_at(r) for r in rows], workdir)
+    found = checks.review(stills, rows, title, workdir)
+    found = checks.both(found, checks.review(stills, rows, title, workdir)) if found else None
+    asked = {str(s.get("query", "")).lower() for s in data["scenes"]}
+    again = checks.to_mend(found, [q for q in queries if q.lower() not in asked]) if found else {}
     if not again:
         return []
     fresh = workdir / "again"
@@ -1112,6 +1115,14 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     clips = footage.prepare(data["scenes"], workdir, budget=1100,
                             shuffle=int(plan.get("variant") or 0) // 1000, title=plan.get("title") or "",
                             subject=plan.get("image_queries"))
+    if cinema:  # nothing found: once more with the other things the story shows, before anything is drawn instead
+        bare = [i for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
+        asked = {str(s.get("query", "")).lower() for s in data["scenes"]}
+        spare = [q for q in dict.fromkeys(plan.get("image_queries") or []) if q.lower() not in asked]
+        if bare and spare:
+            (workdir / "more").mkdir(exist_ok=True)
+            got = footage.other_pictures(data, clips, dict(zip(bare, spare)), workdir / "more", plan.get("title") or "")
+            print(f"  {len(got)} of {len(bare)} empty scenes filled at the second try", flush=True)
     if cinema:  # no real picture fits: a 3D shot of what the story is about
         empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
         for s in empty:
@@ -1165,7 +1176,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         data["thumbnail2"] = dict(plan["thumbnail2"], layout=(variant + 2) % THUMB_LAYOUTS)
     if cinema:  # look at every scene before the long drawing, while a wrong picture can still be changed
         try:
-            mended = _mend(data, clips, rows, plan.get("title") or "", workdir)
+            mended = _mend(data, clips, rows, plan.get("title") or "", workdir, plan.get("image_queries") or [])
         except Exception as e:  # the video is made anyway
             print(f"  the scenes could not be checked beforehand: {str(e)[:200]}", flush=True)
         if mended:

@@ -889,6 +889,11 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
             scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
         if fit >= 3 and problem == "person":
             problem = ""  # somebody for scale beside the very thing that is spoken of
+        if config.TOPIC == "space" and fit >= 2 and problem == "person":
+            problem = ""  # engineers beside the very spacecraft: that is how it was filmed
+        if config.TOPIC == "space" and fit >= 2 and problem == "drawing":
+            problem = ""  # the space agencies paint what no camera has seen; the viewer is told so
+            pieces[n]["art"] = True
         if fit >= 2 and problem == "mislabelled":
             problem = ""  # right picture, wrong words: those are gone
         if problem in HARD or fit <= 1:
@@ -1113,6 +1118,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                 out[i] += out[i][::-1][: need - len(out[i])]
             out[i] = _go_closer(out[i])
             refs = scenes[i]["refs"] = [p["ref"] for p in pieces[i]]
+            if any(p.get("art") for p in pieces[i]):
+                scenes[i]["art"] = True
             scenes[i]["own"] = not any(p.get("anywhere", True) for p in pieces[i])  # no filler for other scenes
             scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
             USED_URLS.extend(r for r in refs if r not in USED_URLS)

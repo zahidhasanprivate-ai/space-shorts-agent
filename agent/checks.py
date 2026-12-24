@@ -28,6 +28,8 @@ def notes(scenes: list) -> None:
     say = NOTES[config.LANG]
     for s in scenes:
         s.pop("note", None)
+        if s["type"] == "footage" and s.get("art"):
+            s["note"] = say["art"]
         if s["type"] == "shot":
             shot = s["shot"]
             s["note"] = say["scale"] if shot in NOT_TO_SCALE else say["drawn"] if shot in ("layers", "magnetic", "globe", "compare") else say["art"]
@@ -52,13 +54,13 @@ def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
         rows.append({
             "no": i + 1, "at": round(s["start"], 2), "words": s.get("say", ""), "start": _clock(s["start"]), "seconds": round(s["end"] - s["start"], 1),
             "on screen": s.get("query", "") if real else " ".join(filter(None, (kind, s.get("body"), s.get("kind")))),
-            "type": "real footage" if real else "3D animation" if s["type"] == "shot" else "drawing" if s["type"] == "explain" else "the video's own picture" if s.get("pic") is not None else "animation",
+            "type": "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "drawing" if s["type"] == "explain" else "the video's own picture" if s.get("pic") is not None else "animation",
             "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, "still" if s["type"] == "explain" else "slow glide"),
             "text": "; ".join(named),
             "sounds": ", ".join(dict.fromkeys(n for t, n, _ in events if s["start"] <= t < s["end"])),
             "source": " | ".join(f"{sources.get(r, ('',))[0][:80]} {r if '//' in r else 'images.nasa.gov/details/' + r}".strip() for r in refs) if real else "made by the agent",
             "permission": " | ".join(dict.fromkeys(sources.get(r, ("", ""))[1] or "see source page" for r in refs)) if real else "own work",
-            "real": "real" if real else "explanation, not a recording",
+            "real": "a space agency's or artist's picture, not a photograph" if real and s.get("art") else "real" if real else "explanation, not a recording",
         })
     return rows
 
@@ -143,8 +145,21 @@ def review(stills: list, rows: list, title: str, workdir: Path) -> dict | None:
     return out
 
 
-def to_mend(found: dict, most: int = 7) -> dict:
-    """{scene: search for a better picture}, the worst first."""
+def both(a: dict | None, b: dict | None) -> dict | None:
+    """Two looks together: the small models overlook much, and a scene looked for again never gets worse."""
+    if not a or not b:
+        return a or b
+    return {"weak": sorted({*a["weak"], *b["weak"]}), "problems": list(dict.fromkeys(a["problems"] + b["problems"])),
+            "same": sorted({*a["same"], *b["same"]}), "hook": a["hook"] and b["hook"], "better": {**b["better"], **a["better"]}}
+
+
+def to_mend(found: dict, spare: list = (), most: int = 7) -> dict:
+    """{scene: search for a better picture}, the worst first. spare: searches for scenes the reviewer named none for."""
+    spare = [q for q in spare if q not in found["better"].values()]
+    found["better"] = dict(found["better"])
+    for i in dict.fromkeys([*found["weak"], *found["same"], *(i for i, what in found["problems"] if what != "unreadable")]):
+        if i not in found["better"] and spare:
+            found["better"][i] = spare.pop(0)
     bad = [i for i, what in found["problems"] if what in ("false", "distorted")] + found["weak"] + found["same"] + [i for i, _ in found["problems"]]
     return {i: found["better"][i] for i in [i for i in dict.fromkeys(bad) if i in found["better"]][:most]}
 
@@ -163,6 +178,8 @@ def sound_problem(film: Path) -> str:
     short = [(float(m), float(t)) for t, m in re.findall(r"t:\s*([\d.]+)\s.*?S:\s*(-?[\d.]+)", done)]
     if not short:
         return ""
+    if max(short)[0] < -28:
+        return ""  # a trial without a voice
     usual = sorted(x for x, _ in short)[len(short) // 2]
     loud, at = max(short)
     print(f"  sound: usually {usual} LUFS, loudest 3 seconds {loud} at {at:.0f} s", flush=True)
@@ -228,14 +245,14 @@ def report(number, script: dict, rows: list, problems: list, mended: list) -> st
 
     where = {}
     for r in rows:
-        if r["real"] == "real":
+        if r["source"] != "made by the agent":
             for x in r["source"].split(" | "):
                 name = "Wikimedia Commons" if "wikimedia" in x else "Pexels" if "pexels" in x else "NASA"
                 where[name] = where.get(name, 0) + 1
     unsure = [r["start"] for r in rows if r["real"] == "real" and "see source page" in r["permission"]]
     out = [f"📋 ভিডিও #{number}-এর রিপোর্ট", "", f"বিষয়: {script.get('topic') or script.get('title')}",
            "", "ফুটেজ ও ছবির উৎস: " + (", ".join(f"{k} ({bn(v)}টা)" for k, v in where.items()) or "নেই, সব নিজের বানানো অ্যানিমেশন"),
-           f"আসল দৃশ্য: {spans(True)}", f"অ্যানিমেশন: {spans(False)}"]
+           f"আসল দৃশ্য: {spans(True)}", f"অ্যানিমেশন বা শিল্পীর আঁকা: {spans(False)}"]
     if unsure:
         out.append(f"অনুমতি নিশ্চিত হওয়া যায়নি: {bn(', '.join(unsure))}")
     out += ["", "তথ্যের উৎস:", *([f"• {u}" for u in script.get("sources") or []] or ["• বাইরের কোনো উৎসের সাথে মেলানো যায়নি, প্রকাশের আগে নিজে একবার দেখে নিন।"])]
