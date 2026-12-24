@@ -7594,7 +7594,7 @@
     },
     "27": {
       "id": "27",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T10:25:32+00:00",
       "script": {
         "topic": "The egg-shaped planet being eaten by its star",
@@ -7639,18 +7639,414 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Pancake",
           "https://en.wikipedia.org/wiki/List_of_Star_Wars_creatures"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "Imagine floating above a pitch-black world shaped like a stretched egg,"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "WASP-12b",
+              "body": "exoplanet"
+            },
+            "to": {
+              "text": "Host Star",
+              "body": "sun"
+            },
+            "label": "Gas Stream",
+            "on": [
+              "watching",
+              "star",
+              "tear"
+            ],
+            "say": "watching its own star tear it apart mouthful by mouthful."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "question",
+            "say": "Why is this giant planet getting pulled out of shape instead of staying round like Earth?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "The doomed world is called WASP-12b, a scorching gas giant twice the width of Jupiter.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "starfield constellation Auriga",
+            "other": "starfield zoom",
+            "view": "wide",
+            "value": "870 ly",
+            "on": [
+              "eight"
+            ],
+            "say": "It circles a yellow star eight hundred and seventy light-years away from us.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "One Night Sleep",
+                "display": "8 hrs",
+                "icon": "🛌"
+              },
+              {
+                "text": "One Orbit Year",
+                "display": "26 hrs",
+                "body": "exoplanet"
+              }
+            ],
+            "on": [
+              "twenty-six",
+              "night"
+            ],
+            "say": "You can measure its entire year in just twenty-six hours, barely longer than a single night of sleep."
+          },
+          {
+            "type": "footage",
+            "query": "planet Mercury transit",
+            "other": "Mercury spacecraft photo",
+            "view": "wide",
+            "value": "36M miles",
+            "on": [
+              "thirty-six"
+            ],
+            "say": "Mercury sits thirty-six million miles from our Sun,",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "solar granulation surface",
+            "other": "Sun surface telescope",
+            "view": "close",
+            "value": "2M miles",
+            "mark": "warning",
+            "on": [
+              "two"
+            ],
+            "say": "yet this planet skims only two million miles above its star's roaring surface.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "coronal mass ejection",
+            "other": "solar corona telescope",
+            "view": "wide",
+            "mark": "warning",
+            "say": "That terrifying closeness unleashes extreme heat.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 1538.0,
+            "ref_display": "1538 °C",
+            "ref_label": "Steel Melting",
+            "value": 2200.0,
+            "display": "2200 °C",
+            "label": "WASP-12b Atmosphere",
+            "on": [
+              "atmosphere",
+              "twenty-two"
+            ],
+            "say": "Stellar radiation bakes the planet’s upper atmosphere to twenty-two hundred degrees Celsius,"
+          },
+          {
+            "type": "footage",
+            "query": "molten iron foundry",
+            "other": "smelting steel liquid",
+            "view": "close",
+            "say": "hot enough to melt solid steel into runny liquid.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "Venus clouds UV",
+            "other": "planet Venus atmosphere",
+            "view": "wide",
+            "mark": "cross",
+            "say": "You would expect the world to gleam brightly,",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "fresh black asphalt",
+            "other": "paving highway tar",
+            "view": "top",
+            "say": "yet its clouds swallow starlight like fresh asphalt on a summer highway.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "Neptune full globe",
+            "other": "planet Neptune voyager",
+            "view": "wide",
+            "mark": "check",
+            "say": "Under normal rules, gravity forces any massive planet to become a smooth ball.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Core Gravity",
+            "wins": "in",
+            "on": [
+              "inward"
+            ],
+            "say": "Self-gravity pulls every pocket of gas inward toward the core, like hands rolling a ball of wet dough.",
+            "body": "jupiter"
+          },
+          {
+            "type": "footage",
+            "query": "cracking glass texture",
+            "other": "breaking ice closeup",
+            "view": "close",
+            "mark": "warning",
+            "say": "Here, that cosmic rule shatters.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Near-Side Pull",
+            "out_label": "Far-Side Pull",
+            "wins": "in",
+            "on": [
+              "near",
+              "far"
+            ],
+            "say": "Because the planet orbits so close, the star’s gravity pulls far harder on the near side than on the far side.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "exoplanet",
+            "value": "200,000 miles",
+            "on": [
+              "two"
+            ],
+            "say": "This violent difference stretches the planet out, distorting it into an egg over two hundred thousand miles long."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "One Earth",
+                "value": 1.0,
+                "display": "1 Earth"
+              },
+              {
+                "label": "Planet Length",
+                "value": 25.0,
+                "display": "25 Earths"
+              }
+            ],
+            "say": "That is wide enough to line up twenty-five Earths side by side."
+          },
+          {
+            "type": "footage",
+            "query": "stretched soap film",
+            "other": "water surface tension breaking",
+            "view": "close",
+            "say": "Now the stretched gas reaches a breaking point.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "exoplanet",
+            "labels": [
+              "Escaping Gas",
+              "Roche Lobe",
+              "Gaseous Core"
+            ],
+            "on": [
+              "layers",
+              "limit",
+              "core"
+            ],
+            "say": "Outer layers of atmosphere bulge past an invisible gravitational limit where the planet's core loses control."
+          },
+          {
+            "type": "footage",
+            "query": "solar plasma loop",
+            "other": "solar filament SDO",
+            "view": "wide",
+            "mark": "arrow",
+            "say": "Fierce stellar gravity seizes this escaped gas, stripping it away into a glowing river across open space.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "weight",
+            "ref_value": 1.0,
+            "ref_display": "1 Ton",
+            "ref_label": "Car Weight",
+            "value": 6000000000.0,
+            "display": "6B Tons/sec",
+            "label": "Star Intake",
+            "on": [
+              "Every",
+              "six"
+            ],
+            "say": "Every single second, the star gulps down six billion tons of atmospheric material."
+          },
+          {
+            "type": "footage",
+            "query": "transit light curve graph",
+            "other": "exoplanet transit data",
+            "view": "top",
+            "say": "Astronomers recently timed the planet’s crossing",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "exoplanet",
+            "mark": "down",
+            "say": "and found each orbit arrives slightly earlier than the last."
+          },
+          {
+            "type": "footage",
+            "query": "ocean tidal bore wave",
+            "other": "river tidal wave",
+            "view": "follow",
+            "say": "Deep inside the star, massive tidal bulges form,",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Stellar Bulge",
+                "icon": "🌊"
+              },
+              {
+                "text": "Tidal Friction",
+                "icon": "🛑"
+              },
+              {
+                "text": "Orbital Decay",
+                "icon": "📉"
+              }
+            ],
+            "on": [
+              "friction",
+              "drains",
+              "speed"
+            ],
+            "say": "acting like a gravitational friction brake that drains the planet's speed."
+          },
+          {
+            "type": "footage",
+            "query": "water vortex whirlpool",
+            "other": "draining whirlpool",
+            "view": "top",
+            "mark": "down",
+            "say": "Dropping lower with every lap, the world is spiraling directly toward its grave.",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Intact Orbit",
+                "display": "Present",
+                "body": "exoplanet"
+              },
+              {
+                "text": "Tidal Disruption",
+                "display": "2M Years",
+                "icon": "☄️"
+              },
+              {
+                "text": "Total Swallowing",
+                "display": "3M Years",
+                "body": "sun"
+              }
+            ],
+            "on": [
+              "three",
+              "swallow",
+              "trace"
+            ],
+            "say": "In roughly three million years, the star will swallow the planet whole without leaving a trace."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "mark": "check",
+            "say": "Our own calm solar system turns out to be a peaceful shelter."
+          },
+          {
+            "type": "footage",
+            "query": "Very Large Telescope Paranal",
+            "other": "Atacama telescope night",
+            "view": "wide",
+            "mark": "question",
+            "say": "Would you want to watch a doomed world vanish, or explore one that lasts forever?",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "EATEN ALIVE",
+          "badge": "6 BILLION TONS",
+          "body": "exoplanet"
+        },
+        "thumbnail2": {
+          "text": "DOOMED WORLD",
+          "badge": "26 HOUR YEAR",
+          "body": "sun"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Satiate - only strings",
+        "credits": [
+          "NSO/AURA/ NSF (CC BY 4.0), White light, October 13th 1989 (noao-5008)",
+          "NASA/SDO (CC BY 4.0), 4k video of the Sun's surface activity.ogv",
+          "NASA Goddard Space Flight Center (CC BY 2.0), Coronal mass ejection (CME) May 2013",
+          "ESA/Hubble &amp; NASA, E. Noyola, R. Coh (CC BY 4.0), Scrutinising a star-studded cluster (potw2320",
+          "DLR German Aerospace Center (CC BY 2.0), Earth from space (7628218100)",
+          "Alexkom000 (CC BY 4.0), 2026-09-05 Sun in clouds, São João das Lampas",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 323,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 327,
+      "video_file_id": "BAACAgUAAxkDAAIBR2stH6k91bnXtlTZ00OkMvBmo0DRAAICKAACVPJoVaCFemlfmmoJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T10:25:33+00:00"
-      }
+        "requested": "2026-12-24T10:25:33+00:00",
+        "file_id": "CQACAgUAAxkDAAIBRWstElDTJHsdLzI_Hsi6uipjkobZAALYJwACVPJoVZKztNe8ILLpPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBRWstElDTJHsdLzI_Hsi6uipjkobZAALYJwACVPJoVZKztNe8ILLpPQQ",
+      "video_run": "51586844202",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBSGstH6p21R1GpllTGvJFjpvG9uhRAAIDKAACVPJoVcHErNxk156APQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBSWstH62kXHIptT6d-y27KQpTNyBxAAIEKAACVPJoVQrdbwmzuX6cPQQ"
     }
   },
   "reading": {
