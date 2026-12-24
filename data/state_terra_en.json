@@ -7527,7 +7527,7 @@
     },
     "26": {
       "id": "26",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T05:28:17+00:00",
       "script": {
         "topic": "The Lonar Crater Lake",
@@ -7553,19 +7553,529 @@
           "pink lake water",
           "halophile microbes",
           "aerial view of crater lake"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine standing on the edge of a perfectly round lake,",
+            "query": "Lonar lake aerial",
+            "label": "Lonar Lake",
+            "other": "crater lake top",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "hidden deep within a green forest,",
+            "query": "dense green jungle",
+            "other": "tropical canopy",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "where the water turns a strange, vibrant pink.",
+            "query": "pink lake water",
+            "label": "Pink Water",
+            "other": "magenta lake surface",
+            "view": "close",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This lake sits in the middle of a massive bowl in the ground,",
+            "query": "meteorite crater rim",
+            "other": "impact crater rim",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "but it was not carved by water",
+            "query": "canyon river carved",
+            "other": "river cutting gorge",
+            "view": "wide",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "or a volcano.",
+            "shot": "volcano",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "Why does this water defy the usual patterns",
+            "query": "lake water ripples",
+            "other": "water surface waves",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "by staying salty and alkaline in the middle of a freshwater region?",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Freshwater Region",
+                "icon": "🌿"
+              },
+              {
+                "text": "Alkaline Salt Lake",
+                "icon": "🧂"
+              }
+            ],
+            "on": [
+              "freshwater",
+              "salty"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "You are standing at the rim of the Lonar Crater in India.",
+            "shot": "globe",
+            "lat": 19.976,
+            "lon": 76.507,
+            "label": "Lonar Crater"
+          },
+          {
+            "type": "explain",
+            "say": "About fifty thousand years ago,",
+            "show": "history",
+            "items": [
+              {
+                "text": "Meteorite Impact",
+                "display": "50,000 BP",
+                "icon": "☄️"
+              },
+              {
+                "text": "Pink Salt Lake",
+                "display": "Present Day",
+                "icon": "🌊"
+              }
+            ],
+            "on": [
+              "fifty",
+              "years"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "a giant space rock smashed into this spot with immense force.",
+            "query": "meteorite entering atmosphere",
+            "other": "fireball asteroid sky",
+            "view": "reveal",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The impact happened so fast that it vaporized the rock",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "Solid Basalt",
+            "to_label": "Vaporized Gas",
+            "on": [
+              "vaporized",
+              "rock"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "and shattered the basalt bedrock into a circular basin.",
+            "query": "basalt rock formation",
+            "label": "Deccan Basalt",
+            "other": "volcanic rock cliff",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You feel the ground vibrate as the dust settles,",
+            "query": "dust cloud explosion",
+            "other": "impact dust haze",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "leaving a hole two kilometers wide.",
+            "items": [
+              {
+                "label": "City Stadium",
+                "value": 200.0,
+                "display": "0.2 km"
+              },
+              {
+                "label": "Lonar Crater",
+                "value": 1800.0,
+                "display": "1.8 km"
+              }
+            ],
+            "value": "2 km",
+            "on": [
+              "two"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Rainwater slowly fills this basin over centuries,",
+            "query": "rain falling lake",
+            "other": "heavy rain ripples",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "creating the lake you see today.",
+            "query": "circular crater lake",
+            "label": "Lonar Crater",
+            "other": "impact lake top",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Because the basin is sealed in volcanic rock,",
+            "query": "volcanic basalt cliff",
+            "other": "black basalt rocks",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "minerals leach into the water,",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Basalt Rock",
+              "icon": "🪨"
+            },
+            "to": {
+              "text": "Trapped Lake",
+              "icon": "💧"
+            },
+            "label": "Leaching Sodium",
+            "on": [
+              "minerals",
+              "water",
+              "leach"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "raising the pH levels to a point",
+            "show": "meter",
+            "what": "pressure",
+            "ref_value": 7.0,
+            "ref_display": "pH 7.0",
+            "ref_label": "Pure Water",
+            "value": 10.5,
+            "display": "pH 10.5",
+            "label": "Lonar Lake",
+            "on": [
+              "pH",
+              "point"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "where only extreme life can survive.",
+            "query": "haloarchaea microscope",
+            "label": "Extremophiles",
+            "other": "halophilic bacteria",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This water is so alkaline that it would irritate your skin like strong soap.",
+            "query": "soap suds water",
+            "other": "alkaline foam water",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Then, the real magic happens.",
+            "query": "pink lake shore",
+            "other": "saline pink water",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Tiny, salt-loving microbes called halophiles",
+            "query": "halophile bacteria culture",
+            "label": "Halophiles",
+            "other": "pink bacteria petri",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "bloom in the high-salinity water,",
+            "show": "share",
+            "value": 85.0,
+            "display": "85%",
+            "label": "Halophilic Microbes",
+            "on": [
+              "bloom",
+              "high-salinity"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "turning the entire lake a brilliant, shocking shade of pink.",
+            "query": "pink lake surface",
+            "label": "Pink Lonar Lake",
+            "other": "magenta lake aerial",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "These microbes multiply when the water level drops",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Evaporation",
+                "icon": "☀️"
+              },
+              {
+                "text": "High Salinity",
+                "icon": "🧂"
+              },
+              {
+                "text": "Microbial Bloom",
+                "icon": "🦠"
+              }
+            ],
+            "on": [
+              "microbes",
+              "water",
+              "drops"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "and the sun hits the surface just right,",
+            "query": "sunlight glistening water",
+            "other": "sun glare water",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "reflecting a strawberry-colored light back at you.",
+            "query": "pink water reflection",
+            "other": "pink saline lagoon",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It is a biological phenomenon happening in a hole made by the stars.",
+            "query": "meteorite impact crater",
+            "other": "circular impact basin",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You are looking at a living lab,",
+            "query": "petri dish bacteria",
+            "other": "microbiology culture plate",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "created by a violent collision from the sky.",
+            "query": "asteroid impact animation",
+            "other": "meteor strike shockwave",
+            "view": "reveal",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This lake is not just a geological scar;",
+            "query": "rock strata cliff",
+            "other": "geological fault cliff",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "it is an oasis for life that thrives in conditions",
+            "query": "flamingos feeding lake",
+            "other": "wetland birds crater",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that would destroy almost anything else on Earth.",
+            "query": "extremophile bacteria colony",
+            "label": "Extremophiles",
+            "other": "hypersaline microbial mat",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The crater acts like a bowl that traps the minerals",
+            "query": "crater basin rim",
+            "other": "circular volcanic rim",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and the life that relies on them,",
+            "query": "saline crust shoreline",
+            "other": "salt mineral crust",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "keeping this salty pink world locked away from the rest of the forest.",
+            "query": "forest surrounding crater",
+            "label": "Forest Ring",
+            "other": "green ring crater",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The lake stays salty because the water has no way to drain out,",
+            "query": "dry lake bed",
+            "other": "enclosed salt basin",
+            "view": "wide",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "only to evaporate, leaving the minerals behind to build up year after year.",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Rain Enters",
+                "icon": "🌧️"
+              },
+              {
+                "text": "Water Evaporates",
+                "icon": "💨"
+              },
+              {
+                "text": "Salt Trapped",
+                "icon": "🧂"
+              }
+            ],
+            "on": [
+              "evaporate",
+              "minerals",
+              "year"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Next time you see a quiet pond,",
+            "query": "misty forest pond",
+            "other": "still pond trees",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "look for the hidden chemistry that might be turning the water into something else entirely.",
+            "query": "chemical water reflection",
+            "other": "lake mineral colors",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "If you could visit one strange lake on Earth, would you choose the pink waters of Lonar or a crystal cave?",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Lonar Pink Lake",
+                "icon": "🌸"
+              },
+              {
+                "text": "Giant Crystal Cave",
+                "icon": "💎"
+              }
+            ],
+            "on": [
+              "Lonar",
+              "crystal"
+            ]
+          }
+        ],
+        "thumbnail": {
+          "text": "Pink Crater Secret",
+          "badge": "50,000 YRS OLD",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "Space Rock Lake",
+          "badge": "pH 10.5",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Penumbra",
+        "credits": [
+          "Rudolph.A.furtado (CC BY 4.0), Panoramic view of Lonar crater lake from the ",
+          "Vyacheslav Argenberg (CC BY 4.0), Havelock Island, Canopy of tropical moist eve",
+          "Nenad Stojkovic (CC BY 2.0), Blue water ripple surface",
+          "Steve Jurvetson  from Los Altos, USA (CC BY 2.0), Crystal Teeth (50866864601)",
+          "James St. John (CC BY 2.0), Basalt lava flow (North Shore Volcanic Group,",
+          "LadaSy (CC BY 4.0), E.coli plate dark background",
+          "Total Wine &amp; More (CC BY 2.0), Chappellet Sunset Sun Glare (3845639779)",
+          "Satyamon1993 (CC BY 4.0), Agar Plate Growth",
+          "Sheila Sund  from Salem, United States (CC BY 4.0), Little Crater Lake - Flickr - docoverachiever",
+          "Larry D. Moore (CC BY 4.0), Dry Lake Bed Somerville Lake SP Texas 2023",
+          "James St. John (CC BY 2.0), Two-beam interference colors in fluorite (Cav",
+          "CGP Grey (CC BY 2.0), Crater Lake More Blue than the Sky 4888771663",
+          "Rudolph.A.Furtado (CC BY 4.0), Narrator Rudolph.A.Furtado at Lonar crater",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 275,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 279,
+      "video_file_id": "BAACAgUAAxkDAAIBF2ss7bgQmOQ1fy7c1Iwrn9c3Z1frAAKNIgAC2nNpVQ0zSPZH9RiSPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-24T07:01:48+00:00",
-        "tries": 4
-      }
+        "tries": 4,
+        "file_id": "CQACAgUAAxkDAAIBFWss3dNlV_MzkbTr0EinVqP-o9Z8AAJwIgAC2nNpVYpMwhN6xuTQPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBFWss3dNlV_MzkbTr0EinVqP-o9Z8AAJwIgAC2nNpVYpMwhN6xuTQPQQ",
+      "video_run": "51550229589",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBGGss7bqKRZT39CzXr2EG0Ygs_TYkAAKOIgAC2nNpVR4gAZPQNoZCPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBGWss7bz6ybysWH_SdhT_ptdHRnrmAAKPIgAC2nNpVSjcLNgEpmP5PQQ"
     }
   }
 }
