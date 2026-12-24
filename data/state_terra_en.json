@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235201,
-  "next_job_id": 27,
+  "next_job_id": 28,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -27,7 +27,8 @@
     "The Immortal Hydras",
     "The Frozen Methane Bubbles of Lake Abraham",
     "The Immortal Trees of Pando",
-    "The Lonar Crater Lake"
+    "The Lonar Crater Lake",
+    "The Deep Sea Hydrothermal Vents That Spew Superheated Water"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -62,7 +63,8 @@
     ],
     "2026-12-24": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -8076,6 +8078,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBGGss7bqKRZT39CzXr2EG0Ygs_TYkAAKOIgAC2nNpVR4gAZPQNoZCPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBGWss7bz6ybysWH_SdhT_ptdHRnrmAAKPIgAC2nNpVSjcLNgEpmP5PQQ"
+    },
+    "27": {
+      "id": "27",
+      "status": "cloning",
+      "created": "2026-12-24T10:42:35+00:00",
+      "script": {
+        "topic": "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
+        "titles": [
+          "Can Water Reach 400°C Without Boiling?",
+          "The Deep Ocean Vents That Burn Hotter Than Lead",
+          "The Underwater Chimneys Spewing Black Smoke"
+        ],
+        "thumbnail_ideas": [
+          "A towering black smoker chimney blasting dark minerals into deep blue ocean water, with bold text reading '400°C LIQUID WATER'.",
+          "A cluster of bright red giant tube worms glowing beside a deep-sea hydrothermal vent, with bold text reading 'NO SUNLIGHT'."
+        ],
+        "script": "Imagine diving two miles beneath the ocean into total darkness, where liquid water reaches four hundred degrees Celsius without ever turning to steam. How can ocean water burn four times hotter than a boiling kitchen kettle, while supporting strange alien life in the deep ocean?\n\nTo solve this, look to the abyssal sea floor two miles down, a distance equal to eight Empire State Buildings stacked end to end. Deep cracks tear open the seafloor where tectonic plates pull apart, revealing red-hot magma chambers beneath the ocean crust. Frigid seawater at two degrees Celsius seeps deep into these volcanic fissures. The volcanic furnace heats the trapped fluid to temperatures that would easily melt solid lead.\n\nOn land, a cup of water boils at one hundred degrees Celsius because normal air pressure allows hot molecules to expand and float into the sky as steam. But two miles under the sea, the weight of the water column crushes down from above. Imagine balancing a family car on your big toe; that is the pressure of the ocean floor, over three hundred times greater than the air at sea level. That immense weight squeezes the heated water molecules so tightly together that they cannot spread out to form steam, keeping the superheated liquid trapped in fluid form.\n\nAs this scalding liquid blasts back out through the seafloor, it dissolves iron, copper, and sulfur from surrounding rocks. The moment this metal-rich fluid hits the freezing sea, the sudden temperature crash forces the minerals to instantly solidify into tiny dark crystals. These tumbling black particles billow upward, looking like dark plumes of smoke rising from underwater chimneys.\n\nOver decades, these mineral specks stack up, forming hollow stone towers that grow as tall as a fifteen-story skyscraper. Scientists call these volcanic marvels hydrothermal vents, or black smokers.\n\nWithout any sunlight, you might expect a barren underwater desert. Instead, specialized bacteria harvest energy directly from the toxic sulfur compounds spewed by the vents. Swarms of blind shrimp, giant red tube worms, and white crabs crowd around the steaming spires to eat the microbes. This reveals that complex ecosystems on Earth can survive powered solely by heat from our molten planet.\n\nWould you ever ride a submarine to visit a black smoker?",
+        "description": "Discover the incredible science behind deep-sea black smokers, where water reaches 400°C without turning to steam. Learn how immense ocean pressure keeps liquid from boiling and how ecosystems thrive in complete darkness.",
+        "tags": [
+          "black smokers",
+          "hydrothermal vents",
+          "deep sea mysteries",
+          "ocean pressure",
+          "superheated water",
+          "earth science",
+          "extreme environments",
+          "marine biology",
+          "oceanography",
+          "giant tube worms"
+        ],
+        "image_queries": [
+          "deep ocean darkness",
+          "hydrothermal vent",
+          "ocean floor rift",
+          "underwater magma flow",
+          "deep sea seabed",
+          "boiling water steam",
+          "deep ocean depth",
+          "black smoker chimney",
+          "underwater black plume",
+          "hydrothermal vent tower",
+          "giant tube worms",
+          "deep sea submarine"
+        ],
+        "title": "Can Water Reach 400°C Without Boiling?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Volcano",
+          "https://en.wikipedia.org/wiki/Marine_sediment"
+        ]
+      },
+      "script_msg_id": 285,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T10:42:37+00:00"
+      }
     }
-  }
+  },
+  "learned": 739974
 }
