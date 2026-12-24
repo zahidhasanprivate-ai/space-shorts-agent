@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235201,
-  "next_job_id": 26,
+  "next_job_id": 27,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -26,7 +26,8 @@
     "The Morning Glory Cloud",
     "The Immortal Hydras",
     "The Frozen Methane Bubbles of Lake Abraham",
-    "The Immortal Trees of Pando"
+    "The Immortal Trees of Pando",
+    "The Lonar Crater Lake"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -60,7 +61,8 @@
       "16:20"
     ],
     "2026-12-24": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -7522,6 +7524,47 @@
       "video_run": "51488805137",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBD2sshc6lzKwU37f4tXgmmznoCcS5AAL5JAAC2nNhVckGwhMjjqhjPQQ"
+    },
+    "26": {
+      "id": "26",
+      "status": "cloning",
+      "created": "2026-12-24T05:28:17+00:00",
+      "script": {
+        "topic": "The Lonar Crater Lake",
+        "title": "The Mysterious Salt Lake Created by a Space Rock",
+        "script": "Imagine standing on the edge of a perfectly round lake, hidden deep within a green forest, where the water turns a strange, vibrant pink. This lake sits in the middle of a massive bowl in the ground, but it was not carved by water or a volcano. Why does this water defy the usual patterns by staying salty and alkaline in the middle of a freshwater region? You are standing at the rim of the Lonar Crater in India. About fifty thousand years ago, a giant space rock smashed into this spot with immense force. The impact happened so fast that it vaporized the rock and shattered the basalt bedrock into a circular basin. You feel the ground vibrate as the dust settles, leaving a hole two kilometers wide. Rainwater slowly fills this basin over centuries, creating the lake you see today. Because the basin is sealed in volcanic rock, minerals leach into the water, raising the pH levels to a point where only extreme life can survive. This water is so alkaline that it would irritate your skin like strong soap. Then, the real magic happens. Tiny, salt-loving microbes called halophiles bloom in the high-salinity water, turning the entire lake a brilliant, shocking shade of pink. These microbes multiply when the water level drops and the sun hits the surface just right, reflecting a strawberry-colored light back at you. It is a biological phenomenon happening in a hole made by the stars. You are looking at a living lab, created by a violent collision from the sky. This lake is not just a geological scar; it is an oasis for life that thrives in conditions that would destroy almost anything else on Earth. The crater acts like a bowl that traps the minerals and the life that relies on them, keeping this salty pink world locked away from the rest of the forest. The lake stays salty because the water has no way to drain out, only to evaporate, leaving the minerals behind to build up year after year. Next time you see a quiet pond, look for the hidden chemistry that might be turning the water into something else entirely. If you could visit one strange lake on Earth, would you choose the pink waters of Lonar or a crystal cave?",
+        "description": "Discover the incredible story of the Lonar Crater, a massive impact site that turned into a mysterious pink, salty lake. Learn how an ancient meteor strike created a unique chemical environment for extreme life.",
+        "tags": [
+          "Lonar Crater",
+          "India",
+          "Geology",
+          "Meteorite",
+          "Pink Lake",
+          "Extreme Life",
+          "Natural Wonders",
+          "Science",
+          "Earth Mysteries",
+          "Biology"
+        ],
+        "image_queries": [
+          "Lonar Crater lake view",
+          "meteor impact crater",
+          "basalt rock formation",
+          "pink lake water",
+          "halophile microbes",
+          "aerial view of crater lake"
+        ]
+      },
+      "script_msg_id": 275,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T05:28:19+00:00"
+      }
     }
   }
 }
