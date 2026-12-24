@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182647,
+  "telegram_offset": 265182648,
   "next_job_id": 28,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -7594,7 +7594,7 @@
     },
     "27": {
       "id": "27",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T10:25:32+00:00",
       "script": {
         "topic": "The egg-shaped planet being eaten by its star",
@@ -8033,7 +8033,7 @@
       "script_msg_id": 323,
       "video_msg_id": 327,
       "video_file_id": "BAACAgUAAxkDAAIBR2stH6k91bnXtlTZ00OkMvBmo0DRAAICKAACVPJoVaCFemlfmmoJPQQ",
-      "youtube_id": null,
+      "youtube_id": "Fjkp_CkxJwk",
       "parts": [],
       "part_voices": {},
       "clone": {
