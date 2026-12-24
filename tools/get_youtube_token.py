@@ -25,7 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from agent.config import CHANNELS  # noqa: E402
 
 REPO = "zahidhasanprivate-ai/space-shorts-agent"
-SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly "\
+         "https://www.googleapis.com/auth/yt-analytics.readonly"
 
 
 def client_file() -> Path:

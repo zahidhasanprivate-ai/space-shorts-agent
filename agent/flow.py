@@ -225,10 +225,30 @@ def send_greeting(state: dict, name: str) -> None:
     start_clone(job, config.CLONE_VOICE)
 
 
+def _learned(state: dict) -> str:
+    """What the viewers liked so far, for the writer; once a week you get it too."""
+    import datetime as dt
+
+    from . import learn
+
+    if not config.youtube_enabled():
+        return ""
+    today = dt.date.today()
+    if today.toordinal() - int(state.get("learned", 0)) >= 7:
+        try:
+            text = learn.report(state)
+            if text:
+                tg.send_message(text)
+                state["learned"] = today.toordinal()
+        except Exception as e:
+            print(f"  no weekly look: {type(e).__name__}", flush=True)
+    return learn.advice(state)
+
+
 def send_new_script(state: dict, quiet: bool = False) -> bool:
     """False if no script could be written (quiet: without telling you, it is tried again soon)."""
     try:
-        script = writer.write_script(state["topics_done"], _sister_topics())
+        script = writer.write_script(state["topics_done"], _sister_topics(), _learned(state))
     except writer.WriterError as e:
         print(f"Script writing failed: {e}", flush=True)
         if not quiet:
@@ -628,7 +648,7 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     if job.get("youtube_id"):  # you approved the earlier version while this one was being made
         tg.send_message(f"ℹ️ ভিডিও #{job['id']}-এর আগের সংস্করণটা আপলোড হয়ে গেছে, তাই নতুনটা আর পাঠালাম না।")
         return
-    checked = _look_over(out, script, workdir)
+    checked, report = _look_over(out, script, workdir)
     if config.youtube_enabled():
         caption = f"🎬 ভিডিও #{job['id']}: {script['title']}\n\n{checked}\n\nআপলোড করব?"
         approve = "✅ আপলোড"
@@ -663,23 +683,45 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
     job["auto_upload"] = config.youtube_enabled()
     send_thumbnail(job, workdir / "thumbnail.jpg")
     send_upload_text(job)  # always: you may want to post the video somewhere else yourself
+    if report:
+        try:
+            tg.send_message(report.replace("{id}", str(job["id"])), markup=_choices(job))
+        except Exception as e:  # never block the video for it
+            print(f"Could not send the report: {e}", flush=True)
     if config.VOICE_COMPARE and not job.get("voice_cloned"):
         send_voice_comparison(workdir, sent["message_id"])
 
 
-def _look_over(film, script: dict, workdir) -> str:
-    """The check before publishing, as lines for the message; "" if it could not be made."""
+def _look_over(film, script: dict, workdir) -> tuple:
+    """The check of the finished film: (lines for its message, the report without its number); ("", "") if it could not be made."""
     import json as _json
 
     from . import checks
 
     try:
-        rows = _json.loads((workdir / "shots.json").read_text(encoding="utf-8"))
-        found = checks.review(film, rows, script.get("title") or "", workdir)
-        return checks.summary(rows, found, script.get("sources") or [])
+        plan = _json.loads((workdir / "shots.json").read_text(encoding="utf-8"))
+        rows, stills = plan["rows"], []
+        for n, r in enumerate(rows):
+            stills.append(workdir / f"end{n:02d}.jpg")
+            video.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{checks.look_at(r):.2f}", "-i", str(film), "-frames:v", "1",
+                       "-vf", "scale=360:-2", str(stills[-1])])
+        found = checks.review(stills, rows, script.get("title") or "", workdir)
+        problems = checks.left_over(rows, found, checks.broken_picture(film), checks.sound_problem(film))
+        return (checks.summary(rows, problems, len(plan["mended"]), script.get("sources") or []),
+                checks.report("{id}", script, rows, problems, plan["mended"]))
     except Exception as e:  # never keeps a finished video from you
         print(f"  no check of the finished video: {str(e)[:200]}", flush=True)
-        return ""
+        return "", ""
+
+
+def _choices(job: dict):
+    """Buttons for another title or the second thumbnail."""
+    titles = job["script"].get("titles") or []
+    rows = [[(f"শিরোনাম {_bn(n + 1)} নাও", f"title:{job['id']}:{n}") for n, t in enumerate(titles) if t != job["script"]["title"]]]
+    if job.get("thumb2_file_id"):
+        rows.append([("🖼️ অন্য থাম্বনেইলটা নাও", f"thumb2:{job['id']}")])
+    rows = [x for x in rows if x]
+    return tg.buttons(*rows) if rows else None
 
 
 THUMB_CAPTION = ("🖼️ ভিডিও #{id}-এর থাম্বনেইল।\n"
@@ -719,6 +761,11 @@ def send_thumbnail(job: dict, path) -> None:
                    if config.youtube_enabled() else THUMB_CAPTION.format(id=job["id"]))
         doc = tg.send_document(path, caption=caption, mime="image/jpeg")
         job["thumb_file_id"] = doc["document"]["file_id"]
+        job.pop("thumb2_file_id", None)
+        second = path.with_name("thumbnail2.jpg")
+        if second.exists():
+            doc = tg.send_document(second, caption=f"🖼️ ভিডিও #{job['id']}: দ্বিতীয় থাম্বনেইল। এটা চাইলে রিপোর্টের নিচের বাটনে চাপুন।", mime="image/jpeg")
+            job["thumb2_file_id"] = doc["document"]["file_id"]
     except Exception as e:  # never block the video for it
         print(f"Could not send the thumbnail: {e}", flush=True)
 
@@ -743,7 +790,7 @@ def scenes_for(script: dict) -> list:
     if not script.get("scenes"):
         try:
             board = writer.storyboard(script, _recent_pictures(script))
-            script.update({k: board[k] for k in ("scenes", "thumbnail", "mood", "setting") if k in board})
+            script.update({k: board[k] for k in ("scenes", "thumbnail", "thumbnail2", "mood", "setting") if k in board})
         except writer.WriterError as e:
             print(f"Storyboard failed, using a simple one: {e}", flush=True)
             return writer.simple_storyboard(script)
@@ -852,7 +899,7 @@ def build_animated(script: dict, voice_file, workdir, variant: int = 0, cloned: 
         audio = music.mix(audio, bed, workdir / "mixed.wav", config.MUSIC_DB)
     scenes = scenes_for(script)
     plan = {"script": script["script"], "scenes": scenes, "title": script.get("title"), "variant": variant,
-            "thumbnail": writer.thumbnail_from(script, scenes), "end_note": script.get("end_note"),
+            "thumbnail": writer.thumbnail_from(script, scenes), "thumbnail2": script.get("thumbnail2"), "end_note": script.get("end_note"),
             "setting": script.get("setting"), "image_queries": script.get("image_queries")}
     out = animate.build(audio, plan, workdir, end_card=end_card, voice=workdir / "voice.wav")
     # a page of stills, kept with the run, to check the video without watching it
@@ -919,6 +966,16 @@ def on_button(state: dict, cb: dict) -> None:
         tg.send_message(f"🗑️ ভিডিও #{job_id} বাদ দিলাম।")
         if action == "another":
             send_new_script(state)
+    elif action in ("title", "thumb2") and job["status"] != st.WAITING_APPROVAL:
+        tg.send_message(f"ℹ️ ভিডিও #{job_id} এখন আর অনুমোদনের অপেক্ষায় নেই, তাই বদলালাম না।")
+    elif action == "title":
+        titles = job["script"].get("titles") or []
+        if arg.isdigit() and int(arg) < len(titles):
+            job["script"]["title"] = titles[int(arg)]
+            tg.send_message(f"✅ ভিডিও #{job_id}-এর শিরোনাম এখন: {titles[int(arg)]}\n\nআপলোড করতে ভিডিওর নিচের ✅ চাপুন।", markup=_choices(job))
+    elif action == "thumb2" and job.get("thumb2_file_id"):
+        job["thumb_file_id"], job["thumb2_file_id"] = job["thumb2_file_id"], job["thumb_file_id"]
+        tg.send_message(f"✅ ভিডিও #{job_id}: অন্য থাম্বনেইলটা বসবে।\n\nআপলোড করতে ভিডিওর নিচের ✅ চাপুন।", markup=_choices(job))
     elif action == "reject" and job["status"] == st.WAITING_APPROVAL:
         job["status"] = st.REJECTED
         tg.send_message(f"🗑️ ভিডিও #{job_id} বাতিল করলাম, আপলোড হবে না।")
@@ -958,7 +1015,7 @@ def on_button(state: dict, cb: dict) -> None:
         job["look"] = int(job.get("look", 0)) + 1  # a new storyboard and other footage
         if not job["script"].get("fixed"):
             job["script"].pop("scenes", None)
-            for k in ("thumbnail", "mood", "setting"):
+            for k in ("thumbnail", "thumbnail2", "mood", "setting"):
                 job["script"].pop(k, None)
         tg.send_message(f"🎬 ভিডিও #{job_id}: একই ভয়েসে নতুন দৃশ্য আর অন্য ফুটেজ দিয়ে আবার বানাচ্ছি।")
         build_video(job, voice, msg.get("message_id"))

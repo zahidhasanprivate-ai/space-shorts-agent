@@ -14,15 +14,18 @@ PROMPT = """You write scripts for a YouTube Shorts channel in {language} about {
 Style: a gripping story of about 2 minutes 50 seconds that explains one idea in depth, the way the
 best science channels do it. The first sentence is the hook: put the viewer inside the story or
 state the most surprising fact at once (no greeting, no "in this video"). In the next sentence or
-two, raise the question the video will answer, and answer it only near the end. Build it up step by
-step: what it is, how we know, how it works, a twist that changes what the viewer thought, and what
-it means for them. Something new (a fact, a picture, a turn) must come every 8-10 seconds, and every
+two, raise the one main question the whole video turns on. Then: the background needed to follow it; new facts step by
+step, each bringing the answer closer; the most astonishing or important discovery; and the clear, complete answer to
+the main question, with what it means for the viewer. Let the viewer feel what can be learned next, but never hold an answer back
+only to tease: tell each thing as soon as the story has made it understandable. Something new (a fact, a picture, a turn) must come every 8-10 seconds, and every
 sentence must follow from the one before it, as its result or as a surprise, never as just another fact.
 Vary how sentences begin: at most three in the whole script may begin with "So" or "But" (or their
 {language} words), never two in a row. Write for the eye: each sentence
 describes something that happens and can be shown (something moves, falls, grows, swallows, breaks). Make people feel it is about
 them: compare sizes, times and dangers with things from everyday life (a playing field, a bus ride,
 a cup of tea, the length of one sleep), say what they would see, hear or feel if they stood there.
+Make the size felt at least twice: set a size, distance, height or depth beside something known (the Earth, a city, a building, a
+person, Mount Everest), with the comparison truly worked out from the real numbers.
 Never only state a surprising fact: explain it. For every "what", say why or how it happens, one cause
 at a time in plain words (this heats up, so that melts, so it rises), with a comparison people can picture, so
 that a child of twelve could retell how it works. At least a third of the script is this explaining.
@@ -33,7 +36,7 @@ End with one short line that invites a comment (a question to the viewer).
 Whatever question the opening raises is answered completely before the end, and each part hands over to the next with a
 reason to stay. Where scientists are not sure, say so ("may", "one idea is"); never tell a guess as a fact.
 
-The channel covers: {areas}.
+{learned}The channel covers: {areas}.
 Pick ONE new topic yourself, from the one of these areas that the last ten topics below have touched least. It must be clearly different from every topic in this list of
 topics already made:
 {done}
@@ -43,7 +46,8 @@ Length: {min_words}-{max_words} {language} words (about 2 minutes 50 seconds whe
 Return ONLY JSON with exactly these keys:
 {{
   "topic": "short English label for the topic, e.g. 'What if the Sun disappeared'",
-  "title": "catchy {language} YouTube title, at most 70 characters, no hashtags",
+  "titles": ["3 different {language} YouTube titles, best first, each at most 70 characters, no hashtags: one a question, one naming the most surprising true fact, one of your own choice. Each promises only what the video really tells"],
+  "thumbnail_ideas": ["2 different ideas in English for the thumbnail, best first: one single main object that is really in the video, big and with strong contrast, and 2-4 {language} words. Never something the video does not show"],
   "script": "the full {language} narration, sentences ending with {sentence_end}",
   "description": "2-3 {language} sentences describing the video",
   "tags": ["8-12 tags, {tag_mix}"],
@@ -233,14 +237,14 @@ def same_topic(topic: str, done: list) -> str:
     return ""
 
 
-def write_script(topics_done: list, elsewhere: list = ()) -> dict:
+def write_script(topics_done: list, elsewhere: list = (), learned: str = "") -> dict:
     """elsewhere: the latest topics of the sister channel, whose footage would be the same."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     avoid = [*elsewhere, *topics_done]
     done = "\n".join(f"- {t}" for t in avoid[-300:]) or "- (none yet)"
     lo, hi = (330, 380) if config.LANG == "bn" else (370, 420)
-    prompt = PROMPT.format(done=done, min_words=lo, max_words=hi, n_images=config.IMAGES_PER_VIDEO, **_words())
+    prompt = PROMPT.format(done=done, learned=learned, min_words=lo, max_words=hi, n_images=config.IMAGES_PER_VIDEO, **_words())
     short = []
 
     def long_enough(data):
@@ -264,7 +268,7 @@ def write_script(topics_done: list, elsewhere: list = ()) -> dict:
 
 CHECK_PROMPT = """You are the fact checker and copy editor of a science channel. Check this {language} narration.
 
-Title: {title}
+Title: {title}{titles}
 Description: {description}
 Narration:
 {script}
@@ -273,12 +277,14 @@ Narration:
    For each number, recall the true value and compare (does iron really melt at that temperature? was it
    discovered or photographed in that year? how many elephants is that weight?). A thing scientists only
    suspect must be told as a guess. Simplifications and vivid pictures are fine; wrong statements are not.
+   Work out every comparison of sizes, distances, heights and depths again from the two real numbers. A title must not
+   promise anything the narration doesn't tell.
 2. Language: every word must be a correct {language} word in the {language} script, easy to read aloud.
 
 Correct only what is wrong, with as few changed words as possible, in the same style; keep everything
 else word for word and the length the same ({words} words). If nothing is wrong, give the texts back unchanged.
 
-Return ONLY JSON: {{"problems": [{{"claim": "...", "truth": "..."}}], "title": "...", "description": "...", "script": "..."}}"""
+Return ONLY JSON: {{"problems": [{{"claim": "...", "truth": "..."}}], "title": "...", "titles": ["the other titles, in their order"], "description": "...", "script": "..."}}"""
 
 
 def _reference(topic: str) -> list:
@@ -317,7 +323,7 @@ def check_script(script: dict) -> dict:
         return data
 
     try:
-        data = _ask_gemini(CHECK_PROMPT.format(title=script["title"], description=script["description"],
+        data = _ask_gemini(CHECK_PROMPT.format(title=script["title"], titles="".join(f"\nOther title: {t}" for t in script.get("titles", [])[1:]), description=script["description"],
                                                script=script["script"], words=words, reference="" if not pages else (
                                                    "What the encyclopedia says about it (trust it over your memory; it may hold less than the narration):\n"
                                                    + "\n\n".join(text for _, text in pages) + "\n\n"), **_words()),
@@ -330,6 +336,10 @@ def check_script(script: dict) -> dict:
     if data.get("problems"):
         script = dict(script, script=data["script"].strip(), description=data["description"].strip(),
                       title=data["title"].replace("#", "").strip()[:90])
+        others = data.get("titles") if isinstance(data.get("titles"), list) else []
+        if script.get("titles"):
+            others = [str(t).replace("#", "").strip()[:90] for t in others if str(t).strip()]
+            script["titles"] = list(dict.fromkeys([script["title"], *(others or script["titles"][1:])]))[:3]
     return script
 
 
@@ -345,10 +355,17 @@ def _right_letters(text) -> None:
 
 
 def _validate(data: dict) -> dict:
+    titles = data.get("titles") if isinstance(data.get("titles"), list) else []
+    titles = [str(t).replace("#", "").strip()[:90] for t in [data.get("title"), *titles] if t and str(t).strip()]
+    data["titles"] = list(dict.fromkeys(titles))[:3]
+    if data["titles"]:
+        data["title"] = data["titles"][0]
+    ideas = data.get("thumbnail_ideas") if isinstance(data.get("thumbnail_ideas"), list) else []
+    data["thumbnail_ideas"] = [str(x).strip()[:240] for x in ideas if str(x).strip()][:2]
     for key in ("topic", "title", "script", "description", "tags"):
         if not data.get(key):
             raise WriterError(f"Gemini answer is missing '{key}'")
-    for key in ("title", "script", "description"):
+    for key in ("title", "script", "description", "titles"):
         _right_letters(data[key])
     data["title"] = data["title"].replace("#", "").strip()[:90]
     data["tags"] = [str(t).strip() for t in data["tags"] if str(t).strip()][:15]
@@ -424,7 +441,10 @@ SCENE_KINDS = """Scene types:
 - "footage": real video filling the screen. fields: query (1-3 plain English words naming a real
   object or event that has been filmed or photographed, e.g. {footage_examples}), label (optional:
   the name of the place, animal or thing, only when viewers can't know it), other (a second, simpler
-  query for the same idea, in case nothing is found). Every footage scene gets
+  query for the same idea, in case nothing is found), view (how it is seen, chosen by what the words explain: "wide" for how vast
+  something is, "close" for a surface or a small detail, "follow" to go along with a spacecraft, a river or a storm, "reveal" to
+  uncover something huge slowly, "top" for a map, a coast or a landscape from above; add it to the query's words only if
+  such pictures exist), pace ("slow" for mystery and wonder, "fast" for a sudden turn, otherwise leave out). Every footage scene gets
   a DIFFERENT, concrete query; never a vague one like "deep space void". Free libraries have photos of
   places, animals, rocks, weather, machines; they have nothing for feelings, for what happens inside a body, or for
   "explorer sweating". When the words are about such a thing, or only a comparison, show the story's
@@ -491,6 +511,12 @@ picture, so nobody scrolls away.
 {seen}A good order for one idea: the real thing, then closer, then a drawing that explains it, then a comparison, then on. A volcano that
 erupts is shown for real AND cut open; a layer that is named is pointed at. Only pictures that show what is being said: never one
 just because it is beautiful. A camera move must help to understand (closer to a detail, back to show the size).
+A sentence that speaks of two things becomes two scenes (how far Mars is: first the Earth and Mars, then the distance beside something
+known). A picture that explains stays until its explanation is finished.
+Vary the views: wide, close, following, revealing, from above, cut open, side by side; never the same view three times running.
+Whatever the story makes vast must be measured once against something known (compare, distance, versus, meter or bars).
+The same world, place or creature looks the same all through the video: the same body, look and colours; if it changes, the words say why.
+Come back to the main thing of the story before the end.
 Never show the same picture twice. Two neighbouring scenes may use the same shot with the same fields (the camera
 goes on, only value or mark changes), never three. Otherwise change the shot every time, and use as many different
 shots as the story allows; the same shot with the same fields comes back at most once, much later. The first scene must be the most
@@ -516,9 +542,10 @@ Also choose the sound and look of the whole video from what the story is about:
 Also design the video's thumbnail (a vertical poster that makes people tap): "text" is 2-5
 punchy {language} words that create curiosity without lying (at most 24 characters, no hashtags),
 "badge" is an optional very short shocking number or fact from the narration (e.g. "{ex_badge}"),
-and "body" is the object to show big.
+and "body" is the object to show big. Make two different ones, "thumbnail" (the better) and "thumbnail2", with one main object each, only
+of things that are in this video.
 
-Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "badge": "...", "body": "..."}},
+Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "badge": "...", "body": "..."}}, "thumbnail2": {{"text": "...", "badge": "...", "body": "..."}},
 "scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
 MIX = {
@@ -550,6 +577,8 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
                 f"- footage already shown, never ask for it again: {', '.join(recent.get('queries') or []) or '-'}\n"
                 f"- 3D shots used most lately, only where the story really is about them: {', '.join(recent.get('shots') or []) or '-'}\n"
                 f"- the last videos opened with: {', '.join(recent.get('first') or []) or '-'}. Open this one with something else.\n")
+    if script.get("thumbnail_ideas"):
+        seen += "Ideas for the two thumbnails: " + " / ".join(script["thumbnail_ideas"]) + "\n"
     prompt = STORYBOARD_PROMPT.format(
         seen=seen,
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
@@ -767,8 +796,15 @@ def _num(v, default=0.0) -> float:
         return default
 
 
+SHIP = re.compile(r"voyager|pioneer|new horizons|spacecraft|probe|satellite|telescope|rocket|rover|astronaut|hubble|webb|cassini|juno|"
+                  r"মহাকাশযান|ভয়েজার|ভয়েজার|প্রোব|স্যাটেলাইট|উপগ্রহযান|টেলিস্কোপ|রকেট|রোভার|নভোচারী", re.I)
+
+
 def _tidy_shot(s: dict) -> None:
     """Keep only what the 3D shots and the signs over them can use."""
+    for key in ("label", "small_label", "big_label", "from_label", "to_label"):  # a world must never carry the name of a spacecraft
+        if SHIP.search(str(s.get(key) or "")):
+            s.pop(key)
     if s.get("mark") not in MARKS:
         s.pop("mark", None)
     if s.get("value") is not None:
@@ -822,6 +858,9 @@ def _tidy_shot(s: dict) -> None:
             s.pop("labels")
     if s.get("labels") is not None:
         s["labels"] = [str(x).strip()[:24] for x in s["labels"] if str(x).strip()][:3] if isinstance(s["labels"], list) else []
+
+
+VIEWS = ("wide", "close", "follow", "reveal", "top")
 
 
 def _validate_scenes(data: dict) -> dict:
@@ -891,6 +930,9 @@ def _validate_scenes(data: dict) -> dict:
             s["items"] = items[:4]
         if s["type"] == "footage":
             s["query"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("query", ""))).strip()[:40]
+            for key, known in (("view", VIEWS), ("pace", ("slow", "fast"))):
+                if s.get(key) not in known:
+                    s.pop(key, None)
             s["other"] = re.sub(r"[^A-Za-z0-9 \-]", "", str(s.get("other", ""))).strip()[:40]
             s.setdefault("body", main)
             if not s["query"]:
@@ -930,6 +972,14 @@ def _validate_scenes(data: dict) -> dict:
                       for k in ("text", "display", "label", "when")]
                    + [thumb.get("text"), thumb.get("badge")])
     hook = clean[0]
+    second = data.get("thumbnail2") if isinstance(data.get("thumbnail2"), dict) else {}
+    try:
+        _right_letters([second.get("text"), second.get("badge")])
+    except WriterError:
+        second = {}
+    if second:
+        second = {"text": str(second.get("text") or "").strip()[:40], "badge": str(second.get("badge") or "").strip()[:30],
+                  "body": second.get("body") if second.get("body") in bodies() else main}
     thumb = {
         "text": str(thumb.get("text") or hook.get("text") or hook.get("heading") or "").strip()[:40],
         "badge": str(thumb.get("badge") or "").strip()[:30],
@@ -938,7 +988,7 @@ def _validate_scenes(data: dict) -> dict:
     from .music import MOODS
 
     mood, place = str(data.get("mood", "")).strip().lower(), str(data.get("setting", "")).strip().lower()
-    return {"scenes": clean, "thumbnail": thumb, "mood": mood if mood in MOODS else "wonder",
+    return {"scenes": clean, "thumbnail": thumb, "thumbnail2": second if second.get("text") else None, "mood": mood if mood in MOODS else "wonder",
             "setting": place if place in SETTINGS else ("sky" if config.TOPIC == "earth" else "space")}
 
 

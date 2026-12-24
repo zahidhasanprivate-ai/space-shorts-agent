@@ -1110,7 +1110,10 @@ function camera(im, s, k) {
   const z = [1.04 + 0.12 * e, 1.16 - 0.12 * e, 1.12, 1.12, 1.10 + 0.05 * e, 1.14 - 0.05 * e][mv];
   const dx = [0, 0, (e - 0.5) * 90, (0.5 - e) * 90, (e - 0.5) * 40, 0][mv];
   const dy = [0, 0, 0, 0, (0.5 - e) * 90, (e - 0.5) * 90][mv];
-  cover(im, 0, 0, W, H, z, dx, dy);
+  const q = easeInOut(clamp(k)), f = s.idx % 2 ? 1 : -1, view = {  // how the storyboard wants it seen: [zoom, sideways, up and down]
+    wide: [1.03 + 0.07 * q, 0, 0], close: [1.24 + 0.12 * q, 0, 0], follow: [1.2, f * (q - 0.5) * 170, 0],
+    reveal: [1.42 - 0.37 * q, 0, (1 - q) * 210 * (s.idx % 3 ? 1 : -1)], top: [1.16 - 0.1 * q, 0, 0] }[s.view];
+  if (view) cover(im, 0, 0, W, H, ...view); else cover(im, 0, 0, W, H, z, dx, dy);
   // one colour mood for the whole video
   const tones = TONE[setting()];
   X.save();

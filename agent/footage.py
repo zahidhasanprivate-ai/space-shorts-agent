@@ -52,6 +52,7 @@ GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubbl
 TIMEOUT = (10, 30)
 # the middle of the picture (a little wider than the tall screen, for camera moves), as sharp as it gets
 TALL = ("crop='min(iw,ih*0.66)':ih,scale=-2:'min(1920,ih*2.5)':flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30")
+PACE = {"slow": 1.35, "fast": 0.62}  # how long a picture stays, by the feeling of the moment
 MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
 VIDEO_TURN, PHOTO_TURN = 5.5, 3.6  # about this long on screen, then the next picture
 COMMONS = "https://commons.wikimedia.org/w/api.php"
@@ -216,11 +217,20 @@ def _commons(params: dict, tries: tuple = (0,), host: str = COMMONS) -> dict | N
 
 
 FILE_INFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1920,
-             "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription"}
+             "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|Categories"}
+
+
+MACHINE_MADE = re.compile(r"\bAI[- ](generated|created|image|art)|generated (by|with|using) (an? )?(AI|artificial)|artificial intelligence|midjourney|"
+                          r"dall[-·. ]?e\b|stable[- ]diffusion|chatgpt|gemini image|nano banana|\bgrok\b", re.I)
 
 
 def _pages(answer: dict | None) -> list:
-    return sorted((answer or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    """The files of an answer in their order, without pictures an image generator made up."""
+    def told(p):
+        meta = ((p.get("imageinfo") or p.get("videoinfo") or [{}])[0].get("extmetadata") or {})
+        return " ".join([p.get("title", ""), *(str((meta.get(k) or {}).get("value", "")) for k in ("ImageDescription", "Categories", "Artist"))])
+
+    return sorted((p for p in (answer or {}).get("pages", {}).values() if not MACHINE_MADE.search(told(p))), key=lambda p: p.get("index", 99))
 
 
 def _categories(query: str) -> list | None:
@@ -933,6 +943,28 @@ def prepare(scenes: list, workdir: Path, budget: float = 900.0, shuffle: int = 0
     return _prepare_by_title(scenes, workdir, budget, shuffle)
 
 
+def other_pictures(data: dict, clips: dict, again: dict, workdir: Path, title: str) -> list:
+    """Look for other pictures for some scenes ({scene index: query}); returns the scenes that got one.
+    A scene for which nothing better is found stays as it was."""
+    before = {i: data["scenes"][i] for i in again}
+    trial = [dict(s, type="kept") for s in data["scenes"]]
+    for i, query in again.items():
+        s = {k: v for k, v in before[i].items() if k in ("say", "start", "end", "idx", "tr", "pace", "view", "body", "note")}
+        trial[i] = dict(s, type="footage", query=query, other="")
+    try:
+        found = _prepare_chosen(trial, workdir, 260, 0, title, [])
+    except Exception as e:
+        print(f"  no other pictures: {str(e)[:200]}", flush=True)
+        return []
+    for i, got in found.items():
+        trial[i].pop("poster", None), trial[i].pop("own", None)
+        for ref in before[i].get("refs") or []:
+            if ref in USED_URLS:
+                USED_URLS.remove(ref)
+        data["scenes"][i], clips[i] = trial[i], got
+    return list(found)
+
+
 LOOK_OF: dict = {}  # file -> its tiny black and white version
 
 
@@ -964,7 +996,7 @@ def _twin(got: list, prints: dict, scene: int, ref: str = "") -> int:
 def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, title: str, subject: list) -> dict:
     import random
 
-    started, used = time.time(), set()
+    started, used = time.time(), set(USED_URLS)  # some are there already when single scenes are done again
     workdir.mkdir(parents=True, exist_ok=True)
     wanted = [i for i, s in enumerate(scenes) if s.get("type") == "footage" and s.get("query")]
     if not wanted:
@@ -1010,7 +1042,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
     started += time.time() - asked  # waiting for Gemini doesn't count
     spare = plan.pop("any", [])
     pieces, count, loose = {i: [] for i in wanted}, 0, {}
-    prints = {}  # what every picture kept so far looks like
+    prints = {ref: (-2, LOOK_OF[ref]) for ref in USED_URLS if ref in LOOK_OF}  # what every picture kept so far looks like
     def missing(i) -> float:  # seconds without a picture of their own
         return scenes[i]["end"] - scenes[i]["start"] + 0.6 - sum(len(p["frames"]) for p in pieces[i]) / 30
 
@@ -1032,12 +1064,12 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                     continue
                 count += 1
                 if kind == "v":
-                    show = min(turn_of(left, VIDEO_TURN), MAX_PIECE)
+                    show = min(turn_of(left, VIDEO_TURN * PACE.get(scenes[i].get("pace"), 1)), MAX_PIECE)
                     path = _cut(ref, show, workdir / f"footage{i}_{count}.mp4", used, scenes[i]["query"])
                     got = frames(path, workdir / f"footage{i}_{count}")[: int(show * 30) + 1] if path else []
                 else:
                     still = _fetch_photo(ref, workdir / f"photo{i}_{count}.jpg")
-                    got = [still] * int(turn_of(left, PHOTO_TURN) * 30 + 1) if still else []
+                    got = [still] * int(turn_of(left, PHOTO_TURN * PACE.get(scenes[i].get("pace"), 1)) * 30 + 1) if still else []
                 used.add(ref)
                 if got and (twin := _twin(got, prints, i, ref)):
                     where = f"this video, for '{scenes[twin - 1]['query']}'" if twin > 0 else "an earlier video"

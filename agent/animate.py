@@ -138,6 +138,13 @@ def timeline(plan: dict, total: float) -> dict:
         s["end"] = starts[i + 1] if i + 1 < len(scenes) else total
         first, cum = round(cum / sum(counts) * n), cum + counts[i]
         cue_words(s, words[max(0, first - 1):round(cum / sum(counts) * n) + 1])
+    for s, after in zip(scenes, scenes[1:]):  # a drawing stays a moment after its last part has appeared
+        if s["type"] == "explain" and s.get("cues"):
+            more = min(0.9 - (s["end"] - s["start"] - max(s["cues"])), 0.25 * (after["end"] - after["start"]), 0.6)
+            if more > 0.05:
+                s["end"] = after["start"] = s["end"] + more
+                if after.get("cues"):
+                    after["cues"] = [max(0.05, c - more) for c in after["cues"]]
     return {
         "duration": total,
         "brand": config.CHANNEL_NAME,
@@ -269,6 +276,8 @@ def _draw_piece(page, data: dict, clips: dict, first: int, last: int, dest: Path
 def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) -> Path:
     from playwright.sync_api import sync_playwright
 
+    from . import checks
+
     workdir.mkdir(parents=True, exist_ok=True)
     total = data["duration"]
     frames = int(total * config.FPS) + 1
@@ -292,6 +301,8 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
             data["gl_scale"] = _fit_detail(page, data, clips, frames)
             if data.get("thumbnail"):
                 save_thumbnail(page, data["thumbnail"], workdir / "thumbnail.jpg")
+                if data.get("thumbnail2"):
+                    save_thumbnail(page, data["thumbnail2"], workdir / "thumbnail2.jpg")
         finally:
             browser.close()
 
@@ -312,7 +323,11 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
                             n, first, last = todo.get_nowait()
                         except queue.Empty:
                             return
-                        _draw_piece(page, data, clips, first, last, workdir / f"piece{n:03d}.mkv")
+                        piece = workdir / f"piece{n:03d}.mkv"
+                        _draw_piece(page, data, clips, first, last, piece)
+                        if any(what == "black" for what, _ in checks.broken_picture(piece)):  # a picture that didn't load
+                            print(f"  piece {n} has black frames: drawing it again", flush=True)
+                            _draw_piece(page, data, clips, first, last, piece)
                         done.append(last - first)
                         print(f"  {sum(done)}/{frames} frames, {time.time() - started:.0f} s", flush=True)
                 finally:
@@ -693,6 +708,13 @@ def add_effects(audio: Path, data: dict, workdir: Path) -> Path:
     out = workdir / "with_effects.wav"
     run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[out]",
          "-ar", "48000", "-ac", "2", str(out)], timeout=300)
+    from . import checks
+
+    if checks.sound_problem(out):  # an effect jumps out: the loud places are held down
+        calm = workdir / "calmer.wav"
+        run(["ffmpeg", "-y", "-i", str(out), "-af", "acompressor=threshold=-16dB:ratio=6:attack=5:release=250,alimiter=limit=0.8",
+             "-ar", "48000", "-ac", "2", str(calm)], timeout=300)
+        return calm
     return out
 
 
@@ -811,6 +833,28 @@ REAL = {"space": 0.5, "earth": 0.7}  # how much of a video shows the real thing
 PLAIN = ("travel", "universe", "galaxy", "nebula", "planet", "globe", "belt", "system", "black_hole")  # the same in every video
 
 
+CARDS = {"space": 0.35, "earth": 0.25}  # at most this much of a video is drawings; more of them looks like slides
+ICONS = ("chain", "history", "versus", "forces", "cycle", "share")  # drawings made of small pictures: the first to go
+
+
+def lead_in(scenes: list, queries: list) -> list:
+    """A drawing whose first part is spoken late would stand empty until then: show the real thing during those words."""
+    asked = {str(s.get("query", "")).lower() for s in scenes if s["type"] == "footage"}
+    left = [(n / max(1, len(queries or [])), q) for n, q in enumerate(queries or []) if q.lower() not in asked]
+    out = []
+    for i, s in enumerate(scenes):
+        words, on = str(s.get("say", "")).split(), s.get("on") or []
+        plain = lambda w: re.sub(r"\W", "", str(w)).lower()
+        first = next((k for k, w in enumerate(words) if on and plain(w) == plain(str(on[0]).split()[0] if str(on[0]).split() else "")), 0)
+        if s["type"] == "explain" and left and first >= 5 and len(words) - first >= 4:
+            place, q = min(left, key=lambda x: abs(x[0] - i / len(scenes)))
+            left.remove((place, q))
+            out.append({"type": "footage", "query": q, "other": "", "say": " ".join(words[:first])})
+            s = dict(s, say=" ".join(words[first:]))
+        out.append(s)
+    return out
+
+
 def more_real(scenes: list, queries: list) -> None:
     """The smaller models ask for too little real footage: put some in place of the 3D shots that look the
     same in every video. queries follow the story, so each goes to the place it belongs to."""
@@ -823,6 +867,10 @@ def more_real(scenes: list, queries: list) -> None:
         if scenes[i]["shot"] not in first and scenes[i]["shot"] not in ("travel", "universe", "galaxy"):
             first.add(scenes[i]["shot"])
             plain.remove(i)
+    drawn = [i for i, s in enumerate(scenes) if s["type"] == "explain"]
+    icons = [i for i in drawn if scenes[i].get("show") in ICONS][::-1]
+    over = max(0, len(drawn) - round(CARDS.get(config.TOPIC, 0.35) * len(scenes)))
+    plain += icons[:over]
     for n, q in enumerate(queries):
         left = [i for i in plain if i not in used]
         if need <= 0 or not left:
@@ -831,11 +879,11 @@ def more_real(scenes: list, queries: list) -> None:
         used.add(i)
         need -= 1
         s = scenes[i]
-        for key in ("shot", "label", "labels", "victim", "place"):
+        for key in ("shot", "label", "labels", "victim", "place", "show", "items", "on", "cues", "from", "to", "kind", "in_label", "out_label"):
             s.pop(key, None)
         s.update(type="footage", query=q, other="")
     if used:
-        print(f"  real footage instead of {len(used)} 3D shots", flush=True)
+        print(f"  real footage instead of {len(used)} 3D shots and drawings", flush=True)
 
 
 def join_shots(scenes: list, style: int) -> None:
@@ -994,6 +1042,42 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
     return out
 
 
+def _stills(data: dict, clips: dict, times: list, workdir: Path) -> list:
+    """The film at some moments, without drawing all of it."""
+    from playwright.sync_api import sync_playwright
+
+    out = []
+    with sync_playwright() as p:
+        browser = _launch(p)
+        try:
+            page = browser.new_page(viewport={"width": config.WIDTH, "height": config.HEIGHT})
+            page.goto(PAGE)
+            page.evaluate("d => setup(d)", dict(data, gl_scale=0.5))
+            for n, t in enumerate(times):
+                url = page.evaluate(GRAB, [t, _footage_now(data, clips, t)])
+                out.append(workdir / f"still{n:02d}.jpg")
+                out[-1].write_bytes(base64.b64decode(url.split(",", 1)[1]))
+        finally:
+            browser.close()
+    return out
+
+
+def _mend(data: dict, clips: dict, rows: list, title: str, workdir: Path) -> list:
+    """Look at one picture of every scene and find other ones for those that are wrong: [{"start", "why"}]."""
+    from . import checks, footage
+
+    started = time.time()
+    found = checks.review(_stills(data, clips, [checks.look_at(r) for r in rows], workdir), rows, title, workdir)
+    again = checks.to_mend(found) if found else {}
+    if not again:
+        return []
+    fresh = workdir / "again"
+    fresh.mkdir(exist_ok=True)
+    done = footage.other_pictures(data, clips, again, fresh, title)
+    print(f"  {len(done)} of {len(again)} wrong scenes got another picture, {time.time() - started:.0f} s", flush=True)
+    return [{"no": i + 1, "start": rows[i]["start"], "why": checks.why(found, i)} for i in sorted(done)]
+
+
 def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
     """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
     voice: the cleaned voice alone, to time the subtitles by listening to it."""
@@ -1004,7 +1088,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
     cinema = not plan.get("end_note")  # greeting cards keep their own look
     if cinema:
-        plan = dict(plan, scenes=cinematic(plan["scenes"]))
+        plan = dict(plan, scenes=lead_in(cinematic(plan["scenes"]), plan.get("image_queries")))
     data = timeline(plan, total - end_card)
     data["cinema"] = cinema
     data["duration"] = total
@@ -1044,37 +1128,54 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     import json as _json
 
     (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))
-    # real photos for the planets on screen, and a background photo of its own for this video
-    used = json.dumps([data["scenes"], data.get("thumbnail")])
-    wanted = {b for b in imagery.BODY_PHOTOS if f'"{b}"' in used}
-    if any(f'"{b}"' in used for b in ("blue_star", "white_dwarf")):
-        wanted.add("sun")  # the real Sun, tinted, stands in for other stars
-    data["photos"] = imagery.planet_photos(wanted)
-    shots = [s for s in data["scenes"] if s["type"] == "shot"]
-    if shots:
-        names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots)} | ({"earth"} if config.TOPIC == "earth" else set())
-        if any(s["shot"] in ("system", "helix", "travel") for s in shots):
-            names |= set(imagery.TEXTURES)
-        if any(s["shot"] in ("gravity", "orbit") for s in shots):
-            names |= {"sun", "earth"}
-        data["textures"] = imagery.planet_textures(names)
-        if data["textures"]:
-            (workdir / "credits.json").write_text(_json.dumps([*footage.used_credits(), imagery.TEXTURE_CREDIT], ensure_ascii=False))
     # the video's number picks its looks, so neighbouring videos never look alike
     key = plan.get("title") or plan["script"]
     variant = int(plan.get("variant") or int(hashlib.sha1(key.encode()).hexdigest()[:6], 16))
     data["seed"] = variant * 7919 + 13
     data["palette"] = variant % 5
-    data["pics"] = pictures(data, clips, variant, plan, workdir)
-    data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
+
+    def dress():
+        """Everything that depends on which scenes there are."""
+        # real photos for the planets on screen, and a background photo of its own for this video
+        used = json.dumps([data["scenes"], data.get("thumbnail")])
+        wanted = {b for b in imagery.BODY_PHOTOS if f'"{b}"' in used}
+        if any(f'"{b}"' in used for b in ("blue_star", "white_dwarf")):
+            wanted.add("sun")  # the real Sun, tinted, stands in for other stars
+        data["photos"] = imagery.planet_photos(wanted)
+        shots = [s for s in data["scenes"] if s["type"] == "shot"]
+        if shots:
+            names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots)} | ({"earth"} if config.TOPIC == "earth" else set())
+            if any(s["shot"] in ("system", "helix", "travel") for s in shots):
+                names |= set(imagery.TEXTURES)
+            if any(s["shot"] in ("gravity", "orbit") for s in shots):
+                names |= {"sun", "earth"}
+            data["textures"] = imagery.planet_textures(names)
+            if data["textures"]:
+                (workdir / "credits.json").write_text(_json.dumps([*footage.used_credits(), imagery.TEXTURE_CREDIT], ensure_ascii=False))
+        data["pics"] = pictures(data, clips, variant, plan, workdir)
+        data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
+        if cinema:
+            checks.notes(data["scenes"])
+        return checks.shot_list(data, clips, footage.sources(), sound_events(data))
+
+    rows, mended = dress(), []
     if data.get("thumbnail"):
         data["thumbnail"] = dict(data["thumbnail"], layout=variant % THUMB_LAYOUTS)
-    if cinema:
-        checks.notes(data["scenes"])
+    if plan.get("thumbnail2"):
+        data["thumbnail2"] = dict(plan["thumbnail2"], layout=(variant + 2) % THUMB_LAYOUTS)
+    if cinema:  # look at every scene before the long drawing, while a wrong picture can still be changed
+        try:
+            mended = _mend(data, clips, rows, plan.get("title") or "", workdir)
+        except Exception as e:  # the video is made anyway
+            print(f"  the scenes could not be checked beforehand: {str(e)[:200]}", flush=True)
+        if mended:
+            footage.remember()
+            (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))
+            join_shots(data["scenes"], style)
+            rows = dress()
     try:
-        rows = checks.shot_list(data, clips, footage.sources(), sound_events(data))
         checks.save_list(rows, config.WORK_DIR / "sheet" / f"{config.CHANNEL}_shotlist.csv")
-        (workdir / "shots.json").write_text(_json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+        (workdir / "shots.json").write_text(_json.dumps({"rows": rows, "mended": mended}, ensure_ascii=False), encoding="utf-8")
     except (OSError, KeyError, ValueError, TypeError) as e:
         print(f"  no shot list: {e}", flush=True)
     audio = add_effects(audio, data, workdir)
