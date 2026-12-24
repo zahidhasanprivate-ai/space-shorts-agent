@@ -8081,7 +8081,7 @@
     },
     "27": {
       "id": "27",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T10:42:35+00:00",
       "script": {
         "topic": "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
@@ -8126,19 +8126,508 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Volcano",
           "https://en.wikipedia.org/wiki/Marine_sediment"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "Imagine diving two miles beneath the ocean into total darkness,",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "explain",
+            "say": "where liquid water reaches four hundred degrees Celsius",
+            "show": "meter",
+            "what": "temperature",
+            "value": 400.0,
+            "ref_value": 100.0,
+            "display": "400°C",
+            "ref_display": "100°C",
+            "label": "Vent Water",
+            "ref_label": "Boiling Water",
+            "on": [
+              "reaches",
+              "four"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "without ever turning to steam.",
+            "query": "underwater hydrothermal jet",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "How can ocean water burn four times hotter than a boiling kitchen kettle,",
+            "query": "boiling water kettle",
+            "view": "close",
+            "mark": "question",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "while supporting strange alien life in the deep ocean?",
+            "query": "deep sea abyss creature",
+            "label": "Deep Sea Life",
+            "view": "reveal",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "To solve this, look to the abyssal sea floor two miles down,",
+            "show": "depth",
+            "items": [
+              {
+                "text": "Ocean Surface",
+                "display": "0 m",
+                "icon": "⛵",
+                "depth": 0.0
+              },
+              {
+                "text": "Abyssal Plain",
+                "display": "3,200 m",
+                "icon": "🌋",
+                "depth": 3200.0
+              }
+            ],
+            "on": [
+              "look",
+              "two"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "a distance equal to eight Empire State Buildings stacked end to end.",
+            "query": "Empire State Building",
+            "view": "wide",
+            "value": "3,200 meters",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "Deep cracks tear open the seafloor",
+            "show": "terrain",
+            "kind": "rift",
+            "items": [
+              {
+                "text": "Ocean Crust"
+              },
+              {
+                "text": "Magma Chamber"
+              },
+              {
+                "text": "Rift Valley"
+              }
+            ],
+            "on": [
+              "cracks",
+              "open",
+              "seafloor"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "where tectonic plates pull apart,",
+            "query": "tectonic plate boundary",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "revealing red-hot magma chambers beneath the ocean crust.",
+            "query": "underwater magma eruption",
+            "label": "Molten Magma",
+            "view": "reveal",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "Frigid seawater at two degrees Celsius",
+            "show": "meter",
+            "what": "temperature",
+            "value": 2.0,
+            "ref_value": 20.0,
+            "display": "2°C",
+            "ref_display": "20°C",
+            "label": "Deep Sea Water",
+            "ref_label": "Surface Water",
+            "on": [
+              "Frigid",
+              "two"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "seeps deep into these volcanic fissures.",
+            "query": "ocean floor fissure",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "The volcanic furnace heats the trapped fluid",
+            "query": "superheated hydrothermal fluid",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "to temperatures that would easily melt solid lead.",
+            "query": "molten metal glowing",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "On land, a cup of water boils at one hundred degrees Celsius",
+            "query": "boiling water bubbles",
+            "view": "close",
+            "value": "100°C",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "because normal air pressure allows hot molecules to expand",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "kind": "water",
+            "hot": true,
+            "from_label": "Liquid Water",
+            "to_label": "Water Steam",
+            "on": [
+              "normal",
+              "allows"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "and float into the sky as steam.",
+            "query": "steam rising sky",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "But two miles under the sea,",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "explain",
+            "say": "the weight of the water column crushes down from above.",
+            "show": "forces",
+            "in_label": "Water Pressure",
+            "out_label": "Heat Expansion",
+            "wins": "in",
+            "on": [
+              "weight",
+              "crushes"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine balancing a family car on your big toe;",
+            "query": "deep ocean trench bottom",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "that is the pressure of the ocean floor,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Ocean Floor",
+                "display": "300",
+                "icon": "🌊"
+              },
+              {
+                "text": "Sea Level",
+                "display": "1",
+                "icon": "🌤️"
+              }
+            ],
+            "on": [
+              "pressure",
+              "ocean"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "over three hundred times greater than the air at sea level.",
+            "query": "ocean surface horizon",
+            "view": "wide",
+            "value": "300x Pressure",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "That immense weight squeezes the heated water molecules so tightly together",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "Steam Molecules",
+            "to_label": "Superheated Liquid",
+            "on": [
+              "immense",
+              "squeezes"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "that they cannot spread out to form steam,",
+            "query": "underwater high pressure jet",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "keeping the superheated liquid trapped in fluid form.",
+            "query": "hydrothermal vent water blast",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "As this scalding liquid blasts back out through the seafloor,",
+            "query": "ocean floor vent gushing",
+            "view": "reveal",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "it dissolves iron, copper, and sulfur from surrounding rocks.",
+            "query": "copper iron ore mineral rock",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "The moment this metal-rich fluid hits the freezing sea,",
+            "query": "underwater thermal plume",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "black mineral crystals",
+            "view": "close",
+            "other": "mineral precipitation",
+            "body": "earth",
+            "say": "the sudden temperature crash forces the minerals to instantly solidify into tiny dark crystals."
+          },
+          {
+            "type": "footage",
+            "say": "These tumbling black particles billow upward,",
+            "query": "black smoker chimney spewing",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "looking like dark plumes of smoke rising from underwater chimneys.",
+            "query": "black smoker plume",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Over decades, these mineral specks stack up,",
+            "query": "hydrothermal vent structure",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "forming hollow stone towers that grow as tall as a fifteen-story skyscraper.",
+            "query": "tall hydrothermal vent tower",
+            "view": "reveal",
+            "value": "15 Stories",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Scientists call these volcanic marvels hydrothermal vents, or black smokers.",
+            "query": "black smoker underwater landscape",
+            "label": "Black Smoker Vent",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "barren ocean floor",
+            "view": "wide",
+            "mark": "cross",
+            "other": "abyssal plain seabed",
+            "body": "earth",
+            "say": "Without any sunlight, you might expect a barren underwater desert."
+          },
+          {
+            "type": "explain",
+            "say": "Instead, specialized bacteria harvest energy directly from the toxic sulfur compounds spewed by the vents.",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Sulfur Compounds",
+              "icon": "🌋"
+            },
+            "to": {
+              "text": "Chemosynthetic Bacteria",
+              "icon": "🧫"
+            },
+            "label": "Chemical Energy",
+            "on": [
+              "specialized",
+              "harvest",
+              "toxic"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Swarms of blind shrimp,",
+            "query": "hydrothermal vent shrimp swarm",
+            "label": "Vent Shrimp",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "giant red tube worms,",
+            "query": "giant tube worms abyssal",
+            "label": "Riftia Tube Worms",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "and white crabs crowd around the steaming spires to eat the microbes.",
+            "query": "deep sea crab hydrothermal",
+            "label": "Hydrothermal Crabs",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "This reveals that complex ecosystems on Earth can survive powered solely by heat from our molten planet.",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "Deep Ocean Water"
+              },
+              {
+                "text": "Hydrothermal Vent Community"
+              },
+              {
+                "text": "Molten Crust"
+              }
+            ],
+            "on": [
+              "complex",
+              "survive",
+              "molten"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Would you ever ride a submarine to visit a black smoker?",
+            "query": "deep ocean submersible craft",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "400°C LIQUID WATER",
+          "badge": "400°C",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "NO SUNLIGHT",
+          "badge": "300x ATM",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Clint Budd  from About 15 miles North of (CC BY 2.0), Boiling Water - Flickr - Clint Budd",
+          "HulloThere (CC BY 4.0), Example of mesopelagic catch",
+          "wilford peloquin (CC BY 2.0), 6308 New York 15 USA 1963 (51189585543)",
+          "MARUM − Zentrum für Marine Umweltwissens (CC BY 4.0), MARUM Schwarzer Raucher Fauna",
+          "Bilovitskiy (CC BY 4.0), Potassium plasma.webm",
+          "Sten van Houwelingen (CC BY 4.0), Bubbles in the Gelenberger Quelle Mofette",
+          "MARUM − Zentrum für Marine Umweltwissens (CC BY 4.0), MARUM Schwarzer Raucher",
+          "prof.bizzarro  from Trieste, Italy (CC BY 2.0), 61220el-boat on horizon1 (14971744609)",
+          "Forbes Johnston  from Winchester, UK (CC BY 4.0), 2026 (365 challenge No. 2) - Week 32 (Water) ",
+          "James St. John (CC BY 2.0), Sulfidic quartz monzonite (copper ore) (Butte",
+          "null, null   null, null (CC BY 4.0), Le Nautile en déplacement fond sur le site Lucky Strike durant la camp",
+          "Thomas Quine (CC BY 2.0), Black and white mineral (38520179385)",
+          "Stephanie Clifford  from Arlington, VA,  (CC BY 2.0), Black Crystal - NH (2933076374)",
+          "null (CC BY 4.0), Cheminées hydrothermales du site Rainbow (Ifr",
+          "null (CC BY 4.0), Crevettes rencontrées sur le site hydrotherma",
+          "null (CC BY 4.0), Vers tubicoles géants (Riftia pachyptila) (If",
+          "null (CC BY 4.0), Cheminées hydrothermales du site Lucky Strike",
+          "Nakamura K, Watanabe H, Miyazaki J, Takai K, Kawagucci S, Noguchi T, Nemoto S, W (CC BY 2.5), Discovery-of-New-Hydrothermal-Activity-and-Chemosynthetic-Fauna-on-the",
+          "Jozée Sarrazin    /    Marie-Anne Cambon-Bonavita (CC BY 4.0), Peltospira smaragdina gastropod assemblage at the Les Ruches site in t",
+          "Mike Sisk (\"msisk6\") (CC BY 2.0), Alvord Hot Springs",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 285,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 289,
+      "video_file_id": "BAACAgUAAxkDAAIBIWstOnUBBMO7JL4XBrVZLV0zqCgxAAKDIwAC2nNpVcF0BJcB3bVHPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-24T12:50:06+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBH2stMdwLDSnFFW07R2_3IbpEA-VxAAJwIwAC2nNpVUY5DzlwVAPcPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBH2stMdwLDSnFFW07R2_3IbpEA-VxAAJwIwAC2nNpVUY5DzlwVAPcPQQ",
+      "video_run": "51608959709",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBImstOnd2xHBeZv9Qbf87wRdoCvvEAAKEIwAC2nNpVdhuxUZZ8Bk4PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBI2stOninw7yehsVcZ23jkM7HaKDbAAKFIwAC2nNpVYdsrwKZ7ScuPQQ"
     }
   },
   "learned": 739974
