@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 265182648,
-  "next_job_id": 28,
+  "telegram_offset": 265182649,
+  "next_job_id": 29,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -28,7 +28,8 @@
     "Jupiter's Volcanic Moon Io",
     "The edge of the heliosphere",
     "The Wandering Supermassive Black Holes of Galactic Centers",
-    "The egg-shaped planet being eaten by its star"
+    "The egg-shaped planet being eaten by its star",
+    "The Fomalhaut b mystery"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -8047,6 +8048,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBSGstH6p21R1GpllTGvJFjpvG9uhRAAIDKAACVPJoVcHErNxk156APQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBSWstH62kXHIptT6d-y27KQpTNyBxAAIEKAACVPJoVQrdbwmzuX6cPQQ"
+    },
+    "28": {
+      "id": "28",
+      "status": "cloning",
+      "created": "2026-12-24T16:38:56+00:00",
+      "script": {
+        "topic": "The Fomalhaut b mystery",
+        "titles": [
+          "The Planet That Vanished Into Thin Air",
+          "How a Planet Disappeared Before Our Eyes",
+          "Where Did Fomalhaut b Go?"
+        ],
+        "thumbnail_ideas": [
+          "Fomalhaut b disappearing dust",
+          "Ghost planet Fomalhaut"
+        ],
+        "script": "A giant planet was caught on camera, then it simply blinked out of existence. How can a world three times heavier than Jupiter just vanish from the sky? You are looking at Fomalhaut b, a glowing speck orbiting a star twenty-five light years away. Astronomers saw it move across the deep black void of space for years. It traveled along a path as clear as a car driving down a long highway. Then, the planet started to fade until it disappeared entirely. You might think it was pulled into a black hole, but space is not that simple. One idea is that it was never a solid planet at all. Think of a massive car crash on a highway. When two heavy trucks collide, they shatter into millions of tiny metal shards. These shards scatter and spread out into a wide, thinning cloud of debris. That is exactly what happened here. Two giant asteroids, each as big as a mountain, slammed into each other at high speed. The impact created a massive, expanding cloud of ice and dust. This cloud looked like a bright dot to our telescopes because it reflected the light of the nearby star. As the cloud expanded, it became thinner and more spread out. Imagine taking a cup of powdered sugar and blowing it into the air. At first, you see a solid lump, but then it turns into a fine mist that you can see through. The debris cloud kept spreading until it was too thin to block or reflect light. The planet-sized signal you saw was just the smoke from a cosmic accident. You never saw a world; you saw the aftermath of a massive demolition. We watched a debris cloud disperse from twenty-five light years away. The mystery of the vanishing world turns out to be a story of a silent, distant wreck. If you could witness any planetary collision in our solar system, which two objects would you choose to watch crash?",
+        "description": "Astronomers once thought they had captured the first image of an exoplanet, only for it to disappear years later. Discover why Fomalhaut b was actually a massive debris cloud from a cosmic collision.",
+        "tags": [
+          "Fomalhaut b",
+          "exoplanet",
+          "astronomy",
+          "space mystery",
+          "collision",
+          "debris cloud",
+          "space exploration",
+          "star system",
+          "Hubble Space Telescope",
+          "science explained"
+        ],
+        "image_queries": [
+          "Fomalhaut star",
+          "space telescope",
+          "telescope star field",
+          "car crash",
+          "asteroid",
+          "space debris",
+          "glowing dust",
+          "powdered sugar",
+          "telescope mirror",
+          "astronomy observation",
+          "night sky",
+          "star system"
+        ],
+        "title": "The Planet That Vanished Into Thin Air",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Fomalhaut_C",
+          "https://en.wikipedia.org/wiki/Hyperion_Cantos"
+        ]
+      },
+      "script_msg_id": 335,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T16:38:58+00:00"
+      }
     }
   },
   "reading": {
