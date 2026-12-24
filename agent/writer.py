@@ -584,7 +584,23 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
         n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], terrain=_earth_shows(), **_words(),
     )
-    return _more_varied(script, _ask_gemini(prompt, _validate_scenes, "storyboard"))
+    few = []
+
+    def enough(data):
+        board = _validate_scenes(data)
+        if len(board["scenes"]) < 0.7 * lo:  # the smaller models make long scenes: the same picture for ten seconds
+            few.append(board)
+            raise WriterError(f"only {len(board['scenes'])} scenes, asked for {lo}-{lo + 8}")
+        return board
+
+    try:
+        board = _ask_gemini(prompt, enough, "storyboard")
+    except WriterError:
+        if not few:
+            raise
+        board = max(few, key=lambda b: len(b["scenes"]))
+        print(f"  no storyboard had enough scenes: using the one with {len(board['scenes'])}", flush=True)
+    return _more_varied(script, board)
 
 
 LIMITS = {"planet": 3, "globe": 1}  # how often one shot of the same thing may come; two is the rule

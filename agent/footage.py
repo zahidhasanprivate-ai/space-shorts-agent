@@ -654,7 +654,7 @@ def _closer(still: Path) -> Path | None:
         img = Image.open(still)
         w, h = img.size
         high = int(h * 0.6)
-        if high < 700 or w < high * 9 / 16:
+        if high < 560 or w < high * 9 / 16:
             return None
         wide = min(w, int(high * 0.7))
         left, top = int((w - wide) / 2 + min((w - wide) / 2, h * 0.08)), int((h - high) * 0.42)
