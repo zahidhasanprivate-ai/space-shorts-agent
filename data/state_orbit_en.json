@@ -8051,7 +8051,7 @@
     },
     "28": {
       "id": "28",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T16:38:56+00:00",
       "script": {
         "topic": "The Fomalhaut b mystery",
@@ -8096,18 +8096,425 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Fomalhaut_C",
           "https://en.wikipedia.org/wiki/Hyperion_Cantos"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "A giant planet was caught on camera,",
+            "query": "Hubble Space Telescope",
+            "other": "Hubble telescope orbit",
+            "view": "follow",
+            "mark": "target",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "then it simply blinked out of existence.",
+            "mark": "cross"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "weight",
+            "value": 3.0,
+            "ref_value": 1.0,
+            "display": "3x Jupiter",
+            "ref_display": "1x Jupiter",
+            "label": "Fomalhaut b",
+            "ref_label": "Jupiter",
+            "say": "How can a world three times heavier than Jupiter",
+            "on": [
+              "How",
+              "heavier"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "just vanish from the sky?",
+            "query": "Atacama Large Millimeter Array",
+            "other": "ALMA observatory antenna",
+            "view": "wide",
+            "mark": "question",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "You are looking at Fomalhaut b,",
+            "query": "Fomalhaut star debris ring",
+            "other": "Fomalhaut coronagraph image",
+            "view": "close",
+            "label": "Fomalhaut b",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "blue_star",
+            "from_label": "Earth",
+            "to_label": "Fomalhaut",
+            "say": "a glowing speck orbiting a star twenty-five light years away.",
+            "value": "25 light years",
+            "on": [
+              "twenty-five"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "exoplanet",
+            "say": "Astronomers saw it move across the deep black void of space for years."
+          },
+          {
+            "type": "footage",
+            "say": "It traveled along a path as clear as a car driving down a long highway.",
+            "query": "highway desert road",
+            "other": "open road perspective",
+            "view": "follow",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "Then, the planet started to fade",
+            "query": "coronagraph telescope disk",
+            "other": "solar coronagraph",
+            "view": "close",
+            "mark": "down",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "until it disappeared entirely.",
+            "query": "European Southern Observatory",
+            "other": "Paranal mountain dusk",
+            "view": "wide",
+            "mark": "cross",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "exoplanet",
+            "say": "You might think it was pulled into a black hole,"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Black Hole",
+                "icon": "🕳️"
+              },
+              {
+                "text": "Collision",
+                "icon": "💥"
+              }
+            ],
+            "say": "but space is not that simple.",
+            "on": [
+              "space",
+              "simple"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "One idea is that it was never a solid planet at all.",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "Think of a massive car crash on a highway.",
+            "query": "car crash test slow motion",
+            "other": "vehicle barrier crash test",
+            "view": "close",
+            "pace": "fast",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "When two heavy trucks collide,",
+            "query": "semi truck driving highway",
+            "other": "freight truck highway",
+            "view": "follow",
+            "mark": "warning",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "they shatter into millions of tiny metal shards.",
+            "query": "metal sparks grinder",
+            "other": "flying metal debris",
+            "view": "close",
+            "pace": "fast",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "These shards scatter and spread out into a wide, thinning cloud of debris.",
+            "query": "dust cloud dispersion",
+            "other": "smoke dispersion wind",
+            "view": "wide",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "That is exactly what happened here.",
+            "query": "James Webb Space Telescope",
+            "other": "JWST primary mirror",
+            "view": "reveal",
+            "mark": "check",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "Two giant asteroids, each as big as a mountain,",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "asteroid",
+            "say": "slammed into each other at high speed.",
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "blue_star",
+            "say": "The impact created a massive, expanding cloud of ice and dust."
+          },
+          {
+            "type": "footage",
+            "say": "This cloud looked like a bright dot to our telescopes",
+            "query": "astronomer telescope monitor",
+            "other": "observatory control room",
+            "view": "close",
+            "mark": "target",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "Fomalhaut Star",
+              "body": "blue_star"
+            },
+            "to": {
+              "text": "Debris Cloud",
+              "body": "asteroid"
+            },
+            "label": "Reflected Starlight",
+            "say": "because it reflected the light of the nearby star.",
+            "on": [
+              "because",
+              "light",
+              "nearby"
+            ]
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "from_label": "Dense Cloud",
+            "to_label": "Dispersed Dust",
+            "say": "As the cloud expanded,",
+            "on": [
+              "As",
+              "cloud"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "it became thinner and more spread out.",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "Imagine taking a cup of powdered sugar and blowing it into the air.",
+            "query": "powder explosion slow motion",
+            "other": "flour tossed air slow motion",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "At first, you see a solid lump,",
+            "query": "sugar cube macro",
+            "other": "white powder heap macro",
+            "view": "close",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "but then it turns into a fine mist that you can see through.",
+            "query": "mist fog backlit sun",
+            "other": "water vapor backlit",
+            "view": "reveal",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Asteroid Crash",
+                "icon": "🪨"
+              },
+              {
+                "text": "Dense Cloud",
+                "icon": "🌫️"
+              },
+              {
+                "text": "Fading Dust",
+                "icon": "✨"
+              },
+              {
+                "text": "Empty Space",
+                "icon": "🌌"
+              }
+            ],
+            "say": "The debris cloud kept spreading",
+            "on": [
+              "The",
+              "debris",
+              "kept",
+              "spreading"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "until it was too thin to block or reflect light.",
+            "query": "dark nebula Barnard 68",
+            "other": "molecular cloud space",
+            "view": "wide",
+            "mark": "lock",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "The planet-sized signal you saw",
+            "query": "radio telescope dish array",
+            "other": "VLA antennas sunset",
+            "view": "follow",
+            "mark": "arrow",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "was just the smoke from a cosmic accident."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Asteroid Smash",
+                "icon": "☄️"
+              },
+              {
+                "text": "Dust Plume",
+                "icon": "💥"
+              },
+              {
+                "text": "Ghost Planet",
+                "icon": "👻"
+              }
+            ],
+            "say": "You never saw a world; you saw the aftermath of a massive demolition.",
+            "on": [
+              "You",
+              "saw",
+              "aftermath"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "We watched a debris cloud disperse from twenty-five light years away.",
+            "query": "Spitzer Space Telescope",
+            "other": "infrared telescope spacecraft",
+            "view": "reveal",
+            "value": "25 light years",
+            "on": [
+              "twenty-five"
+            ],
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "The mystery of the vanishing world turns out to be a story of a silent, distant wreck.",
+            "query": "star Fomalhaut ring JWST",
+            "other": "Fomalhaut infrared asteroid belt",
+            "view": "wide",
+            "label": "Fomalhaut Ring",
+            "mark": "check",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "If you could witness any planetary collision in our solar system,"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "mars",
+            "say": "which two objects would you choose to watch crash?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "The Ghost Planet",
+          "badge": "Vanished!",
+          "body": "exoplanet"
+        },
+        "thumbnail2": {
+          "text": "Cosmic Demolition",
+          "badge": "25 Light Years",
+          "body": "asteroid"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Willow and the Light",
+        "credits": [
+          "ESO/C. Malin (CC BY 4.0), The Atacama Large Millimeter Array (ALMA) by ",
+          "G. Hüdepohl ( atacamaphoto.com )/ESO (CC BY 4.0), A blue-green flash at Paranal Observatory (ge",
+          "europeanspaceagency (CC BY 4.0), Fomalhaut cs1 and cs2 (clean image) (54992684",
+          "Steve Jurvetson  from Menlo Park, USA (CC BY 2.0), The Tesla Semi Truck (40705940423)",
+          "Aryan Patidar (CC BY 4.0), Metal Work Sparks",
+          "SavidgeMichael (CC BY 4.0), Chasing the Sunset on Goose Creek Bridge",
+          "ESO (CC BY 4.0), Barnard 68",
+          "ESO, Digitized Sky Survey 2 and Joe DePa (CC BY 4.0), Wide Field Imager view of the star formation ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 335,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 339,
+      "video_file_id": "BAACAgUAAxkDAAIBU2stbVj52Ht_Z5hWzKMYw60MS0bBAAKkKAACVPJoVXxo6woYI_S4PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-24T16:38:58+00:00"
-      }
+        "requested": "2026-12-24T16:38:58+00:00",
+        "file_id": "CQACAgUAAxkDAAIBUWstY9Kx_LULDyl_7cyinWP13VqEAAKNKAACVPJoVW_XkJsdUSwEPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBUWstY9Kx_LULDyl_7cyinWP13VqEAAKNKAACVPJoVW_XkJsdUSwEPQQ",
+      "video_run": "51643764158",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBVGstbVnHg48MiQUIbNIJYq_dA7HQAAKlKAACVPJoVUVs3mbDox4ePQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBVWstbVowI-jtNm39Bu8vCQImreWXAAKmKAACVPJoVYCC0LCT80v-PQQ"
     }
   },
   "reading": {
