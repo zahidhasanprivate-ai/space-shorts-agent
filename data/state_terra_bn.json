@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383637,
-  "next_job_id": 28,
+  "next_job_id": 29,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -28,7 +28,8 @@
     "The singing sands of Badain Jaran Desert",
     "The Lonar Crater Lake",
     "Skaftafell Ice Cave Iceland",
-    "The Immortal Hydras"
+    "The Immortal Hydras",
+    "The Brinicle: Underwater Finger of Death"
   ],
   "slots_done": {
     "2026-12-18": [
@@ -63,7 +64,8 @@
     ],
     "2026-12-24": [
       "06:25",
-      "11:25"
+      "11:25",
+      "16:25"
     ]
   },
   "jobs": {
@@ -7418,6 +7420,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBF2ssyQ9uJTZ1oRX7ORG9yjZ_OFfMAALnIwACWNhhVYl2NDbYfnnuPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBGGssyRCO1pAavoLZqnMYLyCouiowAALoIwACWNhhVUXoDIF_yg6rPQQ"
+    },
+    "28": {
+      "id": "28",
+      "status": "cloning",
+      "created": "2026-12-24T10:32:15+00:00",
+      "script": {
+        "topic": "The Brinicle: Underwater Finger of Death",
+        "titles": [
+          "পানির নিচে এই বরফের স্তম্ভ সব প্রাণীকে পাথর বানায় কীভাবে?",
+          "সাগরের নিচে বরফের মরণ আঙুল নিমেষেই জমিয়ে দেয় সবকিছু!",
+          "অ্যান্টার্কটিকার সাগরের ভয়ংকর বরফ রহস্য: ব্রিনিকল"
+        ],
+        "thumbnail_ideas": [
+          "A massive glowing ice stalactite descending through dark blue ocean water toward starfish, with bold text: 'মৃত্যুর বরফের আঙুল!'",
+          "Frozen sea floor covered in white ice entombing sea urchins beneath Antarctic ice, with bold text: 'পানির নিচে বরফফাঁদ?'"
+        ],
+        "script": "অ্যান্টার্কটিকার জমাট বরফের নিচে নামলে দেখতে পাবেন ওপরের বরফের ছাদ থেকে সাগরের অন্ধকারে নেমে আসছে কাঁচের মতো স্বচ্ছ এক বরফের স্তম্ভ। পানির নিচে এই বরফের পাইপ কীভাবে সাপের মতো এঁকেবেঁকে নামে এবং সাগরের তলার সব জীবন্ত প্রাণীকে মুহূর্তে পাথর বানিয়ে দেয়? সমুদ্রের ওপরের পানি যখন মাইনাস চল্লিশ ডিগ্রির প্রচণ্ড বাতাসে বরফ হতে শুরু করে, তখন প্রকৃতির এক আজব বৈজ্ঞানিক ঘটনা ঘটে। সাগরের লোনা পানিতে বরফ জমার সময় লবণ কিন্তু সেই বরফের স্ফটিকে জায়গা পায় না। বরফ তৈরি হওয়ার সাথে সাথে সমস্ত লবণ বরফের ক্ষুদ্র ক্ষুদ্র নালী দিয়ে নিচে ছিটকে বের হয়ে যায়। এই বাড়তি লবণের কারণে সেই ছিদ্রের পানি সাধারণ সাগরের পানির চেয়ে প্রায় চার গুণ বেশি ঘন এবং চরম ঠাণ্ডা হয়ে ওঠে। লবণের অতিরিক্ত ঘনত্বের ফলে এই তরল পানি মাইনাস পনেরো ডিগ্রি সেলসিয়াস শীতেও জমে না। সাধারণ সাগরের পানির চেয়ে অনেক বেশি ভারী হওয়ায় এই বিষাক্ত ঠাণ্ডা তরল তীব্র গতিতে নিচের দিকে ডুবতে থাকে। বরফের ছাদ থেকে যখন এই তীব্র শীতল নোনা ধারা নিচে ঝরে পড়ে, তখন তার সংস্পর্শে আসা আশেপাশের সাধারণ সাগরের পানি চোখের পলকে বরফে রূপ নেয়। ভিতর দিয়ে বইতে থাকে অতি-শীতল নোনা স্রোত, আর তার বাইরের দেওয়াল ঘিরে গড়ে ওঠে বরফের এক ফাঁপা পাইপ। আপনি যদি ফুটন্ত গরম পানির ধারায় হাত দেন যেমন ত্বক পুড়ে যায়, এর ছোঁয়া লাগলে সাগরের পানিও ঠিক সেভাবে তাৎক্ষণিক জমে কঠিন বরফ হয়ে যায়। ধীরে ধীরে এই বরফের স্তম্ভটি লম্বায় প্রায় দশ মিটার বা একটি তিনতলা ভবনের সমান উঁচু হয়ে নিচের দিকে বাড়ে। মাত্র পাঁচ থেকে ছয় ঘণ্টার মধ্যে এটি সাগরের তলদেশের মাটিতে এসে সজোরে আঘাত করে। মাটিতে স্পর্শ করার পর এই বরফশীতল তরল একটি আস্ত বাস্কেটবল কোর্টের সমান জায়গায় মেঝের ওপর বরফের সাদা জালের মতো দ্রুত ছড়িয়ে পড়ে। সেখানে হেঁটে চলা ধীরগতির হাজার হাজার তারামাছ এবং সি-আর্চিন পালানোর এক সেকেন্ড সময়ও পায় না। বরফের সেই জমাট বাঁধা শীতল স্রোত তাদের পুরো শরীর গিলে ফেলে জীবন্ত অবস্থায় পাথরের মতো জমিয়ে দেয়। ২০১১ সালে বিবিসি-র ক্যামেরাম্যানরা অ্যান্টার্কটিকার বরফের নিচে প্রথমবারের মতো এই ভয়ংকর দৃশ্য ক্যামেরাবন্দী করেন। বিজ্ঞানীরা এর নাম দিয়েছেন ব্রিনিকল, তবে অনেকে একে চেনেন ‘মৃত্যুর বরফ আঙুল’ হিসেবে। আমাদের গভীর সমুদ্রে পুষ্টি ও শীতল নোনা পানির ভারসাম্য বজায় রাখতে এই প্রাকৃতিক ফ্রিজার প্রতিনিয়ত কাজ করে চলেছে। সাগরের নিচে প্রকৃতির এই বরফের মৃত্যুফাঁদ কি আপনার কাছে সুন্দর লাগছে নাকি ভয়ংকর?",
+        "description": "অ্যান্টার্কটিকার জমাট বরফের নিচে তৈরি হওয়া রহস্যময় বরফের স্তম্ভ ব্রিনিকল কীভাবে কাজ করে? জানুন সাগরের তলদেশে নেমে আসা এই ভয়ংকর 'মৃত্যুর আঙুল' কীভাবে চোখের পলকে জীবন্ত প্রাণীদের বরফ বানিয়ে দেয়।",
+        "tags": [
+          "Brinicle",
+          "ব্রিনিকল",
+          "Antarctica mystery",
+          "Underwater icicle",
+          "Finger of Death",
+          "সাগরের রহস্য",
+          "Ocean science Bangla",
+          "Earth mysteries Bangla",
+          "Deep sea facts",
+          "Frozen Planet"
+        ],
+        "image_queries": [
+          "Antarctica sea ice",
+          "underwater ice stalactite",
+          "Antarctic ice shelf",
+          "sea ice brine channels",
+          "salt crystal ice",
+          "sinking brinicle",
+          "brinicle formation",
+          "underwater ice cylinder",
+          "brinicle touching seafloor",
+          "frozen starfish antarctica",
+          "sea urchins antarctica",
+          "brinicle time lapse"
+        ],
+        "title": "পানির নিচে এই বরফের স্তম্ভ সব প্রাণীকে পাথর বানায় কীভাবে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Icicle"
+        ]
+      },
+      "script_msg_id": 286,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-24T10:32:18+00:00"
+      }
     }
-  }
+  },
+  "learned": 739974
 }
