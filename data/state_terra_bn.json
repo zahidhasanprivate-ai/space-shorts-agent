@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383638,
+  "telegram_offset": 824383639,
   "next_job_id": 29,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -7423,7 +7423,7 @@
     },
     "28": {
       "id": "28",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T10:32:15+00:00",
       "script": {
         "topic": "The Brinicle: Underwater Finger of Death",
@@ -7931,7 +7931,7 @@
       "script_msg_id": 286,
       "video_msg_id": 297,
       "video_file_id": "BAACAgUAAxkDAAIBKWstNHQ7puCEX292m26QdnBjeYR0AAKnIgACWNhpVWGn37cjjS2HPQQ",
-      "youtube_id": null,
+      "youtube_id": "RCkTwwCHs4o",
       "parts": [],
       "part_voices": {},
       "clone": {
