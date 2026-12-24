@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235199,
-  "next_job_id": 25,
+  "next_job_id": 26,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -25,14 +25,10 @@
     "The Giant Siphonophore of Ningaloo",
     "The Morning Glory Cloud",
     "The Immortal Hydras",
-    "The Frozen Methane Bubbles of Lake Abraham"
+    "The Frozen Methane Bubbles of Lake Abraham",
+    "The Immortal Trees of Pando"
   ],
   "slots_done": {
-    "2026-12-17": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-18": [
       "06:20",
       "11:20",
@@ -62,6 +58,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-24": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -7275,6 +7274,47 @@
       "video_run": "51332470686",
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBBmsryfv41d8xQBzJTnVxjrmJzCULAAMlAAJ8XmBVxjn9vq8k8t89BA"
+    },
+    "25": {
+      "id": "25",
+      "status": "cloning",
+      "created": "2026-12-24T00:24:54+00:00",
+      "script": {
+        "topic": "The Immortal Trees of Pando",
+        "title": "The Forest That Is Actually One Single Living Being",
+        "script": "Imagine walking through a lush forest where every single tree is actually a clone of the one next to it. You look up at forty thousand identical trunks stretching toward the sky, but you are standing inside the body of a single organism. How does one tree grow to cover a hundred acres while keeping its identity a total secret? You are looking at Pando, a quaking aspen colony in Utah that weighs over thirteen million pounds. Beneath your boots, the soil hides a massive, tangled root system that connects every trunk like a giant living web. When one tree dies, the roots send up a new shoot to take its place. This cloning process lets the colony survive for thousands of years, long before human history even began. You might think these trees are separate individuals, but they share a genetic code that makes them identical twins on a massive scale. Think of your own skin cells constantly renewing themselves while your body remains the same person. The colony functions in this exact way, constantly shedding and regrowing its canopy to stay alive through droughts and fires. It breathes as one, shares nutrients through its roots, and resists the decay that kills normal forests. If you stood in the center, you would hear the wind rustling leaves that vibrate at the same frequency across the entire grove. This harmony is what keeps the organism steady while the climate shifts around it. The real mystery is how it stays so healthy while sharing the same DNA for millennia without genetic mutations taking over. It manages this by maintaining a perfect balance of root growth and surface maintenance that keeps every branch identical. This ancient giant proves that life does not always need complexity to survive for eons. It only needs the strength of a shared foundation and the patience to wait out the centuries. Your own life is a blink of an eye compared to the many millennia this forest has spent growing in one spot. If you could live to be ten thousand years old, what part of the world would you choose to guard and watch over?",
+        "description": "Discover the hidden truth behind Pando, an ancient aspen colony that functions as one massive, interconnected organism. We explore how this forest survives for thousands of years by cloning itself through a shared root network.",
+        "tags": [
+          "Pando",
+          "Nature",
+          "Biology",
+          "Trees",
+          "Ecology",
+          "Aspen",
+          "Forests",
+          "Science",
+          "Ancient Life",
+          "Utah"
+        ],
+        "image_queries": [
+          "quaking aspen forest",
+          "aspen root system",
+          "tree canopy",
+          "forest floor roots",
+          "aspen grove autumn",
+          "aerial view forest"
+        ]
+      },
+      "script_msg_id": 266,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-24T00:24:56+00:00"
+      }
     }
   }
 }
