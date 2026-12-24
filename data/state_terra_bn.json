@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383635,
+  "telegram_offset": 824383636,
   "next_job_id": 27,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -6890,7 +6890,7 @@
     },
     "26": {
       "id": "26",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-24T00:31:25+00:00",
       "script": {
         "topic": "Skaftafell Ice Cave Iceland",
@@ -7089,7 +7089,7 @@
       "script_msg_id": 265,
       "video_msg_id": 269,
       "video_file_id": "BAACAgUAAxkDAAIBDWssgcsBk71mfUUiRg256OR6RuSGAALQIgACWNhhVR4U5oQe8qevPQQ",
-      "youtube_id": null,
+      "youtube_id": "a29LOHTIays",
       "parts": [],
       "part_voices": {},
       "clone": {
