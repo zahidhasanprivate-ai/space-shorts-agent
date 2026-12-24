@@ -10428,7 +10428,7 @@
     },
     "45": {
       "id": "45",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-24T00:11:58+00:00",
       "script": {
         "topic": "White hole physics",
@@ -10454,18 +10454,216 @@
           "volcano eruption",
           "galaxy stars",
           "deep space"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "আপনি যদি ব্ল্যাক হোলে পড়েন, তবে আপনার শরীর এক পলকে সুতোর মতো লম্বা হয়ে চিরতরে হারিয়ে যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "কিন্তু এই সর্বনাশা গ্রাসের উল্টো পিঠে কি এমন কোনো জগৎ আছে, যা সবকিছু শুধু বমি করে উগরে দেয়?"
+          },
+          {
+            "type": "body",
+            "say": "পদার্থবিজ্ঞান বলে, জন্ম হতে পারে এক অদ্ভুত উল্টো দানবের, যার নাম হোয়াইট হোল।",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "asteroid",
+            "say": "ব্ল্যাক হোলের ভেতর পড়া আলো বা পদার্থ মহাকর্ষের টানে চিরবন্দী থাকে।"
+          },
+          {
+            "type": "footage",
+            "query": "Albert Einstein",
+            "label": "আইনস্টাইন",
+            "say": "অ্যালবার্ট আইনস্টাইনের সাধারণ আপেক্ষিকতার সমীকরণগুলো কাগজ কলমে উল্টে দিলে ফুটে ওঠে এক ভিন্ন ছবি।",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "দরজা",
+              "icon": "🚪"
+            },
+            "to": {
+              "text": "মহাবিশ্ব",
+              "icon": "✨"
+            },
+            "label": "উগরে দেওয়া",
+            "say": "ইকুয়েশনগুলো বলে, মহাবিশ্বের কোথাও না কোথাও এমন এক মুখ খোলা দরজা আছে, যা ভেতরে কিছু টানে না। বরং তার পেট থেকে গলগল করে বেরিয়ে আসে আলো, গ্যাস আর হারিয়ে যাওয়া গ্রহ নক্ষত্র।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "এই গোলকের গায়ে কোনো প্রবেশদ্বার নেই, আছে কেবল বাইরের দিকে ছিটকে যাওয়ার একমুখী রাস্তা।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "universe",
+            "say": "কাল্পনিক এই রূপকথার পেছনে লুকিয়ে আছে এক কঠিন গাণিতিক ধাঁধা।"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "say": "ব্ল্যাক হোলের ভেতরের অসীম ঘনত্বের বিন্দু বা সিঙ্গুলারিটি কেবল স্থান নয়, সময়েরও একটা শেষ সীমানা।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "সমীকরণের হিসেবে এই শেষ বিন্দুটাকেই যদি সময়ের ফিত উল্টে পেছনে চালানো হয়, তবে তা হুবহু হোয়াইট হোলের রূপ নেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic eruption",
+            "label": "আগ্নেয়গিরি",
+            "say": "আপনি যদি কখনো এর সামনে গিয়ে দাঁড়ান, তবে দেখতে পাবেন কোটি কোটি টন আলো আর ছাই আগ্নেয়গিরির লাভার মতো এক সেকেন্ডে চারদিকে ফেটে পড়ছে।",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "neutron_star",
+            "say": "ধাক্কা খেয়ে আপনার গায়ে লাগবে সেই প্রচণ্ড ঝাপটা, অথচ এর ভেতরে হাত বাড়িয়ে আপনি এক ফোঁটা ধুলোও ছুঁতে পারবেন না।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "বাইরের কোনো বস্তু এর গায়ের অদৃশ্য দেয়াল ভেদ করে ভেতরে ঢুকতেই পারে না।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "হোয়াইট হোল",
+              "icon": "🌀"
+            },
+            "to": {
+              "text": "শূন্যতা",
+              "icon": "🌌"
+            },
+            "label": "বেরিয়ে আসা",
+            "say": "কেবল ভেতর থেকে জিনিসপত্র বেরিয়ে এসে চারপাশের শূন্যতায় আছড়ে পড়তে থাকে।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "হোয়াইট হোল",
+                "icon": "🌀"
+              },
+              {
+                "text": "মহাবিশ্ব",
+                "icon": "🌌"
+              },
+              {
+                "text": "আয়নাঘর",
+                "icon": "✨"
+              }
+            ],
+            "say": "প্রকৃতির এই অদ্ভুত আয়নাঘর কি তবে মহাবিশ্বে সত্যি কোথাও লুকিয়ে আছে?"
+          },
+          {
+            "type": "footage",
+            "query": "historic telescope",
+            "label": "টেলিস্কোপ",
+            "say": "আইনস্টাইনের কাগজ বলছে হ্যাঁ, কিন্তু তার জীবনকালে এমন কোনো উগ্র দানব আকাশের বুকে ধরা দেয়নি।",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "এর কারণ হলো হোয়াইট হোল মহাজাগতিক নিয়মে বাঁচতেই পারে না।"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "from_label": "ছড়িয়ে থাকা",
+            "to_label": "কুঁকড়ে যাওয়া",
+            "say": "জন্ম নেওয়ার এক পলক পরেই চারপাশের ধূলিকণা আর গ্যাসের সামান্য টান খেয়ে এটি ভেতর থেকে কুঁকড়ে যায়।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "neutron_star",
+            "say": "মহাকর্ষের চাপে এটি আবার নিজের ভেতর মুচড়ে ঢুকে একসময় সাধারণ ব্ল্যাক হোলে বদলে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "Milky Way time-lapse",
+            "label": "রাতের আকাশ",
+            "say": "আপনি যদি রাতের আকাশে খালি চোখে তাকান, তবে দেখবেন কোটি কোটি বছর ধরে কেবল কালো গর্তগুলোই মহাশূন্যে রাজত্ব করছে।",
+            "body": "black_hole",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "জন্ম নেওয়ার সুযোগ না পেয়ে হোয়াইট হোল কেবল কাগজেই বেঁচে আছে, আর আমাদের কল্পনায় কাঁপন ধরাচ্ছে।"
+          },
+          {
+            "type": "footage",
+            "query": "question mark",
+            "label": "প্রশ্ন",
+            "say": "আজ কোন রহস্যের সমাধান চান কমেন্ট করে জানান।",
+            "body": "black_hole",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "ব্ল্যাক হোলের উল্টো পিঠ!",
+          "badge": "সাদা দানব",
+          "body": "black_hole"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Magic Forest",
+        "credits": [
+          "Anthony Quintano  from Mount Laurel, Uni (CC BY 2.0), Litli-Hrútur - Volcanic Eruption in Iceland J",
+          "Baranec (CC BY 4.0), A Sharp-Eyed Future for Historic Kitt Peak Te",
+          "Gamer noscope (CC BY 3.0), Milky Way Timelapse.webm",
+          "Mike Wetzel (CC BY 3.0), Milky Way in Glen Canyon National Recreation Area.webm",
+          "Taavi Niittee/Tõrva Astronoomiaklubi/Tõr (CC BY 4.0), Question mark nebula",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 806,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 810,
+      "video_file_id": "BAACAgUAAxkDAAIDKmsshTQDI9xAOwT1ic-axPQtxXuyAALyHwACZcRoVTwaqQhKVUh8PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-24T00:12:00+00:00"
-      }
+        "requested": "2026-12-24T00:12:00+00:00",
+        "file_id": "CQACAgUAAxkDAAIDKGsseooXev1s_SHINQ38M0KN018lAALCHwACZcRoVQOoBUVjmvGIPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDKGsseooXev1s_SHINQ38M0KN018lAALCHwACZcRoVQOoBUVjmvGIPQQ",
+      "video_run": "51486146834",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDK2sshTUw24ctmuWhBKUlu2NvuGQ9AALzHwACZcRoVUpH4PisTBEhPQQ"
     }
   },
   "settings": {
