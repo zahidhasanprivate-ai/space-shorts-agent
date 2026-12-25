@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182650,
-  "next_job_id": 30,
+  "next_job_id": 31,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -30,7 +30,8 @@
     "The Wandering Supermassive Black Holes of Galactic Centers",
     "The egg-shaped planet being eaten by its star",
     "The Fomalhaut b mystery",
-    "The Kordylewski Clouds"
+    "The Kordylewski Clouds",
+    "The star that orbits a black hole in minutes"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -64,7 +65,8 @@
       "16:15"
     ],
     "2026-12-25": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -8861,6 +8863,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBX2st5FFeCygZ2eKMBltQk2x60qx0AAIvIAACVPJwVdOXTcp0mpgKPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBYGst5FMCdjdJu7SXoLBZcFPEbbPdAAIwIAACVPJwVU-LBnLffvJlPQQ"
+    },
+    "30": {
+      "id": "30",
+      "status": "cloning",
+      "created": "2026-12-25T05:25:02+00:00",
+      "script": {
+        "topic": "The star that orbits a black hole in minutes",
+        "titles": [
+          "The Star That Orbits a Black Hole in Minutes",
+          "Why This Star Screams Around a Black Hole Every Forty Minutes",
+          "The Deadliest Race Track in the Center of Our Galaxy"
+        ],
+        "thumbnail_ideas": [
+          "Glowing star near black hole, text FAST ORBIT",
+          "Bright star whipping around dark sphere"
+        ],
+        "script": "You would burn to ash in seconds if you stood on the star called S two. Imagine a tiny glowing dot screaming around the invisible heart of our Milky Way. How can an entire star complete a full circle in just forty minutes? Deep in the galactic center sits a supermassive black hole weighing four million times more than our Sun. This invisible monster pulls with a grip so ferocious that nearby objects fall into a frantic race. The star plunges inward on a stretched path, diving closer to the dark void than Mercury sits from our Sun. Gravity speeds the star up, pulling it faster and faster until it hits nearly eight thousand kilometers per second. That speed equals traveling from London to New York in less than one single second. As the star whips past the black hole, space itself bends and twists around it like a whirlpool. Light stretching from its surface shifts red under the crushing pull, screaming away from the abyss. You would feel your bones stretch apart if you floated there, torn by the brutal tidal forces. Yet the star survives the plunge, looping back out into the dark cold to start the mad rush all over again. What other hidden monsters lurk in the silent center of our galaxy?",
+        "description": "Discover the incredible star orbiting the supermassive black hole at the center of our Milky Way at mind-bending speeds.",
+        "tags": [
+          "black hole",
+          "Milky Way",
+          "S2 star",
+          "galaxy center",
+          "astronomy",
+          "space science",
+          "gravity",
+          "supermassive black hole",
+          "stars",
+          "universe"
+        ],
+        "image_queries": [
+          "Milky Way center",
+          "supermassive black hole",
+          "bright star",
+          "galactic center",
+          "Mercury orbit",
+          "gravity simulation",
+          "London city aerial",
+          "spacetime grid",
+          "red shift light",
+          "tidal forces",
+          "star orbit loop",
+          "galaxy center core"
+        ],
+        "title": "The Star That Orbits a Black Hole in Minutes",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Sagittarius_A*",
+          "https://en.wikipedia.org/wiki/Supermassive_black_hole"
+        ]
+      },
+      "script_msg_id": 355,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T05:25:04+00:00"
+      }
     }
   },
   "reading": {
