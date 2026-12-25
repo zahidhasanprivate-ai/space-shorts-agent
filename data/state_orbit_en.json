@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182651,
+  "telegram_offset": 265182652,
   "next_job_id": 32,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -8868,7 +8868,7 @@
     },
     "30": {
       "id": "30",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T05:25:02+00:00",
       "script": {
         "topic": "The star that orbits a black hole in minutes",
@@ -9061,7 +9061,7 @@
       "script_msg_id": 355,
       "video_msg_id": 361,
       "video_file_id": "BAACAgUAAxkDAAIBaWsuKzrVJxR3xJ_RR-RYAuEEekSZAAJMIwACgSdwVYEXd5MP2wNEPQQ",
-      "youtube_id": null,
+      "youtube_id": "2G7ZYwt4RWs",
       "parts": [],
       "part_voices": {},
       "clone": {
