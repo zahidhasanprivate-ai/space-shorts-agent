@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 824383642,
-  "next_job_id": 31,
+  "telegram_offset": 824383643,
+  "next_job_id": 32,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -31,7 +31,8 @@
     "The Immortal Hydras",
     "The Brinicle: Underwater Finger of Death",
     "The Great Blue Hole of Belize",
-    "The singing sands of the Taklamakan Desert"
+    "The singing sands of the Taklamakan Desert",
+    "The Giant Sinkhole of Xiaozhai Tiankeng"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -66,7 +67,8 @@
     ],
     "2026-12-25": [
       "06:25",
-      "11:25"
+      "11:25",
+      "16:25"
     ]
   },
   "jobs": {
@@ -8227,7 +8229,7 @@
     },
     "30": {
       "id": "30",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T05:36:56+00:00",
       "script": {
         "topic": "The singing sands of the Taklamakan Desert",
@@ -8478,7 +8480,7 @@
       "script_msg_id": 314,
       "video_msg_id": 318,
       "video_file_id": "BAACAgUAAxkDAAIBPmsuFnNTDL_4nHBQ0u-2b10XHGazAAJgIgACZbdwVei74ZGxp_rbPQQ",
-      "youtube_id": null,
+      "youtube_id": "Bv8sIu3z68Y",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -8492,6 +8494,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBQGsuFnVWlDZp9Etsmw6UtydiH7eeAAJiIgACZbdwVZ6dwOtYewrzPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBP2suFnTchW4QArwOApDl2SZqUCSxAAJhIgACZbdwVVNVt9JAW5kcPQQ"
+    },
+    "31": {
+      "id": "31",
+      "status": "cloning",
+      "created": "2026-12-25T10:27:43+00:00",
+      "script": {
+        "topic": "The Giant Sinkhole of Xiaozhai Tiankeng",
+        "titles": [
+          "মাটির নিচে ৬৬২ মিটার গভীরে আস্ত এক গোপন জঙ্গল এল কোথা থেকে?",
+          "মাটির নিচে লুকানো অরণ্য: যেখানে অনায়াসে ডুববে দুটি আইফেল টাওয়ার!",
+          "পৃথিবীর গভীরতম পাতালপুরী শাওঝাই তিয়ানকেং-এর অবিশ্বাস্য রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "A colossal vertical limestone abyss with clouds swirling out of it to reveal a lush green jungle at the bottom, with bold text 'পাতালপুরীর গোপন বন!'",
+          "Looking straight up from the floor of a 660-meter deep stone pit toward a sliver of blue sky, with bold text 'মাটির নিচে জঙ্গল!'"
+        ],
+        "script": "চীনের এক কুয়াশাচ্ছন্ন পাহাড়ি বনের মধ্য দিয়ে হাঁটতে হাঁটতে হঠাৎ আপনার পায়ের নিচের মাটি উধাও হয়ে গেল! চোখের সামনে হা হয়ে খুলে গেল ৬৬২ মিটার গভীর এক খাড়া গহ্বর। এটি এত বিশালাকার যে এর ভেতর পুরো চল্লিশটি ফুটবল মাঠ অনায়াসে এঁটে যাবে, আর দুটি আইফেল টাওয়ার একের ওপর এক দাঁড় করালেও ওপরের কিনারায় পৌঁছাবে না। গর্তটির নাম শাওঝাই তিয়ানকেং; তিয়ানকেং অর্থ স্বর্গীয় কূপ। গরম চায়ের কাপ থেকে যেভাবে ধোঁয়া ওঠে, ঠিক সেভাবেই এই খাদের গভীর তলদেশ থেকে মেঘের কুণ্ডলী পাক খেয়ে ওপরে উঠে আসছে। কীভাবে আস্ত একটা পাহাড়ের বুক চিরে মাটির নিচে এমন অতল পাতালপুরী তৈরি হলো, আর সূর্যের আলো ছাড়া এর তলদেশে প্রাচীন এক বৃষ্টিবন কীভাবে টিকে রইল? এর শুরু হয়েছিল প্রায় এক লাখ বিশ হাজার বছর আগে, সম্পূর্ণ নীরবে। আকাশ থেকে যখনই বৃষ্টি ঝরে, সেই বৃষ্টির পানি বাতাসের কার্বন ডাই-অক্সাইড শুষে নিয়ে এক ধরণের প্রাকৃতিক মৃদু অ্যাসিডে রূপ নেয়। পাহাড়ি চুনাপাথরের ছোট ছোট ফাটল বেয়ে এই অ্যাসিড পানি মাটির গভীরে নামতে শুরু করে। ঠিক যেভাবে এক কাপ পানিতে চিনির দানা ধীরে ধীরে গলে বিলীন হয়ে যায়, সেভাবেই পানির অ্যাসিড হাজার হাজার বছর ধরে শক্ত চুনাপাথরের ক্যালসিয়াম কার্বনেটকে গলিয়ে দেয়। ধীরে ধীরে মাটির নিচে ফাঁকা হয়ে জন্ম নেয় এক দানবীয় অন্ধকার গুহা। গুহার মেঝের ওপর দিয়ে বয়ে চলে সাড়ে আট কিলোমিটার লম্বা এক তীব্র খরস্রোতা পাতাল নদী। এই প্রমত্তা নদী অবিরাম পাথরের তলদেশ ধুয়ে ক্ষয়ে নিতে থাকে। বছরের পর বছর পাথর ক্ষয়ে যেতে যেতে গুহার ছাদ এক সময় অত্যন্ত পাতলা হয়ে পড়ে। অবশেষে ছাদটি তার ওপরের লাখ লাখ টন পাথুরে মাটির ওজন আর ধরে রাখতে পারল না। এক প্রচণ্ড ভূমিকম্পের মতো গর্জনে পুরো ছাদ ধসে তলিয়ে গেল মাটির নিচে। সবচেয়ে অবিশ্বাস্য বিষয় হলো, এই ভয়ংকর ধস এক নতুন জগতের জন্ম দিল। ওপরের খোলা মুখ দিয়ে আলো প্রবেশ করায় খাদের নিচে জন্ম নিয়েছে এক গভীর চিরহরিৎ অরণ্য। সেখানে সূর্যের আলো দিনে খুব কম সময় থাকে, তাই গাছগুলো নিজেদের পাতাকে স্বাভাবিকের চেয়ে দ্বিগুণ বড় করে মেলে ধরেছে। খাদের তলদেশে বাস করছে বারোশরও বেশি প্রজাতির গাছপালা আর বিরল বন্যপ্রাণী। চারপাশের খাড়া পাথুরে দেয়াল বাইরের চরম তাপ বা ঠান্ডা থেকে এদের আগলে রাখে। কোনো যান্ত্রিক কোলাহলহীন এই আদিম পাতাল বনে একা রাত কাটানোর সাহস কি আপনার আছে?",
+        "description": "চীনের গভীর পাহাড়ে অবস্থিত শাওঝাই তিয়ানকেং হলো পৃথিবীর বৃহত্তম ও গভীরতম প্রাকৃতিক সিঙ্কহোল। ৬৬২ মিটার গভীর এই অতল খাদের তলদেশে সূর্যের আলো প্রায় পৌঁছায় না বললেই চলে, অথচ সেখানে টিকে রয়েছে এক আদিম বৃষ্টিবন। কীভাবে হাজার হাজার বছর ধরে চুনাপাথর গলে এই দানবীয় পাতালপুরী তৈরি হলো, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "Xiaozhai Tiankeng",
+          "giant sinkhole",
+          "তিয়ানকেং",
+          "পাতালপুরী",
+          "mystery sinkhole",
+          "underground forest",
+          "karst landscape",
+          "পৃথিবীর রহস্য",
+          "Chongqing sinkhole",
+          "Earth science Bangla"
+        ],
+        "image_queries": [
+          "Fengjie mountain forest",
+          "Xiaozhai Tiankeng sinkhole",
+          "Xiaozhai Tiankeng aerial",
+          "sinkhole mist clouds",
+          "Xiaozhai Tiankeng rim",
+          "acid rain limestone",
+          "karst limestone cave",
+          "underground river cave",
+          "limestone cave collapse",
+          "Xiaozhai Tiankeng forest",
+          "giant fern forest",
+          "sinkhole bottom view"
+        ],
+        "title": "মাটির নিচে ৬৬২ মিটার গভীরে আস্ত এক গোপন জঙ্গল এল কোথা থেকে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Xiaozhai_Tiankeng",
+          "https://en.wikipedia.org/wiki/Sinkhole"
+        ]
+      },
+      "script_msg_id": 326,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T10:27:44+00:00"
+      }
     }
   },
   "learned": 739974
