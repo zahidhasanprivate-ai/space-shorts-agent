@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818171,
-  "next_job_id": 48,
+  "next_job_id": 49,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -48,14 +48,10 @@
     "The Loneliest Black Hole: Wandering Black Holes",
     "White hole physics",
     "The scale and mystery of Voyager 1's Golden Record",
-    "K2-18b Ocean Planet Life Signature"
+    "K2-18b Ocean Planet Life Signature",
+    "James Webb Space Telescope seeing the first galaxies"
   ],
   "slots_done": {
-    "2026-12-18": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-19": [
       "06:10",
       "11:10",
@@ -85,6 +81,9 @@
       "06:10",
       "11:10",
       "16:10"
+    ],
+    "2026-12-25": [
+      "06:10"
     ]
   },
   "jobs": {
@@ -11342,6 +11341,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDQGstLnDoEViYF-NGTRV1KRQwTS7tAAJlIgACZcRoVQiV2hkdIMtVPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDQWstLnGOwnzN2NJT1PnDe4v7RIicAAJmIgACZcRoVRjJzdDmHJnhPQQ"
+    },
+    "48": {
+      "id": "48",
+      "status": "cloning",
+      "created": "2026-12-25T00:15:10+00:00",
+      "script": {
+        "topic": "James Webb Space Telescope seeing the first galaxies",
+        "titles": [
+          "মহাবিশ্বের প্রথম গ্যালাক্সিগুলো কি আমাদের ফাঁকি দিচ্ছে?",
+          "জেমস ওয়েব টেলিস্কোপ দেখল ১৩০০ কোটি বছর আগের আলো!",
+          "মহাকাশের গভীরে লুকিয়ে থাকা বিগ ব্যাংয়ের প্রথম সকাল"
+        ],
+        "thumbnail_ideas": [
+          "James Webb mirror reflecting deep space stars with 3 Bangla words: প্রথম আলোর জন্ম",
+          "Golden honeycomb mirror of space telescope with 2 Bangla words: আদি গ্যালাক্সি"
+        ],
+        "script": "আপনার ঘরের বারান্দায় বসে রাতের আকাশ দেখলে কি মনে হয়, এই তারাগুলো বুঝি চিরকালের? আসলে আপনি যখন আকাশের দিকে তাকান, তখন আপনি বর্তমানকে নয়, অতীতের এক একটি ভূতকে দেখছেন। রাতের ওই আলো আমাদের কাছে পৌঁছাতে কোটি কোটি বছর সময় নেয়। তাহলে প্রশ্ন জাগে, মহাবিশ্বের একদম প্রথম আলো কেমন দেখতে ছিল? এই রহস্য ভেদ করতে মানুষের তৈরি সবচেয়ে শক্তিশালী চোখ জেমস ওয়েব স্পেস টেলিস্কোপ এখন মহাশূন্যে ভাসছে। আপনি যদি এই টেলিস্কোপের জায়গায় দাঁড়িয়ে মহাকাশের দিকে তাকাতেন, তবে আপনার চোখে পড়ত ঘুটঘুটে অন্ধকার এক মহাসমুদ্র। সেই অন্ধকারের বুকে হঠাৎ জ্বলে উঠছে হাজার হাজার লাল দানব গ্যালাক্সি। আলো যখন আমাদের কাছে আসার জন্য পথ চলা শুরু করেছিল, তখন পৃথিবী বা সূর্যের কোনো অস্তিত্বই ছিল না। মহাবিশ্বের বয়স তখন মাত্র ত্রিশ কোটি বছর, যা মানুষের একটি মাত্র জীবনের তুলনায় কোটি গুণ বড়। বিগ ব্যাংয়ের পর এই প্রথম তারাগুলো হাইড্রোজেন গ্যাস দিয়ে তৈরি হতে শুরু করেছিল। গ্যাস ঘনীভূত হয়ে প্রচণ্ড চাপে তেতে ওঠে, তারপর হুট করে ধামাকা দিয়ে জ্বলে ওঠে প্রথম প্রদীপ। এই প্রথম তারাগুলোর ভর ছিল আমাদের সূর্যের চেয়ে শত গুণ বেশি, তাই তারা অত্যন্ত গরম ও উজ্জ্বল আলো ছড়াত। তীব্র আলোয় সেই প্রাচীন গ্যালাক্সিগুলো থেকে অতিবেগুনি রশ্মি চারদিকে ছড়িয়ে পড়েছিল। গ্যাস মেঘ ভেদ করে সেই আলো আমাদের কাছে আসার সময় মহাকাশের প্রসারণের কারণে লাল রঙে বদলে গেছে। বিজ্ঞানীরা সেই লাল আলো মাপেই বুঝতে পেরেছেন, এই গ্যালাক্সিগুলো ১৩৪০ কোটি বছর আগের পুরনো এক জগৎ। আজকের এই বিশাল ব্রহ্মাণ্ডের প্রতিটি তারা আর গ্যালাক্সির জন্ম হয়েছিল ওই আদিম শিশু গ্যালাক্সিগুলোর হাত ধরেই। আপনি প্রতিদিন যে আলো গায়ে মাখেন, তার সুদূর পূর্বপুরুষ লুকিয়ে আছে এই প্রাচীন আলোর কণিকায়। আপনার মতে, মহাবিশ্বের শুরুর এই প্রথম তারাগুলোর আলো কি আবার কোনো দিন নিভে যাবে?",
+        "description": "জেমস ওয়েব স্পেস টেলিস্কোপের সাহায্যে বিজ্ঞানীরা আবিষ্কার করেছেন মহাবিশ্বের একদম প্রথম গ্যালাক্সিগুলো। ১৩৪০ কোটি বছর আগের সেই প্রাচীন আলো দেখতে কেমন, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "James Webb Space Telescope",
+          "First Galaxies",
+          "Universe Birth",
+          "Big Bang",
+          "Space Mystery",
+          "মহাকাশ",
+          "জেমস ওয়েব টেলিস্কোপ",
+          "গ্যালাক্সি",
+          "বিগ ব্যাং",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "night sky stars",
+          "James Webb Space Telescope",
+          "deep space black background",
+          "galaxy cluster",
+          "hydrogen gas cloud",
+          "star formation nebula",
+          "massive star",
+          "ultraviolet light space",
+          "red shifted galaxy",
+          "ancient universe",
+          "cosmic web",
+          "deep field stars"
+        ],
+        "title": "মহাবিশ্বের প্রথম গ্যালাক্সিগুলো কি আমাদের ফাঁকি দিচ্ছে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+          "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+        ]
+      },
+      "script_msg_id": 838,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T00:15:12+00:00"
+      }
     }
   },
   "settings": {
