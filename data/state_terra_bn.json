@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 824383639,
-  "next_job_id": 30,
+  "telegram_offset": 824383640,
+  "next_job_id": 31,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -30,7 +30,8 @@
     "Skaftafell Ice Cave Iceland",
     "The Immortal Hydras",
     "The Brinicle: Underwater Finger of Death",
-    "The Great Blue Hole of Belize"
+    "The Great Blue Hole of Belize",
+    "The singing sands of the Taklamakan Desert"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -64,7 +65,8 @@
       "16:25"
     ],
     "2026-12-25": [
-      "06:25"
+      "06:25",
+      "11:25"
     ]
   },
   "jobs": {
@@ -8220,8 +8222,69 @@
       "voice_file_id": "CQACAgUAAxkDAAIBMmsty2FANSE9O9H726coBi40TPWDAAJxJAACWNhpVXub1sZKgNx5PQQ",
       "video_run": "51704437688",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIBNWst1EYbaRsuC-31unrSus-zOiLeAAKUJAACWNhpVSXes6MQd5YZPQQ",
-      "thumb2_file_id": "BQACAgUAAxkDAAIBNmst1Ee3qi0W8wgRBUGrsfvU61u7AAKVJAACWNhpVV6JYhL6DtUpPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIBNmst1Ee3qi0W8wgRBUGrsfvU61u7AAKVJAACWNhpVV6JYhL6DtUpPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBNWst1EYbaRsuC-31unrSus-zOiLeAAKUJAACWNhpVSXes6MQd5YZPQQ"
+    },
+    "30": {
+      "id": "30",
+      "status": "cloning",
+      "created": "2026-12-25T05:36:56+00:00",
+      "script": {
+        "topic": "The singing sands of the Taklamakan Desert",
+        "titles": [
+          "মরুভূমির বালু কেন গান গায়? অদ্ভুত এই শব্দের রহস্য",
+          "তাকলামাকান মরুভূমিতে শোনা যায় বালুর অদ্ভুত সুর",
+          "বালু যখন কথা বলে: মরুভূমির সেই রহস্যময় শব্দ"
+        ],
+        "thumbnail_ideas": [
+          "Golden sand dunes with sound wave visual, 'বালুর গান'",
+          "Wide shot of vast desert, 'অজানা মরুভূমি'"
+        ],
+        "script": "আপনি মরুভূমির বিশাল বালুর পাহাড়ের ওপর দাঁড়িয়ে আছেন, যেখানে হঠাৎ চারপাশ কেঁপে উঠল এক গম্ভীর সুরের শব্দে। পায়ের নিচের বালু যেন জীবন্ত হয়ে আপনার সাথে কথা বলছে, কিন্তু এর কারণ কী? তাকলামাকান মরুভূমিতে বায়ুপ্রবাহ যখন বালুকণাকে একে অপরের সাথে ঘষায়, তখন এই অবিশ্বাস্য ঘটনার সৃষ্টি হয়। প্রতিটি বালুকণা মাইক্রোস্কোপের নিচে দেখলে দেখবেন তাদের গায়ে ছোট ছোট গর্ত রয়েছে, অনেকটা সিরামিকের তৈরি বাটির মতো। বাতাস যখন এই বালুর ওপর দিয়ে বয়ে যায়, তখন এই গর্তগুলো ছোট ছোট ফাঁদ হিসেবে কাজ করে। হাজার হাজার বালুকণা একে অপরের ওপর আছড়ে পড়ার সময় এক ধরনের কম্পন তৈরি হয়। একটি বালুকণা যদি আপনার হাতে থাকা ছোট চিনির দানা হয়, তবে এই মরুভূমি যেন কোটি কোটি চিনির দানার এক বিশাল সংগীতের আসর। শব্দগুলো মিলেমিশে বাতাসের ঝাপটায় একটি অর্কেস্ট্রার মতো গম্ভীর সুর তৈরি করে। আপনি যদি সেই মুহূর্তে বালুর ওপর পা রাখেন, তবে আপনার পায়ের চাপের ফলে বালুকণার ঘর্ষণের গতি বেড়ে যায়, যা শব্দের তীক্ষ্ণতা আরও বাড়িয়ে দেয়। এই শব্দ অনেকটা পুরনো গিটারের তারে টোকা দেওয়ার মতো, যা মাইলের পর মাইল দূরের মানুষের কানেও পৌঁছাতে পারে। বিজ্ঞানীরা পরীক্ষা করে দেখেছেন যে, বালুর আর্দ্রতা যদি বেশি থাকে তবে এই ঘর্ষণ বাধা পায়, তাই শুধু শুষ্ক মরুভূমিতেই এমন সংগীত শোনা সম্ভব। মরুভূমির এই বালুগুলো অন্য কোথাও নিয়ে গেলে সেগুলো আর শব্দ করবে না, কারণ তাদের সেই বিশেষ আকার এবং ঘর্ষণের পরিবেশ সেখানে নেই। প্রকৃতি যে নিজের নিয়মেই সুর সৃষ্টি করতে পারে, এটি তারই এক জাদুকরী উদাহরণ। এই বিশাল নিস্তব্ধতায় বালুর এমন আওয়াজ শোনা আপনার জন্য কেমন অভিজ্ঞতার হতো?",
+        "description": "তাকলামাকান মরুভূমির বালুকণা কেন এবং কীভাবে গান গায়, তার বৈজ্ঞানিক রহস্য নিয়ে এই ভিডিও। বালুর গঠন এবং বাতাসের ঘর্ষণে কীভাবে এমন সুর তৈরি হয়, তা সহজভাবে বোঝানো হয়েছে।",
+        "tags": [
+          "মরুভূমি",
+          "তাকলামাকান",
+          "প্রকৃতি",
+          "রহস্য",
+          "বিজ্ঞান",
+          "Desert Mystery",
+          "Singing Sands",
+          "Taklamakan",
+          "Science Facts",
+          "Natural Phenomenon",
+          "Geography"
+        ],
+        "image_queries": [
+          "Taklamakan Desert aerial view",
+          "sand dunes texture",
+          "sand grain microscope",
+          "wind blowing sand",
+          "desert storm",
+          "sand friction diagram",
+          "musical sound wave",
+          "human footprints in sand",
+          "old guitar strings",
+          "dry sand surface",
+          "sand dunes sunset",
+          "vast desert landscape"
+        ],
+        "title": "মরুভূমির বালু কেন গান গায়? অদ্ভুত এই শব্দের রহস্য",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Moving_Sands",
+          "https://en.wikipedia.org/wiki/Oleshky_Sands"
+        ]
+      },
+      "script_msg_id": 314,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T05:36:58+00:00"
+      }
     }
   },
   "learned": 739974
