@@ -11932,7 +11932,7 @@
     },
     "50": {
       "id": "50",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T10:30:58+00:00",
       "script": {
         "topic": "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
@@ -11977,19 +11977,323 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Cretaceous–Paleogene_extinction_event",
           "https://en.wikipedia.org/wiki/Chicxulub_crater"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Chicxulub crater aerial",
+            "say": "প্রায় ছয় কোটি ষাট লাখ বছর আগে,",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "মাউন্ট এভারেস্টের সমান বড় একটি পাথর মহাকাশ থেকে পৃথিবীর বুকে আঘাত হানে।",
+            "shot": "impact"
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 1000.0,
+            "small_label": "গ্রহাণু",
+            "big_label": "পৃথিবী",
+            "say": "মাত্র দশ কিলোমিটার চওড়া এই পাথরটি কীভাবে পুরো পৃথিবীর ৭৫ শতাংশ প্রাণ চিরতরে মুছে দিয়েছিল?"
+          },
+          {
+            "type": "footage",
+            "query": "Yucatan coastline",
+            "say": "আঘাতস্থলটির নাম চিকশুলুব।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "meteorite impact simulation",
+            "say": "এটি ঘণ্টায় প্রায় ৭০ হাজার কিলোমিটার বেগে মেক্সিকোর সাগরে আছড়ে পড়ে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "বন্দুকের গুলি",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "গ্রহাণু",
+                "value": 20.0,
+                "display": "২০ গুণ"
+              }
+            ],
+            "say": "এই গতি সাধারণ বন্দুকের গুলির চেয়েও বিশ গুণ বেশি।"
+          },
+          {
+            "type": "shot",
+            "body": "earth",
+            "say": "সংঘর্ষের এক সেকেন্ডের ভেতর সাগরের জল আর ভূত্বক বাষ্প হয়ে যায়।",
+            "shot": "impact"
+          },
+          {
+            "type": "body",
+            "say": "সেখানে তৈরি হয় প্রায় বিশ কিলোমিটার গভীর এক গর্ত, যা দুটি এভারেস্টকে ওপর-নিচ রাখলেও অনায়াসে ঢেকে ফেলবে।",
+            "body": "asteroid"
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "sun",
+            "ratio": 1000.0,
+            "small_label": "পারমাণবিক বোমা",
+            "big_label": "গ্রহাণুর শক্তি",
+            "say": "এই আঘাতের শক্তি ছিল হিরোশিমার পারমাণবিক বোমার চেয়ে একশো কোটি গুণ বেশি।"
+          },
+          {
+            "type": "explosion",
+            "body": "earth",
+            "say": "বিস্ফোরণের সাথে সাথে আকাশে উঠে যায় কোটি কোটি টন গলিত পাথর ও ধূলিকণা।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "সংঘর্ষ",
+                "icon": "💥"
+              },
+              {
+                "text": "শক্তিশালী শকওয়েভ",
+                "icon": "🌊"
+              },
+              {
+                "text": "গাছপালা ধ্বংস",
+                "icon": "🌲"
+              }
+            ],
+            "say": "তীব্র শকওয়েভ হাজার কিলোমিটার দূরের গাছপালা গুঁড়িয়ে দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "tsunami waves",
+            "say": "সাগরে জেগে ওঠে একশো মিটার উঁচু দানবীয় সুনামি, যা যেকোনো ত্রিশ তলা ভবনের চেয়েও উঁচু।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "meteor shower atmosphere",
+            "say": "কিন্তু আসল ধ্বংসযজ্ঞ শুরু হয় এর একটু পর।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "travel",
+            "vehicle": "light",
+            "say": "মহাকাশের সীমানায় পৌঁছে যাওয়া সেই গলিত পাথরের টুকরোগুলো বৃষ্টির মতো পৃথিবীর বায়ুমণ্ডলে ফিরে আসে।"
+          },
+          {
+            "type": "shot",
+            "body": "earth",
+            "say": "বাতাসের সাথে এদের প্রচণ্ড ঘর্ষণে আকাশ লাল হয়ে ওঠে।",
+            "shot": "planet"
+          },
+          {
+            "type": "body",
+            "say": "বায়ুমণ্ডলের তাপমাত্রা বেড়ে দাঁড়ায় আড়াইশো ডিগ্রি সেলসিয়াসে।",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "forest fire",
+            "say": "খোলা আকাশের নিচে থাকা প্রতিটি গাছপালা ও প্রাণী যেন ফুটন্ত চুলার তাপে পুড়ে ছাই হয়ে যায়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "volcanic ash cloud",
+            "say": "এরপর নেমে আসে আরও বড় বিপর্যয়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "মাটির ভেতর থাকা সালফারযুক্ত পাথর পুড়ে তৈরি করে ঘন সালফারের মেঘ।",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "dark night sky",
+            "say": "ধুলো আর ধোঁয়ায় সূর্যের আলো পুরোপুরি ঢেকে যায়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "total solar eclipse sky",
+            "other": "dark sky night",
+            "say": "দিন রূপ নেয় নিকষ কালো এক চিরস্থায়ী রাতে।",
+            "body": "asteroid"
+          },
+          {
+            "type": "body",
+            "say": "সূর্যের আলো না থাকায় পৃথিবীজুড়ে তাপমাত্রার তীব্র পতন ঘটে, তৈরি হয় এক হিমশীতল শীতকাল।",
+            "query": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "withered plants",
+            "say": "আলোর অভাবে বনের গাছপালা খাদ্য তৈরি করতে না পেরে শুকিয়ে মরে যায়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "dinosaur fossil",
+            "say": "উদ্ভিদ হারিয়ে খাবারের অভাবে একে একে মারা পড়ে বিশালাকার তৃণভোজী ডাইনোসরগুলো।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "carnivore dinosaur",
+            "say": "শিকার না পেয়ে তাদের পথ ধরে নিশ্চিহ্ন হয়ে যায় টি-রেক্সের মতো হিংস্র মাংসাশী প্রাণীরাও।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "উদ্ভিদ মৃত্যু",
+                "icon": "🌿"
+              },
+              {
+                "text": "তৃণভোজী প্রজাতি",
+                "icon": "🦕"
+              },
+              {
+                "text": "মাংসাশী প্রজাতি",
+                "icon": "🦖"
+              },
+              {
+                "text": "খাদ্যশৃঙ্খল পতন",
+                "icon": "💀"
+              }
+            ],
+            "say": "পুরো খাদ্যশৃঙ্খল তাসের ঘরের মতো ভেঙে পড়ে।"
+          },
+          {
+            "type": "footage",
+            "query": "small mammal fossil",
+            "say": "তাহলে প্রাণ কীভাবে টিকল?",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "burrowing small animal",
+            "say": "মাটির নিচে গর্তে লুকিয়ে থাকা ছোট স্তন্যপায়ী প্রাণীরাই পচা পাতা ও পোকামাকড় খেয়ে কোনোমতে টিকে ছিল।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "স্তন্যপায়ী",
+                "display": "৬ কোটি বছর",
+                "icon": "🐭"
+              },
+              {
+                "text": "বিবর্তন",
+                "display": "কোটি বছর",
+                "icon": "🐒"
+              },
+              {
+                "text": "মানবজাতি",
+                "display": "বর্তমান",
+                "icon": "👤"
+              }
+            ],
+            "say": "সেই খুদে প্রাণীদের থেকেই পরবর্তী কোটি বছরে জন্ম নেয় মানুষ প্রজাতি।"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "গ্রহাণুর আঘাত",
+                "display": "৬ কোটি বছর",
+                "icon": "☄️"
+              },
+              {
+                "text": "মানুষের অস্তিত্ব",
+                "display": "বর্তমান",
+                "icon": "🐒"
+              }
+            ],
+            "say": "ওই পাথরটি আঘাত না করলে পৃথিবীতে হয়তো মানুষের অস্তিত্বই থাকত না।"
+          },
+          {
+            "type": "footage",
+            "query": "space telescope",
+            "mark": "question",
+            "say": "ভবিষ্যতে এমন কোনো দানবীয় গ্রহাণু ধেয়ে এলে, আধুনিক মানবজাতি কি নিজেদের রক্ষা করতে পারবে?",
+            "body": "asteroid",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "পৃথিবীর ৭৫% জীবন ধ্বংস করল যেভাবে",
+          "badge": "৭৫%",
+          "body": "asteroid"
+        },
+        "thumbnail2": {
+          "text": "ডাইনোসর বিলুপ্তির আসল রহস্য",
+          "badge": "৬৬০ লাখ",
+          "body": "earth"
+        },
+        "mood": "tense",
+        "setting": "fire",
+        "music": "Satiate - only strings",
+        "credits": [
+          "ErikAbner (CC BY 4.0), Kaali impact crater",
+          "Steve Jurvetson (CC BY 2.0), Wad Alhath aubrite pegmatite (52304152706)",
+          "PJeganathan (CC BY 4.0), Forest fire in uttarkhashi JEG8058",
+          "Thomas Bresson (CC BY 3.0), 2011-08-27 22-23-58-nightscape-under-clouds",
+          "Ckoerner (CC BY 4.0), A view of the sky in Jackson, Missouri as the total solar eclipse pass",
+          "Stiller Beobachter  from Ansbach, German (CC BY 2.0), Withered - Flickr - Stiller Beobachter",
+          "Stiller Beobachter  from Ansbach, German (CC BY 2.0), Withered and dry - Flickr - Stiller Beobachte",
+          "Andrew Allen (CC BY 4.0), Antechinus flavipes 227282777",
+          "ArniGael (CC BY-SA 4.0), Fagradalsfjall volcano eruption (helicopter view).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 858,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 864,
+      "video_file_id": "BAACAgUAAxkDAAIDYGsueEm0uMXXW4eNDwQcDneZsSWiAAKJJQACqXV5VdShtN8ctk_hPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-25T12:02:29+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIDXmsubdyR9B5IjKLManHhOkxjaNnCAAJnJQACqXV5VR0lKcwMSNxrPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDXmsubdyR9B5IjKLManHhOkxjaNnCAAJnJQACqXV5VR0lKcwMSNxrPQQ",
+      "video_run": "51791647939",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDYWsueFVjDB7H7ftArc9GcDU4glFOAAKLJQACqXV5VYiW54eTtDTWPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDYmsueGDMiHrYxIs9g8_M3iQSBgUSAAKMJQACqXV5Vd0daFpBVEQdPQQ"
     }
   },
   "settings": {
