@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235206,
+  "telegram_offset": 749235211,
   "next_job_id": 32,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -9387,7 +9387,7 @@
     },
     "30": {
       "id": "30",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T05:31:24+00:00",
       "script": {
         "topic": "The migrating desert of Lençóis Maranhenses",
@@ -9662,7 +9662,7 @@
       "script_msg_id": 318,
       "video_msg_id": 322,
       "video_file_id": "BAACAgUAAxkDAAIBQmsuHCCNx3p9gQz0R9KQKEtw-qJtAAK6KQACwqBxVRiM046LUy4xPQQ",
-      "youtube_id": null,
+      "youtube_id": "690eH1L7CFA",
       "parts": [],
       "part_voices": {},
       "clone": {
