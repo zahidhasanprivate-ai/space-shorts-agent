@@ -8866,7 +8866,7 @@
     },
     "30": {
       "id": "30",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T05:25:02+00:00",
       "script": {
         "topic": "The star that orbits a black hole in minutes",
@@ -8911,19 +8911,169 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Sagittarius_A*",
           "https://en.wikipedia.org/wiki/Supermassive_black_hole"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Sagittarius A star cluster",
+            "say": "You would burn to ash in seconds if you stood on the star called S two.",
+            "other": "",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "victim": "blue_star",
+            "say": "Imagine a tiny glowing dot screaming around the invisible heart of our Milky Way.",
+            "shot": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Orbit time",
+                "display": "40",
+                "icon": "⭐"
+              },
+              {
+                "text": "Normal star",
+                "display": "300000",
+                "icon": "⌛"
+              }
+            ],
+            "on": [
+              "How can an entire star complete a full circle in just forty minutes?"
+            ],
+            "say": "How can an entire star complete a full circle in just forty minutes?"
+          },
+          {
+            "type": "footage",
+            "query": "galactic center radio waves",
+            "say": "Deep in the galactic center sits a supermassive black hole weighing four million times more than our Sun.",
+            "other": "",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "body": "black_hole",
+            "orbiter": "blue_star",
+            "say": "This invisible monster pulls with a grip so ferocious that nearby objects fall into a frantic race.",
+            "shot": "gravity"
+          },
+          {
+            "type": "orbit",
+            "center": "black_hole",
+            "orbiter": "blue_star",
+            "say": "The star plunges inward on a stretched path,"
+          },
+          {
+            "type": "distance",
+            "from": "black_hole",
+            "to": "blue_star",
+            "from_label": "Black Hole",
+            "to_label": "Star S2",
+            "say": "diving closer to the dark void than Mercury sits from our Sun."
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "speed",
+            "value": 8000.0,
+            "ref_value": 30.0,
+            "display": "8000 km/s",
+            "ref_display": "30 km/s",
+            "label": "Star Speed",
+            "ref_label": "Earth Speed",
+            "on": [
+              "nearly eight thousand kilometers per second."
+            ],
+            "say": "Gravity speeds the star up, pulling it faster and faster until it hits nearly eight thousand kilometers per second."
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "blue_star",
+            "ratio": 100.0,
+            "small_label": "London",
+            "big_label": "New York",
+            "say": "That speed equals traveling from London to New York in less than one single second."
+          },
+          {
+            "type": "shot",
+            "victim": "blue_star",
+            "say": "As the star whips past the black hole, space itself bends and twists around it like a whirlpool.",
+            "shot": "black_hole"
+          },
+          {
+            "type": "footage",
+            "query": "gravitational lensing simulation",
+            "say": "Light stretching from its surface shifts red under the crushing pull, screaming away from the abyss.",
+            "other": "",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Tidal Gravity",
+            "out_label": "Internal Pressure",
+            "wins": "in",
+            "on": [
+              "torn by the brutal tidal forces."
+            ],
+            "say": "You would feel your bones stretch apart if you floated there, torn by the brutal tidal forces.",
+            "body": "blue_star"
+          },
+          {
+            "type": "orbit",
+            "center": "black_hole",
+            "orbiter": "blue_star",
+            "say": "Yet the star survives the plunge, looping back out into the dark cold to start the mad rush all over again."
+          },
+          {
+            "type": "shot",
+            "place": "true",
+            "say": "What other hidden monsters lurk in the silent center of our galaxy?",
+            "shot": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "ORBITING A BLACK HOLE",
+          "badge": "40 MINS",
+          "body": "black_hole"
+        },
+        "thumbnail2": {
+          "text": "FASTEST STAR EVER",
+          "badge": "8000 KM/S",
+          "body": "blue_star"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Static Motion",
+        "credits": [
+          "ESO/S. Guisard ( www.eso.org/~sguisard ) (CC BY 4.0), Guisard - Milky Way",
+          "EHT Collaboration (CC BY 4.0), A view of the Milky Way supermassive black ho",
+          "AlZinki (CC BY 2.0), Milky way, center France - Flickr - AlZinki",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 355,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 361,
+      "video_file_id": "BAACAgUAAxkDAAIBaWsuKzrVJxR3xJ_RR-RYAuEEekSZAAJMIwACgSdwVYEXd5MP2wNEPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-25T06:31:36+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBZ2suINj7NVORbhBnC35HqjsI-ZLWAAI5IwACgSdwVfvjiXk9vVccPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBZ2suINj7NVORbhBnC35HqjsI-ZLWAAI5IwACgSdwVfvjiXk9vVccPQQ",
+      "video_run": "51750777609",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBamsuKzs3CUhtDhhE-kBsKZzDKHZPAAJNIwACgSdwVR-nSKtsIZnEPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBa2suKz1prwXNR8JRELrz1mA3u9wTAAJOIwACgSdwVeAyZ5nsg7hmPQQ"
     }
   },
   "reading": {
