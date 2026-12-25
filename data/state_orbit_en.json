@@ -9079,7 +9079,7 @@
     },
     "31": {
       "id": "31",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T10:27:44+00:00",
       "script": {
         "topic": "Theia impact and alien planet remnants inside Earth",
@@ -9123,18 +9123,544 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Fictional_planets_of_the_Solar_System",
           "https://en.wikipedia.org/wiki/Planet"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Four and a half billion years ago,",
+            "query": "Earth from space",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "say": "you could have looked up and watched an entire planet crash directly into Earth."
+          },
+          {
+            "type": "footage",
+            "say": "That doomed world was called Theia,",
+            "query": "Mars surface",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "mars",
+            "big": "earth",
+            "ratio": 1.88,
+            "small_label": "Theia",
+            "big_label": "Earth",
+            "say": "and it was the size of Mars."
+          },
+          {
+            "type": "footage",
+            "say": "How could two full-sized planets slam together,",
+            "query": "meteor crater Arizona",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "yet you are standing safely here today?",
+            "query": "walking shoes street",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The answer hides right beneath your shoes.",
+            "query": "drilling rig ground",
+            "view": "follow",
+            "mark": "down",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "earth",
+            "say": "Back then, our young solar system was a chaotic demolition derby."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "Theia shared Earth's orbit"
+          },
+          {
+            "type": "explain",
+            "say": "until gravity nudged it onto a direct collision course.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Shared Orbit",
+                "body": "earth"
+              },
+              {
+                "text": "Gravity Pull",
+                "icon": "🧲"
+              },
+              {
+                "text": "Collision Course",
+                "icon": "💥"
+              }
+            ],
+            "on": [
+              "until",
+              "nudged",
+              "collision"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "value": "10 km/s",
+            "on": [
+              "ten"
+            ],
+            "say": "It struck Earth sideways at ten kilometers per second,"
+          },
+          {
+            "type": "explain",
+            "say": "faster than ten rifle bullets combined.",
+            "show": "meter",
+            "what": "speed",
+            "ref_value": 1.0,
+            "ref_display": "1 km/s",
+            "ref_label": "Rifle Bullet",
+            "value": 10.0,
+            "display": "10 km/s",
+            "label": "Theia Impact",
+            "on": [
+              "rifle",
+              "faster"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The blow did not shatter our world like glass.",
+            "query": "broken windshield glass",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, the energy flash melted both planets",
+            "query": "Kilauea lava fountain",
+            "view": "wide",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "into a glowing soup of molten rock.",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "Solid Crust",
+            "to_label": "Magma Ocean",
+            "on": [
+              "soup",
+              "molten"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "A massive cloud of vapor and liquid metal blasted into orbit around Earth.",
+            "query": "volcanic ash plume",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you floated in space watching this,",
+            "query": "spacewalk astronaut helmet",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "you would see that ring of debris stretch out for thousands of miles,"
+          },
+          {
+            "type": "footage",
+            "say": "narrower than Saturn's rings today.",
+            "query": "Voyager Saturn flyby",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "Gravity immediately went to work on the cloud."
+          },
+          {
+            "type": "footage",
+            "say": "Hot fragments bumped together, stuck,",
+            "query": "aggregate rock specimen",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "and pulled in neighboring stones like a rolling snowball.",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Dust Cloud",
+                "display": "Day 1",
+                "icon": "🪨"
+              },
+              {
+                "text": "Accretion Ring",
+                "display": "Day 2",
+                "icon": "☄️"
+              },
+              {
+                "text": "Early Moon",
+                "display": "Day 5",
+                "body": "moon"
+              }
+            ],
+            "on": [
+              "pulled",
+              "stones",
+              "snowball"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "Computer models show this swirling rubble gathered into our Moon in just a few days,"
+          },
+          {
+            "type": "footage",
+            "say": "cooling into the white sphere you see tonight.",
+            "query": "full moon telescope",
+            "view": "reveal",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Yet, half the mystery remained.",
+            "query": "geology laboratory microscope",
+            "view": "close",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "mars",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Core"
+            ],
+            "on": [
+              "Mars-sized",
+              "dense",
+              "iron"
+            ],
+            "say": "Mars-sized Theia had its own heavy iron core and dense rock mantle."
+          },
+          {
+            "type": "footage",
+            "say": "Where did all that alien rock actually go?",
+            "query": "peridotite mantle xenolith",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Decades ago, scientists using earthquake sensors",
+            "query": "seismograph drum recording",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "earth",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Core"
+            ],
+            "on": [
+              "sensors",
+              "bottom",
+              "mantle"
+            ],
+            "say": "found two colossal blobs sitting at the bottom of Earth's mantle,"
+          },
+          {
+            "type": "explain",
+            "say": "twenty-nine hundred kilometers down.",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "Crust",
+                "display": "0 km"
+              },
+              {
+                "text": "Upper Mantle",
+                "display": "670 km"
+              },
+              {
+                "text": "Theia Blobs",
+                "display": "2,900 km"
+              },
+              {
+                "text": "Outer Core",
+                "display": "2,890 km"
+              }
+            ],
+            "on": [
+              "twenty-nine",
+              "hundred",
+              "kilometers",
+              "down"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "One blob sits beneath Africa,",
+            "query": "Africa continent satellite",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and the other beneath the Pacific Ocean.",
+            "query": "Pacific ocean satellite",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Together, they hold twice the mass of our entire Moon.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Our Moon",
+                "display": "1x Mass",
+                "body": "moon"
+              },
+              {
+                "text": "Buried Blobs",
+                "display": "2x Mass",
+                "icon": "🪨"
+              }
+            ],
+            "on": [
+              "Moon",
+              "twice"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That depth is equal to stacking more than three hundred Mount Everests on top of each other.",
+            "query": "Mount Everest summit",
+            "view": "wide",
+            "value": "300 Everests",
+            "on": [
+              "three"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Earthquake waves slow down when they hit these zones,",
+            "query": "earthquake epicenter map",
+            "view": "top",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "suggesting the rock is hotter and far denser than the rest of the mantle.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Normal Mantle",
+                "display": "Standard Density",
+                "icon": "🪨"
+              },
+              {
+                "text": "Alien Blobs",
+                "display": "+3% Denser",
+                "icon": "🔥"
+              }
+            ],
+            "on": [
+              "mantle",
+              "denser"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "In 2023, researchers proposed that because Theia was denser,",
+            "show": "history",
+            "items": [
+              {
+                "text": "Giant Impact",
+                "display": "4.5 Ga",
+                "icon": "💥"
+              },
+              {
+                "text": "Theia Relic Theory",
+                "display": "2023",
+                "icon": "🔬"
+              }
+            ],
+            "on": [
+              "In",
+              "2023"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "its heavy pieces never fully blended into Earth's lighter mantle.",
+            "query": "basalt lava cooling",
+            "view": "close",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "They sank down like lead weights dropped into thick honey.",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Dense Theia Slabs",
+              "icon": "⚖️"
+            },
+            "to": {
+              "text": "Core Boundary",
+              "icon": "🍯"
+            },
+            "label": "Sinking Motion",
+            "on": [
+              "lead",
+              "honey",
+              "sank"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "They came to rest right on top of our planet's molten core,",
+            "query": "molten metal vat",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "where they have stayed frozen in time ever since.",
+            "query": "crystal geode interior",
+            "view": "reveal",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You may walk above Theia without ever knowing it.",
+            "query": "pedestrian crosswalk sidewalk",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you ever drill thousands of miles down to bring back a piece of Theia?",
+            "query": "deep drilling bore",
+            "view": "reveal",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "BURIED PLANET",
+          "badge": "2,900 KM DOWN",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "THE IMPACT",
+          "badge": "4.5B YEARS AGO",
+          "body": "mars"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Stormfront",
+        "credits": [
+          "George Chriss (CC BY 2.5), Cycling shoes on pavement",
+          "Shixart1985 (CC BY 2.0), Damaged car window in a junkyard with broken ",
+          "Lunar and Planetary Institute  from Hous (CC BY 2.0), Cassini's Division and the US (4078016145)",
+          "James St. John (CC BY 2.0), Peridotite mantle xenolith in basalt (near Mo",
+          "NASA Goddard Space Flight Center (CC BY 2.0), Alpenglow on Everest",
+          "James St. John (CC BY 2.0), Pahoehoe basalt lava (Peru) (35879768356)",
+          "James St. John (CC BY 2.0), Quartz-lined geode (Morocco) 2 (32612594515)",
+          "James St. John (CC BY 2.0), Peridotite mantle xenolith in phonotephrite (",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 366,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 372,
+      "video_file_id": "BAACAgUAAxkDAAIBdGsub8KGqWZu7ecb5XLEpKdj1Hc6AAKLJAACgSdwVapaXI6OzfRsPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-25T10:27:46+00:00"
-      }
+        "requested": "2026-12-25T10:27:46+00:00",
+        "file_id": "CQACAgUAAxkDAAIBcmsuYUDcqoEsOh5sCLe7RsNxGj_OAAJCJAACgSdwVZKzzlg5b0mUPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBcmsuYUDcqoEsOh5sCLe7RsNxGj_OAAJCJAACgSdwVZKzzlg5b0mUPQQ",
+      "video_run": "51785158019",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBdWsub8NYKUP0epGghGMEk9NybpxEAAKMJAACgSdwVTUhLyPSetQpPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBdmsub8WXuQTOY2aKI3IEl8LVosIxAAKNJAACgSdwVYwTkbGn3LphPQQ"
     }
   },
   "reading": {
