@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235206,
-  "next_job_id": 30,
+  "next_job_id": 31,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -30,7 +30,8 @@
     "The Lonar Crater Lake",
     "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
     "The Pink Lake of Hillier",
-    "The Immortal Desert Welwitschia"
+    "The Immortal Desert Welwitschia",
+    "The migrating desert of Lençóis Maranhenses"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -64,7 +65,8 @@
       "16:20"
     ],
     "2026-12-25": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -9380,6 +9382,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBOmst2mCVChsu48cLbLlMPdPC1rduAAKbIgAC2nNxVYB2dnuG8a4bPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBO2st2mFEReIyZ_EIPv96yRP5RG1KAAKcIgAC2nNxVYrkirVCVD9NPQQ"
+    },
+    "30": {
+      "id": "30",
+      "status": "cloning",
+      "created": "2026-12-25T05:31:24+00:00",
+      "script": {
+        "topic": "The migrating desert of Lençóis Maranhenses",
+        "titles": [
+          "Why does this desert have thousands of turquoise lakes?",
+          "A desert that fills with millions of gallons of water",
+          "The mystery of the shifting dunes of Lençóis Maranhenses"
+        ],
+        "thumbnail_ideas": [
+          "Dunes with turquoise lagoons, Aerial drone shot of desert, 'Desert Lakes'",
+          "Reflective clear blue lagoon inside white sand dunes, 'Water in Sand'"
+        ],
+        "script": "Imagine walking through a vast desert, but instead of dust, you find yourself wading into crystal clear, waist-deep swimming pools. How does a landscape that looks like a scorched wasteland turn into a tropical water park every single year? This is Lençóis Maranhenses in Brazil. It spans over 600 square miles, which is nearly the size of Houston. From above, it looks like a rumpled white bedsheet covered in blue confetti. The sand here is composed of tiny quartz grains. Rain hits these dunes between January and June. Because there is a thick, impenetrable layer of rock beneath the sand, the water cannot drain away. It pools between the crests of the dunes. These lagoons can reach depths of ten feet, enough to submerge an entire basketball hoop. The water stays trapped until the intense sun returns in the dry season. The heat causes the liquid to evaporate, lowering the levels until the sand is dry again. As the wind constantly pushes the dunes forward, the landscape is never the same from one year to the next. You might be standing on a dune that moves three feet in a single month. This movement creates a cycle where the lagoons are born and then vanish in a perpetual dance of sand and sky. Fish eggs remain buried deep in the damp sand during the dry months, waiting for the return of the rain. When the pools reform, these eggs hatch, filling the temporary lakes with life. You could stand in the middle of these pools and see silver fish darting around your feet in the middle of a desert. It is a fragile ecosystem that relies entirely on the precise timing of the clouds. You are witnessing a geological vanishing act that resets every year. What other wonders do you think hide inside the world's most extreme deserts?",
+        "description": "Discover the incredible natural phenomenon of Brazil's Lençóis Maranhenses, where seasonal rains transform a vast desert of sand dunes into thousands of turquoise lagoons. Learn how this unique geography traps water to create a shifting paradise that vanishes and reappears every year.",
+        "tags": [
+          "Lençóis Maranhenses",
+          "Brazil",
+          "desert",
+          "lagoons",
+          "nature",
+          "geology",
+          "sand dunes",
+          "water",
+          "ecosystem",
+          "science",
+          "travel",
+          "Earth"
+        ],
+        "image_queries": [
+          "Lençóis Maranhenses dunes",
+          "aerial view desert",
+          "sand dunes landscape",
+          "white sand close up",
+          "rain clouds",
+          "water pooling in sand",
+          "desert lagoon",
+          "people swimming in desert",
+          "evaporation sun",
+          "wind blowing sand",
+          "small desert fish",
+          "tropical desert landscape"
+        ],
+        "title": "Why does this desert have thousands of turquoise lakes?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Atacama_Desert",
+          "https://en.wikipedia.org/wiki/Oasis"
+        ]
+      },
+      "script_msg_id": 318,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T05:31:25+00:00"
+      }
     }
   },
   "learned": 739974
