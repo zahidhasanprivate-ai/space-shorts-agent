@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818171,
+  "telegram_offset": 284818172,
   "next_job_id": 50,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -11346,7 +11346,7 @@
     },
     "48": {
       "id": "48",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T00:15:10+00:00",
       "script": {
         "topic": "James Webb Space Telescope seeing the first galaxies",
@@ -11611,7 +11611,7 @@
       "script_msg_id": 838,
       "video_msg_id": 842,
       "video_file_id": "BAACAgUAAxkDAAIDSmst8RM8qom4QCmoEOh1qIR99MyEAAJmIQACZcRwVXhNv5RRnq-hPQQ",
-      "youtube_id": null,
+      "youtube_id": "ktejWPVZYjQ",
       "parts": [],
       "part_voices": {},
       "clone": {
