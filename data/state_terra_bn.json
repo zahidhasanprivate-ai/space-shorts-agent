@@ -7949,7 +7949,7 @@
     },
     "29": {
       "id": "29",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T00:33:05+00:00",
       "script": {
         "topic": "The Great Blue Hole of Belize",
@@ -7995,18 +7995,233 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Great_Blue_Hole",
           "https://en.wikipedia.org/wiki/Blue_hole"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Great Blue Hole aerial",
+            "say": "আপনি এখন বেলিজের সমুদ্রের মাঝখানে ভাসছেন আর আপনার সামনে এক বিশাল অন্ধকার বৃত্ত।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark ocean abyss",
+            "say": "কেন এই নীল জলের মাঝে হঠাৎ পৃথিবী গিলে খাওয়া গর্তের মতো অন্ধকার গভীরতা তৈরি হলো?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ocean reef surface",
+            "say": "কয়েক মাইল লম্বা এই সমুদ্রের বুকে এক নিখুঁত গোলাকার গর্ত আসলে একটি প্রাচীন গুহা।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "প্রায় ১ লক্ষ ৫০ হাজার বছর আগে সমুদ্রের উচ্চতা ছিল আজকের চেয়ে অনেক কম।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "চুনপাথর গুহা"
+              },
+              {
+                "text": "শুকনো মাটি"
+              },
+              {
+                "text": "ভারী ছাদ"
+              }
+            ],
+            "say": "তখন জায়গাটি ছিল শুকনো মাটির ওপর একটি চুনাপাথরের বিশাল গুহা। গুহার ছাদ ছিল অনেক ভারী পাথরের তৈরি।"
+          },
+          {
+            "type": "footage",
+            "query": "cave collapse animation",
+            "say": "একসময় গুহার ভেতরটা বৃষ্টির জলে ভরে গিয়ে ধসে পড়েছিল।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "falling stone rubble",
+            "say": "পুরো ব্যাপারটি কল্পনা করতে পারেন একটি বিশাল মাটির ঘরের ছাদ ভেঙে পড়ার মতো।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "glacier melting time-lapse",
+            "say": "বরফ যুগ শেষে পৃথিবী গরম হওয়ার সাথে সাথে বরফ গলে সমুদ্রের স্তর বাড়তে থাকে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rising tide ocean",
+            "say": "সমুদ্রের জল গর্তটি ভরে দিয়ে এটিকে পুরোপুরি ঢেকে ফেলে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "depth",
+            "value": 410.0,
+            "ref_value": 400.0,
+            "display": "৪১০ ফুট",
+            "ref_display": "৪০ তলা",
+            "label": "গর্তের গভীরতা",
+            "ref_label": "ভবনের উচ্চতা",
+            "say": "এই গর্তটির গভীরতা প্রায় ৪১০ ফুট, যা প্রায় একটি ৪০ তলা ভবনের উচ্চতার সমান।"
+          },
+          {
+            "type": "footage",
+            "query": "stalactite underwater",
+            "say": "ওপর থেকে দেখলে এটিকে শান্ত মনে হলেও এর নিচে রয়েছে রহস্যময় সব স্ট্যালাকটাইট পাথর।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "শুষ্ক গুহা"
+              },
+              {
+                "text": "পাথর গঠন"
+              }
+            ],
+            "say": "এগুলো মাটির নিচে তৈরি হয়, যা প্রমাণ করে এই জায়গাটি একসময় শুষ্ক ছিল।"
+          },
+          {
+            "type": "footage",
+            "query": "dark murky ocean water",
+            "say": "গর্তের গভীর অন্ধকারে সূর্যের আলো পৌঁছাতে পারে না।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "সেখানকার জল এত স্থির যে অক্সিজেন খুব কম থাকে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "diver exploring blue hole",
+            "say": "আপনি যদি আজ সেখানে ডুব দেন, তবে দেখবেন অন্ধকার জলের দেয়ালে আদিম যুগের পাথরের সারি ঝুলে আছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sunken cave atmosphere",
+            "say": "ঠিক যেন সময় থমকে আছে কয়েক হাজার বছর আগের সেই গুহাটিতে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "blue hole edge looking down",
+            "say": "গর্তের কিনারা থেকে আপনি যখন নিচের গভীরতায় তাকাবেন, তখন মনে হবে নীল জল যেন আপনাকে টানছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "চুনপাথর ক্ষয়",
+                "icon": "🪨"
+              },
+              {
+                "text": "সমুদ্র বৃদ্ধি",
+                "icon": "🌊"
+              },
+              {
+                "text": "প্রাকৃতিক বিস্ময়",
+                "icon": "✨"
+              }
+            ],
+            "say": "চুনাপাথরের ক্ষয় আর সমুদ্রের উচ্চতা বৃদ্ধির এই অদ্ভুত মিলনে পৃথিবী পেয়েছে এক প্রাকৃতিক বিস্ময়।"
+          },
+          {
+            "type": "footage",
+            "query": "empty ocean floor dark",
+            "say": "বিজ্ঞানীরা দেখেছেন এই গর্তের একদম তলায় অক্সিজেনের অভাবে কোনো সামুদ্রিক প্রাণ নেই।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ancient marine fossils",
+            "say": "প্রকৃতির এই বিশাল নকশা আমাদের শেখায় যে আজকের সমুদ্রের নিচে লুকিয়ে আছে পুরনো পৃথিবীর অনেক স্মৃতি।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "breathtaking blue hole wide",
+            "say": "পৃথিবী নিজের রহস্যগুলো কীভাবে এমন করে সাজিয়ে রাখে, তা কি আপনাকে অবাক করে?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "কেন এই বিশাল অন্ধকার গর্ত?",
+          "badge": "৪১০ ফুট",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "সমুদ্রের নীল গর্তের রহস্য",
+          "badge": "অবিশ্বাস্য",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Penumbra",
+        "credits": [
+          "The TerraMar Project (CC BY 2.0), Belize Blue Hole (TMP) (16912331906)",
+          "Hannes Grobe/AWI (CC BY 3.0), Acanthurus sohal",
+          "Tim Sheerman-Chase (CC BY 2.0), Free divers at the Blue Hole 2",
+          "Tony Hisgett  from Birmingham, UK (CC BY 2.0), Blue Hole (15341104510)",
+          "ESOESO/B. Tafreshi ( twanight.org ) (CC BY 4.0), Looking down from Paranal at sunset (babak-85",
+          "Deidre Woollard (CC BY 2.0), Ammonite fossils (4715545497)",
+          "xiquinhosilva (CC BY 4.0), Belize Barrier Reef - 55444838772",
+          "ZDF/Terra X/ Story House Productions/ Sigrun Laste/ Jürgen Rehberg, André Götzma (CC BY 4.0), Tropfsteine als Indikatoren für den Klimawandel.webm",
+          "Bernt Rostad (CC BY 2.0), Belize Barrier Reef, Ambergris Caye, Belize",
+          "James St. John (CC BY 2.0), Ste. Genevieve Limestone (Middle Mississippia",
+          "James St. John (CC BY 2.0), Plumose marking on joint surface in limestone",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 304,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 308,
+      "video_file_id": "BAACAgUAAxkDAAIBNGst1Dh9ICjcZ5KMrVtOkX7Fth5IAAKTJAACWNhpVUeRgnJ2_l6DPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-25T00:33:07+00:00"
-      }
+        "requested": "2026-12-25T00:33:07+00:00",
+        "file_id": "CQACAgUAAxkDAAIBMmsty2FANSE9O9H726coBi40TPWDAAJxJAACWNhpVXub1sZKgNx5PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBMmsty2FANSE9O9H726coBi40TPWDAAJxJAACWNhpVXub1sZKgNx5PQQ",
+      "video_run": "51704437688",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBNWst1EYbaRsuC-31unrSus-zOiLeAAKUJAACWNhpVSXes6MQd5YZPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBNmst1Ee3qi0W8wgRBUGrsfvU61u7AAKVJAACWNhpVV6JYhL6DtUpPQQ"
     }
   },
   "learned": 739974
