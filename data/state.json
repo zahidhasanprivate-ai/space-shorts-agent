@@ -11629,7 +11629,7 @@
     },
     "49": {
       "id": "49",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T05:15:30+00:00",
       "script": {
         "topic": "Solar Flare and Aurora",
@@ -11672,18 +11672,261 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Carrington_Event",
           "https://en.wikipedia.org/wiki/Solar_flare"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "view": "wide",
+            "say": "সূর্য থেকে ছিটকে আসা অদৃশ্য এক দানব",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "সৌর ঝড়",
+              "body": "sun"
+            },
+            "to": {
+              "text": "চৌম্বক ঢাল",
+              "body": "earth"
+            },
+            "label": "অদৃশ্য ঢাল",
+            "on": [
+              {
+                "word": "সৌর",
+                "part": "from"
+              },
+              {
+                "word": "ঢালের",
+                "part": "to"
+              },
+              {
+                "word": "দিকে",
+                "part": "label"
+              }
+            ],
+            "say": "এখন ধেয়ে আসছে আপনার মাথার ঠিক ওপরে থাকা অদৃশ্য ঢালের দিকে।"
+          },
+          {
+            "type": "shot",
+            "body": "earth",
+            "mark": "warning",
+            "say": "এই দানবটি যদি আজ আমাদের গ্রহের চৌম্বক ক্ষেত্রকে ভেঙে দেয়,",
+            "shot": "magnetic"
+          },
+          {
+            "type": "footage",
+            "query": "broken smartphone screen",
+            "view": "close",
+            "say": "তবে আপনার হাতের মুঠোয় থাকা মোবাইল ফোনটি আর কোনো দিন বেজে উঠবে না।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "person drinking tea",
+            "view": "close",
+            "say": "আপনি হয়তো প্রতিদিনের মতো সকালের চায়ে চুমুক দিচ্ছেন,",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "coronal mass ejection",
+            "say": "কিন্তু ঠিক সেই মুহূর্তে মহাকাশের বুক চিরে ছুটে আসছে কোটি কোটি টন প্লাজমা।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "solar storm animation",
+            "view": "wide",
+            "say": "এই অদৃশ্য বলটি আসলে সূর্যের করোনাল ম্যাস ইজেকশন বা সৌর ঝড়।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "চুম্বক রেখা",
+            "out_label": "রবারের টান",
+            "on": [
+              "সূর্যের",
+              "ভেতরের",
+              "প্যাঁচানো",
+              "চুম্বক",
+              "রেখাগুলো",
+              "হঠাৎ",
+              "জট",
+              "পাকিয়ে",
+              "রবারের",
+              "মতো",
+              "ছিঁড়ে",
+              "যায়।"
+            ],
+            "say": "সূর্যের ভেতরের প্যাঁচানো চুম্বক রেখাগুলো হঠাৎ জট পাকিয়ে রবারের মতো ছিঁড়ে যায়।",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "query": "plasma explosion sun",
+            "view": "wide",
+            "say": "এই তীব্র টানের চোটে সূর্যের ফুটন্ত প্লাজমা মহাকাশে চারশ কিলোমিটার প্রতি সেকেন্ড বেগে ছিটকে বের হয়।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "sun",
+            "ratio": 109.0,
+            "small_label": "পৃথিবী",
+            "big_label": "সূর্য",
+            "say": "আমাদের পৃথিবী নামক ছোট্ট বলটি এই দানবের সামনে যেন একটি ছোট্ট ফুটবল।"
+          },
+          {
+            "type": "shot",
+            "body": "earth",
+            "shot": "magnetic",
+            "say": "সৌভাগ্যক্রমে আমাদের গ্রহের নিজস্ব শক্তিশালী চৌম্বক ক্ষেত্র একে সামনে বাধা দেয়।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "সৌর কণা",
+              "body": "sun"
+            },
+            "to": {
+              "text": "চৌম্বক ঢাল",
+              "body": "earth"
+            },
+            "label": "মেরুর দিকে সরান",
+            "on": [
+              "অদৃশ্য",
+              "এই",
+              "চৌম্বক",
+              "ঢালটি",
+              "চুম্বকের",
+              "মতো",
+              "কাজ",
+              "করে",
+              "সৌর",
+              "ঝড়ের",
+              "এই",
+              "মারমুখী",
+              "কণাদের",
+              "দুই",
+              "মেরুর",
+              "দিকে",
+              "ঠেলে",
+              "সরিয়ে",
+              "দেয়।"
+            ],
+            "say": "অদৃশ্য এই চৌম্বক ঢালটি চুম্বকের মতো কাজ করে সৌর ঝড়ের এই মারমুখী কণাদের দুই মেরুর দিকে ঠেলে সরিয়ে দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "aurora borealis",
+            "view": "wide",
+            "say": "আপনি যদি তখন উত্তর মেরুর কোনো দেশে দাঁড়িয়ে থাকেন, তবে আকাশ জুড়ে দেখতে পাবেন এক অবিশ্বাস্য দৃশ্য।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "colorful aurora dancing",
+            "view": "wide",
+            "say": "সবুজ ও বেগুনি রঙের বিশাল আলোর ঝরনা পর্দা হয়ে রাতের আকাশ জুড়ে নাচতে শুরু করবে।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "এই রঙিন আলো আসলে সৌর কণার সাথে আমাদের বায়ুমণ্ডলের গ্যাসের সংঘর্ষের ফল।",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "query": "glowing gas atoms animation",
+            "view": "close",
+            "say": "বায়ুমণ্ডলের অণুগুলো তখন শক্তি পেয়ে আলো হয়ে জ্বলে ওঠে।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "stormy clouds dark",
+            "view": "wide",
+            "mark": "warning",
+            "say": "তবে এই সুন্দর আলোর আড়ালেই লুকিয়ে থাকে বড় বিপদের সংকেত।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "power grid failure",
+            "view": "wide",
+            "say": "এই সৌর ঝড় আমাদের সমস্ত পাওয়ার গ্রিড এবং স্যাটেলাইট মুহূর্তের মধ্যে পুড়িয়ে ছাই করে দিতে পারে।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "city blackout",
+            "view": "wide",
+            "say": "আপনি তখন অন্ধকারের মাঝে দাঁড়িয়ে শুধু দেখতে পাবেন আকাশের সেই নিঃশব্দ রঙিন খেলা।",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "aurora night sky",
+            "view": "wide",
+            "say": "পরের বার রাতে যখন রঙিন আলো দেখবেন, তখন কি মনে পড়বে আড়ালে থাকা এই ভয়ংকর লড়াইয়ের কথা?",
+            "body": "sun",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্য থেকে দানব",
+          "badge": "৪০০ কিমি/সে",
+          "body": "sun"
+        },
+        "thumbnail2": {
+          "text": "রঙিন আলোর ঢেউ",
+          "badge": "বিপদ",
+          "body": "earth"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 847,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 853,
+      "video_file_id": "BAACAgUAAxkDAAIDVWsuEi7hdT41bKwCYi-s0r4sebUNAAJUJAACqXV5VXKAKcdzmCKIPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-25T05:15:32+00:00"
-      }
+        "requested": "2026-12-25T05:15:32+00:00",
+        "file_id": "CQACAgUAAxkDAAIDU2suC1QnBx1G87wlAAG57isVdESNGQACQyQAAql1eVUK7w5IuSC03D0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDU2suC1QnBx1G87wlAAG57isVdESNGQACQyQAAql1eVUK7w5IuSC03D0E",
+      "video_run": "51738890688",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDVmsuEi8QZRomB4xTMCnhD91PnWxwAAJVJAACqXV5VebVX4UlMwsqPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDV2suEjD3nUc8fckQcd2unfeGLa6eAAJWJAACqXV5VSXfJ9lIqINbPQQ"
     }
   },
   "settings": {
