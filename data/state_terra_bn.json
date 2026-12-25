@@ -8227,7 +8227,7 @@
     },
     "30": {
       "id": "30",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T05:36:56+00:00",
       "script": {
         "topic": "The singing sands of the Taklamakan Desert",
@@ -8273,18 +8273,225 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Moving_Sands",
           "https://en.wikipedia.org/wiki/Oleshky_Sands"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "আপনি মরুভূমির বিশাল বালুর পাহাড়ের ওপর দাঁড়িয়ে আছেন, "
+          },
+          {
+            "type": "footage",
+            "query": "sand dunes",
+            "view": "wide",
+            "say": "যেখানে হঠাৎ চারপাশ কেঁপে উঠল এক গম্ভীর সুরের শব্দে। ",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "পায়ের নিচের বালু যেন জীবন্ত হয়ে আপনার সাথে কথা বলছে, "
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "বাতাস প্রবাহ",
+                "icon": "💨"
+              },
+              {
+                "text": "ঘর্ষণ",
+                "icon": "⚡"
+              },
+              {
+                "text": "সুর সৃষ্টি",
+                "icon": "🎶"
+              }
+            ],
+            "say": "কিন্তু এর কারণ কী? তাকলামাকান মরুভূমিতে বায়ুপ্রবাহ যখন বালুকণাকে একে অপরের সাথে ঘষায়, তখন এই অবিশ্বাস্য ঘটনার সৃষ্টি হয়।"
+          },
+          {
+            "type": "footage",
+            "query": "sand grain microscope",
+            "view": "close",
+            "say": "প্রতিটি বালুকণা মাইক্রোস্কোপের নিচে দেখলে দেখবেন তাদের গায়ে ছোট ছোট গর্ত রয়েছে, ",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "সিরামিক বাটি"
+              },
+              {
+                "text": "ছোট ফাঁদ"
+              }
+            ],
+            "say": "অনেকটা সিরামিকের তৈরি বাটির মতো। বাতাস যখন এই বালুর ওপর দিয়ে বয়ে যায়, তখন এই গর্তগুলো ছোট ছোট ফাঁদ হিসেবে কাজ করে।"
+          },
+          {
+            "type": "footage",
+            "query": "sand sliding down dune",
+            "view": "close",
+            "say": "হাজার হাজার বালুকণা একে অপরের ওপর আছড়ে পড়ার সময় এক ধরনের কম্পন তৈরি হয়।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "চিনির দানা",
+                "icon": "🧂"
+              },
+              {
+                "text": "মরুভূমি",
+                "icon": "🏜️"
+              }
+            ],
+            "say": "একটি বালুকণা যদি আপনার হাতে থাকা ছোট চিনির দানা হয়, তবে এই মরুভূমি যেন কোটি কোটি চিনির দানার এক বিশাল সংগীতের আসর।"
+          },
+          {
+            "type": "footage",
+            "query": "desert wind storm",
+            "view": "wide",
+            "say": "শব্দগুলো মিলেমিশে বাতাসের ঝাপটায় একটি অর্কেস্ট্রার মতো গম্ভীর সুর তৈরি করে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "walking desert dunes",
+            "view": "close",
+            "other": "footsteps sand",
+            "body": "earth",
+            "say": "আপনি যদি সেই মুহূর্তে বালুর ওপর পা রাখেন, তবে আপনার পায়ের চাপের ফলে বালুকণার ঘর্ষণের গতি বেড়ে যায়, "
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "force",
+            "value": 100.0,
+            "ref_value": 10.0,
+            "display": "১০০%",
+            "ref_display": "১০%",
+            "label": "তীব্রতা বৃদ্ধি",
+            "ref_label": "স্বাভাবিক",
+            "parts": [
+              "স্বাভাবিক",
+              "তীব্রতা বৃদ্ধি"
+            ],
+            "say": "যা শব্দের তীক্ষ্ণতা আরও বাড়িয়ে দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "guitar strings vibrating",
+            "view": "close",
+            "say": "এই শব্দ অনেকটা পুরনো গিটারের তারে টোকা দেওয়ার মতো, ",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "desert expanse horizon",
+            "view": "wide",
+            "other": "arid landscape",
+            "body": "earth",
+            "say": "যা মাইলের পর মাইল দূরের মানুষের কানেও পৌঁছাতে পারে।"
+          },
+          {
+            "type": "body",
+            "say": "বিজ্ঞানীরা পরীক্ষা করে দেখেছেন যে, বালুর আর্দ্রতা যদি বেশি থাকে তবে এই ঘর্ষণ বাধা পায়, তাই শুধু শুষ্ক মরুভূমিতেই এমন সংগীত শোনা সম্ভব।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sand in hands",
+            "view": "close",
+            "other": "holding sand",
+            "body": "earth",
+            "say": "মরুভূমির এই বালুগুলো অন্য কোথাও নিয়ে গেলে সেগুলো আর শব্দ করবে না, "
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "বিশেষ আকার",
+                "icon": "📐"
+              },
+              {
+                "text": "ঘর্ষণের পরিবেশ",
+                "icon": "🌪️"
+              },
+              {
+                "text": "সুর সৃষ্টি",
+                "icon": "🎵"
+              }
+            ],
+            "say": "কারণ তাদের সেই বিশেষ আকার এবং ঘর্ষণের পরিবেশ সেখানে নেই।"
+          },
+          {
+            "type": "footage",
+            "query": "singing sand dunes",
+            "view": "wide",
+            "say": "প্রকৃতি যে নিজের নিয়মেই সুর সৃষ্টি করতে পারে, এটি তারই এক জাদুকরী উদাহরণ।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "এই বিশাল নিস্তব্ধতায় বালুর এমন আওয়াজ শোনা আপনার জন্য কেমন অভিজ্ঞতার হতো?"
+          }
+        ],
+        "thumbnail": {
+          "text": "বালুর গান",
+          "badge": "অদ্ভুত রহস্য",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "শহরের মতো সুর",
+          "badge": "গভীর সুর",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Meshari Alawfi (CC BY 4.0), Sand Dunes sa",
+          "James St. John (CC BY 2.0), Marine biogenous aragonite sand (modern; sand",
+          "Shrean Rafiq (CC BY 4.0), Copper Sulfate Crystal Panorama",
+          "RuggyBearLA (CC BY 2.0), Anza-Borrego Desert State Park (2025) 01",
+          "Prince Roy (CC BY 2.0), Dunhuang Mingsha-shan 1995",
+          "Cohen Van der Velde (CC BY 2.0), 046-365 Build bridges where you can - Flickr ",
+          "Maoileann (CC BY-SA 4.0), Blowing Sand-1012036, Dingle Peninsula, Co. Kerry, Ireland.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 314,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 318,
+      "video_file_id": "BAACAgUAAxkDAAIBPmsuFnNTDL_4nHBQ0u-2b10XHGazAAJgIgACZbdwVei74ZGxp_rbPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-25T05:36:58+00:00"
-      }
+        "requested": "2026-12-25T05:36:58+00:00",
+        "file_id": "CQACAgUAAxkDAAIBPGsuEg8L94LfExC3AAGOlFYOzqMEMQACVyIAAmW3cFVffVe0AvsGNT0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBPGsuEg8L94LfExC3AAGOlFYOzqMEMQACVyIAAmW3cFVffVe0AvsGNT0E",
+      "video_run": "51742635385",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBP2suFnTchW4QArwOApDl2SZqUCSxAAJhIgACZbdwVVNVt9JAW5kcPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBQGsuFnVWlDZp9Etsmw6UtydiH7eeAAJiIgACZbdwVZ6dwOtYewrzPQQ"
     }
   },
   "learned": 739974
