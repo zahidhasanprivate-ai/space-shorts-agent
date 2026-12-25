@@ -8992,7 +8992,7 @@
     },
     "29": {
       "id": "29",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T00:25:55+00:00",
       "script": {
         "topic": "The Immortal Desert Welwitschia",
@@ -9037,18 +9037,349 @@
         "sources": [
           "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
           "https://en.wikipedia.org/wiki/Expansion_team"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "barren gravel desert",
+            "view": "wide",
+            "say": "You are standing in the middle of a parched, gravel desert where it hasn't rained for years.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "hot desert surface"
+              },
+              {
+                "text": "Welwitschia root system"
+              }
+            ],
+            "say": "Beneath your boots, a plant spreads two leathery, shredded leaves across the burning ground."
+          },
+          {
+            "type": "footage",
+            "query": "tangled brown ribbons",
+            "view": "close",
+            "say": "These leaves look like a tangled mess of brown ribbons, yet this humble organism is older than the Roman Empire.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "How does a single plant survive for two thousand years in a place where almost nothing else can grow?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cracked desert soil",
+            "view": "wide",
+            "say": "where almost nothing else can grow?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "arid plant roots",
+            "view": "close",
+            "say": "The secret lies in a strange evolutionary trick.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "normal plant tips",
+                "icon": "🌿"
+              },
+              {
+                "text": "central base growth",
+                "icon": "🌱"
+              },
+              {
+                "text": "centuries of survival",
+                "icon": "⏳"
+              }
+            ],
+            "say": "Most plants grow from the tips of their branches, but this one grows from a base near the soil."
+          },
+          {
+            "type": "footage",
+            "query": "woody plant stem",
+            "view": "close",
+            "say": "This central stem acts like a permanent anchor.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "weathered dry leaves",
+            "view": "close",
+            "say": "As new tissue emerges from the center, the old, weathered tips slowly die and fray in nuns desert wind.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "wind sweeping sand",
+            "view": "wide",
+            "say": "in the desert wind.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "wide ribbon leaves",
+            "view": "wide",
+            "say": "You would see these two original leaves grow wider and longer, eventually splitting into thin, ribbon-like strands.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "frayed leaf ribbons",
+            "view": "close",
+            "say": "They never stop growing, yet they never grow new leaves.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "human fingernail",
+                "display": "grows & wears",
+                "icon": "💅"
+              },
+              {
+                "text": "desert plant",
+                "display": "never stops",
+                "icon": "🍃"
+              }
+            ],
+            "say": "This process is like a human fingernail that constantly pushes forward while the tip wears away against the world."
+          },
+          {
+            "type": "footage",
+            "query": "coastal fog rolling",
+            "view": "wide",
+            "say": "Because the leaves are wide and touch the ground, they capture morning fog rolling in from the nearby cold ocean.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "cold ocean coast",
+            "view": "wide",
+            "say": "from the nearby cold ocean.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "coastal fog",
+              "icon": "🌫️"
+            },
+            "to": {
+              "text": "plant tissue",
+              "icon": "🌿"
+            },
+            "label": "absorption",
+            "parts": [
+              "The",
+              "plant",
+              "acts"
+            ],
+            "say": "The plant acts like a giant sponge."
+          },
+          {
+            "type": "footage",
+            "query": "water droplets leaf",
+            "view": "close",
+            "say": "Tiny pores on the surface pull this condensed mist directly into the tissues.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 50.0,
+            "ref_value": 20.0,
+            "display": "50 °C",
+            "ref_display": "20 °C",
+            "label": "midday heat",
+            "ref_label": "normal day",
+            "parts": [
+              "Even in the heat of midday,",
+              "fifty degrees Celsius"
+            ],
+            "say": "Even in the heat of midday, when surface temperatures spike to fifty degrees Celsius, the plant keeps its cool."
+          },
+          {
+            "type": "footage",
+            "query": "sun beating down",
+            "view": "wide",
+            "say": "when surface temperatures spike to fifty degrees Celsius, the plant keeps its cool.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "leaf internal veins",
+            "view": "close",
+            "say": "It pumps water through a complex network of veins to avoid drying out.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "dry cracked leather",
+            "view": "close",
+            "say": "If you were to touch those leaves, they would feel like tough, sun-baked leather.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "sand storm desert",
+            "view": "wide",
+            "say": "This durability protects the inner cells from the harsh, biting sand storms that scour the Namib landscape.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Namib desert dunes",
+            "view": "wide",
+            "say": "that scour the Namib landscape.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "shifting sand dunes",
+            "view": "wide",
+            "say": "Because it lives so long, it has seen centuries of shifting dunes and changing climates.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "centuries pass",
+                "icon": "⌛"
+              },
+              {
+                "text": "shifting dunes",
+                "icon": "🌍"
+              },
+              {
+                "text": "living clock",
+                "icon": "🕰️"
+              }
+            ],
+            "say": "You are looking at a living clock that has survived by knowing how to hold onto every drop of water for two millennia."
+          },
+          {
+            "type": "footage",
+            "query": "water droplet desert",
+            "view": "close",
+            "say": "for two millennia.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ancient rugged plant",
+            "view": "close",
+            "say": "It teaches us that to survive the impossible, you do not need to fight the environment;",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "clear desert air",
+            "view": "wide",
+            "say": "you simply need to master how to harvest the air itself.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "desert traveler walking",
+            "view": "wide",
+            "say": "How many generations of humans have passed this plant by",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ancient plant detail",
+            "view": "close",
+            "say": "without realizing they were standing next to an ancient immortal?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "LIVE 2000 YEARS",
+          "badge": "2,000 YRS",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "ANCIENT SURVIVOR",
+          "badge": "50 °C",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Vanishing",
+        "credits": [
+          "Anagoria (CC BY 3.0), Anagoria Sonnenuntergang Namib",
+          "Adamu mc (CC BY 4.0), Leave plant",
+          "Sonse (CC BY 2.0), Namib Desert Dunes (37714505886)",
+          "Swampeater9 (CC BY 4.0), Water droplets on a leaf. (2025 June 20th)",
+          "Sonse (CC BY 2.0), Dune Formations Namib Desert (37053844764)",
+          "Peter Leth (CC BY 3.0), 500px photo (59541436)",
+          "Peter Leth (CC BY 3.0), 500px photo (59541438)",
+          "Ibn baaz (CC BY 4.0), A drum collecting water during rain",
+          "amanderson2 (CC BY 2.0), Bayn Dzak - Ruins sublocality",
+          "P. Horálek /ESO (CC BY 4.0), A barren landscape (2017 11 17 Desert 360Pano",
+          "Suresh Babunair (CC BY 3.0), Desert fog. winter arrives. lusail . qatar - ",
+          "LuckyDuckle (CC BY 4.0), 17 Fraxinus veluntina 20x obj leaf print",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 309,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 313,
+      "video_file_id": "BAACAgUAAxkDAAIBOWst2l9ZSZVzZ7BVAyX1V0cAAahqEQACmiIAAtpzcVXJxVmz3E2OCz0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-25T00:25:57+00:00"
-      }
+        "requested": "2026-12-25T00:25:57+00:00",
+        "file_id": "CQACAgUAAxkDAAIBN2st00vVXX7ypDMENZW_1e4Tm4LVAAKFIgAC2nNxVXVrOCbQU6NuPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBN2st00vVXX7ypDMENZW_1e4Tm4LVAAKFIgAC2nNxVXVrOCbQU6NuPQQ",
+      "video_run": "51708911728",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBOmst2mCVChsu48cLbLlMPdPC1rduAAKbIgAC2nNxVYB2dnuG8a4bPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBO2st2mFEReIyZ_EIPv96yRP5RG1KAAKcIgAC2nNxVYrkirVCVD9NPQQ"
     }
   },
   "learned": 739974
