@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182650,
+  "telegram_offset": 265182651,
   "next_job_id": 31,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -8519,7 +8519,7 @@
     },
     "29": {
       "id": "29",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T00:22:14+00:00",
       "script": {
         "topic": "The Kordylewski Clouds",
@@ -8848,7 +8848,7 @@
       "script_msg_id": 346,
       "video_msg_id": 350,
       "video_file_id": "BAACAgUAAxkDAAIBXmst5FD2rrCXhpAsK8gpoPiLgjH6AAIuIAACVPJwVTFAKhHcKI8zPQQ",
-      "youtube_id": null,
+      "youtube_id": "8wW3mL8__MY",
       "parts": [],
       "part_voices": {},
       "clone": {
