@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383643,
+  "telegram_offset": 824383644,
   "next_job_id": 32,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -8497,7 +8497,7 @@
     },
     "31": {
       "id": "31",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T10:27:43+00:00",
       "script": {
         "topic": "The Giant Sinkhole of Xiaozhai Tiankeng",
@@ -8949,7 +8949,7 @@
       "script_msg_id": 326,
       "video_msg_id": 330,
       "video_file_id": "BAACAgUAAxkDAAIBSmsuZPnEGYXmFHa9jgABZMUgqsqhzAACjSMAAmW3cFUI5C6IRV1-kD0E",
-      "youtube_id": null,
+      "youtube_id": "At5oQs2fCeo",
       "parts": [],
       "part_voices": {},
       "clone": {
