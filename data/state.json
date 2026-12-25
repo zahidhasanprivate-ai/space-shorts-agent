@@ -11344,7 +11344,7 @@
     },
     "48": {
       "id": "48",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T00:15:10+00:00",
       "script": {
         "topic": "James Webb Space Telescope seeing the first galaxies",
@@ -11389,19 +11389,241 @@
         "sources": [
           "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
           "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "night sky time-lapse",
+            "say": "আপনার ঘরের বারান্দায় বসে রাতের আকাশ দেখলে কি মনে হয়,",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "stars twinkling close",
+            "say": "এই তারাগুলো বুঝি চিরকালের?",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "archaeological ruin ancient",
+            "say": "আসলে আপনি যখন আকাশের দিকে তাকান,",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "fossilized remains",
+            "say": "তখন আপনি বর্তমানকে নয়, অতীতের এক একটি ভূতকে দেখছেন।",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "রাতের ওই আলো আমাদের কাছে পৌঁছাতে কোটি কোটি বছর সময় নেয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "তাহলে প্রশ্ন জাগে, মহাবিশ্বের একদম প্রথম আলো কেমন দেখতে ছিল?"
+          },
+          {
+            "type": "footage",
+            "query": "JWST primary mirror",
+            "say": "এই রহস্য ভেদ করতে মানুষের তৈরি সবচেয়ে শক্তিশালী চোখ জেমস ওয়েব স্পেস টেলিস্কোপ এখন মহাশূন্যে ভাসছে।",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "আপনি যদি এই টেলিস্কোপের জায়গায় দাঁড়িয়ে মহাকাশের দিকে তাকাতেন,"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "তবে আপনার চোখে পড়ত ঘুটঘুটে অন্ধকার এক মহাসমুদ্র।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "galaxy",
+            "say": "সেই অন্ধকারের বুকে হঠাৎ জ্বলে উঠছে হাজার হাজার লাল দানব গ্যালাক্সি।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "আলো যখন আমাদের কাছে আসার জন্য পথ চলা শুরু করেছিল, তখন পৃথিবী বা সূর্যের কোনো অস্তিত্বই ছিল না।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "on": [
+              {
+                "value": "৩০",
+                "say": "ত্রিশ"
+              }
+            ],
+            "what": "time",
+            "value": 30.0,
+            "ref_value": 1340.0,
+            "display": "৩০ কোটি বছর",
+            "ref_display": "১৩৪০ কোটি বছর",
+            "label": "শুরুর বয়স",
+            "ref_label": "বর্তমান বয়স",
+            "say": "মহাবিশ্বের বয়স তখন মাত্র ত্রিশ কোটি বছর, যা মানুষের একটি মাত্র জীবনের তুলনায় কোটি গুণ বড়।"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "বিগ ব্যাংয়ের পর এই প্রথম তারাগুলো হাইড্রোজেন গ্যাস দিয়ে তৈরি হতে শুরু করেছিল।"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "on": [
+              {
+                "body": "nebula",
+                "say": "গ্যাস"
+              },
+              {
+                "body": "red_star",
+                "say": "জ্বলে"
+              }
+            ],
+            "in_label": "মহাকর্ষ",
+            "out_label": "তাপ",
+            "wins": "in",
+            "say": "গ্যাস ঘনীভূত হয়ে প্রচণ্ড চাপে তেতে ওঠে, তারপর হুট করে ধামাকা দিয়ে জ্বলে ওঠে প্রথম প্রদীপ।",
+            "body": "nebula"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 100.0,
+            "small_label": "বর্তমান সূর্য",
+            "big_label": "আদি তারা",
+            "say": "এই প্রথম তারাগুলোর ভর ছিল আমাদের সূর্যের চেয়ে শত গুণ বেশি, তাই তারা অত্যন্ত গরম ও উজ্জ্বল আলো ছড়াত।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "galaxy",
+            "say": "তীব্র আলোয় সেই প্রাচীন গ্যালাক্সিগুলো থেকে অতিবেগুনি রশ্মি চারদিকে ছড়িয়ে পড়েছিল।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "on": [
+              {
+                "text": "বেগুনি",
+                "say": "অতিবেগুনি"
+              },
+              {
+                "text": "লাল",
+                "say": "লাল"
+              }
+            ],
+            "kind": "light",
+            "from": {
+              "text": "প্রাচীন তারা",
+              "icon": "🌟"
+            },
+            "to": {
+              "text": "টেলিস্কোপ",
+              "icon": "👁️"
+            },
+            "label": "মহাকাশ প্রসারণ",
+            "say": "গ্যাস মেঘ ভেদ করে সেই আলো আমাদের কাছে আসার সময় মহাকাশের প্রসারণের কারণে লাল রঙে বদলে গেছে।"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "আদি জগৎ",
+                "display": "১৩৪০ কোটি",
+                "icon": "🌌"
+              },
+              {
+                "text": "বিজ্ঞানীরা মাপছেন",
+                "display": "বর্তমান",
+                "icon": "🔭"
+              }
+            ],
+            "say": "বিজ্ঞানীরা সেই লাল আলো মাপেই বুঝতে পেরেছেন, এই গ্যালাক্সিগুলো ১৩৪০ কোটি বছর আগের পুরনো এক জগৎ।"
+          },
+          {
+            "type": "footage",
+            "query": "Hubble Deep Field",
+            "other": "galaxies deep space",
+            "say": "আজকের এই বিশাল ব্রহ্মাণ্ডের প্রতিটি তারা আর গ্যালাক্সির জন্ম হয়েছিল ওই আদিম শিশু গ্যালাক্সিগুলোর হাত ধরেই।",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "sunlight through leaves",
+            "say": "আপনি প্রতিদিন যে আলো গায়ে মাখেন, তার সুদূর পূর্বপুরুষ লুকিয়ে আছে এই প্রাচীন আলোর কণিকায়।",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "black_hole",
+            "say": "আপনার মতে, মহাবিশ্বের শুরুর এই প্রথম তারাগুলোর আলো কি আবার কোনো দিন নিভে যাবে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "প্রথম আলোর জন্ম",
+          "badge": "১৩৪০ কোটি",
+          "body": "galaxy"
+        },
+        "thumbnail2": {
+          "text": "আদি গ্যালাক্সি",
+          "badge": "শত গুণ",
+          "body": "sun"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Ascending the Vale",
+        "credits": [
+          "TWAN/Babak A. Tafreshi (CC BY 4.0), A couple enjoys watching the night sky (iau08",
+          "europeanspaceagency (CC BY 4.0), Hubble revisits Crab Nebula to track 25 years",
+          "NASA, ESA (CC BY 4.0), Hubble view of the galaxy cluster Abell 3827.webm",
+          "ESO/VVV Team/A. Guzmán (CC BY 4.0), Surprise within a Cloud",
+          "ESO (CC BY 4.0), A close looks at the star formation region Messier 17.webm",
+          "NASA, ESA and the Hubble Heritage (STScI (CC BY 4.0), The massive compact star cluster in NGC 3603 ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 838,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 842,
+      "video_file_id": "BAACAgUAAxkDAAIDSmst8RM8qom4QCmoEOh1qIR99MyEAAJmIQACZcRwVXhNv5RRnq-hPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-25T02:44:06+00:00",
-        "tries": 2
-      }
+        "tries": 2,
+        "file_id": "CQACAgUAAxkDAAIDSGst6tK8GD2vbQw6FolQB8HO7TmtAAJbIQACZcRwVdmemMR8fgNhPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDSGst6tK8GD2vbQw6FolQB8HO7TmtAAJbIQACZcRwVdmemMR8fgNhPQQ",
+      "video_run": "51721383401",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDS2st8RQbislBCFsaMPu5GqPgnGaPAAJnIQACZcRwVVNoHviMLdfePQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDTGst8RUu3KpKQrAQsM3ZHL4RHgRGAAJpIQACZcRwVdOaKGIGsVOcPQQ"
     }
   },
   "settings": {
