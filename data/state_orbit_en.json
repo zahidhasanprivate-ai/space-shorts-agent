@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182651,
-  "next_job_id": 31,
+  "next_job_id": 32,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -31,7 +31,8 @@
     "The egg-shaped planet being eaten by its star",
     "The Fomalhaut b mystery",
     "The Kordylewski Clouds",
-    "The star that orbits a black hole in minutes"
+    "The star that orbits a black hole in minutes",
+    "Theia impact and alien planet remnants inside Earth"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -66,7 +67,8 @@
     ],
     "2026-12-25": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -9074,6 +9076,65 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBamsuKzs3CUhtDhhE-kBsKZzDKHZPAAJNIwACgSdwVR-nSKtsIZnEPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBa2suKz1prwXNR8JRELrz1mA3u9wTAAJOIwACgSdwVeAyZ5nsg7hmPQQ"
+    },
+    "31": {
+      "id": "31",
+      "status": "cloning",
+      "created": "2026-12-25T10:27:44+00:00",
+      "script": {
+        "topic": "Theia impact and alien planet remnants inside Earth",
+        "titles": [
+          "What Happened to the Planet That Smashed Earth?",
+          "Chunks of an Alien Planet May Be Buried Inside Earth",
+          "The Day Another Planet Collided With Earth"
+        ],
+        "thumbnail_ideas": [
+          "A glowing, cross-section of Earth revealing two giant red alien blobs at its core, with text 'BURIED PLANET'.",
+          "Mars-sized planet Theia looming violently over a molten primitive Earth, with text 'THE IMPACT'."
+        ],
+        "script": "Four and a half billion years ago, you could have looked up and watched an entire planet crash directly into Earth. That doomed world was called Theia, and it was the size of Mars. How could two full-sized planets slam together, yet you are standing safely here today? The answer hides right beneath your shoes. Back then, our young solar system was a chaotic demolition derby. Theia shared Earth's orbit until gravity nudged it onto a direct collision course. It struck Earth sideways at ten kilometers per second, faster than ten rifle bullets combined. The blow did not shatter our world like glass. Instead, the energy flash melted both planets into a glowing soup of molten rock. A massive cloud of vapor and liquid metal blasted into orbit around Earth. If you floated in space watching this, you would see that ring of debris stretch out for thousands of miles, narrower than Saturn's rings today. Gravity immediately went to work on the cloud. Hot fragments bumped together, stuck, and pulled in neighboring stones like a rolling snowball. Computer models show this swirling rubble gathered into our Moon in just a few days, cooling into the white sphere you see tonight. Yet, half the mystery remained. Mars-sized Theia had its own heavy iron core and dense rock mantle. Where did all that alien rock actually go? Decades ago, scientists using earthquake sensors found two colossal blobs sitting at the bottom of Earth's mantle, twenty-nine hundred kilometers down. One blob sits beneath Africa, and the other beneath the Pacific Ocean. Together, they hold twice the mass of our entire Moon. That depth is equal to stacking more than three hundred Mount Everests on top of each other. Earthquake waves slow down when they hit these zones, suggesting the rock is hotter and far denser than the rest of the mantle. In 2023, researchers proposed that because Theia was denser, its heavy pieces never fully blended into Earth's lighter mantle. They sank down like lead weights dropped into thick honey. They came to rest right on top of our planet's molten core, where they have stayed frozen in time ever since. You may walk above Theia without ever knowing it. Would you ever drill thousands of miles down to bring back a piece of Theia?",
+        "description": "Four and a half billion years ago, a Mars-sized planet named Theia smashed into Earth, creating the Moon. Recent discoveries suggest massive pieces of that alien world may still be buried thousands of kilometers beneath our feet.",
+        "tags": [
+          "theia",
+          "moon formation",
+          "earth mantle",
+          "planetary collision",
+          "geology",
+          "astronomy",
+          "space mysteries",
+          "earth core",
+          "solar system"
+        ],
+        "image_queries": [
+          "Earth from space",
+          "Mars planet",
+          "asteroid impact",
+          "flowing lava",
+          "Saturn rings",
+          "full Moon",
+          "Moon surface",
+          "Earth mantle",
+          "Africa satellite",
+          "Pacific Ocean satellite",
+          "molten iron",
+          "deep drilling rig"
+        ],
+        "title": "What Happened to the Planet That Smashed Earth?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Fictional_planets_of_the_Solar_System",
+          "https://en.wikipedia.org/wiki/Planet"
+        ]
+      },
+      "script_msg_id": 366,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T10:27:46+00:00"
+      }
     }
   },
   "reading": {
