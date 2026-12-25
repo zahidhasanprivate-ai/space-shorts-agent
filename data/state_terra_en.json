@@ -9385,7 +9385,7 @@
     },
     "30": {
       "id": "30",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T05:31:24+00:00",
       "script": {
         "topic": "The migrating desert of Lençóis Maranhenses",
@@ -9432,18 +9432,248 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Atacama_Desert",
           "https://en.wikipedia.org/wiki/Oasis"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "Imagine walking through a vast desert, but instead of dust, you find yourself wading into crystal clear, waist-deep swimming pools."
+          },
+          {
+            "type": "footage",
+            "query": "oasis pool reflection",
+            "view": "close",
+            "say": "How does a landscape that looks like a scorched wasteland turn into a tropical water park every single year?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "brazil coastal dunes",
+            "label": "Lençóis Maranhenses",
+            "view": "top",
+            "say": "This is Lençóis Maranhenses in Brazil.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "It spans over 600 square miles, which is nearly the size of Houston.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "white sand dunes aerial",
+            "view": "top",
+            "say": "From above, it looks like a rumpled white bedsheet covered in blue confetti.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "quartz sand texture close",
+            "view": "close",
+            "say": "The sand here is composed of tiny quartz grains.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "heavy rain desert storm",
+            "view": "wide",
+            "say": "Rain hits these dunes between January and June.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "sand dunes"
+              },
+              {
+                "text": "impermeable rock"
+              },
+              {
+                "text": "water pool"
+              }
+            ],
+            "say": "Because there is a thick, impenetrable layer of rock beneath the sand, the water cannot drain away."
+          },
+          {
+            "type": "footage",
+            "query": "rainwater pools between dunes",
+            "view": "close",
+            "say": "It pools between the crests of the dunes.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "depth",
+            "value": 10.0,
+            "ref_value": 3.0,
+            "display": "10 feet",
+            "ref_display": "3 feet",
+            "label": "lagoon depth",
+            "ref_label": "shallow pool",
+            "parts": [
+              "shallow pool",
+              "lagoon depth"
+            ],
+            "say": "These lagoons can reach depths of ten feet, enough to submerge an entire basketball hoop."
+          },
+          {
+            "type": "footage",
+            "query": "desert sun evaporating water",
+            "view": "wide",
+            "say": "The water stays trapped until the intense sun returns in the dry season.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "cracked dry sand desert",
+            "view": "close",
+            "say": "The heat causes the liquid to evaporate, lowering the levels until the sand is dry again.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "As the wind constantly pushes the dunes forward, the landscape is never the same from one year to the next."
+          },
+          {
+            "type": "footage",
+            "query": "wind blowing sand dunes",
+            "view": "follow",
+            "say": "You might be standing on a dune that moves three feet in a single month.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "dunes advance",
+                "icon": "🏜️"
+              },
+              {
+                "text": "lagoon forms",
+                "icon": "💧"
+              },
+              {
+                "text": "water vanishes",
+                "icon": "☀️"
+              }
+            ],
+            "say": "This movement creates a cycle where the lagoons are born and then vanish in a perpetual dance of sand and sky."
+          },
+          {
+            "type": "footage",
+            "query": "buried fish eggs sand",
+            "view": "close",
+            "say": "Fish eggs remain buried deep in the damp sand during the dry months, waiting for the return of the rain.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "hatching fish eggs water",
+            "view": "close",
+            "say": "When the pools reform, these eggs hatch, filling the temporary lakes with life.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "silver fish swimming clear water",
+            "view": "close",
+            "say": "You could stand in the middle of these pools and see silver fish darting around your feet in the middle of a desert.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "delicate desert ecosystem",
+            "view": "wide",
+            "say": "It is a fragile ecosystem that relies entirely on the precise timing of the clouds.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "evaporating desert pool aerial",
+            "view": "top",
+            "say": "You are witnessing a geological vanishing act that resets every year.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "arid desert",
+                "icon": "🏜️"
+              },
+              {
+                "text": "hidden water",
+                "icon": "💧"
+              },
+              {
+                "text": "earth wonders",
+                "icon": "🌍"
+              }
+            ],
+            "say": "What other wonders do you think hide inside the world's most extreme deserts?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Desert Lakes",
+          "badge": "600 sq mi",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "Water in Sand",
+          "badge": "10 ft",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "desert",
+        "music": "Shores of Avalon",
+        "credits": [
+          "mark byzewski (CC BY 2.0), 2024-05-01 Great Sand Dunes National Park - 0",
+          "Adam.J.W.C. (CC BY 3.0), SandDunesSutherlandShire1",
+          "mark byzewski (CC BY 2.0), 2024-05-01 Great Sand Dunes National Park - 0",
+          "mark byzewski (CC BY 2.0), 2024-05-01 Great Sand Dunes National Park - 1",
+          "Radosław Botev (CC BY 3.0 pl), Sigatoka Sand Dunes National Park (8)",
+          "Peter Dowley  from Dubai, United Arab Em (CC BY 2.0), Clouds in the desert (2981191039)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 318,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 322,
+      "video_file_id": "BAACAgUAAxkDAAIBQmsuHCCNx3p9gQz0R9KQKEtw-qJtAAK6KQACwqBxVRiM046LUy4xPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-25T05:31:25+00:00"
-      }
+        "requested": "2026-12-25T05:31:25+00:00",
+        "file_id": "CQACAgUAAxkDAAIBQGsuFOXutl3jN_mezzmrGMKttDgmAAKYKQACwqBxVfLBSV9hjmbTPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBQGsuFOXutl3jN_mezzmrGMKttDgmAAKYKQACwqBxVfLBSV9hjmbTPQQ",
+      "video_run": "51744081649",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBQ2suHCFwTYRhtpYrOCO0nXjJXHUVAAK7KQACwqBxVQvpnBdzik1wPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBRGsuHCIcHfZ3nMEEzrU_qMEp5X9FAAK8KQACwqBxVbKf2-wUOgoSPQQ"
     }
   },
   "learned": 739974
