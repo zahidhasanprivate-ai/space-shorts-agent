@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235211,
+  "telegram_offset": 749235212,
   "next_job_id": 32,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -9679,7 +9679,7 @@
     },
     "31": {
       "id": "31",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T10:32:17+00:00",
       "script": {
         "topic": "The Humongous Fungus of Oregon",
@@ -10192,7 +10192,7 @@
       "script_msg_id": 327,
       "video_msg_id": 333,
       "video_file_id": "BAACAgUAAxkDAAIBTWsuatucaUvp-h8kMCydUQ1JvKc5AAKjKgACwqBxVaWqiCRqW3C8PQQ",
-      "youtube_id": null,
+      "youtube_id": "aPM7G1a02-Y",
       "parts": [],
       "part_voices": {},
       "clone": {
