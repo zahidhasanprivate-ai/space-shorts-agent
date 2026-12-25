@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235206,
-  "next_job_id": 31,
+  "next_job_id": 32,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -31,7 +31,8 @@
     "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
     "The Pink Lake of Hillier",
     "The Immortal Desert Welwitschia",
-    "The migrating desert of Lençóis Maranhenses"
+    "The migrating desert of Lençóis Maranhenses",
+    "The Humongous Fungus of Oregon"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -66,7 +67,8 @@
     ],
     "2026-12-25": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -9674,6 +9676,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBQ2suHCFwTYRhtpYrOCO0nXjJXHUVAAK7KQACwqBxVQvpnBdzik1wPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBRGsuHCIcHfZ3nMEEzrU_qMEp5X9FAAK8KQACwqBxVbKf2-wUOgoSPQQ"
+    },
+    "31": {
+      "id": "31",
+      "status": "cloning",
+      "created": "2026-12-25T10:32:17+00:00",
+      "script": {
+        "topic": "The Humongous Fungus of Oregon",
+        "titles": [
+          "What Is the 35,000-Ton Monster Living Under Oregon?",
+          "The World's Largest Living Creature Is a Tree-Eating Fungus",
+          "The Humongous Fungus: Earth's Largest Hidden Predator"
+        ],
+        "thumbnail_ideas": [
+          "Golden honey mushrooms bursting from dark soil beside a fallen pine, with the text: 'EARTH'S LARGEST CREATURE'",
+          "A massive cracked evergreen tree toppling over in a dark forest, with the text: 'HIDDEN UNDERGROUND'"
+        ],
+        "script": "You are walking through a quiet pine forest in Oregon, unaware that beneath your boots lies the largest living creature on planet Earth. How can a single hidden monster spread silently across three-and-a-half square miles, killing thousands of ancient trees without ever showing its face? For decades, rangers only noticed wide patches of evergreen trees suddenly turning yellow and dropping dead. Foresters assumed hundreds of separate fungal colonies were attacking the timber. When researchers mapped DNA samples across the entire mountain in nineteen ninety-eight, they uncovered a startling truth. Every dying tree across the valley was being eaten by the exact same individual organism. Scientists identified it as Armillaria ostoyae, the giant honey fungus. This underground giant covers over twenty-two hundred acres of soil. That area equals roughly three times the size of New York City's Central Park, or more than sixteen hundred football fields placed side by side. Here is how this silent predator hunts. Deep underground, it weaves tough black cords called rhizomorphs. These cords look like thick bootlaces, but they function like hunting cables. Hollow pipes run through the center of each cord, carrying oxygen and water through suffocating dirt. When a cord strikes a healthy tree root, it branches into microscopic white threads. The fungus secretes harsh digestive fluids that melt the tree's outer bark, much like boiling water melting a sugar cube. It punches inside and drinks the sweet sap flowing toward the needles. Blocked from circulating water, the tree starves while still standing upright. Wood rot weakens the trunk until the massive pine crashes to the earth. The fungus then devours the fallen carcass, using that stolen fuel to extend its underground hunting lines. Scientists estimate this single living web reaches thirty-five thousand tons. That makes this quiet mushroom heavier than two hundred and thirty blue whales stacked together. It advances roughly three feet per year, the length of just one normal walking stride. Because it moves so slowly, researchers estimate it has been hunting here for roughly eight thousand years. That means this monster started growing when the woolly mammoth still walked the Earth. Only in wet autumn weather does it briefly reveal itself, pushing small golden mushrooms through the moss before retreating underground. Would you feel comfortable walking through a forest if you knew a thirty-five-thousand-ton monster was breathing right beneath your boots?",
+        "description": "Deep within Oregon's Malheur National Forest lurks Armillaria ostoyae, a single predatory fungus spanning over twenty-two hundred acres. Discover how this massive subterranean organism hunts ancient trees from underground and survives for thousands of years. Learn the surprising science behind the largest living creature on planet Earth.",
+        "tags": [
+          "Humongous Fungus",
+          "Armillaria ostoyae",
+          "largest organism",
+          "Oregon nature",
+          "honey fungus",
+          "forest mysteries",
+          "nature documentary",
+          "biology facts",
+          "earth science",
+          "weird nature"
+        ],
+        "image_queries": [
+          "pine forest Oregon",
+          "dead pine trees",
+          "yellow forest canopy",
+          "conifer tree rot",
+          "Armillaria ostoyae",
+          "Malheur National Forest",
+          "honey fungus rhizomorph",
+          "tree root fungus",
+          "rotting tree trunk",
+          "fallen pine tree",
+          "honey mushroom cluster",
+          "Armillaria mushroom caps"
+        ],
+        "title": "What Is the 35,000-Ton Monster Living Under Oregon?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Humongous_Fungus",
+          "https://en.wikipedia.org/wiki/Armillaria_ostoyae"
+        ]
+      },
+      "script_msg_id": 327,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T10:32:19+00:00"
+      }
     }
   },
   "learned": 739974
