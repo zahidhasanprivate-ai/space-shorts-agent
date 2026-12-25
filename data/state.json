@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818172,
+  "telegram_offset": 284818175,
   "next_job_id": 51,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -11631,7 +11631,7 @@
     },
     "49": {
       "id": "49",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T05:15:30+00:00",
       "script": {
         "topic": "Solar Flare and Aurora",
@@ -11915,7 +11915,7 @@
       "script_msg_id": 847,
       "video_msg_id": 853,
       "video_file_id": "BAACAgUAAxkDAAIDVWsuEi7hdT41bKwCYi-s0r4sebUNAAJUJAACqXV5VXKAKcdzmCKIPQQ",
-      "youtube_id": null,
+      "youtube_id": "Lrgg46noj8o",
       "parts": [],
       "part_voices": {},
       "clone": {
