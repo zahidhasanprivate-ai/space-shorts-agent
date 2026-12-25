@@ -8517,7 +8517,7 @@
     },
     "29": {
       "id": "29",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T00:22:14+00:00",
       "script": {
         "topic": "The Kordylewski Clouds",
@@ -8562,19 +8562,305 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Kordylewski_cloud",
           "https://en.wikipedia.org/wiki/Kazimierz_Kordylewski"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "night sky constellations",
+            "view": "wide",
+            "say": "You have a secret,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "invisible companion following you on your journey around the Sun."
+          },
+          {
+            "type": "footage",
+            "query": "asteroid dust trail",
+            "view": "follow",
+            "say": "Right now, two giant clouds of dust are trailing Earth in its orbit,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 10.0,
+            "small_label": "dust cloud",
+            "big_label": "earth",
+            "say": "but you have never seen them."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "planet size",
+                "icon": "🪐"
+              },
+              {
+                "text": "hidden dust",
+                "icon": "☁️"
+              }
+            ],
+            "say": "How can something larger than our entire planet stay hidden right under our noses?"
+          },
+          {
+            "type": "footage",
+            "query": "playground slide",
+            "view": "close",
+            "say": "Imagine you are standing at the top of a playground slide.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "You place a marble at the very top, and it stays perfectly still."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "out_label": "slope",
+            "parts": [
+              "Gravity pulls it toward the Earth,",
+              "but the slope prevents it from rolling down."
+            ],
+            "on": [
+              "Earth,",
+              "down."
+            ],
+            "say": "Gravity pulls it toward the Earth, but the slope prevents it from rolling down.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "In space, there are five special spots called Lagrange points."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "sun pull",
+                "icon": "☀️"
+              },
+              {
+                "text": "earth pull",
+                "icon": "🌍"
+              },
+              {
+                "text": "balance point",
+                "icon": "⚖️"
+              }
+            ],
+            "say": "These are locations where the pull of the Earth and the Sun balance out perfectly."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "If you put an object in one of these spots, it stays locked in place relative to our world."
+          },
+          {
+            "type": "footage",
+            "query": "cosmic dust cloud",
+            "view": "reveal",
+            "say": "Two of these spots, L4 and L5, act like deep, cosmic gravity traps.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "space debris",
+              "icon": "☄️"
+            },
+            "to": {
+              "text": "lagrange zone",
+              "body": "earth"
+            },
+            "label": "drifting",
+            "parts": [
+              "Over millions of years,",
+              "millions of tons of space dust have drifted into these regions."
+            ],
+            "on": [
+              "years,",
+              "regions."
+            ],
+            "say": "Over millions of years, millions of tons of space dust have drifted into these regions."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "nebula",
+            "say": "The dust accumulates until it forms massive, faint clouds."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "neptune",
+            "ratio": 9.0,
+            "small_label": "earth",
+            "big_label": "nine times wider",
+            "say": "One of these clouds is nine times wider than the Earth itself!"
+          },
+          {
+            "type": "footage",
+            "query": "thin gas mist",
+            "view": "wide",
+            "say": "Despite this massive size, the dust is spread incredibly thin.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "If you floated inside the cloud, you would not even notice it."
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "You would see only a few tiny grains of rock scattered in every cubic kilometer."
+          },
+          {
+            "type": "footage",
+            "query": "dark night sky",
+            "view": "wide",
+            "say": "This makes them nearly transparent to our telescopes.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "night sky moon glow",
+            "view": "wide",
+            "say": "To see them, you must look away from the bright glare of the Moon and the city lights.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "solar reflection space",
+            "view": "wide",
+            "other": "sunlight",
+            "say": "Only in the pitch black of the night can you catch the faint, shimmering glow of reflected sunlight.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "solid moon",
+                "icon": "🪨"
+              },
+              {
+                "text": "ghost swarm",
+                "icon": "👻"
+              }
+            ],
+            "say": "They are not solid moons made of rock, but ghostly swarms of drifting debris."
+          },
+          {
+            "type": "footage",
+            "query": "meteorite fragment rock",
+            "view": "close",
+            "other": "space rock",
+            "say": "These clouds are the trash bins of our solar system, catching the leftovers from ancient collisions.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy lab telescope",
+            "view": "close",
+            "say": "We finally confirmed they exist by measuring the way they polarize light.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "They prove that our planet is not traveling through the void alone."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "say": "We are constantly accompanied by these silent, dusty ghosts held by the invisible hands of gravity."
+          },
+          {
+            "type": "footage",
+            "query": "deep space telescope",
+            "view": "reveal",
+            "say": "If you had a telescope strong enough to see the invisible, what other hidden objects do you think we might find near Earth?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "SECRET GHOST MOONS",
+          "badge": "9x wider",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "HIDDEN IN ORBIT",
+          "badge": "L4 L5",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "River of Io",
+        "credits": [
+          "ESA 2010 MPS for OSIRIS-Team MPS/UPD/LAM (CC BY 4.0), The asteroid P-2010 A2, imaged by OSIRIS on R",
+          "Schwede66 (CC BY-SA 4.0), Margaret Mahy Playground 002.webm",
+          "ESO/B. Tafreshi (twanight.org) (CC BY 4.0), ALMA and a Starry Night",
+          "Kai NeSmith (CC BY 4.0), 2024-10-21 - Tuscaloosa, AL, USA - Hodges (Sy",
+          "DESI Collaboration/DOE/KPNO/NOIRLab/NSF/ (CC BY 4.0), Nicholas U Mayall 4-meter Telescope Interior ",
+          "Cgonscience (CC BY 4.0), Galactic and Planetary Systems",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 346,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 350,
+      "video_file_id": "BAACAgUAAxkDAAIBXmst5FD2rrCXhpAsK8gpoPiLgjH6AAIuIAACVPJwVTFAKhHcKI8zPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-25T01:41:17+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBXGst2u5qAX5ixlbnL8aob1O2Qf_1AAL3HwACVPJwVab-yANFvEXQPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBXGst2u5qAX5ixlbnL8aob1O2Qf_1AAL3HwACVPJwVab-yANFvEXQPQQ",
+      "video_run": "51712975714",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBX2st5FFeCygZ2eKMBltQk2x60qx0AAIvIAACVPJwVdOXTcp0mpgKPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBYGst5FMCdjdJu7SXoLBZcFPEbbPdAAIwIAACVPJwVU-LBnLffvJlPQQ"
     }
   },
   "reading": {
