@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235206,
-  "next_job_id": 29,
+  "next_job_id": 30,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -29,14 +29,10 @@
     "The Immortal Trees of Pando",
     "The Lonar Crater Lake",
     "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
-    "The Pink Lake of Hillier"
+    "The Pink Lake of Hillier",
+    "The Immortal Desert Welwitschia"
   ],
   "slots_done": {
-    "2026-12-18": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-19": [
       "06:20",
       "11:20",
@@ -66,6 +62,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-25": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -8990,6 +8989,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBL2sta87jGSTAMaC086fYTroq9DyiAALcIwAC2nNpVdd3akRrjykKPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBLmsta81kzMTgdl7RHphUeVHVKDwbAALbIwAC2nNpVbBHUERYNb2vPQQ"
+    },
+    "29": {
+      "id": "29",
+      "status": "cloning",
+      "created": "2026-12-25T00:25:55+00:00",
+      "script": {
+        "topic": "The Immortal Desert Welwitschia",
+        "titles": [
+          "The Plant That Can Live for Two Thousand Years",
+          "How Can a Desert Plant Survive Two Millennia?",
+          "The Secret of the Eternal Namib Desert Plant"
+        ],
+        "thumbnail_ideas": [
+          "Close up of ancient ragged Welwitschia leaves, text: LIVE 2000 YEARS",
+          "Wider view of Welwitschia in Namib Desert, text: ANCIENT SURVIVOR"
+        ],
+        "script": "You are standing in the middle of a parched, gravel desert where it hasn't rained for years. Beneath your boots, a plant spreads two leathery, shredded leaves across the burning ground. These leaves look like a tangled mess of brown ribbons, yet this humble organism is older than the Roman Empire. How does a single plant survive for two thousand years in a place where almost nothing else can grow? The secret lies in a strange evolutionary trick. Most plants grow from the tips of their branches, but this one grows from a base near the soil. This central stem acts like a permanent anchor. As new tissue emerges from the center, the old, weathered tips slowly die and fray in the desert wind. You would see these two original leaves grow wider and longer, eventually splitting into thin, ribbon-like strands. They never stop growing, yet they never grow new leaves. This process is like a human fingernail that constantly pushes forward while the tip wears away against the world. Because the leaves are wide and touch the ground, they capture morning fog rolling in from the nearby cold ocean. The plant acts like a giant sponge. Tiny pores on the surface pull this condensed mist directly into the tissues. Even in the heat of midday, when surface temperatures spike to fifty degrees Celsius, the plant keeps its cool. It pumps water through a complex network of veins to avoid drying out. If you were to touch those leaves, they would feel like tough, sun-baked leather. This durability protects the inner cells from the harsh, biting sand storms that scour the Namib landscape. Because it lives so long, it has seen centuries of shifting dunes and changing climates. You are looking at a living clock that has survived by knowing how to hold onto every drop of water for two millennia. It teaches us that to survive the impossible, you do not need to fight the environment; you simply need to master how to harvest the air itself. How many generations of humans have passed this plant by without realizing they were standing next to an ancient immortal?",
+        "description": "Discover the incredible survival secret of the Welwitschia, a desert plant that lives for thousands of years in one of the driest places on Earth. Learn how it harvests fog to defy time in the Namib Desert.",
+        "tags": [
+          "Welwitschia",
+          "Namib Desert",
+          "botany",
+          "desert survival",
+          "nature",
+          "ancient plants",
+          "evolution",
+          "extreme life",
+          "fog harvesting",
+          "Earth mysteries"
+        ],
+        "image_queries": [
+          "Namib Desert landscape",
+          "Welwitschia plant in desert",
+          "Welwitschia leaves close up",
+          "ancient plant growth pattern",
+          "desert fog",
+          "coastal fog desert",
+          "plant leaf pores",
+          "desert heat waves",
+          "sand storm desert",
+          "shredded Welwitschia leaves",
+          "Namib desert sand dunes",
+          "ancient plant life"
+        ],
+        "title": "The Plant That Can Live for Two Thousand Years",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
+          "https://en.wikipedia.org/wiki/Expansion_team"
+        ]
+      },
+      "script_msg_id": 309,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T00:25:57+00:00"
+      }
     }
   },
   "learned": 739974
