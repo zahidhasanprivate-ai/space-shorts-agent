@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818176,
+  "telegram_offset": 284818177,
   "next_job_id": 51,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -11932,7 +11932,7 @@
     },
     "50": {
       "id": "50",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-25T10:30:58+00:00",
       "script": {
         "topic": "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
@@ -12279,7 +12279,7 @@
       "script_msg_id": 858,
       "video_msg_id": 864,
       "video_file_id": "BAACAgUAAxkDAAIDYGsueEm0uMXXW4eNDwQcDneZsSWiAAKJJQACqXV5VdShtN8ctk_hPQQ",
-      "youtube_id": null,
+      "youtube_id": "TicqfZBeJYk",
       "parts": [],
       "part_voices": {},
       "clone": {
