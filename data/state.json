@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818172,
-  "next_job_id": 50,
+  "next_job_id": 51,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -50,7 +50,8 @@
     "The scale and mystery of Voyager 1's Golden Record",
     "K2-18b Ocean Planet Life Signature",
     "James Webb Space Telescope seeing the first galaxies",
-    "Solar Flare and Aurora"
+    "Solar Flare and Aurora",
+    "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -85,7 +86,8 @@
     ],
     "2026-12-25": [
       "06:10",
-      "11:10"
+      "11:10",
+      "16:10"
     ]
   },
   "jobs": {
@@ -11927,6 +11929,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDVmsuEi8QZRomB4xTMCnhD91PnWxwAAJVJAACqXV5VebVX4UlMwsqPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDV2suEjD3nUc8fckQcd2unfeGLa6eAAJWJAACqXV5VSXfJ9lIqINbPQQ"
+    },
+    "50": {
+      "id": "50",
+      "status": "cloning",
+      "created": "2026-12-25T10:30:58+00:00",
+      "script": {
+        "topic": "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
+        "titles": [
+          "একটিমাত্র গ্রহাণু কীভাবে পৃথিবীর ৭৫% জীবন ধ্বংস করেছিল?",
+          "৬ কোটি ৬০ লাখ বছর আগের সেই গ্রহাণু না আছড়ে পড়লে মানুষ জন্মাত না!",
+          "যে ভয়ংকর দিনে মহাকাশ থেকে পৃথিবীর বুকে আগুন ঝরেছিল!"
+        ],
+        "thumbnail_ideas": [
+          "A massive burning asteroid illuminating the dark sky above a prehistoric landscape, with bold Bangla text: 'মহাপ্রলয়ের সেই দিন'",
+          "A towering wall of dust and fire rising from an oceanic crater, with bold Bangla text: 'আগুনের বৃষ্টি'"
+        ],
+        "script": "প্রায় ছয় কোটি ষাট লাখ বছর আগে, মাউন্ট এভারেস্টের সমান বড় একটি পাথর মহাকাশ থেকে পৃথিবীর বুকে আঘাত হানে। মাত্র দশ কিলোমিটার চওড়া এই পাথরটি কীভাবে পুরো পৃথিবীর ৭৫ শতাংশ প্রাণ চিরতরে মুছে দিয়েছিল? আঘাতস্থলটির নাম চিকশুলুব। এটি ঘণ্টায় প্রায় ৭০ হাজার কিলোমিটার বেগে মেক্সিকোর সাগরে আছড়ে পড়ে। এই গতি সাধারণ বন্দুকের গুলির চেয়েও বিশ গুণ বেশি। সংঘর্ষের এক সেকেন্ডের ভেতর সাগরের জল আর ভূত্বক বাষ্প হয়ে যায়। সেখানে তৈরি হয় প্রায় বিশ কিলোমিটার গভীর এক গর্ত, যা দুটি এভারেস্টকে ওপর-নিচ রাখলেও অনায়াসে ঢেকে ফেলবে। এই আঘাতের শক্তি ছিল হিরোশিমার পারমাণবিক বোমার চেয়ে একশো কোটি গুণ বেশি। বিস্ফোরণের সাথে সাথে আকাশে উঠে যায় কোটি কোটি টন গলিত পাথর ও ধূলিকণা। তীব্র শকওয়েভ হাজার কিলোমিটার দূরের গাছপালা গুঁড়িয়ে দেয়। সাগরে জেগে ওঠে একশো মিটার উঁচু দানবীয় সুনামি, যা যেকোনো ত্রিশ তলা ভবনের চেয়েও উঁচু। কিন্তু আসল ধ্বংসযজ্ঞ শুরু হয় এর একটু পর। মহাকাশের সীমানায় পৌঁছে যাওয়া সেই গলিত পাথরের টুকরোগুলো বৃষ্টির মতো পৃথিবীর বায়ুমণ্ডলে ফিরে আসে। বাতাসের সাথে এদের প্রচণ্ড ঘর্ষণে আকাশ লাল হয়ে ওঠে। বায়ুমণ্ডলের তাপমাত্রা বেড়ে দাঁড়ায় আড়াইশো ডিগ্রি সেলসিয়াসে। খোলা আকাশের নিচে থাকা প্রতিটি গাছপালা ও প্রাণী যেন ফুটন্ত চুলার তাপে পুড়ে ছাই হয়ে যায়। এরপর নেমে আসে আরও বড় বিপর্যয়। মাটির ভেতর থাকা সালফারযুক্ত পাথর পুড়ে তৈরি করে ঘন সালফারের মেঘ। ধুলো আর ধোঁয়ায় সূর্যের আলো পুরোপুরি ঢেকে যায়। দিন রূপ নেয় নিকষ কালো এক চিরস্থায়ী রাতে। সূর্যের আলো না থাকায় পৃথিবীজুড়ে তাপমাত্রার তীব্র পতন ঘটে, তৈরি হয় এক হিমশীতল শীতকাল। আলোর অভাবে বনের গাছপালা খাদ্য তৈরি করতে না পেরে শুকিয়ে মরে যায়। উদ্ভিদ হারিয়ে খাবারের অভাবে একে একে মারা পড়ে বিশালাকার তৃণভোজী ডাইনোসরগুলো। শিকার না পেয়ে তাদের পথ ধরে নিশ্চিহ্ন হয়ে যায় টি-রেক্সের মতো হিংস্র মাংসাশী প্রাণীরাও। পুরো খাদ্যশৃঙ্খল তাসের ঘরের মতো ভেঙে পড়ে। তাহলে প্রাণ কীভাবে টিকল? মাটির নিচে গর্তে লুকিয়ে থাকা ছোট স্তন্যপায়ী প্রাণীরাই পচা পাতা ও পোকামাকড় খেয়ে কোনোমতে টিকে ছিল। সেই খুদে প্রাণীদের থেকেই পরবর্তী কোটি বছরে জন্ম নেয় মানুষ প্রজাতি। ওই পাথরটি আঘাত না করলে পৃথিবীতে হয়তো মানুষের অস্তিত্বই থাকত না। ভবিষ্যতে এমন কোনো দানবীয় গ্রহাণু ধেয়ে এলে, আধুনিক মানবজাতি কি নিজেদের রক্ষা করতে পারবে?",
+        "description": "প্রায় ৬ কোটি ৬০ লাখ বছর আগে একটি গ্রহাণুর আঘাতেই চিরতরে হারিয়ে গিয়েছিল পরাক্রমশালী ডাইনোসররা। কীভাবে মাউন্ট এভারেস্ট আকারের একটি পাথর পুরো পৃথিবীর বায়ুমণ্ডলকে ফুটন্ত চুলায় পরিণত করেছিল? জানুন সেই ভয়ংকর মহাপ্রলয়ের পেছনের সম্পূর্ণ বিজ্ঞান।",
+        "tags": [
+          "Chicxulub Asteroid",
+          "Dinosaur Extinction",
+          "মহাকাশ বিজ্ঞান",
+          "গ্রহাণু আঘাত",
+          "Asteroid Impact",
+          "Bangla Space Documentary",
+          "বিজ্ঞান রহস্য",
+          "Earth History",
+          "Astronomy Bangla",
+          "ডাইনোসর বিলুপ্তি"
+        ],
+        "image_queries": [
+          "asteroid",
+          "meteor shower",
+          "impact crater",
+          "tsunami",
+          "forest fire",
+          "volcano eruption",
+          "ash cloud",
+          "solar eclipse",
+          "frozen lake",
+          "fossil skeleton",
+          "small mammal",
+          "deep space telescope"
+        ],
+        "title": "একটিমাত্র গ্রহাণু কীভাবে পৃথিবীর ৭৫% জীবন ধ্বংস করেছিল?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cretaceous–Paleogene_extinction_event",
+          "https://en.wikipedia.org/wiki/Chicxulub_crater"
+        ]
+      },
+      "script_msg_id": 858,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T10:31:00+00:00"
+      }
     }
   },
   "settings": {
