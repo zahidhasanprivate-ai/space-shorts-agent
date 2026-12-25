@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818171,
-  "next_job_id": 49,
+  "next_job_id": 50,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -49,7 +49,8 @@
     "White hole physics",
     "The scale and mystery of Voyager 1's Golden Record",
     "K2-18b Ocean Planet Life Signature",
-    "James Webb Space Telescope seeing the first galaxies"
+    "James Webb Space Telescope seeing the first galaxies",
+    "Solar Flare and Aurora"
   ],
   "slots_done": {
     "2026-12-19": [
@@ -83,7 +84,8 @@
       "16:10"
     ],
     "2026-12-25": [
-      "06:10"
+      "06:10",
+      "11:10"
     ]
   },
   "jobs": {
@@ -11624,6 +11626,64 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDS2st8RQbislBCFsaMPu5GqPgnGaPAAJnIQACZcRwVVNoHviMLdfePQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDTGst8RUu3KpKQrAQsM3ZHL4RHgRGAAJpIQACZcRwVdOaKGIGsVOcPQQ"
+    },
+    "49": {
+      "id": "49",
+      "status": "cloning",
+      "created": "2026-12-25T05:15:30+00:00",
+      "script": {
+        "topic": "Solar Flare and Aurora",
+        "titles": [
+          "সূর্য থেকে আসা এই ঝড়ে কি পৃথিবী নিভে যাবে?",
+          "প্রতি আট মিনিটে সূর্য আমাদের দিকে ছুঁড়ে দিচ্ছে বিশাল দানব",
+          "সূর্যের এই মারাত্মক ঝাপটা এসে লাগলে কী দেখবেন আপনি?"
+        ],
+        "thumbnail_ideas": [
+          "Close up of massive solar flare bursting out with fiery red plasma and 3 Bangla words 'সূর্য থেকে দানব'",
+          "Glowing green aurora lighting up a dark night sky over trees and 3 Bangla words 'রঙিন আলোর ঢেউ'"
+        ],
+        "script": "সূর্য থেকে ছিটকে আসা অদৃশ্য এক দানব এখন ধেয়ে আসছে আপনার মাথার ঠিক ওপরে থাকা অদৃশ্য ঢালের দিকে। এই দানবটি যদি আজ আমাদের গ্রহের চৌম্বক ক্ষেত্রকে ভেঙে দেয়, তবে আপনার হাতের মুঠোয় থাকা মোবাইল ফোনটি আর কোনো দিন বেজে উঠবে না। আপনি হয়তো প্রতিদিনের মতো সকালের চায়ে চুমুক দিচ্ছেন, কিন্তু ঠিক সেই মুহূর্তে মহাকাশের বুক চিরে ছুটে আসছে কোটি কোটি টন প্লাজমা। এই অদৃশ্য বলটি আসলে সূর্যের করোনাল ম্যাস ইজেকশন বা সৌর ঝড়। সূর্যের ভেতরের প্যাঁচানো চুম্বক রেখাগুলো হঠাৎ জট পাকিয়ে রবারের মতো ছিঁড়ে যায়। এই তীব্র টানের চোটে সূর্যের ফুটন্ত প্লাজমা মহাকাশে চারশ কিলোমিটার প্রতি সেকেন্ড বেগে ছিটকে বের হয়। আমাদের পৃথিবী নামক ছোট্ট বলটি এই দানবের সামনে যেন একটি ছোট্ট ফুটবল। সৌভাগ্যক্রমে আমাদের গ্রহের নিজস্ব শক্তিশালী চৌম্বক ক্ষেত্র একে সামনে বাধা দেয়। অদৃশ্য এই চৌম্বক ঢালটি চুম্বকের মতো কাজ করে সৌর ঝড়ের এই মারমুখী কণাদের দুই মেরুর দিকে ঠেলে সরিয়ে দেয়। আপনি যদি তখন উত্তর মেরুর কোনো দেশে দাঁড়িয়ে থাকেন, তবে আকাশ জুড়ে দেখতে পাবেন এক অবিশ্বাস্য দৃশ্য। সবুজ ও বেগুনি রঙের বিশাল আলোর ঝরনা পর্দা হয়ে রাতের আকাশ জুড়ে নাচতে শুরু করবে। এই রঙিন আলো আসলে সৌর কণার সাথে আমাদের বায়ুমণ্ডলের গ্যাসের সংঘর্ষের ফল। বায়ুমণ্ডলের অণুগুলো তখন শক্তি পেয়ে আলো হয়ে জ্বলে ওঠে। তবে এই সুন্দর আলোর আড়ালেই লুকিয়ে থাকে বড় বিপদের সংকেত। এই সৌর ঝড় আমাদের সমস্ত পাওয়ার গ্রিড এবং স্যাটেলাইট মুহূর্তের মধ্যে পুড়িয়ে ছাই করে দিতে পারে। আপনি তখন অন্ধকারের মাঝে দাঁড়িয়ে শুধু দেখতে পাবেন আকাশের সেই নিঃশব্দ রঙিন খেলা। পরের বার রাতে যখন রঙিন আলো দেখবেন, তখন কি মনে পড়বে আড়ালে থাকা এই ভয়ংকর লড়াইয়ের কথা?",
+        "description": "সূর্য থেকে ছুটে আসা সৌর ঝড় কীভাবে আমাদের পৃথিবীকে আঘাত করে এবং আকাশে রঙিন অরোরা তৈরি করে, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "সৌর ঝড়",
+          "Solar Storm",
+          "Aurora",
+          "Space Weather",
+          "Sun",
+          "সৌরজগতের রহস্য",
+          "bangla space video",
+          "astronomy bangla"
+        ],
+        "image_queries": [
+          "Sun",
+          "solar flare",
+          "coronal mass ejection",
+          "Earth from space",
+          "magnetosphere",
+          "aurora borealis",
+          "green aurora",
+          "satellite in orbit",
+          "power grid",
+          "night sky aurora",
+          "solar wind",
+          "Sun surface"
+        ],
+        "title": "সূর্য থেকে আসা এই ঝড়ে কি পৃথিবী নিভে যাবে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Carrington_Event",
+          "https://en.wikipedia.org/wiki/Solar_flare"
+        ]
+      },
+      "script_msg_id": 847,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T05:15:32+00:00"
+      }
     }
   },
   "settings": {
