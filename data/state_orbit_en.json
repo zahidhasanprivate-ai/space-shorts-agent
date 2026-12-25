@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182650,
-  "next_job_id": 29,
+  "next_job_id": 30,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -29,14 +29,10 @@
     "The edge of the heliosphere",
     "The Wandering Supermassive Black Holes of Galactic Centers",
     "The egg-shaped planet being eaten by its star",
-    "The Fomalhaut b mystery"
+    "The Fomalhaut b mystery",
+    "The Kordylewski Clouds"
   ],
   "slots_done": {
-    "2026-12-18": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-19": [
       "06:15",
       "11:15",
@@ -66,6 +62,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-25": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -8515,6 +8514,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBVGstbVnHg48MiQUIbNIJYq_dA7HQAAKlKAACVPJoVUVs3mbDox4ePQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBVWstbVowI-jtNm39Bu8vCQImreWXAAKmKAACVPJoVYCC0LCT80v-PQQ"
+    },
+    "29": {
+      "id": "29",
+      "status": "cloning",
+      "created": "2026-12-25T00:22:14+00:00",
+      "script": {
+        "topic": "The Kordylewski Clouds",
+        "titles": [
+          "Are there hidden moons hiding in plain sight?",
+          "Two ghost moons are orbiting Earth right now",
+          "The secret Kordylewski dust clouds of Earth"
+        ],
+        "thumbnail_ideas": [
+          "A glowing hazy cloud near a bright moon in space, text: SECRET GHOST MOONS",
+          "Earth viewed from space with a hazy patch in the distance, text: HIDDEN IN ORBIT"
+        ],
+        "script": "You have a secret, invisible companion following you on your journey around the Sun. Right now, two giant clouds of dust are trailing Earth in its orbit, but you have never seen them. How can something larger than our entire planet stay hidden right under our noses? Imagine you are standing at the top of a playground slide. You place a marble at the very top, and it stays perfectly still. Gravity pulls it toward the Earth, but the slope prevents it from rolling down. In space, there are five special spots called Lagrange points. These are locations where the pull of the Earth and the Sun balance out perfectly. If you put an object in one of these spots, it stays locked in place relative to our world. Two of these spots, L4 and L5, act like deep, cosmic gravity traps. Over millions of years, millions of tons of space dust have drifted into these regions. The dust accumulates until it forms massive, faint clouds. One of these clouds is nine times wider than the Earth itself! Despite this massive size, the dust is spread incredibly thin. If you floated inside the cloud, you would not even notice it. You would see only a few tiny grains of rock scattered in every cubic kilometer. This makes them nearly transparent to our telescopes. To see them, you must look away from the bright glare of the Moon and the city lights. Only in the pitch black of the night can you catch the faint, shimmering glow of reflected sunlight. They are not solid moons made of rock, but ghostly swarms of drifting debris. These clouds are the trash bins of our solar system, catching the leftovers from ancient collisions. We finally confirmed they exist by measuring the way they polarize light. They prove that our planet is not traveling through the void alone. We are constantly accompanied by these silent, dusty ghosts held by the invisible hands of gravity. If you had a telescope strong enough to see the invisible, what other hidden objects do you think we might find near Earth?",
+        "description": "Earth has two hidden companions composed of giant clouds of space dust trapped at stable points in the Earth-Moon system. This video explains how the Lagrange points work and why these massive 'ghost moons' remained undetected for so long.",
+        "tags": [
+          "Kordylewski clouds",
+          "Lagrange points",
+          "astronomy",
+          "Earth orbit",
+          "space exploration",
+          "cosmic dust",
+          "space science",
+          "orbital mechanics",
+          "hidden moons",
+          "solar system"
+        ],
+        "image_queries": [
+          "Earth from space",
+          "dust particles",
+          "playground slide",
+          "Lagrange points diagram",
+          "Sun and Earth gravity",
+          "space dust",
+          "planet Earth",
+          "telescope lens",
+          "starry night sky",
+          "space debris",
+          "light polarization",
+          "Earth orbit view"
+        ],
+        "title": "Are there hidden moons hiding in plain sight?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Kordylewski_cloud",
+          "https://en.wikipedia.org/wiki/Kazimierz_Kordylewski"
+        ]
+      },
+      "script_msg_id": 346,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-25T00:22:16+00:00"
+      }
     }
   },
   "reading": {
