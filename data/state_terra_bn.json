@@ -8497,7 +8497,7 @@
     },
     "31": {
       "id": "31",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T10:27:43+00:00",
       "script": {
         "topic": "The Giant Sinkhole of Xiaozhai Tiankeng",
@@ -8542,18 +8542,427 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Xiaozhai_Tiankeng",
           "https://en.wikipedia.org/wiki/Sinkhole"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "চীনের এক কুয়াশাচ্ছন্ন পাহাড়ি বনের মধ্য দিয়ে হাঁটতে হাঁটতে",
+            "query": "misty mountain forest",
+            "view": "follow",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হঠাৎ আপনার পায়ের নিচের মাটি উধাও হয়ে গেল!",
+            "query": "cliff edge drop",
+            "view": "close",
+            "pace": "fast",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "say": "চোখের সামনে হা হয়ে খুলে গেল",
+            "lat": 30.74,
+            "lon": 109.48,
+            "label": "শাওঝাই তিয়ানকেং"
+          },
+          {
+            "type": "explain",
+            "say": "৬৬২ মিটার গভীর এক খাড়া গহ্বর।",
+            "show": "meter",
+            "what": "depth",
+            "value": 662.0,
+            "ref_value": 300.0,
+            "display": "৬৬২ মি",
+            "ref_display": "৩০০ মি",
+            "label": "খাদের গভীরতা",
+            "ref_label": "আইফেল টাওয়ার",
+            "on": [
+              "৬৬২"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এটি এত বিশালাকার যে এর ভেতর পুরো চল্লিশটি ফুটবল মাঠ অনায়াসে এঁটে যাবে,",
+            "query": "giant sinkhole aerial",
+            "label": "শাওঝাই তিয়ানকেং",
+            "view": "wide",
+            "value": "৪০টি মাঠ",
+            "on": [
+              "চল্লিশটি"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আর দুটি আইফেল টাওয়ার একের ওপর এক দাঁড় করালেও ওপরের কিনারায় পৌঁছাবে না।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "আইফেল টাওয়ার",
+                "display": "৩০০ মি",
+                "icon": "🗼"
+              },
+              {
+                "text": "তিয়ানকেং খাদ",
+                "display": "৬৬২ মি",
+                "icon": "🕳️"
+              }
+            ],
+            "on": [
+              "আইফেল",
+              "ওপরের"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "গর্তটির নাম শাওঝাই তিয়ানকেং;",
+            "query": "Xiaozhai Tiankeng rim",
+            "label": "স্বর্গীয় কূপ",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তিয়ানকেং অর্থ স্বর্গীয় কূপ।",
+            "query": "giant karst sinkhole",
+            "view": "reveal",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "গরম চায়ের কাপ থেকে যেভাবে ধোঁয়া ওঠে,",
+            "query": "steaming hot tea cup",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক সেভাবেই এই খাদের গভীর তলদেশ থেকে মেঘের কুণ্ডলী পাক খেয়ে ওপরে উঠে আসছে।",
+            "query": "fog rising sinkhole",
+            "view": "reveal",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "mountain",
+            "say": "কীভাবে আস্ত একটা পাহাড়ের বুক চিরে মাটির নিচে এমন অতল পাতালপুরী তৈরি হলো,"
+          },
+          {
+            "type": "footage",
+            "say": "আর সূর্যের আলো ছাড়া এর তলদেশে প্রাচীন এক বৃষ্টিবন কীভাবে টিকে রইল?",
+            "query": "sunlight beam cave forest",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এর শুরু হয়েছিল প্রায় এক লাখ বিশ হাজার বছর আগে, সম্পূর্ণ নীরবে।",
+            "show": "history",
+            "items": [
+              {
+                "text": "শুরু",
+                "display": "১২০,০০০ বছর",
+                "icon": "⏳"
+              },
+              {
+                "text": "আজকের খাদ",
+                "display": "বর্তমান",
+                "icon": "🌿"
+              }
+            ],
+            "on": [
+              "এক",
+              "সম্পূর্ণ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আকাশ থেকে যখনই বৃষ্টি ঝরে,",
+            "query": "heavy rain drops falling",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সেই বৃষ্টির পানি বাতাসের কার্বন ডাই-অক্সাইড শুষে নিয়ে এক ধরণের প্রাকৃতিক মৃদু অ্যাসিডে রূপ নেয়।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "বৃষ্টির পানি",
+                "icon": "🌧️"
+              },
+              {
+                "text": "বাতাসের CO₂",
+                "icon": "💨"
+              },
+              {
+                "text": "মৃদু অ্যাসিড",
+                "icon": "🧪"
+              }
+            ],
+            "on": [
+              "বৃষ্টির",
+              "কার্বন",
+              "মৃদু"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "পাহাড়ি চুনাপাথরের ছোট ছোট ফাটল বেয়ে এই অ্যাসিড পানি মাটির গভীরে নামতে শুরু করে।",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "অ্যাসিড বৃষ্টি",
+              "icon": "🌧️"
+            },
+            "to": {
+              "text": "চুনাপাথর",
+              "icon": "🪨"
+            },
+            "label": "মাটির নিচে প্রবেশ",
+            "on": [
+              "পাহাড়ি",
+              "মাটির",
+              "নামতে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেভাবে এক কাপ পানিতে চিনির দানা ধীরে ধীরে গলে বিলীন হয়ে যায়,",
+            "query": "sugar dissolving water glass",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সেভাবেই পানির অ্যাসিড হাজার হাজার বছর ধরে শক্ত চুনাপাথরের ক্যালসিয়াম কার্বনেটকে গলিয়ে দেয়।",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "from_label": "চুনাপাথর",
+            "to_label": "দ্রবীভূত খনিজ",
+            "on": [
+              "হাজার",
+              "গলিয়ে"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "ধীরে ধীরে মাটির নিচে ফাঁকা হয়ে জন্ম নেয় এক দানবীয় অন্ধকার গুহা।",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "পাহাড়ের উপরিভাগ",
+                "display": "০ মি"
+              },
+              {
+                "text": "বিশাল ফাঁপা গুহা",
+                "display": "-৪০০ মি"
+              }
+            ],
+            "on": [
+              "ধীরে",
+              "দানবীয়"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "গুহার মেঝের ওপর দিয়ে বয়ে চলে সাড়ে আট কিলোমিটার লম্বা এক তীব্র খরস্রোতা পাতাল নদী।",
+            "query": "underground cave river rushing",
+            "view": "follow",
+            "value": "৮.৫ কিমি নদী",
+            "on": [
+              "সাড়ে"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই প্রমত্তা নদী অবিরাম পাথরের তলদেশ ধুয়ে ক্ষয়ে নিতে থাকে।",
+            "query": "rapid cave water splashing",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বছরের পর বছর পাথর ক্ষয়ে যেতে যেতে গুহার ছাদ এক সময় অত্যন্ত পাতলা হয়ে পড়ে।",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "পাতাল নদী"
+              },
+              {
+                "text": "ক্ষয়প্রাপ্ত স্তর"
+              },
+              {
+                "text": "পাতলা ছাদ"
+              }
+            ],
+            "on": [
+              "বছরের",
+              "গুহার",
+              "অত্যন্ত"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "অবশেষে ছাদটি তার ওপরের লাখ লাখ টন পাথুরে মাটির ওজন আর ধরে রাখতে পারল না।",
+            "show": "forces",
+            "in_label": "পাথরের চাপ",
+            "out_label": "ছাদের প্রতিরোধ",
+            "wins": "in",
+            "on": [
+              "লাখ",
+              "ধরে"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "এক প্রচণ্ড ভূমিকম্পের মতো গর্জনে পুরো ছাদ ধসে তলিয়ে গেল মাটির নিচে।",
+            "query": "rockfall limestone canyon",
+            "view": "wide",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সবচেয়ে অবিশ্বাস্য বিষয় হলো, এই ভয়ংকর ধস এক নতুন জগতের জন্ম দিল।",
+            "query": "Tiankeng sinkhole opening sun",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ওপরের খোলা মুখ দিয়ে আলো প্রবেশ করায় খাদের নিচে জন্ম নিয়েছে এক গভীর চিরহরিৎ অরণ্য।",
+            "query": "lush primeval jungle sinkhole",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে সূর্যের আলো দিনে খুব কম সময় থাকে,",
+            "query": "sunlight rays cave canopy",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাই গাছগুলো নিজেদের পাতাকে স্বাভাবিকের চেয়ে দ্বিগুণ বড় করে মেলে ধরেছে।",
+            "query": "giant tropical leaves rainforest",
+            "view": "close",
+            "value": "২ গুণ বড়",
+            "on": [
+              "দ্বিগুণ"
+            ],
+            "mark": "up",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "খাদের তলদেশে বাস করছে বারোশরও বেশি প্রজাতির গাছপালা আর বিরল বন্যপ্রাণী।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশের খাড়া পাথুরে দেয়াল বাইরের চরম তাপ বা ঠান্ডা থেকে এদের আগলে রাখে।",
+            "query": "vertical limestone cliff walls",
+            "view": "wide",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কোনো যান্ত্রিক কোলাহলহীন এই আদিম পাতাল বনে একা রাত কাটানোর সাহস কি আপনার আছে?",
+            "query": "ancient cave forest mysterious",
+            "view": "reveal",
+            "pace": "slow",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাতালপুরীর গোপন বন!",
+          "badge": "৬৬২ মিটার!",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "মাটির নিচে জঙ্গল!",
+          "badge": "৪০টি মাঠ!",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Mirage",
+        "credits": [
+          "shankar s.  from Dubai, united arab emir (CC BY 2.0), Mysterious caves (there are two!) on the rock",
+          "Milonica (CC BY 4.0), Citadel Sink Wupatki National Monument",
+          "Dmitriy Shpora (CC BY 3.0), 21 - Карстовая воронка на Пулатхане",
+          "Gisela Francisco (CC BY 3.0), Asian styled teapot and cups",
+          "Shixart1985 (CC BY 2.0), Nurse holding a glass jar of white sugar cube",
+          "Shixart1985 (CC BY 2.0), Hand holding a sugar cube next to a jar fille",
+          "James St. John (CC BY 2.0), Gypsum snowballs (Snowball Dining Room, Mammo",
+          "Olaf Tausch (CC BY 3.0), Torrent de Pareis 33",
+          "T. R. Shankar Raman (CC BY 4.0), Degraded rainforest P1010417",
+          "James St. John (CC BY 2.0), Pink Grotto - herringbone cross-stratified ca",
+          "James St. John (CC BY 2.0), Pink Grotto - herringbone cross-stratified ca",
+          "Becks (CC BY 2.0), Wookey Hole Cave and underground river (70652",
+          "James St. John (CC BY 2.0), Garden Cave - karst-pitted limestone wall at ",
+          "James St. John (CC BY 2.0), Garden Cave - karst window (San Salvador Isla",
+          "Michael_Spencer  from Perth, WA, Austral (CC BY 2.0), Lake Cave @ Margaret River (4450568218)",
+          "James St. John (CC BY 2.0), Anastomoses (Ste. Genevieve Limestone, Middle",
+          "James St. John (CC BY 2.0), Speleothem-free cave passage ceiling (Ste. Ge",
+          "James St. John (CC BY 2.0), Rimstone (Crystal Onyx Cave, near Cave City, ",
+          "James St. John (CC BY 2.0), Travertine rimstone (Crystal Onyx Cave, near ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 326,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 330,
+      "video_file_id": "BAACAgUAAxkDAAIBSmsuZPnEGYXmFHa9jgABZMUgqsqhzAACjSMAAmW3cFUI5C6IRV1-kD0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-25T10:27:44+00:00"
-      }
+        "requested": "2026-12-25T10:27:44+00:00",
+        "file_id": "CQACAgUAAxkDAAIBSGsuWopvswUpW1mNJIXYNhUspRzCAAKAIwACZbdwVdeHMZUlZNLsPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBSGsuWopvswUpW1mNJIXYNhUspRzCAAKAIwACZbdwVdeHMZUlZNLsPQQ",
+      "video_run": "51781608440",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBS2suZPvVRbTgLyTBvX7BFjsqWJxNAAKOIwACZbdwVf91SBCrT-z6PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBTGsuZPwZOR1R7QABl1Npxr6sZVs61gACjyMAAmW3cFU7cYds8du1oT0E"
     }
   },
   "learned": 739974
