@@ -9679,7 +9679,7 @@
     },
     "31": {
       "id": "31",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-25T10:32:17+00:00",
       "script": {
         "topic": "The Humongous Fungus of Oregon",
@@ -9724,18 +9724,488 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Humongous_Fungus",
           "https://en.wikipedia.org/wiki/Armillaria_ostoyae"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You are walking through a quiet pine forest in Oregon,",
+            "query": "hiking boots trail",
+            "other": "person walking trail",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "unaware that beneath your boots lies",
+            "lat": 44.47,
+            "lon": -118.72,
+            "label": "Malheur Forest",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "say": "the largest living creature on planet Earth.",
+            "query": "mycelium underground network",
+            "other": "tree roots underground",
+            "view": "reveal",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How can a single hidden monster spread silently across three-and-a-half square miles,",
+            "query": "conifer mountain aerial",
+            "other": "evergreen woods valley",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "killing thousands of ancient trees without ever showing its face?",
+            "query": "dead conifer trees",
+            "other": "dying evergreen grove",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "For decades, rangers only noticed wide patches of evergreen trees suddenly turning yellow",
+            "query": "yellow pine needles",
+            "other": "sick pine tree",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and dropping dead.",
+            "query": "grey tree skeleton",
+            "other": "leafless dead timber",
+            "view": "wide",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Foresters assumed hundreds of separate fungal colonies were attacking the timber.",
+            "query": "wood rotting mushroom",
+            "other": "fungus growing bark",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "When researchers mapped DNA samples across the entire mountain in nineteen ninety-eight,",
+            "query": "scientist collecting sample",
+            "other": "field researcher forest",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "they uncovered a startling truth.",
+            "query": "laboratory petri dish",
+            "other": "microscope slide testing",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Every dying tree across the valley was being eaten by the exact same individual organism.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists identified it as Armillaria ostoyae, the giant honey fungus.",
+            "label": "Armillaria ostoyae",
+            "query": "honey fungus cluster",
+            "other": "yellow forest mushroom",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This underground giant covers over twenty-two hundred acres of soil.",
+            "value": "2,200 acres",
+            "query": "pine mountain ridge",
+            "other": "oregon wild mountain",
+            "view": "wide",
+            "on": [
+              "twenty-two"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "That area equals roughly three times the size of New York City's Central Park,",
+            "items": [
+              {
+                "label": "Central Park",
+                "value": 843.0,
+                "display": "843 acres"
+              },
+              {
+                "label": "Honey Fungus",
+                "value": 2200.0,
+                "display": "2,200 acres"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "or more than sixteen hundred football fields placed side by side.",
+            "value": "1,600 fields",
+            "query": "football stadium aerial",
+            "other": "sports field overhead",
+            "view": "top",
+            "on": [
+              "sixteen"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Here is how this silent predator hunts.",
+            "query": "dark damp soil",
+            "other": "loam ground close",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Deep underground, it weaves tough black cords called rhizomorphs.",
+            "label": "Rhizomorphs",
+            "query": "fungal rhizomorph root",
+            "other": "black fungus cords",
+            "view": "close",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "These cords look like thick bootlaces, but they function like hunting cables.",
+            "query": "black boot laces",
+            "other": "tough cords dirt",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Hollow pipes run through the center of each cord,",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "Tough Outer Casing"
+              },
+              {
+                "text": "Hollow Core Pipe"
+              }
+            ],
+            "on": [
+              "Hollow",
+              "pipes"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "carrying oxygen and water through suffocating dirt.",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Moist Soil",
+              "icon": "💧"
+            },
+            "to": {
+              "text": "Growing Tips",
+              "icon": "🍄"
+            },
+            "label": "Oxygen & Sap",
+            "on": [
+              "carrying",
+              "water",
+              "dirt"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "When a cord strikes a healthy tree root,",
+            "query": "thick tree roots",
+            "other": "timber root subterranean",
+            "view": "close",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "it branches into microscopic white threads.",
+            "query": "white mycelium growth",
+            "other": "fungal hyphae wood",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The fungus secretes harsh digestive fluids",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Acid Secretion",
+                "icon": "🧪"
+              },
+              {
+                "text": "Melted Bark",
+                "icon": "🪵"
+              }
+            ],
+            "on": [
+              "fungus",
+              "fluids"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "that melt the tree's outer bark, much like boiling water melting a sugar cube.",
+            "query": "rotting pine bark",
+            "other": "peeling tree bark",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It punches inside and drinks the sweet sap flowing toward the needles.",
+            "query": "tree sap resin",
+            "other": "sticky pine resin",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Blocked from circulating water, the tree starves while still standing upright.",
+            "show": "forces",
+            "in_label": "Blocked Fluid",
+            "out_label": "Water Starved",
+            "wins": "in",
+            "on": [
+              "circulating",
+              "starves"
+            ],
+            "icon": "🌲"
+          },
+          {
+            "type": "footage",
+            "say": "Wood rot weakens the trunk",
+            "query": "decaying wood texture",
+            "other": "sponge rotted timber",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "until the massive pine crashes to the earth.",
+            "query": "falling pine timber",
+            "other": "fallen giant log",
+            "view": "wide",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The fungus then devours the fallen carcass,",
+            "query": "fungal growth log",
+            "other": "rotting trunk bracket",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "using that stolen fuel to extend its underground hunting lines.",
+            "query": "root system dirt",
+            "other": "subterranean network soil",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Scientists estimate this single living web reaches thirty-five thousand tons.",
+            "shot": "mountain",
+            "value": "35,000 tons",
+            "mark": "warning",
+            "on": [
+              "thirty-five"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "That makes this quiet mushroom heavier than two hundred and thirty blue whales stacked together.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Honey Fungus",
+                "display": "35,000 t",
+                "icon": "🍄"
+              },
+              {
+                "text": "230 Whales",
+                "display": "34,500 t",
+                "icon": "🐋"
+              }
+            ],
+            "on": [
+              "quiet",
+              "blue"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "It advances roughly three feet per year,",
+            "show": "meter",
+            "what": "speed",
+            "value": 0.9,
+            "display": "3 ft/yr",
+            "ref_value": 0.1,
+            "ref_display": "0 ft/yr",
+            "label": "Fungal Spread",
+            "ref_label": "Stationary",
+            "on": [
+              "roughly",
+              "three"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "the length of just one normal walking stride.",
+            "query": "hiking boots walking",
+            "other": "steps on dirt",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Because it moves so slowly, researchers estimate it has been hunting here for roughly eight thousand years.",
+            "show": "history",
+            "items": [
+              {
+                "text": "Spore Spreads",
+                "display": "6000 BC",
+                "icon": "🌱"
+              },
+              {
+                "text": "Giant Fungus",
+                "display": "Today",
+                "icon": "🌲"
+              }
+            ],
+            "on": [
+              "slowly",
+              "eight"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That means this monster started growing when the woolly mammoth still walked the Earth.",
+            "query": "woolly mammoth illustration",
+            "other": "prehistoric tundra landscape",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Only in wet autumn weather does it briefly reveal itself,",
+            "query": "rain droplets leaves",
+            "other": "wet autumn forest",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "pushing small golden mushrooms through the moss before retreating underground.",
+            "query": "golden caps sprouting",
+            "other": "mushrooms sprouting ground",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you feel comfortable walking through a forest",
+            "query": "misty evergreen wilderness",
+            "other": "foggy wilderness woods",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "if you knew a thirty-five-thousand-ton monster was breathing right beneath your boots?",
+            "value": "35,000 tons",
+            "query": "dark wilderness path",
+            "other": "shadowy forest floor",
+            "view": "follow",
+            "mark": "warning",
+            "on": [
+              "thirty-five-thousand-ton"
+            ],
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "EARTH'S LARGEST BEAST",
+          "badge": "35,000 TONS",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "MONSTER UNDER FOREST",
+          "badge": "8,000 YEARS OLD",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Willow and the Light",
+        "credits": [
+          "Emma993 (CC BY 4.0), Bridge of cells",
+          "Artur Piechocki (CC BY 3.0), 500px photo (217204529)",
+          "Jens Aber (CC BY 3.0), Odd Shot 14718 (259867513)",
+          "Aaron Liston (CC BY 4.0), Pinus lambertiana tree (01)",
+          "liz west  from Boxborough, MA, USA (CC BY 2.0), Chicken of the woods (29199396363)",
+          "CSIRO Forestry and Forest Products,  CSI (CC BY 3.0), CSIRO ScienceImage 1747 Collecting samples",
+          "Henk Monster (CC BY 3.0), A group of Armillaria ostoyae (honingzwam) at",
+          "Rafael Cano (CC BY 4.0), Armillaria mexicana",
+          "Chris M Morris (CC BY 2.0), Pine Mountain (16685734421)",
+          "Chris M Morris (CC BY 2.0), Pine Mountain (16686048912)",
+          "Henk Monster (CC BY 3.0), Pholiota populnea (wollige bundelzwam) when g",
+          "Felix Dance (CC BY 2.0), 20160817202016 - Butterfly Springs paperbarks",
+          "TheTUGZ (CC BY 4.0), Tree Resin- tree sap",
+          "Artotem (CC BY 2.0), Sap on Plum Tree",
+          "MacrofyStudio (CC BY 4.0), Decaying hollow tree trunk interior texture m",
+          "natureluvr01 (CC BY 2.0), Armillaria ostoyae (8014854895)",
+          "Horst74 (CC BY 3.0), Aarmillaria o",
+          "Jean-Pol GRANDMONT (CC BY 3.0), Armillaria mellea JPG2",
+          "Andrey Zharkikh  from Salt Lake City, US (CC BY 2.0), High Uintas, Utah - 2015.07.11 11.56.16 - Fli",
+          "John Fowler  from Placitas, NM, USA (CC BY 2.0), Wheeler Geologic Area (36249616404)",
+          "YourWorldExplorer (CC BY 3.0), Dead Pine Trees - panoramio",
+          "Walter Siegmund   (talk) (CC BY 2.5), Fomitopsis officinalis 32014",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 327,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 333,
+      "video_file_id": "BAACAgUAAxkDAAIBTWsuatucaUvp-h8kMCydUQ1JvKc5AAKjKgACwqBxVaWqiCRqW3C8PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-25T10:32:19+00:00"
-      }
+        "requested": "2026-12-25T10:32:19+00:00",
+        "file_id": "CQACAgUAAxkDAAIBS2suYxANzNz5980cusqHQDK9Tu53AAKNKgACwqBxVe98XyrxknkZPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBS2suYxANzNz5980cusqHQDK9Tu53AAKNKgACwqBxVe98XyrxknkZPQQ",
+      "video_run": "51785997375",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBTmsuatyP5GX-20u-fAaABVKDXd5-AAKkKgACwqBxVTWAjPeROz7ePQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBT2suat5tMfxa_rHo6TcwgSeflHM9AAKlKgACwqBxVXoNCEt9XHuVPQQ"
     }
   },
   "learned": 739974
