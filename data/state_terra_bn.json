@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383639,
-  "next_job_id": 29,
+  "next_job_id": 30,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -29,14 +29,10 @@
     "The Lonar Crater Lake",
     "Skaftafell Ice Cave Iceland",
     "The Immortal Hydras",
-    "The Brinicle: Underwater Finger of Death"
+    "The Brinicle: Underwater Finger of Death",
+    "The Great Blue Hole of Belize"
   ],
   "slots_done": {
-    "2026-12-18": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-19": [
       "06:25",
       "11:25",
@@ -66,6 +62,9 @@
       "06:25",
       "11:25",
       "16:25"
+    ],
+    "2026-12-25": [
+      "06:25"
     ]
   },
   "jobs": {
@@ -7947,6 +7946,67 @@
       "thumb_file_id": "BQACAgUAAxkDAAIBKmstNHWZEC3eDooE7WcCu4RewFaxAAKoIgACWNhpValekVHauGSiPQQ",
       "look": 1,
       "thumb2_file_id": "BQACAgUAAxkDAAIBK2stNHcVCbqz77OJOlK8jgwT3ckvAAKpIgACWNhpVSQ-wHl5FQRMPQQ"
+    },
+    "29": {
+      "id": "29",
+      "status": "cloning",
+      "created": "2026-12-25T00:33:05+00:00",
+      "script": {
+        "topic": "The Great Blue Hole of Belize",
+        "titles": [
+          "কেন সমুদ্রের মাঝে তৈরি হলো এই বিশাল অন্ধকার গর্ত?",
+          "সমুদ্রের মাঝে রহস্যময় ৪১০ ফুট গভীর নীল গর্ত",
+          "বেলিজের গ্রেট ব্লু হোল: পৃথিবীর এক বিস্ময়কর রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "Aerial view of the Great Blue Hole with clear blue water, text: সমুদ্রের নীল গর্ত",
+          "Close up of deep dark blue circle in ocean, text: ৪১০ ফুট গভীর"
+        ],
+        "script": "আপনি এখন বেলিজের সমুদ্রের মাঝখানে ভাসছেন আর আপনার সামনে এক বিশাল অন্ধকার বৃত্ত। কেন এই নীল জলের মাঝে হঠাৎ পৃথিবী গিলে খাওয়া গর্তের মতো অন্ধকার গভীরতা তৈরি হলো? কয়েক মাইল লম্বা এই সমুদ্রের বুকে এক নিখুঁত গোলাকার গর্ত আসলে একটি প্রাচীন গুহা। প্রায় ১ লক্ষ ৫০ হাজার বছর আগে সমুদ্রের উচ্চতা ছিল আজকের চেয়ে অনেক কম। তখন জায়গাটি ছিল শুকনো মাটির ওপর একটি চুনাপাথরের বিশাল গুহা। গুহার ছাদ ছিল অনেক ভারী পাথরের তৈরি। একসময় গুহার ভেতরটা বৃষ্টির জলে ভরে গিয়ে ধসে পড়েছিল। পুরো ব্যাপারটি কল্পনা করতে পারেন একটি বিশাল মাটির ঘরের ছাদ ভেঙে পড়ার মতো। বরফ যুগ শেষে পৃথিবী গরম হওয়ার সাথে সাথে বরফ গলে সমুদ্রের স্তর বাড়তে থাকে। সমুদ্রের জল গর্তটি ভরে দিয়ে এটিকে পুরোপুরি ঢেকে ফেলে। এই গর্তটির গভীরতা প্রায় ৪১০ ফুট, যা প্রায় একটি ৪০ তলা ভবনের উচ্চতার সমান। ওপর থেকে দেখলে এটিকে শান্ত মনে হলেও এর নিচে রয়েছে রহস্যময় সব স্ট্যালাকটাইট পাথর। এগুলো মাটির নিচে তৈরি হয়, যা প্রমাণ করে এই জায়গাটি একসময় শুষ্ক ছিল। গর্তের গভীর অন্ধকারে সূর্যের আলো পৌঁছাতে পারে না। সেখানকার জল এত স্থির যে অক্সিজেন খুব কম থাকে। আপনি যদি আজ সেখানে ডুব দেন, তবে দেখবেন অন্ধকার জলের দেয়ালে আদিম যুগের পাথরের সারি ঝুলে আছে। ঠিক যেন সময় থমকে আছে কয়েক হাজার বছর আগের সেই গুহাটিতে। গর্তের কিনারা থেকে আপনি যখন নিচের গভীরতায় তাকাবেন, তখন মনে হবে নীল জল যেন আপনাকে টানছে। চুনাপাথরের ক্ষয় আর সমুদ্রের উচ্চতা বৃদ্ধির এই অদ্ভুত মিলনে পৃথিবী পেয়েছে এক প্রাকৃতিক বিস্ময়। বিজ্ঞানীরা দেখেছেন এই গর্তের একদম তলায় অক্সিজেনের অভাবে কোনো সামুদ্রিক প্রাণ নেই। প্রকৃতির এই বিশাল নকশা আমাদের শেখায় যে আজকের সমুদ্রের নিচে লুকিয়ে আছে পুরনো পৃথিবীর অনেক স্মৃতি। পৃথিবী নিজের রহস্যগুলো কীভাবে এমন করে সাজিয়ে রাখে, তা কি আপনাকে অবাক করে?",
+        "description": "বেলিজের গ্রেট ব্লু হোল কীভাবে তৈরি হলো তার রহস্যময় ইতিহাস। প্রাচীন গুহার ছাদ ভেঙে কীভাবে এটি সমুদ্রের নিচে এক গভীর গর্তে পরিণত হলো তা জানুন।",
+        "tags": [
+          "Great Blue Hole",
+          "Belize",
+          "Ocean Mystery",
+          "Geography",
+          "Nature",
+          "Blue Hole",
+          "Bengali Science",
+          "গ্রেট ব্লু হোল",
+          "পৃথিবীর রহস্য",
+          "প্রকৃতি",
+          "সমুদ্রের রহস্য"
+        ],
+        "image_queries": [
+          "Great Blue Hole aerial view",
+          "Limestone cave structure",
+          "Ancient landscape illustration",
+          "Stalactite formation",
+          "Rising sea level concept",
+          "Underwater ocean depth",
+          "Scuba diver in deep ocean",
+          "Limestone cavern",
+          "Dark ocean abyss",
+          "Belize barrier reef",
+          "Marine life in deep water",
+          "Tropical ocean landscape"
+        ],
+        "title": "কেন সমুদ্রের মাঝে তৈরি হলো এই বিশাল অন্ধকার গর্ত?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+          "https://en.wikipedia.org/wiki/Blue_hole"
+        ]
+      },
+      "script_msg_id": 304,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-25T00:33:07+00:00"
+      }
     }
   },
   "learned": 739974
