@@ -10364,7 +10364,7 @@
     },
     "34": {
       "id": "34",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T10:45:21+00:00",
       "script": {
         "topic": "How the Parker Solar Probe Touched the Sun Without Melting",
@@ -10409,18 +10409,501 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Phoenix_(spacecraft)",
           "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "A tiny robotic craft just plunged into plasma",
+            "query": "Parker Solar Probe",
+            "view": "follow",
+            "pace": "fast",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "blazing at one million degrees Celsius,",
+            "query": "solar corona streamer",
+            "view": "close",
+            "value": "1,000,000 °C",
+            "on": [
+              "million"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "yet its instruments stayed cooler than a hot cup of tea.",
+            "query": "thermal imaging camera",
+            "view": "close",
+            "mark": "check",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "How can a machine survive inside an atmosphere",
+            "query": "sun extreme ultraviolet",
+            "view": "wide",
+            "mark": "question",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "hot enough to vaporize steel,",
+            "query": "steel melting furnace",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "without burning to ash within a second?",
+            "query": "burning paper ash",
+            "view": "close",
+            "mark": "warning",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "The spacecraft is NASA’s Parker Solar Probe.",
+            "query": "Parker Solar Probe cleanroom",
+            "view": "reveal",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "It travels at over six hundred thousand kilometers per hour,",
+            "show": "meter",
+            "what": "speed",
+            "value": 600000.0,
+            "display": "600,000 km/h",
+            "label": "Parker Probe",
+            "ref_value": 900.0,
+            "ref_display": "900 km/h",
+            "ref_label": "Jet airliner",
+            "on": [
+              "six",
+              "hour"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "fast enough to circle the entire Earth in under four minutes.",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "sun",
+            "value": "< 4 minutes",
+            "on": [
+              "four"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "At that blistering speed, it dives directly into the Sun's corona,",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "footage",
+            "say": "a glowing halo of superheated gas.",
+            "query": "total solar eclipse corona",
+            "label": "Solar Corona",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "The secret to its survival comes down to a simple trick: the hidden difference between temperature and heat.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Temperature",
+                "icon": "🌡️"
+              },
+              {
+                "text": "Thermal Heat",
+                "icon": "🔥"
+              }
+            ],
+            "on": [
+              "temperature",
+              "heat"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Temperature measures how fast particles are moving,",
+            "show": "particles",
+            "from": "gas",
+            "to": "gas",
+            "hot": true,
+            "from_label": "Slow atoms",
+            "to_label": "Fast atoms",
+            "on": [
+              "Temperature",
+              "moving"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "while heat measures how much total energy those particles actually pass to you.",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Energetic atoms",
+              "icon": "⚛️"
+            },
+            "to": {
+              "text": "Heat shield",
+              "icon": "🛡️"
+            },
+            "label": "Transferred heat",
+            "on": [
+              "heat",
+              "particles",
+              "pass"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Picture a preheated kitchen oven.",
+            "query": "kitchen oven baking",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "You can safely reach your bare hand into air baking at two hundred degrees for five seconds,",
+            "query": "baker oven reach",
+            "view": "close",
+            "value": "200 °C",
+            "on": [
+              "two"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "because the air atoms are spread out and rarely hit your skin.",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Dip your hand into a pot of water at only one hundred degrees,",
+            "query": "boiling water bubbles",
+            "view": "close",
+            "value": "100 °C",
+            "on": [
+              "one"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "and you will instantly suffer a brutal burn,",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Dense boiling water",
+                "icon": "💧"
+              },
+              {
+                "text": "Massive energy dump",
+                "icon": "⚡"
+              },
+              {
+                "text": "Instant severe burn",
+                "icon": "🩹"
+              }
+            ],
+            "on": [
+              "instantly",
+              "suffer",
+              "burn"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "because the packed water molecules slam billions of heat packets into your flesh every millisecond.",
+            "query": "steam boiling surface",
+            "view": "close",
+            "mark": "warning",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "The Sun's corona acts just like that oven.",
+            "query": "sun corona loop",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "Its particles whip around at furious speeds, giving them an insane temperature of two million degrees.",
+            "show": "meter",
+            "what": "temperature",
+            "value": 2000000.0,
+            "display": "2,000,000 °C",
+            "label": "Corona gas",
+            "ref_value": 5500.0,
+            "ref_display": "5,500 °C",
+            "ref_label": "Sun surface",
+            "on": [
+              "particles",
+              "million"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Yet this atmosphere is an extreme vacuum,",
+            "query": "space vacuum simulation",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "thousands of times thinner than Earth’s thinnest cloud.",
+            "query": "cirrus clouds high altitude",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Because so few atoms hit the probe, very little real heat actually touches it.",
+            "query": "solar wind space",
+            "view": "follow",
+            "mark": "lock",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "Even so, raw sunlight from the blinding disk below blasts against the front of the craft with brutal fury.",
+            "shot": "planet",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "To survive that glare, engineers built a circular shield",
+            "query": "thermal protection system",
+            "label": "Carbon composite shield",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "two point three meters wide, roughly the size of a bedroom door.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Heat shield",
+                "display": "2.3 m",
+                "icon": "🛡️"
+              },
+              {
+                "text": "Bedroom door",
+                "display": "2.0 m",
+                "icon": "🚪"
+              }
+            ],
+            "on": [
+              "meters",
+              "bedroom"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This barrier is only eleven point four centimeters thick,",
+            "query": "carbon composite panel",
+            "view": "close",
+            "value": "11.4 cm",
+            "on": [
+              "eleven"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Shield thickness",
+                "display": "11.4 cm",
+                "icon": "🛡️"
+              },
+              {
+                "text": "Ballpoint pen",
+                "display": "14 cm",
+                "icon": "🖊️"
+              }
+            ],
+            "on": [
+              "shorter",
+              "pen"
+            ],
+            "say": "shorter than a ballpoint pen."
+          },
+          {
+            "type": "footage",
+            "say": "It is packed with a special carbon foam",
+            "query": "carbon foam microscopy",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "that is ninety-seven percent empty space.",
+            "show": "share",
+            "value": 97.0,
+            "display": "97% void",
+            "label": "Trapped vacuum",
+            "on": [
+              "ninety-seven",
+              "empty"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Heat cannot jump across vacuum gaps inside the foam, trapping the fury on the outside.",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Direct sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "Front carbon face",
+              "icon": "🛡️"
+            },
+            "label": "Thermal barrier",
+            "on": [
+              "Heat",
+              "vacuum",
+              "trapping"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "While the sunlit surface glows white-hot at nearly one thousand four hundred degrees,",
+            "query": "white hot ceramic tile",
+            "view": "close",
+            "value": "1,400 °C",
+            "on": [
+              "one"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "everything sitting in the shadow behind it stays at a pleasant thirty degrees Celsius.",
+            "query": "spacecraft solar panel test",
+            "view": "reveal",
+            "value": "30 °C",
+            "on": [
+              "thirty"
+            ],
+            "mark": "check",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "Parker proves we can brush against the fires of a star",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "explain",
+            "say": "simply by understanding the microscopic dance of atoms.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Sparse particle density",
+                "icon": "⚛️"
+              },
+              {
+                "text": "Vacuum carbon foam",
+                "icon": "🛡️"
+              },
+              {
+                "text": "Probe safe inside",
+                "icon": "🛰️"
+              }
+            ],
+            "on": [
+              "simply",
+              "understanding",
+              "atoms"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Would you trust a four-and-a-half-inch shield of carbon to keep you alive next to the Sun?",
+            "query": "Parker Solar Probe spacecraft",
+            "view": "wide",
+            "mark": "question",
+            "body": "sun",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "TOUCHING THE SUN",
+          "badge": "1,000,000°C!",
+          "body": "sun"
+        },
+        "thumbnail2": {
+          "text": "HOW IT SURVIVES",
+          "badge": "600,000 km/h",
+          "body": "sun"
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Equatorial Complex",
+        "credits": [
+          "4MAPS (CC BY-SA 4.0), Armature en acier de pliage.webm",
+          "Junyu-K (CC BY 4.0), Burning joss paper flame in the burning bucke",
+          "Lianguanlun (CC BY 4.0), Total solar eclipse corona Dorval Quebec",
+          "Clairissa Simmons (CC BY 4.0), Afgan Bread Production.webm",
+          "GRAN (CC BY 3.0), Boiling water",
+          "European Space Agency (CC BY-SA 3.0 igo), The Sun’s fluffy corona in exquisite detail - unannotated version ESA4",
+          "NASA Goddard Space Flight Center (CC BY 2.0), Parker Solar Probe Gets Its Revolutionary Hea",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 402,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 406,
+      "video_file_id": "BAACAgUAAxkDAAIBlmsvxWu7queApwb0ByGVI7gIPHKGAALuIgACgSeAVWqhDMAmXCe6PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T10:45:23+00:00"
-      }
+        "requested": "2026-12-26T10:45:23+00:00",
+        "file_id": "CQACAgUAAxkDAAIBlGsvuFjNaB6y6f4hJFsQ44He5vKKAALWIgACgSeAVUn5JNlZd4YgPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBlGsvuFjNaB6y6f4hJFsQ44He5vKKAALWIgACgSeAVUn5JNlZd4YgPQQ",
+      "video_run": "51950478001",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBl2svxW0pps2nH6r5w9UXZg_Hkhn6AALvIgACgSeAVaAwfYulkGsdPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBmGsvxW4RwDfT10A4BoPFvhNJRBeeAALwIgACgSeAVSZ02vFGeNezPQQ"
     }
   },
   "reading": {
