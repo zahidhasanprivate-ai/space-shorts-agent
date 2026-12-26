@@ -12660,7 +12660,7 @@
     },
     "52": {
       "id": "52",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T05:24:32+00:00",
       "script": {
         "topic": "The mystery of the fast radio bursts",
@@ -12706,19 +12706,289 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Fast_radio_burst",
           "https://en.wikipedia.org/wiki/Duncan_Lorimer"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Wi-Fi signal visual",
+            "view": "close",
+            "say": "আপনার ঘরের ওয়াইফাই সিগন্যাল কি হঠাৎ করে পুরো শহরের বিদ্যুৎ খরচ করার সমান শক্তি নিয়ে জ্বলে উঠতে পারে?",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "speed",
+            "value": 1.0,
+            "ref_value": 100.0,
+            "display": "১ মিলি সেকেন্ড",
+            "ref_display": "১০০ সেকেন্ড",
+            "label": "স্বল্প স্থায়ী",
+            "ref_label": "দীর্ঘ স্থায়ী",
+            "on": [
+              "মিলি",
+              "সেকেন্ড"
+            ],
+            "say": "মহাকাশে এমন এক অদ্ভুত ঘটনার সাক্ষী থাকছি আমরা যাকে বলা হয় ফাস্ট রেডিও বার্স্ট বা এফআরবি।"
+          },
+          {
+            "type": "body",
+            "say": "মাত্র এক মিলিসেকেন্ডের জন্য এই সিগন্যালগুলো জ্বলে ওঠে,",
+            "body": "neutron_star"
+          },
+          {
+            "type": "compare",
+            "small": "sun",
+            "big": "sun",
+            "ratio": 1.0,
+            "small_label": "সূর্য",
+            "big_label": "এক বছরের শক্তি",
+            "say": "কিন্তু এর তেজ সূর্য থেকে আসা এক বছরের শক্তির সমান।"
+          },
+          {
+            "type": "footage",
+            "query": "empty stadium night",
+            "view": "wide",
+            "say": "এই অবিশ্বাস্য শক্তি কোথা থেকে আসে আর কেনই বা এরা এত দ্রুত মিলিয়ে যায়? কল্পনা করুন আপনি একটি বিশাল ফুটবল মাঠে দাঁড়িয়ে আছেন",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "bright light flash in darkness",
+            "view": "wide",
+            "say": "এবং হঠাৎ এক মুহূর্তের জন্য পুরো মাঠটি সূর্যালোকে অন্ধকারের মতো আলোকিত হয়ে আবার নিভে গেল।",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "প্রথম আবিষ্কার",
+                "display": "২০০৭",
+                "icon": "🔭"
+              },
+              {
+                "text": "অবিরাম গবেষণা",
+                "display": "বর্তমান",
+                "icon": "📡"
+              }
+            ],
+            "say": "বিজ্ঞানীরা ২০০৭ সালে প্রথম আবিষ্কৃত এই সিগন্যাল শনাক্ত করেন,"
+          },
+          {
+            "type": "shot",
+            "say": "যা কয়েক কোটি আলোকবর্ষ দূর থেকে আসছিল।",
+            "shot": "universe"
+          },
+          {
+            "type": "body",
+            "say": "এই সংকেতগুলো কেন এত শক্তিশালী হয়, তার উত্তর লুকিয়ে আছে নিউট্রন তারার মধ্যে।",
+            "body": "neutron_star"
+          },
+          {
+            "type": "footage",
+            "query": "neutron star surface",
+            "view": "close",
+            "say": "নিউট্রন তারা হলো একটি মৃত নক্ষত্রের ধ্বংসাবশেষ,",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "neutron_star",
+            "ratio": 1.0,
+            "small_label": "শহর",
+            "big_label": "নিউট্রন তারা",
+            "say": "যা দেখতে ছোট শহরের সমান হলেও ওজনে আমাদের সূর্যের চেয়েও বেশি।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "এক চামচ তারা",
+                "display": "১ চামচ",
+                "icon": "🥄"
+              },
+              {
+                "text": "এভারেস্ট পাহাড়",
+                "display": "একটি পাহাড়",
+                "icon": "⛰️"
+              }
+            ],
+            "say": "আপনি যদি এক চা চামচ নিউট্রন তারা হাতে নিতেন, তবে তার ওজন হতো পৃথিবীর মাউন্ট এভারেস্ট পাহাড়ের সমান!"
+          },
+          {
+            "type": "footage",
+            "query": "spinning pulsar animation",
+            "view": "close",
+            "say": "এই তারাগুলো যখন প্রচণ্ড দ্রুত ঘোরে,",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "neutron_star",
+            "say": "তখন তাদের শক্তিশালী চৌম্বক ক্ষেত্র থেকে এই রেডিও তরঙ্গগুলো ছিটকে বেরিয়ে আসে।",
+            "shot": "magnetic"
+          },
+          {
+            "type": "footage",
+            "query": "guitar string vibration",
+            "view": "close",
+            "say": "অনেকটা গিটারের তার টানলে যেমন শব্দ বের হয়,",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তারের কম্পন",
+                "icon": "🎸"
+              },
+              {
+                "text": "শক্তিশালী তরঙ্গ",
+                "icon": "⚡"
+              },
+              {
+                "text": "মহাজাগতিক এফআরবি",
+                "icon": "🌌"
+              }
+            ],
+            "say": "ঠিক তেমনভাবেই নক্ষত্রের এই চৌম্বক কম্পন থেকে তৈরি হয় এফআরবি।"
+          },
+          {
+            "type": "footage",
+            "query": "pulsar signals blinking pattern",
+            "view": "wide",
+            "say": "কোনো কোনো এফআরবি বারবার এক জায়গায় সংকেত পাঠায়,",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 50.0,
+            "display": "অর্ধেক",
+            "label": "একবার দেখা দেওয়া",
+            "on": [
+              "একবারই"
+            ],
+            "say": "আবার কিছু কিছু সংকেত জীবনে একবারই দেখা দেয়।"
+          },
+          {
+            "type": "shot",
+            "body": "neutron_star",
+            "labels": [
+              "সারফেস ফাটল",
+              "চৌম্বক ক্ষেত্র"
+            ],
+            "say": "বিজ্ঞানীরা মনে করেন, নিউট্রন তারার উপরিভাগের ফাটল বা চৌম্বক ক্ষেত্র ভেঙে যাওয়ার ফলেই এই ঘটনা ঘটে।",
+            "shot": "layers"
+          },
+          {
+            "type": "footage",
+            "query": "rubber band stretching snapping",
+            "view": "close",
+            "say": "এটি অনেকটা একটি রাবার ব্যান্ড টানতে টানতে হঠাৎ ছিঁড়ে যাওয়ার মতো,",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "explosion",
+            "body": "neutron_star",
+            "say": "যা মহাকাশের বুক চিরে এক বিশাল শক্তির বিস্ফোরণ ঘটায়।"
+          },
+          {
+            "type": "footage",
+            "query": "alien radio wave concept",
+            "view": "wide",
+            "say": "আমরা কি তবে ভিনগ্রহের কোনো উন্নত সভ্যতার বার্তা পাচ্ছি?",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "cosmic web animation",
+            "view": "wide",
+            "say": "না, এখন পর্যন্ত সব তথ্য প্রমাণ করে যে এগুলো প্রাকৃতিক মহাজাগতিক ঘটনা।",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "glowing beacon lighthouse",
+            "view": "wide",
+            "say": "এই সংকেতগুলো আমাদের মহাবিশ্বের বিশাল দূরত্বের ম্যাপিং করতে সাহায্য করছে, যেন মহাকাশের অন্ধকারে একটি আলোকবর্তিকা।",
+            "body": "neutron_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "প্রতিটি নতুন রেডিও বার্স্ট মহাবিশ্বের অজানা প্রান্তের নতুন কোনো তথ্য আমাদের কাছে পৌঁছে দিচ্ছে।",
+            "shot": "universe"
+          },
+          {
+            "type": "footage",
+            "query": "astronomer telescope night",
+            "view": "wide",
+            "say": "আপনি কি মনে করেন ভবিষ্যতে আমরা এই সংকেতের মাধ্যমে ভিনগ্রহের প্রাণীদের খুঁজে পাব?",
+            "body": "neutron_star",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশ থেকে আসা সংকেত",
+          "badge": "১ মিলিসেকেন্ড",
+          "body": "neutron_star"
+        },
+        "thumbnail2": {
+          "text": "ভিনগ্রহের প্রাণীদের বার্তা?",
+          "badge": "অবিশ্বাস্য শক্তি",
+          "body": "galaxy"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Willow and the Light",
+        "credits": [
+          "Corrie Barklimore  from Forbes, Australi (CC BY 2.0), Parkes Radio Telescope",
+          "Credit: Composite by Jayanne English, Un (CC BY 3.0), PSR J0002+6216 (Cannonball Pulsar)",
+          "David Broad (CC BY 3.0), Arecibo Observatory Radio Telescope - panoram",
+          "Serge Yerin (YeS) (CC BY 4.0), Dipoles of GURT radio telescope antenna array",
+          "Fukumoto (CC BY 4.0), 6m Millimeter Radio Telescope PA265771",
+          "Ginda Bestari Music Channel (CC BY-SA 3.0), Ginda Bestari - bending on electric guitar.ogv",
+          "Chris Amelung (CC BY 2.0), Arecibo Observatory (C. Amelung) 2 - Flickr",
+          "Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0), Fast Radio Burst 180916 Host Galaxy (unannota",
+          "Annatsach (CC BY 4.0), Amateur astronomers and telescopes",
+          "Annatsach (CC BY 4.0), Astronomers and telescopes",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 883,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 887,
+      "video_file_id": "BAACAgUAAxkDAAIDd2svcEfEV9yU6SC9nCUTFBrvM9KuAAKOJAACqXWBVS8PIiYYvpduPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-26T05:46:00+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIDdWsvaBMtrwlghxRIvgehBnB5RJtDAAJtJAACqXWBVWYlp9ZnZ7CRPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDdWsvaBMtrwlghxRIvgehBnB5RJtDAAJtJAACqXWBVWYlp9ZnZ7CRPQQ",
+      "video_run": "51913605042",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDeGsvcEinj3bGOJpBxO667jlnE8deAAKPJAACqXWBVQo22U9Mw23RPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDeWsvcElNRmYdPn20I14SFYV85_85AAKQJAACqXWBVXTOKkpEKjFNPQQ"
     }
   },
   "settings": {
