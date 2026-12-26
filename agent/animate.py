@@ -191,6 +191,7 @@ def thumbnail(thumb: dict, dest: Path) -> Path:
 # the 3D shots are drawn by WebGL; GitHub's machines have no graphics card, so in software
 GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 RENDER_BUDGET = 1080  # seconds the drawing may take
+BUILT = ("explain", "bars", "number", "list", "steps", "timeline")  # agent/anim/explain3d.js builds these in 3D
 WORKERS = 4  # browsers drawing at the same time, each its own pieces of the video
 
 
@@ -220,7 +221,7 @@ GRAB = ("async ([t, m]) => { await setFootage(m); frame(t);"
 
 def _fit_detail(page, data: dict, clips: dict, frames: int) -> float:
     """Draw some frames to see how long the video will take; the sharpest 3D that fits the time."""
-    if not any(s["type"] == "shot" for s in data["scenes"]):
+    if not data.get("cinema") and not any(s["type"] == "shot" for s in data["scenes"]):
         return 0.75
     times = [data["duration"] * (i + 0.5) / 16 for i in range(16)]
     for scale in (1.0, 0.85, 0.72, 0.6, 0.5):
@@ -1154,8 +1155,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             wanted.add("sun")  # the real Sun, tinted, stands in for other stars
         data["photos"] = imagery.planet_photos(wanted)
         shots = [s for s in data["scenes"] if s["type"] == "shot"]
-        if shots:
-            names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots)} | ({"earth"} if config.TOPIC == "earth" else set())
+        built = [s for s in data["scenes"] if s["type"] in BUILT]  # explanations have worlds in them too
+        if shots or built:
+            names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots + built)} | ({"earth"} if config.TOPIC == "earth" else set())
             if any(s["shot"] in ("system", "helix", "travel") for s in shots):
                 names |= set(imagery.TEXTURES)
             if any(s["shot"] in ("gravity", "orbit") for s in shots):

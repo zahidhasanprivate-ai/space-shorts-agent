@@ -449,7 +449,7 @@ SCENE_KINDS = """Scene types:
   places, animals, rocks, weather, machines; they have nothing for feelings, for what happens inside a body, or for
   "explorer sweating". When the words are about such a thing, or only a comparison, show the story's
   own subject instead (its place, its rocks, its water), seen from another side.
-- "explain": a drawing that explains, growing part by part exactly while the words are spoken. Such a scene
+- "explain": a 3D animation that explains (solid things under studio light, the camera moving round them), growing part by part exactly while the words are spoken. Such a scene
   may be longer (up to 9 seconds of speech), so that its parts are said one after another. fields: show (one of
   the list below) with that one's own fields, and "on": for every part, in order, the exact word of "say" at
   which it must appear (copied letter by letter).
@@ -458,7 +458,7 @@ SCENE_KINDS = """Scene types:
       (with the unit), label and ref_label (what each one is). parts: the known one, this one
     "particles": molecules in a box, one state turning into another. fields: from, to (gas, liquid or solid), kind (water, or
       leave out), squeeze (true if pressure does it), hot (true if it stays hot), from_label, to_label. parts: before, the change
-    "forces": arrows pulling in against arrows pushing out. fields: body or icon (the thing in the middle), in_label, out_label
+    "forces": solid arrows from all sides pulling in against arrows pushing out. fields: body or icon (the thing in the middle), in_label, out_label
       (one may be left out), wins (in, out or leave out). parts: in, out
     "flow": something streams from one thing to another. fields: kind (heat, light, gas, water, lava, electricity, matter), from and
       to (each {{"body" or "icon", "text"}}), label. parts: from, to, label
@@ -467,13 +467,13 @@ SCENE_KINDS = """Scene types:
     "versus": two things compared. fields: items: 2 of {{"icon" or "body", "text", "display" (optional number)}}
     "section": the ground, sea, ice or air cut open, a marker going down through it. fields: kind (ground, ocean, ice, air),
       items: 2-5 of {{"text", "display" (optional depth or height)}}, the top one first
-    "share": a hundred dots, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
+    "share": a hundred balls, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
     "evolve": one big thing in the middle turning into the next, over a long time (the life of a star, a coast through the ages).
       fields: items: 3-4 of {{"body" or "icon", "text", "display" (optional time)}}
-{terrain}    "history": 2-4 moments on a line. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
+{terrain}    "history": 2-4 moments along a road the camera follows. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
   "icon" is one single emoji that shows the thing itself (water 💧, heat 🔥, a volcano 🌋, a city 🏙️), a different
   one for every part; give "body" instead only where the text is the name of that world or star. Every "text" and label is 1-4 {language} words.
-- "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing bars, the biggest last. fields: items:
+- "bars": only when 2-4 DIFFERENT amounts are compared (never two equal ones): growing 3D columns, the biggest last. fields: items:
   [{{"label", "value" (plain number), "display" (text on the bar, e.g. "{ex_bar}")}}].
 
 Any shot or footage scene may also have:

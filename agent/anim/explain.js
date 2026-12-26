@@ -226,6 +226,6 @@ const EX = (() => {
       it.forEach((_, j) => { X.fillStyle = j <= i ? YELLOW : "rgba(120,130,150,1)"; X.beginPath(); X.arc(X_(j), yy, j === i ? 22 + 3 * Math.sin(t * 4) : 15, 0, 7); X.fill(); }); X.restore();
     },
   };
-  return { SHOW };
+  return { SHOW, cue, on, say };
 })();
 SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || EX.SHOW.chain)(s, p, d, t); sceneNote(s, p); };

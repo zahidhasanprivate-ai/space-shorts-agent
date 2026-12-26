@@ -54,8 +54,8 @@ def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
         rows.append({
             "no": i + 1, "at": round(s["start"], 2), "words": s.get("say", ""), "start": _clock(s["start"]), "seconds": round(s["end"] - s["start"], 1),
             "on screen": s.get("query", "") if real else " ".join(filter(None, (kind, s.get("body"), s.get("kind")))),
-            "type": "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "drawing" if s["type"] == "explain" else "the video's own picture" if s.get("pic") is not None else "animation",
-            "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, "still" if s["type"] == "explain" else "slow glide"),
+            "type": "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "3D animation" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "the video's own picture" if s.get("pic") is not None else "animation",
+            "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, "swings slowly round it" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "slow glide"),
             "text": "; ".join(named),
             "sounds": ", ".join(dict.fromkeys(n for t, n, _ in events if s["start"] <= t < s["end"])),
             "source": " | ".join(f"{sources.get(r, ('',))[0][:80]} {r if '//' in r else 'images.nasa.gov/details/' + r}".strip() for r in refs) if real else "made by the agent",

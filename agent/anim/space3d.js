@@ -92,6 +92,23 @@ void main(){ vec3 d=normalize(F+Rt*q.x*f.x+U*(q.y*f.y)); float s=max(dot(d,Ld),0
  if(water>0.){ float up=d.y*.5+.5; vec3 c=mix(hor*.35,top,smoothstep(.2,1.,up)); float a=atan(d.x,d.z); float r=pow(noise(vec3(a*16.,time*.25,1.))*noise(vec3(a*31.,time*.4,5.)),1.2); c+=sunc*r*smoothstep(-.1,.9,d.y)*.9; c+=sunc*pow(s,24.)*.8; gl_FragColor=vec4(c,1.); return; }
  vec3 c=mix(hor,top,pow(clamp(d.y*1.5,0.,1.),.6)); c+=sunc*(pow(s,700.)*4.+pow(s,14.)*.35+pow(s,3.)*.12);
  if(cloud>0.&&d.y>.01){ vec3 p=vec3(d.xz/(d.y+.12)*1.1+time*.02,time*.015); float n=fbm(p+.6*fbm(p*2.)); float k=smoothstep(.62-.35*cloud,.95-.3*cloud,n)*smoothstep(0.,.18,d.y); c=mix(c,mix(hor*.75,sunc*1.02,smoothstep(.8,.45,n)),k*.85); } gl_FragColor=vec4(c,1.); }`],
+    // solid things under studio light: painted, glossy, glowing or glass
+    solid: [`attribute vec3 a, b; uniform mat4 VP; uniform mat3 M, Q; uniform vec3 C; varying vec3 w, n, o; void main(){ o=a; w=C+M*a; n=Q*b; gl_Position=VP*vec4(w,1.); }`,
+`uniform sampler2D tex; uniform vec3 eye, col, accent; uniform float gloss, emis, alpha, glass; varying vec3 w, n, o;
+void main(){ vec3 V=normalize(eye-w), N=normalize(n); if(dot(N,V)<0.) N=-N; vec3 K=normalize(vec3(-.45,.8,.6)), F=normalize(vec3(.9,.1,.35)); float nv=max(dot(N,V),0.), fr=pow(1.-nv,3.);
+ vec3 R=reflect(-V,N); vec3 env=texture2D(tex,vec2(atan(R.z,-R.x)/6.2831853+.5,asin(clamp(R.y,-1.,1.))/3.1415927+.5)).rgb*2.2+vec3(.9)*smoothstep(.55,.95,R.y)*.55+vec3(.75)*smoothstep(.93,.97,dot(R,K));
+ float d=max(dot(N,K)*.62+.38,0.); vec3 c=col*(d*d*1.15+.16+.12*N.y)+col*accent*max(dot(N,F),0.)*.45; c+=accent*fr*.3; c=mix(c,env,gloss*(.06+.6*fr)); c+=vec3(1.)*pow(max(dot(N,normalize(K+V)),0.),70.)*gloss*.8; c=mix(c,col*(1.05+.35*nv),emis);
+ float al=alpha; if(glass>.5){ al=alpha*(.12+.88*fr)+pow(max(dot(N,normalize(K+V)),0.),90.)*.8; c=mix(col,vec3(1.),.45)*(.55+.6*fr)+env*.25; } gl_FragColor=vec4(c,min(al,1.)); }`],
+    // rock, water and ice cut open: every corner has its own colour; the last number is how much it glows
+    geo: [`attribute vec3 a, b, c; attribute float e; uniform mat4 VP; varying vec3 w, n, k; varying float g; void main(){ w=a; n=b; k=c; g=e; gl_Position=VP*vec4(a,1.); }`,
+`uniform vec3 eye; uniform float alpha, time, rock; varying vec3 w, n, k; varying float g; ${NOISE}
+void main(){ vec3 N=normalize(n), V=normalize(eye-w), K=normalize(vec3(-.45,.8,.6)); float a=fbm(w*2.6+vec3(0.,rock>.5?0.:time*.25,0.)), b=noise(w*vec3(14.,22.,14.)); if(rock>.5) N=normalize(N+(vec3(noise(w*11.),noise(w*11.+5.),noise(w*11.+9.))-.5)*.5);
+ vec3 c=k*(.62+.55*a+.22*(b-.5)*rock); float d=max(dot(N,K)*.6+.4,0.); c=mix(c*(d*d*1.25+.2),k*(.8+.6*a),g); if(rock<.5) c+=vec3(.8,.95,1.)*(pow(max(dot(N,normalize(K+V)),0.),40.)*.5+.25*pow(1.-max(dot(N,V),0.),3.)); gl_FragColor=vec4(c,alpha); }`],
+    // a little picture or a number cut out of thick material: many thin slices, one behind another
+    cut: [`attribute vec2 a; uniform mat4 VP; uniform vec3 C, U, Rt; varying vec2 q; void main(){ q=a*.5+.5; gl_Position=VP*vec4(C+Rt*a.x+U*a.y,1.); }`,
+`uniform sampler2D tex; uniform float shade, front, lift; varying vec2 q; void main(){ vec4 c=texture2D(tex,q); if(c.a<(front>.5?.12:.5)) discard; vec3 k=front>.5?c.rgb*(1.+lift*(q.y-.45))+vec3(.10)*smoothstep(.75,1.,q.y):c.rgb*shade; gl_FragColor=vec4(k,front>.5?smoothstep(.12,.62,c.a):1.); }`],
+    floor: [`attribute vec2 a; uniform mat4 VP; uniform vec3 C; uniform float R; varying vec2 q; void main(){ q=a*R; gl_Position=VP*vec4(C.x+a.x*R,C.y,C.z+a.y*R,1.); }`,
+`uniform vec3 col, accent; uniform float R, time; varying vec2 q; float ln(float x){ float f=abs(fract(x)-.5); return smoothstep(.485,.5,f); } void main(){ float r=length(q), f=1.-smoothstep(R*.35,R*.95,r); vec2 g=q/1.4+.5; float l=max(ln(g.x),ln(g.y))*exp(-r*.13); float w=exp(-pow(r-mod(time*2.2,R)+0.,2.)*1.2); vec3 c=col*(.7+.9*exp(-r*r*.03))+accent*(l*(.22+.5*w)+.10*exp(-r*r*.06)); gl_FragColor=vec4(c,f*(.80-.1*exp(-r*.3))); }`],
     // the finished picture, its jagged edges smoothed (much quicker in software than multisampling)
     post: [`attribute vec2 a; uniform float fac; varying vec2 q; void main(){ q=(a*.5+.5)*fac; gl_Position=vec4(a,0.,1.); }`,
 `uniform sampler2D tex; uniform vec2 d; uniform float fac; varying vec2 q; vec3 g(vec2 o){ return texture2D(tex,clamp(q+o*d,d*.5,vec2(fac)-d*.5)).rgb; } float l(vec3 c){ return dot(min(c,1.),vec3(.3,.59,.11)); }
@@ -425,6 +442,67 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   const snow = (t, n) => specks(n, 131, (i, r) => [((r() * 12 + t * .8) % 12) - 6 + CAM.eye[0], CAM.eye[1] + 4 - (r() * 8 + t * (.8 + r())) % 8, CAM.eye[2] - r() * 9, 1, 1, 1, .6, .025]);
   const rain = t => { const r = rnd(141); for (let i = 0; i < 260; i++) { const x = CAM.eye[0] + (r() - .5) * 9, z = CAM.eye[2] - .8 - r() * 8, y = CAM.eye[1] + 5 - (r() * 10 + t * 13) % 10; line([[x, y, z], [x - .07, y - .5, z]], 2.5, [.6, .7, .8, .35]); } lines(false); };
 
+  // ---------- solid things, for the explanations (explain3d.js) ----------
+  const tris = (key, v, dyn) => { upload(key, v instanceof Float32Array ? v : new Float32Array(v), dyn); BUF[key + "N"] = v.length / 6; return key; };
+  const quad4 = (v, a, b, c, d, A, B, C, D) => v.push(...a, ...A, ...b, ...B, ...c, ...C, ...c, ...C, ...b, ...B, ...d, ...D);
+  const MESH = {
+    ball: () => { const v = [], n = 22, P = (i, j) => { const a = j / n * TAU, b = i / (n / 2) * Math.PI; return [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; }; for (let i = 0; i < n / 2; i++) for (let j = 0; j < n; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), d = P(i + 1, j + 1); quad4(v, a, b, c, d, a, b, c, d); } return v; },
+    cone: k => { const v = [], n = 40, q = k === "cone" ? 0 : 1, sl = q ? 0 : .5, at = (j, y, r) => [Math.cos(j / n * TAU) * r, y, Math.sin(j / n * TAU) * r]; for (let j = 0; j < n; j++) { const A = norm(at(j, sl, 1)), B = norm(at(j + 1, sl, 1)); quad4(v, at(j, 1, q), at(j, -1, 1), at(j + 1, 1, q), at(j + 1, -1, 1), A, A, B, B); for (const y of [-1, 1]) if (y < 0 || q) v.push(0, y, 0, 0, y, 0, ...at(j, y, 1), 0, y, 0, ...at(j + 1, y, 1), 0, y, 0); } return v; },
+  };
+  MESH.cyl = MESH.cone;
+  function rbox(w, h, d, r, key) {  // a box with round edges
+    key = key || `rb${w.toFixed(2)}_${h.toFixed(2)}_${d.toFixed(2)}_${r.toFixed(2)}`; if (BUF[key] && !key.startsWith("dyn")) return key;
+    r = Math.min(r, w / 2, h / 2, d / 2); const H = [w / 2, h / 2, d / 2], v = [], cuts = m => { const o = []; for (let i = 0; i <= 5; i++) o.push(-m + r * (1 - Math.cos(i / 5 * Math.PI / 2))); return o.concat(o.slice().reverse().map(x => -x)); };
+    for (let ax = 0; ax < 3; ax++) for (const sg of [-1, 1]) { const u = (ax + 1) % 3, x = (ax + 2) % 3, U_ = cuts(H[u]), X_ = cuts(H[x]), P = (i, j) => { const p = [0, 0, 0]; p[ax] = sg * H[ax]; p[u] = U_[i]; p[x] = X_[j]; const q = p.map((c, m) => cl(c, -H[m] + r, H[m] - r)), n = norm(sub(p, q)); return [add(q, mul(n, r)), n]; };
+      for (let i = 0; i < U_.length - 1; i++) for (let j = 0; j < X_.length - 1; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), e = P(i + 1, j + 1); quad4(v, a[0], b[0], c[0], e[0], a[1], b[1], c[1], e[1]); } }
+    return tris(key, v, key.startsWith("dyn"));
+  }
+  function tube(pts, r, key = "dyn_tube", n = 12) {  // a bent pipe; r: a number or r(k) along it
+    const v = [], R = typeof r === "function" ? r : () => r, m = pts.length - 1; let A = null; const ring = pts.map((p, i) => { const T = norm(sub(pts[Math.min(m, i + 1)], pts[Math.max(0, i - 1)])); A = A ? norm(sub(A, mul(T, dot(A, T)))) : norm(cross(T, Math.abs(T[1]) > .9 ? [1, 0, 0] : [0, 1, 0])); const B = cross(T, A); return Array.from({ length: n + 1 }, (_, j) => { const w = j / n * TAU, N = add(mul(A, Math.cos(w)), mul(B, Math.sin(w))); return [add(p, mul(N, R(i / m))), N]; }); });
+    for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const a = ring[i][j], b = ring[i + 1][j], c = ring[i][j + 1], e = ring[i + 1][j + 1]; quad4(v, a[0], b[0], c[0], e[0], a[1], b[1], c[1], e[1]); } return tris(key, v, true);
+  }
+  const ACC = [[.35, .8, 1], [1, .7, .35], [.75, .6, 1], [.35, 1, .8], [1, .55, .5]];
+  // o: {at, s: size or [x,y,z], X, Y, Z: its own axes, col, gloss, emis, alpha, glass}
+  function solid(key, o) {
+    if (!BUF[key] && MESH[key]) tris(key, MESH[key](key));
+    const s = Array.isArray(o.s) ? o.s : [o.s ?? 1, o.s ?? 1, o.s ?? 1], A = o.X || [1, 0, 0], B = o.Y || [0, 1, 0], C = o.Z || cross(A, B), clear = o.glass || (o.alpha ?? 1) < 1; blend(clear ? "alpha" : null); depth(true, !clear);
+    const P = use("solid", { VP: CAM.VP, C: o.at || [0, 0, 0], M: new Float32Array([...mul(A, s[0]), ...mul(B, s[1]), ...mul(C, s[2])]), Q: new Float32Array([...mul(A, 1 / s[0]), ...mul(B, 1 / s[1]), ...mul(C, 1 / s[2])]), eye: CAM.eye, tex: SKY, col: o.col || [1, 1, 1], accent: ACC[TINT % 5], gloss: o.gloss ?? .6, emis: o.emis || 0, alpha: o.alpha ?? 1, glass: o.glass ? 1 : 0 });
+    attrs(P, BUF[key], [["a", 3, 0], ["b", 3, 3]], 6); gl.drawArrays(gl.TRIANGLES, 0, BUF[key + "N"]);
+  }
+  const axes = Y => { Y = norm(Y); const X = norm(cross(Y, Math.abs(Y[2]) > .9 ? [1, 0, 0] : [0, 0, 1])); return { X, Y, Z: cross(X, Y) }; };
+  function rod(a, b, r, o) { const d = sub(b, a), l = len(d); if (l > .01) solid("cyl", Object.assign({ at: mul(add(a, b), .5), s: [r, l / 2, r] }, axes(d), o)); }
+  function arrow3(a, b, k, r, o) { if (k <= 0) return; const d = sub(b, a), l = len(d) * k, n = norm(d), h = Math.min(l, r * 4.6), e = add(a, mul(n, l)), m = add(a, mul(n, l - h)); rod(a, m, r, o); solid("cone", Object.assign({ at: mul(add(m, e), .5), s: [r * 2.3, h / 2, r * 2.3] }, axes(n), o)); }
+  function geo(v, o = {}) {  // v: 10 numbers a corner: place, normal, colour, glow
+    if (!v.length) return; const clear = (o.alpha ?? 1) < 1; blend(clear ? "alpha" : null); depth(true, !clear); const b = upload("dyn_geo", new Float32Array(v), true), P = use("geo", { VP: CAM.VP, eye: CAM.eye, alpha: o.alpha ?? 1, time: o.t || 0, rock: o.rock ?? 1 });
+    attrs(P, b, [["a", 3, 0], ["b", 3, 3], ["c", 3, 6], ["e", 1, 9]], 10); gl.drawArrays(gl.TRIANGLES, 0, v.length / 10);
+  }
+  const CUTS = {};
+  function cutout(key, make, c, Rt, U, thick, layers = 14) {  // make(): a canvas; remade when the key's text changes
+    const [name, ver] = Array.isArray(key) ? key : [key, 1]; let q = CUTS[name];
+    if (!q || q.ver !== ver) { const im = make(); q = CUTS[name] = { t: (q && q.t) || gl.createTexture(), ver }; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, q.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }
+    const N = norm(cross(Rt, U)), f = dot(N, sub(CAM.eye, c)) < 0 ? -1 : 1;
+    for (let i = 0; i <= layers; i++) { const last = i === layers; blend(last ? "alpha" : null); depth(true, true); const P = use("cut", { VP: CAM.VP, C: add(c, mul(N, f * thick * (i / layers - .5))), U, Rt, tex: q.t, shade: .3 + .32 * i / layers, front: last ? 1 : 0, lift: .25 }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  }
+  // draws the things, and their reflection in a dark shining floor at height y
+  function floor(y, t, things) {
+    const C0 = CAM, m = new Float32Array(CAM.VP); for (let r = 0; r < 4; r++) { m[12 + r] += 2 * y * m[4 + r]; m[4 + r] *= -1; }
+    CAM = Object.assign({}, C0, { VP: m, eye: [C0.eye[0], 2 * y - C0.eye[1], C0.eye[2]], U: [C0.U[0], -C0.U[1], C0.U[2]] }); things(true); CAM = C0;
+    blend("alpha"); depth(true, true); const P = use("floor", { VP: CAM.VP, C: [0, y, 0], R: 24, col: mul(ACC[TINT % 5], .045), accent: ACC[TINT % 5], time: t }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); things(false);
+  }
+  const STUDIO = [[[.015, .05, .10], [.04, .17, .25]], [[.05, .04, .07], [.2, .13, .11]], [[.04, .03, .10], [.14, .11, .28]], [[.01, .06, .07], [.03, .2, .19]], [[.05, .03, .08], [.2, .1, .14]]];
+  function studio(t, earth) {  // what is behind: the sky of space, or a deep soft light, with dust floating
+    const c = STUDIO[TINT % 5]; if (!earth) space(.6); else air(t, { Ld: norm([-.4, .5, -.7]), top: c[0], hor: c[1], sunc: mul(c[1], .9), cloud: 0 });
+    specks(130, 151, (i, r) => [(r() - .5) * 16 + .4 * Math.sin(t * .3 + i), (r() * 12 + t * .12) % 12 - 6, 5 - r() * 14, ...ACC[TINT % 5], .10 + .22 * r(), .03 + .07 * r() * r()]);
+  }
+  function stage(fn, t, fac = 1) {  // fn draws with the things above; the picture comes back as a canvas
+    if (!gl || failed) return null; target(); FAC = fac; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = []; fn(); finish(); return cv;
+  }
+  function finish() {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, GW, GH); blend(null); depth(false, false);
+    const P = use("post", { tex: FTEX, d: [1 / GW, 1 / GH], fac: FAC }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  const KIT3 = { stage, studio, floor, solid, rbox, tube, rod, arrow3, geo, cutout, look, polar, at2d, body, sprite, disk, galaxy, line, lines, circle, specks, air, land, space, isStar, eye: () => CAM.eye, axis: () => CAM, accent: () => ACC[TINT % 5], tint: () => TINT, add, sub, mul, norm, cross, dot, mix3, rnd, SUN };
+
   // ---------- outside ----------
   async function setup(o) {  // o: {scale, textures: {name: url}, variant}
     if (failed) return false;
@@ -451,10 +529,9 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     const f = SHOTS[s.shot]; if (!gl || failed || !f) return null;
     target(); FAC = HEAVY[s.shot] || 1; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = [];
     const a = f(s, Math.max(0, p), Math.max(.5, d), t, v), o = { canvas: cv, k: a.k };
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, GW, GH); blend(null); depth(false, false);
-    const P = use("post", { tex: FTEX, d: [1 / GW, 1 / GH], fac: FAC }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    finish();
     for (const [n, w] of [["at", a.r || 1], ["at2", a.r2 || a.r || 1]]) if (a[n]) { const q = at2d(a[n]); if (q) o[n] = { x: q.x, y: q.y, r: q.s * w }; }
     if (a.marks) o.marks = a.marks.map(at2d); return o;
   }
-  return { setup, draw, SHOTS, BODY, ready: () => !!gl && !failed };
+  return { setup, draw, KIT: KIT3, SHOTS, BODY, ready: () => !!gl && !failed };
 })();
