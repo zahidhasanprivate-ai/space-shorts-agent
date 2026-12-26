@@ -10569,7 +10569,7 @@
     },
     "33": {
       "id": "33",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T05:54:32+00:00",
       "script": {
         "topic": "The Spider Silk Bridge of Peru",
@@ -10614,18 +10614,244 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Cultural_depictions_of_spiders",
           "https://en.wikipedia.org/wiki/List_of_folk_songs_by_Roud_number"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Inca grass bridge Qeswachaka",
+            "view": "wide",
+            "say": "You stand on a swaying bridge woven entirely from grass,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "depth",
+            "items": [
+              {
+                "text": "bridge deck",
+                "display": "60 feet",
+                "icon": "🌿",
+                "depth": 18.0
+              },
+              {
+                "text": "river",
+                "display": "canyon floor",
+                "icon": "🌊",
+                "depth": 20.0
+              }
+            ],
+            "say": "hanging sixty feet above a roaring river."
+          },
+          {
+            "type": "body",
+            "say": "How does this fragile green rope handle the weight of heavy humans without snapping?",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": -14.3,
+            "lon": -71.5,
+            "label": "Andes, Peru",
+            "say": "Every June in the high Andes of Peru, local villagers gather at a steep mountain canyon.",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "query": "ichu grass Andes",
+            "view": "close",
+            "say": "They bring thousands of strands of wild ichu grass, a tough plant that survives freezing mountain winds.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "women braiding grass",
+            "view": "close",
+            "say": "First, women braid the grass into thin, sturdy cords.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "men twisting grass cables",
+            "view": "close",
+            "say": "Men twist these cords together into massive cables as thick as a human thigh.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "villagers gather",
+                "icon": "👥"
+              },
+              {
+                "text": "descend gorge",
+                "icon": "🧗"
+              },
+              {
+                "text": "stone anchors",
+                "icon": "🪵"
+              }
+            ],
+            "say": "Four hundred workers descend into the gorge with the old bridge still hanging from stone anchors."
+          },
+          {
+            "type": "footage",
+            "query": "rope being cut",
+            "view": "close",
+            "say": "They cut the frayed old ropes,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "old rope falling into river",
+            "view": "wide",
+            "say": "and the weathered structure plunges down into the rushing water below.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "stone anchors Andes",
+            "view": "close",
+            "say": "Workers on opposite cliffs tie the new grass cables to heavy stone anchors built by the Incas five hundred years ago.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "men crossing thin bridge lines",
+            "view": "follow",
+            "say": "Two men crawl across the thin starter lines,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "starters",
+              "icon": "🚶"
+            },
+            "to": {
+              "text": "heavy cables",
+              "icon": "🧶"
+            },
+            "label": "pull across",
+            "say": "dragging the heavy main cables behind them to the other side."
+          },
+          {
+            "type": "footage",
+            "query": "workers lashing wooden slats",
+            "view": "close",
+            "say": "They pull the thick floor ropes taut and lash wooden slats across them to form a narrow walkway.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "feet walking on grass bridge",
+            "view": "close",
+            "say": "You take your first step onto the brand-new bridge, feeling the grass fibers flex beneath your boots.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "Strong plant fibers hold your entire weight because inner strands lock tightly together under heavy pressure,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "grass cable",
+                "icon": "🌿"
+              },
+              {
+                "text": "steel cable",
+                "icon": "🏗️"
+              }
+            ],
+            "say": "just like a twisted steel cable."
+          },
+          {
+            "type": "body",
+            "say": "This living bridge lasts exactly twelve months",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "weathered bridge grass",
+            "view": "close",
+            "say": "before rain and wind rot the grass fibers away.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Inca bridge reconstruction ritual",
+            "view": "wide",
+            "say": "Villagers return every year to repeat the ancient ritual, keeping a lost empire's engineering alive.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Inca bridge walkway",
+            "view": "wide",
+            "say": "Which ancient wonder would you want to walk across?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "Living Rope Bridge",
+          "badge": "60 feet up",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "Grass Made Strong",
+          "badge": "Every June",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Frozen Star",
+        "credits": [
+          "Janusz Plewniak (CC BY 4.0), Janusz Plewniak PERU Andy o swicie 4910 m npm",
+          "Jorge Láscar  from Australia (CC BY 2.0), Lascar The Andes - The world's longest mounta",
+          "Wikimedia Commons (CC BY 4.0), Anchor (AM 1945.56-11)",
+          "Rob Olivera (CC BY 2.0), The Andes Mountains into Peru (50996586066)",
+          "Jorge Láscar  from Melbourne, Australia (CC BY 2.0), The Andes as seen from an airplane (167320278",
+          "Disorn Lertchairit (CC BY 3.0), Cross (235270319)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 351,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 355,
+      "video_file_id": "BAACAgUAAxkDAAIBY2svbdprKh8xKrZeez4FV8nzwlXIAALYJQACwqB5VQr0tktYg7YRPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T05:54:34+00:00"
-      }
+        "requested": "2026-12-26T05:54:34+00:00",
+        "file_id": "CQACAgUAAxkDAAIBYWsvZ0gHpjUSPqcdxQajQ4zwGwK9AAK-JQACwqB5VTscSYKPuKkoPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBYWsvZ0gHpjUSPqcdxQajQ4zwGwK9AAK-JQACwqB5VTscSYKPuKkoPQQ",
+      "video_run": "51913214684",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBZGsvbdwKgJr1ebp7n2dv_BK5FrSOAALZJQACwqB5VapBh0ajM9m2PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBZWsvbd5rCW8-MNdeGFCEExP01B4EAALaJQACwqB5VaLA5Vmj0Is0PQQ"
     }
   },
   "learned": 739974
