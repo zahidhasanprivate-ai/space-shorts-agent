@@ -12994,7 +12994,7 @@
     },
     "53": {
       "id": "53",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T10:14:16+00:00",
       "script": {
         "topic": "Kessler Syndrome and the Danger of Space Debris",
@@ -13039,19 +13039,449 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Kessler_syndrome",
           "https://en.wikipedia.org/wiki/Space_debris"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মাথার ওপর মহাশূন্যে ভাসতে থাকা মাত্র এক সেন্টিমিটারের একটি ফেলে দেওয়া নাট-বল্টু",
+            "query": "metal bolt loose floating zero gravity o",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "আপনার দিকে সাধারণ বন্দুকের গুলির চেয়ে দশ গুণ বেশি গতিতে ছুটে আসতে পারে।",
+            "show": "meter",
+            "what": "speed",
+            "value": 28000.0,
+            "ref_value": 2800.0,
+            "display": "২৮,০০০ কিমি/ঘণ্টা",
+            "ref_display": "২,৮০০ কিমি/ঘণ্টা",
+            "label": "আবর্জনা",
+            "ref_label": "বুলেট",
+            "on": [
+              "আপনার",
+              "গতিতে"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "এই খুদে ধাতব টুকরোটি নিমেষেই একটি আস্ত মহাকাশযান এফোঁড়-ওফোঁড় করে",
+            "shot": "belt",
+            "body": "earth",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "বিস্ফোরণ ঘটাতে সক্ষম।",
+            "query": "hypervelocity impact satellite solar pan",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "মহাকাশের এই অদৃশ্য ধ্বংসস্তূপ কি অদূর ভবিষ্যতে পৃথিবীকে ঘিরে এমন এক লোহার খাঁচা তৈরি করবে,",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "যা মানবজাতিকে এই গ্রহে চিরতরে বন্দি করে ফেলবে?",
+            "query": "low earth orbit debris visualization clo",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "১৯৫৭ সালে স্পুটনিক উৎক্ষেপণের পর থেকে",
+            "query": "Sputnik 1 historic launch archive video",
+            "view": "follow",
+            "label": "স্পুটনিক ১",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "মানুষ মহাকাশে হাজার হাজার রকেট ও কৃত্রিম উপগ্রহ পাঠিয়েছে।",
+            "query": "rocket upper stage separation staging or",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "কাজ ফুরিয়ে গেলে এগুলোর ব্যাটারি ফেটে যায়,",
+            "query": "satellite battery thermal runaway pressu",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশযানের রঙ খসে পড়ে",
+            "query": "spacecraft thermal insulation paint peel",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "কিংবা অকেজো উপগ্রহগুলো মহাকাশেই পড়ে থাকে।",
+            "query": "dead satellite tumbling slowly outer spa",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "পৃথিবীর নিম্ন কক্ষপথে এই ভয়ংকর জঞ্জালগুলো ঘণ্টায় প্রায় আটাশ হাজার কিলোমিটার গতিতে ঘুরছে।",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "asteroid",
+            "value": "২৮,০০০ কিমি/ঘণ্টা",
+            "on": [
+              "ঘণ্টায়"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এই অবিশ্বাস্য গতি সাধারণ যাত্রীবাহী উড়োজাহাজের চেয়ে প্রায় ত্রিশ গুণ বেশি।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মহাকাশ জঞ্জাল",
+                "display": "২৮,০০০ km/h",
+                "icon": "🚀"
+              },
+              {
+                "text": "যাত্রীবাহী বিমান",
+                "display": "৯০০ km/h",
+                "icon": "✈️"
+              }
+            ],
+            "on": [
+              "এই",
+              "ত্রিশ"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "পদার্থবিজ্ঞানের নিয়মে কোনো বস্তুর গতি বাড়লে তার আঘাত হানার শক্তি বহুগুণ বেড়ে যায়।",
+            "show": "forces",
+            "in_label": "গতি বৃদ্ধি",
+            "out_label": "ঘাত শক্তি",
+            "wins": "out",
+            "on": [
+              "পদার্থবিজ্ঞানের",
+              "বহুগুণ"
+            ],
+            "icon": "💥"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে এক কাপ চায়ের ওজনের একটি সাধারণ ধাতব স্ক্রু যখন এই গতিতে ছোটে,",
+            "query": "small metallic bolt screw macro detail",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "তখন তার সংঘর্ষের ক্ষমতা একটি তাজা বোমার মতো বিধ্বংসী হয়।",
+            "query": "high velocity kinetic impact projectile",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "১৯৭৮ সালে নাসার বিজ্ঞানী ডোনাল্ড কেসলার এক ভয়ানক সত্য আবিষ্কার করেন,",
+            "query": "Donald Kessler astrophysicist speaking c",
+            "view": "close",
+            "label": "ডোনাল্ড কেসলার",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "যা আজ কেসলার সিন্ড্রোম নামে পরিচিত।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "ঘন উপগ্রহ",
+                "icon": "🛰️"
+              },
+              {
+                "text": "প্রথম ধাক্কা",
+                "icon": "💥"
+              },
+              {
+                "text": "আবর্জনা বৃদ্ধি",
+                "icon": "🧩"
+              },
+              {
+                "text": "কেসলার সিন্ড্রোম",
+                "icon": "⛓️"
+              }
+            ],
+            "on": [
+              "যা",
+              "কেসলার",
+              "সিন্ড্রোম",
+              "পরিচিত।"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "তিনি দেখান, মহাকাশে আবর্জনার ঘনত্ব মাত্রাতিরিক্ত বেড়ে গেলে",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "asteroid",
+            "mark": "warning"
+          },
+          {
+            "type": "explain",
+            "say": "দুটি অকেজো উপগ্রহের ধাক্কা এক সর্বনাশা শৃঙ্খল বিক্রিয়া তৈরি করে।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "অকেজো উপগ্রহ",
+                "icon": "🛰️"
+              },
+              {
+                "text": "সংঘর্ষ",
+                "icon": "💥"
+              },
+              {
+                "text": "শৃঙ্খল বিক্রিয়া",
+                "icon": "⛓️"
+              }
+            ],
+            "on": [
+              "দুটি",
+              "ধাক্কা",
+              "তৈরি"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মুখোমুখি সংঘর্ষের পর ধাতব কাঠামো ভেঙে",
+            "query": "two satellites colliding in space comput",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "লাখ লাখ ধারালো বুলেটের মতো চারদিকে ছড়িয়ে পড়ে।",
+            "shot": "belt",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "shrapnel cloud expanding in orbit animat",
+            "view": "wide",
+            "body": "earth",
+            "say": "সেই প্রতিটি টুকরো আবার পাশের অন্যান্য সচল উপগ্রহগুলোতে প্রচণ্ড বেগে আছড়ে পড়ে।",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "এভাবে একটিমাত্র ধাক্কা থেকে সহস্র নতুন সংঘর্ষের সৃষ্টি হয়,",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "১টি ধাক্কা",
+                "icon": "💥"
+              },
+              {
+                "text": "১০০ টুকরো",
+                "icon": "🧩"
+              },
+              {
+                "text": "সহস্র সংঘর্ষ",
+                "icon": "🔥"
+              }
+            ],
+            "on": [
+              "এভাবে",
+              "সহস্র",
+              "সৃষ্টি"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন শুকনো বনে একটি ছোট দেশলাইয়ের কাঠি দাবানল ছড়িয়ে দেয়।",
+            "query": "single matchstick striking flame ignitio",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "২০০৯ সালে একটি সচল আমেরিকান উপগ্রহ অকেজো রুশ উপগ্রহ কসমসের সাথে ধাক্কা খেলে",
+            "query": "Iridium 33 Cosmos 2251 collision traject",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "চোখের পলকে দুই হাজারের বেশি বড় টুকরো তৈরি হয়েছিল।",
+            "show": "share",
+            "value": 95.0,
+            "display": "২,০০০+ টুকরো",
+            "label": "উৎপন্ন আবর্জনা",
+            "on": [
+              "চোখের",
+              "তৈরি"
+            ]
+          },
+          {
+            "type": "body",
+            "say": "বর্তমানে পৃথিবীর আকাশে দশ সেন্টিমিটারের চেয়ে বড় প্রায় ছত্রিশ হাজার",
+            "items": [
+              {
+                "label": ">১০ সেমি টুকরো",
+                "value": 36000.0,
+                "display": "৩৬,০০০টি"
+              }
+            ],
+            "on": [
+              "বর্তমানে",
+              "ছত্রিশ"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এবং এক সেন্টিমিটারের চেয়ে ছোট কণা ঘুরছে তেরো কোটিরও বেশি।",
+            "show": "share",
+            "value": 99.0,
+            "display": "১৩+ কোটি",
+            "label": "<১ সেমি কণা",
+            "on": [
+              "এবং",
+              "তেরো"
+            ]
+          },
+          {
+            "type": "footage",
+            "query": "orbital debris cascade event simulation ",
+            "view": "wide",
+            "body": "earth",
+            "say": "মহাকাশের এই শৃঙ্খল বিক্রিয়া চরম মাত্রায় পৌঁছালে",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "আমাদের মাথার ওপর জমা হবে কোটি কোটি খুনে ধাতব টুকরোর এক দুর্ভেদ্য দেয়াল।",
+            "query": "dense orbital debris field ring around p",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "তখন নিমেষেই অচল হয়ে পড়বে আপনার মুঠোফোনের ইন্টারনেট,",
+            "query": "mobile phone screen signal error disconn",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "জিপিএস মানচিত্র, ব্যাংকিং লেনদেন আর ঘূর্ণিঝড়ের আগাম সতর্কতা।",
+            "query": "car GPS satellite navigation lost signal",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "নতুন কোনো নভোযান পৃথিবীর বাইরে চাঁদে বা মঙ্গলে পাড়ি জমাতে গেলেই",
+            "shot": "travel",
+            "vehicle": "ship"
+          },
+          {
+            "type": "footage",
+            "say": "এই ধাতব বুলেটের ঝড়ে চুরমার হয়ে যাবে।",
+            "query": "debris field hitting spacecraft heat shi",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "মানবজাতি সব আধুনিক প্রযুক্তি হারিয়ে নিজেদের গ্রহেই খাঁচাবন্দি হয়ে পড়বে।",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা এখন লেজার ও বিশেষ জাল ফেলে এই জঞ্জাল ধ্বংস করার প্রযুক্তি নিয়ে কাজ করছেন।",
+            "query": "space debris removal Harpoon Net test mi",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "কৃত্রিম উপগ্রহ ছাড়া আজকের আধুনিক পৃথিবীতে আপনি কি একটি দিনও কাটাতে পারবেন?",
+            "query": "Earth illuminated city lights space stat",
+            "view": "top",
+            "mark": "question",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশে লোহার খাঁচা!",
+          "badge": "১৩ কোটি টুকরো!",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "বন্দি মানবজাতি?",
+          "badge": "২৮,০০০ km/h",
+          "body": "asteroid"
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Static Motion",
+        "credits": [
+          "Simon Q  from United Kingdom (CC BY 2.0), Tank Shell Impacts (4536663254)",
+          "Xeverything11 (CC BY 4.0), 2024-05-25 Mobile phone shelves, Asda, Invern",
+          "cogdogblog (CC BY 2.0), 2011-365-348 A Tale of Two Phones (6514803505",
+          "Hibiki Watabe (CC BY 2.0), Satellite FSW cropped",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 894,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 898,
+      "video_file_id": "BAACAgUAAxkDAAIDgmsv0wAB9JIBOmajIpv-Eo6pM2viHwACECYAAql1gVW8nFBdChV8lz0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-26T12:15:22+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIDgGsvxcREfloj5LaSq4L6fYzqWxs6AALpJQACqXWBVZO1AVrB0elpPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDgGsvxcREfloj5LaSq4L6fYzqWxs6AALpJQACqXWBVZO1AVrB0elpPQQ",
+      "video_run": "51956768702",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDg2sv0wEd_KGqx3oLC13xyTfFs3G1AAIRJgACqXWBVVgY_lsDkwV2PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDhGsv0wKCg1Kivx8vz2aAj-TXRWhVAAISJgACqXWBVRsFFcitT5e-PQQ"
     }
   },
   "settings": {
