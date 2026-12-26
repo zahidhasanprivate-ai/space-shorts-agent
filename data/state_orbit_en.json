@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182655,
-  "next_job_id": 33,
+  "next_job_id": 34,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -33,7 +33,8 @@
     "The Kordylewski Clouds",
     "The star that orbits a black hole in minutes",
     "Theia impact and alien planet remnants inside Earth",
-    "When Galaxies Collide: The Fate of Earth"
+    "When Galaxies Collide: The Fate of Earth",
+    "The mystery of the cosmic lithium problem"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -67,7 +68,8 @@
       "16:15"
     ],
     "2026-12-26": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -9972,6 +9974,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBgWsvQ8EnyXE1maOz8xYROO9XMEiXAALIIgACgSd4VRZCtsVZ4krRPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBgGsvQ8CWGlz7J5spMnBYpeUe5XpgAALHIgACgSd4VZXg4c-_qKxyPQQ"
+    },
+    "33": {
+      "id": "33",
+      "status": "cloning",
+      "created": "2026-12-26T05:22:17+00:00",
+      "script": {
+        "topic": "The mystery of the cosmic lithium problem",
+        "titles": [
+          "Why is the universe running out of lithium?",
+          "The universe is missing most of its lithium",
+          "The cosmic lithium mystery explained"
+        ],
+        "thumbnail_ideas": [
+          "Glowing red star with lithium text",
+          "Periodic table element 3 in space"
+        ],
+        "script": "You are built from star stuff, but your body is missing a key ingredient. The universe should be filled with three times more lithium than we actually see. Where did all this precious metal go? To find the answer, we look back to the very first minutes of existence. The Big Bang was a cosmic furnace that cooked up light elements like hydrogen and helium. It also created a specific amount of lithium. Think of this as the initial supply in a giant universal pantry. You would expect to find these leftovers inside the oldest stars in our galaxy. Scientists have measured these ancient stars with massive telescopes. The results reveal a massive shortage. If the universe were a kitchen, someone has been secretly stealing the ingredients. One idea is that the lithium is being dragged deep into the interiors of stars. Imagine a heavy marble sinking into a bucket of honey. The lithium atoms are heavier than the hydrogen fuel burning at the surface. They slowly drift down toward the boiling core of the star. Once they reach the center, the intense heat destroys them in a flash. This process is like a slow-motion drain inside every star. It explains why we see less than predicted. Yet, this does not account for the entire missing stash. Perhaps the standard model of the Big Bang needs a rethink. Maybe early, undiscovered particles interfered with the cooling process of the young universe. This would change how atoms fused together when the world was seconds old. You might imagine this as a hidden leak in the original cosmic recipe. If this theory is true, our understanding of the very start of everything is incomplete. We are currently searching for these phantom particles in giant underground detectors. These experiments hunt for the tiniest flickers of energy in the dark. Every new measurement brings us closer to solving this ancient theft. You are holding a piece of a puzzle that spans billions of years. We are not just looking at stars, but at the fundamental laws that built your atoms. If you could change one thing about how the universe works, would you choose to create more of something or destroy it instead?",
+        "description": "The universe is missing the vast majority of its lithium, a key element created during the Big Bang. We explore the two leading theories: whether stars are hiding it in their depths or if our understanding of the early universe is fundamentally wrong.",
+        "tags": [
+          "astronomy",
+          "cosmology",
+          "big bang",
+          "lithium",
+          "space mysteries",
+          "astrophysics",
+          "stars",
+          "science",
+          "elements",
+          "physics",
+          "universe origin"
+        ],
+        "image_queries": [
+          "oldest stars",
+          "big bang expansion",
+          "periodic table lithium",
+          "telescope mirror",
+          "star interior cross section",
+          "nuclear fusion reaction",
+          "glowing stellar core",
+          "subatomic particles",
+          "cosmic background radiation",
+          "underground physics laboratory",
+          "galaxy cluster",
+          "night sky"
+        ],
+        "title": "Why is the universe running out of lithium?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Big_Bang",
+          "https://en.wikipedia.org/wiki/Lambda-CDM_model"
+        ]
+      },
+      "script_msg_id": 391,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T05:22:18+00:00"
+      }
     }
   },
   "reading": {
