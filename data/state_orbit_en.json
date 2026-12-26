@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182656,
-  "next_job_id": 34,
+  "next_job_id": 35,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -34,7 +34,8 @@
     "The star that orbits a black hole in minutes",
     "Theia impact and alien planet remnants inside Earth",
     "When Galaxies Collide: The Fate of Earth",
-    "The mystery of the cosmic lithium problem"
+    "The mystery of the cosmic lithium problem",
+    "How the Parker Solar Probe Touched the Sun Without Melting"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -69,7 +70,8 @@
     ],
     "2026-12-26": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -10359,6 +10361,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBjGsvc8GrbbnDWyJ7YS7AX7q334iKAAI7IwACgSd4VXFlzrt-hGKaPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBjWsvc8KHHqXXHfTUWl3v-pmzyP_zAAI8IwACgSd4VSWGWjlkWB1ZPQQ"
+    },
+    "34": {
+      "id": "34",
+      "status": "cloning",
+      "created": "2026-12-26T10:45:21+00:00",
+      "script": {
+        "topic": "How the Parker Solar Probe Touched the Sun Without Melting",
+        "titles": [
+          "Why Doesn't the Sun Melt This Spacecraft?",
+          "A Spacecraft Touched the Sun and Stayed Cold",
+          "How NASA Touched a Million-Degree Star"
+        ],
+        "thumbnail_ideas": [
+          "Parker Solar Probe glowing orange against solar flares with text TOUCHING THE SUN",
+          "Cross section of white hot heat shield in deep space with text HOW IT SURVIVES"
+        ],
+        "script": "A tiny robotic craft just plunged into plasma blazing at one million degrees Celsius, yet its instruments stayed cooler than a hot cup of tea. How can a machine survive inside an atmosphere hot enough to vaporize steel, without burning to ash within a second? The spacecraft is NASA’s Parker Solar Probe. It travels at over six hundred thousand kilometers per hour, fast enough to circle the entire Earth in under four minutes. At that blistering speed, it dives directly into the Sun's corona, a glowing halo of superheated gas. The secret to its survival comes down to a simple trick: the hidden difference between temperature and heat. Temperature measures how fast particles are moving, while heat measures how much total energy those particles actually pass to you. Picture a preheated kitchen oven. You can safely reach your bare hand into air baking at two hundred degrees for five seconds, because the air atoms are spread out and rarely hit your skin. Dip your hand into a pot of water at only one hundred degrees, and you will instantly suffer a brutal burn, because the packed water molecules slam billions of heat packets into your flesh every millisecond. The Sun's corona acts just like that oven. Its particles whip around at furious speeds, giving them an insane temperature of two million degrees. Yet this atmosphere is an extreme vacuum, thousands of times thinner than Earth’s thinnest cloud. Because so few atoms hit the probe, very little real heat actually touches it. Even so, raw sunlight from the blinding disk below blasts against the front of the craft with brutal fury. To survive that glare, engineers built a circular shield two point three meters wide, roughly the size of a bedroom door. This barrier is only eleven point four centimeters thick, shorter than a ballpoint pen. It is packed with a special carbon foam that is ninety-seven percent empty space. Heat cannot jump across vacuum gaps inside the foam, trapping the fury on the outside. While the sunlit surface glows white-hot at nearly one thousand four hundred degrees, everything sitting in the shadow behind it stays at a pleasant thirty degrees Celsius. Parker proves we can brush against the fires of a star simply by understanding the microscopic dance of atoms. Would you trust a four-and-a-half-inch shield of carbon to keep you alive next to the Sun?",
+        "description": "NASA's Parker Solar Probe flew directly through the Sun's million-degree corona without melting. Discover the surprising physics difference between temperature and heat that keeps the spacecraft alive. Here is how a four-and-a-half-inch shield of carbon protects humanity's fastest machine from stellar destruction.",
+        "tags": [
+          "Parker Solar Probe",
+          "Sun",
+          "NASA",
+          "solar corona",
+          "space exploration",
+          "astronomy",
+          "space science",
+          "solar physics",
+          "spacecraft",
+          "engineering"
+        ],
+        "image_queries": [
+          "Parker Solar Probe",
+          "solar flare",
+          "Sun corona",
+          "Earth from space",
+          "total solar eclipse",
+          "boiling water",
+          "solar atmosphere",
+          "Sun surface",
+          "heat shield",
+          "carbon foam",
+          "glowing metal",
+          "Sun"
+        ],
+        "title": "Why Doesn't the Sun Melt This Spacecraft?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Phoenix_(spacecraft)",
+          "https://en.wikipedia.org/wiki/List_of_common_misconceptions_about_science,_technology,_and_mathematics"
+        ]
+      },
+      "script_msg_id": 402,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T10:45:23+00:00"
+      }
     }
   },
   "reading": {
