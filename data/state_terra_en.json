@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235212,
+  "telegram_offset": 749235213,
   "next_job_id": 33,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -10208,7 +10208,7 @@
     },
     "32": {
       "id": "32",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T00:26:30+00:00",
       "script": {
         "topic": "The Bleeding Rock of Chile (Pyura chilensis)",
@@ -10550,7 +10550,7 @@
       "script_msg_id": 340,
       "video_msg_id": 344,
       "video_file_id": "BAACAgUAAxkDAAIBWGsvJ26Mz2VFv9vfZQzH3-hx9SB_AAIUJQACwqB5Vaaa4uh0H_TgPQQ",
-      "youtube_id": null,
+      "youtube_id": "wQmDAY07dq0",
       "parts": [],
       "part_voices": {},
       "clone": {
