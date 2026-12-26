@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 749235217,
-  "next_job_id": 35,
+  "telegram_offset": 749235218,
+  "next_job_id": 36,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -35,7 +35,8 @@
     "The Humongous Fungus of Oregon",
     "The Bleeding Rock of Chile (Pyura chilensis)",
     "The Spider Silk Bridge of Peru",
-    "The Smoking Ice Towers of Mount Erebus"
+    "The Smoking Ice Towers of Mount Erebus",
+    "The Rainstone of the Namib Desert"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -11297,6 +11298,62 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBcGsvwi5mGO2XkFK19GfgfDdnnE_RAAIIJwACwqCBVb_PwU7S-BLkPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBb2svwixYCJLhg_KbUI_bT9Yq50nmAAIHJwACwqCBVRLbhLZXoegZPQQ"
+    },
+    "35": {
+      "id": "35",
+      "status": "cloning",
+      "created": "2026-12-26T17:10:32+00:00",
+      "script": {
+        "topic": "The Rainstone of the Namib Desert",
+        "titles": [
+          "Why Do Rocks Move Across the Namib Desert?",
+          "The Mysterious Sliding Stones of the Namib",
+          "Nature's Hidden Tracks: The Namib Rainstones"
+        ],
+        "thumbnail_ideas": [
+          "Rock with desert track, 'Desert Mystery'",
+          "Wide desert landscape, 'Moving Rocks'"
+        ],
+        "script": "You stand on a vast, flat plain in the Namib Desert where the ground is covered in strange, parallel grooves. Each track leads back to a single, heavy rock sitting silently in the sand. Why do these heavy stones leave long trails as if they were dragged by invisible hands? This mystery begins when rare, heavy rains hit the sun-baked clay crust of the desert floor. The dry ground acts like a sponge, soaking up the water until it becomes a slippery, thin layer of mud. This mud is as slick as ice on a frozen pond. Now, add the intense, sudden winds that sweep across the open plains of Namibia. These gusts can hit speeds of forty miles per hour, acting like a giant invisible palm pushing against the stones. The rocks are not sliding on their own; the saturated mud creates a frictionless surface that allows them to glide. As the wind catches a rock, it begins to slide, creating a deep, visible furrow in the soft, wet clay behind it. You would see the rock tilt slightly as it catches the breeze, grinding a line into the mud that can stretch for ten feet. Because the ground is so level, even a steady, light push keeps the stone moving in a straight path. Once the sun returns, the water evaporates in hours, and the mud hardens back into a rock-solid pavement. The stone remains stuck in its new spot, leaving behind a permanent record of its journey across the desert floor. This process turns the entire plain into a natural whiteboard where the wind writes its movements in stone. Every track you see on the ground is a captured moment of high-speed wind energy turned into physical motion. You are looking at a living map of how the desert weather reshapes the landscape over time. It is a rare game of tag played between the wind and the earth that leaves lasting scars on the flats. The next time you walk on a soft, muddy path, imagine if the wind were strong enough to slide your shoes across the surface. What is the most unusual trail you have ever found in the wild?",
+        "description": "Discover how the mysterious moving stones of the Namib Desert leave deep tracks behind them. Learn the physics behind this rare phenomenon where wind and mud combine to slide heavy rocks across the plains.",
+        "tags": [
+          "Namib Desert",
+          "sliding stones",
+          "geology",
+          "desert phenomena",
+          "nature mysteries",
+          "Namibia",
+          "weather",
+          "geological wonders",
+          "wind erosion",
+          "desert science"
+        ],
+        "image_queries": [
+          "Namib Desert landscape",
+          "cracked desert clay",
+          "rain puddles desert",
+          "desert storm wind",
+          "sliding stone track",
+          "rock in sand",
+          "desert mud",
+          "wind gusting",
+          "hardened desert floor",
+          "rock trail",
+          "Namib desert plains",
+          "sunlight on desert"
+        ],
+        "title": "Why Do Rocks Move Across the Namib Desert?"
+      },
+      "script_msg_id": 376,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T17:10:34+00:00"
+      }
     }
   },
   "learned": 739974
