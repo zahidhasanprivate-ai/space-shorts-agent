@@ -11301,7 +11301,7 @@
     },
     "35": {
       "id": "35",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T17:10:32+00:00",
       "script": {
         "topic": "The Rainstone of the Namib Desert",
@@ -11342,18 +11342,409 @@
           "Namib desert plains",
           "sunlight on desert"
         ],
-        "title": "Why Do Rocks Move Across the Namib Desert?"
+        "title": "Why Do Rocks Move Across the Namib Desert?",
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You stand on a vast, flat plain in the Namib Desert",
+            "query": "flat desert plain",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "where the ground is covered in strange, parallel grooves.",
+            "query": "rock trail mud",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Each track leads back to a single, heavy rock",
+            "query": "sailing stones playa",
+            "view": "follow",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "sitting silently in the sand.",
+            "query": "desert playa rock",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Why do these heavy stones leave long trails",
+            "query": "rock track ground",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "as if they were dragged by invisible hands?",
+            "shot": "globe",
+            "lat": -24.5,
+            "lon": 15.3,
+            "label": "Namib Desert"
+          },
+          {
+            "type": "footage",
+            "say": "This mystery begins when rare, heavy rains",
+            "query": "desert rain storm",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "hit the sun-baked clay crust of the desert floor.",
+            "query": "desert clay pan",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The dry ground acts like a sponge, soaking up the water",
+            "show": "particles",
+            "kind": "water",
+            "from": "solid",
+            "to": "liquid",
+            "from_label": "Dry Clay",
+            "to_label": "Wet Mud"
+          },
+          {
+            "type": "footage",
+            "say": "until it becomes a slippery, thin layer of mud.",
+            "query": "wet mud surface",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "This mud is as slick as ice on a frozen pond.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Wet Mud",
+                "icon": "🧱"
+              },
+              {
+                "text": "Frozen Ice",
+                "icon": "🧊"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Now, add the intense, sudden winds",
+            "query": "strong wind dust",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "that sweep across the open plains of Namibia.",
+            "shot": "desert"
+          },
+          {
+            "type": "explain",
+            "say": "These gusts can hit speeds of forty miles per hour,",
+            "show": "meter",
+            "what": "speed",
+            "value": 40.0,
+            "ref_value": 10.0,
+            "display": "40 mph",
+            "ref_display": "10 mph",
+            "label": "Desert Gusts",
+            "ref_label": "Normal Wind"
+          },
+          {
+            "type": "explain",
+            "say": "acting like a giant invisible palm pushing against the stones.",
+            "show": "forces",
+            "in_label": "Wind Push",
+            "out_label": "Friction",
+            "wins": "in",
+            "icon": "🗿"
+          },
+          {
+            "type": "footage",
+            "say": "The rocks are not sliding on their own;",
+            "query": "boulder in mud",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "the saturated mud creates a frictionless surface that allows them to glide.",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "Rock"
+              },
+              {
+                "text": "Slippery Mud"
+              },
+              {
+                "text": "Hard Clay"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "As the wind catches a rock, it begins to slide,",
+            "query": "moving stone playa",
+            "view": "follow",
+            "mark": "arrow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "creating a deep, visible furrow in the soft, wet clay behind it.",
+            "query": "mud furrow track",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You would see the rock tilt slightly as it catches the breeze,",
+            "query": "rock in mud",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "grinding a line into the mud that can stretch for ten feet.",
+            "query": "long rock track",
+            "view": "reveal",
+            "value": "10 feet",
+            "on": [
+              "ten"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Because the ground is so level,",
+            "query": "flat clay playa",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "even a steady, light push keeps the stone moving in a straight path.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Light Push",
+                "icon": "💨"
+              },
+              {
+                "text": "Stone Moves",
+                "icon": "🗿"
+              },
+              {
+                "text": "Straight Path",
+                "icon": "📏"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Once the sun returns, the water evaporates in hours,",
+            "show": "particles",
+            "kind": "water",
+            "from": "liquid",
+            "to": "gas",
+            "from_label": "Mud Water",
+            "to_label": "Water Vapor"
+          },
+          {
+            "type": "footage",
+            "say": "and the mud hardens back into a rock-solid pavement.",
+            "query": "sun baked clay",
+            "view": "close",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The stone remains stuck in its new spot,",
+            "query": "desert stone track",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "leaving behind a permanent record of its journey across the desert floor.",
+            "query": "rock trail playa",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This process turns the entire plain into a natural whiteboard",
+            "query": "playa surface aerial",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "where the wind writes its movements in stone.",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Wind Energy",
+              "icon": "💨"
+            },
+            "to": {
+              "text": "Stone Motion",
+              "icon": "🗿"
+            },
+            "label": "Trapped Track"
+          },
+          {
+            "type": "explain",
+            "say": "Every track you see on the ground is a captured moment of high-speed wind energy turned into physical motion.",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Rain Wets Clay",
+                "icon": "🌧️"
+              },
+              {
+                "text": "Wind Pushes Rock",
+                "icon": "💨"
+              },
+              {
+                "text": "Sun Dries Ground",
+                "icon": "☀️"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "You are looking at a living map of how the desert weather reshapes the landscape over time.",
+            "query": "playa landscape aerial",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It is a rare game of tag played between the wind and the earth",
+            "query": "windy desert horizon",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that leaves lasting scars on the flats.",
+            "query": "mud track detail",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The next time you walk on a soft, muddy path,",
+            "query": "footprints in mud",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "imagine if the wind were strong enough to slide your shoes across the surface.",
+            "query": "shoes in mud",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "What is the most unusual trail you have ever found in the wild?",
+            "query": "wild nature trail",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "Desert Mystery",
+          "badge": "40 mph",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "Moving Rocks",
+          "badge": "10 feet",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Penumbra",
+        "credits": [
+          "BLM Nevada (CC BY 2.0), Black Rock Desert (19978692555)",
+          "Angela Stefanoni (CC BY 3.0), Iriqui Lake - panoramio",
+          "James St. John (CC BY 2.0), Curled mudcracks (Black Rock Creek valley, ju",
+          "Famartin (CC BY-SA 4.0), 2025-04-24 13 47 59 \"Ash Devil\" (Dust devil of ash) on a freshly-burnt",
+          "TobyEditor (CC BY 4.0), A Stonehenge trilithon",
+          "Peter Dowley  from Dubai, United Arab Em (CC BY 2.0), Barren ridge (3973968170)",
+          "James St. John (CC BY 2.0), Pophyritic phonolite (host rock next to Blueb",
+          "Anagoria (CC BY 3.0), Sossusvlei Duenen anagoria",
+          "Peter Dowley  from Dubai, United Arab Em (CC BY 2.0), Alone on the hill (3974686109)",
+          "Peter Dowley  from Dubai, United Arab Em (CC BY 2.0), Along the track to Faisal's Pinnacle (3849872",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Hominid footprints near Lake Natron (1) (2848",
+          "Tim Parkinson (CC BY 2.0), Muddy shoes",
+          "Erik Cleves Kristensen (CC BY 2.0), Namib desert Angola",
+          "Sonse (CC BY 2.0), Oryx and Wild Horses (37049749623)",
+          "James St. John (CC BY 2.0), Eolian gypsum sand (Holocene; White Mountain,",
+          "Shelef O, Helman Y, Friedman A, Behar A, Rachmilevitch S (CC BY 2.5), Tri-Party-Underground-Symbiosis-between-a-Weevil-Bacteria-and-a-Desert",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ]
       },
       "script_msg_id": 376,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 380,
+      "video_file_id": "BAACAgUAAxkDAAIBfGswF8p6C_SGV9M-rlqxqwicylfyAALmHAACYT2AVRczIPpbjmDxPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T17:10:34+00:00"
-      }
+        "requested": "2026-12-26T17:10:34+00:00",
+        "file_id": "CQACAgUAAxkDAAIBemswDos4COtdh6LFao6vVM4aTBX_AALjHAACYT2AVbVWolLQuH3zPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBemswDos4COtdh6LFao6vVM4aTBX_AALjHAACYT2AVbVWolLQuH3zPQQ",
+      "video_run": "51993708717",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBfWswF8svF55F2J9gIMYu76qVHoGYAALnHAACYT2AVX3ZuaWDt_dnPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBfmswF8wcHfoZttCgWLjyKpMvYqjTAALoHAACYT2AVcRoWKp-gjY6PQQ"
     }
   },
   "learned": 739974
