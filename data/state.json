@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818177,
+  "telegram_offset": 284818178,
   "next_job_id": 52,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -12296,7 +12296,7 @@
     },
     "51": {
       "id": "51",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T00:21:26+00:00",
       "script": {
         "topic": "The mystery of Tabby's Star flickering",
@@ -12641,7 +12641,7 @@
       "script_msg_id": 872,
       "video_msg_id": 876,
       "video_file_id": "BAACAgUAAxkDAAIDbGsvIz7a2llxI4eHyb7rZv1A-g7SAAK3IwACqXWBVVjxEF6Hs1WKPQQ",
-      "youtube_id": null,
+      "youtube_id": "Hb_TAQv4CPw",
       "parts": [],
       "part_voices": {},
       "clone": {
