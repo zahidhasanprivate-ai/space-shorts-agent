@@ -576,7 +576,8 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
         seen = ("Regular viewers have just seen the channel's last videos and are tired of their pictures. This video must look new:\n"
                 f"- footage already shown, never ask for it again: {', '.join(recent.get('queries') or []) or '-'}\n"
                 f"- 3D shots used most lately, only where the story really is about them: {', '.join(recent.get('shots') or []) or '-'}\n"
-                f"- the last videos opened with: {', '.join(recent.get('first') or []) or '-'}. Open this one with something else.\n")
+                f"- the last videos opened with: {', '.join(recent.get('first') or []) or '-'}. Open this one with something else.\n"
+                + (f"- the last thumbnails showed: {', '.join(recent['thumbs'])}. Show another body unless the story is about nothing else.\n" if recent.get("thumbs") else ""))
     if script.get("thumbnail_ideas"):
         seen += "Ideas for the two thumbnails: " + " / ".join(script["thumbnail_ideas"]) + "\n"
     prompt = STORYBOARD_PROMPT.format(
@@ -794,6 +795,9 @@ def _tidy_explain(s: dict) -> bool:
         return s["from"] != s["to"] or bool(s.get("squeeze") or s.get("hot"))
     if show == "forces":
         thing = part(s)
+        if config.TOPIC == "earth" and thing.get("body") == "earth" and not re.search(r"পৃথিবী|গ্রহ|\b(earth|planet|globe)\b", str(s.get("say", "")).lower()):
+            thing.pop("body")  # the globe again, where the words are about a rock, a wave or an animal
+            thing["icon"] = "🪨"
         for key in ("body", "icon"):
             s.pop(key, None)
         s.update({k: thing[k] for k in ("body", "icon") if k in thing})
@@ -996,6 +1000,11 @@ def _validate_scenes(data: dict) -> dict:
     if second:
         second = {"text": str(second.get("text") or "").strip()[:40], "badge": str(second.get("badge") or "").strip()[:30],
                   "body": second.get("body") if second.get("body") in bodies() else main}
+        # never the same thing on both: the other main thing of the story instead
+        used = [s[k] for s in clean for k in ("body", "center", "big", "to", "victim") if s.get(k) in bodies()]
+        first = thumb.get("body")
+        if config.TOPIC == "space" and second["body"] == first:
+            second["body"] = max((b for b in dict.fromkeys(used) if b != first), key=used.count, default=first)
     thumb = {
         "text": str(thumb.get("text") or hook.get("text") or hook.get("heading") or "").strip()[:40],
         "badge": str(thumb.get("badge") or "").strip()[:30],

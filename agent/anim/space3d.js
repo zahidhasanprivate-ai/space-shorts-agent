@@ -25,7 +25,7 @@ float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p=p*2.0
   const SH = {
     sphere: [`attribute vec3 a; uniform mat4 VP; uniform vec3 C; uniform float R, rough; uniform mat3 M; varying vec3 o, n, w;
 ${NOISE} void main(){ o=a; float k=1.; if(rough>0.) k=1.+rough*(fbm(a*1.7+3.)-.5)*1.6+rough*.35*(noise(a*6.)-.5); vec3 q=M*(a*k); n=normalize(M*a); w=C+q*R; gl_Position=VP*vec4(w,1.); }`,
-`uniform float mode, time, cut, hasTex, bump, amb; uniform sampler2D tex; uniform vec3 eye, L, c1, c2, c3, atm; varying vec3 o, n, w;
+`uniform float mode, time, cut, hasTex, bump, amb, air, seed, hasC, hasN; uniform sampler2D tex, texc, texn; uniform vec3 grade; uniform vec3 eye, L, c1, c2, c3, atm; varying vec3 o, n, w;
 ${NOISE}
 vec3 tx(vec3 p){ return texture2D(tex, vec2(atan(p.z,-p.x)/6.2831853+.5, asin(clamp(p.y,-1.,1.))/3.1415927+.5)).rgb; }
 void main(){ vec3 p=normalize(o), N=normalize(n), V=normalize(eye-w), l=normalize(L-w); vec3 c;
@@ -43,6 +43,12 @@ void main(){ vec3 p=normalize(o), N=normalize(n), V=normalize(eye-w), l=normaliz
   vec3 T1=normalize(cross(N,vec3(.01,1.,.02))); N=normalize(N-bump*(T1*hx+cross(N,T1)*hy)); }
  float d=dot(N,l), lit=smoothstep(-.12,1.,d)*1.25, rim=pow(1.-max(dot(normalize(n),V),0.),2.6);
  c=pow(c,vec3(1.15))*(lit+amb)+atm*rim*(smoothstep(-.35,.6,d)*1.1+.04);
+ if(air>=0.){  // the Earth: its own weather in every video, the Sun on the water, cities at night, a red edge of day
+  float a0=seed*1.7+time*.012, C=cos(a0), S=sin(a0); vec3 cp=vec3(C*p.x+S*p.z,p.y,C*p.z-S*p.x); float big=fbm(cp*1.6+seed*3.1), k;
+  if(hasC>.5) k=smoothstep(.12,.8,texture2D(texc,vec2(atan(cp.z,-cp.x)/6.2831853+.5,asin(clamp(cp.y,-1.,1.))/3.1415927+.5)).r*(.35+1.5*big)); else k=smoothstep(.5,.78,fbm(cp*3.4+1.6*fbm(cp*2.1+seed*5.)+seed))*(.4+big);
+  k=clamp(k*air,0.,.96); vec3 g=hasTex>.5?tx(p):c; float sea=smoothstep(.0,.08,g.b-g.r)*(1.-k); vec3 q=normalize(n), h=normalize(V+l); float dl=dot(q,l), day=smoothstep(-.08,.35,dl);
+  c*=grade; c+=vec3(1.,.93,.8)*sea*day*(pow(max(dot(q,h),0.),60.)*.75+pow(max(dot(q,h),0.),9.)*.10); c=mix(c,vec3(1.02,1.,.98)*(max(dl,0.)*1.08+.03),k); c=mix(c,c*vec3(1.35,.72,.42),smoothstep(.3,.02,abs(dl-.05))*.6); c+=atm*rim*day*.35;
+  float dark=smoothstep(.04,-.16,dl); vec3 ci=hasN>.5?pow(texture2D(texn,vec2(atan(p.z,-p.x)/6.2831853+.5,asin(clamp(p.y,-1.,1.))/3.1415927+.5)).rgb,vec3(1.25))*1.9:vec3(1.,.72,.35)*pow(noise(p*46.),9.)*6.*(1.-sea)*smoothstep(.45,.6,fbm(p*5.)); c+=ci*dark*(1.-.75*k); }
  gl_FragColor=vec4(c,1.); }`],
     sprite: [`attribute vec2 a; uniform mat4 VP; uniform vec3 C, U, Rt; uniform float R; varying vec2 q; void main(){ q=a; gl_Position=VP*vec4(C+(U*a.y+Rt*a.x)*R,1.); }`,
 `uniform vec4 col; uniform float edge, pw; varying vec2 q; void main(){ float r=length(q); if(r>1.) discard; float a= edge>0. ? (r<edge? smoothstep(edge*.86,edge,r) : 1.)*pow(1.-smoothstep(0.,1.,max(r-edge,0.)/(1.-edge)),pw) : pow(1.-r,pw); gl_FragColor=vec4(col.rgb*col.a*a,1.); }`],
@@ -147,7 +153,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
       const u = P.u[k]; if (!u) continue; const v = uni[k], [l, t] = u;
       if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v);
       else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v); else if (t === gl.FLOAT_MAT3) gl.uniformMatrix3fv(l, false, v); else if (t === gl.FLOAT_MAT4) gl.uniformMatrix4fv(l, false, v);
-      else if (t === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(l, 0); }
+      else if (t === gl.SAMPLER_2D) { const i = k === "texc" ? 1 : k === "texn" ? 2 : 0; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(l, i); gl.activeTexture(gl.TEXTURE0); }
     }
     return P;
   }
@@ -197,6 +203,8 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     blue_star: { mode: 3, c: [[.95, 1.1, 1.3], [.3, .5, 1.1], [.5, .7, 1.2]], glow: [.35, .55, 1] }, white_dwarf: { mode: 3, c: [[1, 1.05, 1.15], [.5, .62, .85], [.9, 1, 1.2]], glow: [.7, .85, 1] },
     neutron_star: { mode: 3, c: [[.75, .95, 1.2], [.1, .25, .75], [.45, .75, 1.2]], glow: [.45, .7, 1] },
   };
+  // the Earth is seen in very many videos: its weather and colours belong to the video, the side it shows to the shot
+  let SEEN = 0; const GRADE = [[1, 1, 1], [.92, 1.02, 1.1], [1.08, 1, .92], [.95, 1.06, 1], [1.02, .96, 1.08]];
   const isStar = b => BODY[b] && BODY[b].mode === 3;
   function sprite(c, r, col, a, pw = 2, edge = 0, over = false) {
     blend("add"); depth(!over, false);
@@ -209,8 +217,8 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     else if (b.atm) sprite(c, r * 1.22, b.atm, .34, 2.6, .8);
     blend(null); depth(true, true);
     const n = r * (at2d(c) || { s: 0 }).s > 60 ? "big" : "small";
-    const P = use("sphere", { VP: CAM.VP, C: c, R: r, M: rot(o.tilt ?? b.tilt ?? .15, (o.spin ?? .12) * t + (o.phase || 0)), rough: b.rough || 0, mode: o.mode ?? b.mode, time: t, cut: o.cut || 0, hasTex: tx ? 1 : 0,
-      tex: tx || SKY, eye: CAM.eye, L, c1: (o.c || b.c || [[1, 1, 1]])[0], c2: (o.c || b.c || [0, [1, 1, 1]])[1], c3: (o.c || b.c || [0, 0, [1, 1, 1]])[2], atm: b.atm || [0, 0, 0], bump: (b.bump || 0) * (tx ? .07 : .1) * 3, amb: o.amb ?? .035 });
+    const P = use("sphere", { VP: CAM.VP, C: c, R: r, M: rot(o.tilt ?? b.tilt ?? .15, (o.spin ?? .12) * t + (o.phase ?? (name === "earth" ? TINT * 2.4 + SEEN * 1.7 : 0))), rough: b.rough || 0, mode: o.mode ?? b.mode, time: t, cut: o.cut || 0, hasTex: tx ? 1 : 0,
+      tex: tx || SKY, eye: CAM.eye, L, air: name === "earth" && !o.cut && !o.mode ? o.air ?? [.95, .7, 1.1, .8][TINT % 4] : -1, seed: TINT * 1.37 % 40 + .5, grade: GRADE[TINT % 5], hasC: TEX.earth_clouds ? 1 : 0, hasN: TEX.earth_night ? 1 : 0, texc: TEX.earth_clouds || SKY, texn: TEX.earth_night || SKY, c1: (o.c || b.c || [[1, 1, 1]])[0], c2: (o.c || b.c || [0, [1, 1, 1]])[1], c3: (o.c || b.c || [0, 0, [1, 1, 1]])[2], atm: b.atm || [0, 0, 0], bump: (b.bump || 0) * (tx ? .07 : .1) * 3, amb: o.amb ?? .035 });
     attrs(P, BUF[n], [["a", 3, 0]], 3); gl.drawArrays(gl.TRIANGLES, 0, BUF[n + "N"]);
     if (b.ring) {
       const ti = o.tilt ?? b.tilt, X3 = [Math.cos(ti), Math.sin(ti), 0], Z3 = [0, 0, 1];
@@ -313,6 +321,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   const PLAN = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"], PR = [1.5, 2.1, 2.8, 3.6, 5.2, 6.9, 8.4, 9.8], PS = [.09, .14, .15, .12, .38, .32, .24, .23];
   const SHOTS = {
     planet(s, p, d, t, v) {
+      if (s.body === "earth") return earthSeen(((s.pick ?? TINT * 3 + v * 3 + (s.cam || 0)) % 8 + 8) % 8, p, d, t, v);
       const b = s.body, k = go(p, d), star = isStar(b), near = v % 4 === 1 ? [3.2, 5.6] : v % 4 === 3 ? [6.6, 3.6] : [7.5, 4.9], z = BODY[b] && BODY[b].ring ? 1.75 : star ? 1.35 : 1;
       const cam = (s.cam || 0) % 4, side = v % 2 ? 1 : -1;
       if (cam === 1) {  // low over the surface, the horizon tilted
@@ -412,7 +421,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     globe(s, p, d, t, v) {  // the Earth turns to a place and the camera dives towards it
       const lat = (s.lat || 0) * Math.PI / 180, lon = (s.lon ?? 20) * Math.PI / 180, has = s.lat != null && s.lon != null, k = inOut(p / Math.min(2.6, d * .6));
       const dirLocal = [-Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)];
-      const az = Math.atan2(dirLocal[0], dirLocal[2]) + (1 - k) * 1.9 * (v % 2 ? 1 : -1), el = has ? lat * k * .9 : .25; look(polar(mix(6.4, has ? (s.path ? 3 + 1.6 * (s.span || .3) : 3) : 4.6, k) - .06 * p, az, el), [0, 0, 0]); space(); const L = add(polar(40, az + .7, .5), [0, 0, 0]); body("earth", [0, 0, 0], 1, 0, L, { tilt: 0, amb: .07 });
+      const az = Math.atan2(dirLocal[0], dirLocal[2]) + (1 - k) * 1.9 * (v % 2 ? 1 : -1), el = has ? lat * k * .9 : .25; look(polar(mix([6.4, 9, 5, 7.5][(TINT + v) % 4], has ? (s.path ? 3 + 1.6 * (s.span || .3) : [3, 2.7, 3.3][TINT % 3]) : 4.6, k) - .06 * p, az, el + [0, .7, -.5, .3][(TINT + v) % 4] * (1 - k)), [0, 0, 0], 55, [.0, .25, -.3, .15][(TINT + v) % 4] * (1 - k)); space(); const L = add(polar(40, az + [.6, -.55, .8, -.3][(TINT + v) % 4], [.5, .25, .15, .7][TINT % 4]), [0, 0, 0]); body("earth", [0, 0, 0], 1, 0, L, { tilt: 0, amb: .07, phase: 0, air: has ? mix(.9, .3, k) : .8 });
       if (has && s.path && s.path.length > 1) {  // a river, a storm track, a migration: drawn from its first place to its last
         const at = ([la, lo]) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [-Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]; }, P = s.path.map(at), n = P.length - 1, q = cl((p - 1.1) / Math.max(1.5, d - 2.2)) * n, spot = u => { const i = Math.min(n - 1, Math.floor(u)); return mul(norm(add(mul(P[i], 1 - (u - i)), mul(P[i + 1], u - i))), 1.008); };
         if (q > 0) { line(Array.from({ length: 80 }, (_, j) => spot(q * j / 79)), 13, [...GOLD, .95]); const e = spot(q), N = norm(e), A = norm(cross(N, [0, 1, .01])); line(circle(e, .02 + .05 * ((p * 1.1) % 1), A, cross(N, A)), 6, [...CORAL, 1 - (p * 1.1) % 1]); lines(); sprite(e, .06, CORAL, 1.6, 1); } return { at: mul(P[0], 1.005), r: .16 };
@@ -436,6 +445,26 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     },
     hurricane(s, p, d, t, v) { const k = go(p, d, .35); look(polar(mix(12, 6.5, k), v + .4 * k, mix(1.1, .62, k)), [0, 0, 0], 58); air(t, { Ld: norm([.5, .5, -.6]), top: [.05, .1, .2], hor: [.35, .5, .65], sunc: [.9, .9, .9], cloud: 0 }); land("flat", t, { sea: 1, kind: 4, Ld: norm([.5, .6, -.6]), fog: [.35, .5, .65], c1: [.02, .1, .18], c2: [.05, .2, .25], c3: [1, 1, 1], sunc: [.5, .5, .5], fogd: .025 }); for (let i = 0; i < 5; i++) disk([0, .5 + i * .16, 0], 6.4 - i * .45, [1, 0, 0], [0, 0, 1], { kind: 2, time: t * .55 + i * .05, alpha: .75, c1: [1, 1, 1], c2: [.42, .5, .6], c3: [1, 1, 1] }, "alpha"); return { at: [0, 1, 0], r: .5 }; },
   };
+  // eight ways to look at the Earth
+  function earthSeen(n, p, d, t, v) {
+    const k = go(p, d, .4), side = v % 2 ? 1 : -1, O = [0, 0, 0], sun = (az, el) => polar(45, az, el); let L, o = {};
+    if (n === 1) {  // over the horizon while the Sun comes up behind it
+      const a = side * (.2 + .22 * k); look(polar(1.62, a, .3), polar(1.12, a + side * .75, .42), 60, side * .16); L = sun(a + side * (2.42 - .12 * k), .1); space(.8); sprite(mul(norm(L), 30), 11, [1, .72, .42], .9, 3); sprite(mul(norm(L), 30), 2.6, [1, .95, .85], 1.2, 1.4);
+    } else if (n === 2) {  // the night side: cities, and a thin crescent of day
+      const a = side * (.5 - .5 * k); look(polar(mix(5.6, 4.3, k), a, .18), O, 55, side * .1); L = sun(a + side * 2.35, .25); space(.9); o = { air: .55, amb: .05 };
+    } else if (n === 3) {  // from the Moon
+      const a = side * (.16 - .3 * k); look(polar(9, a, .1), [0, -.25, 0], 42, 0); L = sun(a + side * 1.0, .45); space(.8); body("earth", [0, .15, 0], .95, t, L, {}); body("moon", polar(5.6, a, -.72), 3.35, t, L, { spin: .02, phase: v }); return { at: [0, .15, 0], r: .95 };
+    } else if (n === 4) {  // from above the pole
+      const a = side * 1.1 * k + v; look(polar(mix(5.4, 4.2, k), a, 1.12), O, 55, side * .3); L = sun(a + .8, .5); space();
+    } else if (n === 5) {  // so near that it doesn't fit
+      const a = side * (.3 - .35 * k), r = add(O, mul([Math.cos(a), 0, -Math.sin(a)], side * .85)); look(add(polar(mix(3.1, 2.7, k), a, .12), r), r, 55, side * .12); L = sun(a + side * .75, .35); space();
+    } else if (n === 6) {  // small and alone, the Moon going round
+      const a = side * (.9 - .7 * k); look(polar(mix(8, 11.5, k), a, .25), O, 55, side * .12 * (1 - k)); L = sun(a + side * .75, .3); space(1.25); const m = t * .35 + v; body("moon", [Math.cos(m) * 2.6, .35 * Math.sin(m), Math.sin(m) * 2.6], .27, t, L, {}); line(circle(O, 2.6, [1, 0, 0], norm([0, .13, 1]), m - 4, m), 5, trail(BLUE, .6)); lines();
+    } else if (n === 7) {  // half day, half night
+      const a = side * (.7 - .6 * k); look(polar(mix(6.4, 4.6, k), a, -.08 + .2 * k), O, 55, side * .22); L = sun(a - side * 1.5, .12); space(.95);
+    } else { arc(v, k, 7.2, 4.8); L = add(mul(norm(sub(CAM.eye, O)), 30), mul(CAM.Rt, side * 20)); L[1] += 14; space(); }
+    body("earth", O, 1, t, L, o); return { at: O, r: 1 };
+  }
   function scape(kind, p, d, t, v, o) {
     const k = go(p, d, .2), z = 9 - p * .75, x = mix(-.8, .8, k) * (v % 2 ? 1 : -1), g = Math.max(HEIGHT[kind](x, z), HEIGHT[kind](x, z - 1.5), HEIGHT[kind](x, z + 1)); look([x, g + mix(1.7, .95, k), z], [x * .3, g * .4 + .9, z - 9], 60, .05 * Math.sin(p * .6)); const Ld = norm(o.Ld); air(t, { Ld, top: o.top, hor: o.hor, sunc: o.sunc, cloud: .45 }); land(kind, t, { Ld, fog: o.hor, c1: o.c1, c2: o.c2, c3: o.c3, sunc: o.sunc, snow: o.snow ?? 99, kind: o.kind || 1, fogd: .05 });
   }
@@ -526,7 +555,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   }
   // Draws the shot; returns {canvas, anchors...} or null if 3D isn't possible
   function draw(s, p, d, t, v) {
-    const f = SHOTS[s.shot]; if (!gl || failed || !f) return null;
+    const f = SHOTS[s.shot]; if (!gl || failed || !f) return null; SEEN = v || 0;
     target(); FAC = HEAVY[s.shot] || 1; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = [];
     const a = f(s, Math.max(0, p), Math.max(.5, d), t, v), o = { canvas: cv, k: a.k };
     finish();

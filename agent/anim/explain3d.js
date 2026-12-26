@@ -156,7 +156,7 @@ const EX3 = (() => {
       shown(() => { cam(s, p, d, { az0: 0.6, az: -0.3, el0: 0.34 }); back(t); K.floor(-3.6, t, () => {
         for (let i = 0; i <= N; i++) { const w = Math.PI * (1 - i / N), lit = i / N <= at(now) + 0.001, z = on(p, i * 0.012, 0.4); if (z > 0.02) K.solid(K.rbox(0.62, 0.15, 0.5, 0.05), { at: add([0, cy, lit ? 0.08 : 0], mul(dir(w), R)), s: z, X: dir(w), Y: [-Math.sin(w), Math.cos(w), 0], col: lit ? C(i) : [0.12, 0.15, 0.21], emis: lit ? 0.75 : 0 }); }
         K.sprite(add([0, cy, 0.5], mul(dir(a), R)), 1.1, C(at(now) * N), 0.6, 2); K.arrow3([0, cy, 0.35], tip, 1, 0.075, { col: WHITE3, emis: 0.35 }); K.solid("cyl", Object.assign({ at: [0, cy, 0.25], s: [0.32, 0.22, 0.32], col: GREY }, { X: RX, Y: [0, 0, 1], Z: [0, -1, 0] }));
-        if (has && b0 > 0) { const w = A(ref), e = dir(w); K.arrow3(add([0, cy, 0.3], mul(e, R + 0.95)), add([0, cy, 0.3], mul(e, R + 0.36)), b0, 0.1, { col: WHITE3, emis: 0.7 }); } });
+        if (has && b0 > 0) { const w = A(ref), e = dir(w); K.arrow3(add([0, cy, 0.3], mul(e, R + 0.36 + 0.55 * Math.max(0.55, e[1]))), add([0, cy, 0.3], mul(e, R + 0.34)), b0, 0.09, { col: WHITE3, emis: 0.7 }); } });
         if (b1 > 0) letters("m" + s.idx, counting(s.display, k), [0, -1.85, 0.5], 1.05 * b1, 5.8, hex(HOT), 0.12 * Math.sin(t)); }, t);
       words(s.label, [0, -2.8, 0.5], { size: 60, maxW: 880, lines: 1, alpha: b1 }); if (has) { words(s.ref_display, [0, 3.62, 0], { size: 56, maxW: 720, lines: 1, alpha: b0 }); words(s.ref_label, [0, 3.2, 0], { size: 46, maxW: 800, lines: 1, alpha: b0 * 0.85 }); }
     },
@@ -271,6 +271,7 @@ const EX3 = (() => {
   };
   const LIST = q => typeof q === "string" ? { text: q } : q;
   return { SHOW, can: () => S3.ready(), draw(s, p, d, t) {
+    if (s.cues && s.cues[0] > 0.25) s = Object.assign({}, s, { cues: [0.25, ...s.cues.slice(1)] });  // never an empty stage while its first part is awaited
     X.save(); const kind = s.type === "explain" ? s.show : s.type; let q = s;
     if (kind === "list" || kind === "steps") q = Object.assign({}, s, { items: (s.steps || s.items || []).slice(0, 3).map(LIST) }); if (kind === "timeline") q = Object.assign({}, s, { items: (s.items || []).slice(0, 4).map(x => ({ display: x.when, text: x.text, icon: x.icon, body: x.body })) });
     (q.items || []).forEach((x, i) => { if (x && typeof x === "object") x.no = i + 1; });

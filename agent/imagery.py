@@ -181,7 +181,8 @@ def backdrop(variant: int) -> str | None:
 # Maps of whole planets, to wrap round the 3D globes: Solar System Scope, CC BY 4.0 (made from NASA
 # data), from Wikimedia Commons.
 TEXTURES = {"earth": "earth_daymap", "moon": "moon", "mercury": "mercury", "venus": "venus_atmosphere", "mars": "mars",
-            "jupiter": "jupiter", "saturn": "saturn", "uranus": "uranus", "neptune": "neptune", "sun": "sun"}
+            "jupiter": "jupiter", "saturn": "saturn", "uranus": "uranus", "neptune": "neptune", "sun": "sun",
+            "earth_clouds": "earth_clouds", "earth_night": "earth_nightmap"}  # so that the Earth can look different
 TEXTURE_CREDIT = "Planet maps: Solar System Scope, CC BY 4.0"
 
 
@@ -194,10 +195,11 @@ def planet_textures(names) -> dict:
     keep = config.ROOT / ".textures"  # kept between runs by the workflow: Wikimedia limits how often we may ask
     keep.mkdir(exist_ok=True)
     out = {}
+    names = set(names) | ({"earth_clouds", "earth_night"} if "earth" in names else set())
     for name in sorted(n for n in names if n in TEXTURES):
         file = keep / f"{name}.jpg"
         url = f"https://commons.wikimedia.org/wiki/Special:FilePath/Solarsystemscope_texture_2k_{TEXTURES[name]}.jpg"
-        for attempt in range(4):
+        for attempt in range(2 if "_" in name else 4):
             if file.exists():
                 break
             try:

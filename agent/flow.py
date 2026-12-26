@@ -854,7 +854,8 @@ def _recent_pictures(script: dict) -> dict:
         return s.get("query") or " ".join(filter(None, (s.get("shot") or s.get("show") or s["type"], s.get("body"))))
 
     return {"queries": list(dict.fromkeys(queries))[-120:], "shots": sorted(shots, key=lambda k: -shots[k])[:8],
-            "first": list(dict.fromkeys(first(x["scenes"][0]) for x in jobs[-4:]))}
+            "first": list(dict.fromkeys(first(x["scenes"][0]) for x in jobs[-4:])),
+            "thumbs": [x["thumbnail"]["body"] for x in jobs[-5:] if (x.get("thumbnail") or {}).get("body")] if config.TOPIC == "space" else []}
 
 
 def _recent_music() -> list:

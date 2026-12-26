@@ -176,7 +176,11 @@ def thumbnail(thumb: dict, dest: Path) -> Path:
     from playwright.sync_api import sync_playwright
 
     dest.parent.mkdir(parents=True, exist_ok=True)
-    data = {"duration": 10, "scenes": [], "captions": [], "brand": config.CHANNEL_NAME, "logo": _logo_url()}
+    from . import imagery
+
+    data = {"duration": 10, "scenes": [], "captions": [], "brand": config.CHANNEL_NAME, "logo": _logo_url(), "cinema": True}
+    if thumb.get("body") in imagery.TEXTURES:
+        data["textures"] = imagery.planet_textures({thumb["body"]})
     with sync_playwright() as p:
         browser = _launch(p)
         try:
@@ -1038,6 +1042,9 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
             print(f"  no poster picture: {e}", flush=True)
     if earth and stills:
         data.setdefault("thumb_pic", pic(best, again=False))
+        rest = [j for j in fill if j != best] or [j for j in range(len(stills)) if j != best]
+        if rest:  # the second thumbnail has a photo of its own
+            data["thumb_pic2"] = pic(max(rest, key=lambda j: looks[j]), again=False)
         data["end_pic"] = pic(nearest(len(scenes)))
     print(f"  {len(out)} background pictures ({len(stills)} from the video's own footage)", flush=True)
     return out
@@ -1156,8 +1163,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         data["photos"] = imagery.planet_photos(wanted)
         shots = [s for s in data["scenes"] if s["type"] == "shot"]
         built = [s for s in data["scenes"] if s["type"] in BUILT]  # explanations have worlds in them too
-        if shots or built:
-            names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots + built)} | ({"earth"} if config.TOPIC == "earth" else set())
+        thumbs = [data.get("thumbnail"), plan.get("thumbnail2")]
+        if shots or built or any(thumbs):
+            names = {b for b in imagery.TEXTURES if f'"{b}"' in json.dumps(shots + built + thumbs)} | ({"earth"} if config.TOPIC == "earth" else set())
             if any(s["shot"] in ("system", "helix", "travel") for s in shots):
                 names |= set(imagery.TEXTURES)
             if any(s["shot"] in ("gravity", "orbit") for s in shots):
@@ -1173,7 +1181,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if data.get("thumbnail"):
         data["thumbnail"] = dict(data["thumbnail"], layout=variant % THUMB_LAYOUTS)
     if plan.get("thumbnail2"):
-        data["thumbnail2"] = dict(plan["thumbnail2"], layout=(variant + 2) % THUMB_LAYOUTS)
+        data["thumbnail2"] = dict(plan["thumbnail2"], layout=(variant + 2) % THUMB_LAYOUTS, second=True)
     if cinema:  # look at every scene before the long drawing, while a wrong picture can still be changed
         try:
             mended = _mend(data, clips, rows, plan.get("title") or "", workdir, plan.get("image_queries") or [])

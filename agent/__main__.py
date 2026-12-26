@@ -329,6 +329,8 @@ def footage_check(job_id: str) -> None:
     sheet.mkdir(parents=True, exist_ok=True)
     video.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(film), "-vf",
                "fps=1/2,scale=216:-1,tile=10x5:padding=4", str(sheet / "check%d.jpg")])
+    for file in work.glob("thumbnail*.jpg"):
+        (sheet / file.name).write_bytes(file.read_bytes())
 
 
 def _forwarded(mid: int) -> dict:
