@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818178,
+  "telegram_offset": 284818179,
   "next_job_id": 53,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -12660,7 +12660,7 @@
     },
     "52": {
       "id": "52",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T05:24:32+00:00",
       "script": {
         "topic": "The mystery of the fast radio bursts",
@@ -12974,7 +12974,7 @@
       "script_msg_id": 883,
       "video_msg_id": 887,
       "video_file_id": "BAACAgUAAxkDAAIDd2svcEfEV9yU6SC9nCUTFBrvM9KuAAKOJAACqXWBVS8PIiYYvpduPQQ",
-      "youtube_id": null,
+      "youtube_id": "L58mbZraP44",
       "parts": [],
       "part_voices": {},
       "clone": {
