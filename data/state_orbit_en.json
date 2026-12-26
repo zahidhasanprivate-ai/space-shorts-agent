@@ -9977,7 +9977,7 @@
     },
     "33": {
       "id": "33",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T05:22:17+00:00",
       "script": {
         "topic": "The mystery of the cosmic lithium problem",
@@ -10023,18 +10023,342 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Big_Bang",
           "https://en.wikipedia.org/wiki/Lambda-CDM_model"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "sun",
+            "ratio": 109.0,
+            "small_label": "Earth",
+            "big_label": "Sun",
+            "say": "You are built from star stuff, but your body is missing a key ingredient."
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 33.0,
+            "display": "3x",
+            "label": "Missing Lithium",
+            "on": [
+              "three",
+              "times",
+              "more"
+            ],
+            "say": "The universe should be filled with three times more lithium than we actually see."
+          },
+          {
+            "type": "footage",
+            "query": "meteorite fragment rock",
+            "other": "asteroid rock",
+            "label": "Meteorite",
+            "view": "close",
+            "say": "Where did all this precious metal go?",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "To find the answer, we look back to the very first minutes of existence."
+          },
+          {
+            "type": "footage",
+            "query": "plasma discharge laboratory",
+            "other": "electric arc",
+            "view": "wide",
+            "pace": "fast",
+            "say": "The Big Bang was a cosmic furnace that cooked up light elements like hydrogen and helium.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "mercury",
+            "big": "jupiter",
+            "ratio": 29.0,
+            "small_label": "Lithium",
+            "big_label": "Hydrogen",
+            "say": "It also created a specific amount of lithium."
+          },
+          {
+            "type": "footage",
+            "query": "old library books",
+            "other": "archive room",
+            "label": "Cosmic Archive",
+            "view": "wide",
+            "say": "Think of this as the initial supply in a giant universal pantry.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "You would expect to find these leftovers inside the oldest stars in our galaxy."
+          },
+          {
+            "type": "footage",
+            "query": "Keck Observatory dome",
+            "other": "telescope dome",
+            "view": "reveal",
+            "say": "Scientists have measured these ancient stars with massive telescopes.",
+            "body": "red_star"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Expected",
+                "value": 3.0,
+                "display": "3x"
+              },
+              {
+                "label": "Observed",
+                "value": 1.0,
+                "display": "1x"
+              }
+            ],
+            "say": "The results reveal a massive shortage."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Cosmic pantry",
+                "icon": "🥣"
+              },
+              {
+                "text": "Secret theft",
+                "icon": "🕵️"
+              },
+              {
+                "text": "Missing supply",
+                "icon": "🌌"
+              }
+            ],
+            "say": "If the universe were a kitchen, someone has been secretly stealing the ingredients."
+          },
+          {
+            "type": "body",
+            "say": "One idea is that the lithium is being dragged deep into the interiors of stars.",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "honey dripping spoon",
+            "other": "syrup pour",
+            "label": "Honey",
+            "view": "close",
+            "pace": "slow",
+            "say": "Imagine a heavy marble sinking into a bucket of honey.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "Hydrogen fuel",
+              "Burning zone",
+              "Core"
+            ],
+            "say": "The lithium atoms are heavier than the hydrogen fuel burning at the surface."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "asteroid",
+            "say": "They slowly drift down toward the boiling core of the star."
+          },
+          {
+            "type": "footage",
+            "query": "plasma torch welding",
+            "other": "fiery furnace",
+            "label": "Stellar Core",
+            "view": "close",
+            "say": "Once they reach the center, the intense heat destroys them in a flash.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "This process is like a slow-motion drain inside every star."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Seen",
+                "display": "1x",
+                "icon": "📉"
+              },
+              {
+                "text": "Predicted",
+                "display": "3x",
+                "icon": "📈"
+              }
+            ],
+            "say": "It explains why we see less than predicted."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "comet",
+            "say": "Yet, this does not account for the entire missing stash."
+          },
+          {
+            "type": "footage",
+            "query": "physics chalkboard equations",
+            "other": "math formulas",
+            "label": "Standard Model",
+            "view": "close",
+            "say": "Perhaps the standard model of the Big Bang needs a rethink.",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "hot": false,
+            "squeeze": true,
+            "from_label": "Early particles",
+            "to_label": "Interfered cooling",
+            "on": [
+              "undiscovered",
+              "particles",
+              "interfered"
+            ],
+            "say": "Maybe early, undiscovered particles interfered with the cooling process of the young universe."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "hot": false,
+            "squeeze": true,
+            "from_label": "Free atoms",
+            "to_label": "Fused atoms",
+            "say": "This would change how atoms fused together when the world was seconds old."
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "You might imagine this as a hidden leak in the original cosmic recipe."
+          },
+          {
+            "type": "footage",
+            "query": "ancient cave painting",
+            "other": "old artifact",
+            "label": "Ancient Cosmos",
+            "view": "close",
+            "say": "If this theory is true, our understanding of the very start of everything is incomplete.",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "underground physics laboratory",
+            "other": "particle detector",
+            "label": "Underground Lab",
+            "view": "wide",
+            "say": "We are currently searching for these phantom particles in giant underground detectors.",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "scintillation detector flash",
+            "other": "sensor screen",
+            "label": "Particle Sensor",
+            "view": "close",
+            "pace": "slow",
+            "say": "These experiments hunt for the tiniest flickers of energy in the dark.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Every new measurement brings us closer to solving this ancient theft."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "moon",
+            "say": "You are holding a piece of a puzzle that spans billions of years."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "We are not just looking at stars, but at the fundamental laws that built your atoms."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "If you could change one thing about how the universe works, would you choose to create more of something or destroy it instead?"
+          }
+        ],
+        "thumbnail": {
+          "text": "Missing Lithium",
+          "badge": "3x",
+          "body": "red_star"
+        },
+        "thumbnail2": {
+          "text": "The Lost Metal",
+          "badge": "5 min",
+          "body": "universe"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "European Space Agency (CC BY-SA 3.0 igo), Euclid's first images- globular cluster NGC 6397 ESA484311.webm",
+          "ESA/Hubble &amp; NASA   Acknowlegement:  (CC BY 4.0), The oldest cluster in its cloud",
+          "ESA/Hubble and NASA (CC BY 4.0), A sky full of stars NGC 4833",
+          "Nic Accelerí (CC BY 4.0), High voltage Electric arc with overheated ele",
+          "Nic Accelerí (CC BY 4.0), High Voltage electric arc Under a light filte",
+          "Shixart1985 (CC BY 2.0), Closeup of old books in the library",
+          "University of Illinois Library (CC BY 2.0), Old books in Math Library (8712829652)",
+          "International Gemini Observatory/NOIRLab (CC BY 4.0), W M Keck Observatory (6V7A4853-CC)",
+          "BiblioArchives / LibraryArchives (CC BY 2.0), Jerry Boyce pouring maple sap from a collecti",
+          "NOIRLab/AURA/NSF/ T. Matsopoulos (CC BY 4.0), W M Keck Observatory at Maunakea (GN-fisheye ",
+          "Hi-Res Images of   Chemical Elements (CC BY 3.0), 0.5 grams lithium under argon",
+          "Ed Gjertsen II (CC BY 4.0), Calcium Salts, Lithium, Magnesium,Strontium, ",
+          "D-Kuru (CC BY-SA 4.0), BlackBerry Leap-sensores array infrared proximity-I3200 VNr°0003.webm",
+          "Dnn87 (CC BY 3.0), Limetal",
+          "James St. John (CC BY 2.0), Lithium (Element - 3) 2",
+          "Samuel Low (CC BY 4.0), Nuclear Fusion",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 391,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 395,
+      "video_file_id": "BAACAgUAAxkDAAIBi2svc8BtQ8xIqeZ2H2-nKPokhWPfAAI6IwACgSd4VTjfMr3OtEFiPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T05:22:18+00:00"
-      }
+        "requested": "2026-12-26T05:22:18+00:00",
+        "file_id": "CQACAgUAAxkDAAIBiWsvaytY5ZjdzJhw9TLMkGwwoBTrAAIaIwACgSd4VT-n6ePDFzMlPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBiWsvaytY5ZjdzJhw9TLMkGwwoBTrAAIaIwACgSd4VT-n6ePDFzMlPQQ",
+      "video_run": "51915002341",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBjGsvc8GrbbnDWyJ7YS7AX7q334iKAAI7IwACgSd4VXFlzrt-hGKaPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBjWsvc8KHHqXXHfTUWl3v-pmzyP_zAAI8IwACgSd4VSWGWjlkWB1ZPQQ"
     }
   },
   "reading": {
