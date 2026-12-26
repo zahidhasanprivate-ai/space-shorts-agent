@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235216,
+  "telegram_offset": 749235217,
   "next_job_id": 35,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -10857,7 +10857,7 @@
     },
     "34": {
       "id": "34",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T10:49:04+00:00",
       "script": {
         "topic": "The Smoking Ice Towers of Mount Erebus",
@@ -11283,7 +11283,7 @@
       "script_msg_id": 362,
       "video_msg_id": 366,
       "video_file_id": "BAACAgUAAxkDAAIBbmsvwiup5Tkh8HbpP2XD4qsWJdPvAAIGJwACwqCBVaD-PkO86vPtPQQ",
-      "youtube_id": null,
+      "youtube_id": "AYQuZplRdHw",
       "parts": [],
       "part_voices": {},
       "clone": {
