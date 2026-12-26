@@ -10908,7 +10908,7 @@
     },
     "35": {
       "id": "35",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T17:09:53+00:00",
       "script": {
         "topic": "Human flight on Saturn's moon Titan",
@@ -10951,18 +10951,334 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Colonization_of_Titan",
           "https://en.wikipedia.org/wiki/Titan_(moon)"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "hang glider flight",
+            "view": "wide",
+            "pace": "fast",
+            "say": "If you strap lightweight wings to your arms on",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "titan",
+            "say": "Saturn’s giant moon Titan, you can flap your hands and fly",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "query": "cloudscape aerial view",
+            "view": "follow",
+            "pace": "fast",
+            "say": "through the air. Why can a human soar through the sky",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "neptune",
+            "say": "on a frozen world without an engine, while a giant",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "query": "commercial airplane landing",
+            "view": "wide",
+            "pace": "fast",
+            "say": "passenger jet on Earth needs massive turbines just to get",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "rocket launchpad pad",
+            "view": "wide",
+            "pace": "fast",
+            "say": "off the ground? Titan sits nearly one billion miles",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "orbit",
+            "center": "sun",
+            "orbiter": "titan",
+            "say": "from the Sun, wrapped in a thick yellow haze."
+          },
+          {
+            "type": "compare",
+            "small": "mercury",
+            "big": "titan",
+            "ratio": 1.2,
+            "small_label": "Mercury",
+            "big_label": "Titan",
+            "say": "This distant sphere spans over three thousand miles across—wider than the planet Mercury and nearly"
+          },
+          {
+            "type": "compare",
+            "small": "titan",
+            "big": "earth",
+            "ratio": 2.0,
+            "small_label": "Titan",
+            "big_label": "Earth",
+            "say": "half the width of Earth. When you step onto its frozen"
+          },
+          {
+            "type": "shot",
+            "body": "titan",
+            "labels": [
+              "Water Ice",
+              "Rock Core"
+            ],
+            "say": "crust, you stand on water ice frozen so hard it acts like solid granite rock.",
+            "shot": "layers"
+          },
+          {
+            "type": "body",
+            "say": "The surface temperature drops to minus two hundred ninety degrees Fahrenheit, freezing any normal liquid instantly.",
+            "body": "titan"
+          },
+          {
+            "type": "footage",
+            "query": "methane lake landscape",
+            "view": "wide",
+            "label": "Liquid Methane",
+            "other": "frozen river",
+            "say": "Yet lakes and rivers carved into the landscape flow with liquid methane, filling seas larger than",
+            "body": "titan"
+          },
+          {
+            "type": "footage",
+            "query": "Lake Superior aerial",
+            "view": "wide",
+            "label": "Lake Superior",
+            "other": "large lake",
+            "say": "Lake Superior. This extreme cold creates the secret to human flight.",
+            "body": "titan"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "Warm Gas",
+            "to_label": "Dense Cold Gas",
+            "on": [
+              "slow"
+            ],
+            "say": "Because the surface stays so cold, gas molecules slow down and cluster close together."
+          },
+          {
+            "type": "compare",
+            "small": "moon",
+            "big": "titan",
+            "ratio": 1.5,
+            "small_label": "Moon Gravity",
+            "big_label": "Titan Gravity",
+            "say": "Titan's gravity is weak—only fourteen percent of Earth's pull, slightly less than our Moon."
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "air",
+            "items": [
+              {
+                "text": "Thin Earth Air",
+                "display": "10 km"
+              },
+              {
+                "text": "Titan Haze Layer",
+                "display": "600 km"
+              }
+            ],
+            "on": [
+              "thin"
+            ],
+            "say": "Earth's strong gravity crushes air down into a thin layer near the ground. Titan's weak pull lets its atmosphere puff upward"
+          },
+          {
+            "type": "shot",
+            "body": "titan",
+            "say": "six hundred kilometers into space, ten times higher than Earth's sky.",
+            "shot": "planet"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Earth Sea Air",
+                "value": 1.0,
+                "display": "1x"
+              },
+              {
+                "label": "Titan Air Density",
+                "value": 4.0,
+                "display": "4x"
+              }
+            ],
+            "say": "This creates an air blanket four times denser than the air you breathe at sea level."
+          },
+          {
+            "type": "footage",
+            "query": "swimming underwater pool",
+            "view": "follow",
+            "say": "Standing in this thick atmosphere feels like swimming through a shallow pool of gas.",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "heavy air pressure storm",
+            "view": "wide",
+            "pace": "slow",
+            "body": "titan",
+            "label": "Gas Resistance",
+            "say": "Every time you push your arm forward, dense gas molecules press back against your hand with heavy resistance.",
+            "other": ""
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "Titan Weight",
+                "value": 1.0,
+                "display": "25 lbs"
+              },
+              {
+                "label": "Earth Weight",
+                "value": 7.0,
+                "display": "180 lbs"
+              }
+            ],
+            "say": "Earth's gravity pulls a hundred-and-eighty-pound person down with heavy force, requiring huge jet wings to create enough upward lift."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Schoolbooks Pack",
+                "icon": "🎒"
+              },
+              {
+                "text": "Titan Human",
+                "icon": "⚖️"
+              }
+            ],
+            "say": "On Titan, that same person weighs only twenty-five pounds, lighter than a backpack full of schoolbooks."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Body Weight",
+                "display": "25 lbs"
+              },
+              {
+                "text": "Air Lift",
+                "display": "Massive"
+              }
+            ],
+            "say": "Your weak physical weight drops sharply, while the thick air gives your wings massive upward push."
+          },
+          {
+            "type": "footage",
+            "query": "person jumping slow motion",
+            "view": "close",
+            "say": "With one strong jump, your legs launch into the yellow sky, and simple arm movements keep you gliding",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "bird soaring sky",
+            "view": "follow",
+            "say": "effortlessly through the dark clouds. NASA scientists proved this physics by designing Dragonfly, a rotorcraft",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "quadcopter drone flight",
+            "view": "follow",
+            "label": "Dragonfly Rotorcraft",
+            "other": "drone flight",
+            "say": "set to launch toward Titan to fly through its skies. The same thick air that lets you fly also shields",
+            "body": "titan"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "Space Radiation",
+              "body": "sun"
+            },
+            "to": {
+              "text": "Thick Haze Layer",
+              "body": "titan"
+            },
+            "label": "Blocked",
+            "on": [
+              "shields"
+            ],
+            "say": "the ground from dangerous space radiation. This means humans could survive inside light pressurized warmth without heavy armor,"
+          },
+          {
+            "type": "footage",
+            "query": "astronaut helmet reflection",
+            "view": "close",
+            "say": "exploring alien lakes by flapping simple wings. Would you take a trip to Titan if you could fly like a bird?",
+            "body": "titan",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "Fly on Titan",
+          "badge": "25 lbs",
+          "body": "titan"
+        },
+        "thumbnail2": {
+          "text": "Saturn from Moon",
+          "badge": "1 billion",
+          "body": "saturn"
+        },
+        "mood": "wonder",
+        "setting": "sky",
+        "music": "Infinite Perspective",
+        "credits": [
+          "Hojira (CC BY 3.0), Evening Flight (125440701)",
+          "Lunar and Planetary Institute  from Hous (CC BY 2.0), Moons of Saturn (4089959158)",
+          "Tony Webster (CC BY 2.0), Duluth Lift Bridge at Sunset - Minnesota's No",
+          "alan taylor  from Hudson, MA, usa (CC BY 2.0), Titan (Mond) (7185905)",
+          "Shizhao (CC BY 2.5), Dust storm in Beijing 2006",
+          "Rhetos (CC BY-SA 4.0), Möwen (Jagdverhalten).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 414,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 418,
+      "video_file_id": "BAACAgUAAxkDAAIBomswHSaUB18M4twSYT18fE7iUraWAAIQLAACGByBVaI09HyAPQubPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T17:09:54+00:00"
-      }
+        "requested": "2026-12-26T17:09:54+00:00",
+        "file_id": "CQACAgUAAxkDAAIBoGswEkTHFVHXrT3g5U4EQEsGYZhlAAICLAACGByBVeN-Qb3QS0pxPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBoGswEkTHFVHXrT3g5U4EQEsGYZhlAAICLAACGByBVeN-Qb3QS0pxPQQ",
+      "video_run": "51996051799",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBo2swHSeRU7URfkjNN4B3YHDShPY4AAIRLAACGByBVZKE0t11TxoyPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBpGswHSiKDKW988FXjwvmrxKQuOPAAAISLAACGByBVYfNsH3o2CwbPQQ"
     }
   },
   "reading": {
