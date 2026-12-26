@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 265182657,
-  "next_job_id": 35,
+  "telegram_offset": 265182658,
+  "next_job_id": 36,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -35,7 +35,8 @@
     "Theia impact and alien planet remnants inside Earth",
     "When Galaxies Collide: The Fate of Earth",
     "The mystery of the cosmic lithium problem",
-    "How the Parker Solar Probe Touched the Sun Without Melting"
+    "How the Parker Solar Probe Touched the Sun Without Melting",
+    "Human flight on Saturn's moon Titan"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -10904,6 +10905,64 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBl2svxW0pps2nH6r5w9UXZg_Hkhn6AALvIgACgSeAVaAwfYulkGsdPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBmGsvxW4RwDfT10A4BoPFvhNJRBeeAALwIgACgSeAVSZ02vFGeNezPQQ"
+    },
+    "35": {
+      "id": "35",
+      "status": "cloning",
+      "created": "2026-12-26T17:09:53+00:00",
+      "script": {
+        "topic": "Human flight on Saturn's moon Titan",
+        "titles": [
+          "Could You Fly Like a Bird on Saturn's Moon?",
+          "Why Humans Can Fly on Titan Using Only Arm Wings",
+          "The Frozen World Where Humans Can Fly"
+        ],
+        "thumbnail_ideas": [
+          "A person with attached wings soaring over yellow golden seas on Titan",
+          "Saturn towering over the golden hazy sky of Titan"
+        ],
+        "script": "If you strap lightweight wings to your arms on Saturn’s giant moon Titan, you can flap your hands and fly through the air. Why can a human soar through the sky on a frozen world without an engine, while a giant passenger jet on Earth needs massive turbines just to get off the ground? Titan sits nearly one billion miles from the Sun, wrapped in a thick yellow haze. This distant sphere spans over three thousand miles across—wider than the planet Mercury and nearly half the width of Earth. When you step onto its frozen crust, you stand on water ice frozen so hard it acts like solid granite rock. The surface temperature drops to minus two hundred ninety degrees Fahrenheit, freezing any normal liquid instantly. Yet lakes and rivers carved into the landscape flow with liquid methane, filling seas larger than Lake Superior. This extreme cold creates the secret to human flight. Because the surface stays so cold, gas molecules slow down and cluster close together. Titan's gravity is weak—only fourteen percent of Earth's pull, slightly less than our Moon. Earth's strong gravity crushes air down into a thin layer near the ground. Titan's weak pull lets its atmosphere puff upward six hundred kilometers into space, ten times higher than Earth's sky. This creates an air blanket four times denser than the air you breathe at sea level. Standing in this thick atmosphere feels like swimming through a shallow pool of gas. Every time you push your arm forward, dense gas molecules press back against your hand with heavy resistance. Earth's gravity pulls a hundred-and-eighty-pound person down with heavy force, requiring huge jet wings to create enough upward lift. On Titan, that same person weighs only twenty-five pounds, lighter than a backpack full of schoolbooks. Your weak physical weight drops sharply, while the thick air gives your wings massive upward push. With one strong jump, your legs launch you into the yellow sky, and simple arm movements keep you gliding effortlessly through the dark clouds. NASA scientists proved this physics by designing Dragonfly, a rotorcraft set to launch toward Titan to fly through its skies. The same thick air that lets you fly also shields the ground from dangerous space radiation. This means humans could survive inside light pressurized warmth without heavy armor, exploring alien lakes by flapping simple wings. Would you take a trip to Titan if you could fly like a bird?",
+        "description": "Discover why human beings could actually fly on Saturn's giant moon Titan using just human muscle power and artificial wings. We break down how Titan's weak gravity and ultra-dense atmosphere make human flight possible.",
+        "tags": [
+          "Titan",
+          "Saturn",
+          "Space",
+          "Astronomy",
+          "Human Flight",
+          "Dragonfly Mission",
+          "Physics",
+          "Planetary Science"
+        ],
+        "image_queries": [
+          "Titan moon Saturn",
+          "Titan hazy atmosphere",
+          "Mercury planet surface",
+          "Ice glacier landscape",
+          "Liquid methane lakes",
+          "Earth atmosphere space",
+          "Dense sea fog",
+          "Swimmer under water",
+          "Passenger jet flying",
+          "Dragonfly lander Titan",
+          "Cosmic ray radiation",
+          "Saturn planet view"
+        ],
+        "title": "Could You Fly Like a Bird on Saturn's Moon?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Colonization_of_Titan",
+          "https://en.wikipedia.org/wiki/Titan_(moon)"
+        ]
+      },
+      "script_msg_id": 414,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T17:09:54+00:00"
+      }
     }
   },
   "reading": {
