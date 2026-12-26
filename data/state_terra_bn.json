@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383648,
+  "telegram_offset": 824383649,
   "next_job_id": 35,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -9712,7 +9712,7 @@
     },
     "34": {
       "id": "34",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T10:33:06+00:00",
       "script": {
         "topic": "The Wood Frog Freezing Alive in Winter",
@@ -10131,7 +10131,7 @@
       "script_msg_id": 359,
       "video_msg_id": 363,
       "video_file_id": "BAACAgUAAxkDAAIBa2svvucZRFBRalDFUrin7tA6yuYLAAKCIgACZbeAVURr2FvVEKATPQQ",
-      "youtube_id": null,
+      "youtube_id": "SrsUa4Rl3LM",
       "parts": [],
       "part_voices": {},
       "clone": {
