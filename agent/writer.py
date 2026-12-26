@@ -40,12 +40,17 @@ reason to stay. Where scientists are not sure, say so ("may", "one idea is"); ne
 Pick ONE new topic yourself, from the one of these areas that the last ten topics below have touched least. It must be clearly different from every topic in this list of
 topics already made:
 {done}
+The same thing at another place, under another name or from another side is NOT a new topic: after "The singing sands
+of Badain Jaran", "The booming dunes of Nevada" is a repeat, and so is "The moving rocks of Death Valley" after "The
+Sailing Stones of Racetrack Playa". Choose another place, animal, object or phenomenon altogether.
 
 Length: {min_words}-{max_words} {language} words (about 2 minutes 50 seconds when read aloud; never longer).
 
 Return ONLY JSON with exactly these keys:
 {{
   "topic": "short English label for the topic, e.g. 'What if the Sun disappeared'",
+  "nearest": "the topic in the list above that comes closest to yours, copied exactly",
+  "repeat": "yes if your topic and that one are about the same place, animal, object or phenomenon, otherwise no",
   "titles": ["3 different {language} YouTube titles, best first, each at most 70 characters, no hashtags: one a question, one naming the most surprising true fact, one of your own choice. Each promises only what the video really tells"],
   "thumbnail_ideas": ["2 different ideas in English for the thumbnail, best first: one single main object that is really in the video, big and with strong contrast, and 2-4 {language} words. Never something the video does not show"],
   "script": "the full {language} narration, sentences ending with {sentence_end}",
@@ -116,6 +121,10 @@ def _words() -> dict:
 
 class WriterError(RuntimeError):
     pass
+
+
+class Repeated(WriterError):
+    """The story was told before: the next try is told so."""
 
 
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -202,6 +211,9 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
             except (RuntimeError, WriterError, KeyError, TypeError, ValueError, requests.RequestException) as e:
                 errors.append(f"{model}: {e}")
                 print(f"  {model} attempt {attempt + 1} failed: {e}", flush=True)
+                if isinstance(e, Repeated):  # otherwise it would often choose the very same thing again
+                    parts_text = payload["contents"][0]["parts"][-1]
+                    parts_text["text"] += f"\n\nAn earlier answer was refused: {e}. Choose something entirely different."
                 if "error 4" in str(e):  # 4xx: this model won't work, try the next one
                     break
                 time.sleep(20 * (attempt + 1))
@@ -223,6 +235,22 @@ def _topic_words(topic: str) -> set:
     return {w[:-1] if w.endswith("s") and len(w) > 4 else w for w in words if (len(w) > 2 or w == "io" or w.isdigit()) and w not in COMMON}
 
 
+ALIKE = {"booming": "singing", "whistling": "singing", "roaring": "singing", "humming": "singing", "dune": "sand", "rock": "stone",
+         "boulder": "stone", "moving": "sailing", "sliding": "sailing", "walking": "sailing", "undersea": "underwater",
+         "submarine": "underwater", "everlasting": "eternal", "undying": "immortal", "bioluminescent": "bioluminescence"}
+# pairs of words that name a kind of thing, not one thing
+SORTS = {"black hole", "white dwarf", "neutron star", "solar system", "milky way", "ice cave", "ice planet", "crater lake", "deep sea",
+         "deep ocean", "hidden ocean", "volcanic moon", "ocean planet", "red giant", "great blue", "ocean floor", "immortal tree"}
+
+
+def _topic_pairs(topic: str) -> set:
+    """Two words in a row that name a phenomenon, though each alone says little: "singing sand", "sailing stone"."""
+    words = [w[:-1] if w.endswith("s") and len(w) > 4 else w for w in re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", topic.lower()))]
+    words = [ALIKE.get(w, w) for w in words]
+    small = {"the", "most", "of", "a", "an", "in", "and", "to", "on", "at", "for", "from", "is", "are", "with", "how", "why", "great", "giant", "mystery"}
+    return {f"{a} {b}" for a, b in zip(words, words[1:]) if a not in small and b not in small and a != b} - SORTS
+
+
 def same_topic(topic: str, done: list) -> str:
     """The earlier topic that this one tells again ("Forest of Pando", "Trees of Pando"), or ""."""
     new = _topic_words(topic)
@@ -231,6 +259,8 @@ def same_topic(topic: str, done: list) -> str:
         words = _topic_words(old)
         both = new & words
         if both and len(both) * 2 >= min(len(new), len(words)):
+            return old
+        if _topic_pairs(topic) & _topic_pairs(old):
             return old
         if plain and plain == set(re.findall(r"\w+", old.lower())) - {"the", "of", "a", "an", "in", "and", "to"}:
             return old
@@ -250,7 +280,9 @@ def write_script(topics_done: list, elsewhere: list = (), learned: str = "") -> 
     def long_enough(data):
         data, n = _validate(data), len(str(data["script"]).split())
         if old := same_topic(str(data["topic"]), avoid):
-            raise WriterError(f"'{data['topic']}' was made before, as '{old}'")
+            raise Repeated(f"'{data['topic']}' was made before, as '{old}'")
+        if str(data.get("repeat", "")).strip().lower().startswith("yes"):
+            raise Repeated(f"'{data['topic']}' is by its own word too close to '{data.get('nearest', '')}'")
         if n < 0.85 * lo:  # the smaller models stop early: half a story explains nothing
             short.append((n, data))
             raise WriterError(f"only {n} words, asked for {lo}-{hi}")
