@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383645,
-  "next_job_id": 33,
+  "next_job_id": 34,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -33,7 +33,8 @@
     "The Great Blue Hole of Belize",
     "The singing sands of the Taklamakan Desert",
     "The Giant Sinkhole of Xiaozhai Tiankeng",
-    "The Glowing Waves of Bioluminescence"
+    "The Glowing Waves of Bioluminescence",
+    "The moving rocks of Death Valley (Sailing Stones)"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -67,7 +68,8 @@
       "16:25"
     ],
     "2026-12-26": [
-      "06:25"
+      "06:25",
+      "11:25"
     ]
   },
   "jobs": {
@@ -9329,6 +9331,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBVmsvJyXLN1g1DRIv6cqvrDEosfgyAAJ_IwACZbd4VeIs7czbmVgPPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBV2svJyb1siq5hzrMQQmB--0ndVnVAAKAIwACZbd4VVZj1cKBrRcUPQQ"
+    },
+    "33": {
+      "id": "33",
+      "status": "cloning",
+      "created": "2026-12-26T05:31:27+00:00",
+      "script": {
+        "topic": "The moving rocks of Death Valley (Sailing Stones)",
+        "titles": [
+          "মরুভূমিতে পাথরের নিজেরা হাঁটার রহস্য কী?",
+          "ডেথ ভ্যালির রহস্যময় পাথর যা নিজে নিজেই হেঁটে চলে",
+          "প্রকৃতির খেয়াল: পাথরের অদ্ভুত পদযাত্রা"
+        ],
+        "thumbnail_ideas": [
+          "A close-up of a large cracked stone on a flat dry desert bed with a long deep trail behind it. Text: পাথর কি হাঁটে?",
+          "A wide shot of Racetrack Playa with several rocks and their clear tracks on the cracked mud. Text: রহস্যময় পদচিহ্ন"
+        ],
+        "script": "ডেথ ভ্যালির এক বিশাল সমতল ভূমি, যেখানে পাথরগুলো নিজে নিজেই হেঁটে বেড়ায়! আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে কি দেখতে পেতেন এই পাথরদের নড়তে? কেন এই ভারী পাথরগুলো মাইলের পর মাইল রাস্তা পাড়ি দিয়ে যায়, সেই রহস্যই আজ উন্মোচন করব। এই জায়গাটির নাম রেসট্র্যাক প্লায়া, যা একটি শুকিয়ে যাওয়া হ্রদের তলদেশ। আপনি এখানে দাঁড়ালে দেখবেন মাটি একদম সমতল আর পাথরের গায়ে আঁকাবাঁকা দাগ। মনে হবে যেন কেউ পাথরগুলোকে দড়ি দিয়ে টেনে নিয়ে গেছে। কিন্তু সেখানে কোনো মানুষ বা গাড়ি নেই, আছে কেবল তীব্র রোদ আর ধুলোবালি। গবেষকরা দেখলেন, শীতকালে এই শুকনো মাটিতে সামান্য পানি জমে। রাতে সেই পানি বরফ হয়ে পাতলা এক স্তর তৈরি করে, যা ঠিক যেন আইসক্রিমের ওপরের শক্ত আস্তরণ। ঠিক তখনই বাতাসের গতিবেগ বেড়ে যায়, যেন আপনার মাথার ওপর দিয়ে কোনো দ্রুতগতির ট্রেন ছুটে যাচ্ছে। বরফ তখন পিচ্ছিল হয়ে যায়, আর পাথরগুলো সেই বরফের ওপর আলতো করে ভেসে ওঠে। বাতাসের চাপে পাথরগুলো বরফের চাদরে ভর দিয়ে ধীরে ধীরে সামনে এগোতে থাকে। ঠিক যেন বরফের ওপর স্কেটিং করা কোনো অ্যাথলেট! পাথরগুলো কখনো সোজা চলে, আবার কখনো বাঁক নেয়। এই পুরো দৃশ্যটি দেখলে মনে হয়, তারা যেন কোনো অদৃশ্যের টানে নাচছে। একটি পাথর কখনো কখনো বেশ দীর্ঘ পথ পাড়ি দেয় এক রাতে। শীতের সেই অল্প সময়ের জন্য পাথরগুলো প্রাণ পায়, কিন্তু রোদ উঠতেই বরফ গলে যায় আর তারা থমকে দাঁড়ায়। আপনি কি কখনও ভেবেছিলেন প্রকৃতি পাথরকে এমন সজীব করে তুলতে পারে? পাথরগুলোর এই দীর্ঘ সফরের পেছনে কেবল বরফ, বাতাস আর পিচ্ছিল কাদার এক নিখুঁত সমন্বয় কাজ করে। বিজ্ঞানীরা দীর্ঘ পরীক্ষার পর বুঝতে পেরেছেন, এই রহস্যের পেছনে কোনো জাদুর খেলা নেই, আছে কেবল পদার্থবিজ্ঞানের সাধারণ নিয়ম। আপনি যদি এই বিশাল মরুভূমিতে একা দাঁড়িয়ে থাকতেন, তবে এই পাথরের মিছিল দেখে আপনি কোন দিকে দৌড়াতেন?",
+        "description": "ডেথ ভ্যালির রেসট্র্যাক প্লায়াতে পাথরগুলো কীভাবে নিজে থেকে হেঁটে যায় তার পেছনের বিজ্ঞান এই ভিডিওতে ব্যাখ্যা করা হয়েছে। বরফ এবং বাতাসের সমন্বয়ে কীভাবে এই ভারী বস্তুগুলো অদ্ভূতভাবে নড়াচড়া করে তা এখানে দেখানো হয়েছে।",
+        "tags": [
+          "Racetrack Playa",
+          "Sailing Stones",
+          "Death Valley",
+          "প্রকৃতির রহস্য",
+          "বিজ্ঞান",
+          "ভৌগোলিক বিস্ময়",
+          "মরুভূমি",
+          "রহস্যময় পাথর",
+          "Earth Mysteries",
+          "Natural Wonders",
+          "Science Explained",
+          "Bengali Science"
+        ],
+        "image_queries": [
+          "Racetrack Playa landscape",
+          "Death Valley cracked mud",
+          "Sailing stone with trail",
+          "Desert floor",
+          "Winter ice on ground",
+          "Strong wind desert",
+          "Thin ice sheet",
+          "Sliding rock",
+          "Rocks on flat ground",
+          "Desert sunset",
+          "Scientific research",
+          "Racetrack Playa wide view"
+        ],
+        "title": "মরুভূমিতে পাথরের নিজেরা হাঁটার রহস্য কী?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Sailing_stones",
+          "https://en.wikipedia.org/wiki/Racetrack_Playa"
+        ]
+      },
+      "script_msg_id": 348,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-26T05:31:29+00:00"
+      }
     }
   },
   "learned": 739974
