@@ -10208,7 +10208,7 @@
     },
     "32": {
       "id": "32",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T00:26:30+00:00",
       "script": {
         "topic": "The Bleeding Rock of Chile (Pyura chilensis)",
@@ -10249,18 +10249,321 @@
           "sliced Pyura chilensis",
           "sea snail shell"
         ],
-        "title": "Why Does This Ocean Rock Bleed Red Blood?"
+        "title": "Why Does This Ocean Rock Bleed Red Blood?",
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "rocky coastline waves",
+            "view": "wide",
+            "say": "Imagine walking along a rocky beach in Chile,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "gray pebble shore",
+            "view": "close",
+            "say": "kicking a jagged grey stone,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crimson liquid pouring",
+            "view": "close",
+            "say": "and watching dark red blood pour onto the sand.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tunicate sea creature",
+            "label": "Pyura chilensis",
+            "view": "close",
+            "say": "This rough pebble is not a rock at all, but a living animal called Pyura chilensis.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "solid rock",
+                "icon": "🪨"
+              },
+              {
+                "text": "living heart",
+                "icon": "❤️"
+              },
+              {
+                "text": "blood inside",
+                "icon": "🩸"
+              }
+            ],
+            "say": "How can a solid piece of ocean rock possess blood, a heart, and living organs inside?"
+          },
+          {
+            "type": "footage",
+            "query": "tadpole larva swimming",
+            "view": "close",
+            "say": "To understand this mystery, look at how the creature begins its life. A young Pyura starts out as a microscopic tadpole swimming freely through the sea.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "seafloor rocks barnacles",
+            "view": "wide",
+            "say": "Soon, it settles onto a real rock on the seafloor and never moves again.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "tadpole larva",
+                "icon": "🦠"
+              },
+              {
+                "text": "settles on rock",
+                "icon": "🗿"
+              },
+              {
+                "text": "immobile shell",
+                "icon": "🔒"
+              }
+            ],
+            "say": "It absorbs its own brain and tail, then secretes a dense outer shell made of tunicin, a tough material identical to the cellulose in tree trunks."
+          },
+          {
+            "type": "footage",
+            "query": "granite rock texture",
+            "view": "close",
+            "say": "Over time, sea minerals settle onto this skin, forming a coarse grey crust that looks just like granite.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "ocean water",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "siphons",
+              "icon": "🪨"
+            },
+            "label": "filtration system",
+            "parts": {
+              "from": "ocean water",
+              "to": "siphons",
+              "label": "filtration system"
+            },
+            "say": "Inside this stony shell, the animal lives as a high-powered filtration system. It features two siphons sticking out of its top like mini exhaust pipes."
+          },
+          {
+            "type": "footage",
+            "query": "water siphoning organism",
+            "view": "close",
+            "say": "One pipe sucks in cold ocean water, while the other squirts it out.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic algae water",
+            "view": "close",
+            "say": "As seawater passes through its body, tiny internal hairs sweep microscopic algae into a sticky gut.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rocky seabed colony",
+            "view": "wide",
+            "say": "A cluster of these creatures can grow to the size of a dinner plate, blending perfectly into the seabed.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "red blood fluid",
+            "view": "close",
+            "say": "The real shock comes from what happens inside its blood.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "simple heart",
+              "icon": "💓"
+            },
+            "to": {
+              "text": "fluid",
+              "icon": "🩸"
+            },
+            "label": "pumping blood",
+            "parts": {
+              "from": "simple heart",
+              "to": "fluid",
+              "label": "pumping blood"
+            },
+            "say": "The animal pumps fluid through its body using a simple heart, but its blood holds an extraordinary secret."
+          },
+          {
+            "type": "footage",
+            "query": "heavy metal mineral",
+            "label": "vanadium",
+            "view": "close",
+            "say": "It absorbs vanadium, a hard heavy metal found naturally in ocean water.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 1.0,
+            "display": "single drop",
+            "label": "vanadium in pool",
+            "parts": {
+              "the whole": "olympic pool",
+              "the share": "single drop"
+            },
+            "say": "Seawater contains very little vanadium—less than a single drop inside an Olympic-sized swimming pool."
+          },
+          {
+            "type": "footage",
+            "query": "ocean water current",
+            "view": "wide",
+            "say": "Yet this creature continuously drains seawater day and night, grabbing metal atoms one by one.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "height",
+            "value": 10000000.0,
+            "ref_value": 1.0,
+            "display": "10,000,000x",
+            "ref_display": "1x",
+            "label": "tissue level",
+            "ref_label": "ocean level",
+            "parts": {
+              "the known one": "ocean level",
+              "this one": "tissue level"
+            },
+            "say": "It concentrates vanadium in its tissues until the metal level is ten million times higher than the ocean outside."
+          },
+          {
+            "type": "footage",
+            "query": "metal bicycle frame",
+            "view": "close",
+            "say": "If a human accumulated heavy metals at that same extreme rate, your body would contain enough concentrated metal to forge a heavy bicycle frame.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "knife cutting rock",
+            "view": "close",
+            "say": "When a knife slices through the tough outer shell, it tears open these dense tissue sacs,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "red liquid on stone",
+            "view": "close",
+            "say": "causing thick crimson liquid to flood out over the grey rock.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "marine scientists lab",
+            "view": "wide",
+            "say": "Scientists still debate why the animal hoards such toxic metal.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "marine snail crawling",
+            "view": "close",
+            "say": "One leading idea is that the metal makes its flesh taste poisonous to hungry snails.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "seafood dish plate",
+            "view": "close",
+            "say": "Would you ever try eating a slice of a rock that bleeds?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "IT BLEEDS",
+          "badge": "10M",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "LIVING ROCK",
+          "badge": "RED",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "River of Io",
+        "credits": [
+          "Hao-wei Hsu (CC BY 2.0), Waves eroding the rocky coastline near Tofu C",
+          "Gnangarra (CC BY 2.5 au), Canal rocks gnangarra 11",
+          "Sofía Rojas (CC BY 4.0), Pyura chilensis 238208569",
+          "Nicolas Olejnik (CC BY 4.0), Pyura chilensis 6192252",
+          "Isabelle Cheret (CC BY 4.0), Oeufs fixés sur une ascidie (Ifremer 00630-74",
+          "Isabelle Cheret (CC BY 4.0), Oeufs fixés sur une ascidie (Ifremer 00630-74",
+          "Isabelle Cheret (CC BY 4.0), Oeufs fixés sur une ascidie (Ifremer 00630-74",
+          "Stéphane Batigne (CC BY 3.0), Piure Valaparaiso",
+          "Missmaris212 (CC BY 4.0), Snowflake shaped Algae",
+          "Francesco Lo Bello (CC BY 3.0), Barriera corallina - panoramio - Francesco Lo",
+          "Francesco Lo Bello (CC BY 3.0), Barriera corallina - panoramio",
+          "de Moraes L, Tadokoro C, Gomez-Conde I, Olivieri D, Penha-Goncalves C (CC BY 2.5), Intravital-Placenta-Imaging-Reveals-Microcirculatory-Dynamics-Impact-o",
+          "James St. John (CC BY 2.0), Sphalerite-dolomite (Golden Hawk Mine, Picher",
+          "James St. John (CC BY 2.0), Pyrite (Uliyanovsk region, Russia)",
+          "Fichtel &amp; Sachs (CC BY 4.0), Bicycle (AM 1930.203-20)",
+          "Nesnad (CC BY 4.0), Red sea squirts for sale in Chiba - Sep 20 20",
+          "Neeta Lind (CC BY 2.0), Brigtsen's seafood platter (aka the \"Shell Be",
+          "Jerry Kirkhart  from Los Osos, Calif. (CC BY 2.0), Stylea montereyensis (2133033314)",
+          "Deborah Pickett (CC BY 3.0), Remarkable Rocks Elephant Rock (146503961)"
+        ]
       },
       "script_msg_id": 340,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 344,
+      "video_file_id": "BAACAgUAAxkDAAIBWGsvJ26Mz2VFv9vfZQzH3-hx9SB_AAIUJQACwqB5Vaaa4uh0H_TgPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T00:26:32+00:00"
-      }
+        "requested": "2026-12-26T00:26:32+00:00",
+        "file_id": "CQACAgUAAxkDAAIBVmsvIbDYUTQKb8TlWbKoBFbWDFhFAAICJQACwqB5VQowtjyWwmD7PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBVmsvIbDYUTQKb8TlWbKoBFbWDFhFAAICJQACwqB5VQowtjyWwmD7PQQ",
+      "video_run": "51881951962",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBWWsvJ3AT37WheMyL9Iz1O6DqK5PIAAIVJQACwqB5VZboBEMkUxu2PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBWmsvJ3Hx7yg8HAwXHFOAYPT96Z7KAAIWJQACwqB5VQMz2YarK_HcPQQ"
     }
   },
   "learned": 739974
