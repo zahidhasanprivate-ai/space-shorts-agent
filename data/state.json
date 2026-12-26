@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818178,
-  "next_job_id": 52,
+  "next_job_id": 53,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -52,7 +52,8 @@
     "James Webb Space Telescope seeing the first galaxies",
     "Solar Flare and Aurora",
     "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
-    "The mystery of Tabby's Star flickering"
+    "The mystery of Tabby's Star flickering",
+    "The mystery of the fast radio bursts"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -86,7 +87,8 @@
       "16:10"
     ],
     "2026-12-26": [
-      "06:10"
+      "06:10",
+      "11:10"
     ]
   },
   "jobs": {
@@ -12655,6 +12657,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDbWsvIz-77OFRMSVBtHcF130qLq6hAAK4IwACqXWBVeGTAmLwa2McPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDbmsvI0BlXCuIGozK_uG--jXzO0PPAAK5IwACqXWBVauv4Kb1J5wkPQQ"
+    },
+    "52": {
+      "id": "52",
+      "status": "cloning",
+      "created": "2026-12-26T05:24:32+00:00",
+      "script": {
+        "topic": "The mystery of the fast radio bursts",
+        "titles": [
+          "মহাকাশ থেকে আসা এই রহস্যময় সংকেত কি ভিনগ্রহের প্রাণীদের?",
+          "প্রতি সেকেন্ডে মহাকাশ থেকে আসছে অদ্ভুত রেডিও সংকেত!",
+          "মহাকাশের রেডিও বার্স্ট: এক অদ্ভুত মহাজাগতিক সংকেত"
+        ],
+        "thumbnail_ideas": [
+          "A bright, distorted radio wave pattern against a deep space background, Text: রহস্যময় সিগন্যাল",
+          "A distant galaxy glowing with a bright light pulse, Text: মহাকাশের সংকেত"
+        ],
+        "script": "আপনার ঘরের ওয়াইফাই সিগন্যাল কি হঠাৎ করে পুরো শহরের বিদ্যুৎ খরচ করার সমান শক্তি নিয়ে জ্বলে উঠতে পারে? মহাকাশে এমন এক অদ্ভুত ঘটনার সাক্ষী থাকছি আমরা যাকে বলা হয় ফাস্ট রেডিও বার্স্ট বা এফআরবি। মাত্র এক মিলিসেকেন্ডের জন্য এই সিগন্যালগুলো জ্বলে ওঠে, কিন্তু এর তেজ সূর্য থেকে আসা এক বছরের শক্তির সমান। এই অবিশ্বাস্য শক্তি কোথা থেকে আসে আর কেনই বা এরা এত দ্রুত মিলিয়ে যায়? কল্পনা করুন আপনি একটি বিশাল ফুটবল মাঠে দাঁড়িয়ে আছেন এবং হঠাৎ এক মুহূর্তের জন্য পুরো মাঠটি সূর্যালোকে অন্ধকারের মতো আলোকিত হয়ে আবার নিভে গেল। বিজ্ঞানীরা ২০০৭ সালে প্রথম আবিষ্কৃত এই সিগন্যাল শনাক্ত করেন, যা কয়েক কোটি আলোকবর্ষ দূর থেকে আসছিল। এই সংকেতগুলো কেন এত শক্তিশালী হয়, তার উত্তর লুকিয়ে আছে নিউট্রন তারার মধ্যে। নিউট্রন তারা হলো একটি মৃত নক্ষত্রের ধ্বংসাবশেষ, যা দেখতে ছোট শহরের সমান হলেও ওজনে আমাদের সূর্যের চেয়েও বেশি। আপনি যদি এক চা চামচ নিউট্রন তারা হাতে নিতেন, তবে তার ওজন হতো পৃথিবীর মাউন্ট এভারেস্ট পাহাড়ের সমান! এই তারাগুলো যখন প্রচণ্ড দ্রুত ঘোরে, তখন তাদের শক্তিশালী চৌম্বক ক্ষেত্র থেকে এই রেডিও তরঙ্গগুলো ছিটকে বেরিয়ে আসে। অনেকটা গিটারের তার টানলে যেমন শব্দ বের হয়, ঠিক তেমনভাবেই নক্ষত্রের এই চৌম্বক কম্পন থেকে তৈরি হয় এফআরবি। কোনো কোনো এফআরবি বারবার এক জায়গায় সংকেত পাঠায়, আবার কিছু কিছু সংকেত জীবনে একবারই দেখা দেয়। বিজ্ঞানীরা মনে করেন, নিউট্রন তারার উপরিভাগের ফাটল বা চৌম্বক ক্ষেত্র ভেঙে যাওয়ার ফলেই এই ঘটনা ঘটে। এটি অনেকটা একটি রাবার ব্যান্ড টানতে টানতে হঠাৎ ছিঁড়ে যাওয়ার মতো, যা মহাকাশের বুক চিরে এক বিশাল শক্তির বিস্ফোরণ ঘটায়। আমরা কি তবে ভিনগ্রহের কোনো উন্নত সভ্যতার বার্তা পাচ্ছি? না, এখন পর্যন্ত সব তথ্য প্রমাণ করে যে এগুলো প্রাকৃতিক মহাজাগতিক ঘটনা। এই সংকেতগুলো আমাদের মহাবিশ্বের বিশাল দূরত্বের ম্যাপিং করতে সাহায্য করছে, যেন মহাকাশের অন্ধকারে একটি আলোকবর্তিকা। প্রতিটি নতুন রেডিও বার্স্ট মহাবিশ্বের অজানা প্রান্তের নতুন কোনো তথ্য আমাদের কাছে পৌঁছে দিচ্ছে। আপনি কি মনে করেন ভবিষ্যতে আমরা এই সংকেতের মাধ্যমে ভিনগ্রহের প্রাণীদের খুঁজে পাব?",
+        "description": "মহাকাশ থেকে আসা রহস্যময় ফাস্ট রেডিও বার্স্ট বা এফআরবি আসলে কী? কীভাবে এই অবিশ্বাস্য শক্তির বিস্ফোরণ মহাবিশ্বের রহস্য উন্মোচন করতে সাহায্য করছে, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "ফাস্ট রেডিও বার্স্ট",
+          "Space",
+          "FRB",
+          "Astronomy",
+          "মহাজাগতিক সংকেত",
+          "নিউট্রন তারা",
+          "মহাকাশ বিজ্ঞান",
+          "Science Facts",
+          "মহাবিশ্ব"
+        ],
+        "image_queries": [
+          "radio telescope",
+          "deep space",
+          "galaxy burst",
+          "pulsar star",
+          "neutron star",
+          "mount everest aerial",
+          "magnetic field lines",
+          "guitar string macro",
+          "rubber band tension",
+          "space nebula",
+          "radio wave visualization",
+          "astronomer at telescope"
+        ],
+        "title": "মহাকাশ থেকে আসা এই রহস্যময় সংকেত কি ভিনগ্রহের প্রাণীদের?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Fast_radio_burst",
+          "https://en.wikipedia.org/wiki/Duncan_Lorimer"
+        ]
+      },
+      "script_msg_id": 883,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-26T05:24:34+00:00"
+      }
     }
   },
   "settings": {
