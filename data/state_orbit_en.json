@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182654,
+  "telegram_offset": 265182655,
   "next_job_id": 33,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -9663,7 +9663,7 @@
     },
     "32": {
       "id": "32",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T00:24:43+00:00",
       "script": {
         "topic": "When Galaxies Collide: The Fate of Earth",
@@ -9957,7 +9957,7 @@
       "script_msg_id": 379,
       "video_msg_id": 383,
       "video_file_id": "BAACAgUAAxkDAAIBf2svQ798qW5tKoKA2DUFueG0DHO8AALGIgACgSd4VfQAAa3MJ2Ur-j0E",
-      "youtube_id": null,
+      "youtube_id": "LU72GCXOPa8",
       "parts": [],
       "part_voices": {},
       "clone": {
