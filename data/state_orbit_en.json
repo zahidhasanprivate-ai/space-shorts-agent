@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182653,
-  "next_job_id": 32,
+  "next_job_id": 33,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -32,14 +32,10 @@
     "The Fomalhaut b mystery",
     "The Kordylewski Clouds",
     "The star that orbits a black hole in minutes",
-    "Theia impact and alien planet remnants inside Earth"
+    "Theia impact and alien planet remnants inside Earth",
+    "When Galaxies Collide: The Fate of Earth"
   ],
   "slots_done": {
-    "2026-12-19": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-20": [
       "06:15",
       "11:15",
@@ -69,6 +65,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-26": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -9661,6 +9660,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBdWsub8NYKUP0epGghGMEk9NybpxEAAKMJAACgSdwVTUhLyPSetQpPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBdmsub8WXuQTOY2aKI3IEl8LVosIxAAKNJAACgSdwVYwTkbGn3LphPQQ"
+    },
+    "32": {
+      "id": "32",
+      "status": "cloning",
+      "created": "2026-12-26T00:24:43+00:00",
+      "script": {
+        "topic": "When Galaxies Collide: The Fate of Earth",
+        "titles": [
+          "What Happens to Earth When Our Galaxy Crashes?",
+          "A Trillion Stars Are Charging Straight Toward Earth",
+          "The Night Sky Is Going to Reshape Itself"
+        ],
+        "thumbnail_ideas": [
+          "Massive glowing spiral galaxy looming huge over Earth horizon, bold text 'THE CRASH'",
+          "Two giant galaxies tearing into each other with bright light core, bold text 'OUR FUTURE'"
+        ],
+        "script": "A titan galaxy containing one trillion stars is rushing directly toward us at two hundred and fifty thousand miles per hour. Right now, the Andromeda galaxy sits as a tiny faint smudge in our night sky, but gravity gives our two cosmic cities about a fifty percent chance of a violent head-on crash. What will actually happen to Earth if these vast star systems merge right above our heads? In millions of years, Andromeda could grow from a pale spot into a towering wall of light across the night sky. Gravity pulls the outer edges of both galaxies first. Gas clouds slam into each other at millions of miles per hour. This violent crushing squeezes massive pockets of hydrogen gas together. The compressed gas gets denser and hotter until nuclear fusion ignites, sparking billions of new bright blue stars all at once. You might picture stars smashing together like colliding cars, but the reality is stranger. Stars are tiny compared to the empty space around them. Imagine our Sun as a simple ping-pong ball sitting on a table. On that same scale, the nearest star, Proxima Centauri, would sit seven hundred miles away, about the distance from New York City to Chicago. That means two entire galaxies can pass directly through each other like ghosts in a room. Even though individual stars rarely crash, their orbits get thrown completely out of order. Gravity from Andromeda grips our solar system like a massive invisible hand. It slingshots our Sun into a brand-new path, dragging Earth along for the ride. The night sky will reshape itself every thousand years. A glowing river of stars will sweep across your view, stretching higher than Mount Everest stacked eighty thousand times. Over two billion years, the two galaxies could swing past each other, turn around, and merge into one single, massive elliptical galaxy nicknamed Milkomeda. The collision strips away the old spiral arms and sweeps all remaining gas into the central supermassive black holes. Those giant black holes will circle each other, sink to the new center, and swallow millions of stars before fusing into one super-giant monster. Earth will survive the crash unharmed because space is mostly empty, but our solar system will end up living in a completely transformed, star-filled cosmic home. Would you want to stand on Earth to watch our sky tear apart and rebuild itself?",
+        "description": "A trillion stars are speeding toward the Milky Way at 250,000 miles per hour. Here is the step-by-step physics of what could happen to Earth if our galaxy collides with Andromeda.",
+        "tags": [
+          "astronomy",
+          "space",
+          "milky way",
+          "andromeda",
+          "galaxy collision",
+          "astrophysics",
+          "earth",
+          "future",
+          "universe",
+          "science"
+        ],
+        "image_queries": [
+          "Andromeda galaxy",
+          "night sky stars",
+          "Milky Way galaxy",
+          "interstellar gas cloud",
+          "star formation nebula",
+          "blue supergiant stars",
+          "Sun",
+          "Proxima Centauri",
+          "Earth from space",
+          "Mount Everest",
+          "elliptical galaxy",
+          "supermassive black hole"
+        ],
+        "title": "What Happens to Earth When Our Galaxy Crashes?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+          "https://en.wikipedia.org/wiki/Timeline_of_the_far_future"
+        ]
+      },
+      "script_msg_id": 379,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T00:24:45+00:00"
+      }
     }
   },
   "reading": {
