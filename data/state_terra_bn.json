@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383645,
+  "telegram_offset": 824383646,
   "next_job_id": 34,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -9334,7 +9334,7 @@
     },
     "33": {
       "id": "33",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T05:31:27+00:00",
       "script": {
         "topic": "The moving rocks of Death Valley (Sailing Stones)",
@@ -9693,7 +9693,7 @@
       "script_msg_id": 348,
       "video_msg_id": 352,
       "video_file_id": "BAACAgUAAxkDAAIBYGsvbrYlB_oXnqKlrQN4_OSctqKKAALRJAACZbd4Vc2NNafTayLcPQQ",
-      "youtube_id": null,
+      "youtube_id": "xqT3u_Ym1mQ",
       "parts": [],
       "part_voices": {},
       "clone": {
