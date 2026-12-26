@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383644,
+  "telegram_offset": 824383645,
   "next_job_id": 33,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -8965,7 +8965,7 @@
     },
     "32": {
       "id": "32",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T00:34:29+00:00",
       "script": {
         "topic": "The Glowing Waves of Bioluminescence",
@@ -9315,7 +9315,7 @@
       "script_msg_id": 337,
       "video_msg_id": 341,
       "video_file_id": "BAACAgUAAxkDAAIBVWsvJySVheYUDpxQIzfaYeeYKo6nAAJ-IwACZbd4VdwhPTgx1SLZPQQ",
-      "youtube_id": null,
+      "youtube_id": "0WLH_0H1ODE",
       "parts": [],
       "part_voices": {},
       "clone": {
