@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182655,
+  "telegram_offset": 265182656,
   "next_job_id": 34,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -9977,7 +9977,7 @@
     },
     "33": {
       "id": "33",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T05:22:17+00:00",
       "script": {
         "topic": "The mystery of the cosmic lithium problem",
@@ -10345,7 +10345,7 @@
       "script_msg_id": 391,
       "video_msg_id": 395,
       "video_file_id": "BAACAgUAAxkDAAIBi2svc8BtQ8xIqeZ2H2-nKPokhWPfAAI6IwACgSd4VTjfMr3OtEFiPQQ",
-      "youtube_id": null,
+      "youtube_id": "PcQ48gAwGHc",
       "parts": [],
       "part_voices": {},
       "clone": {
