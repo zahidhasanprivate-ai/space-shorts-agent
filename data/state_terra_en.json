@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235214,
-  "next_job_id": 34,
+  "next_job_id": 35,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -34,7 +34,8 @@
     "The migrating desert of Lençóis Maranhenses",
     "The Humongous Fungus of Oregon",
     "The Bleeding Rock of Chile (Pyura chilensis)",
-    "The Spider Silk Bridge of Peru"
+    "The Spider Silk Bridge of Peru",
+    "The Smoking Ice Towers of Mount Erebus"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -69,7 +70,8 @@
     ],
     "2026-12-26": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -10852,6 +10854,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBZGsvbdwKgJr1ebp7n2dv_BK5FrSOAALZJQACwqB5VapBh0ajM9m2PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBZWsvbd5rCW8-MNdeGFCEExP01B4EAALaJQACwqB5VaLA5Vmj0Is0PQQ"
+    },
+    "34": {
+      "id": "34",
+      "status": "cloning",
+      "created": "2026-12-26T10:49:04+00:00",
+      "script": {
+        "topic": "The Smoking Ice Towers of Mount Erebus",
+        "titles": [
+          "Why Does an Antarctic Volcano Grow 60-Foot Ice Towers?",
+          "The 60-Foot Smoking Ice Chimneys on Mount Erebus",
+          "The Active Volcano That Builds Towers Out of Ice"
+        ],
+        "thumbnail_ideas": [
+          "A colossal frosted ice tower venting thick white steam against dark volcanic slopes, with bold text: 'SMOKING ICE TOWERS'",
+          "A climber standing beside a glowing blue ice chimney venting hot steam, with bold text: 'FROZEN VOLCANO SECRETS'"
+        ],
+        "script": "On the frozen slopes of Antarctica’s most active volcano, hundreds of hollow ice towers rise sixty feet into the sky, puffing hot volcanic steam like factory chimneys. How does boiling volcanic heat build towering chimneys made of solid ice, instead of melting them to slush? You are standing on Mount Erebus, twelve thousand feet above the Ross Sea on the edge of Antarctica. Deep beneath your boots churns a rare, open lake of molten rock, bubbling day and night at nearly two thousand degrees Fahrenheit. High above ground, the brutal polar wind rips across the mountainside at minus fifty degrees, cold enough to freeze an open cup of hot tea before it hits the snow. These two violent opposites collide right beneath your feet. Magma deep inside the volcano boils trapped underground water, turning it into blistering steam. Pressurized by the intense heat, this vapor forces its way upward through cracks and fissures in the dark volcanic rock. The second this scalding steam breaches the surface, it slams directly into the sub-zero polar air. The outer edges of the vapor flash-freeze against the lip of the hole in less than a second. Fresh steam continues to roar up through the center, while the outer rim stacks thicker with fresh coats of rime ice. The hollow core acts like an exhaust pipe: because hot air is lighter than cold air, it rushes upward in a relentless draft that keeps the vent unclogged. Picture hot candle wax building upward as every new drip hardens into a tall, hollow cylinder. Over decades of steady venting, these ice towers grow sixty feet tall, rising higher than a five-story apartment building. When scientists lowered climbing ropes down into these smoking spires, they uncovered an even stranger world hidden beneath the snow. The rising heat melts the surrounding glacier from the inside out, hollowing out vast labyrinths of glowing blue caves. Step inside from the deadly storm, and the air feels as mild as a warm bathroom after a shower, hovering just above freezing. In this sheltered warmth, completely isolated from sunlight, unique microbes thrive by feeding on volcanic gas. Mount Erebus rises over four times higher than the tallest skyscraper on Earth, yet its greatest wonder is sculpted purely from frozen breath. Would you dare to climb down inside one of these smoking ice chimneys?",
+        "description": "On Mount Erebus in Antarctica, hundreds of sixty-foot hollow ice towers vent boiling steam into sub-zero polar winds. Discover how active magma and freezing temperatures collide to build giant frozen chimneys and warm subterranean ice caves. Explore the science behind one of Earth's rarest geothermal wonders.",
+        "tags": [
+          "Mount Erebus",
+          "Antarctica",
+          "ice towers",
+          "fumaroles",
+          "volcano",
+          "ice caves",
+          "natural wonders",
+          "geology",
+          "polar science",
+          "extreme nature"
+        ],
+        "image_queries": [
+          "Mount Erebus",
+          "fumarolic ice tower",
+          "Mount Erebus crater",
+          "Erebus lava lake",
+          "Antarctica blizzard",
+          "volcanic steam vent",
+          "rime ice",
+          "ice chimney Antarctica",
+          "Mount Erebus ice",
+          "ice cave Antarctica",
+          "volcanic extremophiles",
+          "Ross Island Antarctica"
+        ],
+        "title": "Why Does an Antarctic Volcano Grow 60-Foot Ice Towers?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_accidents_and_incidents_involving_commercial_aircraft",
+          "https://en.wikipedia.org/wiki/List_of_disasters_in_Great_Britain_and_Ireland_by_death_toll"
+        ]
+      },
+      "script_msg_id": 362,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T10:49:06+00:00"
+      }
     }
   },
   "learned": 739974
