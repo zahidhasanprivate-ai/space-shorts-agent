@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235219,
+  "telegram_offset": 749235220,
   "next_job_id": 36,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -11301,7 +11301,7 @@
     },
     "35": {
       "id": "35",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T17:10:32+00:00",
       "script": {
         "topic": "The Rainstone of the Namib Desert",
@@ -11731,7 +11731,7 @@
       "script_msg_id": 376,
       "video_msg_id": 380,
       "video_file_id": "BAACAgUAAxkDAAIBfGswF8p6C_SGV9M-rlqxqwicylfyAALmHAACYT2AVRczIPpbjmDxPQQ",
-      "youtube_id": null,
+      "youtube_id": "q4_GzOUmwLI",
       "parts": [],
       "part_voices": {},
       "clone": {
