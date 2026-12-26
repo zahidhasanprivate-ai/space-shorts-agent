@@ -8965,7 +8965,7 @@
     },
     "32": {
       "id": "32",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T00:34:29+00:00",
       "script": {
         "topic": "The Glowing Waves of Bioluminescence",
@@ -9010,18 +9010,325 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Bioluminescence",
           "https://en.wikipedia.org/wiki/Light"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মাঝরাতে সমুদ্র সৈকতে পা রাখলেই দেখবেন",
+            "query": "night beach glowing waves",
+            "other": "bioluminescent beach",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "পায়ের চাপ",
+                "icon": "🦶"
+              },
+              {
+                "text": "নীল আলো",
+                "icon": "💡"
+              }
+            ],
+            "on": [
+              "পদচিহ্ন",
+              "জ্বলজ্বল"
+            ],
+            "say": "আপনার প্রতিটি পদচিহ্ন নীল রঙে জ্বলজ্বল করছে!"
+          },
+          {
+            "type": "footage",
+            "say": "কেন এই শান্ত পানি হঠাৎ অন্ধকার রাতে নিয়ন আলোর মতো জ্বলে ওঠে?",
+            "query": "dark glowing ocean waves night",
+            "other": "neon water night",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই রহস্যময় আলোর উৎস হলো ডাইনোফ্ল্যাজেলেটস নামক এক অণুবীক্ষণিক জীব।",
+            "query": "microscopic plankton glowing",
+            "other": "dinoflagellates under microscope",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরা খালি চোখে দেখা যায় না,",
+            "query": "transparent sea water drop",
+            "other": "clear water close",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "তবে এক ফোঁটা পানিতে এদের সংখ্যা থাকে হাজার হাজার।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতিটি জীব একটি ব্যাটারির মতো কাজ করে।",
+            "query": "glowing single cell organism",
+            "other": "microscopic glow",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের আলো থেকে নয়, এরা রাসায়নিক শক্তি জমিয়ে রাখে নিজের শরীরে।",
+            "query": "bioluminescent organism glowing inside",
+            "other": "glowing cell",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাইরের কোনো আঘাত পেলে বা পানির স্রোতে এরা উত্তেজিত হয়ে পড়ে।",
+            "query": "turbulent glowing water",
+            "other": "water splash glow",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এর পেছনে লুকিয়ে আছে এক রাসায়নিক বিক্রিয়া।",
+            "show": "flow",
+            "kind": "electricity",
+            "from": {
+              "text": "লুসিফেরিন",
+              "icon": "🧪"
+            },
+            "to": {
+              "text": "অক্সিজেন",
+              "icon": "⚡"
+            },
+            "label": "বিক্রিয়া",
+            "parts": [
+              "লুসিফেরিন",
+              "অক্সিজেন",
+              "বিক্রিয়া"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "লুসিফেরিন নামের একটি পদার্থ অক্সিজেনের সাথে মিশে তৈরি করে এই নীল আলো।",
+            "query": "blue chemical glow underwater",
+            "other": "chemical reaction blue light",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেভাবে একটি জোনাকি পোকা পেটের ভেতরে আলো জ্বালায়,",
+            "query": "firefly glowing abdomen night",
+            "other": "firefly insect",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরাও ঠিক একইভাবে আলো ছড়ায়।",
+            "query": "glowing marine plankton water",
+            "other": "bioluminescent water sparkle",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "বিশাল ঢেউ",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "উপকূল",
+              "icon": "🏖️"
+            },
+            "label": "আছড়ে পড়া",
+            "parts": [
+              "from",
+              "to",
+              "label"
+            ],
+            "on": [
+              "ঢেউ",
+              "উপকূলে",
+              "আছড়ে"
+            ],
+            "say": "এখন ভাবুন, সমুদ্রের বিশাল ঢেউ যখন উপকূলে আছড়ে পড়ে, তখন কী ঘটে?"
+          },
+          {
+            "type": "footage",
+            "say": "লক্ষ কোটি ডাইনোফ্ল্যাজেলেটস একসাথে জ্বলে ওঠে,",
+            "query": "millions glowing plankton sea",
+            "other": "bright glowing waves",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে পুরো সমুদ্র সৈকত নীল আগুনের মতো দেখা যায়।",
+            "query": "blue fire beach waves night",
+            "other": "neon blue shore",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই বিশালতা বোঝার জন্য কল্পনা করুন, একটি ফুটবল মাঠের পুরো ঘাস যদি একসাথে জোনাকির আলোয় জ্বলে ওঠে, তবে কেমন দেখাবে?",
+            "show": "versus",
+            "items": [
+              {
+                "text": "ফুটবল মাঠ",
+                "icon": "⚽"
+              },
+              {
+                "text": "জোনাকির আলো",
+                "icon": "✨"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক তেমনই এক অবিশ্বাস্য দৃশ্য তৈরি হয় এই সূক্ষ্ম জীবগুলোর কারণে।",
+            "query": "magical glowing coastal waves",
+            "other": "sparkling ocean water",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাছ বা অন্য কোনো শিকারি যখন এদের খেতে আসে,",
+            "query": "small fish swimming ocean dark",
+            "other": "fish swimming water",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তখন এই হঠাৎ জ্বলে ওঠা আলো তাদের ভয় পাইয়ে দেয়।",
+            "query": "flash glowing light underwater",
+            "other": "sudden blue flash",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শکاری প্রাণীটি অবাক হয়ে পিছিয়ে যায় আর এই সুযোগে ক্ষুদ্র জীবগুলো নিজেকে রক্ষা করে।",
+            "query": "fish turning away dark water",
+            "other": "sea creature escaping",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি আজ রাতে এমন কোনো সৈকতে হাঁটতেন,",
+            "query": "person walking beach night sand",
+            "other": "feet walking wet sand",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে আপনার পায়ের নিচে প্রতিটি ঢেউ যেন এক একটি নক্ষত্র হয়ে ফুটে উঠত।",
+            "query": "stars reflecting in wet sand",
+            "other": "glowing footprints sparkle",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই জাদুকরী আলো দেখার অনুভূতি হবে স্বপ্নের মতো।",
+            "query": "dreamy glowing ocean horizon",
+            "other": "magical night sea",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বিজ্ঞানের ভাষায় একে বলা হয় বায়োলুমিনেসেন্স বা জৈব আলোক বিকিণ।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "অণুজীব",
+                "icon": "🦠"
+              },
+              {
+                "text": "রাসায়নিক শক্তি",
+                "icon": "⚡"
+              },
+              {
+                "text": "জৈব আলোক",
+                "icon": "💡"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এরা পানির শান্ত ছন্দ আর আপনার পায়ের চাপে সাড়া দিয়ে আমাদের উপহার দেয় এক জাদুকরী রাত।",
+            "query": "gentle glowing waves ripple",
+            "other": "calm bioluminescent sea",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো সমুদ্রের এমন কোনো নীল আলোর জাদু নিজ চোখে দেখেছেন?",
+            "query": "stunning glowing beach night",
+            "other": "bright neon waves",
+            "view": "wide",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "জ্বলন্ত নীল সমুদ্র",
+          "badge": "লক্ষ কোটি",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "রহস্যময় নীল আলো",
+          "badge": "রাসায়নিক বিক্রিয়া",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Vanishing",
+        "credits": [
+          ". Ray in Manila (CC BY 2.0), Nighttime Bliss at Punta Bunga Cove, Boracay ",
+          "CSIRO,  CSIRO (CC BY 3.0), CSIRO ScienceImage 7596 dinoflagellate",
+          "CSIRO,  CSIRO (CC BY 3.0), CSIRO ScienceImage 4847 SEM dinoflagellate",
+          "Dolt K, Lawrence M, Miller-Hodges E, Slight J, Thornburn A, Devenney P, Hohenste (CC BY 2.5), A-Universal-Vector-for-High-Efficiency-Multi-Fragment-Recombineering-o",
+          "Ykminmin8654 (CC BY 4.0), Cells Glowing Under UV",
+          "Judy Gallagher (CC BY 2.0), Winter Firefly - Ellychnia corrusca, Leesylva",
+          "Guilhem Vellut  from Annecy, France (CC BY 2.0), Big fish (51221868112)",
+          "Brian (CC BY 2.0), DSC 0077 03-12-09 087",
+          "Ruth Hartnup  from Vancouver, Canada (CC BY 2.0), Wet sand (2604439248)",
+          "CSIRO,  CSIRO (CC BY 3.0), CSIRO ScienceImage 6690 SEM dinoflagellate",
+          "Irina Moroz micro (CC BY 4.0), Динофлагелляты Scrippsiella 2020 Amur bay",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 337,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 341,
+      "video_file_id": "BAACAgUAAxkDAAIBVWsvJySVheYUDpxQIzfaYeeYKo6nAAJ-IwACZbd4VdwhPTgx1SLZPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-26T00:34:30+00:00"
-      }
+        "requested": "2026-12-26T00:34:30+00:00",
+        "file_id": "CQACAgUAAxkDAAIBU2svHg5qnAHBQnFmy8TBC12pEC8OAAJ1IwACZbd4VQicf__WJ3cFPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBU2svHg5qnAHBQnFmy8TBC12pEC8OAAJ1IwACZbd4VQicf__WJ3cFPQQ",
+      "video_run": "51880404819",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBVmsvJyXLN1g1DRIv6cqvrDEosfgyAAJ_IwACZbd4VeIs7czbmVgPPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBV2svJyb1siq5hzrMQQmB--0ndVnVAAKAIwACZbd4VVZj1cKBrRcUPQQ"
     }
   },
   "learned": 739974
