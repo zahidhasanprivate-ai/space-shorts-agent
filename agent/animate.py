@@ -1167,8 +1167,6 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
                 (workdir / "credits.json").write_text(_json.dumps([*footage.used_credits(), imagery.TEXTURE_CREDIT], ensure_ascii=False))
         data["pics"] = pictures(data, clips, variant, plan, workdir)
         data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
-        if cinema:
-            checks.notes(data["scenes"])
         return checks.shot_list(data, clips, footage.sources(), sound_events(data))
 
     rows, mended = dress(), []

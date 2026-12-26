@@ -954,7 +954,7 @@ def other_pictures(data: dict, clips: dict, again: dict, workdir: Path, title: s
     before = {i: data["scenes"][i] for i in again}
     trial = [dict(s, type="kept") for s in data["scenes"]]
     for i, query in again.items():
-        s = {k: v for k, v in before[i].items() if k in ("say", "start", "end", "idx", "tr", "pace", "view", "body", "note")}
+        s = {k: v for k, v in before[i].items() if k in ("say", "start", "end", "idx", "tr", "pace", "view", "body")}
         trial[i] = dict(s, type="footage", query=query, other="")
     try:
         found = _prepare_chosen(trial, workdir, 260, 0, title, [])

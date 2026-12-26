@@ -11,30 +11,11 @@ from pathlib import Path
 
 from . import config
 
-NOTES = {
-    "bn": {"drawn": "ব্যাখ্যামূলক অ্যানিমেশন", "art": "শিল্পীর কল্পনা", "scale": "আকার ও দূরত্ব অনুপাতে নয়"},
-    "en": {"drawn": "Explanatory animation", "art": "Artist's impression", "scale": "Sizes and distances not to scale"},
-}
 VIEW_SAYS = {"wide": "wide shot, slow push in", "close": "close-up", "follow": "tracking shot", "reveal": "reveal: pulls back slowly",
              "top": "view from above"}
-NOT_TO_SCALE = ("orbit", "system", "distance", "travel", "helix", "gravity", "belt", "terrain", "depth", "section", "evolve")
 CAMERA = {"planet": "glides round it", "orbit": "circles slowly", "globe": "dives to the place", "layers": "moves closer", "compare": "pulls back",
           "distance": "flies along the line", "travel": "flies through", "nebula": "flies through", "universe": "flies through",
           "belt": "flies through", "black_hole": "circles, closing in", "galaxy": "circles slowly"}
-
-
-def notes(scenes: list) -> None:
-    """s["note"]: what the viewer is told about a picture that is not a photograph."""
-    say = NOTES[config.LANG]
-    for s in scenes:
-        s.pop("note", None)
-        if s["type"] == "footage" and s.get("art"):
-            s["note"] = say["art"]
-        if s["type"] == "shot":
-            shot = s["shot"]
-            s["note"] = say["scale"] if shot in NOT_TO_SCALE else say["drawn"] if shot in ("layers", "magnetic", "globe", "compare") else say["art"]
-        elif s["type"] == "explain" and s.get("show") in NOT_TO_SCALE:
-            s["note"] = say["scale"]
 
 
 def _clock(t: float) -> str:
@@ -47,7 +28,7 @@ def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
     for i, s in enumerate(data["scenes"]):
         real = s["type"] == "footage" and bool(clips.get(i))
         kind = s.get("shot") or s.get("show") or s["type"]
-        named = [str(s[k]) for k in ("label", "value", "display", "note") if s.get(k)]
+        named = [str(s[k]) for k in ("label", "value", "display") if s.get(k)]
         named += [str(x) for x in s.get("labels") or []]
         named += [" ".join(str(x[k]) for k in ("display", "text", "label") if x.get(k)) for x in s.get("items") or [] if isinstance(x, dict)]
         refs = s.get("refs") or []

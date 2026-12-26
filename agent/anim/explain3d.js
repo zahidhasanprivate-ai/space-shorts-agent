@@ -275,7 +275,7 @@ const EX3 = (() => {
     if (kind === "list" || kind === "steps") q = Object.assign({}, s, { items: (s.steps || s.items || []).slice(0, 3).map(LIST) }); if (kind === "timeline") q = Object.assign({}, s, { items: (s.items || []).slice(0, 4).map(x => ({ display: x.when, text: x.text, icon: x.icon, body: x.body })) });
     (q.items || []).forEach((x, i) => { if (x && typeof x === "object") x.no = i + 1; });
     if (kind === "list" || kind === "steps") cards(q, p, d, t, q.items, kind === "steps"); else (SHOW[kind === "timeline" ? "history" : kind] || SHOW.chain)(q, p, d, t);
-    X.restore(); sceneNote(s, p);
+    X.restore();
   } };
 })();
 // a 3D scene for everything that explains; greeting cards keep their own look
