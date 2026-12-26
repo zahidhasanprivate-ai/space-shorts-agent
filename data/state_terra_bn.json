@@ -9712,7 +9712,7 @@
     },
     "34": {
       "id": "34",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T10:33:06+00:00",
       "script": {
         "topic": "The Wood Frog Freezing Alive in Winter",
@@ -9757,18 +9757,394 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Cryopreservation",
           "https://en.wikipedia.org/wiki/Spring,_Summer,_Fall,_Winter..._and_Spring"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি জীবন্ত প্রাণীকে যদি আপনার বাসার ফ্রিজের ডিপ চেম্বারে একটানা সাত মাস রেখে দেওয়া হয়,",
+            "query": "freezer frost ice",
+            "other": "open freezer cold",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তার শরীরের প্রতিটি অঙ্গ জমে শক্ত পাথরের মতো হয়ে যাওয়ার কথা।",
+            "query": "frozen solid meat",
+            "other": "frozen rock ice",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "অথচ আলাস্কার বরফে ঢাকা বনে একটি কাঠ ব্যাঙ ঠিক এই অবস্থাতেই মাসের পর মাস পড়ে থাকে,",
+            "shot": "globe",
+            "lat": 64.2008,
+            "lon": -149.4937,
+            "label": "আলাস্কা"
+          },
+          {
+            "type": "explain",
+            "say": "যেখানে তাপমাত্রা নেমে যায় মাইনাস বিশ ডিগ্রি সেলসিয়াসের নিচে।",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 0.0,
+            "ref_display": "০° সে",
+            "ref_label": "হিমাঙ্ক",
+            "value": -20.0,
+            "display": "-২০° সে",
+            "label": "আলাস্কার শীত",
+            "on": [
+              "মাইনাস"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তার হৃৎস্পন্দন পুরোপুরি থেমে যায়,",
+            "query": "frozen wood frog",
+            "other": "wood frog snow",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফুসফুসে এক ফোঁটাও বাতাস ঢোকে না,",
+            "query": "wood frog breathing",
+            "other": "frog throat close",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মস্তিষ্কের সব তরঙ্গ বন্ধ হয়ে যায়।",
+            "query": "sleeping wood frog",
+            "other": "frog eyes closed",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ডাক্তারি পরীক্ষার হিসাবে তখন এই ব্যাঙটি সম্পূর্ণ মৃত।",
+            "query": "ice encrusted frog",
+            "other": "frozen frog winter",
+            "view": "reveal",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কোনো সাধারণ রক্ত-মাংসের প্রাণী কীভাবে পুরোপুরি বরফ হয়ে জমে যাওয়ার পরও",
+            "shot": "ice"
+          },
+          {
+            "type": "footage",
+            "say": "আবার নিজে থেকেই বেঁচে ওঠে?",
+            "query": "wood frog waking",
+            "other": "frog blinking eye",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষের হাতের তালুর সমান, মাত্র সাত সেন্টিমিটার লম্বা এই উভচর প্রাণীটির রহস্য লুকিয়ে আছে তার রক্তের ভেতর।",
+            "query": "wood frog palm",
+            "other": "small frog hand",
+            "view": "close",
+            "value": "৭ সেমি",
+            "on": [
+              "সাত"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যখন শীতের কনকনে ঠাণ্ডা মাটি স্পর্শ করে,",
+            "query": "frost spreading soil",
+            "other": "freezing ground winter",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ব্যাঙের ত্বকের ভেতরের জলীয় অংশ জমতে শুরু করে।",
+            "query": "frost forming skin",
+            "other": "ice crystals spreading",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সাধারণ বরফের সূক্ষ্ম স্ফটিক বা ক্রিস্টাল ধারালো ছুরির মতো কোষের পর্দা ফুটো করে দেয়।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "বরফের সূক্ষ্ম স্ফটিক",
+                "icon": "❄️"
+              },
+              {
+                "text": "ধারালো প্রান্ত",
+                "icon": "🗡️"
+              },
+              {
+                "text": "কোষের পর্দা বিদীর্ণ",
+                "icon": "💥"
+              }
+            ],
+            "on": [
+              "সাধারণ",
+              "ধারালো",
+              "ফুটো"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "ফলে যেকোনো প্রাণী কোষের মারাত্মক ক্ষতিতে মারা পড়ে।",
+            "show": "forces",
+            "in_label": "বরফের চাপ",
+            "out_label": "কোষের প্রাচীর",
+            "wins": "in",
+            "on": [
+              "মারাত্মক",
+              "মারা"
+            ],
+            "icon": "🩸"
+          },
+          {
+            "type": "footage",
+            "say": "এই ধ্বংসলীলা ঠেকাতে ব্যাঙের যকৃৎ বা লিভার অবিশ্বাস্য এক রসায়ন তৈরি করে।",
+            "query": "frog internal anatomy",
+            "other": "frog dissection model",
+            "view": "close",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ত্বকে বরফের ছোঁয়া লাগার মাত্র কয়েক মিনিটের মধ্যে",
+            "query": "freezing frog skin",
+            "other": "ice frost leaf",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "লিভার শরীরের সব জমানো গ্লাইকোজেন ভেঙে রক্তে বিপুল পরিমাণ গ্লুকোজ বা চিনি ছড়িয়ে দেয়।",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "লিভার",
+              "icon": "🫀"
+            },
+            "to": {
+              "text": "রক্ত সংবহন",
+              "icon": "🩸"
+            },
+            "label": "গ্লুকোজ প্রবাহ",
+            "on": [
+              "লিভার",
+              "রক্তে",
+              "গ্লুকোজ"
+            ]
+          },
+          {
+            "type": "bars",
+            "say": "এই চিনির মাত্রা সাধারণ ব্যাঙের রক্তের চেয়ে প্রায় একশো গুণ বেশি হয়ে যায়।",
+            "items": [
+              {
+                "label": "সাধারণ ব্যাঙ",
+                "value": 1.0,
+                "display": "১ গুণ"
+              },
+              {
+                "label": "কাঠ ব্যাঙ",
+                "value": 100.0,
+                "display": "১০০ গুণ"
+              }
+            ]
+          },
+          {
+            "type": "body",
+            "say": "ঠিক যেমন পানিতে অতিরিক্ত চিনি বা লবণ মেশালে তা সহজে জমে শক্ত বরফ হয় না,",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "ব্যাঙের প্রতিটি কোষের ভেতরে থাকা তরলও এই চিনির প্রভাবে জমে যাওয়া থেকে রক্ষা পায়।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বাইরে বরফ",
+                "icon": "🧊"
+              },
+              {
+                "text": "কোষে ঘন তরল",
+                "icon": "🍯"
+              }
+            ],
+            "on": [
+              "কোষের",
+              "রক্ষা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "পানি জমে কেবল কোষের বাইরের ফাঁকা জায়গায়,",
+            "query": "ice crystals microscopic",
+            "other": "freezing cells microscope",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর কোষের ভেতরের অংশটি ঘন সিরাপের মতো তরল থাকে।",
+            "query": "thick syrup pouring",
+            "other": "viscous liquid gold",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একটি ফুটবল মাঠের মতো বিশাল এলাকায় ছড়িয়ে থাকা বরফের নিচে",
+            "query": "snowy forest floor",
+            "other": "alaska taiga snow",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই ব্যাঙটি শীতের দীর্ঘ ঘুমের মতো অসাড় পড়ে থাকে।",
+            "query": "wood frog snow",
+            "other": "frozen frog under leaf",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরপর বসন্তের আলো ফোটে।",
+            "query": "spring sunrise forest",
+            "other": "sun rays snow forest",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরফ গলতে শুরু করার সঙ্গে সঙ্গে বাইরে থেকে ভেতরে তাপ ঢুকতে থাকে।",
+            "query": "melting snow dripping",
+            "other": "snow melting moss",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অলৌকিকভাবে, বরফ গলার মাত্র কয়েক ঘণ্টার ব্যবধানে",
+            "query": "thawing wood frog",
+            "other": "frog thawing timelapse",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ব্যাঙের হৃৎপিণ্ড আবার নিজ থেকেই ধকধক করে পাম্প করতে শুরু করে।",
+            "query": "beating frog heart",
+            "other": "pulsing frog chest",
+            "view": "close",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চোখ মেলে ব্যাঙটি বরফের কোল ছেড়ে",
+            "query": "wood frog opening eyes",
+            "other": "wood frog head close",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এক লাফে শুকনো ডাঙায় উঠে যায়, যেন কিছুই ঘটেনি।",
+            "query": "wood frog jumping",
+            "other": "frog hop moss",
+            "view": "follow",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চিকিৎসাবিজ্ঞানীরা এখন এই ব্যাঙের রসায়ন ধার করে",
+            "query": "laboratory cryopreservation science",
+            "other": "medical research lab",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষের প্রতিস্থাপনের অঙ্গগুলোকে নষ্ট না করে দীর্ঘ সময় সংরক্ষণ করার চেষ্টা করছেন।",
+            "query": "organ transplant container",
+            "other": "medical organ preservation",
+            "view": "close",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো এমন বরফ-শীতল ঘুম থেকে জেগে ওঠার কথা কল্পনা করতে পারেন?",
+            "query": "wood frog portrait",
+            "other": "wood frog forest floor",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "হিমায়িত ব্যাঙের পুনর্জীবন",
+          "badge": "-২০° সেলসিয়াস!",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "মৃত্যুর পর ফিরে আসা",
+          "badge": "৭ মাস বরফ!",
+          "body": "earth"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Night Vigil",
+        "credits": [
+          "P.B.W. Frako-Term sp. z o.o. (CC BY 4.0), Crycooler - cold head",
+          "Harry Rose  from Dungog, Australia (CC BY 2.0), Digitaria eriantha plant11 NWS - Flickr - Mac",
+          "Daharja (CC BY 3.0), 2 6 2010 saddlehillfrosty",
+          "James St. John (CC BY 2.0), Ice on Blunt Run (15 November 2014) (Muskingu",
+          "DoWęg (CC BY 4.0), Ciekły kryształ",
+          "Vyacheslav Argenberg (CC BY 4.0), Ergaki, Taiga in Siberia, Coniferous forest, ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 359,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 363,
+      "video_file_id": "BAACAgUAAxkDAAIBa2svvucZRFBRalDFUrin7tA6yuYLAAKCIgACZbeAVURr2FvVEKATPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-26T10:33:08+00:00"
-      }
+        "requested": "2026-12-26T10:33:08+00:00",
+        "file_id": "CQACAgUAAxkDAAIBaWsvrrrjlQ0PM0KdHxxAzpnMCdv1AAJKIgACZbeAVcXCE-z93A-fPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBaWsvrrrjlQ0PM0KdHxxAzpnMCdv1AAJKIgACZbeAVcXCE-z93A-fPQQ",
+      "video_run": "51945911959",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBbGsvvugVDWKvhpuLnkGb_0v6caC1AAKDIgACZbeAVVf20n5NWSyEPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBbWsvvuotw6jF89S7_TDvxPbU6S0TAAKEIgACZbeAVT2Kc_B5lRjUPQQ"
     }
   },
   "learned": 739974
