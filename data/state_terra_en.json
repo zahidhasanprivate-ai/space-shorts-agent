@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235213,
-  "next_job_id": 33,
+  "next_job_id": 34,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -33,7 +33,8 @@
     "The Immortal Desert Welwitschia",
     "The migrating desert of Lençóis Maranhenses",
     "The Humongous Fungus of Oregon",
-    "The Bleeding Rock of Chile (Pyura chilensis)"
+    "The Bleeding Rock of Chile (Pyura chilensis)",
+    "The Spider Silk Bridge of Peru"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -67,7 +68,8 @@
       "16:20"
     ],
     "2026-12-26": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -10564,13 +10566,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBWWsvJ3AT37WheMyL9Iz1O6DqK5PIAAIVJQACwqB5VZboBEMkUxu2PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBWmsvJ3Hx7yg8HAwXHFOAYPT96Z7KAAIWJQACwqB5VQMz2YarK_HcPQQ"
+    },
+    "33": {
+      "id": "33",
+      "status": "cloning",
+      "created": "2026-12-26T05:54:32+00:00",
+      "script": {
+        "topic": "The Spider Silk Bridge of Peru",
+        "titles": [
+          "How Do Inca Rope Bridges Survive Every Year?",
+          "The Grass Bridge Rebuilt Every Single Year",
+          "Walking Across a Bridge Made Entirely of Grass"
+        ],
+        "thumbnail_ideas": [
+          "Inca bridge over deep canyon, Q'eswachaka bridge, 3 words",
+          "People weaving grass rope on cliff, Q'eswachaka bridge, 3 words"
+        ],
+        "script": "You stand on a swaying bridge woven entirely from grass, hanging sixty feet above a roaring river. How does this fragile green rope handle the weight of heavy humans without snapping? Every June in the high Andes of Peru, local villagers gather at a steep mountain canyon. They bring thousands of strands of wild ichu grass, a tough plant that survives freezing mountain winds. First, women braid the grass into thin, sturdy cords. Men twist these cords together into massive cables as thick as a human thigh. Four hundred workers descend into the gorge with the old bridge still hanging from stone anchors. They cut the frayed old ropes, and the weathered structure plunges down into the rushing water below. Workers on opposite cliffs tie the new grass cables to heavy stone anchors built by the Incas five hundred years ago. Two men crawl across the thin starter lines, dragging the heavy main cables behind them to the other side. They pull the thick floor ropes taut and lash wooden slats across them to form a narrow walkway. You take your first step onto the brand-new bridge, feeling the grass fibers flex beneath your boots. Strong plant fibers hold your entire weight because inner strands lock tightly together under heavy pressure, just like a twisted steel cable. This living bridge lasts exactly twelve months before rain and wind rot the grass fibers away. Villagers return every year to repeat the ancient ritual, keeping a lost empire's engineering alive. Which ancient wonder would you want to walk across?",
+        "description": "Discover the incredible Q'eswachaka bridge in Peru, an ancient Inca rope bridge made entirely of grass that is completely rebuilt by hand every single year.",
+        "tags": [
+          "Inca bridge",
+          "Q'eswachaka",
+          "Peru bridge",
+          "grass bridge",
+          "Andes mountains",
+          "ancient engineering",
+          "Inca architecture",
+          "bridge rebuilding",
+          "travel Peru",
+          "mountain wonders"
+        ],
+        "image_queries": [
+          "Qeswachaka bridge canyon",
+          "Andes mountains Peru",
+          "ichu grass field",
+          "women braiding grass rope",
+          "thick grass cables",
+          "canyon river view",
+          "cutting old bridge rope",
+          "Inca stone anchor",
+          "workers crossing canyon rope",
+          "wooden bridge slats",
+          "walking on rope bridge",
+          "Andean village workers"
+        ],
+        "title": "How Do Inca Rope Bridges Survive Every Year?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cultural_depictions_of_spiders",
+          "https://en.wikipedia.org/wiki/List_of_folk_songs_by_Roud_number"
+        ]
+      },
+      "script_msg_id": 351,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T05:54:34+00:00"
+      }
     }
   },
-  "learned": 739974,
-  "slot_tries": {
-    "day": "2026-12-26",
-    "slot": "11:20",
-    "count": 1,
-    "at": 1798263154
-  }
+  "learned": 739974
 }
