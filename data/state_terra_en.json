@@ -10857,7 +10857,7 @@
     },
     "34": {
       "id": "34",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T10:49:04+00:00",
       "script": {
         "topic": "The Smoking Ice Towers of Mount Erebus",
@@ -10902,18 +10902,401 @@
         "sources": [
           "https://en.wikipedia.org/wiki/List_of_accidents_and_incidents_involving_commercial_aircraft",
           "https://en.wikipedia.org/wiki/List_of_disasters_in_Great_Britain_and_Ireland_by_death_toll"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "volcano eruption steam",
+            "view": "wide",
+            "pace": "fast",
+            "say": "On the frozen slopes of Antarctica’s most active volcano,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ice cave pillar",
+            "view": "close",
+            "pace": "fast",
+            "label": "ice towers",
+            "say": "hundreds of hollow ice towers rise sixty feet into the sky,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "volcano fumarole steam vent",
+            "view": "close",
+            "pace": "fast",
+            "say": "puffing hot volcanic steam like factory chimneys.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "hot water",
+            "to_label": "ice wall",
+            "parts": [
+              "before",
+              "the change"
+            ],
+            "on": [
+              "boiling",
+              "solid ice"
+            ],
+            "say": "How does boiling volcanic heat build towering chimneys made of solid ice, instead of melting them to slush?"
+          },
+          {
+            "type": "shot",
+            "lat": -77.53,
+            "lon": 167.17,
+            "label": "Mount Erebus",
+            "say": "You are standing on Mount Erebus,",
+            "shot": "globe"
+          },
+          {
+            "type": "explain",
+            "show": "depth",
+            "items": [
+              {
+                "text": "surface ice",
+                "display": "0 ft",
+                "icon": "🗿",
+                "depth": 0.0
+              },
+              {
+                "text": "molten rock lake",
+                "display": "12,000 ft",
+                "icon": "🔥",
+                "depth": 3658.0
+              }
+            ],
+            "on": [
+              "twelve thousand feet",
+              "Ross Sea"
+            ],
+            "say": "twelve thousand feet above the Ross Sea on the edge of Antarctica."
+          },
+          {
+            "type": "footage",
+            "query": "bubbling lava lake",
+            "view": "wide",
+            "label": "molten rock lake",
+            "say": "Deep beneath your boots churns a rare, open lake of molten rock,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 2000.0,
+            "ref_value": 70.0,
+            "display": "2,000 °F",
+            "ref_display": "70 °F",
+            "label": "lava lake",
+            "ref_label": "room temp",
+            "parts": [
+              "room temp",
+              "lava lake"
+            ],
+            "on": [
+              "nearly",
+              "degrees Fahrenheit"
+            ],
+            "say": "bubbling day and night at nearly two thousand degrees Fahrenheit."
+          },
+          {
+            "type": "footage",
+            "query": "blizzard snow mountain",
+            "view": "wide",
+            "pace": "fast",
+            "say": "High above ground, the brutal polar wind rips across the mountainside",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": -50.0,
+            "ref_value": 32.0,
+            "display": "-50 °F",
+            "ref_display": "32 °F",
+            "label": "polar wind",
+            "ref_label": "freezing",
+            "parts": [
+              "freezing",
+              "polar wind"
+            ],
+            "on": [
+              "minus",
+              "degrees"
+            ],
+            "say": "at minus fifty degrees, cold enough to freeze an open cup of hot tea before it hits the snow."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "volcanic heat",
+            "out_label": "polar cold",
+            "wins": "out",
+            "parts": [
+              "in",
+              "out"
+            ],
+            "on": [
+              "violent",
+              "right"
+            ],
+            "say": "These two violent opposites collide right beneath your feet.",
+            "icon": "⚡"
+          },
+          {
+            "type": "footage",
+            "query": "geothermal steam vent",
+            "view": "close",
+            "say": "Magma deep inside the volcano boils trapped underground water,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "rising volcanic steam",
+            "view": "wide",
+            "say": "turning it into blistering steam.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "heat pressure",
+            "out_label": "rock cracks",
+            "wins": "in",
+            "parts": [
+              "in",
+              "out"
+            ],
+            "on": [
+              "intense",
+              "fissures"
+            ],
+            "say": "Pressurized by the intense heat, this vapor forces its way upward through cracks and fissures in the dark volcanic rock.",
+            "icon": "🔥"
+          },
+          {
+            "type": "footage",
+            "query": "steam hitting cold air",
+            "view": "close",
+            "say": "The second this scalding steam breaches the surface, it slams directly into the sub-zero polar air.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "steam vapor",
+            "to_label": "flash freeze",
+            "parts": [
+              "before",
+              "the change"
+            ],
+            "on": [
+              "outer edges",
+              "second"
+            ],
+            "say": "The outer edges of the vapor flash-freeze against the lip of the hole in less than a second."
+          },
+          {
+            "type": "footage",
+            "query": "volcanic fumarole ice",
+            "view": "follow",
+            "say": "Fresh steam continues to roar up through the center,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "rime ice buildup",
+            "view": "close",
+            "say": "while the outer rim stacks thicker with fresh coats of rime ice.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "hot air",
+              "icon": "🔥"
+            },
+            "to": {
+              "text": "cold air",
+              "icon": "♄️"
+            },
+            "label": "exhaust draft",
+            "parts": [
+              "from",
+              "to",
+              "label"
+            ],
+            "on": [
+              "exhaust pipe",
+              "draft"
+            ],
+            "say": "The hollow core acts like an exhaust pipe: because hot air is lighter than cold air, it rushes upward in a relentless draft that keeps the vent unclogged."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "hot drip",
+                "icon": "🔥"
+              },
+              {
+                "text": "ice hardening",
+                "icon": "❄️"
+              },
+              {
+                "text": "hollow cylinder",
+                "icon": "🗿"
+              }
+            ],
+            "on": [
+              "candle wax",
+              "cylinder"
+            ],
+            "say": "Picture hot candle wax building upward as every new drip hardens into a tall, hollow cylinder."
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "height",
+            "value": 60.0,
+            "ref_value": 50.0,
+            "display": "60 ft",
+            "ref_display": "50 ft",
+            "label": "ice tower",
+            "ref_label": "5-story building",
+            "parts": [
+              "5-story",
+              "60"
+            ],
+            "on": [
+              "60",
+              "5-story"
+            ],
+            "say": "Over decades of steady venting, these ice towers grow sixty feet tall, rising higher than a five-story apartment building."
+          },
+          {
+            "type": "footage",
+            "query": "scientist lowering rope into cave",
+            "view": "wide",
+            "say": "When scientists lowered climbing ropes down into these smoking spires,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "glowing blue ice cave",
+            "view": "reveal",
+            "say": "they uncovered an even stranger world hidden beneath the snow.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "The rising heat melts the surrounding glacier from the inside out, hollowing out vast labyrinths of glowing blue caves.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "warm cave interior ice",
+            "view": "wide",
+            "say": "Step inside from the deadly storm, and the air feels as mild as a warm bathroom after a shower, hovering just above freezing.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "microscopic bacteria water",
+            "view": "close",
+            "label": "microbes",
+            "say": "In this sheltered warmth, completely isolated from sunlight, unique microbes thrive by feeding on volcanic gas.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "Mount Erebus rises over four times higher than the tallest skyscraper on Earth, yet its greatest wonder is sculpted purely from frozen breath.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice chimney steam vent",
+            "view": "close",
+            "say": "Would you dare to climb down inside one of these smoking ice chimneys?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "SMOKING ICE TOWERS",
+          "badge": "60 ft",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "FROZEN VOLCANO SECRETS",
+          "badge": "2000 °F",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "fire",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "owamux (CC BY 2.0), Mount Erebus on Ross Island, Antarctica",
+          "Giorgio Galeotti  / Panoramio Contributo (CC BY 4.0), Fumarole in the Mutnovsky Volcano - Kamčatka,",
+          "James St. John (CC BY 2.0), GGCGNN073 fumarole (14 June 2023)",
+          "Giles Laurent (CC BY 4.0), 001 Volcano eruption of Litli-Hrútur in Icela",
+          "jeaneeem (CC BY 2.0), Mount Erebus Aerial 2",
+          "Alasdair Turner, GOLF 4-3-9 Antarctica E (CC BY 4.0), SaunaIceTower",
+          "Alan Light (CC BY 2.0), Mount Erebus seen from Pegasus Field",
+          "Ns takes photos (CC BY 4.0), Microscopic Life",
+          "David Ratledge (CC BY 4.0), Rime Ice on Tree Tips - Cherohala Skyway, Ten",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 362,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 366,
+      "video_file_id": "BAACAgUAAxkDAAIBbmsvwiup5Tkh8HbpP2XD4qsWJdPvAAIGJwACwqCBVaD-PkO86vPtPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-26T10:49:06+00:00"
-      }
+        "requested": "2026-12-26T10:49:06+00:00",
+        "file_id": "CQACAgUAAxkDAAIBbGsvuaQB-irfW2bkWBNy8pR62Nr_AAL0JgACwqCBVb56fJXACJ7rPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBbGsvuaQB-irfW2bkWBNy8pR62Nr_AAL0JgACwqCBVb56fJXACJ7rPQQ",
+      "video_run": "51951032103",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBb2svwixYCJLhg_KbUI_bT9Yq50nmAAIHJwACwqCBVRLbhLZXoegZPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBcGsvwi5mGO2XkFK19GfgfDdnnE_RAAIIJwACwqCBVb_PwU7S-BLkPQQ"
     }
   },
   "learned": 739974
