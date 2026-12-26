@@ -12296,7 +12296,7 @@
     },
     "51": {
       "id": "51",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T00:21:26+00:00",
       "script": {
         "topic": "The mystery of Tabby's Star flickering",
@@ -12341,18 +12341,320 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Disrupted_planet",
           "https://en.wikipedia.org/wiki/List_of_films_with_post-credits_scenes_(2020s)"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "একটি নক্ষত্র হঠাৎ করে তার আলোর ২২ শতাংশ হারিয়ে ফেলল,",
+            "value": "২২%",
+            "on": [
+              "২২"
+            ],
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "query": "solar shadow",
+            "other": "eclipse shadow space",
+            "view": "wide",
+            "pace": "fast",
+            "say": "যেন কেউ তার সামনে বিশাল কোনো পর্দা টেনে দিয়েছে!",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "blue_star",
+            "say": "আপনি কি ভেবে দেখেছেন, প্রাকৃতিক কোনো মহাজাগতিক বস্তু কি এত বড় হতে পারে",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "query": "sun transit eclipse",
+            "other": "mercury transit sun",
+            "view": "close",
+            "say": "যে একটি নক্ষত্রকে প্রায় পুরোপুরি ঢেকে ফেলবে?",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "আমাদের পরিচিত নক্ষত্রগুলো সাধারণত গোল হয় এবং স্থির গতিতে জ্বলে।"
+          },
+          {
+            "type": "footage",
+            "query": "Kepler space telescope",
+            "label": "কেপলার দূরবীক্ষণ",
+            "other": "Kepler satellite orbit",
+            "view": "follow",
+            "say": "কিন্তু কেআইসি ৮৪৬২৮৫২ নামক এই তারাটি অদ্ভুত আচরণ করে।",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 22.0,
+            "display": "২২%",
+            "label": "আলো হ্রাস",
+            "on": [
+              "হঠাৎ",
+              "২২"
+            ],
+            "say": "হঠাৎ করেই এর আলো ২২ শতাংশ কমে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "airplane shadow ground",
+            "other": "aircraft flyover shadow",
+            "view": "top",
+            "say": "ভাবুন তো, একটি ফুটবল মাঠের ওপর দিয়ে একটি বিশাল বিমান উড়ে গেলে যেমন ছায়া পড়ে,",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "exoplanet",
+            "say": "এই তারার ক্ষেত্রেও তেমনটি ঘটে।"
+          },
+          {
+            "type": "footage",
+            "query": "Jupiter planet rotation",
+            "label": "বৃহস্পতি গ্রহ",
+            "other": "Jupiter flyby Juno",
+            "view": "close",
+            "say": "এটি কোনো সাধারণ গ্রহ নয়।",
+            "body": "blue_star"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "বৃহস্পতির ছায়া",
+                "value": 1.0,
+                "display": "১%"
+              },
+              {
+                "label": "ট্যাবি স্টারে হ্রাস",
+                "value": 22.0,
+                "display": "২২%"
+              }
+            ],
+            "say": "বৃহস্পতি গ্রহও যদি এই তারার সামনে দিয়ে যেত, তবে আলোর পরিমাণ কমত মাত্র ১ শতাংশ।"
+          },
+          {
+            "type": "footage",
+            "query": "light curve graph",
+            "label": "আলোর লেখচিত্র",
+            "other": "astronomy data screen",
+            "view": "close",
+            "say": "এখানে আলো কমছে অনেক বেশি এবং অনিয়মিতভাবে।",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "মহাকাশ বিজ্ঞানীরা প্রথমে ভেবেছিলেন এটি হয়তো কোনো ধূলিকণার মেঘ।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "force",
+            "ref_value": 100.0,
+            "ref_display": "১০০%",
+            "ref_label": "স্বাভাবিক আলো",
+            "value": 78.0,
+            "display": "৭৮%",
+            "label": "ধূলিকণার বাধা",
+            "on": [
+              "ধূলিকণা",
+              "ধীরে"
+            ],
+            "say": "কিন্তু ধূলিকণা আলো আটকে দিলে তার উজ্জ্বলতা ধীরে কমে এবং ধীরে বাড়ে।"
+          },
+          {
+            "type": "footage",
+            "query": "infrared space telescope",
+            "other": "WISE spacecraft",
+            "view": "follow",
+            "say": "এখানে আলো কমছে হঠাৎ এবং অদ্ভুত কোণ থেকে।",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "astronomer observatory nighttime",
+            "other": "observatory dome night",
+            "view": "wide",
+            "pace": "slow",
+            "say": "বিজ্ঞানীরা এরপর অন্য একটি সম্ভাবনা খতিয়ে দেখলেন।",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "নক্ষত্র",
+                "body": "blue_star"
+              },
+              {
+                "text": "সোলার সংগ্রাহক",
+                "icon": "🛰️"
+              },
+              {
+                "text": "শক্তি সঞ্চয়",
+                "icon": "⚡"
+              }
+            ],
+            "on": [
+              "এলিয়েনরা",
+              "সোলার",
+              "বলয়"
+            ],
+            "say": "এলিয়েনরা কি এই তারার চারপাশে বিশাল কোনো সোলার প্যানেলের বলয় তৈরি করেছে?"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "নক্ষত্র",
+              "body": "blue_star"
+            },
+            "to": {
+              "text": "এলিয়েন কাঠামো",
+              "icon": "🛸"
+            },
+            "label": "তারার শক্তি গ্রহণ",
+            "on": [
+              "তারা",
+              "শক্তি",
+              "কাঠামো"
+            ],
+            "say": "তারা হয়তো এই নক্ষত্রটির পুরো শক্তি ব্যবহার করতে একটি বিশাল কাঠামো নির্মাণ করেছে।"
+          },
+          {
+            "type": "footage",
+            "query": "solar array satellite",
+            "label": "মহাকাশ সৌর প্যানেল",
+            "other": "space solar panels",
+            "view": "wide",
+            "say": "একে বলা হয় ডাইসন স্ফিয়ার।",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "asteroid",
+            "say": "এই কাঠামোটি তৈরি করলে আলো এভাবেই মাঝে মাঝে ঢাকা পড়ে যেতে পারে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "comet",
+            "say": "যদিও বর্তমানে অধিকাংশ গবেষক মনে করেন এটি হয়তো নক্ষত্রের ধ্বংসাবশেষ বা বিশাল কোনো ধূমকেতুর দল।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "ধূমকেতুর সংঘর্ষ",
+                "body": "comet"
+              },
+              {
+                "text": "বিশাল ধূলিমেঘ",
+                "icon": "💨"
+              },
+              {
+                "text": "আলো আড়াল",
+                "body": "blue_star"
+              }
+            ],
+            "on": [
+              "তারা",
+              "প্রচুর",
+              "আড়াল"
+            ],
+            "say": "তারা ভেঙে গিয়ে প্রচুর ধূলিকণা তৈরি করেছে যা নক্ষত্রকে আড়াল করছে।"
+          },
+          {
+            "type": "footage",
+            "query": "Arecibo observatory",
+            "label": "আরেসিবো মানমন্দির",
+            "other": "radio telescope array",
+            "view": "wide",
+            "pace": "slow",
+            "say": "এখনো পর্যন্ত কোনো এলিয়েন সিগন্যাল পাওয়া যায়নি।",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "deep space galaxy",
+            "other": "distant stars space",
+            "view": "wide",
+            "pace": "slow",
+            "say": "তবে রহস্যটি পুরোপুরি সমাধান হয়নি।",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "এটি আমাদের মনে করিয়ে দেয় যে মহাকাশে এখনো এমন অনেক কিছু আছে যা আমাদের ধারণার বাইরে।"
+          },
+          {
+            "type": "footage",
+            "query": "starry night silhouette",
+            "other": "stargazer night sky",
+            "view": "wide",
+            "pace": "slow",
+            "mark": "question",
+            "say": "আপনার কি মনে হয়, এই রহস্যময় আলোর আড়ালে কি আসলেই অন্য কোনো প্রাণীর কারিগরি আছে?",
+            "body": "blue_star"
+          }
+        ],
+        "thumbnail": {
+          "text": "মহাকাশে এলিয়েন কাঠামো?",
+          "badge": "২২% আলো উধাও!",
+          "body": "blue_star"
+        },
+        "thumbnail2": {
+          "text": "ট্যাবি স্টারের রহস্য",
+          "badge": "ডাইসন স্ফিয়ার?",
+          "body": "sun"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Lost Frontier",
+        "credits": [
+          "Chris Amelung (CC BY 2.0), Arecibo Observatory (C. Amelung) 3 - Flickr",
+          "ESO (CC BY 4.0), Night at Paranal Observatory (paranal-7704)",
+          "NASA, ESA, R. Ellis (Caltech), and the H (CC BY 3.0), High-redshift galaxy candidates in the Hubble",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 872,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 876,
+      "video_file_id": "BAACAgUAAxkDAAIDbGsvIz7a2llxI4eHyb7rZv1A-g7SAAK3IwACqXWBVVjxEF6Hs1WKPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-26T00:21:28+00:00"
-      }
+        "requested": "2026-12-26T00:21:28+00:00",
+        "file_id": "CQACAgUAAxkDAAIDamsvGLDQ9ivCiQ5RKfFAHSxOc4deAAKvIwACqXWBVb6gM0DvNeWMPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDamsvGLDQ9ivCiQ5RKfFAHSxOc4deAAKvIwACqXWBVb6gM0DvNeWMPQQ",
+      "video_run": "51877851994",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDbWsvIz-77OFRMSVBtHcF130qLq6hAAK4IwACqXWBVeGTAmLwa2McPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDbmsvI0BlXCuIGozK_uG--jXzO0PPAAK5IwACqXWBVauv4Kb1J5wkPQQ"
     }
   },
   "settings": {
