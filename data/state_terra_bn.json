@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383644,
-  "next_job_id": 32,
+  "next_job_id": 33,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -32,14 +32,10 @@
     "The Brinicle: Underwater Finger of Death",
     "The Great Blue Hole of Belize",
     "The singing sands of the Taklamakan Desert",
-    "The Giant Sinkhole of Xiaozhai Tiankeng"
+    "The Giant Sinkhole of Xiaozhai Tiankeng",
+    "The Glowing Waves of Bioluminescence"
   ],
   "slots_done": {
-    "2026-12-19": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-20": [
       "06:25",
       "11:25",
@@ -69,6 +65,9 @@
       "06:25",
       "11:25",
       "16:25"
+    ],
+    "2026-12-26": [
+      "06:25"
     ]
   },
   "jobs": {
@@ -8963,6 +8962,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBS2suZPvVRbTgLyTBvX7BFjsqWJxNAAKOIwACZbdwVf91SBCrT-z6PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBTGsuZPwZOR1R7QABl1Npxr6sZVs61gACjyMAAmW3cFU7cYds8du1oT0E"
+    },
+    "32": {
+      "id": "32",
+      "status": "cloning",
+      "created": "2026-12-26T00:34:29+00:00",
+      "script": {
+        "topic": "The Glowing Waves of Bioluminescence",
+        "titles": [
+          "সমুদ্রের পানি কেন মাঝরাতে নীল রঙের আলো ছড়ায়?",
+          "রাতের সমুদ্র সৈকতে জ্বলজ্বল করা এই নীল আলোর রহস্য",
+          "প্রকৃতির জাদুকরী আলো: কেন সমুদ্র সৈকতে নীল আভা দেখা যায়?"
+        ],
+        "thumbnail_ideas": [
+          "A person's hand touching glowing blue water at night, text: 'জ্বলন্ত নীল সমুদ্র'",
+          "Waves crashing at night glowing bright neon blue, text: 'রহস্যময় নীল আলো'"
+        ],
+        "script": "মাঝরাতে সমুদ্র সৈকতে পা রাখলেই দেখবেন আপনার প্রতিটি পদচিহ্ন নীল রঙে জ্বলজ্বল করছে! কেন এই শান্ত পানি হঠাৎ অন্ধকার রাতে নিয়ন আলোর মতো জ্বলে ওঠে? এই রহস্যময় আলোর উৎস হলো ডাইনোফ্ল্যাজেলেটস নামক এক অণুবীক্ষণিক জীব। এরা খালি চোখে দেখা যায় না, তবে এক ফোঁটা পানিতে এদের সংখ্যা থাকে হাজার হাজার। প্রতিটি জীব একটি ব্যাটারির মতো কাজ করে। সূর্যের আলো থেকে নয়, এরা রাসায়নিক শক্তি জমিয়ে রাখে নিজের শরীরে। বাইরের কোনো আঘাত পেলে বা পানির স্রোতে এরা উত্তেজিত হয়ে পড়ে। এর পেছনে লুকিয়ে আছে এক রাসায়নিক বিক্রিয়া। লুসিফেরিন নামের একটি পদার্থ অক্সিজেনের সাথে মিশে তৈরি করে এই নীল আলো। ঠিক যেভাবে একটি জোনাকি পোকা পেটের ভেতরে আলো জ্বালায়, এরাও ঠিক একইভাবে আলো ছড়ায়। এখন ভাবুন, সমুদ্রের বিশাল ঢেউ যখন উপকূলে আছড়ে পড়ে, তখন কী ঘটে? লক্ষ কোটি ডাইনোফ্ল্যাজেলেটস একসাথে জ্বলে ওঠে, ফলে পুরো সমুদ্র সৈকত নীল আগুনের মতো দেখা যায়। এই বিশালতা বোঝার জন্য কল্পনা করুন, একটি ফুটবল মাঠের পুরো ঘাস যদি একসাথে জোনাকির আলোয় জ্বলে ওঠে, তবে কেমন দেখাবে? ঠিক তেমনই এক অবিশ্বাস্য দৃশ্য তৈরি হয় এই সূক্ষ্ম জীবগুলোর কারণে। মাছ বা অন্য কোনো শিকারি যখন এদের খেতে আসে, তখন এই হঠাৎ জ্বলে ওঠা আলো তাদের ভয় পাইয়ে দেয়। শিকারি প্রাণীটি অবাক হয়ে পিছিয়ে যায় আর এই সুযোগে ক্ষুদ্র জীবগুলো নিজেকে রক্ষা করে। আপনি যদি আজ রাতে এমন কোনো সৈকতে হাঁটতেন, তবে আপনার পায়ের নিচে প্রতিটি ঢেউ যেন এক একটি নক্ষত্র হয়ে ফুটে উঠত। প্রকৃতির এই জাদুকরী আলো দেখার অনুভূতি হবে স্বপ্নের মতো। বিজ্ঞানের ভাষায় একে বলা হয় বায়োলুমিনেসেন্স বা জৈব আলোক বিকিরণ। এরা পানির শান্ত ছন্দ আর আপনার পায়ের চাপে সাড়া দিয়ে আমাদের উপহার দেয় এক জাদুকরী রাত। আপনি কি কখনো সমুদ্রের এমন কোনো নীল আলোর জাদু নিজ চোখে দেখেছেন?",
+        "description": "সমুদ্রের নীল আলোর রহস্যময় এই ঘটনাটি ঘটে ডাইনোফ্ল্যাজেলেটস নামক অণুবীক্ষণিক জীবের কারণে। কেন এবং কীভাবে এই জীবগুলো সমুদ্রের পানিকে আলোকিত করে তোলে, তা নিয়েই আজকের ভিডিও।",
+        "tags": [
+          "Bioluminescence",
+          "সমুদ্র",
+          "নীল আলো",
+          "প্রকৃতি",
+          "বিজ্ঞান",
+          "ডাইনোফ্ল্যাজেলেটস",
+          "সমুদ্র সৈকত",
+          "Ocean Mystery",
+          "Natural Phenomena",
+          "Bangla Science"
+        ],
+        "image_queries": [
+          "glowing blue waves at night",
+          "microscopic dinoflagellates",
+          "bioluminescent plankton under microscope",
+          "glowing footprints on beach",
+          "blue bioluminescence wave crashing",
+          "glowing water in hand",
+          "neon blue sea at night",
+          "glowing tide",
+          "marine bioluminescence",
+          "glowing waves aerial view",
+          "night beach glowing sand",
+          "bioluminescent ocean waves"
+        ],
+        "title": "সমুদ্রের পানি কেন মাঝরাতে নীল রঙের আলো ছড়ায়?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Bioluminescence",
+          "https://en.wikipedia.org/wiki/Light"
+        ]
+      },
+      "script_msg_id": 337,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-26T00:34:30+00:00"
+      }
     }
   },
   "learned": 739974
