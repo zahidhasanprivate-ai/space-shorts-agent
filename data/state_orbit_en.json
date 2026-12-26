@@ -9663,7 +9663,7 @@
     },
     "32": {
       "id": "32",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T00:24:43+00:00",
       "script": {
         "topic": "When Galaxies Collide: The Fate of Earth",
@@ -9708,19 +9708,270 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
           "https://en.wikipedia.org/wiki/Timeline_of_the_far_future"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Andromeda galaxy",
+            "view": "wide",
+            "say": "A titan galaxy containing one trillion stars is rushing directly toward us at two hundred and fifty thousand miles per hour.",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "night sky constellations",
+            "view": "wide",
+            "say": "Right now, the Andromeda galaxy sits as a tiny faint smudge in our night sky,",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "galaxy",
+            "orbiter": "galaxy",
+            "say": "but gravity gives our two cosmic cities about a fifty percent chance of a violent head-on crash.",
+            "shot": "gravity"
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "What will actually happen to Earth if these vast star systems merge right above our heads?"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "say": "In millions of years, Andromeda could grow from a pale spot into a towering wall of light across the night sky."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "galaxy",
+            "say": "Gravity pulls the outer edges of both galaxies first."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "Gas clouds slam into each other at millions of miles per hour."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "gas",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "spread gas",
+            "to_label": "dense gas",
+            "on": [
+              "This",
+              "violent"
+            ],
+            "say": "This violent crushing squeezes massive pockets of hydrogen gas together."
+          },
+          {
+            "type": "body",
+            "say": "The compressed gas gets denser and hotter until nuclear fusion ignites, sparking billions of new bright blue stars all at once.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "You might picture stars smashing together like colliding cars, but the reality is stranger."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "stars",
+                "icon": "⭐"
+              },
+              {
+                "text": "empty space",
+                "icon": "🌑"
+              }
+            ],
+            "on": [
+              "Stars"
+            ],
+            "say": "Stars are tiny compared to the empty space around them."
+          },
+          {
+            "type": "body",
+            "say": "Imagine our Sun as a simple ping-pong ball sitting on a table.",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "On that same scale, the nearest star, Proxima Centauri, would sit seven hundred miles away,",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "mars",
+            "from_label": "New York",
+            "to_label": "Chicago",
+            "say": "about the distance from New York City to Chicago."
+          },
+          {
+            "type": "footage",
+            "query": "interacting galaxies",
+            "view": "wide",
+            "other": "Hubble galaxy photo",
+            "body": "galaxy",
+            "say": "That means two entire galaxies can pass directly through each other like ghosts in a room."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "wins": "in",
+            "on": [
+              "Even"
+            ],
+            "say": "Even though individual stars rarely crash, their orbits get thrown completely out of order.",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Andromeda gravity",
+            "out_label": "solar momentum",
+            "wins": "in",
+            "say": "Gravity from Andromeda grips our solar system like a massive invisible hand.",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "helix",
+            "say": "It slingshots our Sun into a brand-new path, dragging Earth along for the ride."
+          },
+          {
+            "type": "footage",
+            "query": "night sky time-lapse",
+            "view": "wide",
+            "say": "The night sky will reshape itself every thousand years.",
+            "body": "galaxy",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "say": "A glowing river of stars will sweep across your view, stretching higher than Mount Everest stacked eighty thousand times."
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "separate spirals",
+                "display": "0 years",
+                "body": "galaxy"
+              },
+              {
+                "text": "first swing past",
+                "display": "500M years",
+                "body": "galaxy"
+              },
+              {
+                "text": "Milkomeda elliptical",
+                "display": "2B years",
+                "body": "galaxy"
+              }
+            ],
+            "say": "Over two billion years, the two galaxies could swing past each other, turn around, and merge into one single, massive elliptical galaxy nicknamed Milkomeda."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "spiral arms",
+              "body": "galaxy"
+            },
+            "to": {
+              "text": "central black hole",
+              "body": "black_hole"
+            },
+            "label": "gas swept inward",
+            "say": "The collision strips away the old spiral arms and sweeps all remaining gas into the central supermassive black holes."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "galaxy",
+            "say": "Those giant black holes will circle each other, sink to the new center, and swallow millions of stars before fusing into one super-giant monster."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Earth will survive the crash unharmed because space is mostly empty,"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "but our solar system will end up living in a completely transformed, star-filled cosmic home."
+          },
+          {
+            "type": "footage",
+            "query": "astronomer telescope monitor",
+            "view": "close",
+            "say": "Would you want to stand on Earth to watch our sky tear apart and rebuild itself?",
+            "body": "galaxy",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "OUR GALAXY COLLIDES",
+          "badge": "250K MPH",
+          "body": "galaxy"
+        },
+        "thumbnail2": {
+          "text": "EARTH IN THE CRASH",
+          "badge": "1 TRILLION",
+          "body": "earth"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Hero Down",
+        "credits": [
+          "Adam Evans , rotation, crop, strech by   (CC BY 2.0), Andromeda Galaxy (with h-alpha) stretched",
+          "European Space Agency (CC BY-SA 3.0 igo), Globular clusters and dwarf galaxies orbiting the Milky Way ESA393099.",
+          "ESA/Webb, NASA &amp; CSA, A. Leroy (CC BY 4.0), Striking star clusters and irregular clumps (potm2608a).webm",
+          "ESO/Digitized Sky Survey 2/N. Risinger (skysurvey.org) Music: Johan B. Monell (w (CC BY 4.0), Close-up view of the surroundings of the interacting galaxy NGC 5291 (",
+          "Giles Laurent (CC BY-SA 4.0), Air traffic in the Swiss night sky as seen from Oeschinensee Video by ",
+          "ESO/VST, crop by  User:Pelligton (CC BY 4.0), VST snaps the blue luminous variable VHK 83",
+          "F. Winkler/Middlebury College, the MCELS (CC BY 4.0), Small Magellanic Cloud (noao0601a)",
+          "ESA/Hubble &amp; NASA, C. Murray (CC BY 4.0), Cosmic cloudscape (potw2506a)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 379,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 383,
+      "video_file_id": "BAACAgUAAxkDAAIBf2svQ798qW5tKoKA2DUFueG0DHO8AALGIgACgSd4VfQAAa3MJ2Ur-j0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-26T02:13:34+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBfWsvOwtyXj3EBtkrKTeSkOB_1cHGAAKdIgACgSd4VbAWPcEKtBxMPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBfWsvOwtyXj3EBtkrKTeSkOB_1cHGAAKdIgACgSd4VbAWPcEKtBxMPQQ",
+      "video_run": "51893491662",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBgGsvQ8CWGlz7J5spMnBYpeUe5XpgAALHIgACgSd4VZXg4c-_qKxyPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBgWsvQ8EnyXE1maOz8xYROO9XMEiXAALIIgACgSd4VRZCtsVZ4krRPQQ"
     }
   },
   "reading": {
