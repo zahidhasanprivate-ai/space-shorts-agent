@@ -9334,7 +9334,7 @@
     },
     "33": {
       "id": "33",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-26T05:31:27+00:00",
       "script": {
         "topic": "The moving rocks of Death Valley (Sailing Stones)",
@@ -9381,18 +9381,332 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Sailing_stones",
           "https://en.wikipedia.org/wiki/Racetrack_Playa"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "ডেথ ভ্যালির এক বিশাল সমতল ভূমি,",
+            "query": "sailing stone track",
+            "label": "রেসট্র্যাক প্লায়া",
+            "other": "moving rock desert",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যেখানে পাথরগুলো নিজে নিজেই হেঁটে বেড়ায়!",
+            "query": "sliding rock desert",
+            "other": "death valley stone trail",
+            "view": "follow",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকতেন,",
+            "query": "cracked desert playa",
+            "other": "dry cracked mud flat",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তবে কি দেখতে পেতেন এই পাথরদের নড়তে?",
+            "query": "solitary boulder desert",
+            "other": "boulder dry mud",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কেন এই ভারী পাথরগুলো মাইলের পর মাইল রাস্তা পাড়ি দিয়ে যায়,",
+            "query": "long rock trail playa",
+            "other": "sailing rock trail",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেই রহস্যই আজ উন্মোচন করব।",
+            "query": "racetrack playa aerial",
+            "label": "ডেথ ভ্যালি",
+            "other": "death valley landscape",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 36.6814,
+            "lon": -117.5628,
+            "label": "রেসট্র্যাক প্লায়া",
+            "say": "এই জায়গাটির নাম রেসট্র্যাক প্লায়া,"
+          },
+          {
+            "type": "explain",
+            "say": "যা একটি শুকিয়ে যাওয়া হ্রদের তলদেশ।",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "শুকনো হ্রদের তল"
+              },
+              {
+                "text": "কঠিন শিলাস্তর"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি এখানে দাঁড়ালে দেখবেন মাটি একদম সমতল",
+            "query": "dry mud lakebed",
+            "other": "cracked earth playa",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর পাথরের গায়ে আঁকাবাঁকা দাগ।",
+            "query": "curving rock track",
+            "other": "sliding rock path",
+            "view": "close",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মনে হবে যেন কেউ পাথরগুলোকে দড়ি দিয়ে টেনে নিয়ে গেছে।",
+            "query": "groove in mud playa",
+            "other": "rock track furrow",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সেখানে কোনো মানুষ বা গাড়ি নেই, আছে কেবল তীব্র রোদ আর ধুলোবালি।",
+            "query": "desert heat shimmer",
+            "other": "harsh desert sunlight",
+            "view": "wide",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "গবেষকরা দেখলেন, শীতকালে এই শুকনো মাটিতে সামান্য পানি জমে।",
+            "query": "shallow water playa",
+            "other": "puddle desert mud",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "রাতে সেই পানি বরফ হয়ে পাতলা এক স্তর তৈরি করে,",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "তরল পানি",
+            "to_label": "পাতলা বরফ",
+            "on": [
+              "পানি",
+              "বরফ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যা ঠিক যেন আইসক্রিমের ওপরের শক্ত আস্তরণ।",
+            "query": "thin ice sheet winter",
+            "other": "crust of ice puddle",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "ঠিক তখনই বাতাসের গতিবেগ বেড়ে যায়,",
+            "show": "meter",
+            "what": "speed",
+            "value": 90.0,
+            "ref_value": 15.0,
+            "display": "৯০ কিমি/ঘণ্টা",
+            "ref_display": "১৫ কিমি/ঘণ্টা",
+            "label": "মরুভূমির ঝড়ো বাতাস",
+            "ref_label": "স্বাভাবিক বাতাস",
+            "on": [
+              "বাতাসের",
+              "বেড়ে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যেন আপনার মাথার ওপর দিয়ে কোনো দ্রুতগতির ট্রেন ছুটে যাচ্ছে।",
+            "query": "strong desert wind dust",
+            "other": "blowing dust storm desert",
+            "view": "wide",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরফ তখন পিচ্ছিল হয়ে যায়, আর পাথরগুলো সেই বরফের ওপর আলতো করে ভেসে ওঠে।",
+            "query": "melting ice sheet surface",
+            "other": "slick ice water",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বাতাসের চাপে পাথরগুলো বরফের চাদরে ভর দিয়ে ধীরে ধীরে সামনে এগোতে থাকে।",
+            "show": "forces",
+            "in_label": "কাদার ঘর্ষণ",
+            "out_label": "বাতাসের ধাক্কা",
+            "wins": "out",
+            "on": [
+              "চাপে",
+              "সামনে"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেন বরফের ওপর স্কেটিং করা কোনো অ্যাথলেট!",
+            "query": "ice skater gliding rink",
+            "other": "skater on ice smooth",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পাথরগুলো কখনো সোজা চলে, আবার কখনো বাঁক নেয়।",
+            "query": "parallel rock tracks playa",
+            "other": "winding rock trail mud",
+            "view": "top",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই পুরো দৃশ্যটি দেখলে মনে হয়, তারা যেন কোনো অদৃশ্যের টানে নাচছে।",
+            "query": "timelapse desert shadows rocks",
+            "other": "mysterious desert rocks dusk",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একটি পাথর কখনো কখনো বেশ দীর্ঘ পথ পাড়ি দেয় এক রাতে।",
+            "query": "distant boulder desert track",
+            "other": "sailing stone sunset",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শীতের সেই অল্প সময়ের জন্য পাথরগুলো প্রাণ পায়, কিন্তু রোদ উঠতেই বরফ গলে যায় আর তারা থমকে দাঁড়ায়।",
+            "query": "morning sun desert mud",
+            "other": "ice melting morning desert",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনও ভেবেছিলেন প্রকৃতি পাথরকে এমন সজীব করে তুলতে পারে?",
+            "query": "death valley rock close",
+            "other": "desert boulder morning light",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "পাথরগুলোর এই দীর্ঘ সফরের পেছনে কেবল বরফ, বাতাস আর পিচ্ছিল কাদার এক নিখুঁত সমন্বয় কাজ করে।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "পাতলা বরফের চাদর",
+                "icon": "❄️"
+              },
+              {
+                "text": "তীব্র বাতাস",
+                "icon": "💨"
+              },
+              {
+                "text": "পাথরের স্থানান্তর",
+                "icon": "🪨"
+              }
+            ],
+            "on": [
+              "বরফ",
+              "বাতাস",
+              "সমন্বয়"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা দীর্ঘ পরীক্ষার পর বুঝতে পেরেছেন, এই রহস্যের পেছনে কোনো জাদুর খেলা নেই, আছে কেবল পদার্থবিজ্ঞানের সাধারণ নিয়ম।",
+            "query": "death valley scientific instrument",
+            "other": "weather station desert playa",
+            "view": "wide",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি এই বিশাল মরুভূমিতে একা দাঁড়িয়ে থাকতেন, তবে এই পাথরের মিছিল দেখে আপনি কোন দিকে দৌড়াতেন?",
+            "query": "vast empty desert landscape",
+            "other": "death valley panoramic horizon",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাথর কি হাঁটে?",
+          "badge": "অদ্ভুত রহস্য!",
+          "body": "earth"
+        },
+        "thumbnail2": {
+          "text": "মরুভূমির রহস্যময় পদচিহ্ন",
+          "badge": "ডেথ ভ্যালি",
+          "body": "earth"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Lost Frontier",
+        "credits": [
+          "Giuseppe Milo (CC BY 3.0), Moving Stones In Racetrack Death Valley Unite",
+          "Angela Stefanoni (CC BY 3.0), Iriqui Lake - panoramio - Angela Stefanoni",
+          "John Fowler  from Placitas, NM, USA (CC BY 2.0), Racetrack 2013 (35436407496)",
+          "Jason Hickey (CC BY 3.0), Racetrack playa at sunrise - panoramio",
+          "Annette Teng (CC BY 3.0), Racetrack 2004 - panoramio",
+          "Etan J. Tal (CC BY 3.0), IceLayer",
+          "Sergey A. (CC BY 4.0), 20210328 Ice Moscow spring 02",
+          "BLM Nevada (CC BY 2.0), Black Rock Desert (19790973208)",
+          "Vyacheslav Argenberg (CC BY 4.0), Nuweiba, Desert, Sinai, Egypt",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 348,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 352,
+      "video_file_id": "BAACAgUAAxkDAAIBYGsvbrYlB_oXnqKlrQN4_OSctqKKAALRJAACZbd4Vc2NNafTayLcPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-26T05:31:29+00:00"
-      }
+        "requested": "2026-12-26T05:31:29+00:00",
+        "file_id": "CQACAgUAAxkDAAIBXmsvZk1yi1XdyBVv9aL9ceZy22A9AAK5JAACZbd4VU0nmfvmtc2yPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBXmsvZk1yi1XdyBVv9aL9ceZy22A9AAK5JAACZbd4VU0nmfvmtc2yPQQ",
+      "video_run": "51912896269",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBYWsvbrcO5B2_9mq79uvwTaAffVsHAALSJAACZbd4VSFSHW6SnJ0VPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBYmsvbrl-GUDQ8d1RYRKpkgju_rPaAALTJAACZbd4VQtpPo_6uxfHPQQ"
     }
   },
   "learned": 739974
