@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182656,
+  "telegram_offset": 265182657,
   "next_job_id": 35,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -10364,7 +10364,7 @@
     },
     "34": {
       "id": "34",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-26T10:45:21+00:00",
       "script": {
         "topic": "How the Parker Solar Probe Touched the Sun Without Melting",
@@ -10890,7 +10890,7 @@
       "script_msg_id": 402,
       "video_msg_id": 406,
       "video_file_id": "BAACAgUAAxkDAAIBlmsvxWu7queApwb0ByGVI7gIPHKGAALuIgACgSeAVWqhDMAmXCe6PQQ",
-      "youtube_id": null,
+      "youtube_id": "fd1ZEfCElfk",
       "parts": [],
       "part_voices": {},
       "clone": {
