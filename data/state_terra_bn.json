@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383646,
-  "next_job_id": 34,
+  "next_job_id": 35,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -34,7 +34,8 @@
     "The singing sands of the Taklamakan Desert",
     "The Giant Sinkhole of Xiaozhai Tiankeng",
     "The Glowing Waves of Bioluminescence",
-    "The moving rocks of Death Valley (Sailing Stones)"
+    "The moving rocks of Death Valley (Sailing Stones)",
+    "The Wood Frog Freezing Alive in Winter"
   ],
   "slots_done": {
     "2026-12-20": [
@@ -69,7 +70,8 @@
     ],
     "2026-12-26": [
       "06:25",
-      "11:25"
+      "11:25",
+      "16:25"
     ]
   },
   "jobs": {
@@ -9707,6 +9709,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBYWsvbrcO5B2_9mq79uvwTaAffVsHAALSJAACZbd4VSFSHW6SnJ0VPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBYmsvbrl-GUDQ8d1RYRKpkgju_rPaAALTJAACZbd4VQtpPo_6uxfHPQQ"
+    },
+    "34": {
+      "id": "34",
+      "status": "cloning",
+      "created": "2026-12-26T10:33:06+00:00",
+      "script": {
+        "topic": "The Wood Frog Freezing Alive in Winter",
+        "titles": [
+          "হৃৎস্পন্দন থেমে গেলেও এই ব্যাঙ কীভাবে বেঁচে থাকে?",
+          "পুরো শরীর বরফ হয়ে জমে গেলেও এই ব্যাঙ মরে না!",
+          "শীতকালে জমে বরফ, বসন্তে আবার জীবিত এই ব্যাঙ!"
+        ],
+        "thumbnail_ideas": [
+          "A frozen, glass-like wood frog on snow thawing into bright green life, text: বরফ ব্যাঙের পুনর্জীবন",
+          "Close-up of a wood frog encased in clear ice with its eye visible, text: মৃত্যু নেই এর?"
+        ],
+        "script": "একটি জীবন্ত প্রাণীকে যদি আপনার বাসার ফ্রিজের ডিপ চেম্বারে একটানা সাত মাস রেখে দেওয়া হয়, তার শরীরের প্রতিটি অঙ্গ জমে শক্ত পাথরের মতো হয়ে যাওয়ার কথা। অথচ আলাস্কার বরফে ঢাকা বনে একটি কাঠ ব্যাঙ ঠিক এই অবস্থাতেই মাসের পর মাস পড়ে থাকে, যেখানে তাপমাত্রা নেমে যায় মাইনাস বিশ ডিগ্রি সেলসিয়াসের নিচে। তার হৃৎস্পন্দন পুরোপুরি থেমে যায়, ফুসফুসে এক ফোঁটাও বাতাস ঢোকে না, মস্তিষ্কের সব তরঙ্গ বন্ধ হয়ে যায়। ডাক্তারি পরীক্ষার হিসাবে তখন এই ব্যাঙটি সম্পূর্ণ মৃত। কোনো সাধারণ রক্ত-মাংসের প্রাণী কীভাবে পুরোপুরি বরফ হয়ে জমে যাওয়ার পরও আবার নিজে থেকেই বেঁচে ওঠে? মানুষের হাতের তালুর সমান, মাত্র সাত সেন্টিমিটার লম্বা এই উভচর প্রাণীটির রহস্য লুকিয়ে আছে তার রক্তের ভেতর। যখন শীতের কনকনে ঠাণ্ডা মাটি স্পর্শ করে, ব্যাঙের ত্বকের ভেতরের জলীয় অংশ জমতে শুরু করে। সাধারণ বরফের সূক্ষ্ম স্ফটিক বা ক্রিস্টাল ধারালো ছুরির মতো কোষের পর্দা ফুটো করে দেয়। ফলে যেকোনো প্রাণী কোষের মারাত্মক ক্ষতিতে মারা পড়ে। এই ধ্বংসলীলা ঠেকাতে ব্যাঙের যকৃৎ বা লিভার অবিশ্বাস্য এক রসায়ন তৈরি করে। ত্বকে বরফের ছোঁয়া লাগার মাত্র কয়েক মিনিটের মধ্যে লিভার শরীরের সব জমানো গ্লাইকোজেন ভেঙে রক্তে বিপুল পরিমাণ গ্লুকোজ বা চিনি ছড়িয়ে দেয়। এই চিনির মাত্রা সাধারণ ব্যাঙের রক্তের চেয়ে প্রায় একশো গুণ বেশি হয়ে যায়। ঠিক যেমন পানিতে অতিরিক্ত চিনি বা লবণ মেশালে তা সহজে জমে শক্ত বরফ হয় না, ব্যাঙের প্রতিটি কোষের ভেতরে থাকা তরলও এই চিনির প্রভাবে জমে যাওয়া থেকে রক্ষা পায়। পানি জমে কেবল কোষের বাইরের ফাঁকা জায়গায়, আর কোষের ভেতরের অংশটি ঘন সিরাপের মতো তরল থাকে। একটি ফুটবল মাঠের মতো বিশাল এলাকায় ছড়িয়ে থাকা বরফের নিচে এই ব্যাঙটি শীতের দীর্ঘ ঘুমের মতো অসাড় পড়ে থাকে। এরপর বসন্তের আলো ফোটে। বরফ গলতে শুরু করার সঙ্গে সঙ্গে বাইরে থেকে ভেতরে তাপ ঢুকতে থাকে। অলৌকিকভাবে, বরফ গলার মাত্র কয়েক ঘণ্টার ব্যবধানে ব্যাঙের হৃৎপিণ্ড আবার নিজ থেকেই ধকধক করে পাম্প করতে শুরু করে। চোখ মেলে ব্যাঙটি বরফের কোল ছেড়ে এক লাফে শুকনো ডাঙায় উঠে যায়, যেন কিছুই ঘটেনি। চিকিৎসাবিজ্ঞানীরা এখন এই ব্যাঙের রসায়ন ধার করে মানুষের প্রতিস্থাপনের অঙ্গগুলোকে নষ্ট না করে দীর্ঘ সময় সংরক্ষণ করার চেষ্টা করছেন। আপনি কি কখনো এমন বরফ-শীতল ঘুম থেকে জেগে ওঠার কথা কল্পনা করতে পারেন?",
+        "description": "আলাস্কার প্রচণ্ড শীতে কাঠ ব্যাঙ কীভাবে সম্পূর্ণ জমে বরফ হয়ে যাওয়ার পরও বসন্তে আবার জীবিত হয়ে ফিরে আসে? জানুন এই অদ্ভুত প্রাণীর বরফ-রোধী রক্ত এবং অবিশ্বাস্য বেঁচে থাকার বৈজ্ঞানিক রহস্য।",
+        "tags": [
+          "wood frog",
+          "কাঠ ব্যাঙ",
+          "alaska wood frog",
+          "frozen frog alive",
+          "প্রকৃতির রহস্য",
+          "science facts bangla",
+          "animal adaptations",
+          "অদ্ভুত প্রাণী",
+          "nature mystery",
+          "cryobiology"
+        ],
+        "image_queries": [
+          "wood frog on snow",
+          "frozen wood frog ice",
+          "alaska winter forest snow",
+          "frog heartbeat monitor",
+          "dead frozen leaf forest floor",
+          "ice crystal sharp microscope",
+          "frog liver biology",
+          "glucose syrup pouring",
+          "cell under microscope freezing",
+          "spring snow melting forest",
+          "wood frog waking up",
+          "wood frog jumping moss"
+        ],
+        "title": "হৃৎস্পন্দন থেমে গেলেও এই ব্যাঙ কীভাবে বেঁচে থাকে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cryopreservation",
+          "https://en.wikipedia.org/wiki/Spring,_Summer,_Fall,_Winter..._and_Spring"
+        ]
+      },
+      "script_msg_id": 359,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-26T10:33:08+00:00"
+      }
     }
   },
   "learned": 739974
