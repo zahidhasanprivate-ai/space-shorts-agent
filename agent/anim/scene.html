@@ -2000,44 +2000,75 @@ const THUMBS = [
   },
 ];
 
-const punch = () => {  // stronger colours for a small picture
-  X.save(); X.globalCompositeOperation = "soft-light"; X.globalAlpha = 0.35; X.fillStyle = `rgb(${GLOW})`; X.fillRect(0, 0, W, H); X.restore();
-};
-const PHOTO_THUMBS = [
-  // words at the bottom
-  (th, im) => {
-    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(820, 1920, 0, 0.95); shadeBand(0, 380, 0.6, 0);
-    logoAt(W / 2, 170, 330, 1, 0.55);
-    const h = thumbText(th.text || "", 1440, { colors: [WHITE, YELLOW], rot: 0, size: 170 });
-    thumbBadge(th.badge, W / 2, 1440 - h / 2 - 90, { bg: "#e5243b", rot: -0.02 });
-  },
-  // words at the top on solid labels, the picture below
-  (th, im) => {
-    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(0, 1050, 0.92, 0); shadeBand(1500, 1920, 0, 0.6);
-    logoAt(W / 2, 150, 290, 1, 0.55);
-    thumbText(th.text || "", 560, { box: YELLOW, colors: ["#111", "#111"], rot: -0.02, size: 130, maxW: 860 });
-    thumbBadge(th.badge, W / 2, 1700, { bg: "#111", edge: YELLOW, color: YELLOW });
-  },
-  // the picture in a round lens over its own blur
-  (th, im) => {
-    cover(im, -100, -100, W + 200, H + 200, 2.2); X.fillStyle = "rgba(0,0,0,0.55)"; X.fillRect(0, 0, W, H);
-    X.save(); X.beginPath(); X.arc(W / 2, 1160, 470, 0, 6.29); X.clip(); cover(im, 70, 690, 940, 940, 1.02); X.restore();
-    X.save(); X.strokeStyle = YELLOW; X.lineWidth = 18; X.shadowColor = YELLOW; X.shadowBlur = 45;
-    X.beginPath(); X.arc(W / 2, 1160, 470, 0, 6.29); X.stroke(); X.restore();
-    logoAt(W / 2, 140, 280, 1, 0.55);
-    thumbText(th.text || "", 455, { colors: [WHITE, YELLOW], size: 140 });
-    thumbBadge(th.badge, W / 2, 1720, { bg: "#e5243b" });
-  },
-  // a tilted stripe with the words across the middle
-  (th, im) => {
-    cover(im, 0, 0, W, H, 1.02); punch(); shadeBand(0, 420, 0.65, 0);
-    X.save(); X.translate(W / 2, 1330); X.rotate(-0.07); X.fillStyle = "rgba(10,12,18,0.86)"; X.fillRect(-W, -270, W * 2, 540);
-    X.fillStyle = YELLOW; X.fillRect(-W, -270, W * 2, 12); X.fillRect(-W, 258, W * 2, 12); X.restore();
-    logoAt(230, 170, 330, 1, 0.55);
-    thumbText(th.text || "", 1330, { rot: -0.07, colors: [WHITE, YELLOW] });
-    thumbBadge(th.badge, 740, 960, { bg: "#e5243b", rot: 0.05 });
-  },
-];
+// ---------- posters: one thing, huge and bright, and a few words that can be read on a phone ----------
+const LOUD = ["#ffe21a", "#ff5340", "#38f0ff", "#8dff3a", "#ffb01f"];
+// the best moment of each 3D shot (seconds into it), and how much of the picture its subject takes
+const MOMENT = { planet: 3, collision: 4.2, black_hole: .8, explosion: 2.9, impact: 3.6, belt: 1.8, magnetic: 2.8, gravity: 2.8, compare: 1.75, orbit: 1.2, galaxy: 2.4, layers: 4.9, nebula: 2, universe: 2 };
+
+// The picture placed so that its subject (box: x0, y0, x1, y1 as parts of the picture) is big and round (cx, cy).
+// Returns where the subject is now.
+function posterPicture(im, box, cx, cy, big, most, dry) {
+  const base = Math.max(W / im.width, H / im.height), bw = (box[2] - box[0]) * im.width, bh = (box[3] - box[1]) * im.height;
+  const sc = Math.max(base, Math.min(base * most, big * W / bw, 940 / bh));
+  let x = cx - (box[0] + box[2]) / 2 * im.width * sc, y = cy - (box[1] + box[3]) / 2 * im.height * sc;
+  x = Math.min(0, Math.max(W - im.width * sc, x)); y = Math.min(0, Math.max(H - im.height * sc, y));
+  if (!dry) { X.save(); X.filter = "contrast(1.14) saturate(1.38) brightness(1.07)"; X.imageSmoothingQuality = "high"; X.drawImage(im, x, y, im.width * sc, im.height * sc); X.restore(); }
+  return { x: x + (box[0] + box[2]) / 2 * im.width * sc, y: y + (box[1] + box[3]) / 2 * im.height * sc, w: bw * sc, h: bh * sc };
+}
+
+// Words as large as the space allows; the line with the strong word is larger and in colour.
+function posterWords(str, top, bottom, o = {}) {
+  const words = str.trim().split(/\s+/), strong = String(o.strong || "").trim(), maxW = o.maxW || 980; let best = null;
+  const cuts = n => n === 1 ? [[]] : [[], ...Array.from({ length: n - 1 }, (_, i) => [i + 1]), ...Array.from({ length: n - 1 }, (_, i) => Array.from({ length: n - 2 - i }, (_, j) => [i + 1, i + j + 2])).flat()];
+  for (const cut of cuts(words.length)) {  // every way to break the words into one, two or three lines
+    const ls = [0, ...cut].map((a, i) => words.slice(a, [...cut, words.length][i]).join(" ")), hit = strong ? ls.findIndex(l => l.includes(strong)) : -1;
+    X.font = font(100, 800); const key = hit < 0 ? ls.length - 1 : hit;
+    const sizes = ls.map((l, i) => Math.min(i === key ? 290 : 215, maxW / X.measureText(l).width * 100)), tall = sizes.reduce((q, z) => q + z * 1.16, 0), k = Math.min(1, (bottom - top) / tall);
+    const score = Math.min(...sizes) * k + .45 * sizes[key] * k; if (!best || score > best.score) best = { ls, key, sizes: sizes.map(z => z * k), score };
+  }
+  const { ls, key, sizes } = best, room = i => sizes[i] * (o.box && i === key ? 1.5 : 1.16), all = sizes.reduce((q, z, i) => q + room(i), 0); let y = o.up ? top : bottom - all;
+  X.save(); X.translate(W / 2, (top + bottom) / 2); X.rotate(o.rot || 0); X.translate(-W / 2, -(top + bottom) / 2); X.textAlign = "center"; X.textBaseline = "middle"; X.lineJoin = "round";
+  ls.forEach((l, i) => {
+    const z = sizes[i], cy = y + room(i) / 2; y += room(i); X.font = font(z, 800); const w = X.measureText(l).width;
+    if (o.box && i === key) { X.save(); X.fillStyle = o.color; X.shadowColor = "rgba(0,0,0,.6)"; X.shadowBlur = 30; X.shadowOffsetY = 10; const m = X.measureText(l), up = m.actualBoundingBoxAscent + z * .13; roundRect(W / 2 - w / 2 - 34, cy - up, w + 68, up + m.actualBoundingBoxDescent + z * .13, 20); X.fill(); X.restore(); X.fillStyle = "#0b0b0f"; X.fillText(l, W / 2, cy); return; }
+    X.save(); X.shadowColor = "rgba(0,0,0,.9)"; X.shadowBlur = 36; X.shadowOffsetY = 12; X.lineWidth = z * .2; X.strokeStyle = "#07070b"; X.strokeText(l, W / 2, cy); X.restore();
+    X.fillStyle = i === key ? o.color : WHITE; X.fillText(l, W / 2, cy);
+  });
+  X.restore(); return all;
+}
+
+// a thick bent arrow that points at (x, y)
+function posterArrow(x, y, side, up, col) {
+  const sx = x + side * 330, sy = y + up * 300, qx = x + side * 330, qy = y + up * 40, a = Math.atan2(y - qy, x - qx);
+  const shape = () => { X.beginPath(); X.moveTo(sx, sy); X.quadraticCurveTo(qx, qy, x - Math.cos(a) * 60, y - Math.sin(a) * 60); X.stroke(); X.beginPath(); X.moveTo(x, y); for (const q of [2.55, -2.55]) X.lineTo(x + Math.cos(a + q) * 135, y + Math.sin(a + q) * 135); X.closePath(); X.stroke(); X.fill(); };
+  X.save(); X.lineCap = X.lineJoin = "round"; X.strokeStyle = X.fillStyle = "#fff"; X.shadowColor = "rgba(0,0,0,.7)"; X.shadowBlur = 30; X.lineWidth = 62; shape(); X.shadowBlur = 0; X.strokeStyle = X.fillStyle = col; X.lineWidth = 36; shape(); X.restore();
+}
+
+function posterBadge(str, x, y, rot, col) {
+  if (!str) return; const z = str.length > 13 ? 72 : 94; X.save(); X.translate(x, y); X.rotate(rot); X.font = font(z, 800); X.textAlign = "center"; X.textBaseline = "middle";
+  const w = X.measureText(str).width + 76, k = Math.min(1, 900 / w); X.scale(k, k); X.fillStyle = col; X.shadowColor = "rgba(0,0,0,.65)"; X.shadowBlur = 34; X.shadowOffsetY = 10; roundRect(-w / 2, -z * .82, w, z * 1.64, 26); X.fill();
+  X.shadowColor = "transparent"; X.lineWidth = 9; X.strokeStyle = "#fff"; X.stroke(); X.fillStyle = col === "#ffe21a" || col === "#38f0ff" ? "#0b0b0f" : "#fff"; X.fillText(str, 0, 4); X.restore();
+}
+
+function poster(th, im, box, real) {
+  const n = th.layout || 0, col = LOUD[(KIT.variant + (th.second ? 2 : 0)) % LOUD.length], red = col === "#ff5340" ? "#1d56ff" : "#e5142e";
+  const small = (box[2] - box[0]) * im.width * Math.max(W / im.width, H / im.height) < W * .3;
+  const put = (o, dry) => posterPicture(im, box, W / 2, o ? 1190 : 760, small ? .5 : .92, real ? Math.min(2.6, Math.max(1, im.height / 700)) : 1.9, dry);
+  let over = n % 2 === 1; const hid = o => { const q = put(o, true), a = q.y - q.h / 2, b = q.y + q.h / 2; return Math.max(0, o ? 800 - a : b - 1080) / Math.max(1, q.h); };
+  if (hid(over) > hid(!over) + .15) over = !over;  // words never on top of what they speak of, where that can be helped
+  const at = put(over);
+  // dark round the subject, so that the eye goes there first
+  const g = X.createRadialGradient(at.x, at.y, Math.max(300, Math.min(620, at.w * .55)), at.x, at.y, 1350); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${real ? .5 : .62})`); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  if (over) { shadeBand(0, 900, .88, 0); shadeBand(1560, 1920, 0, .6); } else { shadeBand(930, 1560, 0, .74); X.fillStyle = "rgba(0,0,0,.74)"; X.fillRect(0, 1559, W, H); shadeBand(0, 300, .5, 0); }
+  const tilt = n % 3 === 1 ? -.045 : 0, side = at.x > W / 2 ? -1 : 1;
+  if (real && Math.max(at.w, at.h) < 620) {  // a small thing in a wide picture: show where to look
+    X.save(); X.strokeStyle = "#fff"; X.lineWidth = 24; X.shadowColor = "rgba(0,0,0,.7)"; X.shadowBlur = 24; const rx = at.w / 2 + 46, ry = at.h / 2 + 46; X.beginPath(); X.ellipse(at.x, at.y, rx, ry, 0, 0, 6.29); X.stroke(); X.shadowBlur = 0; X.strokeStyle = red; X.lineWidth = 13; X.stroke(); X.restore();
+    posterArrow(at.x + side * (rx + 10) * .8, at.y + (over ? 1 : -1) * (ry + 10) * .62, side, over ? 1 : -1, red);
+  }
+  if (over) { posterWords(th.text || "", 270, 790, { strong: th.strong, color: col, up: true, rot: tilt, box: n % 4 === 3 }); posterBadge(th.badge, W / 2, 1610, .03, red); }
+  else { const h = posterWords(th.text || "", 1090, 1640, { strong: th.strong, color: col, rot: tilt, box: n % 4 === 2 }); posterBadge(th.badge, W / 2, 1640 - h - 95, -.03, red); }
+  logoAt(170, 120, 230);
+}
 
 window.thumbnail = function (th) {
   X.setTransform(1, 0, 0, 1, 0, 0);
@@ -2053,12 +2084,20 @@ window.thumbnail = function (th) {
     popPill(th.badge, W / 2, 1735, 9, 0, { size: 66, color: "#7dffb8", border: "#7dffb8" });
     return true;
   }
-  if ((D.topic === "earth" || D.thumb_photo) && PICS.length) PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, PICS[(th.second ? D.thumb_pic2 : null) ?? D.thumb_pic ?? 0]);
-  else {
-    const b = th.body || "galaxy", name = S3.SHOTS[b] ? b : "planet"; if (S3.ready()) S3.setup({ scale: 1 }); const shot = S3.ready() && (S3.SHOTS[b] || S3.BODY[b]) ? S3.draw({ shot: name, body: b, pick: [0, 7, 2, 3, 5, 1][(KIT.variant + (th.second ? 3 : 0)) % 6] }, 4, 5, 6, b === "earth" ? hash(th.text || "") % 97 : name === "planet" ? 2 : KIT.variant) : null;
-    if (shot) { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(shot.canvas, -W * 0.09, -H * 0.08, W * 1.18, H * 1.18); PHOTO_THUMBS[(th.layout || 0) % PHOTO_THUMBS.length](th, c); }
-    else THUMBS[(th.layout || 0) % THUMBS.length](th);
+  const own = th.second ? D.thumb_own2 : D.thumb_own, old = (th.second ? D.thumb_pic2 : null) ?? D.thumb_pic ?? 0;
+  if (own && PICS[own.pic]) { poster(th, PICS[own.pic], own.box, true); return true; }
+  if ((D.topic === "earth" || D.thumb_photo) && PICS[old]) { poster(th, PICS[old], [.2, .25, .8, .75], false); return true; }
+  const b = th.body || "galaxy", s = th.scene && S3.SHOTS[th.scene.shot] ? th.scene : { shot: S3.SHOTS[b] ? b : "planet", body: b };
+  if (S3.ready() && (s.shot !== "planet" || S3.BODY[s.body || b])) {
+    S3.setup({ scale: 1 }); const earth = s.shot === "planet" && (s.body || b) === "earth", t = MOMENT[s.shot] ?? 2.5;
+    const r = S3.draw(Object.assign({ body: b, pick: [0, 7, 2, 3, 5, 1][(KIT.variant + (th.second ? 3 : 0)) % 6] }, s), t, 5, t + 2, earth ? hash(th.text || "") % 97 : s.shot === "planet" ? [0, 2, 4, 6][KIT.variant % 4] : KIT.variant);
+    if (r) {
+      const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(r.canvas, 0, 0, W, H); let q = r.at || { x: W / 2, y: 907, r: 300 }, R = Math.max(230, q.r * 1.1);
+      if (["compare", "collision", "orbit", "gravity", "explosion", "galaxy", "belt", "universe", "nebula"].includes(s.shot)) { q = { x: W / 2, y: 907 }; R = 480; }  // all of it matters
+      poster(th, c, [(q.x - R) / W, (q.y - R) / H, (q.x + R) / W, (q.y + R) / H], false); return true;
+    }
   }
+  THUMBS[(th.layout || 0) % THUMBS.length](th);
   return true;
 };
 

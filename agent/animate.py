@@ -1192,6 +1192,18 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             (workdir / "credits.json").write_text(_json.dumps(footage.used_credits(), ensure_ascii=False))
             join_shots(data["scenes"], style)
             rows = dress()
+    if data.get("thumbnail") and not data["thumbnail"].get("victory"):
+        try:
+            from . import poster
+
+            poster.choose(data, clips, plan.get("title") or "", workdir)
+            names = {str(v) for k in ("thumbnail", "thumbnail2") for v in ((data.get(k) or {}).get("scene") or {}).values()} & set(imagery.TEXTURES)
+            if names - set(data.get("textures") or {}):
+                data["textures"] = dict(data.get("textures") or {}, **imagery.planet_textures(names - set(data.get("textures") or {})))
+            credits = _json.loads((workdir / "credits.json").read_text())
+            (workdir / "credits.json").write_text(_json.dumps(list(dict.fromkeys([*credits, *footage.used_credits()])), ensure_ascii=False))
+        except Exception as e:  # there is still the picture chosen before
+            print(f"  no picture of its own for the thumbnail: {str(e)[:200]}", flush=True)
     try:
         checks.save_list(rows, config.WORK_DIR / "sheet" / f"{config.CHANNEL}_shotlist.csv")
         (workdir / "shots.json").write_text(_json.dumps({"rows": rows, "mended": mended}, ensure_ascii=False), encoding="utf-8")
