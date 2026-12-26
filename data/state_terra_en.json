@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235212,
-  "next_job_id": 32,
+  "next_job_id": 33,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -32,14 +32,10 @@
     "The Pink Lake of Hillier",
     "The Immortal Desert Welwitschia",
     "The migrating desert of Lençóis Maranhenses",
-    "The Humongous Fungus of Oregon"
+    "The Humongous Fungus of Oregon",
+    "The Bleeding Rock of Chile (Pyura chilensis)"
   ],
   "slots_done": {
-    "2026-12-19": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-20": [
       "06:20",
       "11:20",
@@ -69,6 +65,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-26": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -10206,6 +10205,62 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBTmsuatyP5GX-20u-fAaABVKDXd5-AAKkKgACwqBxVTWAjPeROz7ePQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBT2suat5tMfxa_rHo6TcwgSeflHM9AAKlKgACwqBxVXoNCEt9XHuVPQQ"
+    },
+    "32": {
+      "id": "32",
+      "status": "cloning",
+      "created": "2026-12-26T00:26:30+00:00",
+      "script": {
+        "topic": "The Bleeding Rock of Chile (Pyura chilensis)",
+        "titles": [
+          "Why Does This Ocean Rock Bleed Red Blood?",
+          "The Living Rock That Concentrates Heavy Metal",
+          "The Bleeding Creature Hiding Inside Solid Stone"
+        ],
+        "thumbnail_ideas": [
+          "A sliced grey ocean rock bleeding bright red fluid on a sandy shore with text 'IT BLEEDS'",
+          "A hand holding a cracked sea stone revealing bright red living tissue inside with text 'LIVING ROCK'"
+        ],
+        "script": "Imagine walking along a rocky beach in Chile, kicking a jagged grey stone, and watching dark red blood pour onto the sand. This rough pebble is not a rock at all, but a living animal called Pyura chilensis. How can a solid piece of ocean rock possess blood, a heart, and living organs inside?\n\nTo understand this mystery, look at how the creature begins its life. A young Pyura starts out as a microscopic tadpole swimming freely through the sea. Soon, it settles onto a real rock on the seafloor and never moves again. It absorbs its own brain and tail, then secretes a dense outer shell made of tunicin, a tough material identical to the cellulose in tree trunks. Over time, sea minerals settle onto this skin, forming a coarse grey crust that looks just like granite.\n\nInside this stony shell, the animal lives as a high-powered filtration system. It features two siphons sticking out of its top like mini exhaust pipes. One pipe sucks in cold ocean water, while the other squirts it out. As seawater passes through its body, tiny internal hairs sweep microscopic algae into a sticky gut. A cluster of these creatures can grow to the size of a dinner plate, blending perfectly into the seabed.\n\nThe real shock comes from what happens inside its blood. The animal pumps fluid through its body using a simple heart, but its blood holds an extraordinary secret. It absorbs vanadium, a hard heavy metal found naturally in ocean water. Seawater contains very little vanadium—less than a single drop inside an Olympic-sized swimming pool. Yet this creature continuously drains seawater day and night, grabbing metal atoms one by one. It concentrates vanadium in its tissues until the metal level is ten million times higher than the ocean outside.\n\nIf a human accumulated heavy metals at that same extreme rate, your body would contain enough concentrated metal to forge a heavy bicycle frame. When a knife slices through the tough outer shell, it tears open these dense tissue sacs, causing thick crimson liquid to flood out over the grey rock. Scientists still debate why the animal hoards such toxic metal. One leading idea is that the metal makes its flesh taste poisonous to hungry snails. Would you ever try eating a slice of a rock that bleeds?",
+        "description": "Discover Pyura chilensis, the mysterious ocean creature off the coast of Chile that looks identical to a grey rock but bleeds bright red blood when cut. Learn how this strange animal absorbs rare heavy metals from seawater and filters food inside its stony armor.",
+        "tags": [
+          "Pyura chilensis",
+          "bleeding rock",
+          "living rock",
+          "ocean mysteries",
+          "marine biology",
+          "strange creatures",
+          "deep sea creatures",
+          "Chile ocean life",
+          "vanadium",
+          "sea squirt"
+        ],
+        "image_queries": [
+          "rocky beach Chile",
+          "Pyura chilensis rock",
+          "sea squirt larva",
+          "tunicate on reef",
+          "cellulose plant fiber",
+          "granite rocks ocean",
+          "Pyura chilensis siphon",
+          "microscopic algae ocean",
+          "sea squirt cluster",
+          "Olympic swimming pool",
+          "sliced Pyura chilensis",
+          "sea snail shell"
+        ],
+        "title": "Why Does This Ocean Rock Bleed Red Blood?"
+      },
+      "script_msg_id": 340,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-26T00:26:32+00:00"
+      }
     }
   },
   "learned": 739974
