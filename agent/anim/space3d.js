@@ -161,11 +161,11 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   const depth = (test, write) => { test ? gl.enable(gl.DEPTH_TEST) : gl.disable(gl.DEPTH_TEST); gl.depthMask(!!write); };
 
   // ---------- camera ----------
-  let CAM = null;
+  let CAM = null, NEAR = 0.1;  // how close things may come; further away, thin slices keep apart better
   const SHIFT = 0.055;  // the subject sits a little above the middle, over the subtitles
   function look(eye, at, fov = 55, roll = 0) {
     const F = norm(sub(at, eye)); let Rt = norm(cross(F, [Math.sin(roll), Math.cos(roll), 0])); const U = cross(Rt, F);
-    const fy = Math.tan(fov * Math.PI / 360), fx = fy * GW / GH, n = 0.1, f = 900;
+    const fy = Math.tan(fov * Math.PI / 360), fx = fy * GW / GH, n = NEAR, f = 900;
     const V = [Rt[0], U[0], -F[0], 0, Rt[1], U[1], -F[1], 0, Rt[2], U[2], -F[2], 0, -dot(Rt, eye), -dot(U, eye), dot(F, eye), 1];
     const P = [1 / fx, 0, 0, 0, 0, 1 / fy, 0, 0, 0, -SHIFT, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0], VP = new Float32Array(16);
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += P[k * 4 + r] * V[c * 4 + k]; VP[c * 4 + r] = s; }
@@ -495,7 +495,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     specks(130, 151, (i, r) => [(r() - .5) * 16 + .4 * Math.sin(t * .3 + i), (r() * 12 + t * .12) % 12 - 6, 5 - r() * 14, ...ACC[TINT % 5], .10 + .22 * r(), .03 + .07 * r() * r()]);
   }
   function stage(fn, t, fac = 1) {  // fn draws with the things above; the picture comes back as a canvas
-    if (!gl || failed) return null; target(); FAC = fac; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = []; fn(); finish(); return cv;
+    if (!gl || failed) return null; target(); FAC = fac; gl.bindFramebuffer(gl.FRAMEBUFFER, FBO); gl.viewport(0, 0, Math.round(GW * FAC), Math.round(GH * FAC)); depth(true, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); LV = []; NEAR = 1; gl.depthFunc(gl.LEQUAL); try { fn(); } finally { NEAR = 0.1; gl.depthFunc(gl.LESS); } finish(); return cv;
   }
   function finish() {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, GW, GH); blend(null); depth(false, false);
