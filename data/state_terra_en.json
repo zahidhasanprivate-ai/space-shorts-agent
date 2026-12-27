@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235221,
+  "telegram_offset": 749235222,
   "next_job_id": 38,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -12363,8 +12363,8 @@
       "voice_file_id": "CQACAgUAAxkDAAIBkWswuKkFRaAuqn3u6n46EaUwQvyAAAIdHgACYT2AVa2EbI6c7uacPQQ",
       "video_run": "52072804833",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIBlGswvy0o4DMyAAFaaNOyulLR8GiMogACMx4AAmE9gFXuJ74_PB1O5z0E",
-      "thumb2_file_id": "BQACAgUAAxkDAAIBlWswvy7XUxO8VlJGnBZNde6c7uOLAAI0HgACYT2AVa6b27Jn_WZlPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIBlWswvy7XUxO8VlJGnBZNde6c7uOLAAI0HgACYT2AVa6b27Jn_WZlPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBlGswvy0o4DMyAAFaaNOyulLR8GiMogACMx4AAmE9gFXuJ74_PB1O5z0E"
     }
   },
   "learned": 739974
