@@ -12487,7 +12487,7 @@
     },
     "39": {
       "id": "39",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T17:18:18+00:00",
       "script": {
         "topic": "The mystery of the Oh-My-God particle",
@@ -12534,18 +12534,336 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Verse_of_walaya",
           "https://en.wikipedia.org/wiki/God_of_War_(franchise)"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "clear night sky",
+            "view": "wide",
+            "pace": "slow",
+            "say": "On a clear night over Utah,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "starry night sky",
+            "label": "Utah night sky",
+            "view": "wide",
+            "say": "a single microscopic particle struck Earth",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 1000.0,
+            "small_label": "Proton",
+            "big_label": "Baseball",
+            "say": "with the full impact of a hard-thrown baseball."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Proton",
+                "icon": "⚫"
+              },
+              {
+                "text": "Baseball",
+                "icon": "⚾"
+              }
+            ],
+            "say": "How could a lone proton, smaller than one atom in your fingernail,"
+          },
+          {
+            "type": "body",
+            "items": [
+              {
+                "label": "Proton",
+                "value": 50.0,
+                "display": "50 Joules"
+              }
+            ],
+            "say": "pack fifty joules of kinetic energy?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy lab telescope",
+            "view": "close",
+            "say": "If you held that proton on your palm, you could never see it.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "moon",
+            "ratio": 1000.0,
+            "small_label": "Dust speck",
+            "big_label": "Proton",
+            "say": "It is smaller than a dust speck by a factor of ten billion,"
+          },
+          {
+            "type": "body",
+            "items": [
+              {
+                "label": "Particle energy",
+                "value": 30000000.0,
+                "display": "30M times"
+              }
+            ],
+            "say": "yet it carried thirty million times more energy than any particle ever accelerated inside humanity's largest machine.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "particle accelerator laboratory",
+            "label": "CERN accelerator",
+            "view": "wide",
+            "say": "inside humanity's largest machine.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "When physicists measured its velocity, they found it was moving at ninety-nine point nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine five one percent of the speed of light.",
+            "body": "earth"
+          },
+          {
+            "type": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "Light beam",
+            "to_label": "Particle",
+            "say": "If a light beam raced this particle across a distance of one thousand light-years,"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Light beam",
+                "icon": "💡"
+              },
+              {
+                "text": "Human hair",
+                "icon": "〰️"
+              }
+            ],
+            "say": "the light would win by less than the width of a single human hair."
+          },
+          {
+            "type": "shot",
+            "body": "sun",
+            "say": "Nothing in our solar system could ever fling an atom that fast.",
+            "shot": "system"
+          },
+          {
+            "type": "shot",
+            "place": true,
+            "say": "To give a proton that much speed, nature needs a magnetic accelerator larger than our entire galaxy.",
+            "shot": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "supernova remnant expanding",
+            "view": "wide",
+            "say": "Picture a cosmic shockwave plowing through space like a snowplow.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "victim": "neutron_star",
+            "say": "Magnetized plasma rushes outwards from a feeding monster, such as a supermassive black hole.",
+            "shot": "black_hole"
+          },
+          {
+            "type": "shot",
+            "body": "black_hole",
+            "say": "The proton gets trapped between churning magnetic walls.",
+            "shot": "magnetic"
+          },
+          {
+            "type": "orbit",
+            "center": "black_hole",
+            "orbiter": "asteroid",
+            "say": "Each time it bounces across the shock front, it steals speed from the moving wave."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Ping-pong ball",
+                "icon": "🏓"
+              },
+              {
+                "text": "Subway train",
+                "icon": "🚇"
+              },
+              {
+                "text": "Collision",
+                "icon": "💥"
+              }
+            ],
+            "say": "You can picture a ping-pong ball bouncing between two speeding subway trains that are rushing toward each other."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Bouncing",
+                "icon": "🏓"
+              },
+              {
+                "text": "Energy gain",
+                "icon": "⚡"
+              },
+              {
+                "text": "Speed up",
+                "icon": "🚀"
+              }
+            ],
+            "say": "Every hit kicks the ball harder and faster."
+          },
+          {
+            "type": "distance",
+            "from": "earth",
+            "to": "galaxy",
+            "from_label": "Start",
+            "to_label": "10k Light-years",
+            "say": "After millions of bounces over tens of thousands of light-years, the proton finally breaks free."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "CMB Radiation",
+            "out_label": "Particle Energy",
+            "wins": "in",
+            "say": "Yet this creates a deeper problem that puzzled scientists for decades.",
+            "body": "universe"
+          },
+          {
+            "type": "shot",
+            "say": "A particle with that much energy must collide with the ancient heat radiation left over from the Big Bang.",
+            "shot": "universe"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "distance",
+            "value": 160.0,
+            "ref_value": 1.0,
+            "display": "160M Light-years",
+            "ref_display": "1 Light-year",
+            "label": "Cosmic limit",
+            "ref_label": "Local scale",
+            "say": "Those collisions drain its energy after traveling just one hundred and sixty million light-years, a tiny stroll in cosmic terms."
+          },
+          {
+            "type": "shot",
+            "place": true,
+            "say": "That meant this particle was born right in our cosmic backyard.",
+            "shot": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "deep space telescope",
+            "view": "wide",
+            "say": "When astronomers looked in the exact direction the particle came from,",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "deep space void",
+            "other": "dark night sky",
+            "view": "wide",
+            "say": "they saw only peaceful, empty space.",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "No supermassive black hole,",
+            "shot": "black_hole"
+          },
+          {
+            "type": "explosion",
+            "body": "red_star",
+            "say": "no shattered star,"
+          },
+          {
+            "type": "footage",
+            "query": "empty night sky",
+            "view": "wide",
+            "body": "earth",
+            "other": "dark cosmos",
+            "say": "and no cosmic engine was there."
+          },
+          {
+            "type": "shot",
+            "say": "Where do you think this mystery cosmic bullet was fired from?",
+            "shot": "universe"
+          }
+        ],
+        "thumbnail": {
+          "text": "IMPOSSIBLE SPEED",
+          "badge": "50 joules",
+          "body": "earth",
+          "strong": "SPEED",
+          "picture": "clear night sky",
+          "scene": {
+            "shot": "impact",
+            "body": "earth"
+          }
+        },
+        "thumbnail2": {
+          "text": "BEYOND PHYSICS",
+          "badge": "99.999% c",
+          "body": "sun",
+          "strong": "PHYSICS",
+          "picture": "starry night sky",
+          "scene": {
+            "shot": "magnetic",
+            "body": "sun"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Magic Forest",
+        "credits": [
+          "Steve Jurvetson (CC BY 2.0), Milky Way Night Sky Black Rock Desert Nevada",
+          "CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska An (CC BY 4.0), Most distant galaxy proto-supercluster (unannotated) (noirlab2622a).we",
+          "NOIRLab (CC BY 4.0), Astronomers find ‘teeny supermassive black ho",
+          "NASA, ESA, CSA, STScI, Y. Cheng (NAOJ),  (CC BY 4.0), Stellar jet in Sh2-284 (NIRCam image) (weic25",
+          "O.V.E.R.V.I.E.W. (CC BY 2.0), Large Hadron Collider (CERN) & Geneva, France",
+          "ESO/M.-R. Cioni et al. (CC BY 4.0), A starry night, in another galaxy (potw2637a).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 458,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 462,
+      "video_file_id": "BAACAgUAAxkDAAIBzmsxcVPK-YYTv8QhjD8gJ5eD0c2rAAKwKAACGByRVUY43qCURSk_PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T17:18:20+00:00"
-      }
+        "requested": "2026-12-27T17:18:20+00:00",
+        "file_id": "CQACAgUAAxkDAAIBzGsxZI05ijd2K-R6d8QUnzQFCz0qAAKsKAACGByRVRwFNL--KWT1PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBzGsxZI05ijd2K-R6d8QUnzQFCz0qAAKsKAACGByRVRwFNL--KWT1PQQ",
+      "video_run": "52158639233",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBz2sxcVQyDHKCN7rAt3UOTipq9AzqAAKxKAACGByRVdUPTx8reyoIPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB0GsxcVbanlKychx6gt9hpglC1JPXAAKyKAACGByRVdB-GcEXze9lPQQ"
     }
   },
   "reading": {
