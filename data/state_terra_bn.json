@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383651,
-  "next_job_id": 37,
+  "next_job_id": 38,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -37,7 +37,8 @@
     "The moving rocks of Death Valley (Sailing Stones)",
     "The Wood Frog Freezing Alive in Winter",
     "The subterranean River of Puerto Princesa",
-    "The self-healing properties of the resilient Tardigrade"
+    "The self-healing properties of the resilient Tardigrade",
+    "The Morning Glory Roll Clouds of Australia"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -72,7 +73,8 @@
     ],
     "2026-12-27": [
       "06:25",
-      "11:25"
+      "11:25",
+      "16:25"
     ]
   },
   "jobs": {
@@ -10760,6 +10762,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBhGswvHGwu4xJn26k2ZKbYslxXginAALCIQACsGuIVVJdJdTDTrxyPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBhWswvHK9lOcAAbzG7d9LweiQyK_ZZAACwyEAArBriFVWI90OcrniPj0E"
+    },
+    "37": {
+      "id": "37",
+      "status": "cloning",
+      "created": "2026-12-27T10:37:22+00:00",
+      "script": {
+        "topic": "The Morning Glory Roll Clouds of Australia",
+        "nearest": "The Eternal Lightning of Catatumbo",
+        "repeat": "no",
+        "titles": [
+          "আকাশে কেন তৈরি হয় হাজার কিলোমিটার লম্বা মেঘের পাইপ?",
+          "১০০০ কিলোমিটার লম্বা ঘূর্ণায়মান মেঘ: মর্নিং গ্লোরি ক্লাউড",
+          "শান্ত আকাশে গোল পাইপের মতো ভাসমান দানবীয় মেঘের রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "A massive, perfectly cylindrical white roll cloud stretching across the bright blue sky above the ocean, with a tiny glider soaring alongside it, and bold text: 'মেঘের পাইপ!'",
+          "A dramatic low-angle view from the ground looking up at a gigantic tubular cloud rolling forward across the sky, with bold text: '১০০০ কিমি লম্বা মেঘ!'"
+        ],
+        "script": "আকাশের বুক চিরে ভেসে আসছে এক কিলোমিটার চওড়া এক দানবীয় সাদা সিলিন্ডার। এটি কোনো সাধারণ মেঘ নয়, বরং আস্ত একটি দেশের সমান লম্বা এক বায়বীয় ঘূর্ণি, যা মাটির কাছাকাছি দিয়ে ঘণ্টায় ষাট কিলোমিটার বেগে ছুটে চলেছে। কিন্তু কীভাবে কোনো ঝড়-বৃষ্টি ছাড়াই শান্ত আকাশে হাজার কিলোমিটার লম্বা এমন নিখুঁত গোল পাইপের মতো মেঘ তৈরি হয়?\n\nঅস্ট্রেলিয়ার উত্তরের কার্পেনটেরিয়া উপসাগরের আকাশে প্রতি বসন্তে এই অবিশ্বাস্য দৃশ্য দেখা যায়। বিজ্ঞানীরা এর নাম দিয়েছেন ‘মর্নিং গ্লোরি ক্লাউড’। এই মেঘটি লম্বায় প্রায় এক হাজার কিলোমিটার পর্যন্ত প্রসারিত হতে পারে। তুলনা করলে, এটি পুরো বাংলাদেশের উত্তর থেকে দক্ষিণ প্রান্তের দূরত্বের প্রায় দ্বিগুণ লম্বা! এর উচ্চতাও প্রায় দুই কিলোমিটার, যা বিশ্বের সবচেয়ে উঁচু ভবন বুর্জ খলিফার চেয়েও দ্বিগুণের বেশি উঁচু।\n\nমাটিতে দাঁড়িয়ে ওপরের দিকে তাকালে আপনার মনে হবে, আকাশের এক প্রান্ত থেকে অন্য প্রান্ত পর্যন্ত কেউ যেন বিশাল এক তুলার তৈরি পাইপলাইন বিছিয়ে গড়িয়ে নিয়ে যাচ্ছে। রোমাঞ্চপ্রিয় গ্লাইডার চালকেরা প্রতি বছর এখানে ছুটে আসেন এই ঘূর্ণায়মান তরঙ্গে চড়ে পাখির মতো বাতাসে ভেসে বেড়াতে।\n\nএই অদ্ভুত জ্যামিতিক মেঘের জন্ম কীভাবে হয়? এর পেছনে কাজ করে সমুদ্রের দুই বিপরীতমুখী বাতাসের এক প্রাকৃতিক লড়াই। এই অঞ্চলের কেপ ইয়র্ক উপদ্বীপের পূর্ব পাশে প্রশান্ত মহাসাগরের কোরাল সাগর, আর পশ্চিম পাশে কার্পেনটেরিয়া উপসাগর। দিনের প্রখর রোদে উপদ্বীপের মাটি খুব দ্রুত গরম হয়ে ওঠে। মাটির ওপরের উষ্ণ বাতাস হালকা হয়ে সোজা ওপরের দিকে উঠে যায়। তখন দুই সাগরের ঠান্ডা এবং ভেজা বাতাস সেই খালি জায়গা পূরণ করতে তীব্র গতিতে স্থলভাগের দিকে ধেয়ে আসে। ঠিক যেমন এক কাপ ফুটন্ত চায়ে চামচ দিয়ে নাড়া দিলে চারপাশের তরল মাঝখানে ছুটে আসে, বাতাসও তেমনি উপদ্বীপের কেন্দ্রে এসে ধাক্কা খায়।\n\nসন্ধ্যা নামতেই এই দুই বাতাস উপদ্বীপের মাঝখানে মুখোমুখি আছড়ে পড়ে। প্রচণ্ড এই সংঘর্ষে বাতাসের এক অদৃশ্য দানবীয় ঢেউ তৈরি হয়, যা পশ্চিমের সাগরের দিকে এগিয়ে চলে। ঢেউয়ের সামনের অংশ যখন নিচের ভেজা বাতাসকে জোর করে ওপরে তুলে দেয়, ওপরের তীব্র ঠান্ডায় সেই জলীয় বাষ্প জমে গিয়ে সাদা মেঘের দেওয়াল তৈরি করে। আবার ঢেউয়ের পেছনের অংশ বাতাসকে নিচের দিকে টেনে নামিয়ে গরম করে তোলে, যার ফলে পেছনের মেঘ বাষ্প হয়ে মুছে যায়।\n\nসামনে জন্ম নেওয়া আর পেছনে মুছে যাওয়ার এই একটানা চক্রেই মেঘের এই দানবীয় পাইপ না ভেঙে শত শত কিলোমিটার গড়িয়ে চলে। আপনি কি কখনো এমন এক হাজার কিলোমিটার মেঘের পাহাড়ে চড়ে ভেসে বেড়াতে চাইবেন?",
+        "description": "অস্ট্রেলিয়ার আকাশে প্রতি বসন্তে ভেসে ওঠে এক হাজার কিলোমিটার লম্বা এক অদ্ভুত পাইপ আকৃতির মেঘ, যার নাম মর্নিং গ্লোরি ক্লাউড। কোনো ঝড় ছাড়াই কীভাবে শান্ত আকাশে তৈরি হয় এমন বিশালাকার ঘূর্ণায়মান মেঘের রোল? জানুন এই বিরল প্রাকৃতিক বিস্ময়ের পেছনের বৈজ্ঞানিক কারণ।",
+        "tags": [
+          "Morning Glory Cloud",
+          "মর্নিং গ্লোরি ক্লাউড",
+          "Roll Cloud",
+          "অদ্ভুত মেঘ",
+          "Gulf of Carpentaria",
+          "Australia natural wonder",
+          "আবহাওয়ার রহস্য",
+          "Rare weather phenomena",
+          "Science Shorts Bangla",
+          "Earth mysteries"
+        ],
+        "image_queries": [
+          "Morning Glory Cloud",
+          "Roll cloud aerial",
+          "Gulf of Carpentaria",
+          "Burketown Australia",
+          "Burj Khalifa",
+          "Glider Morning Glory",
+          "Cape York Peninsula",
+          "Coral Sea coastline",
+          "Sea breeze collision",
+          "Atmospheric solitary wave",
+          "Roll cloud formation",
+          "Glider surfing cloud"
+        ],
+        "title": "আকাশে কেন তৈরি হয় হাজার কিলোমিটার লম্বা মেঘের পাইপ?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Morning_Glory_cloud",
+          "https://en.wikipedia.org/wiki/Arcus_cloud"
+        ]
+      },
+      "script_msg_id": 394,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-27T10:37:24+00:00"
+      }
     }
   },
   "learned": 739974
