@@ -11281,7 +11281,7 @@
     },
     "36": {
       "id": "36",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T00:18:29+00:00",
       "script": {
         "topic": "The Methuselah Star: A star older than the universe",
@@ -11328,18 +11328,296 @@
         "sources": [
           "https://en.wikipedia.org/wiki/HD_140283",
           "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "Right now, an ancient star named Methuselah is streaking through our cosmic neighborhood",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "red_star",
+            "big": "sun",
+            "ratio": 1.2,
+            "small_label": "Methuselah",
+            "big_label": "Sun",
+            "say": "at one point three million kilometers per hour,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "say": "and its age seems to break reality."
+          },
+          {
+            "type": "body",
+            "say": "When astronomers calculated its lifespan, the math revealed it was over fourteen billion years old.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Yet the universe itself is only thirteen point eight billion years old,"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Age 14B",
+            "out_label": "Age 13.8B",
+            "wins": "in",
+            "say": "raising an impossible riddle: how can a star be older than the universe that created it?",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "night sky constellations",
+            "view": "wide",
+            "pace": "slow",
+            "say": "You can spot this pale fireball with ordinary binoculars in the constellation Libra,",
+            "body": "red_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "red_star",
+            "from_label": "Earth",
+            "to_label": "200 light-years",
+            "say": "just two hundred light-years away."
+          },
+          {
+            "type": "body",
+            "say": "That sounds distant, but if our Milky Way galaxy shrank to the size of a football field, this star would sit less than an arm’s length from your foot.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "earth",
+            "orbiter": "red_star",
+            "say": "Moving at its blistering speed, it could circle the entire Earth in under two minutes,"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "covering the distance of an average morning bus ride in the blink of an eye.",
+            "mark": "arrow"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "outer layers",
+              "core",
+              "fusion center"
+            ],
+            "say": "To understand how a star reveals its age, you have to watch its nuclear furnace."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet",
+            "say": "Inside every young star, crushing gravity pulls matter inward,"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "hydrogen",
+            "to_label": "helium",
+            "say": "squeezing hydrogen atoms together until they fuse into helium."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "out_label": "fusion heat",
+            "wins": "out",
+            "say": "This fusion releases ferocious heat that pushes outward, balancing the inward crush.",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "core contract",
+                "icon": "🔥"
+              },
+              {
+                "text": "burn hotter",
+                "icon": "🌞"
+              },
+              {
+                "text": "helium ash",
+                "icon": "🌡"
+              }
+            ],
+            "say": "Over billions of years, helium ash chokes the core, forcing the center to contract and burn hotter to survive."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "say": "The outer layers swell outward like a rising loaf of bread,"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "cooling into a puffy subgiant that reveals how much fuel has vanished."
+          },
+          {
+            "type": "body",
+            "say": "Chemical fingerprints also tell time. When the cosmos formed, space held only simple hydrogen and helium, without a single speck of iron or oxygen.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "say": "Giant pioneer stars had to forge those metals in their blazing hearts and explode, seeding space with dust."
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 1.0,
+            "display": "under 1%",
+            "label": "Iron content",
+            "say": "Methuselah contains less than one percent of the Sun's iron,"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "proving it coalesced from pristine gas right after the dawn of time."
+          },
+          {
+            "type": "footage",
+            "query": "supercomputer simulation",
+            "view": "wide",
+            "pace": "slow",
+            "say": "In the year two thousand, satellite data estimated its age at sixteen billion years.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "Hubble Space Telescope",
+            "view": "wide",
+            "pace": "slow",
+            "say": "Astronomers then used the Hubble Space Telescope to measure its exact distance and oxygen content with incredible accuracy.",
+            "body": "red_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "high oxygen",
+                "icon": "🧬"
+              },
+              {
+                "text": "faster fusion",
+                "icon": "⚡"
+              },
+              {
+                "text": "shorter age",
+                "icon": "🕐"
+              }
+            ],
+            "say": "Because higher oxygen accelerates nuclear fusion, the star burned through its fuel faster than anyone thought."
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "red_star",
+            "say": "The revised age dropped to thirteen point seven billion years, fitting neatly inside cosmic history."
+          },
+          {
+            "type": "footage",
+            "query": "protostar formation",
+            "view": "wide",
+            "say": "This means you are looking at one of the very first stars ever ignited,",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "still glowing softly across deep space."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "What would you ask an object that witnessed the dawn of the universe?",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "OLDER THAN TIME",
+          "badge": "14 billion years",
+          "body": "red_star",
+          "strong": "OLDER",
+          "picture": "ancient star"
+        },
+        "thumbnail2": {
+          "text": "BREAKS REALITY",
+          "badge": "1.3 million km/h",
+          "body": "red_star",
+          "strong": "BREAKS",
+          "picture": "star streak",
+          "scene": {
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Lost Frontier",
+        "credits": [
+          "Luke Price  from Rotterdam, Netherlands (CC BY 2.0), Namibia Night Sky (21198122925)",
+          "Brainandforce (CC BY 4.0), Ritchey–Chrétien under the Milky Way at White Mound.webm",
+          "NASA, ESA, CSA, and STScI, J. DePasquale (CC BY 4.0), Protostar L1527 (weic2219a)",
+          "ESA/Webb, NASA &amp; CSA, M. Reiter (CC BY 4.0), Pillars of gas protecting protostars (potm261",
+          "Image Editor (CC BY 2.0), 02 Sun Structure (2819311727)",
+          "CTIO/NOIRLab/DOE/NSF/AURA   Image Proces (CC BY 4.0), Vela Supernova Remnant - Noirlab2406a",
+          "L.C. Johnson / Northwestern University) (CC BY 4.0), Cosmic Fireworks in the Clouds-Volunteer Dete",
+          "ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit (CC BY 4.0), An infrared-visible light comparison of views of the Helix Nebula.ogv",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 423,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 427,
+      "video_file_id": "BAACAgUAAxkDAAIBq2swehiJCc6-j4WN1Y8xQUtd1cSyAAKoIwACGByJVUpNqF0HixjuPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T00:18:31+00:00"
-      }
+        "requested": "2026-12-27T00:18:31+00:00",
+        "file_id": "CQACAgUAAxkDAAIBqWswcek0hexFIRLssr2iFYTZxLrGAAKbIwACGByJVThW45JHeq4AAT0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBqWswcek0hexFIRLssr2iFYTZxLrGAAKbIwACGByJVThW45JHeq4AAT0E",
+      "video_run": "52041910647",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBrGswehqno9Ifu3-P5mlSkaF94AmEAAKpIwACGByJVSH_CwafYBYBPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBrWsweiFmZNfKxLhy4eoKfgjrgOq7AAKqIwACGByJVVnjspNJRs9ePQQ"
     }
   },
   "reading": {
