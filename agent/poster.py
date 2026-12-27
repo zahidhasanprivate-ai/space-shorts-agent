@@ -27,12 +27,63 @@ is worthless, however pretty. "seen": true only if the thing itself is clearly i
 Return ONLY JSON: {{"thumbnails": [{{"thumbnail": 1, "frame": 7, "seen": true}}]}}"""
 
 
+INAT = "https://api.inaturalist.org/v1"
+
+
+def same_creature(term: str, wish: str) -> bool:
+    """Is the species found under "term" the one that was wished for? ("wood frog" for "frozen wood frog", not "stone" for "sailing stone")"""
+    a, b = [re.findall(r"[a-z]+", re.sub(r"['’-]", "", t.lower())) for t in (term, wish)]
+    a, b = {w.rstrip("s") for w in a}, {w.rstrip("s") for w in b}
+    return bool(a) and a <= b and (a == b or len(a) >= 2)
+
+
+def _creature(wish: str) -> list:
+    """Photos of an animal or plant that people have identified, free to use with credit: [(url, credit)]. Best liked first."""
+    import requests
+
+    words = wish.split()
+    for q in dict.fromkeys((wish, " ".join(words[1:]) if len(words) > 2 else wish)):
+        found = requests.get(f"{INAT}/taxa", params={"q": q, "per_page": 5}, headers=footage.UA, timeout=30).json().get("results", [])
+        taxon = next((t for t in found if any(same_creature(t.get(k) or "", wish) for k in ("matched_term", "preferred_common_name", "name"))), None)
+        if not taxon:
+            continue
+        rows = requests.get(f"{INAT}/observations", params={"taxon_id": taxon["id"], "photo_license": "cc0,cc-by", "quality_grade": "research",
+                                                             "order_by": "votes", "per_page": 12}, headers=footage.UA, timeout=30).json().get("results", [])
+        out = []
+        for row in rows:
+            for p in (row.get("photos") or [])[:1]:
+                size = p.get("original_dimensions") or {}
+                if p.get("license_code") not in ("cc0", "cc-by") or min(size.get("width") or 0, size.get("height") or 0) < 1000:
+                    continue
+                who = re.sub(r"^\(c\)\s*|,\s*(some|no) rights reserved.*$", "", p.get("attribution") or "").strip()[:40]
+                out.append((re.sub(r"/square\.", "/original.", p["url"]), f"{who} (CC BY 4.0), iNaturalist" if p["license_code"] == "cc-by" else ""))
+        return out[:7]
+    return []
+
+
 def _candidates(clips: dict, wishes: list, workdir: Path) -> list:
     """[(picture, reference or None)]: photos searched for the thumbnails, then what the film itself shows."""
     from PIL import Image
 
     found, used = [], set(footage.USED_URLS)
     for n, wish in enumerate(dict.fromkeys(w for w in wishes if w)):
+        if config.TOPIC == "earth":
+            try:
+                import requests
+
+                got = 0
+                for url, credit in _creature(wish):
+                    if url in used or got == 6:
+                        continue
+                    img = Image.open(io.BytesIO(requests.get(url, headers=footage.UA, timeout=40).content)).convert("RGB")
+                    used.add(url)
+                    if credit:
+                        footage.CREDITS[url] = credit
+                    found.append((img, [url]))
+                    got += 1
+                print(f"  {got} photos of '{wish}' on iNaturalist", flush=True)
+            except Exception as e:
+                print(f"  iNaturalist has nothing for '{wish}': {type(e).__name__}", flush=True)
         for k in range(3):
             before = len(footage.USED_URLS)
             try:
@@ -148,6 +199,8 @@ def choose(data: dict, clips: dict, title: str, workdir: Path) -> None:
                          "choice of the thumbnail pictures", images=[_sheet(pictures)], light=True, sharp=True)
     if not chosen:
         return
+    for at in range(len(keys)):  # nothing else was good enough: the same picture, cut in another way
+        chosen.setdefault(at, next(iter(chosen.values())))
     options, mine = [], {}  # every way to cut each of them, looked at as it will be seen
     for at, n in sorted(chosen.items()):
         img, over = pictures[n][0], int(data[keys[at][0]].get("layout") or 0) % 2 == 1
@@ -163,6 +216,12 @@ def choose(data: dict, clips: dict, title: str, workdir: Path) -> None:
                 out[at] = n
         if not out and any(r.get("seen") is not False for r in d["thumbnails"]):
             raise ValueError("a frame of the wrong picture")
+        used = {}
+        for at, n in sorted(out.items()):  # one frame for both would be the same thumbnail twice
+            if used.get(chosen[at]) == n - mine[at][0]:
+                near = [m for m in mine[at] if m != n]
+                out[at] = min(near, key=lambda m: abs(m - n)) if near else n
+            used[chosen[at]] = n - mine[at][0]
         return out
 
     sheet = _tiles(options)

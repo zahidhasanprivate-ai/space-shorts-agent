@@ -528,7 +528,8 @@ second, so it shows ONE thing at its most dramatic moment, with very few huge wo
 - "badge": a short true fact from the narration that is understood without having seen the video, a number always with its unit and
   what it means (e.g. "{ex_badge}"); "" if there is none as strong as that ("3x", "10M" or "5 min" alone say nothing).
 - "picture": 1-3 plain English words naming the one real thing that must be SEEN, for a photo search: the animal, rock, place or machine
-  the title is about, by its own name ("wood frog", "sailing stone Racetrack Playa", "Voyager golden record"), never its surroundings.
+  the title is about, by its own name ("wood frog", "sailing stone Racetrack Playa", "Voyager golden record"), never its surroundings. For an animal or a plant
+  just its common English name.
 {thumb_scene}Make two that differ in idea, words and what is shown: "thumbnail" (the better) and "thumbnail2", only of things that are in this video.
 
 """
