@@ -12054,7 +12054,7 @@
     },
     "37": {
       "id": "37",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T05:28:07+00:00",
       "script": {
         "topic": "The self-healing skin of the Axolotl",
@@ -12101,18 +12101,270 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Axolotl",
           "https://en.wikipedia.org/wiki/Scar_free_healing"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "axolotl close up",
+            "label": "Axolotl",
+            "other": "salamander gills",
+            "view": "close",
+            "pace": "slow",
+            "say": "Imagine cutting off your own finger and having a perfect, new one grow back in just weeks.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "scar tissue skin",
+            "other": "skin mark",
+            "view": "close",
+            "say": "You would expect a scar, but this creature leaves absolutely no trace behind.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "axolotl",
+                "icon": "🦎"
+              },
+              {
+                "text": "blueprint",
+                "icon": "🧬"
+              },
+              {
+                "text": "organ rebuild",
+                "icon": "❤️"
+              }
+            ],
+            "say": "How does an axolotl rewrite the blueprint of its own body to rebuild entire organs?"
+          },
+          {
+            "type": "shot",
+            "lat": 19.4326,
+            "lon": -99.1332,
+            "label": "Mexico City",
+            "say": "These salamanders live in the cool lake waters near Mexico City.",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "query": "axolotl gills",
+            "label": "Larval axolotl",
+            "other": "salamander larva",
+            "view": "close",
+            "pace": "slow",
+            "say": "They stay in their larval form for their entire lives, keeping feathery gills that fan out like red trees from their heads.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salamander leg",
+            "other": "amphibian limb",
+            "view": "close",
+            "say": "If an axolotl loses a limb, it does not just scab over.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "wound",
+                "icon": "🩸"
+              },
+              {
+                "text": "reset",
+                "icon": "🔄"
+              }
+            ],
+            "say": "It triggers a secret biological reset."
+          },
+          {
+            "type": "footage",
+            "query": "skin cells healing",
+            "other": "skin regeneration",
+            "view": "close",
+            "say": "First, skin cells race to cover the wound.",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Beneath that cover, cells stop acting like skin or muscle and turn into blank, versatile building blocks.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "stem cells microscope",
+            "other": "cell division",
+            "view": "close",
+            "say": "Scientists call these blastema cells.",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Think of these cells like a construction crew that has forgotten its original job to become whatever the building needs next.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "stack cells",
+                "icon": "🧱"
+              },
+              {
+                "text": "rapid growth",
+                "icon": "⚡"
+              },
+              {
+                "text": "limb pattern",
+                "icon": "🦴"
+              }
+            ],
+            "say": "They stack up, dividing rapidly to recreate the bone, nerve, and skin patterns exactly where they were before."
+          },
+          {
+            "type": "footage",
+            "query": "salamander regenerating leg",
+            "other": "new limb growth",
+            "view": "close",
+            "say": "It happens so fast that within a month, you would see a perfectly functional, brand-new leg.",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "The process is so precise that if the salamander injures its own heart, it simply grows back the missing tissue without a single scar.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "salamander heart",
+            "other": "amphibian organ",
+            "view": "close",
+            "say": "You would not even know it was damaged.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dna helix model",
+            "other": "genetic code",
+            "view": "close",
+            "body": "earth",
+            "say": "This is not magic, but a highly controlled genetic memory."
+          },
+          {
+            "type": "footage",
+            "query": "human hand skin",
+            "other": "skin texture",
+            "view": "close",
+            "body": "earth",
+            "say": "While humans use scar tissue to quickly seal wounds, the axolotl opts for a total reconstruction project."
+          },
+          {
+            "type": "footage",
+            "query": "developing embryo",
+            "other": "cell growth",
+            "view": "close",
+            "body": "earth",
+            "say": "It essentially turns back its own biological clock to a time when it was still developing in an egg."
+          },
+          {
+            "type": "footage",
+            "query": "axolotl swimming",
+            "label": "Axolotl",
+            "other": "salamander swimming",
+            "view": "wide",
+            "pace": "slow",
+            "say": "This ability does not just save the salamander from predators; it holds the key to how we might one day fix our own injuries without leaving any damage behind.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "cell signals",
+                "icon": "🗺️"
+              },
+              {
+                "text": "growth start",
+                "icon": "🏗️"
+              }
+            ],
+            "say": "We are only just beginning to map the signals that tell these cells to start building."
+          },
+          {
+            "type": "footage",
+            "query": "human arm anatomy",
+            "other": "human muscle",
+            "view": "close",
+            "body": "earth",
+            "say": "Imagine if your own body had the same instructions hidden deep in your DNA."
+          },
+          {
+            "type": "footage",
+            "query": "axolotl face close",
+            "label": "Axolotl",
+            "other": "salamander face",
+            "view": "close",
+            "pace": "slow",
+            "say": "What part of your body would you want to regrow if you had this power?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "GROWS BACK LEGS",
+          "badge": "1 MONTH",
+          "body": "earth",
+          "strong": "LEGS",
+          "picture": "axolotl close up"
+        },
+        "thumbnail2": {
+          "text": "NO SCARS AT ALL",
+          "badge": "ZERO TRACE",
+          "body": "earth",
+          "strong": "SCARS",
+          "picture": "axolotl gills"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Floating Cities",
+        "credits": [
+          "Dominic (CC BY 4.0), Cherokee Mountain Dusky Salamander in North C",
+          "Brendan gibat (CC BY 4.0), Eastern red backed salamander foot and tail m",
+          "100Camomille (CC BY 4.0), Atrophic scar, slightly hyperpigmented 01",
+          "Pristurus (CC BY-SA 3.0), Salamandra salamandra larva - 2015-06-06.webm",
+          "Mihai Lucîț  from Baia Mare, Romania (CC BY 2.0), Salamander. (40347198930)",
+          "Brian Gratwicke (CC BY 2.0), Salamander larva closeup",
+          "StephanieFalzone (CC BY 2.0), Spring Salamander larva (Gyrinophilus porphyr",
+          "Mandy Culpepper;  California Department  (CC BY 2.0), California Tiger Salamander Larva (1731323182",
+          "California Department of Fish and Wildli (CC BY 2.0), CA Tiger Salamander Larva-MGrefsrud P4272 (18",
+          "Fischer A, Pang K, Henry J, Martindale M (CC BY 2.0), A-cleavage-clock-regulates-features-of-lineage-specific-differentiatio",
+          "weisserstier  from Wien, Austria (CC BY 2.0), 140815 BurgruineMoedling 64 (14741912649)",
+          "Colin Davis  from  Chicago , United Stat (CC BY 2.0), Arm veins - 20090522",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 399,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 403,
+      "video_file_id": "BAACAgUAAxkDAAIBk2swvywCO_kO368Mo_Iu1do5fXgKAAIyHgACYT2AVYJXPCXDTWJmPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T05:28:09+00:00"
-      }
+        "requested": "2026-12-27T05:28:09+00:00",
+        "file_id": "CQACAgUAAxkDAAIBkWswuKkFRaAuqn3u6n46EaUwQvyAAAIdHgACYT2AVa2EbI6c7uacPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBkWswuKkFRaAuqn3u6n46EaUwQvyAAAIdHgACYT2AVa2EbI6c7uacPQQ",
+      "video_run": "52072804833",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBlGswvy0o4DMyAAFaaNOyulLR8GiMogACMx4AAmE9gFXuJ74_PB1O5z0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBlWswvy7XUxO8VlJGnBZNde6c7uOLAAI0HgACYT2AVa6b27Jn_WZlPQQ"
     }
   },
   "learned": 739974
