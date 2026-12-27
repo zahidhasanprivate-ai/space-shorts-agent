@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182659,
+  "telegram_offset": 265182660,
   "next_job_id": 37,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -11281,7 +11281,7 @@
     },
     "36": {
       "id": "36",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T00:18:29+00:00",
       "script": {
         "topic": "The Methuselah Star: A star older than the universe",
@@ -11604,7 +11604,7 @@
       "script_msg_id": 423,
       "video_msg_id": 427,
       "video_file_id": "BAACAgUAAxkDAAIBq2swehiJCc6-j4WN1Y8xQUtd1cSyAAKoIwACGByJVUpNqF0HixjuPQQ",
-      "youtube_id": null,
+      "youtube_id": "UCiM-07fC84",
       "parts": [],
       "part_voices": {},
       "clone": {
