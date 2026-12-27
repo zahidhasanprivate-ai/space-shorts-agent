@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818183,
+  "telegram_offset": 284818184,
   "next_job_id": 57,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -14049,7 +14049,7 @@
     },
     "56": {
       "id": "56",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T10:28:48+00:00",
       "script": {
         "topic": "Shoemaker-Levy 9 Comet Impact on Jupiter",
@@ -14476,7 +14476,7 @@
       "script_msg_id": 928,
       "video_msg_id": 932,
       "video_file_id": "BAACAgUAAxkDAAIDpGsxD3LofYJRpMDwmGdqjvgNXAIFAAKqKQACHu-RVU8Gcja8rJAxPQQ",
-      "youtube_id": null,
+      "youtube_id": "i4TmwFiH0og",
       "parts": [],
       "part_voices": {},
       "clone": {
