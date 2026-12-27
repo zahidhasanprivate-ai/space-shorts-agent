@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818182,
-  "next_job_id": 55,
+  "next_job_id": 56,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -55,7 +55,8 @@
     "The mystery of Tabby's Star flickering",
     "The mystery of the fast radio bursts",
     "Kessler Syndrome and the Danger of Space Debris",
-    "The mystery of Planet Nine"
+    "The mystery of Planet Nine",
+    "The runaway star AE Aurigae"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -89,7 +90,8 @@
       "16:10"
     ],
     "2026-12-27": [
-      "06:10"
+      "06:10",
+      "11:10"
     ]
   },
   "jobs": {
@@ -13747,6 +13749,69 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDj2swb5z02QQHjDsCqPoEIzmK_u8FAAI3HgACHu-JVUE4_iVH4wnxPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDkGswb50-CvBsbp9ywqQWocDWZfUOAAI4HgACHu-JVSDsQRW70vOIPQQ"
+    },
+    "55": {
+      "id": "55",
+      "status": "cloning",
+      "created": "2026-12-27T05:17:24+00:00",
+      "script": {
+        "topic": "The runaway star AE Aurigae",
+        "nearest": "Rogue planets wandering alone in deep space",
+        "repeat": "no",
+        "titles": [
+          "মহাকাশে কেন পাগলের মতো ছুটছে এই বিশালাকার নক্ষত্র?",
+          "প্রতি সেকেন্ডে ২০০ কিলোমিটার বেগে ছুটে চলা এক রহস্যময় তারা",
+          "মহাজাগতিক ধাক্কায় ছিটকে পড়া তারা: এই অরিয়ন তারাটির গল্প"
+        ],
+        "thumbnail_ideas": [
+          "A bright, glowing star streaking through space with a trailing nebula, 'ছুটছে তারা'",
+          "A zoomed-in shot of AE Aurigae against the dark Orion nebula, 'মহাকাশে দৌড়'"
+        ],
+        "script": "আপনার মাথার ওপরের আকাশে এমন একটি তারা আছে যা পাগলের মতো ছুটছে! এই তারাটি প্রতি সেকেন্ডে প্রায় ২০০ কিলোমিটার বেগে মহাকাশের বুক চিরে এগিয়ে চলেছে। আপনি কি ভেবে দেখেছেন, একটি বিশাল নক্ষত্র কেন এভাবে ঘরবাড়ি ছেড়ে একা একা দৌড়াতে পারে? এই তারাটির নাম হলো এই অরিগেই। আমাদের সূর্যের তুলনায় এটি অন্তত ২০ গুণ বেশি ভারী। কল্পনা করুন, আপনার হাতের কাছের একটি ফুটবল যদি হঠাৎ করেই চোখের পলকে কিলোমিটার দূরের রাস্তা পাড়ি দিতে শুরু করে, তাহলে পরিস্থিতি কী হবে? এই তারাটি আসলে এমন অদ্ভুত গতি পেয়েছে একটি মহাজাগতিক ধাক্কায়। লক্ষ লক্ষ বছর আগে, দুটি বিশাল নক্ষত্র একে অপরের খুব কাছে চলে এসেছিল। তাদের প্রবল মহাকর্ষীয় টানে তারাগুলো একে অপরের চারপাশে নাচছিল। এক পর্যায়ে এই নাচ আর স্বাভাবিক থাকেনি। তারাগুলোর মধ্যে সংঘর্ষ বা বিশাল বিস্ফোরণ ঘটেছিল। সেই বিস্ফোরণের ধাক্কা এই অরিগেইকে ছিটকে বের করে দিয়েছে। একটি পিস্তলের গুলি যেমন বারুদ জ্বলে ওঠার সাথে সাথে তীব্র বেগে সামনের দিকে ছুটে যায়, ঠিক তেমনি এই বিস্ফোরণ তাকে মহাকাশের শূন্যতায় ছুড়ে ফেলেছে। এখন সে ফ্লেমিং স্টার নেবুলার ধুলোবালি আর গ্যাসের মধ্য দিয়ে এগিয়ে যাচ্ছে। সামনে যা পাচ্ছে, সব কিছুকেই সে উত্তপ্ত করে তুলছে। আপনি যদি সেই তারাটির ওপর থাকতেন, তবে আপনার চারপাশের আকাশ সব সময় আলোর ঝিলিক আর গ্যাসের মেঘে ঢাকা থাকত। এর গতি এত বেশি যে, প্রতি মিনিটে এটি পৃথিবী থেকে প্রায় ১ কোটি ২০ লক্ষ কিলোমিটার পথ পার করে ফেলে। এই দূরত্ব পৃথিবী থেকে চাঁদের দূরত্বের প্রায় ৩০ গুণ বেশি! এই তারাটি কোনোদিন থামবে না। এটি মহাকাশের সেই চিরপথিক, যে নিজের কোনো গ্রহ বা পরিবার ছাড়া অনন্তকাল ধরে একা পথ চলছে। মহাবিশ্বের গভীরে লুকিয়ে থাকা এমন হাজারো তারা আসলে ছিটকে পড়া মহাজাগতিক পথিক। এই তারাটি আমাদের শেখায় যে, মহাকাশ শান্ত মনে হলেও সেখানে প্রতিনিয়ত ঘটে বড় বড় সব সংঘর্ষ। আপনার মনে কি কখনো প্রশ্ন জেগেছে, পৃথিবী যদি এমন কোনো ধাক্কা খায় তবে কী হবে?",
+        "description": "মহাকাশে অত্যন্ত দ্রুত গতিতে ছুটে চলা নক্ষত্র এই অরিগেই-এর রহস্যময় যাত্রার গল্প। নক্ষত্রটি কীভাবে মহাজাগতিক বিস্ফোরণে ছিটকে বের হয়ে পড়ল এবং এর বর্তমান অবস্থা কী, তা এই ভিডিওতে আলোচনা করা হয়েছে।",
+        "tags": [
+          "মহাকাশ",
+          "নক্ষত্র",
+          "এই অরিগেই",
+          "AE Aurigae",
+          "Space",
+          "Astronomy",
+          "মহাকাশ বিজ্ঞান",
+          "রানিং স্টার",
+          "মহাকাশের রহস্য",
+          "অরিয়ন নেবুলা",
+          "Bangla science"
+        ],
+        "image_queries": [
+          "Orion Constellation",
+          "Burning star",
+          "Deep space stars",
+          "Orion Nebula",
+          "Cosmic explosion",
+          "Supernova",
+          "Space nebula",
+          "Running star",
+          "Star cluster",
+          "Stellar dust",
+          "Milky Way star field",
+          "Deep space"
+        ],
+        "title": "মহাকাশে কেন পাগলের মতো ছুটছে এই বিশালাকার নক্ষত্র?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/AE_Aurigae",
+          "https://en.wikipedia.org/wiki/Auriga"
+        ]
+      },
+      "script_msg_id": 917,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-27T05:17:26+00:00"
+      }
     }
   },
   "settings": {
