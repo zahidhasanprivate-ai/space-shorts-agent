@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383650,
+  "telegram_offset": 824383651,
   "next_job_id": 37,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -10474,7 +10474,7 @@
     },
     "36": {
       "id": "36",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T05:30:17+00:00",
       "script": {
         "topic": "The self-healing properties of the resilient Tardigrade",
@@ -10746,7 +10746,7 @@
       "script_msg_id": 383,
       "video_msg_id": 387,
       "video_file_id": "BAACAgUAAxkDAAIBg2swvG9sw-kxLzYXaGWB8vkjMqdJAALBIQACsGuIVY0wQ9o_gu5VPQQ",
-      "youtube_id": null,
+      "youtube_id": "1I82-Zy3Nnw",
       "parts": [],
       "part_voices": {},
       "clone": {
