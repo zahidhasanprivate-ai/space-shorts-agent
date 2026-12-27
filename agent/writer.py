@@ -526,7 +526,7 @@ second, so it shows ONE thing at its most dramatic moment, with very few huge wo
   of ..."), never the title again, never anything the video does not really tell.
 - "strong": the one word of "text" that hits hardest, copied exactly.
 - "badge": a short true fact from the narration that is understood without having seen the video, a number always with its unit and
-  what it means (e.g. "{ex_badge}"); "" if there is none as strong as that ("3x", "10M" or "5 min" alone say nothing).
+  what it means (e.g. "{ex_badge}"); never what "text" says already; "" if there is none as strong as that ("3x", "10M times" or "5 min" say nothing).
 - "picture": 1-3 plain English words naming the one real thing that must be SEEN, for a photo search: the animal, rock, place or machine
   the title is about, by its own name ("wood frog", "sailing stone Racetrack Playa", "Voyager golden record"), never its surroundings. For an animal or a plant
   just its common English name.
