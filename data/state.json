@@ -13752,7 +13752,7 @@
     },
     "55": {
       "id": "55",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T05:17:24+00:00",
       "script": {
         "topic": "The runaway star AE Aurigae",
@@ -13800,18 +13800,250 @@
         "sources": [
           "https://en.wikipedia.org/wiki/AE_Aurigae",
           "https://en.wikipedia.org/wiki/Auriga"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "AE Aurigae star",
+            "say": "আপনার মাথার ওপরের আকাশে এমন একটি তারা আছে যা পাগলের মতো ছুটছে!",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "speed",
+            "value": 200.0,
+            "ref_value": 1.0,
+            "display": "২০০ কিমি/সে",
+            "ref_display": "১ কিমি/সে",
+            "label": "এই তারা",
+            "ref_label": "সাধারণ গতি",
+            "on": [
+              "প্রতি",
+              "সেকেন্ডে"
+            ],
+            "say": "এই তারাটি প্রতি সেকেন্ডে প্রায় ২০০ কিলোমিটার বেগে মহাকাশের বুক চিরে এগিয়ে চলেছে।"
+          },
+          {
+            "type": "footage",
+            "query": "Orion constellation",
+            "say": "আপনি কি ভেবে দেখেছেন, একটি বিশাল নক্ষত্র কেন এভাবে ঘরবাড়ি ছেড়ে একা একা দৌড়াতে পারে?",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "AE Aurigae Flaming Star Nebula",
+            "say": "এই তারাটির নাম হলো এই অরিগেই।",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "আমাদের সূর্যের তুলনায় এটি অন্তত ২০ গুণ বেশি ভারী।",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "football flying through space",
+            "say": "কল্পনা করুন, আপনার হাতের কাছের একটি ফুটবল যদি হঠাৎ করেই চোখের পলকে",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "distance",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "শুরু",
+            "to_label": "কিলোমিটার দূরের রাস্তা",
+            "say": "কিলোমিটার দূরের রাস্তা পাড়ি দিতে শুরু করে, তাহলে পরিস্থিতি কী হবে?"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "কাছাকাছি আসা",
+                "icon": "⭐"
+              },
+              {
+                "text": "মহাজাগতিক ধাক্কা",
+                "icon": "💥"
+              },
+              {
+                "text": "অদ্ভুত গতি",
+                "icon": "🚀"
+              }
+            ],
+            "say": "এই তারাটি আসলে এমন অদ্ভুত গতি পেয়েছে একটি মহাজাগতিক ধাক্কায়।"
+          },
+          {
+            "type": "shot",
+            "say": "লক্ষ লক্ষ বছর আগে, দুটি বিশাল নক্ষত্র একে অপরের খুব কাছে চলে এসেছিল।",
+            "shot": "collision"
+          },
+          {
+            "type": "orbit",
+            "center": "blue_star",
+            "orbiter": "blue_star",
+            "say": "তাদের প্রবল মহাকর্ষীয় টানে তারাগুলো একে অপরের চারপাশে নাচছিল।"
+          },
+          {
+            "type": "shot",
+            "say": "এক পর্যায়ে এই নাচ আর স্বাভাবিক থাকেনি। তারাগুলোর মধ্যে সংঘর্ষ বা বিশাল বিস্ফোরণ ঘটেছিল।",
+            "shot": "collision"
+          },
+          {
+            "type": "explosion",
+            "body": "blue_star",
+            "say": "সেই বিস্ফোরণের ধাক্কা এই অরিগেইকে ছিটকে বের করে দিয়েছে।"
+          },
+          {
+            "type": "footage",
+            "query": "bullet firing slow motion",
+            "say": "একটি পিস্তলের গুলি যেমন বারুদ জ্বলে ওঠার সাথে সাথে তীব্র বেগে সামনের দিকে ছুটে যায়,",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "বিস্ফোরণ",
+            "out_label": "তীব্র বেগ",
+            "wins": "out",
+            "say": "ঠিক তেমনি এই বিস্ফোরণ তাকে মহাকাশের শূন্যতায় ছুড়ে ফেলেছে।",
+            "icon": "⭐"
+          },
+          {
+            "type": "shot",
+            "say": "এখন সে ফ্লেমিং স্টার নেবুলার ধুলোবালি আর গ্যাসের মধ্য দিয়ে এগিয়ে যাচ্ছে।",
+            "shot": "nebula"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "ছুটে চলা তারা",
+              "icon": "⭐"
+            },
+            "to": {
+              "text": "চারপাশের মহাকাশ",
+              "icon": "🌌"
+            },
+            "label": "উত্তপ্ত করা",
+            "say": "সামনে যা পাচ্ছে, সব কিছুকেই সে উত্তপ্ত করে তুলছে।"
+          },
+          {
+            "type": "footage",
+            "query": "glowing nebula gas",
+            "say": "আপনি যদি সেই তারাটির ওপর থাকতেন, তবে আপনার চারপাশের আকাশ সব সময় আলোর ঝিলিক আর গ্যাসের মেঘে ঢাকা থাকত।",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "speed",
+            "value": 120.0,
+            "ref_value": 1.0,
+            "display": "১ কোটি ২০ লক্ষ",
+            "ref_display": "১ লক্ষ",
+            "label": "প্রতি মিনিটে",
+            "ref_label": "স্বাভাবিক গতি",
+            "on": [
+              "প্রতি",
+              "মিনিটে"
+            ],
+            "say": "এর গতি এত বেশি যে, প্রতি মিনিটে এটি পৃথিবী থেকে প্রায় ১ কোটি ২০ লক্ষ কিলোমিটার পথ পার করে ফেলে।"
+          },
+          {
+            "type": "compare",
+            "small": "moon",
+            "big": "earth",
+            "ratio": 30.0,
+            "small_label": "চাঁদের দূরত্ব",
+            "big_label": "এই দূরত্ব",
+            "say": "এই দূরত্ব পৃথিবী থেকে চাঁদের দূরত্বের প্রায় ৩০ গুণ বেশি!"
+          },
+          {
+            "type": "footage",
+            "query": "deep space star movement",
+            "say": "এই তারাটি কোনোদিন থামবে না।",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "lonely star in space",
+            "say": "এটি মহাকাশের সেই চিরপথিক, যে নিজের কোনো গ্রহ বা পরিবার ছাড়া অনন্তকাল ধরে একা পথ চলছে।",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "say": "মহাবিশ্বের গভীরে লুকিয়ে থাকা এমন হাজারো তারা আসলে ছিটকে পড়া মহাজাগতিক পথিক।",
+            "shot": "universe"
+          },
+          {
+            "type": "footage",
+            "query": "colliding galaxies",
+            "say": "এই তারাটি আমাদের শেখায় যে, মহাকাশ শান্ত মনে হলেও সেখানে প্রতিনিয়ত ঘটে বড় বড় সব সংঘর্ষ।",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "body": "earth",
+            "say": "আপনার মনে কি কখনো প্রশ্ন জেগেছে, পৃথিবী যদি এমন কোনো ধাক্কা খায় তবে কী হবে?",
+            "shot": "impact"
+          }
+        ],
+        "thumbnail": {
+          "text": "পাগলের মতো ছুটছে তারা",
+          "badge": "২০০ কিমি প্রতি সেকেন্ড",
+          "body": "blue_star",
+          "strong": "ছুটছে",
+          "picture": "AE Aurigae",
+          "scene": {
+            "shot": "explosion",
+            "body": "blue_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "কেন একা পথ চলছে?",
+          "badge": "২০ গুণ ভারী",
+          "body": "nebula",
+          "strong": "একা",
+          "picture": "Flaming Star Nebula"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Hero Down",
+        "credits": [
+          "T.A.Rector and B.A.Wolpa/NOIRLab/ NSF /A (CC BY 4.0), AE Aurigae (noao0157a)",
+          "E. Slawik/NOIRLab/NSF/AURA/M. Zamani (CC BY 4.0), Photo of the constellation Orion produced by ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 917,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 921,
+      "video_file_id": "BAACAgUAAxkDAAIDmWswuZAvzleBzamE__mgufLw4jcHAALBHgACHu-JVc6EHutg_2y8PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-27T05:17:26+00:00"
-      }
+        "requested": "2026-12-27T05:17:26+00:00",
+        "file_id": "CQACAgUAAxkDAAIDl2swsOKdCnt-uyRI40F8Shy3sVBVAAKuHgACHu-JVX8NhmErSGavPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDl2swsOKdCnt-uyRI40F8Shy3sVBVAAKuHgACHu-JVX8NhmErSGavPQQ",
+      "video_run": "52069371988",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDmmswuZEf2fdtxeKsgPMt47rF91KGAALCHgACHu-JVcGDRNq0xyldPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDm2swuZMHN6mLzV_6jAmW1oH-5U6YAALDHgACHu-JVZscOZ-b2MRlPQQ"
     }
   },
   "settings": {
