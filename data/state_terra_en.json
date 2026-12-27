@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235223,
+  "telegram_offset": 749235224,
   "next_job_id": 39,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -12370,7 +12370,7 @@
     },
     "38": {
       "id": "38",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T10:36:08+00:00",
       "script": {
         "topic": "The Razor Forest of Tsingy de Bemaraha",
@@ -12888,7 +12888,7 @@
       "script_msg_id": 411,
       "video_msg_id": 415,
       "video_file_id": "BAACAgUAAxkDAAIBn2sxFiEpVRfFRSizp4cS6iSEPY_LAAKYIgACYT2IVSJ_e8pHposqPQQ",
-      "youtube_id": null,
+      "youtube_id": "2416nOSFlSg",
       "parts": [],
       "part_voices": {},
       "clone": {
