@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182661,
-  "next_job_id": 38,
+  "next_job_id": 39,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -38,7 +38,8 @@
     "How the Parker Solar Probe Touched the Sun Without Melting",
     "Human flight on Saturn's moon Titan",
     "The Methuselah Star: A star older than the universe",
-    "The mystery of stellar cannibalism by blue stragglers"
+    "The mystery of stellar cannibalism by blue stragglers",
+    "Why Betelgeuse Dimmed: The Great Dimming"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -73,7 +74,8 @@
     ],
     "2026-12-27": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -11894,6 +11896,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBuGswtak0GYAeLyyTZE_A_V9Vy1y5AAI7JAACGByJVX83oCEe8_4GPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBuWswtaqSYb-nqQEd20WAvfE6HFEZAAI8JAACGByJVbPcydDzhVLtPQQ"
+    },
+    "38": {
+      "id": "38",
+      "status": "cloning",
+      "created": "2026-12-27T10:30:33+00:00",
+      "script": {
+        "topic": "Why Betelgeuse Dimmed: The Great Dimming",
+        "nearest": "The runaway star AE Aurigae",
+        "repeat": "no",
+        "titles": [
+          "Why Did Orion's Second-Brightest Star Suddenly Dim?",
+          "The Giant Star That Coughed Up a Cosmic Smoke Cloud",
+          "The Mystery of Betelgeuse's Great Dimming Solved"
+        ],
+        "thumbnail_ideas": [
+          "A massive glowing red Betelgeuse blasting a dense black cloud toward the viewer, with bold text: IT DIDN'T EXPLODE",
+          "The constellation of Orion with Betelgeuse visibly darkened and surrounded by dust, with bold text: DYING STAR?"
+        ],
+        "script": "In late 2019, you could look up into the winter sky and watch one of Orion's brightest stars vanish before your eyes. Betelgeuse suddenly shed two-thirds of its reddish light in just a few months. Did this giant red star just begin its death spiral into a blinding supernova, or did something else smother its fire? To understand what happened, you have to picture the monster itself. Betelgeuse is a red supergiant star over seven hundred times wider than our Sun. If you dropped it into the center of our solar system, its fiery outer edge would swallow Mercury, Venus, Earth, and Mars whole. A passenger jet flying along its equator at cruising speed would take four hundred years to complete a single lap. Stars this large burn through their fuel at a furious pace, turning their interiors into churning cauldrons. Deep inside Betelgeuse, nuclear reactions fuse heavy elements and generate intense waves of heat. This blazing heat warms up deep pockets of gas, making them lighter than the layers above them. Hot plasma bubbles rise to the surface, just like boiling water rolls to the top of a tea kettle. On our Sun, these boiling cells are roughly the size of Texas. On Betelgeuse, a single boiling bubble can swell until it dwarfs our entire Earth. In late 2019, an unusually gigantic bubble surged upward from deep inside the star. As this colossal plume broke through the surface, the star experienced a violent convulsion called a surface mass ejection. It flung a chunk of stellar material into cold space that weighed several times more than our entire Moon. Hubble space telescope images revealed that this giant blast did not destroy the star. Instead, as the expelled plasma traveled away from the boiling surface, its temperature plummeted. The cooling gas condensed into dense grains of silicate dust, creating a dark cosmic soot. This dust cloud spread out directly between Betelgeuse and Earth, casting a massive shadow across our line of sight. The star had not died at all; it had simply coughed up a cloud of smoke and hidden behind it. Later in 2020, the dust thinned out, and Betelgeuse returned to its normal fiery glow. Astronomers know Betelgeuse will still explode, most likely within the next one hundred thousand years. When that final collapse arrives, its shockwave will flare so brightly that you could read a book outside under midnight skies. Would you rather see Betelgeuse explode in our lifetime, or keep the constellation of Orion intact?",
+        "description": "In late 2019, the red supergiant Betelgeuse suddenly shed two-thirds of its light, sparking rumors of an imminent supernova. Images from the Hubble Space Telescope later revealed that the giant star had suffered a massive convulsion and coughed up a vast cloud of stardust. Here is what really happened during the Great Dimming and what Betelgeuse's eventual explosion will look like from Earth.",
+        "tags": [
+          "Betelgeuse",
+          "supernova",
+          "Orion constellation",
+          "astronomy",
+          "Hubble Space Telescope",
+          "red supergiant",
+          "space mysteries",
+          "stellar evolution",
+          "space science",
+          "star explosion"
+        ],
+        "image_queries": [
+          "Orion constellation",
+          "Betelgeuse",
+          "supernova remnant",
+          "red supergiant star",
+          "Sun surface",
+          "solar flare",
+          "boiling plasma",
+          "Hubble Space Telescope",
+          "stardust",
+          "interstellar dust cloud",
+          "Orion nebula",
+          "night sky stars"
+        ],
+        "title": "Why Did Orion's Second-Brightest Star Suddenly Dim?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Betelgeuse",
+          "https://en.wikipedia.org/wiki/Sirius"
+        ]
+      },
+      "script_msg_id": 446,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T10:30:35+00:00"
+      }
     }
   },
   "reading": {
