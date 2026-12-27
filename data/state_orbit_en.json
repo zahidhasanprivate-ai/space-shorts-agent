@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 265182662,
-  "next_job_id": 39,
+  "telegram_offset": 265182663,
+  "next_job_id": 40,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -39,7 +39,8 @@
     "Human flight on Saturn's moon Titan",
     "The Methuselah Star: A star older than the universe",
     "The mystery of stellar cannibalism by blue stragglers",
-    "Why Betelgeuse Dimmed: The Great Dimming"
+    "Why Betelgeuse Dimmed: The Great Dimming",
+    "The mystery of the Oh-My-God particle"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -12483,6 +12484,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBw2sxFuUyM4ygce2eIIgwcWQSU1RbAAJJJQACGByJVRCzP-scPBZ8PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBxGsxFudzjeRr6GLPQBcCh1Je3t6JAAJKJQACGByJVRnA-9WFYs7kPQQ"
+    },
+    "39": {
+      "id": "39",
+      "status": "cloning",
+      "created": "2026-12-27T17:18:18+00:00",
+      "script": {
+        "topic": "The mystery of the Oh-My-God particle",
+        "nearest": "The Brightest Gamma-Ray Burst in History",
+        "repeat": "no",
+        "titles": [
+          "How Did One Proton Pack the Punch of a Baseball?",
+          "The Fastest Particle in Space Hit Earth Near Light Speed",
+          "The Impossible Cosmic Ray That Challenged the Laws of Physics"
+        ],
+        "thumbnail_ideas": [
+          "A glowing subatomic proton crashing through Earth's atmosphere, 'IMPOSSIBLE SPEED'",
+          "A glowing beam shattering night clouds over Utah, 'BEYOND PHYSICS'"
+        ],
+        "script": "On a clear night over Utah, a single microscopic particle struck Earth with the full impact of a hard-thrown baseball. How could a lone proton, smaller than one atom in your fingernail, pack fifty joules of kinetic energy? If you held that proton on your palm, you could never see it. It is smaller than a dust speck by a factor of ten billion, yet it carried thirty million times more energy than any particle ever accelerated inside humanity's largest machine. When physicists measured its velocity, they found it was moving at ninety-nine point nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine nine five one percent of the speed of light. If a light beam raced this particle across a distance of one thousand light-years, the light would win by less than the width of a single human hair. Nothing in our solar system could ever fling an atom that fast. To give a proton that much speed, nature needs a magnetic accelerator larger than our entire galaxy. Picture a cosmic shockwave plowing through space like a snowplow. Magnetized plasma rushes outwards from a feeding monster, such as a supermassive black hole. The proton gets trapped between churning magnetic walls. Each time it bounces across the shock front, it steals speed from the moving wave. You can picture a ping-pong ball bouncing between two speeding subway trains that are rushing toward each other. Every hit kicks the ball harder and faster. After millions of bounces over tens of thousands of light-years, the proton finally breaks free. Yet this creates a deeper problem that puzzled scientists for decades. A particle with that much energy must collide with the ancient heat radiation left over from the Big Bang. Those collisions drain its energy after traveling just one hundred and sixty million light-years, a tiny stroll in cosmic terms. That meant this particle was born right in our cosmic backyard. When astronomers looked in the exact direction the particle came from, they saw only peaceful, empty space. No supermassive black hole, no shattered star, and no cosmic engine was there. Where do you think this mystery cosmic bullet was fired from?",
+        "description": "In 1991, an ultra-high-energy cosmic ray dubbed the Oh-My-God particle struck Earth's atmosphere at nearly the speed of light. Packed with fifty joules of energy, this single subatomic proton defied our understanding of cosmic accelerators. Discover how nature launched the fastest particle ever detected and why its origin remains an unsolved mystery.",
+        "tags": [
+          "space",
+          "astronomy",
+          "cosmic rays",
+          "physics",
+          "science",
+          "astrophysics",
+          "universe",
+          "particle physics",
+          "space documentary",
+          "black holes"
+        ],
+        "image_queries": [
+          "night sky desert",
+          "particle collision",
+          "subatomic particle",
+          "Large Hadron Collider",
+          "speed of light",
+          "Earth from space",
+          "supermassive black hole",
+          "plasma jet space",
+          "shock wave supernova",
+          "cosmic microwave background",
+          "deep space galaxies",
+          "telescope night sky"
+        ],
+        "title": "How Did One Proton Pack the Punch of a Baseball?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Verse_of_walaya",
+          "https://en.wikipedia.org/wiki/God_of_War_(franchise)"
+        ]
+      },
+      "script_msg_id": 458,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T17:18:20+00:00"
+      }
     }
   },
   "reading": {
