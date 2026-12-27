@@ -11747,7 +11747,7 @@
     },
     "36": {
       "id": "36",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T00:24:09+00:00",
       "script": {
         "topic": "The Glass Sponge Reefs of Hecate Strait",
@@ -11794,18 +11794,261 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Hecate_Strait",
           "https://en.wikipedia.org/wiki/Hexactinellid"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "deep sea sponge",
+            "view": "close",
+            "say": "Imagine standing inside a forest where every single tree is made of pure, fragile glass.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "You are not on land, but two hundred meters deep in the cold, dark waters of the Pacific Ocean."
+          },
+          {
+            "type": "footage",
+            "query": "glass sponge reef",
+            "view": "wide",
+            "say": "These are the Glass Sponge Reefs of Hecate Strait, and they are hiding a structural secret that defies biology.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "deep sea coral",
+            "view": "close",
+            "say": "How can a soft, delicate animal build a skyscraper of glass that lasts for thousands of years?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "ocean",
+            "look": "calm",
+            "say": "The answer starts with the water itself."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "dissolved silica",
+            "to_label": "solid mineral",
+            "say": "It is rich in dissolved silica, the same material used to make the windows in your house."
+          },
+          {
+            "type": "footage",
+            "query": "sea sponge filter",
+            "view": "close",
+            "say": "These sponges act like tiny living filters, pulling that silica from the current.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "water current",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "sponge body",
+              "icon": "🧽"
+            },
+            "label": "silica uptake",
+            "say": "Inside their bodies, they transform the mineral into microscopic needles called spicules."
+          },
+          {
+            "type": "footage",
+            "query": "sponge spicules microscope",
+            "view": "close",
+            "say": "Think of these as tiny, sharp building blocks.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "needle spicules",
+                "icon": "🔹"
+              },
+              {
+                "text": "lattice network",
+                "icon": "🕸️"
+              },
+              {
+                "text": "rigid frame",
+                "icon": "🏛️"
+              }
+            ],
+            "say": "They layer these needles together in a complex lattice, fusing them into a rigid, rock-hard frame."
+          },
+          {
+            "type": "footage",
+            "query": "glass sponge skeletal frame",
+            "view": "close",
+            "say": "This frame grows slowly, just like a tree adding rings of wood.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "height",
+            "value": 20.0,
+            "ref_value": 2.0,
+            "display": "20 meters",
+            "ref_display": "2 meters",
+            "label": "reef height",
+            "ref_label": "human height",
+            "say": "These structures reach massive proportions, with reefs towering up to twenty meters high."
+          },
+          {
+            "type": "footage",
+            "query": "fragile glass texture",
+            "view": "close",
+            "say": "Because they are glass, they are incredibly brittle, yet they form massive reefs that span hundreds of kilometers.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "fish nursery reef",
+            "view": "wide",
+            "label": "Ocean Nursery",
+            "say": "They create a perfect, safe nursery for thousands of other sea creatures to hide from predators.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "rough sand texture",
+            "view": "close",
+            "say": "If you touched one, it would feel like sharp, hardened sand.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "The most surprising part is that these creatures have been building these glass cities since the last Ice Age."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "bacteria",
+              "icon": "🦠"
+            },
+            "to": {
+              "text": "sponge",
+              "icon": "🧽"
+            },
+            "label": "feeding",
+            "say": "They survive by feeding on bacteria, turning waste into clean water."
+          },
+          {
+            "type": "footage",
+            "query": "clean ocean water",
+            "view": "wide",
+            "say": "Without these reefs, the entire ecosystem of the coastline would lose its primary filtration system.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "jagged seafloor rocks",
+            "view": "wide",
+            "other": "ocean floor landscape",
+            "body": "earth",
+            "say": "It is a slow, silent labor that has transformed the seafloor into a beautiful, jagged landscape."
+          },
+          {
+            "type": "footage",
+            "query": "deep sea coral garden",
+            "view": "wide",
+            "say": "You are looking at a living history book that grows one molecule at a time.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ancient rock formation",
+            "view": "close",
+            "say": "The reefs show that even the most fragile things can build foundations strong enough to last for thousands of years.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "glass sculpture close",
+            "view": "close",
+            "say": "Would you want to explore a forest where everything you touched could shatter like a mirror?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "LIVING GLASS TOWERS",
+          "badge": "20 meters high",
+          "body": "earth",
+          "strong": "GLASS",
+          "picture": "glass sponge reef"
+        },
+        "thumbnail2": {
+          "text": "BUILDING OF GLASS",
+          "badge": "thousands of years",
+          "body": "earth",
+          "strong": "BUILDING",
+          "picture": "deep sea sponge"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Ifremer (CC BY 4.0), Opuscule d'orange de mer (Tethya citrina) (If",
+          "Hannes Grobe (CC BY 3.0), Sponge-spicule hg",
+          "D. Sharon Pruitt / Pink Sherbet Photogra (CC BY 2.0), Pink Purple Scratched Dirty Glass Texture (66",
+          "Lakshmi Sawitri (CC BY 2.0), Shark nursery (10020635736)",
+          "Stéphane Pouvreau (CC BY 4.0), Underwater images of the last native oysters ",
+          "Vladimir Kudinov (CC BY 3.0), Ocean (136155561)",
+          "Kevin M. Gill (CC BY 4.0), Botryoidal Opaline Silica (55155787230)",
+          "Tony Hisgett  from Birmingham, UK (CC BY 2.0), Silica (25320152992)",
+          "Circa24 (CC BY-SA 3.0), Porifera gemmules.webm",
+          "Kora27 (CC BY-SA 4.0), Indische Makrele oder auch Großmaul-Makrele (Rastrelliger kanagurta) D",
+          "Nouf Kinani (CC BY 2.0), Texture of dry desert sand (3235724122)",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Prehistorica CM (CC BY 4.0), Anji Biota"
         ]
       },
       "script_msg_id": 388,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 392,
+      "video_file_id": "BAACAgUAAxkDAAIBiGswfxQr_HkGLbAcA3Ao_L7qhrK0AAJ6HQACYT2AVUtVSKghjKk3PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T00:24:11+00:00"
-      }
+        "requested": "2026-12-27T00:24:11+00:00",
+        "file_id": "CQACAgUAAxkDAAIBhmswdgnhEPqrq8PnFLNAmCTN0TRkAAJvHQACYT2AVaR2n5JKMS5IPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBhmswdgnhEPqrq8PnFLNAmCTN0TRkAAJvHQACYT2AVaR2n5JKMS5IPQQ",
+      "video_run": "52043860005",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBiWswfxX6FN6Ae0C4S6BafEX_IScmAAJ7HQACYT2AVY5inUMbFQ8kPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBimswfxYr52a_-IawJwo1l-B8rRCQAAJ8HQACYT2AVfM9Ti-FiZYnPQQ"
     }
   },
   "learned": 739974
