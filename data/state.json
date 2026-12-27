@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818182,
+  "telegram_offset": 284818183,
   "next_job_id": 56,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -13752,7 +13752,7 @@
     },
     "55": {
       "id": "55",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T05:17:24+00:00",
       "script": {
         "topic": "The runaway star AE Aurigae",
@@ -14030,7 +14030,7 @@
       "script_msg_id": 917,
       "video_msg_id": 921,
       "video_file_id": "BAACAgUAAxkDAAIDmWswuZAvzleBzamE__mgufLw4jcHAALBHgACHu-JVc6EHutg_2y8PQQ",
-      "youtube_id": null,
+      "youtube_id": "MQs7mqntzfw",
       "parts": [],
       "part_voices": {},
       "clone": {
