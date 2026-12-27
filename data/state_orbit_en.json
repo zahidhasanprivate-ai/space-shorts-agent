@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182661,
+  "telegram_offset": 265182662,
   "next_job_id": 39,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -11899,7 +11899,7 @@
     },
     "38": {
       "id": "38",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T10:30:33+00:00",
       "script": {
         "topic": "Why Betelgeuse Dimmed: The Great Dimming",
@@ -12469,7 +12469,7 @@
       "script_msg_id": 446,
       "video_msg_id": 450,
       "video_file_id": "BAACAgUAAxkDAAIBwmsxFuQbfuwtegfevMCPEWfBgVrCAAJIJQACGByJVfqRfejqK2JkPQQ",
-      "youtube_id": null,
+      "youtube_id": "PdHEYYYkBOU",
       "parts": [],
       "part_voices": {},
       "clone": {
