@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818181,
+  "telegram_offset": 284818182,
   "next_job_id": 55,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -13484,7 +13484,7 @@
     },
     "54": {
       "id": "54",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T00:17:18+00:00",
       "script": {
         "topic": "The mystery of Planet Nine",
@@ -13733,7 +13733,7 @@
       "script_msg_id": 906,
       "video_msg_id": 910,
       "video_file_id": "BAACAgUAAxkDAAIDjmswb5vU1QyhId9OtnSRds1Lp9TRAAI2HgACHu-JVdfQir9sIT3ePQQ",
-      "youtube_id": null,
+      "youtube_id": "eAHY_iOMqU0",
       "parts": [],
       "part_voices": {},
       "clone": {
