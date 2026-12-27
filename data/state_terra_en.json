@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235220,
-  "next_job_id": 36,
+  "next_job_id": 37,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -36,14 +36,10 @@
     "The Bleeding Rock of Chile (Pyura chilensis)",
     "The Spider Silk Bridge of Peru",
     "The Smoking Ice Towers of Mount Erebus",
-    "The Rainstone of the Namib Desert"
+    "The Rainstone of the Namib Desert",
+    "The Glass Sponge Reefs of Hecate Strait"
   ],
   "slots_done": {
-    "2026-12-20": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-21": [
       "06:20",
       "11:20",
@@ -73,6 +69,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-27": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -11745,6 +11744,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBfmswF8wcHfoZttCgWLjyKpMvYqjTAALoHAACYT2AVcRoWKp-gjY6PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBfWswF8svF55F2J9gIMYu76qVHoGYAALnHAACYT2AVX3ZuaWDt_dnPQQ"
+    },
+    "36": {
+      "id": "36",
+      "status": "cloning",
+      "created": "2026-12-27T00:24:09+00:00",
+      "script": {
+        "topic": "The Glass Sponge Reefs of Hecate Strait",
+        "nearest": "The Sealed Ecosystem of Movile Cave",
+        "repeat": "no",
+        "titles": [
+          "The Ancient Living Glass Skyscrapers of the Deep Sea",
+          "How Do Glass Sponges Build Cities Underwater?",
+          "The 9,000 Year Old Glass Forests Beneath the Waves"
+        ],
+        "thumbnail_ideas": [
+          "A glowing glass sponge structure in dark water with text 'Living Glass'",
+          "A diver next to a massive white glass sponge structure with text 'Glass Forests'"
+        ],
+        "script": "Imagine standing inside a forest where every single tree is made of pure, fragile glass. You are not on land, but two hundred meters deep in the cold, dark waters of the Pacific Ocean. These are the Glass Sponge Reefs of Hecate Strait, and they are hiding a structural secret that defies biology. How can a soft, delicate animal build a skyscraper of glass that lasts for thousands of years? The answer starts with the water itself. It is rich in dissolved silica, the same material used to make the windows in your house. These sponges act like tiny living filters, pulling that silica from the current. Inside their bodies, they transform the mineral into microscopic needles called spicules. Think of these as tiny, sharp building blocks. They layer these needles together in a complex lattice, fusing them into a rigid, rock-hard frame. This frame grows slowly, just like a tree adding rings of wood. These structures reach massive proportions, with reefs towering up to twenty meters high. Because they are glass, they are incredibly brittle, yet they form massive reefs that span hundreds of kilometers. They create a perfect, safe nursery for thousands of other sea creatures to hide from predators. If you touched one, it would feel like sharp, hardened sand. The most surprising part is that these creatures have been building these glass cities since the last Ice Age. They survive by feeding on bacteria, turning waste into clean water. Without these reefs, the entire ecosystem of the coastline would lose its primary filtration system. It is a slow, silent labor that has transformed the seafloor into a beautiful, jagged landscape. You are looking at a living history book that grows one molecule at a time. The reefs show that even the most fragile things can build foundations strong enough to last for thousands of years. Would you want to explore a forest where everything you touched could shatter like a mirror?",
+        "description": "Discover the incredible glass sponge reefs, deep-sea structures made entirely of silica that have stood on the ocean floor for millennia. Learn how these fragile animals engineer massive, glass-like skeletons to survive in the cold Pacific currents.",
+        "tags": [
+          "glass sponge",
+          "deep sea",
+          "marine biology",
+          "ocean discovery",
+          "underwater reefs",
+          "Hecate Strait",
+          "silica",
+          "natural wonders",
+          "ocean life",
+          "ancient reefs"
+        ],
+        "image_queries": [
+          "deep ocean water",
+          "glass sponge reef",
+          "silica mineral",
+          "microscopic sponge spicules",
+          "ocean filter feeding",
+          "giant glass sponge",
+          "underwater forest",
+          "marine sea life",
+          "brittle glass structure",
+          "ancient ocean floor",
+          "underwater ecosystem",
+          "Pacific ocean depths"
+        ],
+        "title": "The Ancient Living Glass Skyscrapers of the Deep Sea",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Hecate_Strait",
+          "https://en.wikipedia.org/wiki/Hexactinellid"
+        ]
+      },
+      "script_msg_id": 388,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T00:24:11+00:00"
+      }
     }
   },
   "learned": 739974
