@@ -14049,7 +14049,7 @@
     },
     "56": {
       "id": "56",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T10:28:48+00:00",
       "script": {
         "topic": "Shoemaker-Levy 9 Comet Impact on Jupiter",
@@ -14096,18 +14096,400 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Comet_Shoemaker–Levy_9",
           "https://en.wikipedia.org/wiki/Impact_events_on_Jupiter"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "১৯৯৪ সালের জুলাই মাসে সৌরজগতে এমন এক প্রলয়ংকর সংঘর্ষ ঘটেছিল,",
+            "query": "Jupiter impact flash collision 1994",
+            "view": "wide",
+            "pace": "fast",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "মহাকাশে পথ",
+                "icon": "☄️"
+              },
+              {
+                "text": "গ্রহে পতন",
+                "icon": "💥"
+              }
+            ],
+            "say": "বিশাল মহাকাশে ঘুরে বেড়ানো একটি ধূমকেতু কীভাবে আছড়ে পড়ে"
+          },
+          {
+            "type": "footage",
+            "say": "গ্রহরাজ বৃহস্পতির বুকে এমন ভয়ংকর ক্ষত তৈরি করেছিল?",
+            "query": "Jupiter scar Hubble",
+            "view": "close",
+            "label": "বৃহস্পতির ক্ষত",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "ঘটনাটি শুরু হয় শুমেকার-লেভি ৯ নামের একটি বিশালাকার বরফ ও পাথরের ধূমকেতু দিয়ে।",
+            "query": "Comet Shoemaker Levy 9 Hubble",
+            "view": "wide",
+            "label": "ধূমকেতু এসএল৯",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "say": "কক্ষপথ থেকে ছিটকে ধূমকেতুটি বৃহস্পতির মারাত্মক শক্তিশালী মহাকর্ষ বলের খুব কাছাকাছি চলে আসে।",
+            "body": "jupiter",
+            "orbiter": "comet"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "say": "বৃহস্পতি আমাদের পৃথিবীর চেয়ে এক হাজার তিনশো গুণ বড়।",
+            "small": "earth",
+            "big": "jupiter",
+            "ratio": 1000.0,
+            "small_label": "পৃথিবী",
+            "big_label": "বৃহস্পতি",
+            "on": [
+              "এক",
+              "এক হাজার তিনশো"
+            ],
+            "value": "১,৩০০ গুণ"
+          },
+          {
+            "type": "explain",
+            "say": "ফলে গ্রহটির টান ধূমকেতুর সামনের অংশে পেছনের অংশের চেয়ে অনেক বেশি জোরে টান মারে।",
+            "show": "forces",
+            "in_label": "সামনের টান",
+            "out_label": "পেছনের টান",
+            "wins": "in",
+            "icon": "☄️"
+          },
+          {
+            "type": "footage",
+            "say": "একটি নরম পাউরুটি দুই হাত দিয়ে দুই দিকে টানলে যেমন মাঝখান থেকে ছিঁড়ে যায়,",
+            "query": "breaking bread hands",
+            "view": "close",
+            "pace": "fast",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "say": "মহাকর্ষের এই অসম টানে ১৯৯২ সালে ধূমকেতুটি ভেঙে টুকরো টুকরো হয়ে গেল।",
+            "body": "jupiter",
+            "on": [
+              "১৯৯২"
+            ],
+            "value": "১৯৯২ সাল",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "টুকরোগুলো একে অপরের পেছনে সারিবদ্ধ হয়ে মহাকাশে উড়তে থাকে।",
+            "query": "Comet Shoemaker-Levy 9 train Hubble",
+            "view": "follow",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "দূরের দূরবীনে দৃশ্যটি দেখতে লাগছিল কালো মখমলের ওপর সাজানো এক উজ্জ্বল মুক্তোর মালা।",
+            "query": "string of pearls comet Shoemaker",
+            "view": "wide",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "টুকরোগুলো ছিল সর্বোচ্চ প্রায় দুই কিলোমিটার চওড়া,",
+            "show": "meter",
+            "what": "length",
+            "value": 2.0,
+            "ref_value": 0.0,
+            "display": "২ কিমি",
+            "ref_display": "০ কিমি",
+            "label": "টুকরোর আকার",
+            "ref_label": "সূচনা"
+          },
+          {
+            "type": "footage",
+            "say": "যা আমাদের একটি গোটা শহরের সমান বড়।",
+            "query": "aerial city landscape view",
+            "view": "top",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "say": "টুকরোগুলো এরপর প্রতি সেকেন্ডে প্রায় ষাট কিলোমিটার দানবীয় গতিতে",
+            "show": "meter",
+            "what": "speed",
+            "value": 60.0,
+            "ref_value": 1.0,
+            "display": "৬০ কিমি/সে",
+            "ref_display": "১ কিমি/সে",
+            "label": "ধূমকেতুর গতি",
+            "ref_label": "সাধারণ গতি"
+          },
+          {
+            "type": "footage",
+            "say": "বৃহস্পতির ঘন মেঘের স্তরে আছড়ে পড়তে শুরু করে।",
+            "query": "Jupiter atmosphere stormy clouds",
+            "view": "close",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এই অভাবনীয় গতিতে ঢাকা থেকে চট্টগ্রাম যেতে আপনার সময় লাগবে মাত্র চার সেকেন্ড!",
+            "query": "Bangladesh map Dhaka Chittagong",
+            "view": "top",
+            "label": "ঢাকা থেকে চট্টগ্রাম",
+            "on": [
+              "চার"
+            ],
+            "value": "৪ সেকেন্ড",
+            "mark": "check",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "প্রথম টুকরোটি যখন বায়ুমণ্ডলে ঢুকল,",
+            "query": "spacecraft reentry fire atmosphere",
+            "view": "follow",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 24000.0,
+            "ref_value": 300.0,
+            "display": "২৪,০০০ কেলভিন",
+            "ref_display": "৩০০ কেলভিন",
+            "label": "বিস্ফোরণের তাপ",
+            "ref_label": "সাধারণ তাপ",
+            "say": "প্রচণ্ড তাপে সেখানকার তাপমাত্রা পৌঁছে যায় প্রায় চব্বিশ হাজার কেলভিনে।"
+          },
+          {
+            "type": "explain",
+            "say": "নিচের ঠান্ডা গ্যাস মুহূর্তেই উত্তপ্ত হয়ে ফুটন্ত পানির মতো টগবগ করে ওঠে।",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "kind": "water",
+            "hot": true,
+            "from_label": "ঠান্ডা গ্যাস",
+            "to_label": "উত্তপ্ত গ্যাস"
+          },
+          {
+            "type": "footage",
+            "say": "সেই গ্যাস মহাকাশের দিকে তিন হাজার কিলোমিটার উঁচুতে এক দানবীয় আগুনের স্তম্ভ ছুড়ে দেয়।",
+            "query": "plume impact Jupiter Hubble",
+            "view": "reveal",
+            "label": "আগুনের স্তম্ভ",
+            "on": [
+              "তিন"
+            ],
+            "value": "৩,০০০ কিমি",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "আর সবচেয়ে বড় টুকরোটির বিস্ফোরণের শক্তি ছিল",
+            "body": "jupiter"
+          },
+          {
+            "type": "body",
+            "say": "পৃথিবীর সমস্ত পারমাণবিক বোমার সম্মিলিত শক্তির চেয়েও ছয়শো গুণ বেশি!",
+            "items": [
+              {
+                "label": "পারমাণবিক বোমা",
+                "value": 1.0,
+                "display": "১x"
+              },
+              {
+                "label": "ধূমকেতুর বিস্ফোরণ",
+                "value": 600.0,
+                "display": "৬০০ গুণ"
+              }
+            ],
+            "on": [
+              "ছয়শো"
+            ],
+            "value": "৬০০ গুণ",
+            "body": "jupiter"
+          },
+          {
+            "type": "footage",
+            "say": "আঘাতে সৃষ্ট তীব্র অভিঘাত তরঙ্গ পুকুরের ঢেউয়ের মতো",
+            "query": "water ripple waves pond surface",
+            "view": "top",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "বৃহস্পতির মেঘের চাদরকে কাঁপিয়ে চারদিকে ছড়িয়ে পড়ে।",
+            "query": "Jupiter cloud ripples impact simulation",
+            "view": "wide",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এই মহাধাক্কায় বৃহস্পতির বুকে যে কালো ক্ষত তৈরি হয়েছিল,",
+            "query": "Jupiter dark impact spots Hubble",
+            "view": "close",
+            "label": "কালো ক্ষত",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Jupiter impact site infrared image",
+            "view": "close",
+            "label": "ক্ষতের ব্যাস",
+            "value": "১২,০০০ কিমি",
+            "body": "jupiter",
+            "say": "তার ব্যাস ছিল প্রায় বারো হাজার কিলোমিটার।",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "say": "অর্থাৎ আমাদের পুরো পৃথিবীটাকে অনায়াসে সেই পোড়া দাগের ভেতরে সম্পূর্ণ ডুবিয়ে রাখা যেত!",
+            "small": "earth",
+            "big": "jupiter",
+            "ratio": 1.05,
+            "small_label": "পৃথিবী",
+            "big_label": "ক্ষতের আকার"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশবিজ্ঞানীরা দূরবীন দিয়ে সৌরজগতের এমন ভয়ংকর ধ্বংসলীলা ইতিহাসে প্রথমবার সরাসরি দেখেছিলেন।",
+            "query": "Keck observatory Hawaii telescope",
+            "view": "follow",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা বুঝতে পারেন, বৃহস্পতি আসলে কাজ করে সৌরজগতের এক অতন্দ্র প্রহরী হিসেবে।",
+            "query": "Jupiter giant planet Hubble view",
+            "view": "wide",
+            "mark": "check",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "say": "তার দানবীয় মহাকর্ষ ঠিক এক শক্তিশালী ভ্যাকুয়াম ক্লিনারের মতো কাজ করে",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "say": "মহাকাশের বিপজ্জনক পাথর আর ধূমকেতুগুলোকে নিজের বুকে টেনে নেয়।",
+            "center": "jupiter",
+            "orbiter": "comet"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "say": "বৃহস্পতির এই আত্মরক্ষামূলক ঢাল না থাকলে",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "say": "হয়তো বহু আগেই কোনো মহাজাগতিক পাথর আছড়ে পড়ে পৃথিবীর প্রাণকে ধূলিসাৎ করে দিত।",
+            "body": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "বৃহস্পতি যদি এই ধ্বংস নিজের বুকে টেনে না নিত,",
+            "query": "Jupiter swirling clouds close",
+            "view": "close",
+            "body": "jupiter",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "তবে কি মানবজাতি আজকের এই পৃথিবীতে বেঁচে থাকতে পারত?",
+            "query": "Earth from space Apollo picture",
+            "view": "wide",
+            "mark": "question",
+            "body": "jupiter",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "বৃহস্পতি না থাকলে?",
+          "badge": "১২,০০০ কিমি ক্ষত",
+          "body": "jupiter",
+          "strong": "বৃহস্পতি",
+          "picture": "Jupiter dark impact spots Hubble",
+          "scene": {
+            "shot": "impact",
+            "body": "jupiter"
+          }
+        },
+        "thumbnail2": {
+          "text": "পৃথিবীর মহাধাক্কা!",
+          "badge": "১৯৯৪ সালের প্রলয়",
+          "body": "comet",
+          "strong": "মহাধাক্কা",
+          "picture": "Comet Shoemaker Levy 9 Hubble",
+          "scene": {
+            "shot": "compare",
+            "small": "earth",
+            "big": "jupiter",
+            "ratio": 1000.0
+          }
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Stay the Course",
+        "credits": [
+          "HubbleESA (CC BY 3.0), Timelapse of Jupiter’s auroras (2).webm",
+          "European Space Agency (CC BY 4.0), Close-up observations of auroras on Jupiter ESA508971.webm",
+          "HubbleESA (CC BY 3.0), Timelapse of Jupiter’s auroras.webm",
+          "NASA Hubble (CC BY 2.0), Collision Leaves Jupiter Bruised",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 928,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 932,
+      "video_file_id": "BAACAgUAAxkDAAIDpGsxD3LofYJRpMDwmGdqjvgNXAIFAAKqKQACHu-RVU8Gcja8rJAxPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-27T10:28:50+00:00"
-      }
+        "requested": "2026-12-27T10:28:50+00:00",
+        "file_id": "CQACAgUAAxkDAAIDomsxA8py76DYwpjoDyF7lYj67YbNAAKZKQACHu-RVXZ4ubvQBr9jPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDomsxA8py76DYwpjoDyF7lYj67YbNAAKZKQACHu-RVXZ4ubvQBr9jPQQ",
+      "video_run": "52108361023",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDpWsxD3P8Leph4sJdcrAYtNVQK_QeAAKrKQACHu-RVXqUOYnpXXkyPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDpmsxD3S_vZyGCHZwG54HX4m-GsAeAAKsKQACHu-RVQpVUCVxHzT6PQQ"
     }
   },
   "settings": {
