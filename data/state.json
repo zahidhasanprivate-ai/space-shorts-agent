@@ -13484,7 +13484,7 @@
     },
     "54": {
       "id": "54",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T00:17:18+00:00",
       "script": {
         "topic": "The mystery of Planet Nine",
@@ -13531,18 +13531,222 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Planet_Nine",
           "https://en.wikipedia.org/wiki/The_Mystery_of_the_Third_Planet"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "deep space",
+            "view": "wide",
+            "say": "আমাদের সৌরজগতের শেষ প্রান্তে কি এক দানব গ্রহ লুকিয়ে আছে?",
+            "other": "",
+            "body": "neptune"
+          },
+          {
+            "type": "shot",
+            "body": "sun",
+            "say": "সূর্যের চারপাশে আটটি নয়, বরং নয়টি গ্রহের কথা কি আপনি কখনো ভেবেছেন?",
+            "shot": "system"
+          },
+          {
+            "type": "footage",
+            "query": "neptune planet",
+            "view": "close",
+            "say": "নেপচুনের কক্ষপথের বাইরে বিশাল এক অজানা বস্তু মহাকর্ষের টানে অন্য গ্রহাণুগুলোকে অস্বাভাবিকভাবে নাচাচ্ছে।",
+            "other": "",
+            "body": "neptune"
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "সৌরজগতের বাইরের দিকে থাকা ছোট ছোট বরফপিণ্ড বা কাইপার বেল্টের বস্তুগুলো একটি নির্দিষ্ট দিকে দলবেঁধে ঘুরছে।",
+            "shot": "belt"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "মহাকর্ষ টান",
+            "out_label": "গমন",
+            "wins": "in",
+            "parts": [
+              "একটি ফুটবল মাঠে সব খেলোয়াড় একদিকে দৌড়াচ্ছে",
+              "কারণ মাঠের এক কোণে শক্তিশালী কোনো চুম্বক রাখা আছে।"
+            ],
+            "on": [
+              "একটি",
+              "কারণ"
+            ],
+            "say": "বিষয়টি অনেকটা এরকম যেন একটি ফুটবল মাঠে সব খেলোয়াড় একদিকে দৌড়াচ্ছে কারণ মাঠের এক কোণে শক্তিশালী কোনো চুম্বক রাখা আছে।",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পৃথিবী",
+                "body": "earth"
+              },
+              {
+                "text": "অদৃশ্য গ্রহ",
+                "display": "১০ গুণ",
+                "body": "neptune"
+              }
+            ],
+            "say": "গণিতের হিসেবে দেখা যায়, এই অস্বাভাবিক নড়াচড়ার কারণ হতে পারে পৃথিবীর চেয়ে প্রায় পাঁচ থেকে দশ গুণ ভারী একটি অদৃশ্য গ্রহ।"
+          },
+          {
+            "type": "shot",
+            "body": "neptune",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকতেন তবে সূর্যের আলো এত কম হতো যে এটি পূর্ণিমার চাঁদের চেয়েও বহুগুণ অস্পষ্ট দেখাত।",
+            "shot": "planet"
+          },
+          {
+            "type": "body",
+            "say": "এই গ্রহটি সূর্যকে একবার ঘুরে আসতে আমাদের হিসেবে প্রায় ১০ থেকে ২০ হাজার বছর সময় নেয়।",
+            "query": "",
+            "body": "neptune"
+          },
+          {
+            "type": "footage",
+            "query": "astronomer observatory",
+            "view": "close",
+            "say": "বিজ্ঞানীরা এখনো টেলিস্কোপে এর সরাসরি কোনো ছবি পাননি।",
+            "other": "",
+            "body": "neptune"
+          },
+          {
+            "type": "footage",
+            "query": "dark space void",
+            "view": "wide",
+            "say": "কেন এটি এখনো ধরা দিচ্ছে না?",
+            "other": "",
+            "body": "neptune"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "সূর্য",
+              "body": "sun"
+            },
+            "to": {
+              "text": "পৃথিবী",
+              "body": "earth"
+            },
+            "label": "অনেক বছর",
+            "parts": [
+              "সূর্য থেকে এত দূরে যে",
+              "সেখান থেকে সূর্যের আলো প্রতিফলিত হয়ে পৃথিবীতে পৌঁছাতে অনেক অনেক বছর লেগে যায়।"
+            ],
+            "on": [
+              "সূর্য",
+              "সেখান"
+            ],
+            "say": "কারণ এটি সূর্য থেকে এত দূরে যে সেখান থেকে সূর্যের আলো প্রতিফলিত হয়ে পৃথিবীতে পৌঁছাতে অনেক অনেক বছর লেগে যায়।"
+          },
+          {
+            "type": "shot",
+            "body": "neptune",
+            "say": "একদল বিজ্ঞানী মনে করেন, এটি আসলে আমাদেরই সৌরজগতের জন্মলগ্নে ছিটকে যাওয়া একটি গ্রহ যা সূর্যের অগোচরে বহুদূরে আশ্রয় নিয়েছে।",
+            "shot": "planet"
+          },
+          {
+            "type": "footage",
+            "query": "exoplanet illustration",
+            "view": "wide",
+            "say": "আবার কেউ কেউ বলেন, এটি হয়তো কোনো নিকটবর্তী নক্ষত্র থেকে চুরি করা গ্রহ।",
+            "other": "",
+            "body": "neptune"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "মহাকর্ষীয় টান",
+            "wins": "in",
+            "parts": [
+              "তবে গাণিতিক মডেলগুলো বারবার ইঙ্গিত দিচ্ছে",
+              "যে মহাকর্ষীয় টানে কিছু একটা সেখানে অবশ্যই আছে।"
+            ],
+            "on": [
+              "তবে",
+              "যে"
+            ],
+            "say": "তবে গাণিতিক মডেলগুলো বারবার ইঙ্গিত দিচ্ছে যে মহাকর্ষীয় টানে কিছু একটা সেখানে অবশ্যই আছে।",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "body": "sun",
+            "say": "এটি যদি সত্যিই খুঁজে পাওয়া যায়, তবে সৌরজগত সম্পর্কে আমাদের ধারণা পুরোপুরি বদলে যাবে।",
+            "shot": "system"
+          },
+          {
+            "type": "orbit",
+            "center": "sun",
+            "orbiter": "neptune",
+            "say": "এই গ্রহটি কি আমাদের সৌরজগতের ভারসাম্য ধরে রেখেছে?"
+          },
+          {
+            "type": "footage",
+            "query": "night sky time-lapse",
+            "view": "wide",
+            "say": "আপনার কি মনে হয়, আমাদের সৌরজগতে সত্যিই লুকিয়ে থাকা কোনো রহস্যময় গ্রহ আছে?",
+            "other": "",
+            "body": "neptune"
+          }
+        ],
+        "thumbnail": {
+          "text": "নবম গ্রহ কি আছে?",
+          "badge": "১০ হাজার বছর",
+          "body": "neptune",
+          "strong": "নবম",
+          "picture": "neptune",
+          "scene": {
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "neptune"
+          }
+        },
+        "thumbnail2": {
+          "text": "লুকিয়ে থাকা দানব",
+          "badge": "৫ গুণ ভারী",
+          "body": "neptune",
+          "strong": "দানব",
+          "picture": "blackhole",
+          "scene": {
+            "shot": "gravity",
+            "body": "neptune",
+            "orbiter": "asteroid"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Magic Forest",
+        "credits": [
+          "NASA Hubble (CC BY 2.0), Springtime on Neptune- Increased Brightness S",
+          "Giles Laurent (CC BY-SA 4.0), 003 Starlink satellites passing over the Swiss night sky as seen from ",
+          "ESO, APEX (MPIfR/ESO/OSO), A. Weiss et al., NASA Spitzer Science Center (CC BY 4.0), Distant star-forming galaxies in the early Universe (pan).ogv",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 906,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 910,
+      "video_file_id": "BAACAgUAAxkDAAIDjmswb5vU1QyhId9OtnSRds1Lp9TRAAI2HgACHu-JVdfQir9sIT3ePQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-27T00:17:20+00:00"
-      }
+        "requested": "2026-12-27T00:17:20+00:00",
+        "file_id": "CQACAgUAAxkDAAIDjGswaeGrb7dum4kUsqgWgK64_gXQAAIrHgACHu-JVTMjM5Q1BF08PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDjGswaeGrb7dum4kUsqgWgK64_gXQAAIrHgACHu-JVTMjM5Q1BF08PQQ",
+      "video_run": "52038251657",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDj2swb5z02QQHjDsCqPoEIzmK_u8FAAI3HgACHu-JVUE4_iVH4wnxPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDkGswb50-CvBsbp9ywqQWocDWZfUOAAI4HgACHu-JVSDsQRW70vOIPQQ"
     }
   },
   "settings": {
