@@ -519,6 +519,19 @@ Any shot or footage scene may also have:
 
 """
 
+THUMB_RULES = """Also design the video's thumbnail, a vertical poster that has to make somebody stop scrolling and tap. It is seen small, for half a
+second, so it shows ONE thing at its most dramatic moment, with very few huge words:
+- "text": 2-4 short, everyday {language} words (at most 22 characters, no hashtags) that name the strangest or most dangerous thing that
+  happens and leave one question open, in correct grammar: {ex_thumb}. Never a flat label ("The mystery of X", "Strange light", "Missing Lithium", "Secrets
+  of ..."), never the title again, never anything the video does not really tell.
+- "strong": the one word of "text" that hits hardest, copied exactly.
+- "badge": a short true fact from the narration that is understood without having seen the video, a number always with its unit and
+  what it means (e.g. "{ex_badge}"); "" if there is none as strong as that ("3x", "10M" or "5 min" alone say nothing).
+- "picture": 1-3 plain English words naming the one real thing that must be SEEN, for a photo search: the animal, rock, place or machine
+  the title is about, by its own name ("wood frog", "sailing stone Racetrack Playa", "Voyager golden record"), never its surroundings.
+{thumb_scene}Make two that differ in idea, words and what is shown: "thumbnail" (the better) and "thumbnail2", only of things that are in this video.
+
+"""
 STORYBOARD_PROMPT = """You are the director of a YouTube Shorts channel in {language} about {about}.
 Work like the best animated science Shorts: there are no titles or text cards. The picture itself
 tells the story: while a phrase is spoken, exactly THAT is happening on screen. If the narration
@@ -571,24 +584,12 @@ Also choose the sound and look of the whole video from what the story is about:
 - "setting" (colours and the sound of the place), one of: ocean, ice, fire, forest, desert, cave,
   storm, sky, space.
 
-Also design the video's thumbnail, a vertical poster that has to make somebody stop scrolling and tap. It is seen small, for half a
-second, so it shows ONE thing at its most dramatic moment, with very few huge words:
-- "text": 2-4 short, everyday {language} words (at most 22 characters, no hashtags) that name the strangest or most dangerous thing that
-  happens and leave one question open: {ex_thumb}. Never a flat label ("The mystery of X", "Strange light", "Missing Lithium", "Secrets
-  of ..."), never the title again, never anything the video does not really tell.
-- "strong": the one word of "text" that hits hardest, copied exactly.
-- "badge": a short true fact from the narration that is understood without having seen the video, a number always with its unit and
-  what it means (e.g. "{ex_badge}"); "" if there is none as strong as that ("3x", "10M" or "5 min" alone say nothing).
-- "picture": 1-3 plain English words naming the one real thing that must be SEEN, for a photo search: the animal, rock, place or machine
-  the title is about, by its own name ("wood frog", "sailing stone Racetrack Playa", "Voyager golden record"), never its surroundings.
-{thumb_scene}Make two that differ in idea, words and what is shown: "thumbnail" (the better) and "thumbnail2", only of things that are in this video.
-
-Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "strong": "...", "badge": "...", "picture": "..."{thumb_key}}}, "thumbnail2": {{the same fields}},
+""" + THUMB_RULES + """Return ONLY JSON: {{"mood": "...", "setting": "...", "thumbnail": {{"text": "...", "strong": "...", "badge": "...", "picture": "..."{thumb_key}}}, "thumbnail2": {{the same fields}},
 "scenes": [{{"type": "...", "say": "the exact narration words of this scene", ...}}]}}
 """
 THUMB_SCENE = """- "body": the object of the list above to show big.
 - "scene": the most dramatic 3D shot of the story, {{"shot": ..., and its fields}}, one of: black_hole (with a "victim" being swallowed),
-  explosion, impact, collision, magnetic, compare (tiny beside huge), orbit, gravity, galaxy, layers, planet. Prefer something HAPPENING over a
+  explosion, impact, collision, magnetic, compare (tiny beside huge), orbit, galaxy, layers, planet. Prefer something HAPPENING over a
   planet that just hangs there, but only what the story tells. Leave "scene" out when the story is about something people
   built or photographed (a spacecraft, a telescope, a record, a crater): then the real photo named in "picture" is used.
 """.replace("{{", "{").replace("}}", "}")
@@ -1059,7 +1060,7 @@ def _validate_scenes(data: dict) -> dict:
             "setting": place if place in SETTINGS else ("sky" if config.TOPIC == "earth" else "space")}
 
 
-POSTER_SHOTS = ("planet", "black_hole", "explosion", "impact", "collision", "magnetic", "compare", "orbit", "gravity", "galaxy", "layers")
+POSTER_SHOTS = ("planet", "black_hole", "explosion", "impact", "collision", "magnetic", "compare", "orbit", "galaxy", "layers")
 
 
 def _poster(t: dict, body: str) -> dict:
@@ -1068,6 +1069,7 @@ def _poster(t: dict, body: str) -> dict:
     badge = str(t.get("badge") or "").strip()[:26]
     if len(re.findall(r"[^\W\d_]", badge)) < 2 and not re.search(r"[%°$৳]", badge):
         badge = ""  # a bare "3x" or "10M" tells nobody anything
+    badge = re.sub(r"(?<![\d,.])\d{5,}(?![\d,.])", lambda m: f"{int(m.group()):,}", badge) if config.LANG == "en" else badge
     out = {"text": text, "badge": badge, "body": body}
     strong = str(t.get("strong") or "").strip()
     if strong and strong in text:
@@ -1086,6 +1088,18 @@ def _poster(t: dict, body: str) -> dict:
             if scene.get("body"):
                 out["body"] = scene["body"]
     return out
+
+
+def thumbnails(script: dict) -> dict:
+    """Only the two thumbnails for a finished script (a small job, to try things out)."""
+    space = config.TOPIC == "space"
+    prompt = (f"A YouTube Short.\nTitle: {script['title']}\nNarration:\n{script['script']}\n\nObjects that can be drawn: {', '.join(bodies())}\n\n"
+              + THUMB_RULES.format(thumb_scene=THUMB_SCENE if space else "", **_words())
+              + '\nReturn ONLY JSON: {"thumbnail": {"text": "...", "strong": "...", "badge": "...", "picture": "..."'
+              + (', "body": "...", "scene": {...}' if space else "") + '}, "thumbnail2": {the same fields}}')
+    body = default_body()
+    return _ask_gemini(prompt, lambda d: {k: _poster(d[k], d[k].get("body") if d[k].get("body") in bodies() else body) for k in ("thumbnail", "thumbnail2")},
+                       "thumbnails", light=True)
 
 
 def thumbnail_from(script: dict, scenes: list) -> dict:

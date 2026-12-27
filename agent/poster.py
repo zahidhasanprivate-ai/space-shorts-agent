@@ -15,9 +15,16 @@ something strange or dangerous going on count for much; empty, dark, flat or cro
 diagram, several pictures in one, or people who have nothing to do with it. Two different pictures for two thumbnails.
 
 "strength": 5 = nobody could scroll past it, 4 = the thing is clearly seen, 3 = it is there but dull, 2 = only its surroundings, 1 = nothing fits.
-"box": where that thing is in the picture, [left, top, right, bottom], each from 0 to 1000 across that one picture, close round it.
+Return ONLY JSON: {{"thumbnails": [{{"thumbnail": 1, "picture": 3, "shows": "...", "strength": 4}}]}}"""
 
-Return ONLY JSON: {{"thumbnails": [{{"thumbnail": 1, "picture": 3, "shows": "...", "strength": 4, "box": [200, 300, 700, 800]}}]}}"""
+FRAME = """Each numbered picture is one way to cut a photo for the thumbnail of a short video. The words will cover the dark part.
+
+{ideas}
+For each thumbnail choose, among its own numbers only, the frame in which the thing it speaks of is seen best at a glance on a phone:
+as LARGE as possible, whole enough to be recognised at once, and in the bright part, not under the dark. A frame without that thing
+is worthless, however pretty. "seen": true only if the thing itself is clearly in the bright part of that frame.
+
+Return ONLY JSON: {{"thumbnails": [{{"thumbnail": 1, "frame": 7, "seen": true}}]}}"""
 
 
 def _candidates(clips: dict, wishes: list, workdir: Path) -> list:
@@ -68,19 +75,58 @@ def _sheet(pictures: list) -> bytes:
 
 
 def read(answer: dict, count: int, wanted: int) -> dict:
-    """{thumbnail position: (picture position, [x0, y0, x1, y1] in parts of the picture)} of those good enough."""
+    """{thumbnail position: picture position} of those good enough."""
     out, taken = {}, set()
     for row in answer["thumbnails"]:
         at, n = int(row["thumbnail"]) - 1, int(row.get("picture") or 0) - 1
         if not (0 <= at < wanted and 0 <= n < count) or n in taken or int(row.get("strength") or 0) < (3 if config.TOPIC == "earth" else 4):
             continue
-        box = [min(1.0, max(0.0, float(v) / 1000)) for v in row["box"]]
-        if len(box) != 4 or box[2] - box[0] < 0.03 or box[3] - box[1] < 0.03:
-            box = [0.2, 0.2, 0.8, 0.8]
         taken.add(n)
-        out[at] = (n, box)
+        out[at] = n
         print(f"  thumbnail {at + 1}: picture {n + 1}, strength {row.get('strength')}: {str(row.get('shows', ''))[:90]}", flush=True)
     return out
+
+
+def frames(width: int, height: int, over: bool) -> list:
+    """Ways to put a picture behind the words: [(x, y, w, h)] of the whole thumbnail, in parts of the picture. A frame may
+    reach beyond the picture above and below (the rest is filled with its own blur)."""
+    w, h = 0.5625 * height / width, 1.0
+    if w > 1:  # narrower than the thumbnail
+        w, h = 1.0, width / 0.5625 / height
+    clear = 0.64 if over else 0.36  # the middle of the part that stays free of words
+    out = [(x * (1 - w) / 4, (1 - h) * 0.5, w, h) for x in (range(5) if w < 0.8 else (2,))]
+    for wide in (1.7, 2.6):  # further back, for something long
+        if w * wide <= 1.02:
+            z = min(1.0, w * wide)
+            out += [(x * (1 - z) / 2, 0.5 - h * wide * clear, z, h * wide) for x in range(3)]
+    if min(width, height) >= 900:  # closer
+        z = 0.6
+        out += [(x * (1 - w * z) / 3, y * (1 - h * z) / 2, w * z, h * z) for y in range(3) for x in range(4)]
+    return out
+
+
+def _tiles(options: list) -> bytes:
+    """The frames as they will look, the part under the words darkened. options: [(picture, frame, over)]."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    wide, tall, strip, cols = 180, 320, 34, 8
+    sheet = Image.new("RGB", (wide * cols, (tall + strip) * ((len(options) - 1) // cols + 1)), "#d8d8d8")
+    pen = ImageDraw.Draw(sheet)
+    for n, (img, (x, y, w, h), over) in enumerate(options):
+        k = (wide - 6) / (w * img.width)
+        tile = Image.new("RGB", (wide - 6, tall - 6), "#333")
+        left, top, right, bottom = x * img.width, max(0.0, y) * img.height, (x + w) * img.width, min(1.0, y + h) * img.height
+        part = img.crop((round(left), round(top), round(right), round(bottom)))
+        part = part.resize((wide - 6, max(1, round((bottom - top) * k))))
+        tile.paste(part, (0, round((top - y * img.height) * k)))
+        zone = (0, 0, wide - 6, round(tall * 0.42)) if over else (0, round(tall * 0.57), wide - 6, tall)
+        tile.paste(Image.eval(tile.crop(zone), lambda v: v // 5), zone[:2])
+        px, py = n % cols * wide, n // cols * (tall + strip)
+        sheet.paste(tile, (px + 3, py + strip))
+        pen.text((px + 6, py), str(n + 1), fill="black", font=ImageFont.load_default(size=28))
+    data = io.BytesIO()
+    sheet.save(data, "JPEG", quality=86)
+    return data.getvalue()
 
 
 def choose(data: dict, clips: dict, title: str, workdir: Path) -> None:
@@ -96,15 +142,40 @@ def choose(data: dict, clips: dict, title: str, workdir: Path) -> None:
     pictures = _candidates(clips, [data[k].get("picture") for k, _ in keys], workdir)
     if not pictures:
         return
-    ideas = "".join(f'Thumbnail {n}: the words "{data[k].get("text", "")}"; to be seen: {data[k].get("picture") or "what the words name"}\n'
-                    for n, (k, _) in enumerate(keys, 1))
-    chosen = _ask_gemini(ASK.format(title=re.sub(r"\s+", " ", title), ideas=ideas), lambda d: read(d, len(pictures), len(keys)),
+    ideas = [f'Thumbnail {n}: the words "{data[k].get("text", "")}"; to be seen: {data[k].get("picture") or "what the words name"}'
+             for n, (k, _) in enumerate(keys, 1)]
+    chosen = _ask_gemini(ASK.format(title=re.sub(r"\s+", " ", title), ideas="\n".join(ideas) + "\n"), lambda d: read(d, len(pictures), len(keys)),
                          "choice of the thumbnail pictures", images=[_sheet(pictures)], light=True, sharp=True)
+    if not chosen:
+        return
+    options, mine = [], {}  # every way to cut each of them, looked at as it will be seen
+    for at, n in sorted(chosen.items()):
+        img, over = pictures[n][0], int(data[keys[at][0]].get("layout") or 0) % 2 == 1
+        first = len(options)
+        options += [(img, f, over) for f in frames(img.width, img.height, over)]
+        mine[at] = range(first, len(options))
+
+    def framed(d):
+        out = {}
+        for row in d["thumbnails"]:
+            at, n = int(row["thumbnail"]) - 1, int(row.get("frame") or 0) - 1
+            if at in mine and n in mine[at] and row.get("seen") is not False:
+                out[at] = n
+        if not out and any(r.get("seen") is not False for r in d["thumbnails"]):
+            raise ValueError("a frame of the wrong picture")
+        return out
+
+    sheet = _tiles(options)
+    (config.WORK_DIR / "sheet").mkdir(parents=True, exist_ok=True)
+    (config.WORK_DIR / "sheet" / "frames.jpg").write_bytes(sheet)
+    asked = "".join(f"{ideas[at]}. Its frames: {mine[at][0] + 1} to {mine[at][-1] + 1}.\n" for at in mine)
+    best = _ask_gemini(FRAME.format(ideas=asked), framed, "framing of the thumbnails", images=[sheet], light=True, sharp=True)
     pics = data.setdefault("pics", [])
-    for at, (n, box) in chosen.items():
-        img, refs = pictures[n]
+    for at, n in best.items():
+        img, frame, _ = options[n]
         img = img.copy()
-        img.thumbnail((2400, 2400))
+        img.thumbnail((2600, 2600))
         pics.append(_data_url(img))
-        data[keys[at][1]] = {"pic": len(pics) - 1, "box": box}
-        footage.USED_URLS.extend(refs)
+        data[keys[at][1]] = {"pic": len(pics) - 1, "frame": [round(v, 4) for v in frame]}
+        footage.USED_URLS.extend(pictures[chosen[at]][1])
+        print(f"  thumbnail {at + 1}: frame {n + 1}", flush=True)

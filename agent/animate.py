@@ -171,16 +171,17 @@ def _logo_url() -> str | None:
     return None
 
 
-def thumbnail(thumb: dict, dest: Path) -> Path:
+def thumbnail(thumb: dict, dest: Path, extra: dict | None = None) -> Path:
     """Draw only the thumbnail (for a video that was made earlier)."""
     from playwright.sync_api import sync_playwright
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     from . import imagery
 
-    data = {"duration": 10, "scenes": [], "captions": [], "brand": config.CHANNEL_NAME, "logo": _logo_url(), "cinema": True}
-    if thumb.get("body") in imagery.TEXTURES:
-        data["textures"] = imagery.planet_textures({thumb["body"]})
+    data = {"duration": 10, "scenes": [], "captions": [], "brand": config.CHANNEL_NAME, "logo": _logo_url(), "cinema": True, **(extra or {})}
+    names = {str(v) for v in [thumb.get("body"), *(thumb.get("scene") or {}).values()]} & set(imagery.TEXTURES)
+    if names:
+        data["textures"] = imagery.planet_textures(names)
     with sync_playwright() as p:
         browser = _launch(p)
         try:

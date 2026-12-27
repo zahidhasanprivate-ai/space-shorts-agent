@@ -294,6 +294,22 @@ def delete(span: str) -> None:
             print(f"  {mid}: {str(e)[:80]}", flush=True)
 
 
+def thumbs_check(job_id: str) -> None:
+    """New thumbnails for an earlier video, only to look at them (sends nothing). Takes three small questions."""
+    from . import animate, footage, poster
+
+    script, sheet = st.load()["jobs"][job_id]["script"], config.WORK_DIR / "sheet"
+    sheet.mkdir(parents=True, exist_ok=True)
+    data = dict(writer.thumbnails(script), topic=config.TOPIC, style=int(job_id))
+    for n, key in enumerate(("thumbnail", "thumbnail2")):
+        data[key].update(layout=(int(job_id) + 2 * n) % animate.THUMB_LAYOUTS, second=n == 1)
+        print("  asked for:", data[key], flush=True)
+    poster.choose(data, {}, script["title"], sheet)
+    extra = {k: v for k, v in data.items() if not k.startswith("thumbnail")}
+    for key in ("thumbnail", "thumbnail2"):
+        animate.thumbnail(data[key], sheet / f"{key}.jpg", extra)
+
+
 def footage_check(job_id: str) -> None:
     """Make a new storyboard for a job and fetch its footage, to see what it finds (sends nothing)."""
     from . import footage, imagery
@@ -448,6 +464,9 @@ def main() -> None:
         rows = learn.numbers(st.load())
         print(f"  {len(rows)} videos old enough to learn from; watching times of {len(learn.watching(st.load(), rows))} of the best and weakest; "
               f"advice for the next script: {'yes' if learn.advice(st.load()) else 'not yet'}")
+    elif cmd == "footage-check" and os.environ.get("JOB_ID", "").strip().endswith("t"):  # e.g. 34t: only the thumbnails
+        _require("GEMINI_API_KEY")
+        thumbs_check(os.environ["JOB_ID"].strip()[:-1])
     elif cmd == "footage-check":
         footage_check(os.environ.get("JOB_ID", "").strip())
     elif cmd == "voice-read":
