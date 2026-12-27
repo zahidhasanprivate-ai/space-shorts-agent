@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235225,
+  "telegram_offset": 749235226,
   "next_job_id": 40,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -12906,7 +12906,7 @@
     },
     "39": {
       "id": "39",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T17:17:10+00:00",
       "script": {
         "topic": "The subterranean lightning of the Zaire River",
@@ -13387,7 +13387,7 @@
       "script_msg_id": 423,
       "video_msg_id": 427,
       "video_file_id": "BAACAgUAAxkDAAIBq2sxbEhrGQ2_7DrReypZwjrzmYaiAAIxIwACYT2IVZOt2VaRJVezPQQ",
-      "youtube_id": null,
+      "youtube_id": "15kI_fmJ8Uc",
       "parts": [],
       "part_voices": {},
       "clone": {
