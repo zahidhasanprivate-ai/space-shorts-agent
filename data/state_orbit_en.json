@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182660,
-  "next_job_id": 37,
+  "next_job_id": 38,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -37,7 +37,8 @@
     "The mystery of the cosmic lithium problem",
     "How the Parker Solar Probe Touched the Sun Without Melting",
     "Human flight on Saturn's moon Titan",
-    "The Methuselah Star: A star older than the universe"
+    "The Methuselah Star: A star older than the universe",
+    "The mystery of stellar cannibalism by blue stragglers"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -71,7 +72,8 @@
       "16:15"
     ],
     "2026-12-27": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -11618,6 +11620,65 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBrWsweiFmZNfKxLhy4eoKfgjrgOq7AAKqIwACGByJVVnjspNJRs9ePQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBrGswehqno9Ifu3-P5mlSkaF94AmEAAKpIwACGByJVSH_CwafYBYBPQQ"
+    },
+    "37": {
+      "id": "37",
+      "status": "cloning",
+      "created": "2026-12-27T05:20:59+00:00",
+      "script": {
+        "topic": "The mystery of stellar cannibalism by blue stragglers",
+        "nearest": "The Methuselah Star: A star older than the universe",
+        "repeat": "no",
+        "titles": [
+          "Why Do These Stars Refuse to Die?",
+          "The Vampire Stars Stealing Youth From Neighbors",
+          "Inside the Immortal Star Clusters"
+        ],
+        "thumbnail_ideas": [
+          "A bright blue star glowing next to a dim red star with 3 words: VAMPIRE STAR STEALS LIFE",
+          "A dense cluster of glowing stars with 2 words: IMMORTAL STARS"
+        ],
+        "script": "You look at an ancient cluster of stars, and one shining blue rebel refuses to grow old. How does a single star cheat death and stay young while its sisters turn into cold white dwarfs? Every star burns fuel in its core at a steady rate. A heavier star burns faster, so it runs out of hydrogen fuel first. This massive star swells up into a giant, throws off its outer layers, and fades away into a dim corpse. Yet this blue straggler defies that rule. It shines bright and hot, looking like a newborn star inside a nursery of grandparents. Two stars orbit each other inside a crowded cluster. The larger, faster-burning star runs out of fuel first and expands. Its outer gas spills over toward the smaller, slower neighbor. Gravity pulls that stolen gas down onto the smaller star. This added weight packs the core tighter and feeds it fresh hydrogen fuel. The smaller star flares back to life with a hotter, bluer light. You watch the giant shrink into a faint white core while the thief shines on. This stellar cannibalism resets the clock for the survivor. You now know how a star steals time to live twice as long. Which star in the night sky do you think is hiding a secret past?",
+        "description": "Discover how blue stragglers steal gas from neighboring stars to cheat death and stay young inside ancient clusters.",
+        "tags": [
+          "astronomy",
+          "stars",
+          "blue stragglers",
+          "space",
+          "stellar evolution",
+          "binary stars",
+          "universe",
+          "science"
+        ],
+        "image_queries": [
+          "globular cluster",
+          "Hertzsprung-Russell diagram",
+          "red giant star",
+          "binary star system",
+          "stellar accretion",
+          "hydrogen gas cloud",
+          "blue star",
+          "white dwarf star",
+          "star cluster",
+          "night sky",
+          "telescope view",
+          "milky way stars"
+        ],
+        "title": "Why Do These Stars Refuse to Die?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2000_in_music"
+        ]
+      },
+      "script_msg_id": 435,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T05:21:01+00:00"
+      }
     }
   },
   "reading": {
