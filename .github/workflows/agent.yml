@@ -25,6 +25,7 @@ on:
           - clone-job # make a video again with the voice made in your voice (job_id below; new storyboard too)
           - greeting # make a greeting video (job_id = its name in agent/greetings.py, e.g. victory-day)
           - upload # upload a video that is waiting for approval, or again if you deleted it on YouTube (job_id below)
+          - set-thumbnail # change the thumbnail of an uploaded video (job_id = "34 <run id of the footage-check with the new one>")
           - voice-read # send the English texts to read aloud, to teach your English voice (channel orbit_en)
           - bot-check # can the channel's bot reach you and hear you (sends nothing)
           - youtube-check # is the upload permission right for the channel (uploads nothing)

@@ -476,6 +476,19 @@ def main() -> None:
         state = st.load()
         reading.start(state)
         st.save(state)
+    elif cmd == "set-thumbnail":  # the owner asked for it: "34 <run>" = video 34 gets thumbnail.jpg of that trial run
+        import subprocess
+        from . import youtube
+
+        job_id, run_id = os.environ["JOB_ID"].split()
+        job = st.load()["jobs"][job_id]
+        if job["status"] != st.UPLOADED or not job.get("youtube_id"):
+            sys.exit(f"#{job_id} is not on YouTube")
+        got = config.WORK_DIR / "new_thumbnail"
+        subprocess.run(["gh", "run", "download", str(int(run_id)), "-n", f"sheet-{config.CHANNEL}", "-D", str(got)], check=True)
+        youtube.check_channel(youtube._client())
+        youtube.set_thumbnail(job["youtube_id"], got / "thumbnail.jpg")
+        print(f"  #{job_id}: new thumbnail set on {job['youtube_id']}", flush=True)
     elif cmd == "upload":  # the owner asked for this upload in so many words
         _require("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
         state = st.load()
