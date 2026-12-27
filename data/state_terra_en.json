@@ -12370,7 +12370,7 @@
     },
     "38": {
       "id": "38",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T10:36:08+00:00",
       "script": {
         "topic": "The Razor Forest of Tsingy de Bemaraha",
@@ -12417,18 +12417,491 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_Strict_Nature_Reserve",
           "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_National_Park"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine stepping into a forest",
+            "query": "Tsingy limestone pinnacles",
+            "other": "stone forest madagascar",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "where every single tree is carved from solid stone",
+            "query": "grey stone columns",
+            "other": "karst rock formation",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and sharpened like a chef's knife.",
+            "query": "kitchen knife edge",
+            "other": "sharp blade metal",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "A single slip here will slice straight through your hiking boots",
+            "query": "jagged rock peak",
+            "other": "pointed limestone ridge",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and shred your clothes like paper.",
+            "query": "sharp karst needle",
+            "other": "razor limestone blade",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How could wild nature sharpen thousands of limestone towers",
+            "query": "Madagascar stone forest aerial",
+            "other": "Tsingy de Bemaraha spires",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "into a field of deadly razor blades?",
+            "query": "sharp limestone spires",
+            "other": "karst needles aerial",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "This is Tsingy de Bemaraha in western Madagascar,",
+            "shot": "globe",
+            "lat": -18.75,
+            "lon": 44.71,
+            "label": "Tsingy de Bemaraha"
+          },
+          {
+            "type": "footage",
+            "say": "a stone labyrinth covering fifteen hundred square kilometers.",
+            "query": "vast limestone landscape",
+            "other": "Madagascar karst plateau",
+            "view": "wide",
+            "value": "1500 sq km",
+            "on": [
+              "fifteen"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "That area is larger than the entire city of Los Angeles,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Tsingy Area",
+                "display": "1500",
+                "icon": "🗿"
+              },
+              {
+                "text": "Los Angeles",
+                "display": "1302",
+                "icon": "🏙️"
+              }
+            ],
+            "on": [
+              "area",
+              "Los Angeles"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "packed with stone spires rising three hundred feet into the air.",
+            "show": "meter",
+            "what": "height",
+            "ref_value": 10.0,
+            "ref_display": "10 ft",
+            "ref_label": "Tree",
+            "value": 300.0,
+            "display": "300 ft",
+            "label": "Stone Spire",
+            "on": [
+              "tree",
+              "three hundred"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Standing at their base, you look up at vertical walls",
+            "query": "limestone canyon bottom",
+            "other": "rock wall canyon",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "as tall as a thirty-story apartment building,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Stone Wall",
+                "icon": "🗿"
+              },
+              {
+                "text": "30-Story Building",
+                "icon": "🏢"
+              }
+            ],
+            "on": [
+              "tall",
+              "building"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "yet their tips taper to edges thin enough to slice fruit.",
+            "query": "pointed rock pinnacle tip",
+            "other": "razor sharp stone top",
+            "view": "close",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The story of this stone fortress began two hundred million years ago,",
+            "query": "ancient rock cliff",
+            "other": "jurassic limestone strata",
+            "view": "wide",
+            "value": "200,000,000 yrs",
+            "on": [
+              "two hundred"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "when this whole landscape lay buried beneath a warm ocean.",
+            "query": "shallow tropical ocean aerial",
+            "other": "turquoise warm sea",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Countless billions of microscopic seashells fell to the dark seabed,",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "explain",
+            "say": "piling up and compressing into a massive block of chalky limestone.",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "Seashell Layer"
+              },
+              {
+                "text": "Chalky Limestone"
+              },
+              {
+                "text": "Compressed Seabed"
+              }
+            ],
+            "on": [
+              "piling",
+              "compressing",
+              "limestone"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Tectonic plates slowly shoved that sunken seafloor upward,",
+            "show": "terrain",
+            "kind": "collide",
+            "items": [
+              {
+                "text": "Sunken Seafloor"
+              },
+              {
+                "text": "Tectonic Plate"
+              },
+              {
+                "text": "Uplifting Rock"
+              }
+            ],
+            "on": [
+              "Tectonic",
+              "sunken",
+              "upward"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "hoisting the rock into open air under blazing African sunshine.",
+            "query": "sunlit limestone plateau",
+            "other": "exposed rock cliffs madagascar",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Then, the true sculpting began underground.",
+            "query": "dark limestone cave entrance",
+            "other": "subterranean cavern rock",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Rainwater absorbed carbon dioxide from the air,",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Rainwater",
+              "icon": "🌧️"
+            },
+            "to": {
+              "text": "Carbon Dioxide",
+              "icon": "💨"
+            },
+            "label": "Acidic Water",
+            "on": [
+              "Rainwater",
+              "carbon",
+              "Acidic"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "turning into a weak natural acid that dripped into tiny cracks across the rock.",
+            "query": "water dripping cave rock",
+            "other": "acidic drip karst",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Just as lemon juice eats away a chalk stick in a glass of water,",
+            "query": "chalk dissolving liquid",
+            "other": "chemical reaction dissolution",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "this sour rainwater melted giant hollow tunnels through the rock's belly.",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "Sour Rainwater"
+              },
+              {
+                "text": "Limestone Rock"
+              },
+              {
+                "text": "Hollow Tunnels"
+              }
+            ],
+            "on": [
+              "sour",
+              "tunnels",
+              "belly"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "As the caves grew wider, their stone ceilings collapsed under their own weight,",
+            "query": "sinkhole collapse karst",
+            "other": "collapsed cave ceiling",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "opening deep canyons that swallowed the forest floor.",
+            "query": "deep karst canyon view",
+            "other": "Tsingy canyon gorge",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Torrents of tropical monsoon rain now poured directly down the exposed limestone walls.",
+            "query": "monsoon rain pouring rocks",
+            "other": "heavy rain limestone wall",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Every heavy downpour acted like water flowing down the roof of your house,",
+            "query": "water rushing down roof",
+            "other": "rain pouring off roof",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "carving deep vertical drainage grooves along the rock flanks.",
+            "query": "limestone grooves fluting",
+            "other": "eroded rock grooves",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The storm runoff ate away the softer minerals on either side,",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Storm Runoff",
+              "icon": "🌧️"
+            },
+            "to": {
+              "text": "Soft Minerals",
+              "icon": "🪨"
+            },
+            "label": "Erosion",
+            "on": [
+              "storm",
+              "softer",
+              "Erosion"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "leaving behind only the hardest limestone ridges.",
+            "query": "hard limestone crest",
+            "other": "karst rock ridge",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Centuries of chemical weathering whittled those ridges thinner and thinner,",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Thick Ridge",
+                "display": "Past",
+                "icon": "🪨"
+              },
+              {
+                "text": "Narrow Pillar",
+                "display": "Later",
+                "icon": "⛰️"
+              },
+              {
+                "text": "Sharp Needle",
+                "display": "Today",
+                "icon": "🗡️"
+              }
+            ],
+            "on": [
+              "Centuries",
+              "thinner",
+              "thinner"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "until only vertical needles with razor-sharp crests remained standing.",
+            "query": "razor sharp limestone needles",
+            "other": "Tsingy sharp pinnacles",
+            "view": "wide",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Today, this deadly fortress shelters rare white lemurs",
+            "query": "Deckens sifaka lemur",
+            "label": "Decken's Sifaka",
+            "other": "white lemur madagascar",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that bounce across the razor edges with rubbery, calloused footpads without shedding a drop of blood.",
+            "query": "lemur leaping rocks",
+            "other": "white lemur climbing karst",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you were handed a harness, would you dare to climb these stone knives?",
+            "query": "climber Tsingy pinnacles",
+            "other": "harness rock climbing karst",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "STONE BLADES FOREST",
+          "badge": "300 ft tall!",
+          "body": "earth",
+          "strong": "BLADES",
+          "picture": "Tsingy de Bemaraha"
+        },
+        "thumbnail2": {
+          "text": "NATURE'S RAZOR KNIVES",
+          "badge": "1500 sq km",
+          "body": "earth",
+          "strong": "KNIVES",
+          "picture": "Deckens sifaka lemur"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Odyssey",
+        "credits": [
+          "Vyacheslav Argenberg (CC BY 4.0), Khao Sok, Rock formations, Karst landscape, S",
+          "Vyacheslav Argenberg (CC BY 4.0), Karst formations on Cheow Lan Lake, Thailand",
+          "Graeme Churchard (CC BY 2.0), Puig Major limestone landscape and karst weat",
+          "mypubliclands (CC BY 2.0), Basin and Range National Monument - 220834518",
+          "Ramesh Lalwani (CC BY 2.0), Knief Sharpening shop",
+          "psyberartist (CC BY 2.0), Cliff notes (or, \"What the worms wrote long a",
+          "James St. John (CC BY 2.0), Interbedded shale and limestone (Bethel Membe",
+          "James St. John (CC BY 2.0), Indian pictographs (~2100 years old) (Devil's",
+          "Grand Canyon National Park (CC BY 2.0), Grand Canyon National Park- Redwall Limestone",
+          "Николай Максимович (CC BY 3.0), Fresh karst collapse. Свежий карстовый провал",
+          "dnak (CC BY 2.0), Above the canyon",
+          "Rafael Medina (CC BY 4.0), Propithecus deckenii 2061613",
+          "Rob Foster (CC BY 4.0), Propithecus deckenii 455478073",
+          "James St. John (CC BY 2.0), \"Turritella Agate\" (partially chertified foss",
+          "Grand Canyon National Park (CC BY 2.0), Grand Canyon National Park, Redwall Limestone",
+          "Zyellowcyclist (CC BY 4.0), Medieval limestone wall near Little House",
+          "G. Edward Johnson (CC BY 4.0), Sandia Cave interior Sandoval County New Mexi",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Arno GARDIES (CC BY 2.0), Propithecus deckenii1"
         ]
       },
       "script_msg_id": 411,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 415,
+      "video_file_id": "BAACAgUAAxkDAAIBn2sxFiEpVRfFRSizp4cS6iSEPY_LAAKYIgACYT2IVSJ_e8pHposqPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T10:36:10+00:00"
-      }
+        "requested": "2026-12-27T10:36:10+00:00",
+        "file_id": "CQACAgUAAxkDAAIBnWsxCA37tn7dz5DlrVSw3Agg4qBVAAJ_IgACYT2IVXb2316ErLfvPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBnWsxCA37tn7dz5DlrVSw3Agg4qBVAAJ_IgACYT2IVXb2316ErLfvPQQ",
+      "video_run": "52110420991",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBoGsxFiPAiBbYntpBtkdLkgJetH3XAAKZIgACYT2IVTFQ_drXLeXiPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBoWsxFiUMoeLCbJj_2ZG6dTawCb3PAAKaIgACYT2IVfkDrTHhdmvzPQQ"
     }
   },
   "learned": 739974
