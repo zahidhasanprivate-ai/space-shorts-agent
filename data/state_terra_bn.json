@@ -10765,7 +10765,7 @@
     },
     "37": {
       "id": "37",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T10:37:22+00:00",
       "script": {
         "topic": "The Morning Glory Roll Clouds of Australia",
@@ -10812,18 +10812,457 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Morning_Glory_cloud",
           "https://en.wikipedia.org/wiki/Arcus_cloud"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আকাশের বুক চিরে ভেসে আসছে এক কিলোমিটার চওড়া এক দানবীয় সাদা সিলিন্ডার।",
+            "query": "roll cloud aerial",
+            "other": "morning glory cloud",
+            "view": "wide",
+            "pace": "slow",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি কোনো সাধারণ মেঘ নয়,",
+            "query": "tubular roll cloud",
+            "other": "arcus cloud sky",
+            "view": "reveal",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বরং আস্ত একটি দেশের সমান লম্বা এক বায়বীয় ঘূর্ণি,",
+            "query": "morning glory cloud",
+            "other": "horizontal roll cloud",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "যা মাটির কাছাকাছি দিয়ে ঘণ্টায় ষাট কিলোমিটার বেগে ছুটে চলেছে।",
+            "show": "meter",
+            "what": "speed",
+            "ref_value": 15.0,
+            "value": 60.0,
+            "ref_display": "১৫ কিমি/ঘণ্টা",
+            "display": "৬০ কিমি/ঘণ্টা",
+            "ref_label": "সাধারণ বাতাস",
+            "label": "মেঘের বেগ",
+            "on": [
+              "মাটির",
+              "ষাট"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু কীভাবে কোনো ঝড়-বৃষ্টি ছাড়াই শান্ত আকাশে",
+            "query": "calm blue sky",
+            "other": "sunny clear sky",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাজার কিলোমিটার লম্বা এমন নিখুঁত গোল পাইপের মতো মেঘ তৈরি হয়?",
+            "query": "morning glory horizon",
+            "other": "roll cloud landscape",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "অস্ট্রেলিয়ার উত্তরের কার্পেনটেরিয়া উপসাগরের আকাশে প্রতি বসন্তে এই অবিশ্বাস্য দৃশ্য দেখা যায়।",
+            "shot": "globe",
+            "lat": -15.0,
+            "lon": 139.0,
+            "label": "কার্পেনটেরিয়া উপসাগর"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা এর নাম দিয়েছেন ‘মর্নিং গ্লোরি ক্লাউড’।",
+            "label": "মর্নিং গ্লোরি",
+            "query": "morning glory australia",
+            "other": "roll cloud morning",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই মেঘটি লম্বায় প্রায় এক হাজার কিলোমিটার পর্যন্ত প্রসারিত হতে পারে।",
+            "query": "satellite roll cloud",
+            "other": "morning glory satellite",
+            "view": "top",
+            "value": "১,০০০ কিমি",
+            "on": [
+              "এক"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তুলনা করলে, এটি পুরো বাংলাদেশের উত্তর থেকে দক্ষিণ প্রান্তের দূরত্বের প্রায় দ্বিগুণ লম্বা!",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বাংলাদেশ",
+                "display": "৪৬০ কিমি",
+                "icon": "🇧🇩"
+              },
+              {
+                "text": "মর্নিং গ্লোরি",
+                "display": "১,০০০ কিমি",
+                "icon": "☁️"
+              }
+            ],
+            "on": [
+              "বাংলাদেশের",
+              "দ্বিগুণ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এর উচ্চতাও প্রায় দুই কিলোমিটার,",
+            "query": "roll cloud height",
+            "other": "low roll cloud",
+            "view": "close",
+            "value": "২ কিমি",
+            "on": [
+              "দুই"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "যা বিশ্বের সবচেয়ে উঁচু ভবন বুর্জ খলিফার চেয়েও দ্বিগুণের বেশি উঁচু।",
+            "items": [
+              {
+                "label": "বুর্জ খলিফা",
+                "value": 828.0,
+                "display": "০.৮ কিমি"
+              },
+              {
+                "label": "মেঘের উচ্চতা",
+                "value": 2000.0,
+                "display": "২.০ কিমি"
+              }
+            ],
+            "on": [
+              "বুর্জ",
+              "দ্বিগুণের"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মাটিতে দাঁড়িয়ে ওপরের দিকে তাকালে আপনার মনে হবে,",
+            "query": "looking up clouds",
+            "other": "sky looking up",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আকাশের এক প্রান্ত থেকে অন্য প্রান্ত পর্যন্ত কেউ যেন বিশাল এক তুলার তৈরি পাইপলাইন বিছিয়ে গড়িয়ে নিয়ে যাচ্ছে।",
+            "query": "tubular cloud rolling",
+            "other": "morning glory roll",
+            "view": "follow",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "রোমাঞ্চপ্রিয় গ্লাইডার চালকেরা প্রতি বছর এখানে ছুটে আসেন",
+            "query": "glider soaring sky",
+            "other": "glider aircraft flying",
+            "view": "follow",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই ঘূর্ণায়মান তরঙ্গে চড়ে পাখির মতো বাতাসে ভেসে বেড়াতে।",
+            "query": "glider morning glory",
+            "other": "glider roll cloud",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই অদ্ভুত জ্যামিতিক মেঘের জন্ম কীভাবে হয়?",
+            "query": "roll cloud front",
+            "other": "unusual cloud line",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এর পেছনে কাজ করে সমুদ্রের দুই বিপরীতমুখী বাতাসের এক প্রাকৃতিক লড়াই।",
+            "show": "forces",
+            "in_label": "পূর্বের বাতাস",
+            "out_label": "পশ্চিমের বাতাস",
+            "on": [
+              "সমুদ্রের",
+              "বিপরীতমুখী"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "এই অঞ্চলের কেপ ইয়র্ক উপদ্বীপের পূর্ব পাশে প্রশান্ত মহাসাগরের কোরাল সাগর,",
+            "label": "কোরাল সাগর",
+            "query": "coral sea aerial",
+            "other": "tropical ocean coast",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "আর পশ্চিম পাশে কার্পেনটেরিয়া উপসাগর।",
+            "shot": "ocean",
+            "look": "calm"
+          },
+          {
+            "type": "footage",
+            "say": "দিনের প্রখর রোদে উপদ্বীপের মাটি খুব দ্রুত গরম হয়ে ওঠে।",
+            "query": "sunbaked earth landscape",
+            "other": "dry tropical land",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "মাটির ওপরের উষ্ণ বাতাস হালকা হয়ে সোজা ওপরের দিকে উঠে যায়।",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "উত্তপ্ত মাটি",
+              "icon": "🏜️"
+            },
+            "to": {
+              "text": "উচ্চাকাশ",
+              "icon": "☁️"
+            },
+            "label": "উষ্ণ বাতাস",
+            "on": [
+              "মাটির",
+              "হালকা",
+              "উঠে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তখন দুই সাগরের ঠান্ডা এবং ভেজা বাতাস সেই খালি জায়গা পূরণ করতে",
+            "query": "coastal sea breeze",
+            "other": "ocean breeze waves",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তীব্র গতিতে স্থলভাগের দিকে ধেয়ে আসে।",
+            "show": "forces",
+            "in_label": "ঠান্ডা বাতাস",
+            "out_label": "স্থলভাগ",
+            "wins": "in",
+            "on": [
+              "তীব্র",
+              "ধেয়ে"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক যেমন এক কাপ ফুটন্ত চায়ে চামচ দিয়ে নাড়া দিলে চারপাশের তরল মাঝখানে ছুটে আসে,",
+            "query": "stirring liquid spoon",
+            "other": "swirling cup liquid",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাতাসও তেমনি উপদ্বীপের কেন্দ্রে এসে ধাক্কা খায়।",
+            "query": "wind blowing trees",
+            "other": "tropical cape peninsula",
+            "view": "wide",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সন্ধ্যা নামতেই এই দুই বাতাস উপদ্বীপের মাঝখানে মুখোমুখি আছড়ে পড়ে।",
+            "query": "sunset tropical coast",
+            "other": "dusk sky clouds",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রচণ্ড এই সংঘর্ষে বাতাসের এক অদৃশ্য দানবীয় ঢেউ তৈরি হয়,",
+            "query": "atmospheric wave clouds",
+            "other": "gravity wave clouds",
+            "view": "reveal",
+            "mark": "up",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা পশ্চিমের সাগরের দিকে এগিয়ে চলে।",
+            "query": "roll cloud over ocean",
+            "other": "morning glory waves",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "ঢেউয়ের সামনের অংশ যখন নিচের ভেজা বাতাসকে জোর করে ওপরে তুলে দেয়,",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "ভেজা বাতাস",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "উচ্চাকাশ",
+              "icon": "☁️"
+            },
+            "label": "উর্ধ্বমুখী প্রবাহ",
+            "on": [
+              "ঢেউয়ের",
+              "ভেজা",
+              "তুলে"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "ওপরের তীব্র ঠান্ডায় সেই জলীয় বাষ্প জমে গিয়ে সাদা মেঘের দেওয়াল তৈরি করে।",
+            "show": "particles",
+            "from": "gas",
+            "to": "liquid",
+            "kind": "water",
+            "from_label": "জলীয় বাষ্প",
+            "to_label": "মেঘের কণা",
+            "on": [
+              "ওপরের",
+              "জমে"
+            ]
+          },
+          {
+            "type": "footage",
+            "query": "sinking cloud wind",
+            "other": "cloud downdraft sky",
+            "view": "close",
+            "mark": "down",
+            "body": "earth",
+            "say": "আবার ঢেউয়ের পেছনের অংশ বাতাসকে নিচের দিকে টেনে নামিয়ে গরম করে তোলে,"
+          },
+          {
+            "type": "footage",
+            "say": "যার ফলে পেছনের মেঘ বাষ্প হয়ে মুছে যায়।",
+            "query": "cloud dissipating sun",
+            "other": "clouds evaporating sky",
+            "view": "close",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "সামনে জন্ম নেওয়া আর পেছনে মুছে যাওয়ার এই একটানা চক্রেই",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "সামনে মেঘ গঠন",
+                "icon": "⬆️"
+              },
+              {
+                "text": "ঘূর্ণায়মান তরঙ্গ",
+                "icon": "🔄"
+              },
+              {
+                "text": "পেছনে মেঘ বাষ্প",
+                "icon": "⬇️"
+              }
+            ],
+            "on": [
+              "সামনে",
+              "পেছনে",
+              "চক্রেই"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মেঘের এই দানবীয় পাইপ না ভেঙে শত শত কিলোমিটার গড়িয়ে চলে।",
+            "query": "morning glory timelapse",
+            "other": "roll cloud timelapse",
+            "view": "wide",
+            "pace": "fast",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো এমন এক হাজার কিলোমিটার মেঘের পাহাড়ে চড়ে ভেসে বেড়াতে চাইবেন?",
+            "query": "glider above clouds",
+            "other": "flight over roll cloud",
+            "view": "follow",
+            "pace": "slow",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "আকাশে মেঘের পাইপ!",
+          "badge": "১,০০০ কিমি লম্বা!",
+          "body": "earth",
+          "strong": "পাইপ!",
+          "picture": "Morning Glory cloud"
+        },
+        "thumbnail2": {
+          "text": "দানবীয় মেঘের পাইপ!",
+          "badge": "৬০ কিমি/ঘণ্টা!",
+          "body": "earth",
+          "strong": "দানবীয়",
+          "picture": "roll cloud glider"
+        },
+        "mood": "wonder",
+        "setting": "sky",
+        "music": "Soaring",
+        "credits": [
+          "Rollcloud (CC BY 4.0), Anvil-cloud-cb1",
+          "kallerna (CC BY-SA 4.0), Barrel roll 2.webm",
+          "Jay Huang  from Pleasanton, USA (CC BY 2.0), Above the Cloud - Flickr - Jaykhuang",
+          "Bidgee (CC BY 3.0), Tropical savannah (Top End)",
+          "Rollcloud (CC BY 2.5), HorizontalConvectiveRollsClouds1",
+          "Auvo Korpi (CC BY 2.0), 2020.05.10 Lenticularis Clouds 2",
+          "Felix Dance (CC BY 2.0), 20160902121842 - Rain on the horizon, near Bu",
+          "Felix Dance (CC BY 2.0), 20160902112034 - Storm clouds out of Burketow",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 394,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 398,
+      "video_file_id": "BAACAgUAAxkDAAIBjmsxEi_bVewYqDwjs6p-b4J2XZO2AAKEIgACsGuIVZa5_jr-932xPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-27T10:37:24+00:00"
-      }
+        "requested": "2026-12-27T10:37:24+00:00",
+        "file_id": "CQACAgUAAxkDAAIBjGsxAb7kgEymIafV6EZ6uysLwAUCAAJSIgACsGuIVXBO3xMnhmAEPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBjGsxAb7kgEymIafV6EZ6uysLwAUCAAJSIgACsGuIVXBO3xMnhmAEPQQ",
+      "video_run": "52107397884",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBj2sxEjAXOobxZDZ3hracCzY4esVWAAKFIgACsGuIVSg-828xZSEUPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBkGsxEjHIAAEb9WsnHNOauphYxUGvHAAChiIAArBriFVFhhZEPToBsT0E"
     }
   },
   "learned": 739974
