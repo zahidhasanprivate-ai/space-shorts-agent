@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235220,
+  "telegram_offset": 749235221,
   "next_job_id": 37,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -11747,7 +11747,7 @@
     },
     "36": {
       "id": "36",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T00:24:09+00:00",
       "script": {
         "topic": "The Glass Sponge Reefs of Hecate Strait",
@@ -12035,7 +12035,7 @@
       "script_msg_id": 388,
       "video_msg_id": 392,
       "video_file_id": "BAACAgUAAxkDAAIBiGswfxQr_HkGLbAcA3Ao_L7qhrK0AAJ6HQACYT2AVUtVSKghjKk3PQQ",
-      "youtube_id": null,
+      "youtube_id": "zlojtbb4oG4",
       "parts": [],
       "part_voices": {},
       "clone": {
