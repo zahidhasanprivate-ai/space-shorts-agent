@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383649,
-  "next_job_id": 35,
+  "next_job_id": 36,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -35,14 +35,10 @@
     "The Giant Sinkhole of Xiaozhai Tiankeng",
     "The Glowing Waves of Bioluminescence",
     "The moving rocks of Death Valley (Sailing Stones)",
-    "The Wood Frog Freezing Alive in Winter"
+    "The Wood Frog Freezing Alive in Winter",
+    "The subterranean River of Puerto Princesa"
   ],
   "slots_done": {
-    "2026-12-20": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-21": [
       "06:25",
       "11:25",
@@ -72,6 +68,9 @@
       "06:25",
       "11:25",
       "16:25"
+    ],
+    "2026-12-27": [
+      "06:25"
     ]
   },
   "jobs": {
@@ -10145,6 +10144,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBbWsvvuotw6jF89S7_TDvxPbU6S0TAAKEIgACZbeAVT2Kc_B5lRjUPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBbGsvvugVDWKvhpuLnkGb_0v6caC1AAKDIgACZbeAVVf20n5NWSyEPQQ"
+    },
+    "35": {
+      "id": "35",
+      "status": "cloning",
+      "created": "2026-12-27T00:30:07+00:00",
+      "script": {
+        "topic": "The subterranean River of Puerto Princesa",
+        "nearest": "Underwater River of Cenote Angelita",
+        "repeat": "no",
+        "titles": [
+          "মাটির নিচে লুকিয়ে থাকা এক বিশাল নদী?",
+          "কিভাবে পাহাড়ের ভেতর দিয়ে বয় বিশাল নদী?",
+          "পুয়ের্তো প্রিন্সেসার রহস্যময় ভূগর্ভস্থ নদী"
+        ],
+        "thumbnail_ideas": [
+          "A glowing boat inside a massive dark cave, 'মাটির নিচে নদী'",
+          "Wide shot of a limestone cave entrance with turquoise water, 'অদ্ভুত নদী'"
+        ],
+        "script": "আপনি কি কখনো পাহাড়ের একদম গভীরে নৌকায় চড়েছেন? ফিলিপাইনের পুয়ের্তো প্রিন্সেসা এমন এক জায়গা যেখানে নদী আস্ত এক পাহাড়কে গিলে ফেলেছে। এই নদীটি কেন মাটির ওপরে না বয়ে পাহাড়ের ভেতর দিয়ে চলছে? পুরো এলাকাটি চুনাপাথর বা লাইমস্টোনে তৈরি। হাজার বছর ধরে বৃষ্টির পানি চুনাপাথরের ওপর পড়ার সময় সামান্য অ্যাসিডিক হয়ে ওঠে। এই অ্যাসিড পাথরকে ধীরে ধীরে গলিয়ে ফেলে। অনেকটা লেবুর রস দিয়ে যেমন চক স্লেট থেকে ঘষে তোলা যায়, তেমনই বৃষ্টির পানি পাহাড়ের বুক চিরে তৈরি করে বিশাল সব সুড়ঙ্গ। এক সময় ওপরের নদীটি এই সুড়ঙ্গ খুঁজে পেয়ে নিজের পথ বদলে মাটির গভীরে ঢুকে পড়ে। এখন আপনি সেখানে গেলে দেখবেন পাহাড়ের গায়ে বিশাল এক কালো মুখ। নৌকায় করে ভেতরে ঢুকতেই দেখবেন অন্ধকার, যা যেন এক অন্য জগতের গেট। সেখানে বাদুড়ের ডাক আর পানির মৃদু শব্দ ছাড়া কিচ্ছু নেই। মাথার ওপরে ঝুলছে বিশালাকার পাথরের ঝাড়বাতি বা স্ট্যালাকটাইট। এগুলো বৃষ্টির পানির সাথে আসা খনিজ জমে তৈরি হয়। প্রতিটি পাথর যেন একেকটি শিল্পকর্ম। নদীটি সাগরের সাথে যুক্ত বলে জোয়ারের সময় সমুদ্রের লবণাক্ত পানি ভেতরে ঢুকে পড়ে। এই কারণে সেখানে মাছ আর কচ্ছপের অদ্ভুত সব প্রজাতি দেখা যায়। পাহাড়ের ভেতরে এই নদীটি প্রায় আট কিলোমিটার পথ পাড়ি দেয়। এটি মাউন্ট এভারেস্টের উচ্চতার কাছাকাছি একটি দীর্ঘ পথ। আপনি যদি সেখানে দাঁড়ান, আপনার মনে হবে পাহাড়টি আপনার চোখের সামনেই এখনো ধীরে ধীরে খেয়ে ফেলছে নদীটি। পাথরের গায়ে ছোট ছোট গর্তগুলো দেখলে বুঝবেন, প্রতিদিন পাথর গলে এই সুড়ঙ্গ আরও বড় হচ্ছে। এটি কেবল একটি গুহা নয়, এটি মাটির নিচের এক জীবন্ত কারখানা। পানি আর পাথর মিলে এখানে প্রতিদিন নতুন এক নকশা তৈরি করছে। আপনি যদি এমন এক সুড়ঙ্গে আটকা পড়তেন, তবে কোন জিনিসটি আপনার সবচেয়ে বেশি ভয় লাগতো?",
+        "description": "ফিলিপাইনের পুয়ের্তো প্রিন্সেসা ভূগর্ভস্থ নদীর রহস্যময় গঠন নিয়ে এই ভিডিও। পাহাড়ের ভেতর দিয়ে কীভাবে নদী প্রবাহিত হয়, তার বৈজ্ঞানিক ব্যাখ্যা তুলে ধরা হয়েছে।",
+        "tags": [
+          "Underground River",
+          "Puerto Princesa",
+          "Nature",
+          "Geography",
+          "Limestone Cave",
+          "ভূগর্ভস্থ নদী",
+          "প্রকৃতি",
+          "ফিলিপাইন",
+          "Science",
+          "Geography Mysteries"
+        ],
+        "image_queries": [
+          "Puerto Princesa underground river entrance",
+          "limestone mountain landscape",
+          "rainwater dripping on limestone",
+          "eroded cave tunnel",
+          "cave entrance dark silhouette",
+          "kayak inside dark cave",
+          "stalactites in cave",
+          "underground river water",
+          "cave fish underwater",
+          "underground cave passage",
+          "limestone rock formation",
+          "cave ecosystem"
+        ],
+        "title": "মাটির নিচে লুকিয়ে থাকা এক বিশাল নদী?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Puerto_Princesa_Subterranean_River_National_Park",
+          "https://en.wikipedia.org/wiki/Puerto_Princesa"
+        ]
+      },
+      "script_msg_id": 372,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-27T00:30:09+00:00"
+      }
     }
   },
   "learned": 739974
