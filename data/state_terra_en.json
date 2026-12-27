@@ -12906,7 +12906,7 @@
     },
     "39": {
       "id": "39",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T17:17:10+00:00",
       "script": {
         "topic": "The subterranean lightning of the Zaire River",
@@ -12949,18 +12949,458 @@
           "Deep underwater darkness",
           "Tropical river landscape"
         ],
-        "title": "Does Lightning Strike Underwater in the Congo River?"
+        "title": "Does Lightning Strike Underwater in the Congo River?",
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "Imagine a river so deep that the light of the sun never touches its floor.",
+            "shot": "underwater",
+            "look": "deep"
+          },
+          {
+            "type": "shot",
+            "say": "You are floating on the surface of the Congo River,",
+            "shot": "globe",
+            "lat": -3.4333333333333336,
+            "lon": 19.966666666666665,
+            "label": "Congo River",
+            "path": [
+              [
+                -11.9,
+                26.3
+              ],
+              [
+                -0.5,
+                25.2
+              ],
+              [
+                2.1,
+                22.4
+              ],
+              [
+                0.0,
+                18.2
+              ],
+              [
+                -4.3,
+                15.3
+              ],
+              [
+                -6.0,
+                12.4
+              ]
+            ],
+            "span": 0.25
+          },
+          {
+            "type": "footage",
+            "say": "staring into dark, swirling water",
+            "query": "river whirlpool",
+            "other": "swirling river rapids",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "that drops down two hundred thirty meters.",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "river surface",
+                "display": "0 m"
+              },
+              {
+                "text": "sunlight fades",
+                "display": "100 m"
+              },
+              {
+                "text": "canyon floor",
+                "display": "230 m"
+              }
+            ],
+            "on": [
+              "drops",
+              "two",
+              "thirty"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This is the deepest river in the world,",
+            "query": "Congo river gorge",
+            "other": "vast river rapids",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "over two times deeper than the Statue of Liberty is tall.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Statue Liberty",
+                "display": "93 m",
+                "icon": "🗽"
+              },
+              {
+                "text": "Congo depth",
+                "display": "230 m",
+                "icon": "🌊"
+              }
+            ],
+            "on": [
+              "Statue",
+              "two"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Does this chaotic channel actually force the water to behave like a live electric wire?",
+            "query": "electric sparks wire",
+            "other": "electrical arc discharge",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "To find the answer, you must look at the immense pressure of the riverbed.",
+            "show": "particles",
+            "kind": "water",
+            "from": "liquid",
+            "to": "liquid",
+            "squeeze": true,
+            "from_label": "surface water",
+            "to_label": "deep pressure",
+            "on": [
+              "immense",
+              "pressure"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Water travels through these narrow, jagged canyons",
+            "query": "rocky river canyon",
+            "other": "narrow river gorge",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "at speeds reaching thirty kilometers per hour.",
+            "show": "meter",
+            "what": "speed",
+            "ref_value": 5.0,
+            "ref_display": "5 km/h",
+            "ref_label": "Normal River",
+            "value": 30.0,
+            "display": "30 km/h",
+            "label": "Congo Gorge",
+            "on": [
+              "reaching",
+              "thirty"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It crashes against massive underwater boulders,",
+            "query": "submerged river boulders",
+            "other": "river rapids rocks",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "creating powerful, hidden whirlpools.",
+            "query": "underwater vortex",
+            "other": "water vortex whirlpool",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "These whirlpools churn the riverbed,",
+            "query": "churning sediment water",
+            "other": "stirred river mud",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "stripping away layers of rock and sand in a constant, violent dance.",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "rushing river"
+              },
+              {
+                "text": "eroding rock"
+              },
+              {
+                "text": "deep canyon"
+              }
+            ],
+            "on": [
+              "stripping",
+              "rock",
+              "constant"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Friction happens as the water rubs against the deep silt and minerals at the bottom.",
+            "query": "riverbed pebbles sediment",
+            "other": "underwater sand ripples",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This mechanical action cannot build static energy within the sediment layers.",
+            "query": "underwater rock friction",
+            "other": "riverbed stones current",
+            "view": "reveal",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Unlike dragging your feet across a carpet in wool socks on a dry day,",
+            "query": "wool socks carpet",
+            "other": "feet walking carpet",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "conductive river water quickly grounds any static charge.",
+            "show": "flow",
+            "kind": "electricity",
+            "from": {
+              "text": "static charge",
+              "icon": "⚡"
+            },
+            "to": {
+              "text": "river water",
+              "icon": "💧"
+            },
+            "label": "grounded current",
+            "on": [
+              "conductive",
+              "grounds",
+              "charge"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "No charge builds,",
+            "query": "dark river water",
+            "other": "murky river current",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "so the water never carries a measurable, strange electrical hum.",
+            "query": "oscilloscope wave screen",
+            "other": "flatline signal screen",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You would feel no tingling sensation if you dipped your hand into these deep currents.",
+            "query": "hand touching river",
+            "other": "hand in water stream",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The intense pressure and velocity act unlike a battery,",
+            "query": "heavy rushing water",
+            "other": "torrential river flow",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "unleashing kinetic energy from the river's descent.",
+            "show": "forces",
+            "in_label": "gravity pull",
+            "out_label": "kinetic flow",
+            "wins": "out",
+            "on": [
+              "kinetic",
+              "river's"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "There is neither a bolt of light,",
+            "query": "lightning strike water",
+            "other": "lightning flash night",
+            "view": "wide",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "nor a constant, silent electrical discharge flowing within the current.",
+            "query": "fast river rapids",
+            "other": "white water gorge",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The river acts as a giant natural conveyor,",
+            "query": "high altitude river",
+            "other": "mountain river basin",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "moving kinetic energy from the highlands toward the Atlantic Ocean.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "highlands runoff",
+                "icon": "⛰️"
+              },
+              {
+                "text": "deep canyons",
+                "icon": "🌊"
+              },
+              {
+                "text": "Atlantic Ocean",
+                "icon": "🌊"
+              }
+            ],
+            "on": [
+              "kinetic",
+              "highlands",
+              "Atlantic"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "You are essentially watching a river-sized power plant running beneath your feet.",
+            "query": "hydroelectric dam water",
+            "other": "water turbine discharge",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, specialized fish navigate the darkness",
+            "query": "elephantnose fish aquarium",
+            "label": "elephantnose fish",
+            "other": "Mormyrid fish swimming",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "by producing their own weak electric sensory signals.",
+            "show": "flow",
+            "kind": "electricity",
+            "from": {
+              "text": "electric fish",
+              "icon": "🐟"
+            },
+            "to": {
+              "text": "dark waters",
+              "icon": "🌊"
+            },
+            "label": "sensory pulses",
+            "on": [
+              "producing",
+              "electric",
+              "signals"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "It shows how the raw pull of gravity creates kinetic power in unexpected, hidden corners.",
+            "query": "waterfall mist canyon",
+            "other": "roaring river cataract",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The Congo remains one of the most powerful, mysterious forces on our planet.",
+            "query": "Congo river sunset",
+            "other": "vast river aerial",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "What other secrets do you think this deep river hides beneath its surface?",
+            "shot": "underwater",
+            "look": "deep",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "DEEPEST RIVER SECRET",
+          "badge": "230m deep!",
+          "body": "earth",
+          "strong": "SECRET",
+          "picture": "Congo River rapids"
+        },
+        "thumbnail2": {
+          "text": "ELECTRIC UNDERWATER RIVER?",
+          "badge": "30 km/h currents",
+          "body": "earth",
+          "strong": "ELECTRIC",
+          "picture": "elephantnose fish"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Lost Frontier",
+        "credits": [
+          "Antti Lipponen (CC BY 2.0), Congo River 2017 02 03 (32647822096)",
+          "Tim Sheerman-Chase (CC BY 2.0), Pinnacle on the Way to The Canyon",
+          "Alexkom000 (CC BY 4.0), 2025-07-13 Tara River Canyon 1",
+          "Paul Clark . Edited slightly by  Daniel  (CC BY 2.0), Vortex Spring",
+          "S.H. Tanim (CC BY 4.0), Bholaganj Sada Pathor Sylhet",
+          "Mike Tidd  from Oromocto, Canada (CC BY 2.0), River Reflections after dark. (15283396574)",
+          "Rajani Gairshail (CC BY-SA 4.0), Indus River in Ladakh.webm",
+          "smyr1 (CC BY 3.0), Ankara Lightning - panoramio (1)",
+          "Doug Von Gausig (CC BY 3.0), How you can collect a water sample using a drone in very fast-flowing ",
+          "Atomicdragon136 (CC BY 3.0), Dam generator impeller",
+          "Ktr51977 (CC BY 4.0), Hydro Damn at Devotion Estate",
+          "TropicLens (CC BY-SA 4.0), Flying Gurnard (Dactylopterus volitans) - September 2026.webm",
+          "Ninara (CC BY 2.0), Congo River, Kenya",
+          "Jorge Láscar  from Melbourne, Australia (CC BY 2.0), The Nile at sunset (14447769756)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ]
       },
       "script_msg_id": 423,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 427,
+      "video_file_id": "BAACAgUAAxkDAAIBq2sxbEhrGQ2_7DrReypZwjrzmYaiAAIxIwACYT2IVZOt2VaRJVezPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T17:17:11+00:00"
-      }
+        "requested": "2026-12-27T17:17:11+00:00",
+        "file_id": "CQACAgUAAxkDAAIBqWsxYx_mqBLEZm5Ktnr-T6U1NbsdAAIrIwACYT2IVY09qiB9DG5MPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBqWsxYx_mqBLEZm5Ktnr-T6U1NbsdAAIrIwACYT2IVY09qiB9DG5MPQQ",
+      "video_run": "52158061010",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBrGsxbErJr562Y3AqizdXlm9Zl0BYAAIyIwACYT2IVajMS2Pq0nR5PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBrWsxbEtMv_tDiFZkWmoGmMQ0STj3AAIzIwACYT2IVXXggHyZdQJqPQQ"
     }
   },
   "learned": 739974
