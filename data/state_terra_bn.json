@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383649,
+  "telegram_offset": 824383650,
   "next_job_id": 36,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -10147,7 +10147,7 @@
     },
     "35": {
       "id": "35",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T00:30:07+00:00",
       "script": {
         "topic": "The subterranean River of Puerto Princesa",
@@ -10455,7 +10455,7 @@
       "script_msg_id": 372,
       "video_msg_id": 376,
       "video_file_id": "BAACAgUAAxkDAAIBeGswchAI23AwU8xlswiAE67DC5N7AALpIAACsGuIVS3ntcI8qFf3PQQ",
-      "youtube_id": null,
+      "youtube_id": "31HvgUtspa0",
       "parts": [],
       "part_voices": {},
       "clone": {
