@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383652,
+  "telegram_offset": 824383654,
   "next_job_id": 38,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -10765,7 +10765,7 @@
     },
     "37": {
       "id": "37",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T10:37:22+00:00",
       "script": {
         "topic": "The Morning Glory Roll Clouds of Australia",
@@ -10808,7 +10808,7 @@
           "Roll cloud formation",
           "Glider surfing cloud"
         ],
-        "title": "আকাশে কেন তৈরি হয় হাজার কিলোমিটার লম্বা মেঘের পাইপ?",
+        "title": "১০০০ কিলোমিটার লম্বা ঘূর্ণায়মান মেঘ: মর্নিং গ্লোরি ক্লাউড",
         "sources": [
           "https://en.wikipedia.org/wiki/Morning_Glory_cloud",
           "https://en.wikipedia.org/wiki/Arcus_cloud"
@@ -11249,7 +11249,7 @@
       "script_msg_id": 394,
       "video_msg_id": 398,
       "video_file_id": "BAACAgUAAxkDAAIBjmsxEi_bVewYqDwjs6p-b4J2XZO2AAKEIgACsGuIVZa5_jr-932xPQQ",
-      "youtube_id": null,
+      "youtube_id": "7-nJdLfFKVU",
       "parts": [],
       "part_voices": {},
       "clone": {
