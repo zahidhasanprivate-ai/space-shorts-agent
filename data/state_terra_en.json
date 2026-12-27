@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235223,
-  "next_job_id": 38,
+  "next_job_id": 39,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -38,7 +38,8 @@
     "The Smoking Ice Towers of Mount Erebus",
     "The Rainstone of the Namib Desert",
     "The Glass Sponge Reefs of Hecate Strait",
-    "The self-healing skin of the Axolotl"
+    "The self-healing skin of the Axolotl",
+    "The Razor Forest of Tsingy de Bemaraha"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -73,7 +74,8 @@
     ],
     "2026-12-27": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -12365,6 +12367,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBlWswvy7XUxO8VlJGnBZNde6c7uOLAAI0HgACYT2AVa6b27Jn_WZlPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBlGswvy0o4DMyAAFaaNOyulLR8GiMogACMx4AAmE9gFXuJ74_PB1O5z0E"
+    },
+    "38": {
+      "id": "38",
+      "status": "cloning",
+      "created": "2026-12-27T10:36:08+00:00",
+      "script": {
+        "topic": "The Razor Forest of Tsingy de Bemaraha",
+        "nearest": "The Giant Sinkhole of Xiaozhai Tiankeng",
+        "repeat": "no",
+        "titles": [
+          "How Did Nature Sharpen This Giant Stone Forest into Blades?",
+          "This Massive Stone Forest Can Slice Right Through Your Boots",
+          "The Deadly Razor Blade Forest of Madagascar"
+        ],
+        "thumbnail_ideas": [
+          "Razor-sharp grey limestone needles towering under bright sunlight, text: RAZOR SHARP FOREST",
+          "White lemur sitting balanced on top of a stone blade, text: NATURE'S KNIVES"
+        ],
+        "script": "Imagine stepping into a forest where every single tree is carved from solid stone and sharpened like a chef's knife. A single slip here will slice straight through your hiking boots and shred your clothes like paper. How could wild nature sharpen thousands of limestone towers into a field of deadly razor blades? This is Tsingy de Bemaraha in western Madagascar, a stone labyrinth covering fifteen hundred square kilometers. That area is larger than the entire city of Los Angeles, packed with stone spires rising three hundred feet into the air. Standing at their base, you look up at vertical walls as tall as a thirty-story apartment building, yet their tips taper to edges thin enough to slice fruit. The story of this stone fortress began two hundred million years ago, when this whole landscape lay buried beneath a warm ocean. Countless billions of microscopic seashells fell to the dark seabed, piling up and compressing into a massive block of chalky limestone. Tectonic plates slowly shoved that sunken seafloor upward, hoisting the rock into open air under blazing African sunshine. Then, the true sculpting began underground. Rainwater absorbed carbon dioxide from the air, turning into a weak natural acid that dripped into tiny cracks across the rock. Just as lemon juice eats away a chalk stick in a glass of water, this sour rainwater melted giant hollow tunnels through the rock's belly. As the caves grew wider, their stone ceilings collapsed under their own weight, opening deep canyons that swallowed the forest floor. Torrents of tropical monsoon rain now poured directly down the exposed limestone walls. Every heavy downpour acted like water flowing down the roof of your house, carving deep vertical drainage grooves along the rock flanks. The storm runoff ate away the softer minerals on either side, leaving behind only the hardest limestone ridges. Centuries of chemical weathering whittled those ridges thinner and thinner, until only vertical needles with razor-sharp crests remained standing. Today, this deadly fortress shelters rare white lemurs that bounce across the razor edges with rubbery, calloused footpads without shedding a drop of blood. If you were handed a harness, would you dare to climb these stone knives?",
+        "description": "Hidden in western Madagascar lies Tsingy de Bemaraha, a massive wilderness of stone needles sharpened like knives. Discover how ancient oceans, subterranean acid caverns, and tropical monsoons carved this impassable landscape. See how wildlife survives in one of the most hostile rock labyrinths on Earth.",
+        "tags": [
+          "Tsingy de Bemaraha",
+          "Madagascar",
+          "geology",
+          "karst landscape",
+          "limestone needles",
+          "strange places",
+          "earth mysteries",
+          "nature documentary",
+          "sifaka lemur",
+          "natural wonders"
+        ],
+        "image_queries": [
+          "Tsingy de Bemaraha",
+          "sharp limestone needle",
+          "Tsingy aerial view",
+          "limestone canyon",
+          "limestone rock wall",
+          "fossil limestone",
+          "limestone cave interior",
+          "collapsed cave canyon",
+          "tropical monsoon rain",
+          "limestone fluting",
+          "sharp rock pinnacles",
+          "Decken sifaka lemur"
+        ],
+        "title": "How Did Nature Sharpen This Giant Stone Forest into Blades?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_Strict_Nature_Reserve",
+          "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_National_Park"
+        ]
+      },
+      "script_msg_id": 411,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T10:36:10+00:00"
+      }
     }
   },
   "learned": 739974
