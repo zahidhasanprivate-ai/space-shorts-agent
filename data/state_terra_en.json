@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235221,
-  "next_job_id": 37,
+  "next_job_id": 38,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -37,7 +37,8 @@
     "The Spider Silk Bridge of Peru",
     "The Smoking Ice Towers of Mount Erebus",
     "The Rainstone of the Namib Desert",
-    "The Glass Sponge Reefs of Hecate Strait"
+    "The Glass Sponge Reefs of Hecate Strait",
+    "The self-healing skin of the Axolotl"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -71,7 +72,8 @@
       "16:20"
     ],
     "2026-12-27": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -12049,6 +12051,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBiWswfxX6FN6Ae0C4S6BafEX_IScmAAJ7HQACYT2AVY5inUMbFQ8kPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBimswfxYr52a_-IawJwo1l-B8rRCQAAJ8HQACYT2AVfM9Ti-FiZYnPQQ"
+    },
+    "37": {
+      "id": "37",
+      "status": "cloning",
+      "created": "2026-12-27T05:28:07+00:00",
+      "script": {
+        "topic": "The self-healing skin of the Axolotl",
+        "nearest": "The Immortal Hydras",
+        "repeat": "no",
+        "titles": [
+          "How the Axolotl Regrows Its Own Limbs",
+          "This Animal Can Fully Repair Its Lost Limbs",
+          "The Secret of the Eternal Youth Salamander"
+        ],
+        "thumbnail_ideas": [
+          "Axolotl close up in water, text: HEALS ANYTHING",
+          "Axolotl regeneration sequence, text: BODY REPAIR"
+        ],
+        "script": "Imagine cutting off your own finger and having a perfect, new one grow back in just weeks. You would expect a scar, but this creature leaves absolutely no trace behind. How does an axolotl rewrite the blueprint of its own body to rebuild entire organs? These salamanders live in the cool lake waters near Mexico City. They stay in their larval form for their entire lives, keeping feathery gills that fan out like red trees from their heads. If an axolotl loses a limb, it does not just scab over. It triggers a secret biological reset. First, skin cells race to cover the wound. Beneath that cover, cells stop acting like skin or muscle and turn into blank, versatile building blocks. Scientists call these blastema cells. Think of these cells like a construction crew that has forgotten its original job to become whatever the building needs next. They stack up, dividing rapidly to recreate the bone, nerve, and skin patterns exactly where they were before. It happens so fast that within a month, you would see a perfectly functional, brand-new leg. The process is so precise that if the salamander injures its own heart, it simply grows back the missing tissue without a single scar. You would not even know it was damaged. This is not magic, but a highly controlled genetic memory. While humans use scar tissue to quickly seal wounds, the axolotl opts for a total reconstruction project. It essentially turns back its own biological clock to a time when it was still developing in an egg. This ability does not just save the salamander from predators; it holds the key to how we might one day fix our own injuries without leaving any damage behind. We are only just beginning to map the signals that tell these cells to start building. Imagine if your own body had the same instructions hidden deep in your DNA. What part of your body would you want to regrow if you had this power?",
+        "description": "An exploration of the unique biological ability of the Mexican Axolotl to regenerate lost limbs and organs without scarring. Discover the science behind how these salamanders reset their cellular identity to rebuild complex body parts.",
+        "tags": [
+          "Axolotl",
+          "Regeneration",
+          "Biology",
+          "Salamander",
+          "Science",
+          "Nature",
+          "Animal Facts",
+          "Mexico City",
+          "Cellular Repair",
+          "Evolution"
+        ],
+        "image_queries": [
+          "Axolotl underwater",
+          "Axolotl gills close up",
+          "Salamander limb",
+          "Microscope cell division",
+          "Axolotl regeneration diagram",
+          "Healthy salamander leg",
+          "Axolotl heart anatomy",
+          "X-ray of salamander skeleton",
+          "Aquatic Mexican lake",
+          "Cell regeneration biology",
+          "Salamander swimming",
+          "Axolotl face close up"
+        ],
+        "title": "How the Axolotl Regrows Its Own Limbs",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Axolotl",
+          "https://en.wikipedia.org/wiki/Scar_free_healing"
+        ]
+      },
+      "script_msg_id": 399,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T05:28:09+00:00"
+      }
     }
   },
   "learned": 739974
