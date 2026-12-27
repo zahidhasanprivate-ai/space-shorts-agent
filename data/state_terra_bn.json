@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383650,
-  "next_job_id": 36,
+  "next_job_id": 37,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -36,7 +36,8 @@
     "The Glowing Waves of Bioluminescence",
     "The moving rocks of Death Valley (Sailing Stones)",
     "The Wood Frog Freezing Alive in Winter",
-    "The subterranean River of Puerto Princesa"
+    "The subterranean River of Puerto Princesa",
+    "The self-healing properties of the resilient Tardigrade"
   ],
   "slots_done": {
     "2026-12-21": [
@@ -70,7 +71,8 @@
       "16:25"
     ],
     "2026-12-27": [
-      "06:25"
+      "06:25",
+      "11:25"
     ]
   },
   "jobs": {
@@ -10469,6 +10471,64 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBeWswchLz6E8Jc-rDDKHUfAceUPWpAALqIAACsGuIVVUdRqwXUnCOPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBemswchMFpFonmBJ9MV5gMyDixB8eAALrIAACsGuIVfGJrw8FaPIDPQQ"
+    },
+    "36": {
+      "id": "36",
+      "status": "cloning",
+      "created": "2026-12-27T05:30:17+00:00",
+      "script": {
+        "topic": "The self-healing properties of the resilient Tardigrade",
+        "nearest": "The Immortal Hydras",
+        "repeat": "no",
+        "titles": [
+          "তীব্র গরমেও মরে না কেন এই প্রাণীটি? বিস্ময়কর টারডিগ্রেড",
+          "মহাকাশেও টিকে থাকা পৃথিবীর সবচেয়ে শক্তিশালী প্রাণী কোনটি?",
+          "টারডিগ্রেড: কেন এই ক্ষুদ্র প্রাণীটি অমরত্বের কাছাকাছি?"
+        ],
+        "thumbnail_ideas": [
+          "A high-magnification microscope shot of a Tardigrade on a moss leaf, with the text 'অজেয় প্রাণী' in bold yellow.",
+          "A close-up of a Tardigrade looking like a tiny bear, with the text 'মরে না কেন?' in white."
+        ],
+        "script": "একটি তুচ্ছ পোকা কি মহাকাশের শূন্যতায় বা আগ্নেয়গিরির উত্তাপেও বেঁচে থাকতে পারে? আপনি যদি একে একটি সাধারণ অণুবীক্ষণ যন্ত্রের নিচে রাখেন, তবে দেখবেন এটি যেন আট পায়ের এক ক্ষুদ্র ভাল্লুক। এই অজেয় প্রাণীর নাম টারডিগ্রেড। এরা মাত্র শূন্য দশমিক পাঁচ মিলিমিটার লম্বা, যা একটি সরু চুলের পুরুত্বের সমান। এদের টিকে থাকার রহস্য লুকিয়ে আছে এক অদ্ভুত জাদুর মতো প্রক্রিয়ায়। যখনই এরা চরম বিপদের মুখে পড়ে, এরা শরীর থেকে সব পানি বের করে দেয়। এরপর এরা কুঁচকে একটি ক্ষুদ্র শুকনো বলের মতো হয়ে যায়, যাকে বলা হয় টন। এই অবস্থায় এদের শরীরের বিপাক প্রক্রিয়া প্রায় শূন্যে নেমে আসে। চিন্তা করুন, আপনি বছরের পর বছর কোনো খাবার বা পানি ছাড়া একটি পাথরের মতো পড়ে আছেন। ঠিক এই কাজটাই করে টারডিগ্রেড। এদের কোষের ভেতরে এক ধরণের বিশেষ প্রোটিন তৈরি হয়, যা এদের ডিএনএকে ভেঙে যাওয়া থেকে রক্ষা করে। বিজ্ঞানীরা দেখেছেন, এরা একশো পঞ্চাশ ডিগ্রি সেলসিয়াস তাপমাত্রা পর্যন্ত সহ্য করতে পারে। আবার মহাকাশের তীব্র তেজস্ক্রিয়তা এদের শরীর ভেদ করতে পারে না। দশকের পর দশক এভাবে শুকনো অবস্থায় কাটিয়ে দেওয়ার পর, সামান্য এক ফোঁটা পানি পেলেই এরা আবার নড়েচড়ে ওঠে। মনে হয় যেন গভীর ঘুম থেকে জেগে উঠেছে। এরা কোনো ম্যাজিক দেখাচ্ছে না, বরং প্রকৃতি তাদের দিয়েছে এক অনন্য সুরক্ষা কবচ। কেন এরা এত অজেয়? কারণ, প্রতিকূল পরিবেশে এরা নিজেদের জীবনের ঘড়িটাকে পুরোপুরি থামিয়ে দিতে পারে। একবার পানি মিললে এদের কোষগুলো আবার সচল হয়, যেন কিছুই হয়নি। পৃথিবীর কঠিনতম পরিবেশে টিকে থাকার এই কৌশল আমাদের শেখায়, জীবন আসলে কত বড় রহস্য। আপনি যদি এই ক্ষুদ্র প্রাণীর মতো প্রতিকূলতায় টিকে থাকার ক্ষমতা পেতেন, তবে কী করতেন?",
+        "description": "টারডিগ্রেড বা জল ভাল্লুক হলো পৃথিবীর সবচেয়ে সহনশীল প্রাণী। এই ভিডিওতে আমরা আলোচনা করেছি কীভাবে এরা চরম তাপমাত্রা ও মহাকাশের শূন্যতায়ও বছরের পর বছর বেঁচে থাকে।",
+        "tags": [
+          "টারডিগ্রেড",
+          "Tardigrade",
+          "Microscopic Animals",
+          "বিজ্ঞান",
+          "রহস্যময় পৃথিবী",
+          "Nature",
+          "Science Facts",
+          "জীববিজ্ঞান",
+          "অজেয় প্রাণী",
+          "বাংলা বিজ্ঞান"
+        ],
+        "image_queries": [
+          "Tardigrade under microscope",
+          "moss close up",
+          "tardigrade walking",
+          "dried tardigrade tun",
+          "microscope cells",
+          "dna structure",
+          "extreme volcanic heat",
+          "outer space",
+          "tardigrade rehydrating",
+          "tardigrade movement",
+          "nature microscopic",
+          "tardigrade water bear"
+        ],
+        "title": "তীব্র গরমেও মরে না কেন এই প্রাণীটি? বিস্ময়কর টারডিগ্রেড"
+      },
+      "script_msg_id": 383,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-27T05:30:19+00:00"
+      }
     }
   },
   "learned": 739974
