@@ -10474,7 +10474,7 @@
     },
     "36": {
       "id": "36",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T05:30:17+00:00",
       "script": {
         "topic": "The self-healing properties of the resilient Tardigrade",
@@ -10517,18 +10517,249 @@
           "nature microscopic",
           "tardigrade water bear"
         ],
-        "title": "তীব্র গরমেও মরে না কেন এই প্রাণীটি? বিস্ময়কর টারডিগ্রেড"
+        "title": "তীব্র গরমেও মরে না কেন এই প্রাণীটি? বিস্ময়কর টারডিগ্রেড",
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "tardigrade microscope",
+            "label": "টারডিগ্রেড",
+            "view": "close",
+            "say": "একটি তুচ্ছ পোকা কি মহাকাশের শূন্যতায় বা আগ্নেয়গিরির উত্তাপেও বেঁচে থাকতে পারে?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "moss bear animal",
+            "label": "টারডিগ্রেড",
+            "view": "close",
+            "say": "আপনি যদি একে একটি সাধারণ অণুবীক্ষণ যন্ত্রের নিচে রাখেন, তবে দেখবেন এটি যেন আট পায়ের এক ক্ষুদ্র ভাল্লুক।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "এই অজেয় প্রাণীর নাম টারডিগ্রেড। এরা মাত্র শূন্য দশমিক পাঁচ মিলিমিটার লম্বা, যা একটি সরু চুলের পুরুত্বের সমান।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tardigrade moss",
+            "label": "টারডিগ্রেড",
+            "view": "wide",
+            "say": "এদের টিকে থাকার রহস্য লুকিয়ে আছে এক অদ্ভুত জাদুর মতো প্রক্রিয়ায়।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "যখনই এরা চরম বিপদের মুখে পড়ে, এরা শরীর থেকে সব পানি বের করে দেয়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dried moss",
+            "label": "শুকনো অবস্থা",
+            "view": "close",
+            "say": "এরপর এরা কুঁচকে একটি ক্ষুদ্র শুকনো বলের মতো হয়ে যায়, যাকে বলা হয় টন।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "এই অবস্থায় এদের শরীরের বিপাক প্রক্রিয়া প্রায় শূন্যে নেমে আসে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "desert rock texture",
+            "label": "পাথর",
+            "view": "close",
+            "say": "চিন্তা করুন, আপনি বছরের পর বছর কোনো খাবার বা পানি ছাড়া একটি পাথরের মতো পড়ে আছেন।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "tardigrade close up",
+            "label": "টারডিগ্রেড",
+            "view": "close",
+            "say": "ঠিক এই কাজটাই করে টারডিগ্রেড।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "from_label": "সাধারণ কোষ",
+            "to_label": "সুরক্ষিত প্রোটিন",
+            "parts": [
+              "সাধারণ",
+              "সুরক্ষিত"
+            ],
+            "say": "এদের কোষের ভেতরে এক ধরণের বিশেষ প্রোটিন তৈরি হয়, যা এদের ডিএনএকে ভেঙে যাওয়া থেকে রক্ষা করে।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 150.0,
+            "ref_value": 37.0,
+            "display": "১৫০°C",
+            "ref_display": "৩৭°C",
+            "label": "টারডিগ্রেড",
+            "ref_label": "মানবদেহ",
+            "parts": [
+              "৩৭",
+              "১৫০"
+            ],
+            "on": [
+              "চল্লিশ",
+              "একশো"
+            ],
+            "say": "বিজ্ঞানীরা দেখেছেন, এরা একশো পঞ্চাশ ডিগ্রি সেলসিয়াস তাপমাত্রা পর্যন্ত সহ্য করতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "aurora borealis",
+            "label": "মহাকাশ রশ্মি",
+            "view": "wide",
+            "say": "আবার মহাকাশের তীব্র তেজস্ক্রিয়তা এদের শরীর ভেদ করতে পারে না।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "water droplet moss",
+            "label": "পানিতে সচল",
+            "view": "close",
+            "say": "দশকের পর দশক এভাবে শুকনো অবস্থায় কাটিয়ে দেওয়ার পর, সামান্য এক ফোঁটা পানি পেলেই এরা আবার নড়েচড়ে ওঠে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "waking up nature",
+            "label": "জেগে ওঠা",
+            "view": "close",
+            "say": "মনে হয় যেন গভীর ঘুম থেকে জেগে উঠেছে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 99.0,
+            "display": "৯৯%",
+            "label": "সুরক্ষা কবচ",
+            "parts": [
+              "পুরো",
+              "সুরক্ষা"
+            ],
+            "say": "এরা কোনো ম্যাজিক দেখাচ্ছে না, বরং প্রকৃতি তাদের দিয়েছে এক অনন্য সুরক্ষা কবচ।"
+          },
+          {
+            "type": "footage",
+            "query": "extreme environment rock",
+            "label": "প্রতিকূল পরিবেশ",
+            "view": "wide",
+            "say": "কেন এরা এত অজেয়?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "প্রতিকূল পরিবেশ",
+                "icon": "🛡️"
+              },
+              {
+                "text": "জীবন থামানো",
+                "icon": "💧"
+              },
+              {
+                "text": "পানি সচল",
+                "icon": "🌿"
+              }
+            ],
+            "say": "কারণ, প্রতিকূল পরিবেশে এরা নিজেদের জীবনের ঘড়িটাকে পুরোপুরি থামিয়ে দিতে পারে। একবার পানি মিললে এদের কোষগুলো আবার সচল হয়, যেন কিছুই হয়নি।"
+          },
+          {
+            "type": "footage",
+            "query": "earth nature wonder",
+            "label": "পৃথিবী",
+            "view": "wide",
+            "say": "পৃথিবীর কঠিনতম পরিবেশে টিকে থাকার এই কৌশল আমাদের শেখায়, জীবন আসলে কত বড় রহস্য।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "tardigrade microscope close",
+            "label": "টারডিগ্রেড",
+            "view": "close",
+            "say": "আপনি যদি এই ক্ষুদ্র প্রাণীর মতো প্রতিকূলতায় টিকে থাকার ক্ষমতা পেতেন, তবে কী করতেন?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মরে না কেন?",
+          "badge": "১৫০° সে.",
+          "body": "earth",
+          "strong": "কেন?",
+          "picture": "tardigrade"
+        },
+        "thumbnail2": {
+          "text": "অজেয় প্রাণী",
+          "badge": "০.৫ মিমি",
+          "body": "earth",
+          "strong": "অজেয়",
+          "picture": "moss microscopic"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Magic Forest",
+        "credits": [
+          "Alexander Klepnev (CC BY 4.0), Тихоходка 2.webm",
+          "Andrei Savitsky (CC BY 4.0), Тихоходки.webm",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Tardígrado en musgo.webm",
+          "Brandon Antonio Segura Torres &amp; Priscilla Vieto Bonilla (CC BY-SA 4.0), Tardígrado saliendo de la criptobiosis.webm",
+          "bine.goeschl (CC BY 2.0), Moss - close up",
+          "James St. John (CC BY 2.0), Scoriaceous basalt (Fillmore Craters, Holocen",
+          "mypubliclands (CC BY 2.0), -mypubliclandsroadtrip 2016- Places That Rock",
+          "Andrei Savitsky (CC BY-SA 4.0), Тихоходка из мха.webm",
+          "Zach Dischner (CC BY 2.0), Moss and Water (3759043010)",
+          "Zach Dischner (CC BY 2.0), Bright water and moss (3758253267)",
+          "Steve Jurvetson  from Los Altos, USA (CC BY 2.0), Extremophiles (4750506867)",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Philippe Garcelon (CC BY 2.0), Tardigrade (50594282802)",
+          "Bryan Dickinson (CC BY 4.0), iNaturalist"
+        ]
       },
       "script_msg_id": 383,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 387,
+      "video_file_id": "BAACAgUAAxkDAAIBg2swvG9sw-kxLzYXaGWB8vkjMqdJAALBIQACsGuIVY0wQ9o_gu5VPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-27T05:30:19+00:00"
-      }
+        "requested": "2026-12-27T05:30:19+00:00",
+        "file_id": "CQACAgUAAxkDAAIBgWswtBbokm-Y4M2f9as0eq5AGRRsAAK8IQACsGuIVe3h7C8orTmHPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBgWswtBbokm-Y4M2f9as0eq5AGRRsAAK8IQACsGuIVe3h7C8orTmHPQQ",
+      "video_run": "52070852663",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBhGswvHGwu4xJn26k2ZKbYslxXginAALCIQACsGuIVVJdJdTDTrxyPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBhWswvHK9lOcAAbzG7d9LweiQyK_ZZAACwyEAArBriFVWI90OcrniPj0E"
     }
   },
   "learned": 739974
