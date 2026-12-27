@@ -11899,7 +11899,7 @@
     },
     "38": {
       "id": "38",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T10:30:33+00:00",
       "script": {
         "topic": "Why Betelgeuse Dimmed: The Great Dimming",
@@ -11946,18 +11946,543 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Betelgeuse",
           "https://en.wikipedia.org/wiki/Sirius"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "In late 2019, you could look up into the winter sky",
+            "query": "winter stargazing",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "and watch one of Orion's brightest stars vanish before your eyes.",
+            "query": "Orion constellation zoom",
+            "view": "reveal",
+            "mark": "down",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "say": "Betelgeuse suddenly shed two-thirds of its reddish light",
+            "show": "share",
+            "value": 67.0,
+            "display": "67%",
+            "label": "Light Lost",
+            "on": [
+              "two-thirds",
+              "reddish"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "in just a few months.",
+            "query": "astronomical calendar",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "Did this giant red star just begin its death spiral into a blinding supernova,",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "neutron_star"
+          },
+          {
+            "type": "footage",
+            "say": "or did something else smother its fire?",
+            "query": "campfire smoke billowing",
+            "view": "close",
+            "mark": "question",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "To understand what happened, you have to picture the monster itself.",
+            "shot": "planet",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "Betelgeuse is a red supergiant star over seven hundred times wider than our Sun.",
+            "shot": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 700.0,
+            "small_label": "Sun",
+            "big_label": "Betelgeuse",
+            "value": "700x",
+            "on": [
+              "seven"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "If you dropped it into the center of our solar system,",
+            "shot": "system",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "say": "its fiery outer edge would swallow Mercury, Venus, Earth, and Mars whole.",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "A passenger jet flying along its equator at cruising speed",
+            "query": "airplane in flight",
+            "view": "follow",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "say": "would take four hundred years to complete a single lap.",
+            "show": "meter",
+            "what": "time",
+            "ref_value": 2.0,
+            "value": 400.0,
+            "ref_display": "2 days",
+            "display": "400 years",
+            "ref_label": "Earth Lap",
+            "label": "Betelgeuse Lap",
+            "on": [
+              "four hundred",
+              "years"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Stars this large burn through their fuel at a furious pace,",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Core Fuel",
+              "icon": "⛽"
+            },
+            "to": {
+              "text": "Stellar Heat",
+              "icon": "🔥"
+            },
+            "label": "Furious Burn",
+            "on": [
+              "fuel",
+              "pace",
+              "churning"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "turning their interiors into churning cauldrons.",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "Convection Zone",
+              "Fusion Core"
+            ],
+            "on": [
+              "interiors",
+              "cauldrons"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Deep inside Betelgeuse, nuclear reactions fuse heavy elements",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Helium Fusion",
+                "icon": "⚛️"
+              },
+              {
+                "text": "Carbon Core",
+                "icon": "🪨"
+              },
+              {
+                "text": "Heavy Elements",
+                "icon": "⚡"
+              }
+            ],
+            "on": [
+              "nuclear",
+              "fuse",
+              "heavy"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "and generate intense waves of heat.",
+            "query": "fusion reactor plasma",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "say": "This blazing heat warms up deep pockets of gas,",
+            "show": "particles",
+            "from": "liquid",
+            "to": "gas",
+            "hot": true,
+            "squeeze": false,
+            "from_label": "Dense Gas",
+            "to_label": "Superheated Gas",
+            "on": [
+              "deep",
+              "pockets"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "making them lighter than the layers above them.",
+            "show": "forces",
+            "in_label": "Gravity",
+            "out_label": "Buoyancy",
+            "wins": "out",
+            "on": [
+              "lighter",
+              "layers"
+            ],
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "Hot plasma bubbles rise to the surface,",
+            "query": "solar convective cells",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "just like boiling water rolls to the top of a tea kettle.",
+            "query": "kettle whistling steam",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "On our Sun, these boiling cells are roughly the size of Texas.",
+            "query": "Texas satellite view",
+            "label": "Texas",
+            "view": "top",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "On Betelgeuse, a single boiling bubble can swell",
+            "query": "stellar surface simulation",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "until it dwarfs our entire Earth.",
+            "shot": "compare",
+            "small": "earth",
+            "big": "red_star",
+            "ratio": 100.0,
+            "small_label": "Earth",
+            "big_label": "Giant Bubble",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "In late 2019, an unusually gigantic bubble surged upward from deep inside the star.",
+            "query": "plasma eruption laboratory",
+            "view": "reveal",
+            "mark": "up",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "As this colossal plume broke through the surface,",
+            "query": "solar prominence erupting",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "the star experienced a violent convulsion called a surface mass ejection.",
+            "query": "coronal mass ejection SOHO",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "It flung a chunk of stellar material into cold space",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "earth",
+            "from_label": "Betelgeuse",
+            "to_label": "Cold Space"
+          },
+          {
+            "type": "explain",
+            "say": "that weighed several times more than our entire Moon.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Moon Mass",
+                "display": "1x",
+                "body": "moon"
+              },
+              {
+                "text": "Ejected Plume",
+                "display": "4x",
+                "icon": "☄️"
+              }
+            ],
+            "on": [
+              "several",
+              "Moon"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Hubble space telescope images revealed",
+            "query": "optical telescope mirror",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "that this giant blast did not destroy the star.",
+            "query": "astronomical observatory dome",
+            "view": "wide",
+            "mark": "check",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, as the expelled plasma traveled away from the boiling surface,",
+            "query": "ionized gas glowing",
+            "view": "follow",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "say": "its temperature plummeted.",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 3500.0,
+            "value": 500.0,
+            "ref_display": "3,500 K",
+            "display": "500 K",
+            "ref_label": "Star Surface",
+            "label": "Expanding Gas",
+            "on": [
+              "temperature",
+              "plummeted"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "The cooling gas condensed into dense grains of silicate dust,",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "hot": false,
+            "squeeze": false,
+            "from_label": "Silicate Gas",
+            "to_label": "Mineral Grains",
+            "on": [
+              "condensed",
+              "silicate"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "creating a dark cosmic soot.",
+            "query": "soot carbon smoke",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "This dust cloud spread out directly between Betelgeuse and Earth,",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "earth",
+            "from_label": "Betelgeuse",
+            "to_label": "Earth"
+          },
+          {
+            "type": "footage",
+            "say": "casting a massive shadow across our line of sight.",
+            "query": "solar eclipse shadow Earth",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "The star had not died at all;",
+            "query": "star glowing red",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "it had simply coughed up a cloud of smoke and hidden behind it.",
+            "query": "smoke bomb obscuring",
+            "view": "reveal",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "Later in 2020, the dust thinned out,",
+            "query": "dissipating cloud timelapse",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "and Betelgeuse returned to its normal fiery glow.",
+            "query": "red giant star animation",
+            "view": "reveal",
+            "mark": "check",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "say": "Astronomers know Betelgeuse will still explode,",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "most likely within the next one hundred thousand years.",
+            "show": "history",
+            "items": [
+              {
+                "text": "Red Supergiant",
+                "display": "Now",
+                "icon": "🔭"
+              },
+              {
+                "text": "Supernova Blast",
+                "display": "100k Yrs",
+                "icon": "💥"
+              }
+            ],
+            "on": [
+              "likely",
+              "hundred thousand"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "When that final collapse arrives, its shockwave will flare so brightly",
+            "query": "supernova remnant expanding",
+            "view": "wide",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "that you could read a book outside under midnight skies.",
+            "query": "reading book candlelight",
+            "view": "close",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "say": "Would you rather see Betelgeuse explode in our lifetime, or keep the constellation of Orion intact?",
+            "query": "night sky Orion stargazer",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "red_star"
+          }
+        ],
+        "thumbnail": {
+          "text": "IT DIDN'T EXPLODE",
+          "badge": "700x Sun size!",
+          "body": "red_star",
+          "strong": "EXPLODE",
+          "picture": "Betelgeuse star surface",
+          "scene": {
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "neutron_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "DYING STAR COUGH",
+          "badge": "400 year flight!",
+          "body": "red_star",
+          "strong": "DYING",
+          "picture": "Orion Betelgeuse telescope",
+          "scene": {
+            "shot": "compare",
+            "small": "earth",
+            "big": "red_star",
+            "ratio": 700.0
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "River of Io",
+        "credits": [
+          "Timothy Boocock  from Trysil, Norway (CC BY 2.0), Trysil (6936005367)",
+          "ESO, P.Kervella, Digitized Sky Survey 2  (CC BY 4.0), Betelgeuse in Orion (with annotations)",
+          "European Space Agency (CC BY-SA 3.0 igo), The future of the Orion constellation ESA378614.webm",
+          "NAOJ (CC BY 4.0), Red supergiant star surrounded by a veil of c",
+          "Shixart1985 (CC BY 2.0), Condensation on an eletric kettle closeup",
+          "Eclipse.sx (CC BY 3.0), Orion.ogv",
+          "Brainandforce (CC BY 4.0), Imaging the Orion Nebula at Mud Lake.webm",
+          "https://www.youtube.com/user/SDOmission2009 (CC BY 3.0), Large Flare and Coronal Mass Ejection (CME).webm",
+          "NASA, ESA, CSA, STScI; Image Processing: A. Pagan (STScI) (CC BY 4.0), NGC 7129 (NIRCam image) (weic2620a).webm",
+          "ESO/Digitized Sky Survey 2. Acknowledgme (CC BY 4.0), Digitized Sky Survey Image of Betelgeuse",
+          "ESA/Hubble, NASA (CC BY 4.0), Supernova remnant N103B",
+          "Shixart1985 (CC BY 2.0), A couple joyfully reading a book together",
+          "Thomas Bresson (CC BY 3.0), 2011-07-29-deep-sky-8-2",
+          "Thomas Bresson (CC BY 3.0), 2012-02-21 21-01-50-orion-78f-12d-11o",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 446,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 450,
+      "video_file_id": "BAACAgUAAxkDAAIBwmsxFuQbfuwtegfevMCPEWfBgVrCAAJIJQACGByJVfqRfejqK2JkPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T10:30:35+00:00"
-      }
+        "requested": "2026-12-27T10:30:35+00:00",
+        "file_id": "CQACAgUAAxkDAAIBwGsxBv_qAodg0YQ-DYkvYSNy_bjoAAISJQACGByJVU2yVK4NYb66PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBwGsxBv_qAodg0YQ-DYkvYSNy_bjoAAISJQACGByJVU2yVK4NYb66PQQ",
+      "video_run": "52110067453",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBw2sxFuUyM4ygce2eIIgwcWQSU1RbAAJJJQACGByJVRCzP-scPBZ8PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBxGsxFudzjeRr6GLPQBcCh1Je3t6JAAJKJQACGByJVRnA-9WFYs7kPQQ"
     }
   },
   "reading": {
