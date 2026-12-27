@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818181,
-  "next_job_id": 54,
+  "next_job_id": 55,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -54,14 +54,10 @@
     "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
     "The mystery of Tabby's Star flickering",
     "The mystery of the fast radio bursts",
-    "Kessler Syndrome and the Danger of Space Debris"
+    "Kessler Syndrome and the Danger of Space Debris",
+    "The mystery of Planet Nine"
   ],
   "slots_done": {
-    "2026-12-20": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-21": [
       "06:10",
       "11:10",
@@ -91,6 +87,9 @@
       "06:10",
       "11:10",
       "16:10"
+    ],
+    "2026-12-27": [
+      "06:10"
     ]
   },
   "jobs": {
@@ -13482,6 +13481,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDg2sv0wEd_KGqx3oLC13xyTfFs3G1AAIRJgACqXWBVVgY_lsDkwV2PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDhGsv0wKCg1Kivx8vz2aAj-TXRWhVAAISJgACqXWBVRsFFcitT5e-PQQ"
+    },
+    "54": {
+      "id": "54",
+      "status": "cloning",
+      "created": "2026-12-27T00:17:18+00:00",
+      "script": {
+        "topic": "The mystery of Planet Nine",
+        "nearest": "The Great Attractor",
+        "repeat": "no",
+        "titles": [
+          "আমাদের সৌরজগতের লুকিয়ে থাকা রহস্যময় নবম গ্রহ?",
+          "সৌরজগতের সীমানায় কি সত্যিই লুকিয়ে আছে বিশাল এক গ্রহ?",
+          "কেন বিজ্ঞানীরা এখনো বিশ্বাস করেন নবম গ্রহ আছে?"
+        ],
+        "thumbnail_ideas": [
+          "A giant shadowed planet looming in dark space with a star background. Text: নবম গ্রহ কি আছে?",
+          "A solar system map highlighting a dark orbit far beyond Neptune. Text: কোথায় নবম গ্রহ?"
+        ],
+        "script": "আমাদের সৌরজগতের শেষ প্রান্তে কি এক দানব গ্রহ লুকিয়ে আছে? সূর্যের চারপাশে আটটি নয়, বরং নয়টি গ্রহের কথা কি আপনি কখনো ভেবেছেন? নেপচুনের কক্ষপথের বাইরে বিশাল এক অজানা বস্তু মহাকর্ষের টানে অন্য গ্রহাণুগুলোকে অস্বাভাবিকভাবে নাচাচ্ছে। সৌরজগতের বাইরের দিকে থাকা ছোট ছোট বরফপিণ্ড বা কাইপার বেল্টের বস্তুগুলো একটি নির্দিষ্ট দিকে দলবেঁধে ঘুরছে। বিষয়টি অনেকটা এরকম যেন একটি ফুটবল মাঠে সব খেলোয়াড় একদিকে দৌড়াচ্ছে কারণ মাঠের এক কোণে শক্তিশালী কোনো চুম্বক রাখা আছে। গণিতের হিসেবে দেখা যায়, এই অস্বাভাবিক নড়াচড়ার কারণ হতে পারে পৃথিবীর চেয়ে প্রায় পাঁচ থেকে দশ গুণ ভারী একটি অদৃশ্য গ্রহ। আপনি যদি সেখানে দাঁড়িয়ে থাকতেন তবে সূর্যের আলো এত কম হতো যে এটি পূর্ণিমার চাঁদের চেয়েও বহুগুণ অস্পষ্ট দেখাত। এই গ্রহটি সূর্যকে একবার ঘুরে আসতে আমাদের হিসেবে প্রায় ১০ থেকে ২০ হাজার বছর সময় নেয়। বিজ্ঞানীরা এখনো টেলিস্কোপে এর সরাসরি কোনো ছবি পাননি। কেন এটি এখনো ধরা দিচ্ছে না? কারণ এটি সূর্য থেকে এত দূরে যে সেখান থেকে সূর্যের আলো প্রতিফলিত হয়ে পৃথিবীতে পৌঁছাতে অনেক অনেক বছর লেগে যায়। একদল বিজ্ঞানী মনে করেন, এটি আসলে আমাদেরই সৌরজগতের জন্মলগ্নে ছিটকে যাওয়া একটি গ্রহ যা সূর্যের অগোচরে বহুদূরে আশ্রয় নিয়েছে। আবার কেউ কেউ বলেন, এটি হয়তো কোনো নিকটবর্তী নক্ষত্র থেকে চুরি করা গ্রহ। তবে গাণিতিক মডেলগুলো বারবার ইঙ্গিত দিচ্ছে যে মহাকর্ষীয় টানে কিছু একটা সেখানে অবশ্যই আছে। এটি যদি সত্যিই খুঁজে পাওয়া যায়, তবে সৌরজগত সম্পর্কে আমাদের ধারণা পুরোপুরি বদলে যাবে। এই গ্রহটি কি আমাদের সৌরজগতের ভারসাম্য ধরে রেখেছে? আপনার কি মনে হয়, আমাদের সৌরজগতে সত্যিই লুকিয়ে থাকা কোনো রহস্যময় গ্রহ আছে?",
+        "description": "সৌরজগতের শেষ প্রান্তে লুকিয়ে থাকা নবম গ্রহের রহস্য নিয়ে আমাদের এই আয়োজন। বিজ্ঞানীরা কেন এই অদৃশ্য গ্রহের অস্তিত্বের কথা বলছেন এবং এটি কেন এখনো ধরা দিচ্ছে না তা নিয়ে বিস্তারিত আলোচনা করা হয়েছে।",
+        "tags": [
+          "Planet Nine",
+          "সৌরজগত",
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "Space Mystery",
+          "Solar System",
+          "Astronomy",
+          "মহাকাশ বিজ্ঞান",
+          "গ্রহাণু",
+          "নেপচুন"
+        ],
+        "image_queries": [
+          "outer solar system",
+          "Kuiper belt",
+          "dwarf planet",
+          "distant star field",
+          "mathematical chart",
+          "neptune orbit",
+          "astronomy observatory",
+          "dark planet silhouette",
+          "cold ice asteroid",
+          "space telescope",
+          "gravity simulation",
+          "sun from distance"
+        ],
+        "title": "আমাদের সৌরজগতের লুকিয়ে থাকা রহস্যময় নবম গ্রহ?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Planet_Nine",
+          "https://en.wikipedia.org/wiki/The_Mystery_of_the_Third_Planet"
+        ]
+      },
+      "script_msg_id": 906,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-27T00:17:20+00:00"
+      }
     }
   },
   "settings": {
