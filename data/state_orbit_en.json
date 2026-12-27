@@ -11623,7 +11623,7 @@
     },
     "37": {
       "id": "37",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-27T05:20:59+00:00",
       "script": {
         "topic": "The mystery of stellar cannibalism by blue stragglers",
@@ -11667,18 +11667,233 @@
         "title": "Why Do These Stars Refuse to Die?",
         "sources": [
           "https://en.wikipedia.org/wiki/2000_in_music"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "globular cluster",
+            "view": "wide",
+            "pace": "slow",
+            "say": "You look at an ancient cluster of stars,",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "and one shining blue rebel refuses to grow old."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "cheat death",
+                "body": "blue_star"
+              },
+              {
+                "text": "cold white dwarfs",
+                "body": "white_dwarf"
+              }
+            ],
+            "say": "How does a single star cheat death and stay young while its sisters turn into cold white dwarfs?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "sun",
+            "say": "Every star burns fuel in its core at a steady rate."
+          },
+          {
+            "type": "body",
+            "say": "A heavier star burns faster, so it runs out of hydrogen fuel first.",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "remnant": "white_dwarf",
+            "say": "This massive star swells up into a giant, throws off its outer layers, and fades away into a dim corpse."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "Yet this blue straggler defies that rule."
+          },
+          {
+            "type": "footage",
+            "query": "blue star cluster",
+            "view": "close",
+            "say": "It shines bright and hot, looking like a newborn star inside a nursery of grandparents.",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "blue_star",
+            "say": "Two stars orbit each other inside a crowded cluster."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "say": "The larger, faster-burning star runs out of fuel first and expands."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "giant star",
+              "body": "red_star"
+            },
+            "to": {
+              "text": "small neighbor",
+              "body": "blue_star"
+            },
+            "label": "gas spill",
+            "parts": {
+              "from": "Its",
+              "to": "neighbor",
+              "label": "spills"
+            },
+            "say": "Its outer gas spills over toward the smaller, slower neighbor."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "blue_star",
+            "orbiter": "asteroid",
+            "say": "Gravity pulls that stolen gas down onto the smaller star."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "added weight",
+                "icon": "⚖️"
+              },
+              {
+                "text": "tighter core",
+                "icon": "🔵"
+              },
+              {
+                "text": "fresh hydrogen",
+                "icon": "🔥"
+              }
+            ],
+            "say": "This added weight packs the core tighter and feeds it fresh hydrogen fuel."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "The smaller star flares back to life with a hotter, bluer light."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "white_dwarf",
+            "orbiter": "blue_star",
+            "say": "You watch the giant shrink into a faint white core while the thief shines on."
+          },
+          {
+            "type": "footage",
+            "query": "star cluster",
+            "view": "wide",
+            "pace": "slow",
+            "say": "This stellar cannibalism resets the clock for the survivor.",
+            "body": "blue_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "normal star",
+                "body": "blue_star"
+              },
+              {
+                "text": "steals time",
+                "body": "blue_star"
+              },
+              {
+                "text": "twice as long",
+                "body": "blue_star"
+              }
+            ],
+            "say": "You now know how a star steals time to live twice as long."
+          },
+          {
+            "type": "footage",
+            "query": "night sky stars",
+            "view": "wide",
+            "pace": "slow",
+            "say": "Which star in the night sky do you think is hiding a secret past?",
+            "body": "blue_star",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "VAMPIRE STAR STEALS LIFE",
+          "badge": "",
+          "body": "blue_star",
+          "strong": "STEALS",
+          "picture": "blue star cluster",
+          "scene": {
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "blue_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "IMMORTAL STARS",
+          "badge": "1 billion years",
+          "body": "blue_star",
+          "strong": "IMMORTAL",
+          "picture": "globular star cluster",
+          "scene": {
+            "shot": "galaxy",
+            "place": "true"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Willow and the Light",
+        "credits": [
+          "ESA/Hubble &amp; NASA, E. Noyola, R. Cohen (CC BY 4.0), Stargazing in NGC 6355 (potw2301a).webm",
+          "T.A. Rector (University of Alaska Anchor (CC BY 4.0), Globular Cluster, M15 (noao-m15-kpno-mayall-4",
+          "Digitized Sky Survey 2. Acknowledgement: (CC BY 4.0), Wide-field view of the sky around the exotic ",
+          "Credit:   ESA/Hubble and NASA, R. Cohen (CC BY 4.0), Palomar6 - HST - Potw2138a",
+          "NASA Hubble (CC BY 2.0), Globular Cluster M2",
+          "Thomas Bresson (CC BY 3.0), 2011-07-29-deep-sky-7",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 435,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 439,
+      "video_file_id": "BAACAgUAAxkDAAIBt2swtajaccR4q-Wxf9cx29hg7BxVAAI6JAACGByJVS4M7PpL4VC-PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-27T05:21:01+00:00"
-      }
+        "requested": "2026-12-27T05:21:01+00:00",
+        "file_id": "CQACAgUAAxkDAAIBtWswr3mlsyI1anxTXA2X5HVnqS4SAAI1JAACGByJVS1Uz4QSaeqrPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBtWswr3mlsyI1anxTXA2X5HVnqS4SAAI1JAACGByJVS1Uz4QSaeqrPQQ",
+      "video_run": "52068720329",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBuGswtak0GYAeLyyTZE_A_V9Vy1y5AAI7JAACGByJVX83oCEe8_4GPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBuWswtaqSYb-nqQEd20WAvfE6HFEZAAI8JAACGByJVbPcydDzhVLtPQQ"
     }
   },
   "reading": {
