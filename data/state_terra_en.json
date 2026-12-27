@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235222,
+  "telegram_offset": 749235223,
   "next_job_id": 38,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -12054,7 +12054,7 @@
     },
     "37": {
       "id": "37",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-27T05:28:07+00:00",
       "script": {
         "topic": "The self-healing skin of the Axolotl",
@@ -12351,7 +12351,7 @@
       "script_msg_id": 399,
       "video_msg_id": 403,
       "video_file_id": "BAACAgUAAxkDAAIBk2swvywCO_kO368Mo_Iu1do5fXgKAAIyHgACYT2AVYJXPCXDTWJmPQQ",
-      "youtube_id": null,
+      "youtube_id": "e-TqyqpA5i0",
       "parts": [],
       "part_voices": {},
       "clone": {
