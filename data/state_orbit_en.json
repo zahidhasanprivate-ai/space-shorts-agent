@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182658,
-  "next_job_id": 36,
+  "next_job_id": 37,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -36,14 +36,10 @@
     "When Galaxies Collide: The Fate of Earth",
     "The mystery of the cosmic lithium problem",
     "How the Parker Solar Probe Touched the Sun Without Melting",
-    "Human flight on Saturn's moon Titan"
+    "Human flight on Saturn's moon Titan",
+    "The Methuselah Star: A star older than the universe"
   ],
   "slots_done": {
-    "2026-12-20": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-21": [
       "06:15",
       "11:15",
@@ -73,6 +69,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-27": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -11279,6 +11278,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBo2swHSeRU7URfkjNN4B3YHDShPY4AAIRLAACGByBVZKE0t11TxoyPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBpGswHSiKDKW988FXjwvmrxKQuOPAAAISLAACGByBVYfNsH3o2CwbPQQ"
+    },
+    "36": {
+      "id": "36",
+      "status": "cloning",
+      "created": "2026-12-27T00:18:29+00:00",
+      "script": {
+        "topic": "The Methuselah Star: A star older than the universe",
+        "nearest": "The mystery of the cosmic lithium problem",
+        "repeat": "no",
+        "titles": [
+          "How Can a Star Be Older Than the Universe?",
+          "The Star That Appears Older Than the Universe Itself",
+          "The Impossible Star Speeding Past Earth"
+        ],
+        "thumbnail_ideas": [
+          "A glowing orange subgiant star surrounded by a dark cosmic halo, with the bold text: OLDER THAN TIME?",
+          "The Methuselah star speeding through deep space, with the bold text: BREAKS REALITY"
+        ],
+        "script": "Right now, an ancient star named Methuselah is streaking through our cosmic neighborhood at one point three million kilometers per hour, and its age seems to break reality. When astronomers calculated its lifespan, the math revealed it was over fourteen billion years old. Yet the universe itself is only thirteen point eight billion years old, raising an impossible riddle: how can a star be older than the universe that created it?\n\nYou can spot this pale fireball with ordinary binoculars in the constellation Libra, just two hundred light-years away. That sounds distant, but if our Milky Way galaxy shrank to the size of a football field, this star would sit less than an arm’s length from your foot. Moving at its blistering speed, it could circle the entire Earth in under two minutes, covering the distance of an average morning bus ride in the blink of an eye.\n\nTo understand how a star reveals its age, you have to watch its nuclear furnace. Inside every young star, crushing gravity pulls matter inward, squeezing hydrogen atoms together until they fuse into helium. This fusion releases ferocious heat that pushes outward, balancing the inward crush. Over billions of years, helium ash chokes the core, forcing the center to contract and burn hotter to survive. The outer layers swell outward like a rising loaf of bread, cooling into a puffy subgiant that reveals how much fuel has vanished.\n\nChemical fingerprints also tell time. When the cosmos formed, space held only simple hydrogen and helium, without a single speck of iron or oxygen. Giant pioneer stars had to forge those metals in their blazing hearts and explode, seeding space with dust. Methuselah contains less than one percent of the Sun's iron, proving it coalesced from pristine gas right after the dawn of time.\n\nIn the year two thousand, satellite data estimated its age at sixteen billion years. Astronomers then used the Hubble Space Telescope to measure its exact distance and oxygen content with incredible accuracy. Because higher oxygen accelerates nuclear fusion, the star burned through its fuel faster than anyone thought. The revised age dropped to thirteen point seven billion years, fitting neatly inside cosmic history. This means you are looking at one of the very first stars ever ignited, still glowing softly across deep space.\n\nWhat would you ask an object that witnessed the dawn of the universe?",
+        "description": "Astronomers discovered a star named Methuselah that initially appeared to be older than the universe itself. By analyzing its chemical composition and distance with the Hubble Space Telescope, scientists finally unraveled how this ancient relic formed. Discover how stellar evolution and cosmic history came together to solve one of modern astronomy's greatest riddles.",
+        "tags": [
+          "Methuselah star",
+          "HD 140283",
+          "astronomy",
+          "space mysteries",
+          "Hubble Space Telescope",
+          "age of the universe",
+          "ancient stars",
+          "cosmology",
+          "stellar evolution",
+          "Milky Way"
+        ],
+        "image_queries": [
+          "HD 140283",
+          "night sky stars",
+          "Libra constellation",
+          "Milky Way galaxy",
+          "Earth from space",
+          "Sun surface",
+          "core of Sun",
+          "red giant star",
+          "supernova remnant",
+          "Hubble Space Telescope",
+          "star cluster",
+          "deep space"
+        ],
+        "title": "How Can a Star Be Older Than the Universe?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/HD_140283",
+          "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series"
+        ]
+      },
+      "script_msg_id": 423,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-27T00:18:31+00:00"
+      }
     }
   },
   "reading": {
