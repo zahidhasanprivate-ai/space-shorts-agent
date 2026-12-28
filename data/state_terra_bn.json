@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383655,
+  "telegram_offset": 824383656,
   "next_job_id": 40,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -11648,7 +11648,7 @@
     },
     "39": {
       "id": "39",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T05:28:58+00:00",
       "script": {
         "topic": "The persistent circular storms of the eye of the Sahara",
@@ -11945,7 +11945,7 @@
       "script_msg_id": 418,
       "video_msg_id": 422,
       "video_file_id": "BAACAgUAAxkDAAIBpmsyDv8yxD3uSTrkgPECmsp4xLRmAALpKAACB6WQVRovMX9Bc1z6PQQ",
-      "youtube_id": null,
+      "youtube_id": "GPgttW6SKnA",
       "parts": [],
       "part_voices": {},
       "clone": {
