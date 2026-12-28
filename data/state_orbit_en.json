@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182665,
-  "next_job_id": 41,
+  "next_job_id": 42,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -41,7 +41,8 @@
     "The mystery of stellar cannibalism by blue stragglers",
     "Why Betelgeuse Dimmed: The Great Dimming",
     "The mystery of the Oh-My-God particle",
-    "The mystery of the Cold Spot in the Cosmic Microwave Background"
+    "The mystery of the Cold Spot in the Cosmic Microwave Background",
+    "The mystery of the Thorne-Żytkow Object"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -75,7 +76,8 @@
       "16:15"
     ],
     "2026-12-28": [
-      "06:15"
+      "06:15",
+      "11:15"
     ]
   },
   "jobs": {
@@ -13173,6 +13175,69 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB2msxya4C14ts-cGmJOd51PMho1k_AAL5KAACGByRVbCE7_RbMXxKPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB22sxya_oSxxSNTzp2lItgHnKBh1qAAL6KAACGByRVTC7DYTvMSzlPQQ"
+    },
+    "41": {
+      "id": "41",
+      "status": "cloning",
+      "created": "2026-12-28T05:20:41+00:00",
+      "script": {
+        "topic": "The mystery of the Thorne-Żytkow Object",
+        "nearest": "The mystery of stellar cannibalism by blue stragglers",
+        "repeat": "no",
+        "titles": [
+          "What happens when a star swallows a neutron star?",
+          "A star inside a star: The Thorne-Żytkow Object",
+          "Inside the cosmic Russian doll"
+        ],
+        "thumbnail_ideas": [
+          "Glowing red supergiant star with a neutron star core center",
+          "Cross-section of a star swallowing a dead star core"
+        ],
+        "script": "Imagine a star so large it could swallow our entire solar system. Now, picture a dead, ultra-dense neutron star plunging straight into its heart. This is the Thorne-Żytkow object. It sounds like science fiction, but it is a real theory about a star living inside another star. How does a massive sun survive after being eaten from the inside? A normal star stays alive by fusing hydrogen in its core. When a star dies and leaves a neutron star behind, that core becomes as small as a city but heavy as the Sun. If this tiny, dense object drifts into a giant star, it sinks toward the center. It hits the core like a stone falling into a deep, dark well. The giant star does not explode. Instead, the neutron star begins to consume the giant's core fuel. This creates a strange, glowing hybrid. You would see a red supergiant, much like Betelgeuse, shining in the sky. If you could fly close, you might feel an intense, weird heat. Scientists think these objects have special chemical signatures. The neutron star changes the way the giant star cooks its elements. It pumps out rare stuff like rubidium and molybdenum. These are heavy metals that usually take a supernova to create. By watching the light from distant giants, we look for these specific fingerprints. If we find them, we have caught a star in the act of being a parasite. This process cannot last forever. The neutron star eventually devours its host from the inside out. The giant star bloats and eventually collapses. It leaves behind a massive explosion or just a lone, spinning black hole. You are looking at a cosmic parasite that turns its host into a factory for heavy metals. We have clues, but we have yet to confirm the first one. Could these hidden monsters be lurking in our own galaxy right now?",
+        "description": "Explore the theory of Thorne-Żytkow objects, where a dense neutron star is captured by a red supergiant. Learn how this cosmic parasite consumes its host and alters the chemical evolution of the universe.",
+        "tags": [
+          "astronomy",
+          "space",
+          "stars",
+          "neutron star",
+          "red supergiant",
+          "Thorne-Żytkow Object",
+          "astrophysics",
+          "stellar evolution",
+          "Betelgeuse",
+          "universe",
+          "science"
+        ],
+        "image_queries": [
+          "red supergiant star",
+          "neutron star",
+          "galaxy stars",
+          "stellar core",
+          "star fusion",
+          "supernova remnant",
+          "Betelgeuse star",
+          "chemical periodic table",
+          "telescope star field",
+          "red giant surface",
+          "space explosion",
+          "black hole"
+        ],
+        "title": "What happens when a star swallows a neutron star?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Anna_N._Żytkow",
+          "https://en.wikipedia.org/wiki/List_of_the_most_distant_astronomical_objects"
+        ]
+      },
+      "script_msg_id": 480,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T05:20:43+00:00"
+      }
     }
   },
   "reading": {
