@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235226,
+  "telegram_offset": 749235227,
   "next_job_id": 42,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -13405,7 +13405,7 @@
     },
     "40": {
       "id": "40",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T00:24:39+00:00",
       "script": {
         "topic": "The Fish with a Transparent Head",
@@ -13778,7 +13778,7 @@
       "script_msg_id": 434,
       "video_msg_id": 438,
       "video_file_id": "BAACAgUAAxkDAAIBtmsx72Fqebw1adAOkwESl5AEqUnQAALKJQACYT2QVbIie3wY96iGPQQ",
-      "youtube_id": null,
+      "youtube_id": "56Yup2MbzI4",
       "parts": [],
       "part_voices": {},
       "clone": {
