@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383654,
+  "telegram_offset": 824383655,
   "next_job_id": 39,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -11265,7 +11265,7 @@
     },
     "38": {
       "id": "38",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T00:31:19+00:00",
       "script": {
         "topic": "The Immortal Immortalization of the Cicada",
@@ -11629,7 +11629,7 @@
       "script_msg_id": 407,
       "video_msg_id": 411,
       "video_file_id": "BAACAgUAAxkDAAIBm2sxzJ8h1aM5MqUc4oPgpZMTfi4CAAIvIwACsGuQVUjArWabIO8uPQQ",
-      "youtube_id": null,
+      "youtube_id": "SazIfbv3x0I",
       "parts": [],
       "part_voices": {},
       "clone": {
