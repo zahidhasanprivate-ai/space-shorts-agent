@@ -11964,7 +11964,7 @@
     },
     "40": {
       "id": "40",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T10:40:28+00:00",
       "script": {
         "topic": "The Iron-Armored Snail of the Deep Ocean",
@@ -12011,18 +12011,401 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Scaly-foot_gastropod",
           "https://en.wikipedia.org/wiki/Hydrothermal_vent"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "গভীর সমুদ্রের ঘুটঘুটে অন্ধকার তলায় এমন এক অদ্ভুত প্রাণী হেঁটে বেড়াচ্ছে,",
+            "query": "scaly foot gastropod close",
+            "view": "close",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যার শরীরে জড়িয়ে আছে আয়রন সালফাইডের বর্ম।",
+            "query": "iron snail shell texture",
+            "view": "close",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "ভারত মহাসাগরের প্রায় আড়াই হাজার মিটার গভীরে থাকা এই প্রাণীটির নাম স্কেলি-ফুট স্নেল বা আয়রন শামুক।",
+            "shot": "globe",
+            "lat": -25.0,
+            "lon": 70.0,
+            "label": "ভারত মহাসাগর",
+            "value": "২,৫০০ মিটার",
+            "on": [
+              "আড়াই"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যেখানে সমুদ্রের অসীম চাপে একটি মজবুত স্টিলের সাবমেরিন গাড়ির মোড়কের মতো দুমড়ে-মুচড়ে যেতে পারে,",
+            "query": "deep sea submarine underwater",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে এই অতি নরম দেহের প্রাণীটি কীভাবে আয়রন সালফাইড দিয়ে নিজের শক্ত বর্ম তৈরি করল?",
+            "query": "scaly foot gastropod macro",
+            "view": "close",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আপনি যদি আড়াই কিলোমিটারের বেশি গভীর সেই সমুদ্র তলদেশে গিয়ে দাঁড়ান,",
+            "show": "depth",
+            "items": [
+              {
+                "text": "সমুদ্রের উপরিভাগ",
+                "display": "০ মি",
+                "icon": "🌊",
+                "depth": 0.0
+              },
+              {
+                "text": "সমুদ্র তলদেশ",
+                "display": "২,৫০০ মি",
+                "icon": "🐚",
+                "depth": 2500.0
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "আপনার মাথার ওপর যেন কয়েক শত বাসের সমান ওজন একবারে এসে পড়বে।",
+            "show": "forces",
+            "in_label": "প্রচণ্ড ওজন",
+            "wins": "in",
+            "icon": "🚌"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে তাপমাত্রা সাধারণ বরফের চেয়েও ঠাণ্ডা হওয়ার কথা।",
+            "query": "deep ocean cold water",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অথচ মাটির নিচের আগ্নেয়গিরির ফাটল থেকে সেখানে অবিরাম ধোঁয়া আর সাড়ে ৩০০ ডিগ্রি সেলসিয়াসের ফুটন্ত পানি উপচে পড়ছে।",
+            "query": "hydrothermal vent black smoker",
+            "view": "reveal",
+            "value": "৩৫০° সে.",
+            "on": [
+              "সাড়ে"
+            ],
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "ফুটন্ত এক কাপ চায়ের চেয়েও তিন গুণ বেশি গরম সেই পানি চারপাশের পরিবেশকে মারাত্মক বিষাক্ত করে রাখে।",
+            "show": "meter",
+            "what": "temperature",
+            "value": 350.0,
+            "ref_value": 100.0,
+            "display": "৩৫০° সে.",
+            "ref_display": "১০০° সে.",
+            "label": "ফুটন্ত পানি",
+            "ref_label": "ফুটন্ত চা"
+          },
+          {
+            "type": "footage",
+            "say": "এই নরকতুল্য গভীর সমুদ্রেই লুকিয়ে আছে শামুকটির বর্ম তৈরির মূল রহস্য।",
+            "query": "deep sea vent creatures",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পানির নিচের ওই ফাটলগুলো থেকে সারাক্ষণ সালফার, তামা আর গলিত লোহা বেরিয়ে আসে।",
+            "query": "hydrothermal vent mineral chimney",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শামুকটির শরীরের ভেতরে কোটি কোটি বিশেষ ধরনের ব্যাকটেরিয়া বসবাস করে।",
+            "query": "microscopic bacteria culture",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই ব্যাকটেরিয়াগুলো ওই বিষাক্ত সালফাইড ও ধাতব উপাদানগুলো গিলে ফেলে",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "বিষাক্ত উপাদান",
+              "icon": "🌋"
+            },
+            "to": {
+              "text": "ব্যাকটেরিয়া",
+              "icon": "🦠"
+            },
+            "label": "শোষণ"
+          },
+          {
+            "type": "explain",
+            "say": "শামুকের জন্য খাদ্য ও শক্তি তৈরি করে।",
+            "show": "flow",
+            "kind": "electricity",
+            "from": {
+              "text": "ব্যাকটেরিয়া",
+              "icon": "🦠"
+            },
+            "to": {
+              "text": "আয়রন শামুক",
+              "icon": "🐚"
+            },
+            "label": "খাদ্য ও শক্তি"
+          },
+          {
+            "type": "footage",
+            "say": "আর সেই রাসায়নিক প্রক্রিয়ার উপজাত হিসেবে শামুকের শরীর তৈরি করে আয়রন সালফাইড নামের খনিজ।",
+            "query": "iron sulfide mineral texture",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "শামুকটি তার রক্তপ্রবাহের মাধ্যমে এই ধাতব খনিজগুলো বের করে এনে",
+            "query": "snail body interior macro",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "খোসা এবং পায়ের শক্ত আঁশের ওপর জমাতে থাকে।",
+            "query": "iron snail shell close",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ধীরে ধীরে শত শত সূক্ষ্ম আয়রন সালফাইডের আঁশ",
+            "query": "snail armored foot scales",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তার নরম পা দুটোকে পুরোপুরি ঢেকে ফেলে।",
+            "query": "scaly foot gastropod crawling",
+            "view": "follow",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বিজ্ঞানীরা পরীক্ষা করে দেখেছেন, শামুকের এই খোসাটি তিনটি আলাদা স্তরে সাজানো।",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "বাইরের বর্ম",
+                "display": "আয়রন সালফাইড"
+              },
+              {
+                "text": "মাঝের স্তর",
+                "display": "প্রোটিন স্পঞ্জ"
+              },
+              {
+                "text": "ভেতরের স্তর",
+                "display": "ক্যালসিয়াম কার্বোনেট"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সবচেয়ে বাইরের স্তরটি আয়রন সালফাইড দিয়ে তৈরি, যা যেকোনো ধারালো আঘাতকে আটকে দেয়।",
+            "query": "metallic snail shell close",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মাঝের স্তরটি স্পঞ্জের মতো নরম প্রোটিনে ভরা,",
+            "query": "sponge protein structure macro",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "যা বাইরের তীব্র চাপ আর ধাক্কাকে নিজের ভেতর শুষে নিয়ে ভেতরে পৌঁছাতে দেয় না।",
+            "show": "forces",
+            "in_label": "বাইরের আঘাত",
+            "out_label": "শোষিত চাপ",
+            "wins": "out",
+            "icon": "🛡️"
+          },
+          {
+            "type": "footage",
+            "say": "আর সবচেয়ে ভেতরের স্তরটি শক্ত ক্যালসিয়াম কার্বোনেট দিয়ে তৈরি,",
+            "query": "calcium carbonate shell interior",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা শামুকের নরম অঙ্গগুলোকে আগলে রাখে।",
+            "query": "scaly foot snail detail",
+            "view": "close",
+            "mark": "check",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একটি বিশাল হিংস্র সমুদ্রের কাঁকড়া যখন তার শক্তিশালী সাঁড়াশি দিয়ে",
+            "query": "deep sea crab claw close",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই শামুকটিকে পিষে ফেলার চেষ্টা করে,",
+            "query": "crab trying to crack shell",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তখন কাঁকড়ার নিজের দাঁতই ভেঙে গুঁড়ো হয়ে যায়,",
+            "query": "broken crab claw macro",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু শামুকের খোসায় একটা আঁচড়ও পড়ে না।",
+            "query": "unscratched iron snail shell",
+            "view": "close",
+            "mark": "target",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "পৃথিবীর বুকে এটিই একমাত্র প্রাণী, যা প্রাকৃতিক উপায়ে আয়রন সালফাইডকে নিজের বর্ম বানিয়ে বেঁচে আছে।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "আয়রন শামুক",
+                "display": "আয়রন বর্ম",
+                "icon": "🐚"
+              },
+              {
+                "text": "অন্যান্য প্রাণী",
+                "display": "সাধারণ খোসা",
+                "icon": "🦀"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বর্তমানে প্রকৌশলীরা এই শামুকের খোসার গঠন অনুকরণ করে",
+            "query": "biomimetic research laboratory",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষের জন্য বুলেটপ্রুফ জ্যাকেট এবং সামরিক যান তৈরির গবেষণা করছেন।",
+            "query": "bulletproof jacket military vehicle",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই অসাধারণ আয়রন শামুক সম্পর্কে আপনি কি আগে কখনো জেনেছিলেন?",
+            "query": "scaly foot gastropod seabed",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "লোহার তৈরি প্রাণী!",
+          "badge": "২,৫০০ মিটার",
+          "body": "earth",
+          "strong": "লোহার",
+          "picture": "scaly foot snail"
+        },
+        "thumbnail2": {
+          "text": "বুলেটপ্রুফ শামুক!",
+          "badge": "৩৫০° সে.",
+          "body": "earth",
+          "strong": "বুলেটপ্রুফ",
+          "picture": "scaly foot gastropod"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Mirage",
+        "credits": [
+          "Marie HENNION (CC BY 4.0), Chrysomallon squamiferum (MNHN-IM-2000-30072)",
+          "null (CC BY 4.0), Fumeur actif du site hydrothermal Lucky Strik",
+          "null (CC BY 4.0), Cheminée hydrothermale de la dorsale médio-at",
+          "null (CC BY 4.0), Cheminée hydrothermale sous une pluie de neig",
+          "Korinna (CC BY 4.0), A bacterial colony 20200218 141234",
+          "Korinna (CC BY 4.0), Bacillus bacteria growth under the microscope",
+          "James St. John (CC BY 2.0), Pyritic nelsonite (Proterozoic; Port Leyden, ",
+          "James St. John (CC BY 2.0), Turgite (Graves Mountain, Georgia, USA) 11",
+          "Christophe Vu-Brugier (CC BY-SA 4.0), Greater-white-toothed-shrew-eats-snail.webm",
+          "James St. John (CC BY 2.0), Nacreous aragonite pen shell fragment (Sanibe",
+          "Aris riyanto (CC BY-SA 4.0), \"+arya+\" Freshwater crab ꦪꦸꦪꦸ yuyu kepiting air tawar pilang kramat 20",
+          "NOAA Photo Library (CC BY 2.0), Inactive hydrothermal vents, Galapagos Rift (",
+          "Graeme Churchard  from Bristol, UK (CC BY 2.0), Banded iron formation Dales Gorge",
+          "null (CC BY 4.0), Modioles du site hydrothermal Lucky Strike (I",
+          "James St. John (CC BY 2.0), BIF (jaspilite meta-BIF, Paleoproterozoic Min",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 429,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 433,
+      "video_file_id": "BAACAgUAAxkDAAIBsWsyX88JBxON3xOhpd4XFMYPDMg9AALPKQACB6WQVXzYFVCCMvjPPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-28T10:40:31+00:00"
-      }
+        "requested": "2026-12-28T10:40:31+00:00",
+        "file_id": "CQACAgUAAxkDAAIBr2syVFmWxyMqqn17ThxaehzkkMjBAAK4KQACB6WQVTvuqldsCEg3PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBr2syVFmWxyMqqn17ThxaehzkkMjBAAK4KQACB6WQVTvuqldsCEg3PQQ",
+      "video_run": "52294183263",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBsmsyX9F4Kq8oMhZAI75_K4Q_JI43AALQKQACB6WQVeKEzhUDI0C1PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBs2syX9N1FNFHLbR62EgMTQRiOsjjAALRKQACB6WQVUSIaa4D4v4dPQQ"
     }
   },
   "learned": 739974
