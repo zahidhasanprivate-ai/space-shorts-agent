@@ -13178,7 +13178,7 @@
     },
     "41": {
       "id": "41",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T05:20:41+00:00",
       "script": {
         "topic": "The mystery of the Thorne-Żytkow Object",
@@ -13226,18 +13226,283 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Anna_N._Żytkow",
           "https://en.wikipedia.org/wiki/List_of_the_most_distant_astronomical_objects"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 1000.0,
+            "small_label": "Sun",
+            "big_label": "Giant Star",
+            "say": "Imagine a star so large it could swallow our entire solar system."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "neutron_star",
+            "say": "Now, picture a dead, ultra-dense neutron star plunging straight into its heart."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "surface",
+              "core",
+              "neutron star"
+            ],
+            "say": "This is the Thorne-Żytkow object."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Science Fiction",
+                "icon": "🤖"
+              },
+              {
+                "text": "Real Theory",
+                "icon": "⭐"
+              }
+            ],
+            "say": "It sounds like science fiction, but it is a real theory about a star living inside another star."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "neutron_star",
+            "say": "How does a massive sun survive after being eaten from the inside?"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "out_label": "fusion",
+            "wins": "out",
+            "say": "A normal star stays alive by fusing hydrogen in its core.",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "neutron_star",
+            "ratio": 10.0,
+            "small_label": "City Size",
+            "big_label": "Sun Weight",
+            "say": "When a star dies and leaves a neutron star behind, that core becomes as small as a city but heavy as the Sun."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "neutron_star",
+            "from_label": "Giant Star",
+            "to_label": "Dense Object",
+            "say": "If this tiny, dense object drifts into a giant star, it sinks toward the center."
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "red_star",
+            "say": "It hits the core like a stone falling into a deep, dark well."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "red_star",
+            "say": "The giant star does not explode."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "neutron_star",
+            "say": "Instead, the neutron star begins to consume the giant's core fuel."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "This creates a strange, glowing hybrid."
+          },
+          {
+            "type": "footage",
+            "query": "star glowing red",
+            "label": "Red Supergiant Star",
+            "view": "wide",
+            "say": "You would see a red supergiant, much like Betelgeuse, shining in the sky.",
+            "body": "red_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "If you could fly close, you might feel an intense, weird heat."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Core Mixing",
+                "icon": "🔬"
+              },
+              {
+                "text": "New Elements",
+                "icon": "⚛️"
+              },
+              {
+                "text": "Light Signals",
+                "icon": "✨"
+              }
+            ],
+            "say": "Scientists think these objects have special chemical signatures."
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "red_star",
+            "labels": [
+              "envelope",
+              "neutron core"
+            ],
+            "say": "The neutron star changes the way the giant star cooks its elements."
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 15.0,
+            "display": "Heavy Elements",
+            "label": "Rare Metals",
+            "say": "It pumps out rare stuff like rubidium and molybdenum."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "neutron_star",
+            "say": "These are heavy metals that usually take a supernova to create."
+          },
+          {
+            "type": "footage",
+            "query": "astronomer telescope monitor",
+            "view": "close",
+            "say": "By watching the light from distant giants, we look for these specific fingerprints.",
+            "body": "red_star",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Host Star",
+                "icon": "⭐"
+              },
+              {
+                "text": "Stellar Parasite",
+                "icon": "👾"
+              }
+            ],
+            "say": "If we find them, we have caught a star in the act of being a parasite."
+          },
+          {
+            "type": "body",
+            "say": "This process cannot last forever.",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "red_star",
+            "say": "The neutron star eventually devours its host from the inside out."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "The giant star bloats and eventually collapses."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "red_star",
+            "say": "It leaves behind a massive explosion or just a lone, spinning black hole."
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "You are looking at a cosmic parasite that turns its host into a factory for heavy metals."
+          },
+          {
+            "type": "footage",
+            "query": "deep space telescope",
+            "view": "wide",
+            "say": "We have clues, but we have yet to confirm the first one.",
+            "body": "red_star",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "Could these hidden monsters be lurking in our own galaxy right now?"
+          }
+        ],
+        "thumbnail": {
+          "text": "A STAR EATEN ALIVE",
+          "badge": "1 neutron star",
+          "body": "red_star",
+          "strong": "EATEN",
+          "picture": "red supergiant star",
+          "scene": {
+            "shot": "black_hole",
+            "victim": "neutron_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "REAL STELLAR PARASITE",
+          "badge": "heavy metals",
+          "body": "red_star",
+          "strong": "PARASITE",
+          "picture": "supernova remnant",
+          "scene": {
+            "shot": "layers",
+            "body": "red_star"
+          }
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Magistar",
+        "credits": [
+          "ESA/Webb, NASA &amp; CSA, F. Peißker, J. Lu, F. Yusef-Zadeh, N. B. Sabha, C. Cha (CC BY 4.0), IRS 3 Field (NIRCam and MIRI image) (weic2617a).webm",
+          "NASA Goddard Space Flight Center (CC BY 2.0), Hubble Space Telescope Celebrates 25 Years of Unveiling the Universe.w",
+          "Kevin M. Gill (CC BY 2.0), Neutron Star (14773475650)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 480,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 484,
+      "video_file_id": "BAACAgUAAxkDAAIB5GsyEXH0uOenY6PwKlXJkSuwogOtAAK9IwACvG-QVR-Ldblcw0MvPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-28T05:20:43+00:00"
-      }
+        "requested": "2026-12-28T05:20:43+00:00",
+        "file_id": "CQACAgUAAxkDAAIB4msyCPTVI_-sgl8FeLg_IAxgqSrIAAKZIwACvG-QVUZlUaDxRCJvPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB4msyCPTVI_-sgl8FeLg_IAxgqSrIAAKZIwACvG-QVUZlUaDxRCJvPQQ",
+      "video_run": "52244208798",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB5WsyEXOe4YRmrsQV0xxQUSo_OyQAA74jAAK8b5BVOX8ww8vSW6I9BA",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB5msyEXReabfTUfe8ZCMYwxOwPDSDAAK_IwACvG-QVfck0jnrntJQPQQ"
     }
   },
   "reading": {
