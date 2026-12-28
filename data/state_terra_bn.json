@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383654,
-  "next_job_id": 38,
+  "next_job_id": 39,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -38,14 +38,10 @@
     "The Wood Frog Freezing Alive in Winter",
     "The subterranean River of Puerto Princesa",
     "The self-healing properties of the resilient Tardigrade",
-    "The Morning Glory Roll Clouds of Australia"
+    "The Morning Glory Roll Clouds of Australia",
+    "The Immortal Immortalization of the Cicada"
   ],
   "slots_done": {
-    "2026-12-21": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-22": [
       "06:25",
       "11:25",
@@ -75,6 +71,9 @@
       "06:25",
       "11:25",
       "16:25"
+    ],
+    "2026-12-28": [
+      "06:25"
     ]
   },
   "jobs": {
@@ -11263,6 +11262,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBkGsxEjHIAAEb9WsnHNOauphYxUGvHAAChiIAArBriFVFhhZEPToBsT0E",
       "thumb2_file_id": "BQACAgUAAxkDAAIBj2sxEjAXOobxZDZ3hracCzY4esVWAAKFIgACsGuIVSg-828xZSEUPQQ"
+    },
+    "38": {
+      "id": "38",
+      "status": "cloning",
+      "created": "2026-12-28T00:31:19+00:00",
+      "script": {
+        "topic": "The Immortal Immortalization of the Cicada",
+        "nearest": "The Immortal Jellyfish Turritopsis dohrnii",
+        "repeat": "no",
+        "titles": [
+          "মাটির নিচে ১৭ বছর বন্দি! পিরিওডিক্যাল সিকাডার অবিশ্বাস্য জীবন",
+          "কেন ১৭ বছর পর পর কোটি কোটি সিকাডা একসঙ্গে জেগে ওঠে?",
+          "সিকাডা: প্রকৃতির দীর্ঘতম ক্যালেন্ডার বা অদ্ভুত এক পোকা"
+        ],
+        "thumbnail_ideas": [
+          "Close up of a Periodical Cicada with red eyes, bold text: ১৭ বছর পর",
+          "Massive swarm of cicadas on a tree bark, text: মাটির নিচে রহস্য"
+        ],
+        "script": "মাটির নিচে ১৭ বছর অন্ধকারে বন্দি থাকার পর কোটি কোটি পোকা একসঙ্গে বেরিয়ে আসে, কেন? এই প্রশ্নটি বিজ্ঞানীদের দশকের পর দশক ভাবিয়ে তুলেছে। আপনি যদি আমেরিকার জঙ্গলে দাঁড়াতেন, তবে শুনতেন কানে তালা লেগে যাওয়ার মতো এক গর্জন। এটি সিকাডা নামের পোকার ঝাঁক। এদের জীবনের বড় অংশ কাটে মাটির ভেতরে। সেখানে এরা গাছের শিকড় থেকে রস চুষে বেঁচে থাকে। মাটির গভীরতা একটি বাড়ির দোতলার সমান হতে পারে। ১৭ বছর ধরে এরা সেখানে কোনো আলো দেখেনি। সময় কাটানোর জন্য এদের কোনো ঘড়ি নেই। তবুও এরা ঠিক ১৭ বছর পর ক্যালেন্ডারের মতো জেগে ওঠে। এটি কি কোনো জাদুর হিসাব? বিজ্ঞানীরা বলেন, এদের ভেতরে জৈবিক ঘড়ি আছে। গাছ যখন ঋতু পরিবর্তনের সাথে সাথে পুষ্টির রস কমায় বা বাড়ায়, সিকাডা তা বুঝতে পারে। ১৭ বছর একটি মৌলিক সংখ্যা। এর সুবিধা হলো, কোনো শিকারি প্রাণী এদের জীবনের সাথে সহজে খাপ খাওয়াতে পারে না। ধরুন, একটি শিকারি প্রাণীর জীবনকাল ২ বা ৩ বছর। সিকাডা ১৭ বছর পর পর বের হলে, শিকারির পক্ষে তাদের ধরার সময় মেলানো অসম্ভব হয়ে পড়ে। মাটির ভেতরে এরা মাটির তাপমাত্রা আর আর্দ্রতা অনুভব করে। তাপমাত্রা যখন নির্দিষ্ট মাত্রায় পৌঁছায়, তখন এরা মাটির উপরে উঠে আসে। মাটির উপরিভাগে এসেই এদের খোলস ফেটে যায়। ভেতর থেকে নতুন ডানাওয়ালা সিকাডা বেরিয়ে আসে। ঠিক যেন খোলস ছেড়ে নতুন জীবন। এরপর এরা ডানা মেলে গাছে গাছে উড়ে বেড়ায়। কয়েক সপ্তাহ গান গেয়ে এরা সঙ্গী খোঁজে। ডিম পেড়ে এরা আবার নতুন চক্র শুরু করে। কোটি কোটি সিকাডা একসঙ্গে বের হওয়ার মানেই হলো, এদের সংখ্যা এত বেশি যে শিকারিরা সব খেয়ে শেষ করতে পারবে না। কিছু পোকা বাঁচবেই, এটাই এদের টিকে থাকার মূল মন্ত্র। ১৭ বছর মাটির অন্ধকারে থাকার পর সূর্যের আলো দেখা কেমন হতে পারে, তা কি কল্পনা করতে পারেন? আপনার এলাকায় যদি এমন কোনো অদ্ভুত প্রাণী থাকত, তবে তাকে কি আপনি ভয় পেতেন নাকি বিস্ময় নিয়ে দেখতেন?",
+        "description": "১৭ বছর মাটির নিচে কাটিয়ে হঠাৎ কোটি কোটি সিকাডা পোকা কেন বেরিয়ে আসে? এই অদ্ভূত জীবনচক্র এবং এদের বেঁচে থাকার গাণিতিক রহস্য নিয়ে সাজানো হয়েছে আজকের ভিডিও।",
+        "tags": [
+          "Cicada",
+          "Periodical Cicada",
+          "Nature Mystery",
+          "Biology",
+          "Wildlife",
+          "সিকাডা",
+          "প্রকৃতি",
+          "বিজ্ঞান",
+          "রহস্যময় প্রাণী",
+          "কীটপতঙ্গ"
+        ],
+        "image_queries": [
+          "Periodical Cicada",
+          "Cicada underground root",
+          "Cicada emergence",
+          "Cicada shell",
+          "Cicada swarm in tree",
+          "Forest sunlight",
+          "Cicada red eyes",
+          "Cicada flying",
+          "Cicada eggs on branch",
+          "Cicada molting",
+          "Forest canopy",
+          "Cicada mating"
+        ],
+        "title": "মাটির নিচে ১৭ বছর বন্দি! পিরিওডিক্যাল সিকাডার অবিশ্বাস্য জীবন",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_organisms_named_after_famous_people_(born_before_1800)",
+          "https://en.wikipedia.org/wiki/Chinese_numismatic_charm"
+        ]
+      },
+      "script_msg_id": 407,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-28T00:31:21+00:00"
+      }
     }
   },
   "learned": 739974
