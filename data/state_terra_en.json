@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235227,
+  "telegram_offset": 749235228,
   "next_job_id": 42,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -13796,7 +13796,7 @@
     },
     "41": {
       "id": "41",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T05:26:05+00:00",
       "script": {
         "topic": "The Everlasting Whirlpool of Saltstraumen",
@@ -14129,7 +14129,7 @@
       "script_msg_id": 443,
       "video_msg_id": 449,
       "video_file_id": "BAACAgUAAxkDAAIBwWsyEFl4VGLltKafpZB1AXv2B2asAALQHwACQpOQVfScSTCKYhwgPQQ",
-      "youtube_id": null,
+      "youtube_id": "Zl8OhyMZigk",
       "parts": [],
       "part_voices": {},
       "clone": {
