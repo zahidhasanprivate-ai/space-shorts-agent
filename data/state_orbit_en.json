@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182665,
+  "telegram_offset": 265182666,
   "next_job_id": 42,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -13178,7 +13178,7 @@
     },
     "41": {
       "id": "41",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T05:20:41+00:00",
       "script": {
         "topic": "The mystery of the Thorne-Żytkow Object",
@@ -13489,7 +13489,7 @@
       "script_msg_id": 480,
       "video_msg_id": 484,
       "video_file_id": "BAACAgUAAxkDAAIB5GsyEXH0uOenY6PwKlXJkSuwogOtAAK9IwACvG-QVR-Ldblcw0MvPQQ",
-      "youtube_id": null,
+      "youtube_id": "a9D2SilsdVA",
       "parts": [],
       "part_voices": {},
       "clone": {
