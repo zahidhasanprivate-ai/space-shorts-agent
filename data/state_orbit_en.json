@@ -13508,7 +13508,7 @@
     },
     "42": {
       "id": "42",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T10:42:42+00:00",
       "script": {
         "topic": "Gliese 436 b: The Burning Ice Planet",
@@ -13555,18 +13555,461 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Exoplanet",
           "https://en.wikipedia.org/wiki/Sun"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Imagine standing on a world",
+            "query": "alien landscape surface rocky wide",
+            "view": "wide",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "where the ground beneath your feet is solid ice,",
+            "query": "glacier ice blue close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "yet the air around you burns at eight hundred degrees Fahrenheit.",
+            "show": "meter",
+            "what": "temperature",
+            "value": 800.0,
+            "ref_value": 70.0,
+            "display": "800°F",
+            "ref_display": "70°F",
+            "label": "Gliese 436 b air",
+            "ref_label": "Room temperature"
+          },
+          {
+            "type": "shot",
+            "say": "You are looking at exoplanet Gliese 436 b,",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "a strange world thirty-three light-years away from Earth.",
+            "query": "starlight field space reveal",
+            "view": "reveal",
+            "value": "33 light-years",
+            "on": [
+              "thirty-three"
+            ],
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "How can ice remain frozen solid",
+            "query": "arctic ice sheet aerial top",
+            "view": "top",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "when it is hot enough to melt lead?",
+            "query": "molten lead pouring furnace close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "To understand this mystery, look at how close this planet lives to its star.",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "exoplanet",
+            "from_label": "Host star",
+            "to_label": "Gliese 436 b"
+          },
+          {
+            "type": "footage",
+            "say": "Earth sits ninety-three million miles from our Sun,",
+            "query": "sun from space orbital view",
+            "view": "wide",
+            "value": "93 million miles",
+            "on": [
+              "ninety-three"
+            ],
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "taking a full year to make one orbit.",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Gliese 436 b sits nearly three million miles from its host star.",
+            "shot": "distance",
+            "from": "red_star",
+            "to": "exoplanet",
+            "from_label": "Star",
+            "to_label": "Gliese 436 b",
+            "value": "3 million miles",
+            "on": [
+              "three"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "That distance is thirty-five times closer than Earth is to the Sun.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Earth orbit",
+                "display": "93M mi",
+                "body": "earth"
+              },
+              {
+                "text": "Gliese 436 b orbit",
+                "display": "3M mi",
+                "body": "exoplanet"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "A full year on this world lasts only two and a half days,",
+            "show": "meter",
+            "what": "time",
+            "value": 2.5,
+            "ref_value": 365.0,
+            "display": "2.5 days",
+            "ref_display": "365 days",
+            "label": "Gliese 436 b year",
+            "ref_label": "Earth year"
+          },
+          {
+            "type": "footage",
+            "say": "barely the length of a weekend sleep.",
+            "query": "sleeping bedroom alarm clock close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "At this extreme range, stellar radiation blasts the planet,",
+            "query": "stellar radiation space telescope reveal",
+            "view": "reveal",
+            "mark": "warning",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "heating its outer layers to four hundred and thirty degrees Celsius.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Planet Surface",
+                "display": "430°C",
+                "body": "exoplanet"
+              },
+              {
+                "text": "Boiling Water",
+                "display": "100°C",
+                "icon": "🫖"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That heat is four times hotter than a pot of boiling water on your stove,",
+            "query": "boiling liquid pot cooking close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "instantly vaporizing any normal sea into gas.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Liquid Sea",
+                "icon": "🌊"
+              },
+              {
+                "text": "Extreme Heat",
+                "icon": "🔥"
+              },
+              {
+                "text": "Vapor Gas",
+                "icon": "☁️"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Under ordinary rules, water molecules at this scorching temperature fly apart,",
+            "query": "dense white vapor rising close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "turn into steam, and rise into the sky.",
+            "query": "geyser steam eruption wide",
+            "view": "wide",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "Steam expands, pushes outward, and rushes away into space.",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "Atmosphere",
+              "body": "exoplanet"
+            },
+            "to": {
+              "text": "Deep Space",
+              "icon": "🌌"
+            },
+            "label": "Escaping steam"
+          },
+          {
+            "type": "footage",
+            "say": "However, the giant size of this world changes everything.",
+            "query": "giant gas planet space wide",
+            "view": "wide",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "bars",
+            "say": "Gliese 436 b weighs more than twenty-two Earths combined,",
+            "items": [
+              {
+                "label": "Earth Mass",
+                "value": 1.0,
+                "display": "1x Mass"
+              },
+              {
+                "label": "Gliese 436 b Mass",
+                "value": 22.0,
+                "display": "22x Mass"
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "packing all that heavy material into a sphere four times wider than our planet.",
+            "shot": "planet",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "If you placed Earth next to it,",
+            "query": "globe planet earth space wide",
+            "view": "wide",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "our world would look like a tiny marble beside a tennis ball.",
+            "query": "tennis ball marble desk close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "This massive weight creates a relentless gravitational pull",
+            "shot": "gravity",
+            "body": "exoplanet",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "that drags everything downward toward the core.",
+            "show": "forces",
+            "in_label": "Gravity",
+            "out_label": "Pressure",
+            "wins": "in",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "Picture twenty-five heavy city buses stacked directly on top of a single square inch.",
+            "query": "city transit bus street wide",
+            "view": "wide",
+            "value": "25 buses/sq in",
+            "on": [
+              "twenty-five"
+            ],
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "That massive downward weight creates immense pressure inside the planet.",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "Hot outer atmosphere",
+                "display": "430°C"
+              },
+              {
+                "text": "High pressure Ice VII",
+                "display": "Deep mantle"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "The pressure forces the energetic steam molecules together.",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "Hot steam",
+            "to_label": "Compressed water"
+          },
+          {
+            "type": "footage",
+            "say": "It squeezes them so violently that they can no longer move around or slide past one another.",
+            "query": "hydraulic press crushing metal close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "Thermal heat tries to push them apart,",
+            "query": "fire flame burning close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "say": "but gravity locks the water molecules into a dense solid grid.",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "from_label": "Disordered state",
+            "to_label": "Ice-VII grid"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists call this super-dense state Ice-Seven.",
+            "query": "diamond anvil cell laboratory close",
+            "view": "close",
+            "label": "Ice-VII Experiment",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "It is a form of ice that stays frozen even while glowing red-hot.",
+            "query": "glowing hot metal ingot red close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "The planet burns in heat, yet its crushing weight holds its solid frozen floor together.",
+            "shot": "layers",
+            "body": "exoplanet",
+            "labels": [
+              "Hot Atmosphere",
+              "Ice-Seven Mantle",
+              "Rocky Core"
+            ],
+            "on": [
+              "burns",
+              "crushing",
+              "floor"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Would you visit a world made of burning ice?",
+            "query": "glowing ice crystal laboratory close",
+            "view": "close",
+            "other": "",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "HOT BURNING ICE",
+          "badge": "800°F",
+          "body": "exoplanet",
+          "strong": "BURNING",
+          "picture": "glowing ice crystal",
+          "scene": {
+            "shot": "planet",
+            "body": "exoplanet"
+          }
+        },
+        "thumbnail2": {
+          "text": "IMPOSSIBLE ICE WORLD",
+          "badge": "22 Earths",
+          "body": "exoplanet",
+          "strong": "IMPOSSIBLE",
+          "picture": "glacier ice",
+          "scene": {
+            "shot": "layers",
+            "body": "exoplanet"
+          }
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "https://www.flickr.com/photos/gails_pictures/ (CC BY 2.0), Calving of Margerie Glacier video.webm",
+          "Christine Zenino  from Chicago, US (CC BY 2.0), Greenland Ice (4018284492)",
+          "Kylerush (CC BY 3.0), Dawes-glacier-kr",
+          "ESA/Webb, NASA &amp; CSA, M. Reiter Acknowledgement: M. H. Özsaraç (CC BY 4.0), Webb opens a Treasure Chest filled with stars (potm2607a).webm",
+          "Shixart1985 (CC BY 2.0), Pot of boiling water on the stove",
+          "Joergsam (CC BY-SA 4.0), Island Konungshver Geysir Haukadalur 2019.mpg",
+          "ESO/A. R. G. do Brito do Vale et al. (CC BY 4.0), A cosmic hawk and its baby stars (potw2609a)",
+          "ESO/UKIDSS and Palomar Observatory Sky S (CC BY 4.0), Brown dwarf candidates in the Pleiades cluste",
+          "Ram samudrala (CC BY 4.0), Eternal flame falls 2",
+          "ESO/Koraljka Muzic (University of Lisbon (CC BY 4.0), Billions of new neighbours?",
+          "europeanspaceagency (CC BY 4.0), Webb- Dwarf stars in a glittering sky (549933",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 491,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 495,
+      "video_file_id": "BAACAgUAAxkDAAIB72syY7IQqX-0ZgpBM4NcTaghnecLAAK7JwACvG-YVUtI1oDUOzraPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-28T10:42:45+00:00"
-      }
+        "requested": "2026-12-28T10:42:45+00:00",
+        "file_id": "CQACAgUAAxkDAAIB7WsyWsJD8d1EL6x5eLT3NMan97sEAAKvJwACvG-YVZ7hbWbB0GLLPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB7WsyWsJD8d1EL6x5eLT3NMan97sEAAKvJwACvG-YVZ7hbWbB0GLLPQQ",
+      "video_run": "52298621634",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB8GsyY7SAdSydBv0hfwJuiveLaKPCAAK8JwACvG-YVbpgC7AHMDDWPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB8WsyY7XWC5djuFyKqBaOe417fifHAAK9JwACvG-YVaMEf-c3zEW3PQQ"
     }
   },
   "reading": {
