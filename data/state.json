@@ -14492,7 +14492,7 @@
     },
     "57": {
       "id": "57",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T00:11:21+00:00",
       "script": {
         "topic": "TRAPPIST-1 system exoplanets",
@@ -14538,18 +14538,260 @@
         "sources": [
           "https://en.wikipedia.org/wiki/TRAPPIST-1e",
           "https://en.wikipedia.org/wiki/TRAPPIST-1g"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "night sky time-lapse",
+            "view": "wide",
+            "say": "আপনি যদি রাতের আকাশে চোখ রাখেন,",
+            "body": "exoplanet",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "say": "তবে সেখানে দেখতে পান কেবল একটি চাঁদ"
+          },
+          {
+            "type": "footage",
+            "query": "deep space",
+            "view": "wide",
+            "say": "আর দূরে ছোট কিছু তারা।",
+            "body": "exoplanet",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "say": "কিন্তু ভাবুন তো, আমাদের সৌরজগতের বাইরে এমন এক ভিনগ্রহ আছে,",
+            "center": "red_star",
+            "orbiter": "exoplanet"
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "exoplanet",
+            "ratio": 6.0,
+            "small_label": "পৃথিবী",
+            "big_label": "ভিনগ্রহ",
+            "say": "যেখানকার আকাশে তাকালে আপনি একসঙ্গে দেখতে পাবেন আরও ছয়টি বিশালাকার পৃথিবীকে!"
+          },
+          {
+            "type": "footage",
+            "query": "exoplanet illustration",
+            "view": "wide",
+            "say": "এই অদ্ভুত সৌরজগতের নাম টিট্রাপিস্ট-ওয়ান বা TRAPPIST-ওয়ান।",
+            "body": "exoplanet",
+            "other": ""
+          },
+          {
+            "type": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "আমাদের পৃথিবী",
+            "to_label": "TRAPPIST-1",
+            "say": "আমাদের পৃথিবী থেকে এই জগৎটি চল্লিশ আলোকবর্ষ দূরে গভীর মহাকাশে লুকিয়ে আছে।"
+          },
+          {
+            "type": "footage",
+            "query": "rocket launch",
+            "say": "এই দূরত্বের মানে হলো, বর্তমানের দ্রুতগতির রকেটেও সেখানে পৌঁছাতে আপনার সময় লাগবে প্রায় চার লাখ বছর।",
+            "body": "exoplanet",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "say": "এই সিস্টেমে একটি মাত্র ছোট্ট তারা রয়েছে, যাকে কেন্দ্র করে ঘুরছে সাতটি পাথুরে গ্রহ।"
+          },
+          {
+            "type": "compare",
+            "small": "sun",
+            "big": "red_star",
+            "ratio": 1.2,
+            "small_label": "সূর্য",
+            "big_label": "লাল তারা",
+            "say": "তারাটি আমাদের সূর্যের মতো বিশাল নয়, বরং আকারে আমাদের বৃহস্পতি গ্রহের চেয়ে সামান্য একটু বড়।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "তারাটি ভীষণ ঠান্ডা এবং লাল রঙের, যার কারণে এর ভেতরের আলো আমাদের দুপুরের রোদের চেয়ে অনেক অনুজ্জ্বল ও ম্লান দেখায়।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তারার কাছাকাছ",
+                "icon": "🔴"
+              },
+              {
+                "text": "সাতটি গ্রহ",
+                "icon": "🪐"
+              },
+              {
+                "text": "লাইন ধরে ঘুরচ্ছে",
+                "icon": "🔄"
+              }
+            ],
+            "say": "তারাটির খুব কাছাকাছি এই সাতটি গ্রহ একটির পেছনে আরেকটি লাইন ধরে ঘুরছে।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "চাঁদের চেয়ে বড়",
+                "icon": "🌞"
+              },
+              {
+                "text": "পাশের গ্রহ",
+                "icon": "🌏"
+              }
+            ],
+            "say": "গ্রহগুলো এতটাই কাছাকাছি কক্ষপথে ঘুরছে যে, আপনি যদি তার কোনো একটির মাটিতে দাঁড়িয়ে অন্য গ্রহের দিকে তাকান, তবে সেগুলোকে আমাদের চাঁদের চেয়েও অনেক বড় এবং উজ্জ্বল দেখাবে।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "রাতের আকাশ",
+                "icon": "🌆"
+              },
+              {
+                "text": "গ্রহের গোলীয় রূপ",
+                "icon": "🌏"
+              },
+              {
+                "text": "খালি চোখে দেখা",
+                "icon": "👁️"
+              }
+            ],
+            "say": "রাতের আকাশে পাশের গ্রহগুলোর গোলীয় রূপ খালি চোখে স্পষ্ট দেখা যাবে।"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "একটি গ্রহ থেকে অন্য গ্রহে যাওয়ার দূরত্ব অনেক বেশি হওয়ায়, সেখানে যেতে উন্নত রকেটের প্রয়োজন হবে।"
+          },
+          {
+            "type": "body",
+            "say": "বিজ্ঞানীরা মনে করেন, এই গ্রহগুলোর কোনো কোনোটিতে তরল পানির বিশাল সমুদ্র থাকতে পারে।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "stormy clouds dark",
+            "view": "wide",
+            "say": "তবে এই জগতের একটি অদ্ভুত বিপদ রয়েছে, যার কারণে এখানকার জীবন বাঁচা অসম্ভব হতে পারে।",
+            "body": "exoplanet",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তারার কাছে",
+                "icon": "🔴"
+              },
+              {
+                "text": "জাঁটে গেছে",
+                "icon": "🤝"
+              },
+              {
+                "text": "সব সময় মুখ",
+                "icon": "🌝"
+              }
+            ],
+            "say": "তারাটির খুব কাছে থাকায় গ্রহগুলো এমনভাবে আটকে গেছে যে, তাদের একটি পিঠ সব সময় ভিনগ্রহের সেই লাল তারার দিকে মুখ করে থাকে।"
+          },
+          {
+            "type": "body",
+            "say": "এর ফলে গ্রহটির একপাশে চিরস্থায়ী ঝলসানো রোদ আর অন্যপাশে চিরকালের জমাট অন্ধকার বরফ জমে থাকে।",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "শুধু মাঝের সরু একটি বৃত্তাকার রেখায় তাপমাত্রা এমন থাকে যা বেঁচে থাকার উপযোগী হতে পারে।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সাতটি পৃথিবী",
+                "icon": "🌍"
+              },
+              {
+                "text": "এচনা প্রাণ",
+                "icon": "👽"
+              }
+            ],
+            "say": "ভিনগ্রহের এই সাতটি পৃথিবীর মধ্যে কি তবে সত্যিই কোনো অচেনা প্রাণের অস্তিত্ব লুকিয়ে আছে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "৭টি পৃথিবী আকাশে",
+          "badge": "৪০ আলোকবর্ষ দূরে",
+          "body": "exoplanet",
+          "strong": "পৃথিবী",
+          "picture": "exoplanet illustration",
+          "scene": {
+            "shot": "planet",
+            "body": "exoplanet"
+          }
+        },
+        "thumbnail2": {
+          "text": "চাঁদের চেয়েও বড়",
+          "badge": "সাতটি গ্রহ",
+          "body": "red_star",
+          "strong": "বড়",
+          "picture": "deep space",
+          "scene": {
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet"
+          }
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Universal",
+        "credits": [
+          "ESO (CC BY 4.0), ESOcast 150 Light.webm",
+          "Jeffrey Beach (CC BY 3.0), Moon Close Up (Free to Use Stock Video Footage).webm",
+          "James Webb Space Telescope (CC BY 4.0), Webb Narrows Atmospheric Possibilities for Ea",
+          "ESO (CC BY 3.0), ESO OGLE-2005-BLG-390Lb",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 939,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 943,
+      "video_file_id": "BAACAgUAAxkDAAIDr2sxxg2xTgezL6vvNe8u_5NP65iiAAJ7KgACHu-RVQXhHcmQftm6PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-28T00:11:23+00:00"
-      }
+        "requested": "2026-12-28T00:11:23+00:00",
+        "file_id": "CQACAgUAAxkDAAIDrWsxvJH695fGXPmb_LRG81F41PsiAAJpKgACHu-RVW2Qan6N_AQDPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDrWsxvJH695fGXPmb_LRG81F41PsiAAJpKgACHu-RVW2Qan6N_AQDPQQ",
+      "video_run": "52203329927",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDsGsxxg-0ztWVKz_tcRoLvu0PjY6jAAJ8KgACHu-RVSHabtb4IbUQPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDsWsxxhCmtGGLs63_948KaJY8kfN-AAJ9KgACHu-RVan2aJIIRbedPQQ"
     }
   },
   "settings": {
