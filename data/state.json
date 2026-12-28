@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818185,
+  "telegram_offset": 284818186,
   "next_job_id": 59,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -14797,7 +14797,7 @@
     },
     "58": {
       "id": "58",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T05:19:36+00:00",
       "script": {
         "topic": "Pulsar PSR B1257+12 and its planets",
@@ -15096,7 +15096,7 @@
       "script_msg_id": 950,
       "video_msg_id": 954,
       "video_file_id": "BAACAgUAAxkDAAIDumsyBdqxL4-zuuvDUFG2v1CxXwk7AAMlAAJ9ypFV9ONdT4pG8No9BA",
-      "youtube_id": null,
+      "youtube_id": "L8kJLLFHjlU",
       "parts": [],
       "part_voices": {},
       "clone": {
