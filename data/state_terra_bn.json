@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383656,
+  "telegram_offset": 824383657,
   "next_job_id": 41,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -11964,7 +11964,7 @@
     },
     "40": {
       "id": "40",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T10:40:28+00:00",
       "script": {
         "topic": "The Iron-Armored Snail of the Deep Ocean",
@@ -12392,7 +12392,7 @@
       "script_msg_id": 429,
       "video_msg_id": 433,
       "video_file_id": "BAACAgUAAxkDAAIBsWsyX88JBxON3xOhpd4XFMYPDMg9AALPKQACB6WQVXzYFVCCMvjPPQQ",
-      "youtube_id": null,
+      "youtube_id": "van7Jg6UqKU",
       "parts": [],
       "part_voices": {},
       "clone": {
