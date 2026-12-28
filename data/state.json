@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818184,
-  "next_job_id": 57,
+  "next_job_id": 58,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -57,14 +57,10 @@
     "Kessler Syndrome and the Danger of Space Debris",
     "The mystery of Planet Nine",
     "The runaway star AE Aurigae",
-    "Shoemaker-Levy 9 Comet Impact on Jupiter"
+    "Shoemaker-Levy 9 Comet Impact on Jupiter",
+    "TRAPPIST-1 system exoplanets"
   ],
   "slots_done": {
-    "2026-12-21": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-22": [
       "06:10",
       "11:10",
@@ -94,6 +90,9 @@
       "06:10",
       "11:10",
       "16:10"
+    ],
+    "2026-12-28": [
+      "06:10"
     ]
   },
   "jobs": {
@@ -14490,6 +14489,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDpWsxD3P8Leph4sJdcrAYtNVQK_QeAAKrKQACHu-RVXqUOYnpXXkyPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDpmsxD3S_vZyGCHZwG54HX4m-GsAeAAKsKQACHu-RVQpVUCVxHzT6PQQ"
+    },
+    "57": {
+      "id": "57",
+      "status": "cloning",
+      "created": "2026-12-28T00:11:21+00:00",
+      "script": {
+        "topic": "TRAPPIST-1 system exoplanets",
+        "nearest": "K2-18b Ocean Planet Life Signature",
+        "repeat": "no",
+        "titles": [
+          "চাঁদের চেয়েও বড় সাতটি গ্রহ আকাশে ঝুললে কেমন দেখাত?",
+          "পৃথিবীর ঠিক পাশের এক সৌরজগতে আকাশে ভাসে অন্য ছয় পৃথিবী!",
+          "একটি আকাশ যেখানে একসঙ্গে দেখা মেলে সাতটি পৃথিবীর!"
+        ],
+        "thumbnail_ideas": [
+          "A massive rocky exoplanet filling half the dark night sky with six other smaller glowing planets beside it, bold yellow Bangla text '৭টি পৃথিবী'",
+          "A person standing on a rocky red alien ground looking up at a gigantic ringed planet and three smaller worlds in a twilight sky"
+        ],
+        "script": "আপনি যদি রাতের আকাশে চোখ রাখেন, তবে সেখানে দেখতে পান কেবল একটি চাঁদ আর দূরে ছোট কিছু তারা। কিন্তু ভাবুন তো, আমাদের সৌরজগতের বাইরে এমন এক ভিনগ্রহ আছে, যেখানকার আকাশে তাকালে আপনি একসঙ্গে দেখতে পাবেন আরও ছয়টি বিশালাকার পৃথিবীকে! এই অদ্ভুত সৌরজগতের নাম টিট্রাপিস্ট-ওয়ান বা TRAPPIST-ওয়ান। আমাদের পৃথিবী থেকে এই জগৎটি চল্লিশ আলোকবর্ষ দূরে গভীর মহাকাশে লুকিয়ে আছে। এই দূরত্বের মানে হলো, বর্তমানের দ্রুতগতির রকেটেও সেখানে পৌঁছাতে আপনার সময় লাগবে প্রায় চার লাখ বছর। এই সিস্টেমে একটি মাত্র ছোট্ট তারা রয়েছে, যাকে কেন্দ্র করে ঘুরছে সাতটি পাথুরে গ্রহ। তারাটি আমাদের সূর্যের মতো বিশাল নয়, বরং আকারে আমাদের বৃহস্পতি গ্রহের চেয়ে সামান্য একটু বড়। এই তারাটি ভীষণ ঠান্ডা এবং লাল রঙের, যার কারণে এর ভেতরের আলো আমাদের দুপুরের রোদের চেয়ে অনেক অনুজ্জ্বল ও ম্লান দেখায়। তারাটির খুব কাছাকাছি এই সাতটি গ্রহ একটির পেছনে আরেকটি লাইন ধরে ঘুরছে। গ্রহগুলো এতটাই কাছাকাছি কক্ষপথে ঘুরছে যে, আপনি যদি তার কোনো একটির মাটিতে দাঁড়িয়ে অন্য গ্রহের দিকে তাকান, তবে সেগুলোকে আমাদের চাঁদের চেয়েও অনেক বড় এবং উজ্জ্বল দেখাবে। রাতের আকাশে পাশের গ্রহগুলোর গোলীয় রূপ খালি চোখে স্পষ্ট দেখা যাবে। একটি গ্রহ থেকে অন্য গ্রহে যাওয়ার দূরত্ব অনেক বেশি হওয়ায়, সেখানে যেতে উন্নত রকেটের প্রয়োজন হবে। বিজ্ঞানীরা মনে করেন, এই গ্রহগুলোর কোনো কোনোটিতে তরল পানির বিশাল সমুদ্র থাকতে পারে। তবে এই জগতের একটি অদ্ভুত বিপদ রয়েছে, যার কারণে এখানকার জীবন বাঁচা অসম্ভব হতে পারে। তারাটির খুব কাছে থাকায় গ্রহগুলো এমনভাবে আটকে গেছে যে, তাদের একটি পিঠ সব সময় ভিনগ্রহের সেই লাল তারার দিকে মুখ করে থাকে। এর ফলে গ্রহটির একপাশে চিরস্থায়ী ঝলসানো রোদ আর অন্যপাশে চিরকালের জমাট অন্ধকার বরফ জমে থাকে। শুধু মাঝের সরু একটি বৃত্তাকার রেখায় তাপমাত্রা এমন থাকে যা বেঁচে থাকার উপযোগী হতে পারে। ভিনগ্রহের এই সাতটি পৃথিবীর মধ্যে কি তবে সত্যিই কোনো অচেনা প্রাণের অস্তিত্ব লুকিয়ে আছে?",
+        "description": "মহাকাশের টিট্রাপিস্ট-ওয়ান সিস্টেমে রয়েছে এমন সাতটি গ্রহ, যেখানকার আকাশ থেকে পাশের পৃথিবীকে চাঁদের চেয়েও বড় দেখায়। এই অবাক করা ভিনগ্রহের জগৎ সম্পর্কে বিস্তারিত জানুন।",
+        "tags": [
+          "TRAPPIST-1",
+          "Exoplanets",
+          "Alien Worlds",
+          "Space Exploration",
+          "Astronomy Bangla",
+          "মহাকাশ",
+          "ভিনগ্রহ",
+          "সৌরজগৎ",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "night sky with moon",
+          "TRAPPIST-1 system exoplanets art",
+          "red dwarf star",
+          "rocky exoplanet surface",
+          "exoplanet in sky",
+          "alien planet landscape",
+          "alien ocean planet",
+          "tidally locked planet",
+          "alien sunset",
+          "starry night sky",
+          "deep space stars",
+          "alien planet horizon"
+        ],
+        "title": "চাঁদের চেয়েও বড় সাতটি গ্রহ আকাশে ঝুললে কেমন দেখাত?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/TRAPPIST-1e",
+          "https://en.wikipedia.org/wiki/TRAPPIST-1g"
+        ]
+      },
+      "script_msg_id": 939,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-28T00:11:23+00:00"
+      }
     }
   },
   "settings": {
