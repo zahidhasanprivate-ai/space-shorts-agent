@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182664,
-  "next_job_id": 40,
+  "next_job_id": 41,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -40,14 +40,10 @@
     "The Methuselah Star: A star older than the universe",
     "The mystery of stellar cannibalism by blue stragglers",
     "Why Betelgeuse Dimmed: The Great Dimming",
-    "The mystery of the Oh-My-God particle"
+    "The mystery of the Oh-My-God particle",
+    "The mystery of the Cold Spot in the Cosmic Microwave Background"
   ],
   "slots_done": {
-    "2026-12-21": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-22": [
       "06:15",
       "11:15",
@@ -77,6 +73,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-28": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -12864,6 +12863,69 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBz2sxcVQyDHKCN7rAt3UOTipq9AzqAAKxKAACGByRVdUPTx8reyoIPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB0GsxcVbanlKychx6gt9hpglC1JPXAAKyKAACGByRVdB-GcEXze9lPQQ"
+    },
+    "40": {
+      "id": "40",
+      "status": "cloning",
+      "created": "2026-12-28T00:24:15+00:00",
+      "script": {
+        "topic": "The mystery of the Cold Spot in the Cosmic Microwave Background",
+        "nearest": "The Boötes Void: The Emptiest Place in Space",
+        "repeat": "no",
+        "titles": [
+          "Why Is There a Giant Cold Hole in the Universe?",
+          "The Universe Has a Mysterious 1.8 Billion Light Year Cold Spot",
+          "Solving the Mystery of the Cosmic Cold Spot"
+        ],
+        "thumbnail_ideas": [
+          "Cosmic Microwave Background map with a large dark blue circle, 'The Cold Spot'",
+          "Deep space view with a void labeled 'Cold Spot'"
+        ],
+        "script": "You are staring at a map of the entire baby universe, but one patch is shivering. Why is there a colossal, unexplained hole in the heat of space? To understand this, look at the Cosmic Microwave Background. This is the oldest light we can see, left over from just after the Big Bang. It glows with a steady temperature across the whole sky. Think of it like the warmth of a room after the heater turns off. It should be almost perfectly even everywhere. Yet, tucked away in the constellation Eridanus, you find a patch that is unexpectedly chilly. This Cold Spot is over one billion light years across. Imagine a void so big that you could fit ten thousand Milky Way galaxies inside it, side by side. If you were floating in the middle, you would see nothing but emptiness for millions of years of travel. What could cause such a massive drain on the heat of space? One idea is that this is a cosmic supervoid. As light travels through a void, it has to climb out of a gravitational dip. It loses energy as it leaves, causing it to cool down before it reaches your eyes. However, the models suggest this void is not nearly big enough to explain the drop in temperature. That leaves you with a much stranger thought. Could this be the imprint of another universe? Some theorists suggest that our universe bumped into a bubble universe long ago. You can imagine two soap bubbles colliding and leaving a dent on the surface where they touched. This impact would push energy away from the site, leaving the region behind feeling significantly colder than the rest. While we have no proof of other universes, the Cold Spot remains an open wound in our current understanding of physics. It shows us that even after mapping the entire sky, there are still deep mysteries hiding in the dark. Could this hole be evidence of a multiverse outside our own?",
+        "description": "Deep in the cosmic background radiation lies a massive, unexplained temperature drop known as the Cold Spot. Explore the leading theories behind this cosmic mystery, from supervoids to the potential signatures of a collision with another universe.",
+        "tags": [
+          "Astronomy",
+          "Space",
+          "Cosmology",
+          "Cold Spot",
+          "Universe",
+          "Big Bang",
+          "Multiverse",
+          "CMB",
+          "Science",
+          "Physics",
+          "Void"
+        ],
+        "image_queries": [
+          "Cosmic Microwave Background map",
+          "Baby universe",
+          "Constellation Eridanus",
+          "Deep space",
+          "Milky Way galaxy",
+          "Gravitational lens",
+          "Light spectrum",
+          "Soap bubbles",
+          "Bubble universe",
+          "Cosmic void",
+          "Telescope night sky",
+          "Space mystery"
+        ],
+        "title": "Why Is There a Giant Cold Hole in the Universe?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/CMB_cold_spot",
+          "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+        ]
+      },
+      "script_msg_id": 469,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T00:24:17+00:00"
+      }
     }
   },
   "reading": {
