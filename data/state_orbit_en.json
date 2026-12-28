@@ -12866,7 +12866,7 @@
     },
     "40": {
       "id": "40",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T00:24:15+00:00",
       "script": {
         "topic": "The mystery of the Cold Spot in the Cosmic Microwave Background",
@@ -12914,18 +12914,265 @@
         "sources": [
           "https://en.wikipedia.org/wiki/CMB_cold_spot",
           "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "universe cosmic microwave background wid",
+            "label": "Cosmic Microwave Background",
+            "other": "cosmic microwave background",
+            "view": "wide",
+            "pace": "slow",
+            "say": "You are staring at a map of the entire baby universe, but one patch is shivering.",
+            "body": "universe"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "Why is there a colossal, unexplained hole in the heat of space?"
+          },
+          {
+            "type": "footage",
+            "query": "cosmic microwave background map close",
+            "label": "CMB Radiation",
+            "other": "cosmic microwave background",
+            "view": "close",
+            "say": "To understand this, look at the Cosmic Microwave Background.",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "query": "planck satellite telescope wide",
+            "other": "space telescope",
+            "view": "wide",
+            "say": "This is the oldest light we can see, left over from just after the Big Bang.",
+            "body": "universe"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "It glows with a steady temperature across the whole sky."
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 2.7,
+            "ref_value": 3.0,
+            "display": "2.7 K",
+            "ref_display": "3.0 K",
+            "label": "measured",
+            "ref_label": "average",
+            "say": "Think of it like the warmth of a room after the heater turns off. It should be almost perfectly even everywhere."
+          },
+          {
+            "type": "footage",
+            "query": "night sky constellations orion wide",
+            "label": "Eridanus Constellation",
+            "other": "constellation map",
+            "view": "wide",
+            "say": "Yet, tucked away in the constellation Eridanus, you find a patch that is unexpectedly chilly.",
+            "body": "universe"
+          },
+          {
+            "type": "body",
+            "say": "This Cold Spot is over one billion light years across.",
+            "body": "universe"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "say": "Imagine a void so big that you could fit ten thousand Milky Way galaxies inside it, side by side.",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "galaxy",
+            "from_label": "Edge",
+            "to_label": "Center",
+            "say": "If you were floating in the middle, you would see nothing but emptiness for millions of years of travel."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "universe",
+            "say": "What could cause such a massive drain on the heat of space?"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "exoplanet",
+            "say": "One idea is that this is a cosmic supervoid."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "exoplanet",
+            "say": "As light travels through a void, it has to climb out of a gravitational dip."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "Void Core",
+              "body": "galaxy"
+            },
+            "to": {
+              "text": "Observer",
+              "body": "universe"
+            },
+            "label": "Energy Loss",
+            "say": "It loses energy as it leaves, causing it to cool down before it reaches your eyes."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "say": "However, the models suggest this void is not nearly big enough to explain the drop in temperature.",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "query": "quantum physics laboratory experiment",
+            "label": "Theoretical Physics",
+            "other": "physics lab",
+            "view": "close",
+            "say": "That leaves you with a much stranger thought.",
+            "body": "universe"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Our Universe",
+                "icon": "🌌"
+              },
+              {
+                "text": "Parallel Bubble",
+                "icon": "🫧"
+              }
+            ],
+            "say": "Could this be the imprint of another universe?"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Bubble universe",
+                "icon": "🫧"
+              },
+              {
+                "text": "Ancient collision",
+                "icon": "💥"
+              },
+              {
+                "text": "Cosmic imprint",
+                "icon": "🌀"
+              }
+            ],
+            "say": "Some theorists suggest that our universe bumped into a bubble universe long ago."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Bubble collision",
+                "icon": "🫧"
+              },
+              {
+                "text": "Energy pushed away",
+                "icon": "⚡"
+              },
+              {
+                "text": "Colder region left",
+                "icon": "❄️"
+              }
+            ],
+            "say": "You can imagine two soap bubbles colliding and leaving a dent on the surface where they touched."
+          },
+          {
+            "type": "shot",
+            "shot": "collision",
+            "say": "This impact would push energy away from the site, leaving the region behind feeling significantly colder than the rest."
+          },
+          {
+            "type": "footage",
+            "query": "deep space stars wide",
+            "label": "Deep Space",
+            "other": "star field",
+            "view": "wide",
+            "pace": "slow",
+            "say": "While we have no proof of other universes, the Cold Spot remains an open wound in our current understanding of physics.",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "query": "astronomer telescope dome wide",
+            "label": "Observatory Dome",
+            "other": "telescope dome",
+            "view": "wide",
+            "say": "It shows us that even after mapping the entire sky, there are still deep mysteries hiding in the dark.",
+            "body": "universe"
+          },
+          {
+            "type": "footage",
+            "query": "deep field Hubble telescope",
+            "label": "Deep Space Field",
+            "other": "galaxy cluster",
+            "view": "wide",
+            "say": "Could this hole be evidence of a multiverse outside our own?",
+            "body": "universe"
+          }
+        ],
+        "thumbnail": {
+          "text": "A GIANT HOLE",
+          "badge": "1 billion light years",
+          "body": "universe",
+          "strong": "HOLE",
+          "picture": "Cosmic Microwave Background map"
+        },
+        "thumbnail2": {
+          "text": "COLDEST PLACE",
+          "badge": "billion light years",
+          "body": "galaxy",
+          "strong": "COLDEST",
+          "picture": "deep space void"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Hillary Mathis/NOIRLab/ NSF /AURA (CC BY 4.0), NGC 1232 in Eridanus (noao-ngc1232)",
+          "Beatriz.V1.0 (CC BY 4.0), Telescopio QUBIC (Q-U Bolometric Interferomet",
+          "Uros Seljak (CC BY 4.0), B mode in microwave sky",
+          "bgwashburn (CC BY 2.0), Meteor, nebula, and galaxy (53117379475)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 469,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 473,
+      "video_file_id": "BAACAgUAAxkDAAIB2WsxyawGgf7zxq22zPHjlFH2_bpcAAL4KAACGByRVbXlhYytZJBqPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-28T00:24:17+00:00"
-      }
+        "requested": "2026-12-28T00:24:17+00:00",
+        "file_id": "CQACAgUAAxkDAAIB12sxwW9-sE2Qk2tj2xU-paX05nWLAALgKAACGByRVUR9IisqQU0PPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB12sxwW9-sE2Qk2tj2xU-paX05nWLAALgKAACGByRVUR9IisqQU0PPQQ",
+      "video_run": "52205614639",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB2msxya4C14ts-cGmJOd51PMho1k_AAL5KAACGByRVbCE7_RbMXxKPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB22sxya_oSxxSNTzp2lItgHnKBh1qAAL6KAACGByRVTC7DYTvMSzlPQQ"
     }
   },
   "reading": {
