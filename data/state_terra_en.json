@@ -14148,7 +14148,7 @@
     },
     "42": {
       "id": "42",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T10:50:05+00:00",
       "script": {
         "topic": "The Exploding Sandbox Tree",
@@ -14195,18 +14195,418 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Exploding_tree",
           "https://en.wikipedia.org/wiki/Hura_crepitans"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "A dry wooden fruit high in the jungle canopy",
+            "query": "rainforest canopy treetops",
+            "view": "wide",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "suddenly detonates with the deafening crack of a shotgun.",
+            "query": "sandbox tree exploding pod",
+            "view": "close",
+            "pace": "fast",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Jagged wooden shrapnel blasts through the humid air at seventy meters per second,",
+            "show": "meter",
+            "what": "speed",
+            "value": 70.0,
+            "ref_value": 15.0,
+            "display": "70 m/s",
+            "ref_display": "15 m/s",
+            "label": "Seed speed",
+            "ref_label": "Car speed",
+            "on": [
+              "seventy"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "fast enough to smash through a car window and injure anyone nearby.",
+            "query": "shattered glass impact",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How does a silent, rooted plant build a mechanical hand grenade out of plain wood and sap?",
+            "query": "sandbox tree trunk bark",
+            "view": "reveal",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "To uncover this secret, you must look up sixty meters into the rainforest canopy,",
+            "show": "section",
+            "kind": "air",
+            "items": [
+              {
+                "text": "Canopy top",
+                "display": "60 m"
+              },
+              {
+                "text": "Jungle ground",
+                "display": "0 m"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "a height greater than a twelve-story apartment building.",
+            "query": "tall rainforest tree height",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This is the sandbox tree,",
+            "query": "Hura crepitans tree canopy",
+            "label": "Sandbox Tree",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "armored from base to crown with thousands of dark, dagger-sharp spikes",
+            "query": "spiky tree trunk detail",
+            "view": "close",
+            "mark": "arrow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that ooze venomous sap.",
+            "query": "tree sap dripping bark",
+            "view": "close",
+            "mark": "warning",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Every summer, branches on this spiked giant produce hard, ribbed fruits",
+            "query": "sandbox tree fruit pod",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "that look just like miniature pumpkins.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Pumpkin",
+                "icon": "🎃"
+              },
+              {
+                "text": "Fruit pod",
+                "icon": "🌰"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Inside each little pumpkin rest sixteen flat seeds, cradled tightly in separate wooden chambers.",
+            "show": "share",
+            "value": 16.0,
+            "display": "16 seeds",
+            "label": "Chambers",
+            "on": [
+              "sixteen"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Most fruit trees hire hungry birds or fruit bats to carry their precious seeds away.",
+            "query": "fruit bat eating fruit",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This tree refuses to trust animals, choosing instead to build its own catapult.",
+            "query": "ancient catapult mechanism",
+            "view": "wide",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The secret hides inside the microscopic grain of the fruit wall itself.",
+            "query": "microscope plant cell structure",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Wood is made of long cellulose fibers,",
+            "query": "wood fibers microscopic view",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "and in this fruit, those fibers grow in two conflicting directions.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The outer layer wraps sideways around the shell,",
+            "query": "plant outer shell fibers",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "while the inner layer runs straight up and down.",
+            "query": "plant inner cell layer",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "As weeks pass, the brutal tropical sun bakes the canopy and saps moisture from the ripening shell.",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Fruit shell",
+              "icon": "🌰"
+            },
+            "to": {
+              "text": "Hot sun",
+              "icon": "☀️"
+            },
+            "label": "Evaporation",
+            "on": [
+              "moisture"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Water evaporates, forcing the outer fibers to shrink tightly like dried leather.",
+            "query": "dried cracked plant pod",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The inner layer stays rigid and refuses to give an inch.",
+            "query": "hard wood grain texture",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Because the two layers fight against each other, mechanical strain builds up inside the wooden walls.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You can picture bending a heavy hunting bow until your arms tremble with exhaustion.",
+            "query": "archer pulling hunting bow",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The tree holds that immense elastic energy behind microscopic seams of natural glue.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Sun baking",
+                "icon": "☀️"
+              },
+              {
+                "text": "Tension build",
+                "icon": "⚡"
+              },
+              {
+                "text": "Glued seam",
+                "icon": "🔒"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Once the wood dries past a critical tipping point,",
+            "query": "cracking dry wood seam",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "those glued joints rip apart in less than one millisecond.",
+            "show": "meter",
+            "what": "time",
+            "value": 1.0,
+            "ref_value": 1000.0,
+            "display": "1 ms",
+            "ref_display": "1000 ms",
+            "label": "Pop time",
+            "ref_label": "Eye blink",
+            "on": [
+              "millisecond"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The pumpkin disintegrates violently,",
+            "query": "exploding seed pod slow motion",
+            "view": "close",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "releasing all that locked tension in a blinding flash of kinetic energy.",
+            "query": "high speed burst explosion",
+            "view": "close",
+            "pace": "fast",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Each flat seed launches across the forest floor,",
+            "query": "flying plant seed motion",
+            "view": "follow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "cutting through leaves while traveling up to one hundred meters away.",
+            "query": "rainforest floor leaves",
+            "view": "wide",
+            "value": "100 m",
+            "on": [
+              "hundred"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "That single blast hurls seeds across nearly the entire length of a professional soccer field.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Seed throw",
+                "display": "100",
+                "icon": "🌱"
+              },
+              {
+                "text": "Soccer field",
+                "display": "105",
+                "icon": "⚽"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "By flinging its offspring past the dense shadow of its own leaves,",
+            "query": "sunlight through jungle canopy",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "the tree guarantees they land in open, sunny clearings.",
+            "query": "sunny forest clearing sprout",
+            "view": "reveal",
+            "mark": "check",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare walk underneath this tree on a scorching afternoon?",
+            "query": "hiker in tropical rainforest",
+            "view": "wide",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "EXPLODING TREE BOMB",
+          "badge": "70 m/s!",
+          "body": "earth",
+          "strong": "BOMB",
+          "picture": "sandbox tree fruit"
+        },
+        "thumbnail2": {
+          "text": "NATURE'S HAND GRENADE",
+          "badge": "100 m blast",
+          "body": "earth",
+          "strong": "GRENADE",
+          "picture": "sandbox tree pod"
+        },
+        "mood": "tense",
+        "setting": "forest",
+        "music": "Stay the Course",
+        "credits": [
+          "Robert Kerton,  CSIRO (CC BY 3.0), CSIRO ScienceImage 1336 Rainforest Canopy",
+          "Ben Sutherland (CC BY 2.0), Rainforest canopy",
+          "M108t (CC BY 4.0), Hura crepitans fruit in Tropical and Subtropi",
+          "MatthewHoobin (CC BY-SA 4.0), Sunshine the little golden-mantled flying fox (Pteropus pumilus) from ",
+          "Alexkom000 (CC BY 4.0), 2024-10-09 Alghero, reconstructed wooden cata",
+          "Ruberti C, Barizza E, Bodner M, La Rocca N, De Michele R, Carimi F, Schiavo F, Z (CC BY 4.0), Mitochondria-Change-Dynamics-and-Morphology-during-Grapevine-Leaf-Sene",
+          "Simon Whitehead  from Australia (CC BY 2.0), Closing in",
+          "C13m3n7 (CC BY 4.0), Man combing Henequen fibers",
+          "Willem van Aken,  CSIRO (CC BY 3.0), CSIRO ScienceImage 3731 Tropical rainforest c",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 456,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 460,
+      "video_file_id": "BAACAgUAAxkDAAIBzGsyZ7BNnColeaCrjPxVOOr279xcAAJ5IQACQpOQVbTcDRI3w8E9PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-28T10:50:07+00:00"
-      }
+        "requested": "2026-12-28T10:50:07+00:00",
+        "file_id": "CQACAgUAAxkDAAIBymsyWhblDe0K7cJk-TDQtkZuotvoAAJcIQACQpOQVUA3wjZv6aP6PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBymsyWhblDe0K7cJk-TDQtkZuotvoAAJcIQACQpOQVUA3wjZv6aP6PQQ",
+      "video_run": "52298123254",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBzWsyZ7GlSHF2gvcPUU5GSjZbDKdlAAJ6IQACQpOQVQoZvUZMc40QPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBzmsyZ7JhnAxpDPLUrZZzsIUFNivWAAJ7IQACQpOQVcJGi6ds9N9YPQQ"
     }
   },
   "learned": 739974
