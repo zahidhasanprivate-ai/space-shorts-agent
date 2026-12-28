@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383655,
-  "next_job_id": 39,
+  "next_job_id": 40,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -39,7 +39,8 @@
     "The subterranean River of Puerto Princesa",
     "The self-healing properties of the resilient Tardigrade",
     "The Morning Glory Roll Clouds of Australia",
-    "The Immortal Immortalization of the Cicada"
+    "The Immortal Immortalization of the Cicada",
+    "The persistent circular storms of the eye of the Sahara"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -73,7 +74,8 @@
       "16:25"
     ],
     "2026-12-28": [
-      "06:25"
+      "06:25",
+      "11:25"
     ]
   },
   "jobs": {
@@ -11643,6 +11645,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBnGsxzKDAShsDXDv3a_4TsZkg3RXyAAIwIwACsGuQVXOmVu5-Tz0DPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBnWsxzKQidpTvpdX-7gUpIJOUwWSIAAIxIwACsGuQVQYWw9HhlMSoPQQ"
+    },
+    "39": {
+      "id": "39",
+      "status": "cloning",
+      "created": "2026-12-28T05:28:58+00:00",
+      "script": {
+        "topic": "The persistent circular storms of the eye of the Sahara",
+        "nearest": "The Morning Glory Roll Clouds of Australia",
+        "repeat": "no",
+        "titles": [
+          "সাহারা মরুভূমির মাঝখানে এই রহস্যময় চোখের রহস্য কী?",
+          "মহাকাশ থেকেও দেখা যায় সাহারার বিশাল এক চোখের ছবি",
+          "রিচাত স্ট্রাকচার: পৃথিবীর কপালে এক বিশালাকার প্রাকৃতিক ক্ষত"
+        ],
+        "thumbnail_ideas": [
+          "The Richat Structure aerial view, blue/gold contrast, 'মরুভূমির বিশাল চোখ'",
+          "Satellite view of the Sahara Eye, high detail, 'ভুতুড়ে বালির শহর'"
+        ],
+        "script": "আপনি কি জানেন, সাহারা মরুভূমির বুকে লুকিয়ে আছে এক বিশালাকার চোখ যা মহাকাশ থেকেও স্পষ্ট দেখা যায়? পঞ্চাশ কিলোমিটার চওড়া এই গোলকধাঁধাটি কীভাবে তৈরি হলো? এটি কোনো প্রাচীন আগ্নেয়গিরি নাকি কোনো মহাজাগতিক উল্কাপাত? এর নাম রিচাত স্ট্রাকচার। আপনি যদি এই বিশাল বৃত্তের ওপর দিয়ে উড়ে যান, তবে আপনার মনে হবে আপনি কোনো বিশাল শহরের ধ্বংসাবশেষ দেখছেন। এর প্রতিটি স্তরে স্তরে সাজানো রয়েছে পাললিক শিলা এবং পাথরের স্তর। ঠিক যেন পেঁয়াজের খোসা ছাড়ানোর মতো একেকটি রিং। বিজ্ঞানীরা দীর্ঘদিন ধরে ভেবেছিলেন হয়তো কোনো বড় উল্কা এখানে আঘাত করেছিল। কিন্তু অবাক করা বিষয় হলো, এই পাথরের স্তরে উল্কাপাতের কোনো চিহ্ন নেই। আসলে এই গঠনটি তৈরি হয়েছে পৃথিবীর পেটের ভেতরের এক রহস্যময় চাপে। আজ থেকে প্রায় দশ কোটি বছর আগে মাটির নিচের গলিত ম্যাগমা ওপরের দিকে উঠে আসতে চেয়েছিল। কিন্তু সেটি বাইরে আসতে পারেনি। ফলে পাহাড়ের মতো বিশাল অংশটি ধীরে ধীরে ওপরে ফুলে উঠল। অনেকটা ময়দা মাখা বলের ওপর আঙুল দিয়ে চাপ দিলে যেমন গর্ত বা উঁচু ঢিবি হয়, ঠিক তেমনি মাটির স্তরগুলো বেঁকে কুঁকড়ে গেল। সময় গড়ানোর সাথে সাথে বাতাস আর বৃষ্টির জল এই নরম শিলাগুলোকে ক্ষয়ে ফেলেছে। শক্ত শিলাগুলো টিকে থাকল আর নরম শিলাগুলো বালি হয়ে উড়ে গেল। আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে নিজের পায়ের নিচের মাটি আর পাথরের এক আশ্চর্য বিন্যাস দেখতে পেতেন। পুরো এলাকাটি লম্বায় প্রায় আপনার বাসার পাঁচ হাজার গুণ বড়। এটি কোনো মানুষের তৈরি শিল্পকর্ম নয়, বরং পৃথিবীর নিজের হাতের কাজ। মাটির গভীরের শক্তি যখন ওপরের শিলাকে বারবার ধাক্কা দেয়, তখন তৈরি হয় এমন অসামান্য সব জ্যামিতিক নকশা। এখন পর্যন্ত বিজ্ঞানীরা এর প্রতিটি রহস্য ভেদ করতে পারেননি। মহাকাশচারীরা আজও এখান থেকে পৃথিবীর ছবি তোলেন, কারণ এমন নিখুঁত বৃত্ত আর কোথাও নেই। ঠিক কোন প্রক্রিয়ায় এই পাথরগুলো এত নিখুঁতভাবে গোল হয়ে সাজাল, তা আজও গবেষণার বিষয়। এই বিশাল চোখের ভেতরে দাঁড়িয়ে আপনি যদি মাটির গভীরের ইতিহাস শুনতে পেতেন, তবে কী হতো?",
+        "description": "সাহারা মরুভূমির মাঝখানে অবস্থিত বিশালাকার চোখের আকৃতির এই রহস্যময় জায়গাটি নিয়ে বিস্তারিত আলোচনা করা হয়েছে। এটি কীভাবে প্রাকৃতিক চাপে তৈরি হলো, তা এই ভিডিওতে সহজভাবে বোঝানো হয়েছে।",
+        "tags": [
+          "Sahara Eye",
+          "Richat Structure",
+          "ভূগোল",
+          "পৃথিবীর রহস্য",
+          "বিজ্ঞান",
+          "Geology",
+          "Desert Mystery",
+          "সাহারা মরুভূমি",
+          "Natural Wonders",
+          "অজানা তথ্য"
+        ],
+        "image_queries": [
+          "Richat Structure satellite view",
+          "Sahara Desert landscape",
+          "geological rock layers",
+          "magma dome diagram",
+          "eroded sandstone cliffs",
+          "aerial view of desert rings",
+          "geology field trip",
+          "sedimentary rock strata",
+          "Earth crust movement",
+          "wind erosion desert",
+          "space view of Earth",
+          "Sahara Eye close up"
+        ],
+        "title": "সাহারা মরুভূমির মাঝখানে এই রহস্যময় চোখের রহস্য কী?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tropical_cyclone",
+          "https://en.wikipedia.org/wiki/Outline_of_oceanography"
+        ]
+      },
+      "script_msg_id": 418,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-28T05:29:00+00:00"
+      }
     }
   },
   "learned": 739974
