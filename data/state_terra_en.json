@@ -13403,7 +13403,7 @@
     },
     "40": {
       "id": "40",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T00:24:39+00:00",
       "script": {
         "topic": "The Fish with a Transparent Head",
@@ -13450,19 +13450,347 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Macropinna",
           "https://en.wikipedia.org/wiki/Barreleye"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "barreleye fish swimming",
+            "view": "close",
+            "say": "Imagine floating through absolute darkness two thousand feet under the ocean surface, when a green light shines inside a fish's totally clear head.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "emerald green eyes",
+            "view": "close",
+            "say": "Two bright emerald spheres stare directly up at you, right through a dome of fluid where a skull should be.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "normal skull",
+                "icon": "🐟"
+              },
+              {
+                "text": "clear fluid dome",
+                "icon": "💧"
+              }
+            ],
+            "say": "How does a fish live with a transparent head, and why did nature lock its glowing green eyes deep inside a liquid dome?"
+          },
+          {
+            "type": "footage",
+            "query": "small fish ocean",
+            "view": "wide",
+            "say": "This is the barreleye fish, an ocean wanderer no longer than a pencil.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "depth",
+            "items": [
+              {
+                "text": "surface",
+                "display": "0 ft",
+                "icon": "🌊",
+                "depth": 0.0
+              },
+              {
+                "text": "Eiffel Tower",
+                "display": "1,000 ft",
+                "icon": "🗼",
+                "depth": 300.0
+              },
+              {
+                "text": "barreleye zone",
+                "display": "2,000 ft",
+                "icon": "🐟",
+                "depth": 600.0
+              }
+            ],
+            "say": "Down here, at depths twice as deep as the Eiffel Tower is tall, sunlight fades to zero."
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "pressure",
+            "value": 50.0,
+            "ref_value": 1.0,
+            "display": "50x",
+            "ref_display": "1x",
+            "label": "ocean pressure",
+            "ref_label": "surface air",
+            "parts": [
+              "1x",
+              "50x"
+            ],
+            "say": "The heavy ocean presses down with pressure fifty times stronger than the air in your room."
+          },
+          {
+            "type": "footage",
+            "query": "deep sea fish swimming",
+            "view": "wide",
+            "pace": "slow",
+            "say": "Most ocean hunters look straight ahead to find food, yet the barreleye floats motionless, suspended like a phantom in the dark.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "fishing net catch",
+            "view": "close",
+            "say": "For decades, scientists only saw dead fish pulled up in fishing nets.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "damaged fish specimen",
+            "view": "close",
+            "say": "Their delicate heads collapsed like shattered glass, leaving two small holes above their mouth that looked like dull eyes.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "collapsed head",
+                "icon": "💥"
+              },
+              {
+                "text": "small mouth holes",
+                "icon": "🕳️"
+              },
+              {
+                "text": "blind belief",
+                "icon": "👁️"
+              }
+            ],
+            "say": "Researchers believed these creatures were almost blind."
+          },
+          {
+            "type": "footage",
+            "query": "submersible underwater camera",
+            "view": "wide",
+            "say": "In 2004, deep-sea cameras filmed a living barreleye swimming peacefully in the twilight zone.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "smelling organs",
+                "icon": "👃"
+              },
+              {
+                "text": "not eyes",
+                "icon": "👁️"
+              }
+            ],
+            "say": "The two spots above its mouth were not eyes at all. They were organs for smelling."
+          },
+          {
+            "type": "footage",
+            "query": "barreleye head close",
+            "view": "close",
+            "say": "Its real eyes sat safe inside a clear, liquid-filled shield covering the top of its head.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "green glowing eyes fish",
+            "view": "close",
+            "say": "These bright green globes face straight upward, watching for faint shadows against the pale water far above.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "eyes looking up",
+                "icon": "👁️"
+              },
+              {
+                "text": "shadow spotted",
+                "icon": "🦑"
+              },
+              {
+                "text": "eyes rotating forward",
+                "icon": "🔄"
+              },
+              {
+                "text": "meal captured",
+                "icon": "🍽️"
+              }
+            ],
+            "say": "Here is how this incredible body functions step by step."
+          },
+          {
+            "type": "footage",
+            "query": "deep sea jellyfish",
+            "view": "wide",
+            "say": "Giant jellyfish drift through the gloom, dragging stinging tentacles as long as a bowling lane.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "small fish inside jellyfish",
+            "view": "close",
+            "say": "Tiny sea animals hide inside those deadly tentacles for protection.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "barreleye tilting body",
+            "view": "close",
+            "say": "When the barreleye spots a shadow overhead, it tilts its dark body upright.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "eyes up",
+              "icon": "🟢"
+            },
+            "to": {
+              "text": "eyes forward",
+              "icon": "🔵"
+            },
+            "label": "smooth rotation",
+            "parts": [
+              "eyes up",
+              "smooth rotation",
+              "eyes forward"
+            ],
+            "say": "The emerald eyes rotate smoothly inside the liquid dome, switching from looking up to facing forward."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "green lenses",
+              "icon": "🟢"
+            },
+            "label": "filtering",
+            "parts": [
+              "sunlight",
+              "filtering",
+              "green lenses"
+            ],
+            "say": "Special green lenses filter out the sunlight coming from above, exposing the faint glow of hidden prey."
+          },
+          {
+            "type": "footage",
+            "query": "fish snapping mouth",
+            "view": "close",
+            "say": "The fish glides upward, snaps its mouth open, and swallows the meal.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "That clear fluid helmet blocks every poison stinger from touching its delicate eye tissue.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "transparent jellyfish tentacles",
+            "view": "close",
+            "say": "Without this transparent armor, the jellyfish would blind the barreleye instantly.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "barreleye fish glowing head",
+            "view": "close",
+            "say": "Nature forged a living helmet so a tiny fish can rob the ocean's most dangerous traps unharmed.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark ocean abyss",
+            "view": "wide",
+            "pace": "slow",
+            "say": "Would you dive into the deep dark to spot this clear-headed creature yourself?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "TRANSPARENT HEAD!",
+          "badge": "2,000 feet deep",
+          "body": "earth",
+          "strong": "TRANSPARENT",
+          "picture": "barreleye fish"
+        },
+        "thumbnail2": {
+          "text": "SEE-THROUGH BRAIN?",
+          "badge": "liquid dome",
+          "body": "earth",
+          "strong": "SEE-THROUGH",
+          "picture": "barreleye fish head"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Willow and the Light",
+        "credits": [
+          "Abhishek Pai Angle (CC BY 3.0), A Fishing Net (110055601)",
+          "Jevuniverse (CC BY 4.0), Traditional wooden canoe interior fishing net",
+          "null (CC BY 4.0), Campagne CYMOR 2 - Prélèvement par la pince d",
+          "null (CC BY 4.0), Campagne CALSUB - Eponge (Porifera) (Ifremer ",
+          "null (CC BY 4.0), Carottier en opération (Ifremer 00547-65932)",
+          "Turkish delight2 (CC BY 4.0), A lot Jellyfish 01",
+          "This video was created by  Andrew Butko . Contact infоrmation - e-mail:  abutko@ (CC BY-SA 4.0), 2023-08-23. Медуза VID 20230823 124628.webm",
+          "This video was created by  Andrew Butko . Contact infоrmation - e-mail:  abutko@ (CC BY-SA 4.0), 2023-08-23. Медуза VID 20230823 124731.webm",
+          "null (CC BY 4.0), Mesure de la température d'un fumeur noir (If",
+          "NOAA's National Ocean Service (CC BY 2.0), Olympic Coast National Marine Sanctuary 2011 ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 434,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 438,
+      "video_file_id": "BAACAgUAAxkDAAIBtmsx72Fqebw1adAOkwESl5AEqUnQAALKJQACYT2QVbIie3wY96iGPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-28T02:42:36+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBtGsx6GPlmdkOzcOugp-MPRs-hiNiAAK2JQACYT2QVYTnSj9ccfTsPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBtGsx6GPlmdkOzcOugp-MPRs-hiNiAAK2JQACYT2QVYTnSj9ccfTsPQQ",
+      "video_run": "52225979389",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBt2sx72KPpydlOaV9wXq0Nw4zBamvAALLJQACYT2QVd29thg_zKtdPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBuGsx72wolakwjrD-giR9S1EWxvSwAALNJQACYT2QVQwfMyd-6i7NPQQ"
     }
   },
   "learned": 739974
