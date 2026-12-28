@@ -13796,7 +13796,7 @@
     },
     "41": {
       "id": "41",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T05:26:05+00:00",
       "script": {
         "topic": "The Everlasting Whirlpool of Saltstraumen",
@@ -13840,18 +13840,309 @@
           "Nutrient rich water",
           "Saltstraumen bridge"
         ],
-        "title": "Why the World's Strongest Whirlpool Spins Here"
+        "title": "Why the World's Strongest Whirlpool Spins Here",
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Saltstraumen whirlpool vortex",
+            "say": "A massive, swirling vortex pulls everything toward the ocean floor with immense rotational force.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Saltstraumen strait Norway",
+            "say": "Why does this narrow strait in Norway create a whirlpool strong enough to swallow a boat?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Arctic tide ocean",
+            "say": "Every six hours, the tide shifts in the Arctic.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "fjord coastline aerial",
+            "say": "A narrow channel connects the open sea to a long fjord.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rising tide channel",
+            "say": "As the tide rises, a massive wall of water rushes toward this tiny opening.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "from": {
+              "text": "open sea",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "narrow channel",
+              "icon": "💧"
+            },
+            "label": "tidal force",
+            "say": "Imagine trying to force the water of a swimming pool through a drinking straw."
+          },
+          {
+            "type": "footage",
+            "query": "strait narrow passage",
+            "say": "The channel is only 150 meters wide.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "football field",
+                "value": 100.0,
+                "display": "100 meters"
+              },
+              {
+                "label": "channel width",
+                "value": 150.0,
+                "display": "150 meters"
+              }
+            ],
+            "say": "That is narrower than the length of one and a half football fields."
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "volume",
+            "value": 400.0,
+            "ref_value": 0.0,
+            "display": "400 million cubic meters",
+            "ref_display": "0",
+            "label": "water passing",
+            "ref_label": "start",
+            "say": "Four hundred million cubic meters of water must pass through this gap in just a few hours."
+          },
+          {
+            "type": "footage",
+            "query": "bottleneck water current",
+            "say": "This creates a bottleneck effect.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "sea level low",
+                "icon": "🌊"
+              },
+              {
+                "text": "sea level high",
+                "display": "2",
+                "icon": "🌊"
+              }
+            ],
+            "say": "The water level on one side becomes two meters higher than the other."
+          },
+          {
+            "type": "footage",
+            "query": "turbulent water surface",
+            "say": "Water does not like to be uneven, so it spills over with incredible speed.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rushing water current",
+            "say": "It moves at 40 kilometers per hour.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "That is as fast as a person running at a full sprint.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater sea floor rocks",
+            "say": "As the water rushes through, friction against the seabed creates severe turbulence.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "swirling water surface",
+            "say": "This causes the surface to twist.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "large water vortex",
+            "mark": "target",
+            "say": "It spirals into a vortex that can reach 10 meters in diameter.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "city bus",
+                "icon": "🚌"
+              },
+              {
+                "text": "vortex",
+                "icon": "🌀"
+              }
+            ],
+            "say": "That is roughly the size of a standard city bus."
+          },
+          {
+            "type": "footage",
+            "query": "view from bridge over water",
+            "say": "If you were standing on the bridge above, you would see the water turn a frothy, churning white.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "turbulent ocean roar",
+            "say": "You would hear a low, continuous roar like a jet engine running nearby.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "small fish in water current",
+            "say": "The current is so strong that fish get caught in the spin.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sea eagle hunting",
+            "say": "They are forced to the surface, making them easy pickings for local sea eagles.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "water swirl liquid physics",
+            "say": "You are looking at a masterclass in fluid dynamics.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Earth rotation",
+                "icon": "🌍"
+              },
+              {
+                "text": "Moon gravity",
+                "icon": "🌕"
+              },
+              {
+                "text": "tides pulling",
+                "icon": "🌊"
+              }
+            ],
+            "say": "It happens because the Earth and Moon pull on our oceans like magnets."
+          },
+          {
+            "type": "footage",
+            "query": "narrow strait aerial",
+            "say": "When that water hits a geographical choke point, nature transforms calm tides into a spinning monster.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ocean water bubbles nutrients",
+            "say": "This powerful movement mixes nutrients from the deep sea to the surface.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "fish shoal in water",
+            "say": "It turns a narrow channel into one of the most productive fishing grounds on the planet.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "arctic sea life",
+            "say": "Nature uses this chaos to feed thousands of creatures in the Arctic circle.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "swimmer in water surface",
+            "say": "If you were brave enough to swim here, would you try to stay on the edge or dive right into the center?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "NATURE'S SPINNING MONSTER",
+          "badge": "10 meters wide",
+          "body": "earth",
+          "strong": "MONSTER",
+          "picture": "Saltstraumen whirlpool"
+        },
+        "thumbnail2": {
+          "text": "WHY WATER SWALLOWS BOATS",
+          "badge": "40 km per hour",
+          "body": "earth",
+          "strong": "SWALLOWS",
+          "picture": "whirlpool vortex"
+        },
+        "mood": "tense",
+        "setting": "ocean",
+        "music": "Symmetry",
+        "credits": [
+          "Davide Orlandi (CC BY 3.0), Il Maelstrom di Saltstraumen.webm",
+          "Ljuba brank  at  Slovenian Wikipedia (CC BY-SA 3.0), 0095 Saltstraumen.ogv",
+          "Alexey Elfimov (CC BY 3.0), Ocean (141778493)",
+          "Cliff  from Arlington, Virginia, USA (CC BY 2.0), Flagtail Characin (Semaprochilodus taeniurus)",
+          "Yevgeniya Korniyenko-Sheremet (Universit (CC BY 4.0), Mouvements à la surface de l'eau (Ifremer 008",
+          "Vinay Deep (CC BY 2.0), Arctic Ocean, off Tromso, Norway",
+          "Cephas (CC BY-SA 3.0), High tide Saint Lawrence.ogv",
+          "John Fielding  from Norwich, UK (CC BY 2.0), Breydon Water at high tide aerial (1655879622",
+          "ZDF/Terra X/R.Marel/S.Hillmann/C.Gerisch/A.Kindler/SpiegelTV/Maximilian Mohr (CC BY 4.0), Der Humboldtstrom.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ]
       },
       "script_msg_id": 443,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 449,
+      "video_file_id": "BAACAgUAAxkDAAIBwWsyEFl4VGLltKafpZB1AXv2B2asAALQHwACQpOQVfScSTCKYhwgPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-28T05:26:06+00:00"
-      }
+        "requested": "2026-12-28T05:26:06+00:00",
+        "file_id": "CQACAgUAAxkDAAIBv2syCZt_FWeBiCUmCt7XccI70KI_AAKzHwACQpOQVRqDV_b59jW8PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBv2syCZt_FWeBiCUmCt7XccI70KI_AAKzHwACQpOQVRqDV_b59jW8PQQ",
+      "video_run": "52244646637",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBwmsyEFoSyA9cL4hNRrISij-H57KuAALRHwACQpOQVVvxx1LBrPZ0PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBw2syEFzVIbAwkTUUHi78vxKjCNguAALSHwACQpOQVcVflJIAAb_37z0E"
     }
   },
   "learned": 739974
