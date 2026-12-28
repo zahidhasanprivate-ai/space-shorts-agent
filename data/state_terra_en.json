@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235228,
-  "next_job_id": 42,
+  "next_job_id": 43,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -42,7 +42,8 @@
     "The Razor Forest of Tsingy de Bemaraha",
     "The subterranean lightning of the Zaire River",
     "The Fish with a Transparent Head",
-    "The Everlasting Whirlpool of Saltstraumen"
+    "The Everlasting Whirlpool of Saltstraumen",
+    "The Exploding Sandbox Tree"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -77,7 +78,8 @@
     ],
     "2026-12-28": [
       "06:20",
-      "11:20"
+      "11:20",
+      "16:20"
     ]
   },
   "jobs": {
@@ -14143,6 +14145,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBwmsyEFoSyA9cL4hNRrISij-H57KuAALRHwACQpOQVVvxx1LBrPZ0PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBw2syEFzVIbAwkTUUHi78vxKjCNguAALSHwACQpOQVcVflJIAAb_37z0E"
+    },
+    "42": {
+      "id": "42",
+      "status": "cloning",
+      "created": "2026-12-28T10:50:05+00:00",
+      "script": {
+        "topic": "The Exploding Sandbox Tree",
+        "nearest": "The Humongous Fungus of Oregon",
+        "repeat": "no",
+        "titles": [
+          "Why Does This Tree Explode Like Dynamite?",
+          "The Tree That Fires Wooden Shrapnel at 250 km/h",
+          "Nature's Deadliest Hand Grenade: The Sandbox Tree"
+        ],
+        "thumbnail_ideas": [
+          "A massive spiked tree trunk with an exploding wooden seed pod, text: EXPLODING TREE",
+          "A macro view of a cracked wooden fruit blasting apart mid-air, text: NATURE'S BOMB"
+        ],
+        "script": "A dry wooden fruit high in the jungle canopy suddenly detonates with the deafening crack of a shotgun. Jagged wooden shrapnel blasts through the humid air at seventy meters per second, fast enough to smash through a car window and injure anyone nearby. How does a silent, rooted plant build a mechanical hand grenade out of plain wood and sap? To uncover this secret, you must look up sixty meters into the rainforest canopy, a height greater than a twelve-story apartment building. This is the sandbox tree, armored from base to crown with thousands of dark, dagger-sharp spikes that ooze venomous sap. Every summer, branches on this spiked giant produce hard, ribbed fruits that look just like miniature pumpkins. Inside each little pumpkin rest sixteen flat seeds, cradled tightly in separate wooden chambers. Most fruit trees hire hungry birds or fruit bats to carry their precious seeds away. This tree refuses to trust animals, choosing instead to build its own catapult. The secret hides inside the microscopic grain of the fruit wall itself. Wood is made of long cellulose fibers, and in this fruit, those fibers grow in two conflicting directions. The outer layer wraps sideways around the shell, while the inner layer runs straight up and down. As weeks pass, the brutal tropical sun bakes the canopy and saps moisture from the ripening shell. Water evaporates, forcing the outer fibers to shrink tightly like dried leather. The inner layer stays rigid and refuses to give an inch. Because the two layers fight against each other, mechanical strain builds up inside the wooden walls. You can picture bending a heavy hunting bow until your arms tremble with exhaustion. The tree holds that immense elastic energy behind microscopic seams of natural glue. Once the wood dries past a critical tipping point, those glued joints rip apart in less than one millisecond. The pumpkin disintegrates violently, releasing all that locked tension in a blinding flash of kinetic energy. Each flat seed launches across the forest floor, cutting through leaves while traveling up to one hundred meters away. That single blast hurls seeds across nearly the entire length of a professional soccer field. By flinging its offspring past the dense shadow of its own leaves, the tree guarantees they land in open, sunny clearings. Would you dare walk underneath this tree on a scorching afternoon?",
+        "description": "Deep in the tropical rainforest, the sandbox tree grows fruit that detonates like real hand grenades. Discover how drying wood fibers build up extreme tension to fling sharp seeds at 250 kilometers per hour. Learn the mechanical physics behind nature's most explosive botanical weapon.",
+        "tags": [
+          "sandbox tree",
+          "Hura crepitans",
+          "exploding plants",
+          "botany",
+          "nature wonders",
+          "rainforest",
+          "plant adaptations",
+          "weird nature",
+          "science facts",
+          "dangerous trees"
+        ],
+        "image_queries": [
+          "Hura crepitans fruit",
+          "broken car window",
+          "rainforest canopy",
+          "sandbox tree trunk",
+          "sandbox tree spikes",
+          "sandbox tree pod",
+          "fruit bat flying",
+          "wood fibers microscope",
+          "tropical sun canopy",
+          "hunting bow drawn",
+          "exploding seed pod",
+          "soccer field"
+        ],
+        "title": "Why Does This Tree Explode Like Dynamite?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Exploding_tree",
+          "https://en.wikipedia.org/wiki/Hura_crepitans"
+        ]
+      },
+      "script_msg_id": 456,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T10:50:07+00:00"
+      }
     }
   },
   "learned": 739974
