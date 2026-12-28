@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818186,
-  "next_job_id": 59,
+  "next_job_id": 60,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -59,7 +59,8 @@
     "The runaway star AE Aurigae",
     "Shoemaker-Levy 9 Comet Impact on Jupiter",
     "TRAPPIST-1 system exoplanets",
-    "Pulsar PSR B1257+12 and its planets"
+    "Pulsar PSR B1257+12 and its planets",
+    "Mars's moon Phobos crumbling to form a ring system"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -94,7 +95,8 @@
     ],
     "2026-12-28": [
       "06:10",
-      "11:10"
+      "11:10",
+      "16:10"
     ]
   },
   "jobs": {
@@ -15110,6 +15112,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDu2syBdsR2X1KxXrquXMfGP1xAAFiCgACASUAAn3KkVUMDgPFnSITZj0E",
       "thumb2_file_id": "BQACAgUAAxkDAAIDvGsyBdywBnLi8jbMH_5QXYB_WjfEAAICJQACfcqRVXNDrfB6OlkkPQQ"
+    },
+    "59": {
+      "id": "59",
+      "status": "cloning",
+      "created": "2026-12-28T10:44:39+00:00",
+      "script": {
+        "topic": "Mars's moon Phobos crumbling to form a ring system",
+        "nearest": "Olympus Mons: The giant volcano on Mars",
+        "repeat": "no",
+        "titles": [
+          "মঙ্গল গ্রহের চাঁদ কি একদিন রিং বা বলয়ে পরিণত হবে?",
+          "ধ্বংসের পথে মঙ্গলের চাঁদ ফবোস: তৈরি হচ্ছে নতুন রিং!",
+          "মঙ্গলের আকাশে শনির মতো বিশালাকার বলয় যেভাবে তৈরি হচ্ছে"
+        ],
+        "thumbnail_ideas": [
+          "A giant cracked moon Phobos shattering near red planet Mars with text 'মঙ্গলের ধ্বংস!'",
+          "Mars surrounded by a glowing dust ring with a breaking moon in space and text 'নতুন বলয়!'"
+        ],
+        "script": "আজ থেকে প্রায় তিন কোটি বছর পর মঙ্গল গ্রহের আকাশে এক উজ্জ্বল বলয় বা রিং জ্বলে উঠবে, যা আমাদের শনি গ্রহের চেয়েও চোখধাঁধানো দেখাবে। এই অপূর্ব সুন্দর বলয়টি আসলে কোথা থেকে আসবে, আর মঙ্গলের নিজস্ব চাঁদ কীভাবে নিজের বলিদানের মাধ্যমে একে জন্ম দেবে?\n\nআমাদের পৃথিবীর চাঁদ প্রতি বছর দূরে সরে যাচ্ছে, কিন্তু মঙ্গলের বৃহত্তম চাঁদ ‘ফবোস’ হাঁটছে সম্পূর্ণ উল্টো পথে। ফবোস আকারে একটি বড় শহরের মতো, যার চওড়া প্রায় বাইশ কিলোমিটার—যা এভারেস্ট পর্বতের উচ্চতার প্রায় আড়াই গুণ। প্রতি একশ বছরে এই বিশালাকার পাথরখণ্ডটি মঙ্গলের দিকে এক দশমিক আট মিটার, অর্থাৎ একজন প্রাপ্তবয়স্ক মানুষের উচ্চতার সমান নিচে নেমে আসছে।\n\nমঙ্গলের মারাত্মক অভিকর্ষ বল ফবোসকে প্রতিনিয়ত ভেতরের দিকে টানছে। ফবোস তার কক্ষপথে এত দ্রুত ঘোরে যে মঙ্গলের মাত্র এক দিনেই এটি তিনবার পুরো গ্রহকে প্রদক্ষিণ করে ফেলে। ফবোসের এই অতিরিক্ত গতির কারণে মঙ্গলের মাধ্যাকর্ষণ তার ওপর একটি অদৃশ্য ব্রেকের মতো কাজ করে। এটি প্রতিনিয়ত ফবোসের গতি কমিয়ে দেয়, আর ফবোস আস্তে আস্তে মঙ্গলের বুকের দিকে ঢলে পড়ে।\n\nআপনি যদি আজ ফবোসের রুক্ষ মাটিতে দাঁড়াতেন, তবে দেখতে পেতেন মঙ্গলের বিশাল লাল বুক আপনার মাথার ওপর যেন ভেঙে পড়ছে, আর পায়ের নিচের মাটি টানটান হয়ে ফেটে যাচ্ছে। বিজ্ঞানীদের গবেষণা অনুযায়ী, ফবোস কোনো শক্ত নিরেট পাথর নয়। এটি আসলে ছোট-বড় অগুনতি পাথরের এক ঢিলেঢালা স্তূপ, যা খুব দুর্বল মহাকর্ষ দিয়ে একসাথে আটকে আছে।\n\nআজ থেকে তিন থেকে পাঁচ কোটি বছর পর ফবোস নামতে নামতে মঙ্গলের কেন্দ্র থেকে মাত্র সাত হাজার কিলোমিটার কাছে চলে আসবে। তখন এটি ‘রোশ সীমা’ নামক এক অদৃশ্য দেয়াল পার হবে। এই সীমানায় মঙ্গলের মহাকর্ষের টান ফবোসের ভেতরের নিজস্ব বাঁধনের চেয়ে বহুগুণ শক্তিশালী হয়ে উঠবে। ঠিক যেমন একটি শুকনা পাউরুটি দুই হাতে মুচড়ে গুঁড়ো করে দেওয়া হয়, তেমনি মঙ্গলের অভিকর্ষ ফবোসকে মহাশূন্যেরই বুকে টেনে ছিঁড়ে শতকোটি টুকরো করে ফেলবে।\n\nএই ভাঙা পাথর আর ধূলিকণাগুলো মঙ্গলের চারপাশে ছিটকে ছড়িয়ে পড়বে এবং একটি ঘন চকচকে বলয়ের মতো ঘুরতে শুরু করবে। এই বলয়টি প্রায় চার কোটি বছর ধরে লাল গ্রহের গলার অপূর্ব মালা হয়ে ভেসে থাকবে।\n\nআজ যে চাঁদ মঙ্গলের আকাশে নিঃসঙ্গ ঘুরে বেড়াচ্ছে, কাল তা নিজেই টুকরো হয়ে এক মহাজাগতিক শিল্পের জন্ম দেবে।\n\nমঙ্গলের এই আংটি পরা রূপটি কি বর্তমান চাঁদের চেয়েও সুন্দর হবে বলে আপনার মনে হয়?",
+        "description": "মঙ্গল গ্রহের বৃহত্তম চাঁদ ফবোস ধীরে ধীরে মঙ্গলের দিকে ঢলে পড়ছে। আগামী কয়েক কোটি বছরের মধ্যে এটি ধ্বংস হয়ে লাল গ্রহের চারপাশে শনির মতো এক নতুন বলয় তৈরি করবে। জানুন এই মহাজাগতিক প্রক্রিয়ার পেছনের বিজ্ঞান।",
+        "tags": [
+          "Mars",
+          "Phobos",
+          "Mars Ring System",
+          "Roche Limit",
+          "Astronomy Bangla",
+          "Space Science",
+          "মঙ্গলের চাঁদ",
+          "মহাকাশ বিজ্ঞান"
+        ],
+        "image_queries": [
+          "Mars planet",
+          "Saturn rings",
+          "Phobos moon",
+          "Mount Everest",
+          "Mars orbit",
+          "Phobos surface",
+          "rubble pile asteroid",
+          "Roche limit diagram",
+          "crumbling rock space",
+          "planetary ring system",
+          "Mars atmosphere",
+          "space telescope view Mars"
+        ],
+        "title": "মঙ্গল গ্রহের চাঁদ কি একদিন রিং বা বলয়ে পরিণত হবে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Doctor_Who:_The_Classic_Series_audio_plays_by_Big_Finish",
+          "https://en.wikipedia.org/wiki/List_of_Atari_8-bit_computer_games"
+        ]
+      },
+      "script_msg_id": 961,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-28T10:44:41+00:00"
+      }
     }
   },
   "settings": {
