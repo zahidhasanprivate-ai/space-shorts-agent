@@ -11265,7 +11265,7 @@
     },
     "38": {
       "id": "38",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T00:31:19+00:00",
       "script": {
         "topic": "The Immortal Immortalization of the Cicada",
@@ -11312,18 +11312,337 @@
         "sources": [
           "https://en.wikipedia.org/wiki/List_of_organisms_named_after_famous_people_(born_before_1800)",
           "https://en.wikipedia.org/wiki/Chinese_numismatic_charm"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "cicada emerging ground",
+            "label": "সিকাডা পোকা",
+            "view": "close",
+            "pace": "fast",
+            "say": "মাটির নিচে ১৭ বছর",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dark underground dirt",
+            "view": "wide",
+            "pace": "fast",
+            "say": "অন্ধকারে বন্দি থাকার পর",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mass insect swarm tree",
+            "view": "wide",
+            "pace": "fast",
+            "say": "কোটি কোটি পোকা একসঙ্গে বেরিয়ে আসে, কেন?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": 38.0,
+            "lon": -97.0,
+            "label": "আমেরিকা",
+            "say": "এই প্রশ্নটি বিজ্ঞানীদের দশকের পর দশক ভাবিয়ে তুলেছে। আপনি যদি আমেরিকার জঙ্গলে দাঁড়াতেন,",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "query": "dense forest trees",
+            "view": "wide",
+            "say": "তবে শুনতেন কানে তালা লেগে যাওয়ার মতো এক গর্জন।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "periodical cicada macro",
+            "label": "সিকাডা",
+            "view": "close",
+            "say": "এটি সিকাডা নামের পোকার ঝাঁক।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cicada underground roots",
+            "view": "close",
+            "say": "এদের জীবনের বড় অংশ কাটে মাটির ভেতরে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "গাছের শিকড়",
+              "icon": "🌿"
+            },
+            "to": {
+              "text": "সিকাডা",
+              "icon": "🐛"
+            },
+            "label": "রস শোষণ",
+            "say": "সেখানে এরা গাছের শিকড় থেকে রস চুষে বেঁচে থাকে।"
+          },
+          {
+            "type": "body",
+            "say": "মাটির গভীরতা একটি বাড়ির দোতলার সমান হতে পারে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pitch black cave",
+            "view": "close",
+            "say": "১৭ বছর ধরে এরা সেখানে কোনো আলো দেখেনি।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "empty desert sand",
+            "view": "wide",
+            "say": "সময় কাটানোর জন্য এদের কোনো ঘড়ি নেই।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sun breaking through trees forest",
+            "view": "wide",
+            "say": "তবুও এরা ঠিক ১৭ বছর পর ক্যালেন্ডারের মতো জেগে ওঠে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mysterious light in forest",
+            "view": "close",
+            "say": "এটি কি কোনো জাদুর হিসাব?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "গাছের বৃদ্ধি",
+                "icon": "🌳"
+              },
+              {
+                "text": "ঋতু পরিবর্তন",
+                "icon": "🍂"
+              },
+              {
+                "text": "সিকাডা জাগরণ",
+                "icon": "🐛"
+              }
+            ],
+            "say": "বিজ্ঞানীরা বলেন, এদের ভেতরে জৈবিক ঘড়ি আছে। গাছ যখন ঋতু পরিবর্তনের সাথে সাথে পুষ্টির রস কমায় বা বাড়ায়, সিকাডা তা বুঝতে পারে।"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "value": 17.0,
+            "ref_value": 1.0,
+            "display": "১৭ বছর",
+            "ref_display": "১ বছর",
+            "label": "মৌলিক সংখ্যা",
+            "ref_label": "সাধারণ চক্র",
+            "parts": [
+              "সাধারণ চক্র",
+              "মৌলিক সংখ্যা"
+            ],
+            "say": "১৭ বছর একটি মৌলিক সংখ্যা।"
+          },
+          {
+            "type": "footage",
+            "query": "predator bird flying forest",
+            "view": "wide",
+            "say": "এর সুবিধা হলো, কোনো শিকারি প্রাণী এদের জীবনের সাথে সহজে খাপ খাওয়াতে পারে না।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "ধরুন, একটি শিকারি প্রাণীর জীবনকাল ২ বা ৩ বছর। সিকাডা ১৭ বছর পর পর বের হলে, শিকারির পক্ষে তাদের ধরার সময় মেলানো অসম্ভব হয়ে পড়ে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "quake",
+            "items": [
+              {
+                "text": "মাটি"
+              },
+              {
+                "text": "তাপমাত্রা"
+              },
+              {
+                "text": "আর্দ্রতা"
+              }
+            ],
+            "say": "মাটির ভেতরে এরা মাটির তাপমাত্রা আর আর্দ্রতা অনুভব করে।"
+          },
+          {
+            "type": "footage",
+            "query": "warm sunlight forest floor",
+            "view": "close",
+            "say": "তাপমাত্রা যখন নির্দিষ্ট মাত্রায় পৌঁছায়, তখন এরা মাটির উপরে উঠে আসে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cicada molting shell",
+            "label": "খোলস ছাড়ানো",
+            "view": "close",
+            "say": "মাটির উপরিভাগে এসেই এদের খোলস ফেটে যায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "newly emerged cicada wings",
+            "view": "close",
+            "say": "ভ ভেতর থেকে নতুন ডানাওয়ালা সিকাডা বেরিয়ে আসে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cicada shedding skin",
+            "view": "close",
+            "say": "ঠিক যেন খোলস ছেড়ে নতুন জীবন।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cicadas flying tree branches",
+            "view": "wide",
+            "say": "এরপর এরা ডানা মেলে গাছে গাছে উড়ে বেড়ায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cicada singing macro",
+            "view": "close",
+            "say": "কয়েক সপ্তাহ গান গেয়ে এরা সঙ্গী খোঁজে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "insect eggs on leaf",
+            "view": "close",
+            "say": "ডিম পেড়ে এরা আবার নতুন চক্র শুরু করে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 90.0,
+            "display": "৯০%",
+            "label": "বেঁচে থাকা পোকা",
+            "say": "কোটি কোটি সিকাডা একসঙ্গে বের হওয়ার মানেই হলো, এদের সংখ্যা এত বেশি যে শিকারিরা সব খেয়ে শেষ করতে পারবে না।"
+          },
+          {
+            "type": "footage",
+            "query": "ants on forest floor",
+            "view": "close",
+            "say": "কিছু পোকা বাঁচবেই, এটাই এদের টিকে থাকার মূল মন্ত্র।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "bright sun through trees",
+            "view": "wide",
+            "say": "১৭ বছর মাটির অন্ধকারে থাকার পর সূর্যের আলো দেখা কেমন হতে পারে, তা কি কল্পনা করতে পারেন?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "curious insect macro",
+            "view": "close",
+            "say": "আপনার এলাকায় যদি এমন কোনো অদ্ভুত প্রাণী থাকত, তবে তাকে কি আপনি ভয় পেতেন নাকি বিস্ময় নিয়ে দেখতেন?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "মাটির নিচে ১৭ বছর!",
+          "badge": "১৭ বছর বন্দি",
+          "body": "earth",
+          "strong": "১৭ বছর!",
+          "picture": "periodical cicada"
+        },
+        "thumbnail2": {
+          "text": "কোটি কোটি পোকা",
+          "badge": "১৭ বছর পর",
+          "body": "earth",
+          "strong": "কোটি কোটি",
+          "picture": "cicada swarm"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Penumbra",
+        "credits": [
+          "G. Edward Johnson (CC BY 4.0), Periodical Cicada emerging from underground 2021-05-15 233901977.webm",
+          "G. Edward Johnson (CC BY 4.0), Cicada Brood X timelapse 4 2021.hd3840.webm",
+          "Сарапулов (CC BY 4.0), Рій на землі 03",
+          "Jbjensen1 (CC BY 4.0), Dead periodical cicadas",
+          "nanao wagatsuma (CC BY 2.0), Emergence of Cicada - video.webm",
+          "Bpluke01 (CC BY 4.0), Annual cicada pupating 2024-08-12 No 1",
+          "G. Edward Johnson (CC BY 4.0), 2021-05-15 20 35 58 Brood X periodical cicada",
+          "G. Edward Johnson (CC BY 4.0), 2021-05-15 22 53 59 multiple molting cicadas ",
+          "Jbjensen1 (CC BY 4.0), 2 periodical cicadas in grass",
+          "Katja Schulz  from Washington, D. C., US (CC BY 2.0), Periodical Cicada (34795761666)",
+          "Jbjensen1 (CC BY 4.0), Periodical cicada laying eggs",
+          "Jbjensen1 (CC BY 4.0), Periodical cicada in grass",
+          "Jbjensen1 (CC BY 4.0), Periodical Cicada ecdysis",
+          "Alexey Kljatov (CC BY 2.0), Sunset in woods - Flickr - Alexey Kljatov",
+          "Jbjensen1 (CC BY 4.0), Periodical cicadas in a tree",
+          "JeffreyGammon (CC BY 4.0), Atlantic Saltmarsh Cicada Diceroprocta viridi",
+          "Jbjensen1 (CC BY 4.0), Periodical cicadas on a post",
+          "Dennis.insect.filmer (CC BY-SA 4.0), Acanthocephala terminalis egg depositing.webm",
+          "Barsporleder (CC BY 4.0), Cicada on my house",
+          "Bpluke01 (CC BY 4.0), Annual cicada pupating 2024-08-12 No 2",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Nick Tobler (Cowturtle) (CC BY 4.0), iNaturalist"
         ]
       },
       "script_msg_id": 407,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 411,
+      "video_file_id": "BAACAgUAAxkDAAIBm2sxzJ8h1aM5MqUc4oPgpZMTfi4CAAIvIwACsGuQVUjArWabIO8uPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-28T00:31:21+00:00"
-      }
+        "requested": "2026-12-28T00:31:21+00:00",
+        "file_id": "CQACAgUAAxkDAAIBmWsxwv5r3zao5_t7yvntHQShTi78AAIOIwACsGuQVXJKkIPzHB2hPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBmWsxwv5r3zao5_t7yvntHQShTi78AAIOIwACsGuQVXJKkIPzHB2hPQQ",
+      "video_run": "52206542985",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBnGsxzKDAShsDXDv3a_4TsZkg3RXyAAIwIwACsGuQVXOmVu5-Tz0DPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBnWsxzKQidpTvpdX-7gUpIJOUwWSIAAIxIwACsGuQVQYWw9HhlMSoPQQ"
     }
   },
   "learned": 739974
