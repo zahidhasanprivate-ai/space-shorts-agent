@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235226,
-  "next_job_id": 40,
+  "next_job_id": 41,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -40,14 +40,10 @@
     "The Glass Sponge Reefs of Hecate Strait",
     "The self-healing skin of the Axolotl",
     "The Razor Forest of Tsingy de Bemaraha",
-    "The subterranean lightning of the Zaire River"
+    "The subterranean lightning of the Zaire River",
+    "The Fish with a Transparent Head"
   ],
   "slots_done": {
-    "2026-12-21": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-22": [
       "06:20",
       "11:20",
@@ -77,6 +73,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-28": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -13401,6 +13400,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBrGsxbErJr562Y3AqizdXlm9Zl0BYAAIyIwACYT2IVajMS2Pq0nR5PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBrWsxbEtMv_tDiFZkWmoGmMQ0STj3AAIzIwACYT2IVXXggHyZdQJqPQQ"
+    },
+    "40": {
+      "id": "40",
+      "status": "cloning",
+      "created": "2026-12-28T00:24:39+00:00",
+      "script": {
+        "topic": "The Fish with a Transparent Head",
+        "nearest": "The Giant Siphonophore of Ningaloo",
+        "repeat": "no",
+        "titles": [
+          "Why Does This Deep Sea Fish Have a Clear Skull?",
+          "The Deep Sea Fish with Glowing Eyes Inside Its Head",
+          "Nature Built a Fish with a See-Through Helmet"
+        ],
+        "thumbnail_ideas": [
+          "A Barreleye fish glowing underwater showing bright green eyes inside a glass-like clear head dome with dark abyssal water behind it and text: TRANSPARENT HEAD!",
+          "Close up of glowing emerald green eye spheres inside a clear fluid fish skull with text: SEE-THROUGH BRAIN?"
+        ],
+        "script": "Imagine floating through absolute darkness two thousand feet under the ocean surface, when a green light shines inside a fish's totally clear head. Two bright emerald spheres stare directly up at you, right through a dome of fluid where a skull should be. How does a fish live with a transparent head, and why did nature lock its glowing green eyes deep inside a liquid dome? This is the barreleye fish, an ocean wanderer no longer than a pencil. Down here, at depths twice as deep as the Eiffel Tower is tall, sunlight fades to zero. The heavy ocean presses down with pressure fifty times stronger than the air in your room. Most ocean hunters look straight ahead to find food, yet the barreleye floats motionless, suspended like a phantom in the dark. For decades, scientists only saw dead fish pulled up in fishing nets. Their delicate heads collapsed like shattered glass, leaving two small holes above their mouth that looked like dull eyes. Researchers believed these creatures were almost blind. In 2004, deep-sea cameras filmed a living barreleye swimming peacefully in the twilight zone. The two spots above its mouth were not eyes at all. They were organs for smelling. Its real eyes sat safe inside a clear, liquid-filled shield covering the top of its head. These bright green globes face straight upward, watching for faint shadows against the pale water far above. Here is how this incredible body functions step by step. Giant jellyfish drift through the gloom, dragging stinging tentacles as long as a bowling lane. Tiny sea animals hide inside those deadly tentacles for protection. When the barreleye spots a shadow overhead, it tilts its dark body upright. The emerald eyes rotate smoothly inside the liquid dome, switching from looking up to facing forward. Special green lenses filter out the sunlight coming from above, exposing the faint glow of hidden prey. The fish glides upward, snaps its mouth open, and swallows the meal. That clear fluid helmet blocks every poison stinger from touching its delicate eye tissue. Without this transparent armor, the jellyfish would blind the barreleye instantly. Nature forged a living helmet so a tiny fish can rob the ocean's most dangerous traps unharmed. Would you dive into the deep dark to spot this clear-headed creature yourself?",
+        "description": "Discover the incredible barreleye fish, a deep-sea creature with a completely transparent head and tubular green eyes. Learn how its clear skull acts as a protective shield against deadly jellyfish stingers while hunting in the twilight zone.",
+        "tags": [
+          "barreleye fish",
+          "deep ocean",
+          "marine biology",
+          "transparent head",
+          "ocean mysteries",
+          "sea creatures",
+          "twilight zone",
+          "deep sea fish",
+          "nature wonders",
+          "earth mysteries"
+        ],
+        "image_queries": [
+          "deep ocean darkness",
+          "Eiffel Tower height comparison",
+          "deep sea pressure ocean floor",
+          "barreleye fish Macropinna microstoma",
+          "fishing net underwater",
+          "remotely operated vehicle deep ocean camera",
+          "barreleye fish head close up",
+          "siphonophore glowing underwater",
+          "jellyfish tentacles close up",
+          "barreleye fish swimming",
+          "bioluminescence deep ocean",
+          "barreleye fish green eyes"
+        ],
+        "title": "Why Does This Deep Sea Fish Have a Clear Skull?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Macropinna",
+          "https://en.wikipedia.org/wiki/Barreleye"
+        ]
+      },
+      "script_msg_id": 434,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T00:24:41+00:00"
+      }
     }
   },
   "learned": 739974
