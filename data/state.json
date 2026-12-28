@@ -14797,7 +14797,7 @@
     },
     "58": {
       "id": "58",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T05:19:36+00:00",
       "script": {
         "topic": "Pulsar PSR B1257+12 and its planets",
@@ -14842,18 +14842,274 @@
         "sources": [
           "https://en.wikipedia.org/wiki/PSR_B1257+12_C",
           "https://en.wikipedia.org/wiki/PSR_B1257+12_A"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনি রাতের আকাশে যে তারা দেখেন",
+            "query": "starry night sky",
+            "other": "night sky",
+            "view": "wide",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "blue_star",
+            "ratio": 10.0,
+            "small_label": "সূর্য",
+            "big_label": "বিশাল তারা",
+            "say": "তার চেয়ে হাজার গুণ বেশি আলো ছড়ানোর পর",
+            "value": "১০০০ গুণ"
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "বিশাল তারা",
+                "body": "blue_star"
+              },
+              {
+                "text": "সুপারনোভা",
+                "icon": "💥"
+              },
+              {
+                "text": "নিউট্রন স্টার",
+                "body": "neutron_star"
+              }
+            ],
+            "say": "যদি একটি তারা মরে যায়, তবে কী থাকে বাকি?"
+          },
+          {
+            "type": "footage",
+            "say": "মৃত নক্ষত্রের সেই ছোট্ট অবশিষ্টাংশ",
+            "query": "pulsar star",
+            "other": "neutron star",
+            "view": "close",
+            "body": "neutron_star"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "বিস্ফোরণ",
+                "icon": "💥"
+              },
+              {
+                "text": "অবশিষ্টাংশ",
+                "icon": "✨"
+              },
+              {
+                "text": "নতুন গ্রহ",
+                "icon": "🪐"
+              }
+            ],
+            "say": "কীভাবে আবার নতুন গ্রহের জন্ম দেয়?"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "neutron_star",
+            "from_label": "পৃথিবী",
+            "to_label": "২৩০০ আলোকবর্ষ",
+            "say": "তেইশশো আলোকবর্ষ দূরে ঘুরছে",
+            "value": "২৩০০ আলোকবর্ষ"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "exoplanet",
+            "say": "পালসার পিএসআর বি বারো সাত যোগ বারো নামের এক মৃত তারা।"
+          },
+          {
+            "type": "footage",
+            "say": "এই তারাটি আসলে একটি নিউট্রন স্টার বা নিউট্রন নক্ষত্র।",
+            "query": "neutron star magnetic field",
+            "other": "pulsar beam",
+            "view": "wide",
+            "body": "neutron_star"
+          },
+          {
+            "type": "body",
+            "say": "একটি আস্ত সূর্যকে পিষে যদি বিশ কিলোমিটার চওড়া একটি বল বানানো হয়",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "neutron_star",
+            "say": "তবে যা হয়, তা হলো এই নিউট্রন স্টার।"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি কলকাতার একটা ফুটবল মাঠের মাঝখানে দাঁড়িয়ে",
+            "query": "Kolkata stadium aerial",
+            "other": "football stadium",
+            "view": "top",
+            "body": "neutron_star"
+          },
+          {
+            "type": "body",
+            "say": "নিউট্রন স্টারের এক চামচ উপাদানের ওজন মাপেন, তা হিমালয়ের সব পাহাড়ের ওজনের চেয়েও ভারী হবে।",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "neutron_star",
+            "say": "এই মৃত তারাটি সেকেন্ডে শত শত বার লাটিমের মতো ঘোরে"
+          },
+          {
+            "type": "footage",
+            "say": "আর চোখ ধাঁধানো এক্স-রে রশ্মির চাবুক মারে চারপাশে।",
+            "query": "pulsar jet x-ray",
+            "other": "gamma ray burst",
+            "view": "close",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "exoplanet",
+            "say": "সেই ভয়ংকর মারমুখী রেডিয়েশনের ঝাপটায় তার আশপাশের সব কিছু পুড়ে ছাই হয়ে যাওয়ার কথা।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "exoplanet",
+            "say": "কিন্তু আশ্চর্যের বিষয় হলো, এই মরা তারাটিকে ঘিরে দিব্যি চক্কর কাটছে তিনটি পাথুরে গ্রহ।"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "neutron_star",
+            "say": "বিজ্ঞানীরা হিসাব করে দেখেছেন, নক্ষত্রটি যখন সুপারনোভা বিস্ফোরণে মরে গিয়েছিল",
+            "mark": "check"
+          },
+          {
+            "type": "footage",
+            "say": "তখন তার আশপাশের পুরোনো গ্রহগুলো পুড়ে ছাই হয়ে যায়।",
+            "query": "burning debris",
+            "other": "magma surface",
+            "view": "close",
+            "body": "neutron_star"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "বিস্ফোরণের পর ছিটকে আসা ধূলিকণা আর গ্যাস মহাকাশের শূন্যতায় ধীরে ধীরে জমাট বাঁধতে শুরু করে।"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "from_label": "গ্যাস ও ধুলো",
+            "to_label": "সংহত বল",
+            "say": "ঠান্ডা হতে থাকা সেই গ্যাস আর ধুলো কণাগুলো একে অপরের সাথে জোড়া লেগে বলের মতো বড় হতে থাকে।"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "ধূলিকণা জমা",
+                "display": "১০০০ বছর",
+                "icon": "⏳"
+              },
+              {
+                "text": "গ্রহের জন্ম",
+                "display": "বর্তমান",
+                "icon": "🪐"
+              }
+            ],
+            "say": "এভাবে হাজার বছর ধরে জমে থাকা ওই ধূলিকণা থেকেই জন্ম নিয়েছে এই নতুন গ্রহগুলো।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "এই গ্রহগুলোর কোনোটিতে দাঁড়ালে আপনি মাথার ওপরে দেখবেন এক মৃত দানবের ভুতুড়ে নীল আলোর নাচ।"
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "আর এই মহাবিস্ময় আমাদের শেখায় যে, মৃত্যুর ছাই থেকেও কীভাবে জীবনের বা নতুন জগতের শুরু হতে পারে।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "প্রাণ থাকতে পারে",
+                "icon": "👽"
+              },
+              {
+                "text": "অসম্ভব",
+                "icon": "❌"
+              }
+            ],
+            "say": "বলুন তো, মরা নক্ষত্রের বুকে জন্ম নেওয়া এই গ্রহগুলোতে কি প্রাণের অস্তিত্ব থাকতে পারে?"
+          }
+        ],
+        "thumbnail": {
+          "text": "মরা তারার গ্রহ",
+          "badge": "২৩০০ আলোকবর্ষ",
+          "body": "neutron_star",
+          "strong": "গ্রহ",
+          "picture": "pulsar",
+          "scene": {
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "exoplanet"
+          }
+        },
+        "thumbnail2": {
+          "text": "ভিনগ্রহের জন্ম",
+          "badge": "২০ কিমি বল",
+          "body": "neutron_star",
+          "strong": "জন্ম",
+          "picture": "supernova remnant",
+          "scene": {
+            "shot": "explosion",
+            "body": "neutron_star"
+          }
+        },
+        "mood": "wonder",
+        "setting": "space",
+        "music": "Ascending the Vale",
+        "credits": [
+          "Robertokamalov (CC BY 4.0), Metallic tree-like structure on a supernova e",
+          "International Gemini Observatory/NOIRLab (CC BY 4.0), Neutron Star Merger (noirlab2518f)",
+          "NASA, H. Ford (JHU), G. Illingworth (UCS (CC BY 4.0), Cone Nebula (NGC 2264) Star-Forming Pillar of",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 950,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 954,
+      "video_file_id": "BAACAgUAAxkDAAIDumsyBdqxL4-zuuvDUFG2v1CxXwk7AAMlAAJ9ypFV9ONdT4pG8No9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-28T05:19:38+00:00"
-      }
+        "requested": "2026-12-28T05:19:38+00:00",
+        "file_id": "CQACAgUAAxkDAAIDuGsyAAGNGaoJzFcGl3tSz6Gvh-uVyQAC-CQAAn3KkVXtpMvpZDEukz0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDuGsyAAGNGaoJzFcGl3tSz6Gvh-uVyQAC-CQAAn3KkVXtpMvpZDEukz0E",
+      "video_run": "52239226294",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIDu2syBdsR2X1KxXrquXMfGP1xAAFiCgACASUAAn3KkVUMDgPFnSITZj0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIDvGsyBdywBnLi8jbMH_5QXYB_WjfEAAICJQACfcqRVXNDrfB6OlkkPQQ"
     }
   },
   "settings": {
