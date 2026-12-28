@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182666,
-  "next_job_id": 42,
+  "next_job_id": 43,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -42,7 +42,8 @@
     "Why Betelgeuse Dimmed: The Great Dimming",
     "The mystery of the Oh-My-God particle",
     "The mystery of the Cold Spot in the Cosmic Microwave Background",
-    "The mystery of the Thorne-Żytkow Object"
+    "The mystery of the Thorne-Żytkow Object",
+    "Gliese 436 b: The Burning Ice Planet"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -77,7 +78,8 @@
     ],
     "2026-12-28": [
       "06:15",
-      "11:15"
+      "11:15",
+      "16:15"
     ]
   },
   "jobs": {
@@ -13503,6 +13505,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB5WsyEXOe4YRmrsQV0xxQUSo_OyQAA74jAAK8b5BVOX8ww8vSW6I9BA",
       "thumb2_file_id": "BQACAgUAAxkDAAIB5msyEXReabfTUfe8ZCMYwxOwPDSDAAK_IwACvG-QVfck0jnrntJQPQQ"
+    },
+    "42": {
+      "id": "42",
+      "status": "cloning",
+      "created": "2026-12-28T10:42:42+00:00",
+      "script": {
+        "topic": "Gliese 436 b: The Burning Ice Planet",
+        "nearest": "The sideways glass rain on exoplanet HD 189733 b",
+        "repeat": "no",
+        "titles": [
+          "Why Is This Planet Covered in Burning Hot Ice?",
+          "An Exoplanet Made of Ice That Burns at 800 Degrees",
+          "The Impossible World of Burning Ice"
+        ],
+        "thumbnail_ideas": [
+          "A glowing red ice world orbiting close to a star with bold text: HOT ICE",
+          "A hand touching a glowing red block of ice with bold text: IMPOSSIBLE WORLD"
+        ],
+        "script": "Imagine standing on a world where the ground beneath your feet is solid ice, yet the air around you burns at eight hundred degrees Fahrenheit. You are looking at exoplanet Gliese 436 b, a strange world thirty-three light-years away from Earth. How can ice remain frozen solid when it is hot enough to melt lead?\n\nTo understand this mystery, look at how close this planet lives to its star. Earth sits ninety-three million miles from our Sun, taking a full year to make one orbit. Gliese 436 b sits nearly three million miles from its host star. That distance is thirty-five times closer than Earth is to the Sun. A full year on this world lasts only two and a half days, barely the length of a weekend sleep. At this extreme range, stellar radiation blasts the planet, heating its outer layers to four hundred and thirty degrees Celsius. That heat is four times hotter than a pot of boiling water on your stove, instantly vaporizing any normal sea into gas.\n\nUnder ordinary rules, water molecules at this scorching temperature fly apart, turn into steam, and rise into the sky. Steam expands, pushes outward, and rushes away into space.\n\nHowever, the giant size of this world changes everything. Gliese 436 b weighs more than twenty-two Earths combined, packing all that heavy material into a sphere four times wider than our planet. If you placed Earth next to it, our world would look like a tiny marble beside a tennis ball. This massive weight creates a relentless gravitational pull that drags everything downward toward the core.\n\nPicture twenty-five heavy city buses stacked directly on top of a single square inch. That massive downward weight creates immense pressure inside the planet. The pressure forces the energetic steam molecules together. It squeezes them so violently that they can no longer move around or slide past one another. Thermal heat tries to push them apart, but gravity locks the water molecules into a dense solid grid.\n\nScientists call this super-dense state Ice-Seven. It is a form of ice that stays frozen even while glowing red-hot. The planet burns in heat, yet its crushing weight holds its solid frozen floor together.\n\nWould you visit a world made of burning ice?",
+        "description": "Exoplanet Gliese 436 b is hot enough to melt lead, yet covered in solid ice. Discover how immense pressure creates exotic Ice-VII on this impossible burning world.",
+        "tags": [
+          "astronomy",
+          "exoplanet",
+          "space",
+          "gliese436b",
+          "science",
+          "physics",
+          "universe",
+          "iceVII",
+          "spacefacts",
+          "cosmos"
+        ],
+        "image_queries": [
+          "burning ice world",
+          "exoplanet in space",
+          "red dwarf star",
+          "Earth orbiting sun",
+          "boiling water pot",
+          "steam rising",
+          "Neptune planet",
+          "Earth basketball comparison",
+          "city bus stack",
+          "ice crystal structure",
+          "glowing red ice",
+          "deep space planet"
+        ],
+        "title": "Why Is This Planet Covered in Burning Hot Ice?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Exoplanet",
+          "https://en.wikipedia.org/wiki/Sun"
+        ]
+      },
+      "script_msg_id": 491,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T10:42:45+00:00"
+      }
     }
   },
   "reading": {
