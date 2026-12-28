@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818185,
-  "next_job_id": 58,
+  "next_job_id": 59,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -58,7 +58,8 @@
     "The mystery of Planet Nine",
     "The runaway star AE Aurigae",
     "Shoemaker-Levy 9 Comet Impact on Jupiter",
-    "TRAPPIST-1 system exoplanets"
+    "TRAPPIST-1 system exoplanets",
+    "Pulsar PSR B1257+12 and its planets"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -92,7 +93,8 @@
       "16:10"
     ],
     "2026-12-28": [
-      "06:10"
+      "06:10",
+      "11:10"
     ]
   },
   "jobs": {
@@ -14792,6 +14794,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDsGsxxg-0ztWVKz_tcRoLvu0PjY6jAAJ8KgACHu-RVSHabtb4IbUQPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDsWsxxhCmtGGLs63_948KaJY8kfN-AAJ9KgACHu-RVan2aJIIRbedPQQ"
+    },
+    "58": {
+      "id": "58",
+      "status": "cloning",
+      "created": "2026-12-28T05:19:36+00:00",
+      "script": {
+        "topic": "Pulsar PSR B1257+12 and its planets",
+        "nearest": "Density of a Neutron Star",
+        "repeat": "no",
+        "titles": [
+          "মরা নক্ষত্রের বুকে কীভাবে জন্মাল ভিনগ্রহ?",
+          "মহাকাশের সবচেয়ে ভয়ংকর মরা তারা ঘিরে ঘুরছে তিন পৃথিবী!",
+          "মৃত নক্ষত্রের লুকোনো গ্রহ জগৎ"
+        ],
+        "thumbnail_ideas": [
+          "A glowing purple dead star with small rocky planets around it and Bangla text 'মরা তারার গ্রহ'",
+          "A spinning bright beam pulsar next to a cracked rocky planet and Bangla text 'ভিনগ্রহ'"
+        ],
+        "script": "আপনি রাতের আকাশে যে তারা দেখেন, তার চেয়ে হাজার গুণ বেশি আলো ছড়ানোর পর যদি একটি তারা মরে যায়, তবে কী থাকে বাকি? মৃত নক্ষত্রের সেই ছোট্ট অবশিষ্টাংশ কীভাবে আবার নতুন গ্রহের জন্ম দেয়? তেইশশো আলোকবর্ষ দূরে ঘুরছে পালসার পিএসআর বি বারো সাত যোগ বারো নামের এক মৃত তারা। এই তারাটি আসলে একটি নিউট্রন স্টার বা নিউট্রন নক্ষত্র। একটি আস্ত সূর্যকে পিষে যদি বিশ কিলোমিটার চওড়া একটি বল বানানো হয়, তবে যা হয়, তা হলো এই নিউট্রন স্টার। আপনি যদি কলকাতার একটা ফুটবল মাঠের মাঝখানে দাঁড়িয়ে নিউট্রন স্টারের এক চামচ উপাদানের ওজন মাপেন, তা হিমালয়ের সব পাহাড়ের ওজনের চেয়েও ভারী হবে। এই মৃত তারাটি সেকেন্ডে শত শত বার লাটিমের মতো ঘোরে আর চোখ ধাঁধানো এক্স-রে রশ্মির চাবুক মারে চারপাশে। সেই ভয়ংকর মারমুখী রেডিয়েশনের ঝাপটায় তার আশপাশের সব কিছু পুড়ে ছাই হয়ে যাওয়ার কথা। কিন্তু আশ্চর্যের বিষয় হলো, এই মরা তারাটিকে ঘিরে দিব্যি চক্কর কাটছে তিনটি পাথুরে গ্রহ। বিজ্ঞানীরা হিসাব করে দেখেছেন, নক্ষত্রটি যখন সুপারনোভা বিস্ফোরণে মরে গিয়েছিল, তখন তার আশপাশের পুরোনো গ্রহগুলো পুড়ে ছাই হয়ে যায়। বিস্ফোরণের পর ছিটকে আসা ধূলিকণা আর গ্যাস মহাকাশের শূন্যতায় ধীরে ধীরে জমাট বাঁধতে শুরু করে। ঠান্ডা হতে থাকা সেই গ্যাস আর ধুলো কণাগুলো একে অপরের সাথে জোড়া লেগে বলের মতো বড় হতে থাকে। এভাবে হাজার বছর ধরে জমে থাকা ওই ধূলিকণা থেকেই জন্ম নিয়েছে এই নতুন গ্রহগুলো। এই গ্রহগুলোর কোনোটিতে দাঁড়ালে আপনি মাথার ওপরে দেখবেন এক মৃত দানবের ভুতুড়ে নীল আলোর নাচ। আর এই মহাবিস্ময় আমাদের শেখায় যে, মৃত্যুর ছাই থেকেও কীভাবে জীবনের বা নতুন জগতের শুরু হতে পারে। বলুন তো, মরা নক্ষত্রের বুকে জন্ম নেওয়া এই গ্রহগুলোতে কি প্রাণের অস্তিত্ব থাকতে পারে?",
+        "description": "একটি মৃত নিউট্রন নক্ষত্রের চারপাশে কীভাবে নতুন গ্রহের জন্ম হলো, তার পেছনের রোমাঞ্চকর বৈজ্ঞানিক রহস্য। কীভাবে সুপারনোভা বিস্ফোরণের ধ্বংসাবশেষ থেকে গ্রহ তৈরি হয় তা জানতে ভিডিওটি দেখুন।",
+        "tags": [
+          "Pulsar",
+          "Neutron Star",
+          "Exoplanets",
+          "Space Mystery",
+          "Astronomy Bangla",
+          "মহাকাশ",
+          "নক্ষত্র",
+          "ভিনগ্রহ"
+        ],
+        "image_queries": [
+          "pulsar star",
+          "neutron star",
+          "supernova explosion",
+          "space dust nebula",
+          "rocky exoplanet",
+          "dead star",
+          "space radiation",
+          "spinning pulsar",
+          "cosmic dust",
+          "alien planet surface",
+          "galaxy stars",
+          "night sky"
+        ],
+        "title": "মরা নক্ষত্রের বুকে কীভাবে জন্মাল ভিনগ্রহ?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/PSR_B1257+12_C",
+          "https://en.wikipedia.org/wiki/PSR_B1257+12_A"
+        ]
+      },
+      "script_msg_id": 950,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-28T05:19:38+00:00"
+      }
     }
   },
   "settings": {
