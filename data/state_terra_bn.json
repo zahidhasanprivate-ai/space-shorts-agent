@@ -11648,7 +11648,7 @@
     },
     "39": {
       "id": "39",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-28T05:28:58+00:00",
       "script": {
         "topic": "The persistent circular storms of the eye of the Sahara",
@@ -11695,18 +11695,270 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Tropical_cyclone",
           "https://en.wikipedia.org/wiki/Outline_of_oceanography"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Sahara desert aerial",
+            "view": "wide",
+            "pace": "fast",
+            "say": "আপনি কি জানেন, সাহারা মরুভূমির বুকে লুকিয়ে আছে এক বিশালাকার চোখ যা মহাকাশ থেকেও স্পষ্ট দেখা যায়?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "আগ্নেয়গিরি",
+                "icon": "🌋"
+              },
+              {
+                "text": "উল্কাপাত",
+                "icon": "☄️"
+              }
+            ],
+            "say": "পঞ্চাশ কিলোমিটার চওড়া এই গোলকধাঁধাটি কীভাবে তৈরি হলো?"
+          },
+          {
+            "type": "footage",
+            "query": "volcano crater aerial",
+            "view": "wide",
+            "pace": "fast",
+            "say": "এটি কোনো প্রাচীন আগ্নেয়গিরি নাকি কোনো মহাজাগতিক উল্কাপাত?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "desert eye structure",
+            "label": "রিচাত স্ট্রাকচার",
+            "view": "wide",
+            "pace": "fast",
+            "say": "এর নাম রিচাত স্ট্রাকচার।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "airplane flying desert",
+            "view": "follow",
+            "say": "আপনি যদি এই বিশাল বৃত্তের ওপর দিয়ে উড়ে যান, তবে আপনার মনে হবে আপনি কোনো বিশাল শহরের ধ্বংসাবশেষ দেখছেন।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "sedimentary rock layers",
+            "view": "close",
+            "say": "এর প্রতিটি স্তরে স্তরে সাজানো রয়েছে পাললিক শিলা এবং পাথরের স্তর।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "onion skin layers",
+            "view": "close",
+            "say": "ঠিক যেন পেঁয়াজের খোসা ছাড়ানোর মতো একেকটি রিং।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "meteor crater aerial",
+            "view": "wide",
+            "say": "বিজ্ঞানীরা দীর্ঘদিন ধরে ভেবেছিলেন হয়তো কোনো বড় উল্কা এখানে আঘাত করেছিল।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "কিন্তু অবাক করা বিষয় হলো, এই পাথরের স্তরে উল্কাপাতের কোনো চিহ্ন নেই।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "আসলে এই গঠনটি তৈরি হয়েছে পৃথিবীর পেটের ভেতরের এক রহস্যময় চাপে।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "গলিত ম্যাগমা",
+                "icon": "🔥"
+              },
+              {
+                "text": "ওপরের দিকে চাপ",
+                "icon": "⬆️"
+              }
+            ],
+            "say": "আজ থেকে প্রায় দশ কোটি বছর আগে মাটির নিচের গলিত ম্যাগমা ওপরের দিকে উঠে আসতে চেয়েছিল।"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "ভেতরের চাপ",
+            "out_label": "বাইরের বাধা",
+            "say": "কিন্তু সেটি বাইরে আসতে পারেনি।",
+            "icon": "🪨"
+          },
+          {
+            "type": "body",
+            "say": "ফলে পাহাড়ের মতো বিশাল অংশটি ধীরে ধীরে ওপরে ফুলে উঠল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hands kneading dough",
+            "view": "close",
+            "say": "অনেকটা ময়দা মাখা বলের ওপর আঙুল দিয়ে চাপ দিলে যেমন গর্ত বা উঁচু ঢিবি হয়, ঠিক তেমনি মাটির স্তরগুলো বেঁকে কুঁকড়ে গেল।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "সময় গড়ানোর সাথে সাথে বাতাস আর বৃষ্টির জল এই নরম শিলাগুলোকে ক্ষয়ে ফেলেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hard rock desert erosion",
+            "view": "close",
+            "say": "শক্ত শিলাগুলো টিকে থাকল আর নরম শিলাগুলো বালি হয়ে উড়ে গেল।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "desert floor rocks close",
+            "view": "close",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে নিজের পায়ের নিচের মাটি আর পাথরের এক আশ্চর্য বিন্যাস দেখতে পেতেন।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 1.0,
+            "display": "১",
+            "label": "বাসা বনাম চোখ",
+            "on": [
+              [
+                "১",
+                "বাসা"
+              ]
+            ],
+            "say": "পুরো এলাকাটি লম্বায় প্রায় আপনার বাসার পাঁচ হাজার গুণ বড়।"
+          },
+          {
+            "type": "footage",
+            "query": "ancient desert stone art",
+            "view": "close",
+            "say": "এটি কোনো মানুষের তৈরি শিল্পকর্ম নয়, বরং পৃথিবীর নিজের হাতের কাজ।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "গভীর শক্তি",
+                "icon": "💥"
+              },
+              {
+                "text": "শিলার ধাক্কা",
+                "icon": "⛰️"
+              },
+              {
+                "text": "জ্যামিতিক নকশা",
+                "icon": "🌀"
+              }
+            ],
+            "say": "মাটির গভীরের শক্তি যখন ওপরের শিলাকে বারবার ধাক্কা দেয়, তখন তৈরি হয় এমন অসামান্য সব জ্যামিতিক নকশা।"
+          },
+          {
+            "type": "footage",
+            "query": "desert rocky mountains",
+            "view": "wide",
+            "say": "এখন পর্যন্ত বিজ্ঞানীরা এর প্রতিটি রহস্য ভেদ করতে পারেননি।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "satellite view of earth",
+            "view": "top",
+            "say": "মহাকাশচারীরা আজও এখান থেকে পৃথিবীর ছবি তোলেন, কারণ এমন নিখুঁত বৃত্ত আর কোথাও নেই।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "geological rock formations",
+            "view": "close",
+            "say": "ঠিক কোন প্রক্রিয়ায় এই পাথরগুলো এত নিখুঁতভাবে গোল হয়ে সাজাল, তা আজও গবেষণার বিষয়।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "desert landscape sunset",
+            "view": "wide",
+            "say": "এই বিশাল চোখের ভেতরে দাঁড়িয়ে আপনি যদি মাটির গভীরের ইতিহাস শুনতে পেতেন, তবে কী হতো?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "মরুভূমির বিশাল চোখ",
+          "badge": "৫০ কিমি চওড়া",
+          "body": "earth",
+          "strong": "চোখ",
+          "picture": "Sahara desert aerial"
+        },
+        "thumbnail2": {
+          "text": "ভুতুড়ে বালির শহর",
+          "badge": "১০ কোটি বছর",
+          "body": "earth",
+          "strong": "শহর",
+          "picture": "Richat Structure"
+        },
+        "mood": "mystery",
+        "setting": "desert",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Robert J. Boser  EditorASC (CC BY 3.0), 6601-ArizonaGreatMeteorCrater",
+          "Ryan Lackey (octal on Flickr)  https://w (CC BY 2.0), Sedimentary Rock Layers near Khasab in Musand",
+          "Annabel Symington (CC BY 2.0), Flickr - stringer bel - The Sahara Desert in ",
+          "Images by the LANCE/EOSDIS Rapid Respons (CC BY 4.0), Eastern Mediterranean Sea Satellite View",
+          "Sankara Subramanian  from Bangalore, Ind (CC BY 2.0), A sunset on the dunes of the Great Indian Tha",
+          "BLM Nevada (CC BY 2.0), Desert Sunset (21349949193)",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Pierre Markuse  from Hamm, Germany (CC BY 2.0), Richat Structure S2A 1282 crop 10 (3282005761",
+          "SentinelHub (CC BY 2.0), Richat Structure, Mauritania - 6 January 2023"
         ]
       },
       "script_msg_id": 418,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 422,
+      "video_file_id": "BAACAgUAAxkDAAIBpmsyDv8yxD3uSTrkgPECmsp4xLRmAALpKAACB6WQVRovMX9Bc1z6PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-28T05:29:00+00:00"
-      }
+        "requested": "2026-12-28T05:29:00+00:00",
+        "file_id": "CQACAgUAAxkDAAIBpGsyB91bPlQv_NM1s729UyT3ruMnAALNKAACB6WQVWEfVPpEZHo-PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBpGsyB91bPlQv_NM1s729UyT3ruMnAALNKAACB6WQVWEfVPpEZHo-PQQ",
+      "video_run": "52243498561",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBp2syDwFamZKNKjiedVrj2Y4wb1PuAALqKAACB6WQVQ7u9Q4RT4FTPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBqGsyDwP_wuY0Xop7Eb_PV7rnSLuZAALrKAACB6WQVRdgqVvwVQrtPQQ"
     }
   },
   "learned": 739974
