@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235228,
+  "telegram_offset": 749235230,
   "next_job_id": 43,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -14148,7 +14148,7 @@
     },
     "42": {
       "id": "42",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T10:50:05+00:00",
       "script": {
         "topic": "The Exploding Sandbox Tree",
@@ -14593,7 +14593,7 @@
       "script_msg_id": 456,
       "video_msg_id": 460,
       "video_file_id": "BAACAgUAAxkDAAIBzGsyZ7BNnColeaCrjPxVOOr279xcAAJ5IQACQpOQVbTcDRI3w8E9PQQ",
-      "youtube_id": null,
+      "youtube_id": "QaYp27PyLak",
       "parts": [],
       "part_voices": {},
       "clone": {
