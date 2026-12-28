@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182664,
+  "telegram_offset": 265182665,
   "next_job_id": 41,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -12866,7 +12866,7 @@
     },
     "40": {
       "id": "40",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-28T00:24:15+00:00",
       "script": {
         "topic": "The mystery of the Cold Spot in the Cosmic Microwave Background",
@@ -13159,7 +13159,7 @@
       "script_msg_id": 469,
       "video_msg_id": 473,
       "video_file_id": "BAACAgUAAxkDAAIB2WsxyawGgf7zxq22zPHjlFH2_bpcAAL4KAACGByRVbXlhYytZJBqPQQ",
-      "youtube_id": null,
+      "youtube_id": "L4_gKJwFDZQ",
       "parts": [],
       "part_voices": {},
       "clone": {
