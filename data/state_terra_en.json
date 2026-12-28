@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235226,
-  "next_job_id": 41,
+  "next_job_id": 42,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -41,7 +41,8 @@
     "The self-healing skin of the Axolotl",
     "The Razor Forest of Tsingy de Bemaraha",
     "The subterranean lightning of the Zaire River",
-    "The Fish with a Transparent Head"
+    "The Fish with a Transparent Head",
+    "The Everlasting Whirlpool of Saltstraumen"
   ],
   "slots_done": {
     "2026-12-22": [
@@ -75,7 +76,8 @@
       "16:20"
     ],
     "2026-12-28": [
-      "06:20"
+      "06:20",
+      "11:20"
     ]
   },
   "jobs": {
@@ -13791,6 +13793,65 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBt2sx72KPpydlOaV9wXq0Nw4zBamvAALLJQACYT2QVd29thg_zKtdPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBuGsx72wolakwjrD-giR9S1EWxvSwAALNJQACYT2QVQwfMyd-6i7NPQQ"
+    },
+    "41": {
+      "id": "41",
+      "status": "cloning",
+      "created": "2026-12-28T05:26:05+00:00",
+      "script": {
+        "topic": "The Everlasting Whirlpool of Saltstraumen",
+        "nearest": "The Underwater Waterfall of Mauritius",
+        "repeat": "no",
+        "titles": [
+          "Why the World's Strongest Whirlpool Spins Here",
+          "400 Million Cubic Meters of Water Churning in Seconds",
+          "The Deadly Vortex of Saltstraumen"
+        ],
+        "thumbnail_ideas": [
+          "Aerial view of Saltstraumen whirlpools with bright blue water",
+          "Extreme close-up of swirling water vortex"
+        ],
+        "script": "A massive, swirling vortex pulls everything toward the ocean floor with immense rotational force. Why does this narrow strait in Norway create a whirlpool strong enough to swallow a boat? Every six hours, the tide shifts in the Arctic. A narrow channel connects the open sea to a long fjord. As the tide rises, a massive wall of water rushes toward this tiny opening. Imagine trying to force the water of a swimming pool through a drinking straw. The channel is only 150 meters wide. That is narrower than the length of one and a half football fields. Four hundred million cubic meters of water must pass through this gap in just a few hours. This creates a bottleneck effect. The water level on one side becomes two meters higher than the other. Water does not like to be uneven, so it spills over with incredible speed. It moves at 40 kilometers per hour. That is as fast as a person running at a full sprint. As the water rushes through, friction against the seabed creates severe turbulence. This causes the surface to twist. It spirals into a vortex that can reach 10 meters in diameter. That is roughly the size of a standard city bus. If you were standing on the bridge above, you would see the water turn a frothy, churning white. You would hear a low, continuous roar like a jet engine running nearby. The current is so strong that fish get caught in the spin. They are forced to the surface, making them easy pickings for local sea eagles. You are looking at a masterclass in fluid dynamics. It happens because the Earth and Moon pull on our oceans like magnets. When that water hits a geographical choke point, nature transforms calm tides into a spinning monster. This powerful movement mixes nutrients from the deep sea to the surface. It turns a narrow channel into one of the most productive fishing grounds on the planet. Nature uses this chaos to feed thousands of creatures in the Arctic circle. If you were brave enough to swim here, would you try to stay on the edge or dive right into the center?",
+        "description": "Discover the science behind Saltstraumen, the world's strongest tidal whirlpool. See how geography and lunar tides create a natural vortex that churns millions of tons of water.",
+        "tags": [
+          "Saltstraumen",
+          "whirlpool",
+          "Norway",
+          "tides",
+          "oceanography",
+          "vortex",
+          "nature",
+          "geography",
+          "science",
+          "Arctic",
+          "marine life"
+        ],
+        "image_queries": [
+          "Saltstraumen whirlpool aerial",
+          "Arctic ocean coastline",
+          "Tidal wave animation",
+          "Narrow sea channel",
+          "High tide aerial view",
+          "Water pouring through narrow gap",
+          "Fast moving water surface",
+          "Vortex water swirl",
+          "Sea eagle hunting fish",
+          "Ocean current map",
+          "Nutrient rich water",
+          "Saltstraumen bridge"
+        ],
+        "title": "Why the World's Strongest Whirlpool Spins Here"
+      },
+      "script_msg_id": 443,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-28T05:26:06+00:00"
+      }
     }
   },
   "learned": 739974
