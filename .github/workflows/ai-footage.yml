@@ -1,0 +1,65 @@
+name: AI footage
+run-name: "AI footage ${{ inputs.tag }}"
+
+# Makes a few seconds of film for scenes for which no real video and no picture exists.
+# The agent starts it; one machine for every scene, all at the same time.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Name of this order (set by the agent)"
+        required: true
+      scenes:
+        description: '[{"id": "3", "picture": "...", "motion": "...", "seed": 7}]'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - id: ids
+        env:
+          SCENES: ${{ inputs.scenes }}
+        run: echo "ids=$(jq -c '[range(0; ([length, 6] | min))]' <<< "$SCENES")" >> "$GITHUB_OUTPUT"
+
+  clip:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          curl -sSfL --retry 5 --retry-all-errors -o sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-Linux-Ubuntu-24.04-x86_64.zip
+          echo "d4ea6a1a1e3d98ae55efb136ea62c1e86406547896766fc14dd75cc75e9393dd  sd.zip" | sha256sum -c
+          mkdir bin && unzip -q -j sd.zip -d bin && chmod +x bin/sd-cli
+          (sudo timeout -k 5 90 apt-get update -qq && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null) || (sleep 20; sudo apt-get install -y -qq ffmpeg > /dev/null)
+          nproc; free -g | head -2; df -h . | tail -1
+      - name: Make the clip
+        env:
+          SCENES: ${{ inputs.scenes }}
+          N: ${{ matrix.n }}
+          LD_LIBRARY_PATH: bin
+        run: |
+          jq -c --argjson n "$N" '.[$n]' <<< "$SCENES" > scene.json
+          python3 tools/ai_clip.py scene.json out
+          cp scene.json out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clip-${{ matrix.n }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7
