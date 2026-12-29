@@ -7,7 +7,7 @@ const LAND3 = (() => {
   const dir = (lat, lon) => { lat *= PI / 180; lon *= PI / 180; return [-Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]; };
   const GLOW = [[1, .72, .16], [.16, .82, 1], [1, .40, .22]];
 
-  G.shader("land", [`attribute vec3 a; attribute vec2 b; uniform mat4 VP; uniform float r; uniform vec3 eye; varying vec2 q; varying float up; void main(){ q=b; up=dot(a,eye-a*r); gl_Position=VP*vec4(a*r,1.); }`,
+  G.shader("country", [`attribute vec3 a; attribute vec2 b; uniform mat4 VP; uniform float r; uniform vec3 eye; varying vec2 q; varying float up; void main(){ q=b; up=dot(a,eye-a*r); gl_Position=VP*vec4(a*r,1.); }`,
 `uniform sampler2D tex, texc; uniform vec3 col; uniform float mode, k, k2, lay, time; varying vec2 q; varying float up;
 void main(){ vec3 m=texture2D(texc,q).rgb, g=texture2D(tex,q).rgb; g=pow(g,vec3(.78))*1.12;
  if(mode>.5){ if(m.r<.5) discard; if(mode>1.5){ gl_FragColor=vec4(col*(.16+.34*lay)+g*.12,1.); return; }
@@ -30,7 +30,7 @@ void main(){ vec3 m=texture2D(texc,q).rgb, g=texture2D(tex,q).rgb; g=pow(g,vec3(
     }
     const N = Math.round(cl((n - s) * 1.6, 48, 120)), v = [], P = (i, j) => { const u = i / N, t = j / N; return [...dir(s + (n - s) * t, w + (e - w) * u), u, t]; };
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = P(i, j), b = P(i + 1, j), d = P(i, j + 1), f = P(i + 1, j + 1); v.push(...a, ...b, ...d, ...d, ...b, ...f); }
-    G.upload("land_" + l.code, new Float32Array(v));
+    G.upload("country_" + l.code, new Float32Array(v));
     const len = q => { let z = 0; for (let i = 2; i < q.length; i += 2) z += Math.hypot((q[i] - q[i - 2]) * mid, q[i + 1] - q[i - 1]); return z; }, sorted = l.rings.map(q => [len(q), q]).sort((a, b) => b[0] - a[0]);
     const runs = sorted.filter((q, i) => i < 4 && (!i || q[0] > .25 * sorted[0][0])).map(([z, q]) => {  // evenly spaced points along the border
       const n_ = Math.round(cl(420 * z / sorted[0][0], 60, 420)), o = []; let at = 0, i = 0; for (let j = 0; j <= n_; j++) { const want = z * j / n_; for (;;) { const a = Math.hypot((q[i + 2] - q[i]) * mid, q[i + 3] - q[i + 1]); if (at + a >= want || i + 4 >= q.length) { const f = a ? cl((want - at) / a) : 0; o.push(dir(q[i + 1] + (q[i + 3] - q[i + 1]) * f, q[i] + (q[i + 2] - q[i]) * f)); break; } at += a; i += 2; } } return o; });
@@ -38,7 +38,7 @@ void main(){ vec3 m=texture2D(texc,q).rgb, g=texture2D(tex,q).rgb; g=pow(g,vec3(
   }
 
   function patch(q, l, r, u) {
-    const P = G.use("land", Object.assign({ VP: G.vp(), r, eye: EYE, tex: q.ground, texc: q.mask, col: [1, 1, 1], mode: 0, k: 1, k2: 0, lay: 1, time: 0 }, u)); G.attrs(P, G.buf("land_" + l.code), [["a", 3, 0], ["b", 2, 3]], 5); G.gl().drawArrays(G.gl().TRIANGLES, 0, q.n);
+    const P = G.use("country", Object.assign({ VP: G.vp(), r, eye: EYE, tex: q.ground, texc: q.mask, col: [1, 1, 1], mode: 0, k: 1, k2: 0, lay: 1, time: 0 }, u)); G.attrs(P, G.buf("country_" + l.code), [["a", 3, 0], ["b", 2, 3]], 5); G.gl().drawArrays(G.gl().TRIANGLES, 0, q.n);
   }
 
   // where the camera ends up over a country, w: how much of the way has been gone (0: the whole Earth, 1: there)

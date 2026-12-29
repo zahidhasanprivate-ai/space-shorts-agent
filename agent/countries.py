@@ -185,9 +185,14 @@ def place(scenes: list) -> list:
         if s.get("shot") != "globe" or s.get("lat") is None or s.get("lon") is None or s.get("path"):
             continue
         code = at(s["lat"], s["lon"])
+        for x in out[max(0, i - 1):i + 2]:  # off the coast of a country that is just being shown, or in one of its fjords
+            if len(x.get("lands") or []) == 1 and x is not s:
+                v = view(x["lands"][0])
+                if sum(a * b for a, b in zip(_unit(s["lon"], s["lat"]), _unit(v["lon"], v["lat"]))) > math.cos(math.radians(v["view"])):
+                    code = x["lands"][0]
         if not code:
             continue
-        near = next((x for x in out[max(0, i - 1):i + 2] if x.get("lands") == [code]), None)
+        near = next((x for x in out[max(0, i - 1):i + 2] if x is not s and x.get("lands") == [code]), None)
         if near is None and maps >= MOST:
             continue
         maps += near is None

@@ -531,7 +531,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     const P = use("post", { tex: FTEX, d: [1 / GW, 1 / GH], fac: FAC }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   // for shots kept in files of their own (country3d.js): their shaders and pictures, and how near things may come
-  const raw = { shader: (name, src) => { SH[name] = src; }, use, attrs, upload, tris, blend, depth, buf: k => BUF[k], gl: () => gl, vp: () => CAM.VP, near: v => { NEAR = v; },
+  const raw = { shader: (name, src) => { if (SH[name]) throw new Error("there is a shader called " + name); SH[name] = src; }, use, attrs, upload, tris, blend, depth, buf: k => BUF[k], gl: () => gl, vp: () => CAM.VP, near: v => { NEAR = v; },
     picture: im => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; } };
   const KIT3 = { raw, stage, studio, floor, solid, rbox, tube, rod, arrow3, geo, cutout, look, polar, at2d, body, sprite, disk, galaxy, line, lines, circle, specks, air, land, space, isStar, eye: () => CAM.eye, axis: () => CAM, accent: () => ACC[TINT % 5], tint: () => TINT, add, sub, mul, norm, cross, dot, mix3, rnd, SUN };
 
