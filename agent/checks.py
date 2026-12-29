@@ -35,13 +35,13 @@ def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
         rows.append({
             "no": i + 1, "at": round(s["start"], 2), "words": s.get("say", ""), "start": _clock(s["start"]), "seconds": round(s["end"] - s["start"], 1),
             "on screen": s.get("query", "") if real else " ".join(filter(None, (kind, s.get("body"), s.get("kind")))),
-            "type": "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "3D animation" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "the video's own picture" if s.get("pic") is not None else "animation",
+            "type": "film made by AI" if real and s.get("ai") else "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "3D animation" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "the video's own picture" if s.get("pic") is not None else "animation",
             "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, "swings slowly round it" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "slow glide"),
             "text": "; ".join(named),
             "sounds": ", ".join(dict.fromkeys(n for t, n, _ in events if s["start"] <= t < s["end"])),
-            "source": " | ".join(f"{sources.get(r, ('',))[0][:80]} {r if '//' in r else 'images.nasa.gov/details/' + r}".strip() for r in refs) if real else "made by the agent",
-            "permission": " | ".join(dict.fromkeys(sources.get(r, ("", ""))[1] or "see source page" for r in refs)) if real else "own work",
-            "real": "a space agency's or artist's picture, not a photograph" if real and s.get("art") else "real" if real else "explanation, not a recording",
+            "source": " | ".join(f"{sources.get(r, ('',))[0][:80]} {r if '//' in r else 'images.nasa.gov/details/' + r}".strip() for r in refs) if real and not s.get("ai") else "made by the agent",
+            "permission": " | ".join(dict.fromkeys(sources.get(r, ("", ""))[1] or "see source page" for r in refs)) if real and not s.get("ai") else "own work",
+            "real": "made by AI, not a recording" if real and s.get("ai") else "a space agency's or artist's picture, not a photograph" if real and s.get("art") else "real" if real else "explanation, not a recording",
         })
     return rows
 
@@ -210,6 +210,9 @@ def summary(rows: list, problems: list, mended: int, sources: list) -> str:
     """The result, in a few Bangla lines for the message that comes with the video."""
     real = sum(r["real"] == "real" for r in rows)
     lines = [f"🔍 নিজে যাচাই করেছি: {bn(len(rows))}টা দৃশ্য, {bn(real)}টায় আসল ফুটেজ।"]
+    made = [r["start"] for r in rows if r["real"].startswith("made by AI")]
+    if made:
+        lines.append(f"• {bn(len(made))}টা দৃশ্যের আসল ভিডিও বা ছবি পাইনি, তাই AI দিয়ে বানিয়েছি: {bn(', '.join(made))}")
     if mended:
         lines.append(f"• {bn(mended)}টা দৃশ্য বদলে ভালো ছবি দিয়েছি।")
     lines += [f"• {x}" for x in problems[:5]] or ["• কোনো সমস্যা পাইনি।"]
@@ -228,12 +231,12 @@ def report(number, script: dict, rows: list, problems: list, mended: list) -> st
     for r in rows:
         if r["source"] != "made by the agent":
             for x in r["source"].split(" | "):
-                name = "Wikimedia Commons" if "wikimedia" in x else "Pexels" if "pexels" in x else "NASA"
+                name = "Wikimedia Commons" if "wikimedia" in x else "Pexels" if "pexels" in x else "Flickr" if "flickr" in x else "iNaturalist" if "inaturalist" in x else "NASA" if "nasa.gov" in x else "Openverse"
                 where[name] = where.get(name, 0) + 1
     unsure = [r["start"] for r in rows if r["real"] == "real" and "see source page" in r["permission"]]
     out = [f"📋 ভিডিও #{number}-এর রিপোর্ট", "", f"বিষয়: {script.get('topic') or script.get('title')}",
            "", "ফুটেজ ও ছবির উৎস: " + (", ".join(f"{k} ({bn(v)}টা)" for k, v in where.items()) or "নেই, সব নিজের বানানো অ্যানিমেশন"),
-           f"আসল দৃশ্য: {spans(True)}", f"অ্যানিমেশন বা শিল্পীর আঁকা: {spans(False)}"]
+           f"আসল দৃশ্য: {spans(True)}", f"অ্যানিমেশন, শিল্পীর আঁকা বা AI: {spans(False)}"]
     if unsure:
         out.append(f"অনুমতি নিশ্চিত হওয়া যায়নি: {bn(', '.join(unsure))}")
     out += ["", "তথ্যের উৎস:", *([f"• {u}" for u in script.get("sources") or []] or ["• বাইরের কোনো উৎসের সাথে মেলানো যায়নি, প্রকাশের আগে নিজে একবার দেখে নিন।"])]

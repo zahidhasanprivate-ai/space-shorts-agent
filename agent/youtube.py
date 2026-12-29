@@ -52,7 +52,7 @@ def explain(e: Exception) -> str:
     return text[:300]
 
 
-def upload(path: Path, title: str, description: str, tags: list) -> str:
+def upload(path: Path, title: str, description: str, tags: list, ai: bool = False) -> str:
     """Upload and return the new video's id."""
     from googleapiclient.http import MediaFileUpload
 
@@ -70,6 +70,7 @@ def upload(path: Path, title: str, description: str, tags: list) -> str:
         "status": {
             "privacyStatus": config.YT_PRIVACY,
             "selfDeclaredMadeForKids": False,
+            **({"containsSyntheticMedia": True} if ai else {}),  # YouTube asks to be told of realistic AI scenes
         },
     }
     media = MediaFileUpload(str(path), mimetype="video/mp4", chunksize=-1, resumable=True)

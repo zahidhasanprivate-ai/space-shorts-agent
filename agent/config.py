@@ -59,8 +59,8 @@ TIMEZONE = env("TIMEZONE", "Asia/Dhaka")
 # Times of day when a finished video should be waiting for your approval, for every channel
 READY = [s.strip() for s in env(f"SLOTS_{CHANNEL.upper()}", env("SLOTS", "10:00,15:00,20:00")).split(",") if s.strip()]
 # Work starts this many minutes earlier: four voices share the free machines (about 100 minutes),
-# then each video is drawn (about an hour). The channels start five minutes apart.
-LEAD = int(env("LEAD_MINUTES", "230") or 230) - 5 * list(CHANNELS).index(CHANNEL)
+# then each video is drawn (about an hour), and AI film for scenes without any real picture may take another hour. The channels start five minutes apart.
+LEAD = int(env("LEAD_MINUTES", "290") or 290) - 5 * list(CHANNELS).index(CHANNEL)
 
 
 def _earlier(clock: str, minutes: int) -> str:

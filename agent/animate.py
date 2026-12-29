@@ -1132,7 +1132,14 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             (workdir / "more").mkdir(exist_ok=True)
             got = footage.other_pictures(data, clips, dict(zip(bare, spare)), workdir / "more", plan.get("title") or "")
             print(f"  {len(got)} of {len(bare)} empty scenes filled at the second try", flush=True)
-    if cinema:  # no real picture fits: a 3D shot of what the story is about
+    if cinema:  # no video and no picture anywhere: film made by AI
+        try:
+            from . import aifilm
+
+            aifilm.fill(data, clips, plan.get("title") or "", workdir / "ai")
+        except Exception as e:  # the video is made anyway
+            print(f"  no AI film: {str(e)[:200]}", flush=True)
+    if cinema:  # not even that: a 3D shot of what the story is about
         empty = [s for i, s in enumerate(data["scenes"]) if s["type"] == "footage" and not clips.get(i)]
         for s in empty:
             for key in ("label", "mark"):  # they named what the missing picture showed
