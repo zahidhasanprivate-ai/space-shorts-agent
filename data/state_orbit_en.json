@@ -14491,7 +14491,7 @@
     },
     "44": {
       "id": "44",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T05:27:07+00:00",
       "script": {
         "topic": "The hexagonal storm on Saturn",
@@ -14538,18 +14538,221 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Saturn's_hexagon",
           "https://en.wikipedia.org/wiki/Saturn"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Saturn north pole hexagon",
+            "view": "top",
+            "pace": "slow",
+            "say": "A perfect, six-sided shape wider than two Earths sits at the top of Saturn.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "giant gas planet space wide",
+            "view": "wide",
+            "say": "You might wonder how a liquid gas planet can carve such sharp, straight lines into its atmosphere.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "turntable vinyl record player",
+            "view": "close",
+            "say": "Picture a spinning record player.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "If you drag your finger across the surface, you create a ripple.",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "query": "Saturn storm clouds",
+            "view": "follow",
+            "say": "A jet stream of wind wraps around the north pole, moving at 200 miles per hour.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "Because Saturn is a gas giant, it does not have continents to break up these winds. Instead, the wind forms waves.",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "query": "spinning water vortex whirlpool",
+            "view": "close",
+            "say": "Imagine spinning a bucket of water fast enough that it crawls up the sides.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "If you drop a small stone into that spinning water, you create a pattern.",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "query": "Saturn atmospheric bands",
+            "view": "wide",
+            "say": "The wave of wind on Saturn is forced into a hexagon by the way its deep, spinning fluids push against the atmosphere.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "storm pressure",
+            "out_label": "wind waves",
+            "wins": "in",
+            "say": "It stays stable because of the pressure from the massive storms trapped inside.",
+            "body": "saturn"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "earth",
+            "big": "saturn",
+            "ratio": 9.4,
+            "small_label": "Earth",
+            "big_label": "Hexagon Corner",
+            "say": "You could fit the entire Earth inside just one corner of this giant shape."
+          },
+          {
+            "type": "footage",
+            "query": "storm clouds churning aerial",
+            "view": "close",
+            "say": "The hexagon is not a solid wall but a shifting, churning tunnel of clouds.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "aurora from space",
+            "view": "wide",
+            "say": "It glows in different colors because of the sunlight reflecting off the deep gas.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Cassini spacecraft Saturn",
+            "view": "reveal",
+            "say": "Scientists have watched it for decades, and it never loses its shape or disappears.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "steady rotation",
+                "body": "saturn"
+              },
+              {
+                "text": "thick atmosphere",
+                "icon": "💨"
+              }
+            ],
+            "say": "This happens because the planet's rotation is so consistent and the atmosphere so thick."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "wind",
+            "out_label": "geometry",
+            "wins": "in",
+            "say": "You are looking at a living, breathing geometric puzzle made of wind.",
+            "body": "saturn"
+          },
+          {
+            "type": "footage",
+            "query": "heavy air pressure storm",
+            "view": "follow",
+            "say": "If you could fly through it, you would feel nothing but violent, freezing winds.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Saturn rings",
+            "view": "wide",
+            "say": "It is a reminder that nature loves geometry even in the wildest places.",
+            "body": "saturn",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "six sides",
+                "icon": "⬡"
+              },
+              {
+                "text": "five or seven",
+                "icon": "⬠"
+              }
+            ],
+            "say": "Why do you think the storm has six sides instead of five or seven?"
+          }
+        ],
+        "thumbnail": {
+          "text": "SATURN'S GIANT HEXAGON",
+          "badge": "2 Earths wide",
+          "body": "saturn",
+          "strong": "HEXAGON",
+          "picture": "Saturn north pole hexagon",
+          "scene": {
+            "shot": "planet",
+            "body": "saturn"
+          }
+        },
+        "thumbnail2": {
+          "text": "STORM HAS SIX SIDES",
+          "badge": "200 mph wind",
+          "body": "saturn",
+          "strong": "SIDES",
+          "picture": "Saturn rings",
+          "scene": {
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "asteroid"
+          }
+        },
+        "mood": "mystery",
+        "setting": "storm",
+        "music": "Vanishing",
+        "credits": [
+          "Kevin M. Gill (CC BY 2.0), Goodbye Cassini We love you (36456981263)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 516,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 520,
+      "video_file_id": "BAACAgUAAxkDAAICCGsza-fqze4XHUM1vC__AgK4IgHCAALHIQACvG-gVcAmIYuo0GKAPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T05:27:08+00:00"
-      }
+        "requested": "2026-12-29T05:27:08+00:00",
+        "file_id": "CQACAgUAAxkDAAICBmszVyzB4URoX6ocE_P1k6bHOLiMAAJ-IQACvG-gVTMtEYQaxDatPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICBmszVyzB4URoX6ocE_P1k6bHOLiMAAJ-IQACvG-gVTMtEYQaxDatPQQ",
+      "video_run": "52467098228",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICCWsza-klAQqI9hPmgKL2VnlpFdBQAALIIQACvG-gVea7I1nTIcNcPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICCmsza_DOwUWE88Cf68tFQ2BfPwP4AALJIQACvG-gVTK2ax89_qXEPQQ"
     }
   },
   "reading": {
