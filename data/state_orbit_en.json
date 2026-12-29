@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182670,
+  "telegram_offset": 265182671,
   "next_job_id": 44,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -14012,7 +14012,7 @@
     },
     "43": {
       "id": "43",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T00:20:05+00:00",
       "script": {
         "topic": "The mystery of the green flashes at sunset",
@@ -14472,7 +14472,7 @@
       "script_msg_id": 504,
       "video_msg_id": 508,
       "video_file_id": "BAACAgUAAxkDAAIB_GszHpF_kZloK7O8fISBuTy5ghVhAAKCKAACvG-YVUSU_u_Yv9uJPQQ",
-      "youtube_id": null,
+      "youtube_id": "MqQ5zQuk4P8",
       "parts": [],
       "part_voices": {},
       "clone": {
