@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235233,
+  "telegram_offset": 749235234,
   "next_job_id": 46,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -15440,7 +15440,7 @@
     },
     "45": {
       "id": "45",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T09:40:53+00:00",
       "script": {
         "topic": "The Giant Ice Blades of the Atacama (Penitentes)",
@@ -15745,7 +15745,7 @@
       "script_msg_id": 488,
       "video_msg_id": 494,
       "video_file_id": "BAACAgUAAxkDAAIB7mszs7hRUOll5vj8i2zmq7ERZpCtAAI_JQACQpOYVTrISm79hkAYPQQ",
-      "youtube_id": null,
+      "youtube_id": "5HcV6CADI24",
       "parts": [],
       "part_voices": {},
       "clone": {
