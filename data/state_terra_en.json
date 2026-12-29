@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235232,
-  "next_job_id": 44,
+  "next_job_id": 45,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -44,7 +44,8 @@
     "The Fish with a Transparent Head",
     "The Everlasting Whirlpool of Saltstraumen",
     "The Exploding Sandbox Tree",
-    "The Growing Stones of Romania (Trovants)"
+    "The Growing Stones of Romania (Trovants)",
+    "The Living Rainbow of Grand Prismatic Spring"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -78,7 +79,8 @@
       "16:20"
     ],
     "2026-12-29": [
-      "06:20"
+      "05:20",
+      "10:20"
     ]
   },
   "jobs": {
@@ -14936,6 +14938,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB2WszKeP1AW8YMYCP6QOBjO1zne5LAAIlIwACQpOYVeCafFlDO9qlPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB2GszKeI07oaCRNQPHM_C7JWo4IoxAAIkIwACQpOYVXYyIB8h3nF2PQQ"
+    },
+    "44": {
+      "id": "44",
+      "status": "cloning",
+      "created": "2026-12-29T05:20:44+00:00",
+      "script": {
+        "topic": "The Living Rainbow of Grand Prismatic Spring",
+        "nearest": "The Deep Sea Hydrothermal Vents That Spew Superheated Water",
+        "repeat": "no",
+        "titles": [
+          "Why Does This Boiling Spring Form a Perfect Rainbow?",
+          "This Boiling Yellowstone Lake Is Made of Living Color",
+          "The Giant Boiling Eye Hiding in Yellowstone"
+        ],
+        "thumbnail_ideas": [
+          "Aerial view of Grand Prismatic Spring showing intense rainbow rings, with bold text: LIVING RAINBOW",
+          "Close-up of bubbling neon turquoise water bordered by bright orange crust, with bold text: BOILING EYE"
+        ],
+        "script": "In the middle of Yellowstone, a steaming pool of water wider than an entire city block glows with the blazing rings of a giant rainbow. Why does this boiling cauldron arrange itself into sharp, brilliant bands of color that never bleed into each other? Beneath your feet, magma from deep inside the Earth acts like a colossal stove burner. It heats underground water past the boiling point and pumps over two thousand liters into the pool every minute. That is enough scalding water to fill over a hundred bathtubs during a quick ten-minute shower. If you walk up to the edge, the ground feels hot through the soles of your shoes. The center of the spring plunges fifty meters down, deeper than a twelve-story building. Out of this dark shaft, water surges up at eighty-seven degrees Celsius. This extreme heat creates a dead zone where almost nothing can live. Because no algae or bacteria can survive in this boiling core, the water stays clear as crystal. When sunlight strikes the deep, empty pool, water molecules absorb the red wavelengths of light and scatter brilliant sapphire blue back to your eyes. The real surprise begins as that boiling water spills outward over the stone terraces. As the water flows away from the center, it cools down step by step. Each drop in temperature creates a completely new home for different types of microscopic life. At seventy-four degrees Celsius, heat-loving bacteria called cyanobacteria take over the rock. These tiny cells produce yellow sunscreen chemicals to shield their bodies from the harsh mountain sun. Their bright yellow pigments mix with the blue water beneath, creating a vibrant emerald green band. Further outward, the water cools to sixty-five degrees Celsius. Here, different bacteria multiply and pack their bodies with orange pigments to gather energy. Near the outer edge, the water cools down to fifty degrees Celsius, about the temperature of a hot bath. At this cool rim, rust-colored microbes take over, painting the outermost terrace in fiery red and brown. The rainbow is not made of dissolved minerals or volcanic dyes. It is a living thermometer of microscopic life, where each ring marks an exact temperature zone. If the spring cooled down by just ten degrees, the entire pattern would vanish forever. Which ring of this alien spring would you want to see with your own eyes?",
+        "description": "In the heart of Yellowstone lies Grand Prismatic Spring, a massive boiling cauldron banded with brilliant rainbow colors that never mix. Discover how underground volcanic heat and extremophile microbes turn this steaming pool into a living geological thermometer. Learn why each colored ring marks a razor-sharp boundary of temperature and life.",
+        "tags": [
+          "Grand Prismatic Spring",
+          "Yellowstone",
+          "geology",
+          "hot springs",
+          "extremophiles",
+          "supervolcano",
+          "earth science",
+          "microbiology",
+          "nature documentary",
+          "natural wonders"
+        ],
+        "image_queries": [
+          "Grand Prismatic Spring",
+          "Yellowstone aerial",
+          "magma chamber",
+          "boiling spring steam",
+          "bathtub water",
+          "geyser basin boardwalk",
+          "deep underwater abyss",
+          "sunlight in water",
+          "microbial mat terrace",
+          "cyanobacteria microscope",
+          "orange microbial mat",
+          "Yellowstone sunset"
+        ],
+        "title": "Why Does This Boiling Spring Form a Perfect Rainbow?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Michael_Jones_McKean",
+          "https://en.wikipedia.org/wiki/List_of_Katy_Perry_live_performances"
+        ]
+      },
+      "script_msg_id": 479,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T05:20:46+00:00"
+      }
     }
   },
   "learned": 739974
