@@ -14758,7 +14758,7 @@
     },
     "45": {
       "id": "45",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T09:21:58+00:00",
       "script": {
         "topic": "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
@@ -14804,18 +14804,438 @@
         "title": "Why Is an Ice Volcano Towering on Dwarf Planet Ceres?",
         "sources": [
           "https://en.wikipedia.org/wiki/Ahuna_Mons"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "A solitary pyramid of frozen mud and ice",
+            "query": "Ahuna Mons Ceres",
+            "other": "Ceres surface close",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "towers four thousand meters above the silent plains of dwarf planet Ceres.",
+            "shot": "planet",
+            "body": "asteroid",
+            "value": "4,000 m",
+            "on": [
+              "four"
+            ],
+            "mark": "up"
+          },
+          {
+            "type": "body",
+            "say": "It stands alone, nearly half the height of Mount Everest,",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "on an airless world where molten rock cannot exist.",
+            "query": "Ceres craters Dawn",
+            "other": "asteroid surface rocky",
+            "view": "wide",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "How did a freezing asteroid with no tectonic plates",
+            "query": "Ceres rotating Dawn",
+            "other": "asteroid Ceres space",
+            "view": "wide",
+            "mark": "question",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "build a giant volcano out of salt and water?",
+            "shot": "planet",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "In 2015, NASA’s Dawn spacecraft swept through the asteroid belt to reach Ceres,",
+            "query": "Dawn spacecraft Ceres",
+            "label": "Dawn mission",
+            "other": "Dawn spacecraft animation",
+            "view": "follow",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "a dark world roughly the width of Texas.",
+            "shot": "belt",
+            "body": "asteroid",
+            "value": "940 km",
+            "on": [
+              "dark"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Scientists expected to photograph only a battered, dead sphere covered in ancient craters.",
+            "query": "Ceres craters monochrome",
+            "other": "Occator crater Ceres",
+            "view": "top",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Instead, their cameras locked onto a steep, shimmering dome named Ahuna Mons,",
+            "query": "Ahuna Mons dome",
+            "label": "Ahuna Mons",
+            "other": "Ahuna Mons Ceres topography",
+            "view": "close",
+            "mark": "check",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "rising straight out of a flat desert of gray dust.",
+            "query": "Ceres smooth plain",
+            "other": "Ceres terrain Dawn",
+            "view": "wide",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Bright white streaks ran down its steep slopes like glowing rivers of salt.",
+            "query": "Ahuna Mons bright streaks",
+            "label": "Sodium carbonate streaks",
+            "other": "Ceres bright spots close",
+            "view": "close",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Volcanoes on Earth erupt scorching lava",
+            "query": "volcano lava erupting",
+            "other": "basaltic lava flow close",
+            "view": "wide",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "because our planet’s iron core burns like a fiery furnace.",
+            "shot": "layers",
+            "body": "earth",
+            "labels": [
+              "Crust",
+              "Mantle",
+              "Iron core"
+            ],
+            "on": [
+              "planet's",
+              "burns",
+              "iron"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Ceres holds no molten rock at all.",
+            "query": "Ceres global view",
+            "other": "Ceres dwarf planet Dawn",
+            "view": "wide",
+            "mark": "cross",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "Deep beneath its surface, ancient radioactive rocks slowly decayed over billions of years,",
+            "shot": "layers",
+            "body": "asteroid",
+            "labels": [
+              "Ice-rock crust",
+              "Salty mantle",
+              "Rocky core"
+            ],
+            "on": [
+              "beneath",
+              "slowly",
+              "radioactive"
+            ]
+          },
+          {
+            "type": "body",
+            "say": "releasing gentle heat into the surrounding ice mantle.",
+            "body": "asteroid"
+          },
+          {
+            "type": "body",
+            "say": "This heat melted hidden pockets of water mixed with sodium carbonate salts.",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Just like rock salt spread on a frozen road stops water from turning to ice,",
+            "query": "road salt melting ice",
+            "other": "salt on icy road",
+            "view": "close",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "kind": "water",
+            "from_label": "frozen",
+            "to_label": "liquid slush",
+            "on": [
+              "frozen",
+              "slush"
+            ],
+            "say": "these dissolved minerals kept the underground liquid slushy at temperatures far below zero."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "frozen rock",
+                "icon": "🧊"
+              },
+              {
+                "text": "salty brine",
+                "icon": "💧"
+              }
+            ],
+            "say": "This salty brine was lighter than the frozen rock and ice pressing around it."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "heavy crust",
+            "out_label": "pressurized slush",
+            "say": "Heavy crust weighed downward, squeezing the pressurized slush toward weak fractures in the planetary shell.",
+            "icon": "🏔️"
+          },
+          {
+            "type": "footage",
+            "say": "The slurry surged upward like cold toothpaste squeezed from a tube.",
+            "query": "mud volcano erupting",
+            "other": "thick mud extrusion",
+            "view": "close",
+            "mark": "up",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "The moment this salty fountain breached the surface into the airless vacuum,",
+            "query": "cryovolcano surface Ceres",
+            "other": "geyser ice vacuum space",
+            "view": "reveal",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": -100.0,
+            "ref_value": 0.0,
+            "display": "-100 °C",
+            "ref_display": "0 °C",
+            "label": "vacuum cold",
+            "ref_label": "freezing point",
+            "on": [
+              "hundred"
+            ],
+            "say": "where temperatures plunge below minus one hundred degrees Celsius,"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "hot": false,
+            "from_label": "liquid brine",
+            "to_label": "solid ice",
+            "on": [
+              "flash-boiled",
+              "froze"
+            ],
+            "say": "the water flash-boiled and froze into solid ice."
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "brine surge",
+                "icon": "🌊"
+              },
+              {
+                "text": "surface freeze",
+                "icon": "❄️"
+              },
+              {
+                "text": "eruption repeat",
+                "icon": "🌋"
+              }
+            ],
+            "say": "Eruption followed eruption over millions of years,"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "icy rubble",
+                "icon": "🧊"
+              },
+              {
+                "text": "higher stack",
+                "icon": "📈"
+              },
+              {
+                "text": "void tower",
+                "icon": "🌌"
+              }
+            ],
+            "say": "stacking icy rubble higher and higher into the void."
+          },
+          {
+            "type": "footage",
+            "query": "Ceres horizon Dawn",
+            "other": "asteroid horizon space",
+            "view": "wide",
+            "say": "Gravity on Ceres pulls with less than three percent of Earth's strength,",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "Ceres surface boulders Dawn",
+            "other": "asteroid surface rocks",
+            "view": "close",
+            "say": "meaning an entire school bus would weigh as much as a motorcycle.",
+            "body": "asteroid"
+          },
+          {
+            "type": "bars",
+            "say": "This gentle pull allowed the freezing sludge to pile up into cliffs five times taller than the Burj Khalifa",
+            "items": [
+              {
+                "label": "Burj Khalifa",
+                "value": 828.0,
+                "display": "828 m"
+              },
+              {
+                "label": "Ahuna Mons peak",
+                "value": 4000.0,
+                "display": "4,000 m"
+              }
+            ],
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "say": "without tumbling down.",
+            "query": "Ahuna Mons 3D perspective",
+            "other": "Ahuna Mons slope Ceres",
+            "view": "wide",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Every year, solar radiation slowly wears down the icy crust,",
+            "query": "Sun solar flare space",
+            "other": "solar wind space animation",
+            "view": "wide",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "yet this lonely peak remains crisp and fresh.",
+            "query": "Ahuna Mons peak summit",
+            "label": "Ahuna Mons summit",
+            "other": "Ahuna Mons high resolution Dawn",
+            "view": "close",
+            "mark": "check",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "Ahuna Mons shadows Dawn",
+            "label": "Ahuna Mons",
+            "other": "Ahuna Mons steep slope",
+            "view": "top",
+            "say": "Planetary scientists now realize Ahuna Mons erupted in geologically recent times,",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "proving that dwarf planet Ceres hid a slushy ocean long after everyone thought it froze solid.",
+            "query": "Ceres Occator bright spots",
+            "label": "Subsurface brine remnants",
+            "other": "Occator crater faculae Ceres",
+            "view": "reveal",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Would you hike a four-kilometer volcano of ice",
+            "query": "Ahuna Mons terrain map",
+            "other": "Ceres 3D flyover Dawn",
+            "view": "wide",
+            "mark": "question",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "if one jump sent you soaring dozens of meters?",
+            "query": "astronaut jumping low gravity",
+            "other": "Apollo astronaut bouncing moon",
+            "view": "follow",
+            "value": "30 m leap",
+            "on": [
+              "dozens"
+            ],
+            "body": "asteroid"
+          }
+        ],
+        "thumbnail": {
+          "text": "ICE VOLCANO ERUPTS",
+          "badge": "4,000 m tall",
+          "body": "asteroid",
+          "strong": "VOLCANO",
+          "picture": "Ahuna Mons Ceres"
+        },
+        "thumbnail2": {
+          "text": "HIDDEN FROZEN OCEAN",
+          "badge": "3% gravity",
+          "body": "earth",
+          "strong": "OCEAN",
+          "picture": "Dawn spacecraft Ceres"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Infinite Perspective",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 527,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 531,
+      "video_file_id": "BAACAgUAAxkDAAICE2sztLagjlYH0J_YE1HC-yI0C3YRAAIJIwACvG-gVfnAuEoL5flePQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T09:22:00+00:00"
-      }
+        "requested": "2026-12-29T09:22:00+00:00",
+        "file_id": "CQACAgUAAxkDAAICEWszmJoF6McmqqLL-_daghJVzy2gAAKvIgACvG-gVfaeZ93B3RDMPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICEWszmJoF6McmqqLL-_daghJVzy2gAAKvIgACvG-gVfaeZ93B3RDMPQQ",
+      "video_run": "52510544030",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICFGsztLdc6GpdhGXIR4mnNCOwq4jIAAIKIwACvG-gVeL-MLZFb9_RPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICFWsztLlDYxFe7WWpH6QmNslZNI02AAILIwACvG-gVbBeO22peoJTPQQ"
     }
   },
   "reading": {
