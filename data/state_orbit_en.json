@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182671,
-  "next_job_id": 44,
+  "next_job_id": 45,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -44,7 +44,8 @@
     "The mystery of the Cold Spot in the Cosmic Microwave Background",
     "The mystery of the Thorne-Żytkow Object",
     "Gliese 436 b: The Burning Ice Planet",
-    "The mystery of the green flashes at sunset"
+    "The mystery of the green flashes at sunset",
+    "The hexagonal storm on Saturn"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -78,7 +79,8 @@
       "16:15"
     ],
     "2026-12-29": [
-      "06:15"
+      "05:15",
+      "10:15"
     ]
   },
   "jobs": {
@@ -14486,6 +14488,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB_mszHpMt9ZYcEXigBtYgqhNMnjEJAAKEKAACvG-YVXW94Xih-m_9PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB_WszHpKG5qp2MUaLLpYk2OaaueY3AAKDKAACvG-YVdJlOFCa0ePEPQQ"
+    },
+    "44": {
+      "id": "44",
+      "status": "cloning",
+      "created": "2026-12-29T05:27:07+00:00",
+      "script": {
+        "topic": "The hexagonal storm on Saturn",
+        "nearest": "Jupiter's Volcanic Moon Io",
+        "repeat": "no",
+        "titles": [
+          "Why is there a giant hexagon on Saturn?",
+          "A spinning storm as wide as two Earths",
+          "The mystery of Saturn's perfect hexagon"
+        ],
+        "thumbnail_ideas": [
+          "Saturn north pole hexagon, giant storm, 4k",
+          "Saturn hexagon close up, cloud pattern"
+        ],
+        "script": "A perfect, six-sided shape wider than two Earths sits at the top of Saturn. You might wonder how a liquid gas planet can carve such sharp, straight lines into its atmosphere. Picture a spinning record player. If you drag your finger across the surface, you create a ripple. On Saturn, the atmosphere is the record and the planet's rotation is the needle. A jet stream of wind wraps around the north pole, moving at 200 miles per hour. Because Saturn is a gas giant, it does not have continents to break up these winds. Instead, the wind forms waves. Imagine spinning a bucket of water fast enough that it crawls up the sides. If you drop a small stone into that spinning water, you create a pattern. The wave of wind on Saturn is forced into a hexagon by the way its deep, spinning fluids push against the atmosphere. It stays stable because of the pressure from the massive storms trapped inside. You could fit the entire Earth inside just one corner of this giant shape. The hexagon is not a solid wall but a shifting, churning tunnel of clouds. It glows in different colors because of the sunlight reflecting off the deep gas. Scientists have watched it for decades, and it never loses its shape or disappears. This happens because the planet's rotation is so consistent and the atmosphere so thick. You are looking at a living, breathing geometric puzzle made of wind. If you could fly through it, you would feel nothing but violent, freezing winds. It is a reminder that nature loves geometry even in the wildest places. Why do you think the storm has six sides instead of five or seven?",
+        "description": "Explore the mysterious and massive hexagonal storm circling Saturn's north pole. Learn how fluid dynamics and wind patterns create this perfect geometric shape in the gas giant's atmosphere.",
+        "tags": [
+          "Saturn",
+          "Space",
+          "Astronomy",
+          "Science",
+          "Planets",
+          "Saturn hexagon",
+          "Solar system",
+          "Gas giant",
+          "NASA",
+          "Space mysteries"
+        ],
+        "image_queries": [
+          "Saturn",
+          "Saturn north pole",
+          "Saturn hexagon",
+          "spinning water",
+          "wind turbine",
+          "storm clouds",
+          "Earth size comparison",
+          "Saturn ring system",
+          "Cassini spacecraft",
+          "jet stream",
+          "planet rotation",
+          "Saturn atmosphere"
+        ],
+        "title": "Why is there a giant hexagon on Saturn?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Saturn's_hexagon",
+          "https://en.wikipedia.org/wiki/Saturn"
+        ]
+      },
+      "script_msg_id": 516,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T05:27:08+00:00"
+      }
     }
   },
   "reading": {
