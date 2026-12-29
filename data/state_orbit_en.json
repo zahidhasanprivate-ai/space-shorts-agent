@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182672,
+  "telegram_offset": 265182673,
   "next_job_id": 46,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -14758,7 +14758,7 @@
     },
     "45": {
       "id": "45",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T09:21:58+00:00",
       "script": {
         "topic": "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
@@ -15222,7 +15222,7 @@
       "script_msg_id": 527,
       "video_msg_id": 531,
       "video_file_id": "BAACAgUAAxkDAAICE2sztLagjlYH0J_YE1HC-yI0C3YRAAIJIwACvG-gVfnAuEoL5flePQQ",
-      "youtube_id": null,
+      "youtube_id": "JpV_EHI-PqU",
       "parts": [],
       "part_voices": {},
       "clone": {
