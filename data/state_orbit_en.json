@@ -14012,7 +14012,7 @@
     },
     "43": {
       "id": "43",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T00:20:05+00:00",
       "script": {
         "topic": "The mystery of the green flashes at sunset",
@@ -14059,18 +14059,433 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Atmospheric_optics",
           "https://en.wikipedia.org/wiki/Sunset_Shimmer"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You stare at the ocean as the red Sun sinks below the horizon.",
+            "query": "ocean sunset horizon wide",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Just as the last sliver of light vanishes,",
+            "query": "sunset last light close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "a bright emerald spark blinks into existence for a single heartbeat.",
+            "query": "green flash sunset reveal",
+            "mark": "target",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "How can a red Sun turn neon green in the blink of an eye?",
+            "query": "setting sun ocean follow",
+            "mark": "question",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "say": "Imagine the Earth is wrapped in a thick blanket of air.",
+            "show": "section",
+            "kind": "air",
+            "items": [
+              {
+                "text": "Space"
+              },
+              {
+                "text": "Atmosphere Blanket"
+              }
+            ],
+            "on": [
+              "Earth",
+              "blanket"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "This air acts like a giant glass prism.",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "Sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "Prism",
+              "icon": "📐"
+            },
+            "label": "Bending Light",
+            "on": [
+              "air",
+              "giant",
+              "prism"
+            ]
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "When sunlight hits the atmosphere,"
+          },
+          {
+            "type": "explain",
+            "say": "the thick air bends the light.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Sunlight",
+                "icon": "☀️"
+              },
+              {
+                "text": "Atmosphere",
+                "icon": "🌫️"
+              },
+              {
+                "text": "Bending",
+                "icon": "📉"
+              }
+            ],
+            "on": [
+              "thick",
+              "bends",
+              "light"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This bending is called refraction.",
+            "query": "optical refraction experiment close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "say": "Red light bends the least,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Red Light",
+                "display": "1",
+                "icon": "🔴"
+              },
+              {
+                "text": "Blue Light",
+                "display": "2",
+                "icon": "🔵"
+              }
+            ],
+            "on": [
+              "Red",
+              "least"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "so it follows the curve of the horizon first.",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Red Light",
+                "icon": "🔴"
+              },
+              {
+                "text": "Horizon Curve",
+                "icon": "🌅"
+              }
+            ],
+            "on": [
+              "curve",
+              "horizon"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Blue and green light bend much more strongly.",
+            "query": "prism spectrum refraction close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "They stay visible a tiny fraction of a second longer than the red light.",
+            "query": "sunset horizon telephoto close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "say": "You are watching the atmosphere separate white sunlight",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "White Light",
+              "icon": "⚪"
+            },
+            "to": {
+              "text": "Spectrum",
+              "icon": "🌈"
+            },
+            "label": "Atmospheric Separation",
+            "on": [
+              "watching",
+              "separate",
+              "sunlight"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "into a spectrum like a rainbow.",
+            "query": "rainbow over ocean reveal",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "It is the same trick that makes a prism scatter light on your wall.",
+            "query": "glass prism rainbow wall close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Why do you usually only see a flash of green?",
+            "query": "green ray sunset ocean follow",
+            "mark": "question",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "body",
+            "say": "Our atmosphere scatters blue light away quickly in all directions.",
+            "query": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "The green light makes it through the long path of air",
+            "query": "sunset sunlight atmosphere sky wide",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "just as the sun disappears.",
+            "query": "sun disappearing horizon close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "If the air is very clear and calm,",
+            "query": "calm ocean sunset horizon top",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "you see a sharp, brilliant spark.",
+            "query": "emerald flash sunset close",
+            "mark": "check",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "If the air is turbulent,",
+            "query": "heat shimmer atmosphere horizon follow",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "the light shimmers and breaks.",
+            "query": "mirage sunset horizon shimmer close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "You might see a green ray shooting upward into the sky.",
+            "query": "green ray sky sunset reveal",
+            "mark": "arrow",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "This is not a trick of the eye.",
+            "query": "astronomer observing sunset wide",
+            "mark": "cross",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "It is the atmosphere acting as a lens to filter the star."
+          },
+          {
+            "type": "footage",
+            "say": "You see the true colors of light that were always there.",
+            "query": "sunlight prism colors spectrum close",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Stand at a beach with a flat horizon on a cloudless day.",
+            "query": "tropical beach sunset wide",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Keep your eyes steady on the very last point of the setting sun.",
+            "query": "sunset sun disk horizon close",
+            "mark": "target",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "If the air is perfectly still,",
+            "query": "placid ocean sunset calm top",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "you will catch that fleeting emerald glint.",
+            "query": "green flash horizon spark reveal",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "explain",
+            "say": "You are looking at the physics of light trapped in the atmosphere.",
+            "show": "section",
+            "kind": "air",
+            "items": [
+              {
+                "text": "Upper Air"
+              },
+              {
+                "text": "Dense Air",
+                "display": "100 km"
+              }
+            ],
+            "on": [
+              "physics",
+              "trapped"
+            ]
+          },
+          {
+            "type": "body",
+            "say": "The flash lasts less than a second because the Earth rotates.",
+            "query": "",
+            "body": "sun"
+          },
+          {
+            "type": "body",
+            "say": "The planet turns at one thousand miles per hour at the equator.",
+            "query": "",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "This speed pulls the horizon across the sun in an instant."
+          },
+          {
+            "type": "footage",
+            "say": "You see the light split, then fade into the night.",
+            "query": "dusk skyline nightfall timelapse reveal",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "It is a rare reward for those who wait for the very last second of light.",
+            "query": "starry beach night wide",
+            "other": "",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "What is the most beautiful thing you have seen in the night sky?",
+            "query": "astrophotography milky way sky wide",
+            "mark": "question",
+            "other": "",
+            "body": "sun"
+          }
+        ],
+        "thumbnail": {
+          "text": "GREEN FLASH VISIBLE",
+          "badge": "1,000 mph",
+          "body": "earth",
+          "strong": "GREEN",
+          "picture": "green flash sunset",
+          "scene": {
+            "shot": "planet",
+            "body": "earth"
+          }
+        },
+        "thumbnail2": {
+          "text": "WATCH THE SUN",
+          "badge": "< 1 second",
+          "body": "earth",
+          "strong": "WATCH",
+          "picture": "ocean sunset horizon",
+          "scene": {
+            "shot": "magnetic",
+            "body": "earth"
+          }
+        },
+        "mood": "mystery",
+        "setting": "sky",
+        "music": "Mirage",
+        "credits": [
+          "ESO/P. Horálek (CC BY 4.0), Green flash at sunset over La Silla (2016-04-",
+          "ESO/S. Brunier    Derivative work includ (CC BY 4.0), Potw1218a Sun, Moon and Telescopes above the ",
+          "kuhnmi (CC BY 2.0), Amazing Sunset (28671429321)",
+          "Calvins2601 (CC BY 4.0), Light spectum",
+          "Pranabjyoti (CC BY 3.0), A rainbow as I saw - panoramio",
+          "Gyula Péter (CC BY 3.0), Délibáb (Mirage) - panoramio",
+          "Graeme Darbyshire  from Blyth, UK (CC BY 2.0), Sunset and lens flare (15142793999)",
+          "KPNO/NOIRLab/NSF/AURA/P. Horálek (CC BY 4.0), Sunset From Kitt Peak National Observatory (2",
+          "Aleksandar Cikota/ESO (CC BY 4.0), Green flash at sunset (greenflash-20161214-cc",
+          "Raghav Asopa (CC BY 4.0), A moment of freedom in the sky",
+          "F. Char/ESO (CC BY 4.0), Sunrise green flash (greenfl-armazones)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 504,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 508,
+      "video_file_id": "BAACAgUAAxkDAAIB_GszHpF_kZloK7O8fISBuTy5ghVhAAKCKAACvG-YVUSU_u_Yv9uJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T00:20:06+00:00"
-      }
+        "requested": "2026-12-29T00:20:06+00:00",
+        "file_id": "CQACAgUAAxkDAAIB-mszGAZ9bBOpUZXazJJE7MG7Wg8aAAJ4KAACvG-YVeFqUAv_ZN_xPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB-mszGAZ9bBOpUZXazJJE7MG7Wg8aAAJ4KAACvG-YVeFqUAv_ZN_xPQQ",
+      "video_run": "52431860424",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB_WszHpKG5qp2MUaLLpYk2OaaueY3AAKDKAACvG-YVdJlOFCa0ePEPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB_mszHpMt9ZYcEXigBtYgqhNMnjEJAAKEKAACvG-YVXW94Xih-m_9PQQ"
     }
   },
   "reading": {
