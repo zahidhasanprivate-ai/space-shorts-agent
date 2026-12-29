@@ -12408,7 +12408,7 @@
     },
     "41": {
       "id": "41",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T00:33:28+00:00",
       "script": {
         "topic": "The migrating trees of Socotra (Dragon Blood Trees)",
@@ -12456,18 +12456,186 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Asia_(2024_TV_series)",
           "https://en.wikipedia.org/wiki/Planet_Earth_(2006_TV_series)"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Socotra island landscape",
+            "view": "wide",
+            "pace": "fast",
+            "say": "আপনি কি এমন কোনো গাছ দেখেছেন যা দেখতে হুবহু একটি বিশাল উল্টানো ছাতার মতো?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "desert",
+            "say": "সোকোত্রা দ্বীপের রুক্ষ পাথুরে মাটিতে এই ড্রাগন ব্লাড গাছগুলো যেন কোনো ভিনগ্রহের পৃথিবীর সাক্ষী হয়ে দাঁড়িয়ে আছে।"
+          },
+          {
+            "type": "footage",
+            "query": "Dracaena cinnabari branches",
+            "view": "wide",
+            "pace": "fast",
+            "say": "গাছগুলোর এই অদ্ভুত আকৃতি কেন হয় এবং কেন এদের নাম ড্রাগন ব্লাড বা ড্রাগনের রক্ত?",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "red resin tree bark",
+            "view": "close",
+            "pace": "fast",
+            "say": "গাছের কাণ্ড কাটলে বা ছাল তুললে ভেতর থেকে ঘন লাল রঙের আঠালো রস বেরিয়ে আসে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "গাছের কাণ্ড",
+              "icon": "🌿"
+            },
+            "to": {
+              "text": "লাল রস",
+              "icon": "💧"
+            },
+            "label": "রজন নিঃসরণ",
+            "on": [
+              "রস"
+            ],
+            "say": "এই রস দেখতে একদম তাজা রক্তের মতো, তাই স্থানীয় মানুষ একে ড্রাগনের রক্ত বলে ডাকে।"
+          },
+          {
+            "type": "body",
+            "say": "বিজ্ঞানীদের মতে, এটি আসলে গাছের এক ধরণের প্রতিরক্ষা ব্যবস্থা। গাছের কোনো অংশ ক্ষতিগ্রস্ত হলে বা ছত্রাকের আক্রমণ থেকে বাঁচতে গাছটি এই লাল রজন তৈরি করে।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Dragon blood tree canopy",
+            "view": "reveal",
+            "say": "আপনি যদি এই গাছের নিচে গিয়ে দাঁড়ান, দেখবেন এর ডালপালা আকাশের দিকে ছড়িয়ে আছে, অনেকটা ছাতার মতো।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "সূর্যালোক বাধা",
+                "icon": "☀️"
+              },
+              {
+                "text": "ছাতা আকৃতি",
+                "icon": "🌿"
+              },
+              {
+                "text": "আর্দ্র মাটি",
+                "icon": "💧"
+              }
+            ],
+            "say": "এর পাতাগুলো সূর্যালোককে সরাসরি গাছের গোড়ায় পড়তে বাধা দেয়। ফলে গাছের নিচের মাটি দীর্ঘ সময় আর্দ্র থাকে।"
+          },
+          {
+            "type": "body",
+            "say": "গাছটি নিজে নিজের ছায়া তৈরি করে বেঁচে থাকে, ঠিক যেভাবে আপনি গরমে ছাতা ব্যবহার করেন।",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এদের আয়ু শুনলে অবাক হবেন, একেকটি গাছ অনায়াসেই ছয়শ থেকে আটশ বছর বেঁচে থাকতে পারে!",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "value": 800.0,
+            "ref_value": 1.0,
+            "display": "৮০০ বছর",
+            "ref_display": "১ বছর",
+            "label": "সর্বোচ্চ আয়ু",
+            "ref_label": "সাধারণ গাছ",
+            "on": [
+              "শতাংশ",
+              "বছর"
+            ],
+            "say": "দীর্ঘ সময়ের ব্যবধানে এদের বৃদ্ধি এতটাই ধীরগতিতে হয় যে, একটি পূর্ণবয়স্ক গাছ হতে কয়েক দশক লেগে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "unique desert tree",
+            "view": "wide",
+            "say": "এই গাছগুলো কোনো সাধারণ উদ্ভিদ নয়, বরং পৃথিবীর প্রতিকূল পরিবেশে টিকে থাকার এক জীবন্ত উদাহরণ।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "ওদের এই লাল রক্ত কি আসলে কোনো জাদুর ওষুধ নাকি কেবলই গাছের সুরক্ষা?",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "umbrella shaped tree",
+            "view": "wide",
+            "say": "আপনি কি এমন কোনো গাছ দেখেছেন যা নিজের ছায়া নিজেই তৈরি করে?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "রক্ত ঝরা গাছ",
+          "badge": "৮০০ বছর",
+          "body": "earth",
+          "strong": "রক্ত",
+          "picture": "Dracaena cinnabari"
+        },
+        "thumbnail2": {
+          "text": "উল্টানো ছাতা গাছ",
+          "badge": "লাল আঠা",
+          "body": "earth",
+          "strong": "ছাতা",
+          "picture": "Dragon blood tree"
+        },
+        "mood": "wonder",
+        "setting": "forest",
+        "music": "Universal",
+        "credits": [
+          "Valerian Guillot (CC BY 2.0), Dragon blood trees in Socotra Island, Yemen",
+          "Valerian Guillot  from Cambridge, United (CC BY 2.0), Centennial Dragon blood trees at dawn on Firm",
+          "Valerian Guillot (CC BY 2.0), Dragon blood tree forest, Socotra, Yemen",
+          "Alex38 (CC BY 4.0), Dragonblood tree in Socotra 1",
+          "Gerry &amp; Bonni (CC BY 2.0), Dragon blood tree (6407165891)",
+          "Manuel Schwarz (CC BY 4.0), Dracaena cinnabari 111803110",
+          "RadhikaVaidya (CC BY 4.0), Stillness within a still",
+          "Gerry &amp; Bonni (CC BY 2.0), Dragon blood trees (6407174553)",
+          "Valerian Guillot (CC BY 2.0), Firmhin Plateau, Dragon Blood tree forest (49",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Manuel Schwarz (CC BY 4.0), iNaturalist"
         ]
       },
       "script_msg_id": 440,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 444,
+      "video_file_id": "BAACAgUAAxkDAAIBvGszF1Bmzbj5cUCeMu01o0YVnykKAALgJgACB6WYVYeR9hnaE617PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T00:33:30+00:00"
-      }
+        "requested": "2026-12-29T00:33:30+00:00",
+        "file_id": "CQACAgUAAxkDAAIBumszD_zKeF4B0H7yS6-LozCShzWxAALUJgACB6WYVbBiN_-9BZUnPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBumszD_zKeF4B0H7yS6-LozCShzWxAALUJgACB6WYVbBiN_-9BZUnPQQ",
+      "video_run": "52427350786",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIBvWszF1I4hzcCdFI15DEw02htuaWAAALhJgACB6WYVdbCA84wOs_FPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIBvmszF1Sbxv-AmT0Smt5ajkdhMMXGAALiJgACB6WYVRzAmznRWFF7PQQ"
     }
   },
   "learned": 739974
