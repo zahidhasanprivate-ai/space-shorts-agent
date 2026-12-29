@@ -1,41 +1,23 @@
 name: Voice listen (measure readings of earlier voice runs; sends nothing)
-
 on:
   workflow_dispatch:
     inputs:
-      runs:
-        description: 'JSON list of "channel:run id" of voice-clone runs, e.g. ["orbit_bn:51036239248"]'
-        required: true
-
-permissions:
-  contents: read
-  actions: read
-
+      runs: {required: true}
+permissions: {contents: read}
 jobs:
-  listen:
+  world:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        item: ${{ fromJSON(inputs.runs) }}
-    env:
-      GH_TOKEN: ${{ github.token }}
-      ITEM: ${{ matrix.item }}
-      PYTHONUNBUFFERED: "1"
-      LISTEN_ALL: "1"
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install
-        run: |
-          (sudo timeout -k 5 90 apt-get update -qq || true) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q --uploaded-prior-to=2026-12-17T12:00:00Z -r requirements.txt librosa soundfile faster-whisper
-      - name: Listen
-        run: |
-          gh run download "${ITEM##*:}" -R "$GITHUB_REPOSITORY" -n clone-in -D /tmp/reading
-          CHANNEL="${ITEM%%:*}" python -m agent.clonetest check /tmp/reading
+      - run: |
+          curl -sfL -o /tmp/ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
+          ls -la /tmp/ne.geojson; mkdir out; python3 tools/make_world.py /tmp/ne.geojson out/world.json
+          W='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&FORMAT=image/jpeg'
+          for L in BlueMarble_ShadedRelief_Bathymetry BlueMarble_NextGeneration; do
+            curl -s -w '%{http_code} %{content_type} %{time_total}\n' -o out/bgd_$L.jpg "$W&LAYERS=$L&BBOX=17,82,30,98&WIDTH=2048&HEIGHT=1664"
+            curl -s -w '%{http_code} %{content_type} %{time_total}\n' -o out/jpn_$L.jpg "$W&LAYERS=$L&BBOX=22,120,48,150&WIDTH=2048&HEIGHT=1775"
+          done
+          curl -s "$W" | head -c 300; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: world, path: out, retention-days: 3}

@@ -102,6 +102,21 @@ def find_run(job_id: str, since_iso: str) -> dict | None:
     return max(runs, key=lambda r: r["created_at"]) if runs else None
 
 
+def run_again(run: dict) -> bool:
+    """Repeat only the machines of a voice run that failed; the finished pieces are kept. False if that has been
+    tried, or if it was the reading itself that failed (a new run asks for that later)."""
+    if int(run.get("run_attempt") or 1) >= 3:
+        return False
+    jobs = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run['id']}/jobs", headers=_headers(), params={"per_page": 100}, timeout=30)
+    jobs.raise_for_status()
+    failed = [j["name"] for j in jobs.json().get("jobs", []) if j.get("conclusion") not in ("success", "skipped")]
+    if not failed or any(n.startswith("prepare") for n in failed):
+        return False
+    resp = requests.post(f"{API}/repos/{_repo()}/actions/runs/{run['id']}/rerun-failed-jobs", headers=_headers(), timeout=30)
+    print(f"  voice run {run['id']}: {', '.join(failed)[:120]} failed, started again ({resp.status_code})", flush=True)
+    return resp.status_code in (200, 201, 204)
+
+
 def artifact_json(run_id: int, name: str) -> dict | None:
     """The JSON file inside a run's artifact."""
     resp = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run_id}/artifacts", headers=_headers(),

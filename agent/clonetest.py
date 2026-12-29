@@ -168,8 +168,21 @@ def semitones(a: float, b: float) -> float:
     return 12 * math.log2(a / b)
 
 
+# The reader of every video. Gemini's models read one and the same "Fenrir" in different voices: 2.5 at about 122 Hz,
+# 3.1 at 180-300 Hz. Changed to the owner's voice those still sound like two people, so each language keeps to one model
+# (each may read about 15 times a day for free; the two channels of a language need about 10).
+HOME = {"bn": "gemini-2.5-flash", "en": "gemini-3.1-flash"}
+HOUSE_HZ, MOST_APART = {"bn": 122.0, "en": 120.0}, 5.0  # the reader's usual pitch, and how many semitones a reading may be off
+HOUSE_PACE = {"bn": 10.6, "en": 11.2}  # letters a second
+
+
 def uneven(wavs: list) -> str:
-    """Is a reading one voice, at an even flow? "" if it is, otherwise what is wrong. On 22 December 2026
+    """Is a reading one voice, at an even flow? "" if it is, otherwise what is wrong."""
+    return heard_voice(wavs)[0]
+
+
+def heard_voice(wavs: list) -> tuple[str, float]:
+    """(what is wrong with the voice of a reading or "", how far it is from the reader the viewers know). On 22 December 2026
     gemini-3.8-flash-tts read #40 in a high voice for a minute and a low one afterwards, halting after every
     few words: two different people, once it was changed to the owner's voice."""
     from .align import speech_parts
@@ -184,16 +197,31 @@ def uneven(wavs: list) -> str:
             stops += len(speech) - 1
             total += length
         drift = semitones(max(levels), min(levels)) if levels else 0.0
+        apart = abs(semitones(sorted(levels)[len(levels) // 2], HOUSE_HZ[config.LANG])) if levels else 0.0
         print(f"  evenness: pitch {min(levels):.0f}-{max(levels):.0f} Hz ({drift:.1f} semitones), "
-              f"{stops / total * 60:.0f} pauses a minute, {silent / total:.0%} silent", flush=True)
+              f"{apart:.1f} from the usual reader, {stops / total * 60:.0f} pauses a minute, {silent / total:.0%} silent", flush=True)
     except Exception as e:  # an extra check only
         print(f"  could not measure the reading: {str(e)[:150]}", flush=True)
-        return ""
+        return "", 0.0
+    far = 2 * max(0.0, apart - MOST_APART) + max(0.0, drift - MOST_DRIFT) + 40 * max(0.0, silent / total - MOST_SILENT[config.LANG])
+    if apart > MOST_APART:
+        return f"sounds like another reader ({apart:.1f} semitones off)", far
     if drift > MOST_DRIFT:
-        return f"the voice changes on the way ({drift:.1f} semitones)"
+        return f"the voice changes on the way ({drift:.1f} semitones)", far
     if silent / total > MOST_SILENT[config.LANG]:
-        return f"halts too often ({silent / total:.0%} silent)"
-    return ""
+        return f"halts too often ({silent / total:.0%} silent)", far
+    return "", 0.0
+
+
+def usual_pace(wav: Path, text: str, dest: Path) -> Path:
+    """The same speed in every video: a reading that is a little fast or slow is brought to the reader's usual pace."""
+    pace = len(re.sub(r"\s", "", text)) / duration(wav)
+    factor = max(0.9, min(1.12, HOUSE_PACE[config.LANG] / pace))
+    print(f"  pace {pace:.1f} letters a second, {factor:.3f}x", flush=True)
+    if abs(factor - 1) < 0.02:
+        return wav
+    run(["ffmpeg", "-nostdin", "-y", "-i", str(wav), "-af", f"atempo={factor:.4f}", str(dest)])
+    return dest
 
 
 MOST_DRIFT, MOST_SILENT = 6.0, {"bn": 0.19, "en": 0.26}  # the calm English reading pauses more; a smaller drift is taken out piece by piece (clonejob.prepare)
@@ -228,23 +256,24 @@ def _patch_seed_vc() -> None:
 
 LISTENER = {}  # the Whisper model, once loaded
 # for a model that reads long director's notes aloud: one plain request, the form Google's own examples use
-SHORT_STYLE = {"bn": "Read aloud with wonder and energy, in natural Bangladeshi Bangla:\n\n",
+SHORT_STYLE = {"bn": "Read aloud in a warm, low, natural storytelling voice, in Bangladeshi Bangla:\n\n",
                "en": "Read aloud in a warm, natural storytelling tone:\n\n"}
 
 DRAMATIC = """# AUDIO PROFILE
-A passionate Bangladeshi science storyteller who hosts a hugely popular YouTube Shorts channel about space.
+The one and only narrator of a Bangladeshi YouTube Shorts channel about space: a warm man of about thirty with a
+naturally low, relaxed voice. Listeners know him from every video.
 
 ## SCENE
-He is in a studio, leaning into the microphone, telling his audience the most amazing thing he has
-ever learned. He is truly thrilled and a little awed by it himself.
+He sits close to the microphone in a quiet studio, telling a good friend an amazing true story.
 
 ### DIRECTOR'S NOTES
-Style: very expressive and dramatic, never flat. Real wonder and excitement on the amazing facts;
-a hushed, slow, suspenseful voice just before a reveal, then a burst of energy on the reveal itself;
-a warm, playful smile in the voice when asking the listener a question. Change speed and loudness a
-lot from sentence to sentence. Stress the key words (numbers, names, "অবিশ্বাস্য", "ভয়ংকর").
-Take short dramatic pauses before surprising facts.
-Pace: brisk and energetic, like a top YouTube Shorts narrator; never slow or sleepy.
+Voice: always this same man, in his normal, rather low speaking voice. Never high, never shouting, never
+whispering, never acting out other characters.
+Style: natural storytelling with real feeling that follows the words: curious at a question, quieter just before
+a surprise, delighted or awed at the surprise itself. The feeling is in the emphasis and the small pauses, not in a
+different voice. Stress the one word that matters in a sentence.
+Keep the same voice, distance, loudness and speed from the first word to the last.
+Pace: lively and steady, like a good conversation; short pause at each full stop.
 Accent: clear, natural Bangladeshi Bangla.
 
 #### TRANSCRIPT
@@ -287,8 +316,10 @@ def tts_models() -> list:
     names = [m["name"].split("/", 1)[1] for m in requests.get(
         f"{API}/models", params={"key": config.GEMINI_API_KEY, "pageSize": 1000}, timeout=60
     ).json().get("models", []) if "tts" in m["name"] and "lite" not in m["name"]]
+    # the reader of this language first, the other language's reader late, so that its free readings are left for it;
     # 3.8 last: since 18 December 2026 it reads the notes aloud, halts, or changes its voice on the way
-    names.sort(key=lambda n: ("flash" not in n, "3.8" in n, [-x for x in _version(n)]))
+    home = HOME[config.LANG]
+    names.sort(key=lambda n: (not n.startswith(home), "flash" not in n, "3.8" in n, [-x for x in _version(n)]))
     print(f"  Gemini speech models: {names}", flush=True)
     return names
 
@@ -409,10 +440,13 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
     """Every part of a script read by one and the same Gemini model: two models in one video sound
     like two different readers. A model that is only busy is waited for; if it can't read every part,
     the next model reads them all from the start. longest: seconds all parts together may take; some
-    models now and then read at half speed, which no speeding up can hide."""
-    spare = None  # whole and correct, but not even: better than no video if nobody reads it well
-    errors, words = [], max(1, sum(len(c.split()) for c in chunks))
-    for model in tts_models():
+    models now and then read at half speed, which no speeding up can hide. The reader of this language
+    gets a second turn before anybody else is asked."""
+    spare, least = None, 0.0  # whole and correct, but not quite the usual voice: better than no video
+    errors, words, models = [], max(1, sum(len(c.split()) for c in chunks)), tts_models()
+    for turn, model in enumerate(models[:1] + models):
+        if turn == 1 and spare is None:
+            continue  # it could not read the script at all: no use asking again
         parts, notes = [], style
         for i, chunk in enumerate(chunks):
             for attempt in range(5):
@@ -440,17 +474,17 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
             if len(parts) <= i:
                 break
         if len(parts) == len(chunks):
-            wrong = uneven(parts)
+            wrong, far = heard_voice(parts)
             if not wrong:
                 return parts
             errors.append(f"{model}: {wrong}")
-            print(f"  {errors[-1]}; trying the next one", flush=True)
-            if spare is None:
-                spare = [p.rename(p.with_name(f"spare{i}.wav")) for i, p in enumerate(parts)]
+            print(f"  {errors[-1]}; trying again", flush=True)
+            if spare is None or far < least:
+                spare, least = [p.replace(p.with_name(f"spare{i}.wav")) for i, p in enumerate(parts)], far
             continue
         print(f"  {model} could not read the whole script; trying the next one", flush=True)
     if spare:
-        print("  no model read it evenly: using the first whole reading", flush=True)
+        print("  nobody read it in the usual voice: using the reading that comes nearest", flush=True)
         return spare
     raise RuntimeError("no Gemini voice could read the whole script: " + " | ".join(errors[-2:])[:400])
 

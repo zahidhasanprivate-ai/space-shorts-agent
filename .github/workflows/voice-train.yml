@@ -56,7 +56,7 @@ jobs:
           for i in 1 2 3; do
             (sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure*; sudo timeout -k 5 90 apt-get update -qq) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null && break
             [ "$i" = 3 ] && exit 1
-            sleep 20; sudo dpkg --configure -a || true
+            sudo sed -i "/azure/d" /etc/apt/apt-mirrors.txt 2>/dev/null || true; sleep 20; sudo dpkg --configure -a || true
           done
           pip install -q -r requirements.txt
           pip install -q torch==2.4.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cpu
