@@ -1,41 +1,39 @@
 name: Voice listen (measure readings of earlier voice runs; sends nothing)
-
 on:
   workflow_dispatch:
     inputs:
-      runs:
-        description: 'JSON list of "channel:run id" of voice-clone runs, e.g. ["orbit_bn:51036239248"]'
-        required: true
-
-permissions:
-  contents: read
-  actions: read
-
+      runs: {required: true}
+permissions: {contents: read}
 jobs:
-  listen:
+  read:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        item: ${{ fromJSON(inputs.runs) }}
+    strategy: {matrix: {channel: [terra_bn, orbit_bn]}, max-parallel: 2}
     env:
-      GH_TOKEN: ${{ github.token }}
-      ITEM: ${{ matrix.item }}
+      CHANNEL: ${{ matrix.channel }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN_TERRA_BN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_BN || secrets.TELEGRAM_BOT_TOKEN_TERRA_B }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       PYTHONUNBUFFERED: "1"
-      LISTEN_ALL: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install
-        run: |
-          (sudo timeout -k 5 90 apt-get update -qq || true) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q --uploaded-prior-to=2026-12-17T12:00:00Z -r requirements.txt librosa soundfile faster-whisper
-      - name: Listen
-        run: |
-          gh run download "${ITEM##*:}" -R "$GITHUB_REPOSITORY" -n clone-in -D /tmp/reading
-          CHANNEL="${ITEM%%:*}" python -m agent.clonetest check /tmp/reading
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          sudo apt-get update -qq; sudo timeout 300 apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt librosa soundfile faster-whisper
+          cat > /tmp/r.py <<'P'
+          import sys; sys.path.insert(0, ".")
+          from pathlib import Path
+          from agent import state as st, clonetest as ct
+          from agent.flow import split_script
+          jobs = [j["script"] for j in sorted(st.load()["jobs"].values(), key=lambda j: int(j["id"])) if not j["script"].get("fixed")]
+          w = Path("/tmp/w"); w.mkdir()
+          s = jobs[-3]
+          print(s["title"], s.get("tts_style") and "own style")
+          parts = ct.speak_all(split_script(s["script"], 200), "Fenrir", w, s.get("tts_style") or ct.dramatic_style())
+          for p, c in zip(parts, split_script(s["script"], 200)):
+              print("PART", round(ct._pitch(p)), "Hz", round(ct.duration(p)), "s"); ct.usual_pace(p, c, w / "x.wav")
+          P
+          python /tmp/r.py
