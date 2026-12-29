@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383666,
+  "telegram_offset": 824383667,
   "next_job_id": 44,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -13104,7 +13104,7 @@
     },
     "43": {
       "id": "43",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T10:34:14+00:00",
       "script": {
         "topic": "The Frost Flowers of the Arctic Ocean",
@@ -13344,7 +13344,7 @@
       "script_msg_id": 460,
       "video_msg_id": 466,
       "video_file_id": "BAACAgUAAxkDAAIB0mszs5jRaWnznmyw0dofYThXgU1iAALiKAACB6WYVTa1FpMrq4xGPQQ",
-      "youtube_id": null,
+      "youtube_id": "aF_Vdu2Rh1Q",
       "parts": [],
       "part_voices": {},
       "clone": {
