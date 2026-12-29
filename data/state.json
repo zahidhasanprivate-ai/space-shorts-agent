@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818190,
-  "next_job_id": 63,
+  "next_job_id": 64,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -63,14 +63,10 @@
     "Mars's moon Phobos crumbling to form a ring system",
     "The Mystery of the Tunguska Event",
     "The potential collapse of the vacuum state",
-    "NASA DART mission deflecting asteroid Dimorphos"
+    "NASA DART mission deflecting asteroid Dimorphos",
+    "The ghost stars known as orphan stars"
   ],
   "slots_done": {
-    "2026-12-23": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-24": [
       "06:10",
       "11:10",
@@ -100,6 +96,9 @@
       "05:10",
       "10:10",
       "15:10"
+    ],
+    "2026-12-30": [
+      "05:10"
     ]
   },
   "jobs": {
@@ -16810,6 +16809,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAID52szsvjiWSJXNlZwR71KbQP_rNqoAAJ5JAACfcqhVTTIyVzX4t-9PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAID6GszsvkXorOWgxZA5LjL2mPdL2DFAAJ6JAACfcqhVatRoaMPFt76PQQ"
+    },
+    "63": {
+      "id": "63",
+      "status": "cloning",
+      "created": "2026-12-29T23:15:07+00:00",
+      "script": {
+        "topic": "The ghost stars known as orphan stars",
+        "nearest": "Rogue planets wandering alone in deep space",
+        "repeat": "no",
+        "titles": [
+          "ছায়াপথের বাইরে নিঃসঙ্গ ঘুরে বেড়ানো রহস্যময় তারারা?",
+          "গ্যালাক্সির বাইরে একা একা জ্বলছে কোটি কোটি তারা!",
+          "ছায়াপথহীন মহাকাশে হারিয়ে যাওয়া তারা"
+        ],
+        "thumbnail_ideas": [
+          "A bright star glowing in pitch black void, 'নিঃসঙ্গ তারা'",
+          "A distant galaxy with many tiny stars leaving it, 'গ্যালাক্সি ছাড়া তারা'"
+        ],
+        "script": "আমাদের ছায়াপথের বাইরে মহাশূন্যের অন্ধকার গহ্বরে কি কোটি কোটি তারা একা ঘুরে বেড়াচ্ছে? কেন তারা কোনো গ্যালাক্সির নিরাপদ আশ্রয়ে নেই? সব তারার জন্ম হয় কোনো না কোনো গ্যালাক্সির ভেতরে। বিশাল গ্যাসের মেঘ থেকে হাজারো তারা একসাথে জন্ম নেয়। গ্যালাক্সির মহাকর্ষ বল তাদের শক্ত করে আটকে রাখে। হঠাৎ দুটি গ্যালাক্সির সংঘর্ষে সব হিসাব উল্টে যায়! সংঘর্ষের প্রচণ্ড ধাক্কায় কিছু তারা ছিটকে বেরিয়ে পড়ে। তারা গ্যালাক্সির মহাকর্ষীয় জাল ছিঁড়ে মহাশূন্যের অতল অন্ধকারে হারিয়ে যায়। এদের বলা হয় ইন্টারগ্যালাকটিক স্টার বা অনাথ তারা। এদের সংখ্যা কত জানেন? আমাদের ছায়াপথে যত তারা আছে, তার সমান বা তার চেয়ে বেশি তারা আজ অন্ধকারে একা ভাসছে। কল্পনা করুন, আপনি এমন এক গ্রহে আছেন যা একটি অনাথ তারাকে কেন্দ্র করে ঘুরছে। আপনার রাতের আকাশ হবে একেবারেই অন্ধকার। সেখানে কোনো পরিচিত গ্যালাক্সির রুপালি আভা দেখা যাবে না। চারপাশে শুধু ঘন কালো শূন্যতা ছাড়া আর কিছুই থাকবে না। এই তারারা কেন ছিটকে পড়ে? গ্যালাক্সিগুলোর পারস্পরিক টানাপোড়েন বা বিশাল ব্ল্যাক হোলের গ্রাস থেকে বাঁচার চেষ্টায় তারা গতি পায়। তাদের গতিবেগ কল্পনা করাও কঠিন। প্রতি সেকেন্ডে কয়েকশ কিলোমিটার বেগে তারা ছুটছে। একটি জেট বিমান যে গতিতে চলে, তার চেয়ে কয়েক হাজার গুণ বেশি গতি এদের। কোটি কোটি বছর ধরে তারা এক গ্যালাক্সি থেকে অন্য গ্যালাক্সির দিকে ছুটে চলে। তারা কি ধ্বংস হয়ে যায়? না, তারা নিজের জ্বালানি শেষ না হওয়া পর্যন্ত জ্বলতে থাকে। তারা অনেকটা মহাকাশের ভবঘুরে নাবিকের মতো। তাদের খুঁজে পাওয়া বিজ্ঞানীদের জন্য অনেক বড় চ্যালেঞ্জ। তারা খুব ছোট আর দূরে থাকে বলে টেলিস্কোপে দেখা প্রায় অসম্ভব। মহাবিশ্বের কত শতাংশ ভর এই অনাথ তারার মাঝে লুকিয়ে আছে, তা নিয়ে এখনও চলছে গবেষণা। এই তারাদের জীবনরহস্য আমাদের বুঝতে সাহায্য করবে গ্যালাক্সি কীভাবে সময়ের সাথে নিজেকে বদলে ফেলে। এই অনাথ তারাদের অস্তিত্ব আমাদের শেখায়, মহাবিশ্বের বিশালতায় আমরা কতটা ছোট। গ্যালাক্সির বাইরে একা থাকা কোনো তারার কথা আপনি আগে ভেবেছিলেন?",
+        "description": "গ্যালাক্সির সীমানা পেরিয়ে মহাশূন্যের অতল অন্ধকারে কেন কোটি কোটি তারা একা ঘুরে বেড়াচ্ছে? অনাথ বা ইন্টারগ্যালাকটিক তারাদের এই অদ্ভুত ভ্রমণের পেছনের কারণ ও রহস্য নিয়ে সাজানো হয়েছে আজকের ভিডিও।",
+        "tags": [
+          "Space",
+          "Astronomy",
+          "Stars",
+          "Galaxy",
+          "মহাকাশ",
+          "মহাকাশ বিজ্ঞান",
+          "তারা",
+          "ছায়াপথ",
+          "অনাথ তারা",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "star cluster nebula",
+          "colliding galaxies",
+          "stars exploding",
+          "intergalactic space",
+          "deep space",
+          "lonely star",
+          "jet engine flame",
+          "telescope mirror",
+          "spiral galaxy",
+          "night sky black",
+          "milky way edge",
+          "hubble deep field"
+        ],
+        "title": "ছায়াপথের বাইরে নিঃসঙ্গ ঘুরে বেড়ানো রহস্যময় তারারা?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Matthew_Finlan",
+          "https://en.wikipedia.org/wiki/List_of_Orphan_Black_episodes"
+        ]
+      },
+      "script_msg_id": 1005,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T23:15:09+00:00"
+      }
     }
   },
   "settings": {
