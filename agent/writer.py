@@ -499,7 +499,7 @@ SCENE_KINDS = """Scene types:
     "versus": two things compared. fields: items: 2 of {{"icon" or "body", "text", "display" (optional number)}}
     "section": the ground, sea, ice or air cut open, a marker going down through it. fields: kind (ground, ocean, ice, air),
       items: 2-5 of {{"text", "display" (optional depth or height)}}, the top one first
-    "share": a hundred balls, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
+    "share": a hundred balls, some of them light up; only when "say" itself names that share. fields: value (percent, 1-99), display, label. parts: the whole, the share
     "evolve": one big thing in the middle turning into the next, over a long time (the life of a star, a coast through the ages).
       fields: items: 3-4 of {{"body" or "icon", "text", "display" (optional time)}}
     "times": one thing becomes a great many of it, to show how many times more, heavier or bigger something is. fields: icon or body
@@ -522,7 +522,7 @@ Any shot or footage scene may also have:
   it appears glowing over the picture. At most 16 characters, only numbers from the narration.
 - "mark": one sign that shows what is said: up, down, lock (stuck, fixed), target (this one here),
   arrow (look at this), cross (wrong, not so), check (true), question, warning. Use it in about one
-  scene in four, only where it really fits.
+  scene in four, only where it really fits; no arrow or target over footage: you don't know where in it the thing is.
 
 """
 
@@ -773,6 +773,12 @@ SHOWS = ("terrain", "depth", "evolve", "meter", "particles", "forces", "flow", "
 HOW_MANY = {"ladder": (2, 4), "chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4), "evolve": (3, 4), "terrain": (2, 4), "depth": (2, 4)}
 
 
+# a number, in figures or words, or a part of a whole
+SAID = re.compile(r"[0-9০-৯]|শূন্য|(?<!\w)(এক|দুই|দুটি|তিন|চার|পাঁচ|ছয়|ছয়|সাত|আট|নয়|দশ|বিশ|কুড়ি|ত্রিশ|চল্লিশ|পঞ্চাশ|ষাট|সত্তর|আশি|নব্বই)(?!\w)|শত|হাজার|লাখ|লক্ষ|কোটি|অর্ধেক|ভাগ|শতাংশ|"
+                  r"\b(zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|(twen|thir|for|fif|six|seven|eigh|nine)ty|hundreds?|thousands?|millions?|billions?|trillions?|"
+                  r"half|third|quarter|percent|double|twice)\b", re.I)
+
+
 def _tidy_explain(s: dict) -> bool:
     """Keep what the drawing can use; False if it cannot be drawn from this."""
     def words(v, most=34):
@@ -833,6 +839,8 @@ def _tidy_explain(s: dict) -> bool:
             for x in s["items"]:
                 x.pop("display", None)
         return len(s["items"]) >= lo
+    if show in ("meter", "share") and s.get("say") and not SAID.search(s["say"]):
+        return False  # a figure on the screen that nobody has said is a figure somebody made up
     if show == "meter":
         s["value"] = _num(s.get("value"), float("nan"))
         ref = _num(s.get("ref_value"), float("nan"))
@@ -897,7 +905,7 @@ def _tidy_shot(s: dict) -> None:
     for key in ("label", "small_label", "big_label", "from_label", "to_label"):  # a world must never carry the name of a spacecraft
         if SHIP.search(str(s.get(key) or "")):
             s.pop(key)
-    if s.get("mark") not in MARKS:
+    if s.get("mark") not in MARKS or s.get("type") == "footage" and s["mark"] in ("arrow", "target"):  # nobody knows where in the picture the thing is
         s.pop("mark", None)
     if s.get("value") is not None:
         s["value"] = str(s["value"]).strip()[:22]
