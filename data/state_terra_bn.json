@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 824383657,
-  "next_job_id": 42,
+  "telegram_offset": 824383661,
+  "next_job_id": 43,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -42,7 +42,8 @@
     "The Immortal Immortalization of the Cicada",
     "The persistent circular storms of the eye of the Sahara",
     "The Iron-Armored Snail of the Deep Ocean",
-    "The migrating trees of Socotra (Dragon Blood Trees)"
+    "The migrating trees of Socotra (Dragon Blood Trees)",
+    "The bioluminescent forest fungi"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -76,7 +77,8 @@
       "16:25"
     ],
     "2026-12-29": [
-      "06:25"
+      "05:25",
+      "10:25"
     ]
   },
   "jobs": {
@@ -12408,7 +12410,7 @@
     },
     "41": {
       "id": "41",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T00:33:28+00:00",
       "script": {
         "topic": "The migrating trees of Socotra (Dragon Blood Trees)",
@@ -12622,7 +12624,7 @@
       "script_msg_id": 440,
       "video_msg_id": 444,
       "video_file_id": "BAACAgUAAxkDAAIBvGszF1Bmzbj5cUCeMu01o0YVnykKAALgJgACB6WYVYeR9hnaE617PQQ",
-      "youtube_id": null,
+      "youtube_id": "iGD_Q48esxg",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -12636,6 +12638,70 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBvWszF1I4hzcCdFI15DEw02htuaWAAALhJgACB6WYVdbCA84wOs_FPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBvmszF1Sbxv-AmT0Smt5ajkdhMMXGAALiJgACB6WYVRzAmznRWFF7PQQ"
+    },
+    "42": {
+      "id": "42",
+      "status": "cloning",
+      "created": "2026-12-29T05:12:05+00:00",
+      "script": {
+        "topic": "The bioluminescent forest fungi",
+        "nearest": "The Glowing Waves of Bioluminescence",
+        "repeat": "no",
+        "titles": [
+          "রাতের অন্ধকারে কেন জ্বলে ওঠে বনের গাছপালা?",
+          "সবুজ আলোয় ঢাকা রহস্যময় ফাঙ্গাস: প্রকৃতি কেন আলো ছড়ায়?",
+          "জীবন্ত আলোকসজ্জা: বনের ভেতর লুকিয়ে থাকা জাদুকরী আলো"
+        ],
+        "thumbnail_ideas": [
+          "Glowing green mushrooms in dark forest, text: 'জ্বলে ওঠা বন'",
+          "Macro shot of bioluminescent fungi on a damp log, text: 'প্রকৃতির আলো'"
+        ],
+        "script": "মাঝরাতে গভীর জঙ্গলের নিস্তব্ধতায় আপনি হঠাৎ দেখতে পান এক অদ্ভুত সবুজ আভা। গাছপালার নিচে নরম মাটিতে হাজারো ছোট ছোট মাশরুম যেন জোনাকির মতো জ্বলছে। কিন্তু এই আলো কি কোনো জাদুর খেলা নাকি বিজ্ঞানের নিখুঁত এক রহস্য? বনতলে ঝরে পড়া পচা কাঠ আর পাতার ভেতরে লুকিয়ে থাকে বিশেষ কিছু ছত্রাক। এদের শরীর থেকে আলো বের হওয়ার মূল কারণ হলো এক রাসায়নিক বিক্রিয়া। ছত্রাকের শরীরে লুসিফেরিন নামের এক বিশেষ উপাদান থাকে। যখন এটি বাতাসের অক্সিজেনের সংস্পর্শে আসে, তখনই তৈরি হয় এই শীতল সবুজ আলো। আপনি হাত বাড়িয়ে ধরলে দেখবেন, আপনার আঙুলেও লেগে থাকবে সেই আলোকরেণু। এই আলো শুধু সৌন্দর্য নয়, বরং তাদের টিকে থাকার কৌশল। পোকামাকড় এই আলোর টানে কাছে আসে আর ছত্রাকের রেণু ছড়িয়ে দেয় দূরে। আপনার পায়ের কাছে পড়ে থাকা একটি মাশরুমের উজ্জ্বলতা দেখলে অবাক হবেন। এটি প্রায় কয়েক ফুট পর্যন্ত বনতলকে আলোকিত করে রাখতে পারে। অন্ধকারে হাঁটার সময় এক কাপ চা হাতে নিলে যেমন উষ্ণতা অনুভব করেন, এই আলোর কাছে দাঁড়ালে তেমন এক শিহরণ অনুভব করবেন। এদের আকার একটি ছোট বোতামের সমান হলেও, এদের বিস্তৃতি বিশাল। একটি ফুটবল মাঠের ঘাসের সমান জায়গায় এরা একসঙ্গে জ্বলে উঠতে পারে। রাতে বনের পথে হাঁটলে আপনি হয়তো ভাববেন কোনো জাদুকর বন সাজিয়ে রেখেছে। আসলে এটি প্রকৃতি তার নিজের ঘরকে আলোকসজ্জায় সাজিয়ে রাখার একটি পদ্ধতি। এই আলো কোনো তাপ ছাড়াই উৎপন্ন হয়, তাই এগুলো কখনোই পুড়ে যায় না। বছরের পর বছর বিজ্ঞানীরা এই আলোর রহস্য নিয়ে গবেষণা করছেন। এটি যেমন বনের ভারসাম্য ধরে রাখে, তেমনি আমাদের পৃথিবীর এক অনন্য বিস্ময় হিসেবে টিকে আছে। বনের গভীরে এমন আরও কী কী আলো লুকিয়ে আছে বলে আপনি মনে করেন?",
+        "description": "গভীর জঙ্গলের রাতে কেন জ্বলে ওঠে মাশরুম বা ছত্রাক? বিজ্ঞানের চোখে এই রহস্যময় আলোকসজ্জার পেছনের রাসায়নিক কারণ এবং এর পেছনের চমৎকার প্রকৃতিকে তুলে ধরা হয়েছে এই ভিডিওতে।",
+        "tags": [
+          "Nature",
+          "Bioluminescence",
+          "Fungi",
+          "Biology",
+          "Science",
+          "Mystery",
+          "প্রকৃতি",
+          "বিজ্ঞান",
+          "ছত্রাক",
+          "রহস্য",
+          "Forest",
+          "জঙ্গল"
+        ],
+        "image_queries": [
+          "dark forest at night",
+          "bioluminescent fungi",
+          "glowing mushrooms macro",
+          "forest floor with mushrooms",
+          "luciferin chemical structure",
+          "oxygen molecule",
+          "glowing spores",
+          "insects on mushrooms",
+          "bioluminescent forest floor",
+          "nature glowing at night",
+          "science of bioluminescence",
+          "mysterious forest glow"
+        ],
+        "title": "রাতের অন্ধকারে কেন জ্বলে ওঠে বনের গাছপালা?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_bioluminescent_fungi",
+          "https://en.wikipedia.org/wiki/Foxfire"
+        ]
+      },
+      "script_msg_id": 451,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T05:12:07+00:00"
+      }
     }
   },
   "learned": 739974
