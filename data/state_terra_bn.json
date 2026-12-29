@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383661,
+  "telegram_offset": 824383664,
   "next_job_id": 44,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -12643,7 +12643,7 @@
     },
     "42": {
       "id": "42",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T05:12:05+00:00",
       "script": {
         "topic": "The bioluminescent forest fungi",
@@ -13086,7 +13086,7 @@
       "script_msg_id": 451,
       "video_msg_id": 455,
       "video_file_id": "BAACAgUAAxkDAAIBx2sziwd0QgxfVcuv3es2WutaGMh0AAJlKAACB6WYVZ1WmWoG5MwxPQQ",
-      "youtube_id": null,
+      "youtube_id": "FZM8ZxrkdzE",
       "parts": [],
       "part_voices": {},
       "clone": {
