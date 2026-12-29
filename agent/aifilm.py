@@ -132,6 +132,10 @@ def fill(data: dict, clips: dict, title: str, workdir: Path) -> list:
         try:
             github.artifact_file(run, f"clip-{n}", "clip.mp4", file)
             frames = footage.frames(file, workdir / f"ai{i}")
+            lit = steady(frames)
+            if len(lit) < len(frames):
+                print(f"  AI film for '{scenes[i].get('query')}' goes dark: {len(lit)} of {len(frames)} frames kept", flush=True)
+            frames = lit
             if len(frames) > 30:
                 got.append((i, frames))
         except Exception as e:
@@ -151,6 +155,19 @@ def fill(data: dict, clips: dict, title: str, workdir: Path) -> list:
         s.update(ai=True, own=True, refs=[f"{KIND}:{re.sub(r'[^a-z0-9]+', '-', str(s.get('query', '')).lower())}"])
     print(f"  AI film for {len(good)} scenes, {time.time() - started:.0f} s", flush=True)
     return sorted(good)
+
+
+def steady(frames: list) -> list:
+    """The clip up to where its picture falls apart into darkness; nothing if it is dark from the start."""
+    from PIL import Image, ImageStat
+
+    step, first = 5, None
+    for k in range(0, len(frames), step):
+        light = ImageStat.Stat(Image.open(frames[k]).convert("L").resize((36, 64))).mean[0]
+        first = light if first is None else first
+        if light < 14 or light < first * .45:
+            return frames[:max(0, k - 2 * step)]
+    return frames
 
 
 def stretch(frames: list, need: int) -> list:

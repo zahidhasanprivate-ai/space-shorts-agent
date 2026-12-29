@@ -821,6 +821,11 @@ Return ONLY JSON, with a row for every picture:
 {{"pictures": [{{"picture": 1, "shows": "...", "fit": 3, "problem": "", "words": "", "anywhere": true, "same": 0}}], "poster": 1}}"""
 
 
+# a page that says its file is several pictures side by side: on a tall screen only their edges would be seen
+SEVERAL = re.compile(r"\b(two|three|four|five|six|pair of|set of|series of)\b[\w\s,-]{0,30}\b(images|views|pictures|looks|panels|photos|photographs)\b"
+                     r"|\btwo looks\b|side[ -]by[ -]side|before[ -]and[ -]after|\bcollage\b|\bmontage\b|(?<!solar )\bpanels\b", re.I)
+
+
 def _candidates(s: dict, each: int = 5) -> list:
     """Everything the free libraries have for a scene: [("v" or "p", url or NASA id)]."""
     out = []
@@ -839,7 +844,7 @@ def _candidates(s: dict, each: int = 5) -> list:
                 photos += [ref for ref, _ in search(q)[:each]]
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  photo search '{q}' ({search.__name__}) failed: {e}", flush=True)
-        out += [("v", u) for u in videos] + [("p", u) for u in photos]
+        out += [("v", u) for u in videos] + [("p", u) for u in photos if not SEVERAL.search(ABOUT.get(u, ""))]
     return list(dict.fromkeys(out))
 
 
