@@ -452,7 +452,7 @@ SHOTS = {
         "universe": "countless galaxies, the cosmic web. no fields",
     },
     "earth": {
-        "globe": "the Earth turns and the camera dives to a place that gets marked. fields: lat, lon (plain numbers, the true place), label (its name), path (optional: 3-8 true [lat, lon] pairs in order, for the course of a river, a storm or a migration; it is drawn along the map)",
+        "globe": "the Earth turns and the camera dives to a place that gets marked (never just for a country: every country that is named gets its own map by itself). fields: lat, lon (plain numbers, the true place), label (its name), path (optional: 3-8 true [lat, lon] pairs in order, for the course of a river, a storm or a migration; it is drawn along the map)",
         "layers": "the Earth cut open to show crust, mantle and core. fields: labels (2-3, from outside to inside)",
         "volcano": "an erupting volcano, lava running down. no fields",
         "mountain": "flight over high mountains. no fields",
@@ -502,6 +502,13 @@ SCENE_KINDS = """Scene types:
     "share": a hundred balls, some of them light up. fields: value (percent, 1-99), display, label. parts: the whole, the share
     "evolve": one big thing in the middle turning into the next, over a long time (the life of a star, a coast through the ages).
       fields: items: 3-4 of {{"body" or "icon", "text", "display" (optional time)}}
+    "times": one thing becomes a great many of it, to show how many times more, heavier or bigger something is. fields: icon or body
+      (the thing that is counted), value (how many, a plain number 2-1000), display (e.g. the number with its word), ref_label (the one
+      thing), label (what they add up to). parts: the one, all of them
+    "clock": a great clock whose hands race while time passes (how long something lasts, waits or takes). fields: display (the
+      length of time), label (what happens in it). parts: the start, the time it took
+    "ladder": 2-4 things side by side, each drawn as big as it really is beside the others, the smallest first. fields: items:
+      [{{"icon" or "body", "text", "display" (its size with the unit), "value" (that size as a plain number, all in the same unit)}}]
 {terrain}    "history": 2-4 moments along a road the camera follows. fields: items: [{{"icon" or "body", "display" (the year), "text"}}]
   "icon" is one single emoji that shows the thing itself (water 💧, heat 🔥, a volcano 🌋, a city 🏙️), a different
   one for every part; give "body" instead only where the text is the name of that world or star. Every "text" and label is 1-4 {language} words.
@@ -623,6 +630,7 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
                 f"- footage already shown, never ask for it again: {', '.join(recent.get('queries') or []) or '-'}\n"
                 f"- 3D shots used most lately, only where the story really is about them: {', '.join(recent.get('shots') or []) or '-'}\n"
                 f"- the last videos opened with: {', '.join(recent.get('first') or []) or '-'}. Open this one with something else.\n"
+                + (f"- kinds of explaining animation used most lately: {', '.join(recent['shows'])}. Prefer the other kinds of \"show\" wherever they fit the words.\n" if recent.get("shows") else "")
                 + (f"- the last thumbnails showed: {', '.join(recent['thumbs'])}. Show another body unless the story is about nothing else.\n" if recent.get("thumbs") else ""))
     if script.get("thumbnail_ideas"):
         seen += "Ideas for the two thumbnails: " + " / ".join(script["thumbnail_ideas"]) + "\n"
@@ -651,8 +659,8 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
     return _more_varied(script, board)
 
 
-LIMITS = {"planet": 3, "globe": 1}  # how often one shot of the same thing may come; two is the rule
-KINDS = {"planet": 4, "orbit": 3, "globe": 2}  # and one kind of shot, whatever it shows; two is the rule
+LIMITS = {"planet": 3, "globe": 1, "country": 9}  # how often one shot of the same thing may come; two is the rule
+KINDS = {"planet": 4, "orbit": 3, "globe": 2, "country": 9}  # and one kind of shot, whatever it shows; two is the rule
 SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
 OLD_SHOTS = {"orbit": "orbit", "distance": "distance", "compare": "compare", "travel": "travel", "explosion": "explosion"}
 EXPLAINING = ("explain", "bars", "number", "diagram", "steps", "timeline")
@@ -761,8 +769,8 @@ EARTH_SHOWS = """    "terrain": the ground cut open while it changes. fields: ki
     "depth": sinking into the sea while the light goes. fields: items: 2-4 of {{"icon", "text" (who or what is there), "display"
       (the depth with its unit), "depth" (the depth in meters, a plain number)}}, from the surface down
 """
-SHOWS = ("terrain", "depth", "evolve", "meter", "particles", "forces", "flow", "chain", "cycle", "versus", "section", "share", "history")
-HOW_MANY = {"chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4), "evolve": (3, 4), "terrain": (2, 4), "depth": (2, 4)}
+SHOWS = ("terrain", "depth", "evolve", "meter", "particles", "forces", "flow", "chain", "cycle", "versus", "section", "share", "history", "times", "clock", "ladder")
+HOW_MANY = {"ladder": (2, 4), "chain": (2, 4), "cycle": (3, 4), "versus": (2, 2), "section": (2, 5), "history": (2, 4), "evolve": (3, 4), "terrain": (2, 4), "depth": (2, 4)}
 
 
 def _tidy_explain(s: dict) -> bool:
@@ -806,13 +814,20 @@ def _tidy_explain(s: dict) -> bool:
         items = [part(x) for x in (s.get("items") if isinstance(s.get("items"), list) else [])]
         s["items"] = [x for x in items if x.get("text") or x.get("display")][:hi]
         if show == "depth":
-            for x, y in zip(s["items"], [y for y in s["items_in"] if isinstance(y, dict)]):
+            for x, y in zip(s["items"], s["items_in"]):
                 x["depth"] = max(0.0, _num(y.get("depth"), -1.0))
             s["items"] = sorted((x for x in s["items"] if x.get("display")), key=lambda x: x["depth"])
+        if show == "ladder":  # without true sizes, or with one a million times the other, there is nothing to see
+            for x, y in zip(s["items"], s["items_in"]):
+                x["value"] = _num(y.get("value"))
+            order = [x["value"] for x in s["items"]]
+            s.pop("items_in", None)
+            if not all(x.get("body") or x.get("icon") for x in s["items"]) or min(order or [0]) <= 0 or order != sorted(order) or max(order) == min(order):
+                return False
         s.pop("items_in", None)
         if show == "evolve" and not all(x.get("body") or x.get("icon") for x in s["items"]):
             return False
-        if show != "evolve":
+        if show not in ("evolve", "ladder"):
             distinct(s["items"])
         if show == "versus" and len({x.get("display") for x in s["items"]}) < 2:  # equal numbers compare nothing
             for x in s["items"]:
@@ -835,6 +850,16 @@ def _tidy_explain(s: dict) -> bool:
         s["value"] = _num(s.get("value"))
         s["display"] = s.get("display") or f"{s['value']:g}%"
         return 1 <= s["value"] <= 99
+    if show == "times":
+        thing = part(s)
+        for key in ("body", "icon"):
+            s.pop(key, None)
+        s.update({k: thing[k] for k in ("body", "icon") if k in thing})
+        s["value"] = _num(s.get("value"))
+        return 2 <= s["value"] <= 1000 and bool(s.get("display")) and bool(s.get("body") or s.get("icon"))
+    if show == "clock":
+        s.pop("value", None)
+        return bool(s.get("display") and s.get("label") and re.search(r"[0-9০-৯]", s["display"]))
     if show == "particles":
         states = ("gas", "liquid", "solid")
         s["from"] = s.get("from") if s.get("from") in states else "gas"

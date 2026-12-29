@@ -1,25 +1,41 @@
 name: Voice listen (measure readings of earlier voice runs; sends nothing)
+
 on:
   workflow_dispatch:
     inputs:
-      runs: {required: true}
-permissions: {contents: read}
+      runs:
+        description: 'JSON list of "channel:run id" of voice-clone runs, e.g. ["orbit_bn:51036239248"]'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
 jobs:
-  world:
+  listen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env: {CHANNEL: orbit_bn}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        item: ${{ fromJSON(inputs.runs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ITEM: ${{ matrix.item }}
+      PYTHONUNBUFFERED: "1"
+      LISTEN_ALL: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: |
-          pip install -q -r requirements.txt
-          curl -sfL -o /tmp/ne.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
-          mkdir out; python3 tools/make_world.py /tmp/ne.geojson agent/anim/world.json; cp agent/anim/world.json out/
-          python3 -c '
-          import json
-          from agent import countries as c
-          for k in ("BGD","JPN","USA","RUS","FRA","CHL","MDV","ZAF","FJI"): json.dump(c.land(k), open(f"out/{k}.json","w")); print(k)'
-      - uses: actions/upload-artifact@v4
-        with: {name: world, path: out, retention-days: 3}
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          (sudo timeout -k 5 90 apt-get update -qq || true) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q --uploaded-prior-to=2026-12-17T12:00:00Z -r requirements.txt librosa soundfile faster-whisper
+      - name: Listen
+        run: |
+          gh run download "${ITEM##*:}" -R "$GITHUB_REPOSITORY" -n clone-in -D /tmp/reading
+          CHANNEL="${ITEM%%:*}" python -m agent.clonetest check /tmp/reading

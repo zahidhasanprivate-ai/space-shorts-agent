@@ -21,7 +21,7 @@ WORLD = Path(__file__).with_name("anim") / "world.json"  # tools/make_world.py
 GIBS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"  # NASA's map server: free, no key
 CREDIT = "Satellite map: NASA Blue Marble. Borders: Natural Earth"
 MOST = 4  # maps in one video
-NEED, MORE = 9, 6  # words a map stays for, and for every further country in the same scene
+NEED, MORE = (9 if config.LANG == "bn" else 11), 6  # words a map stays for, and for every further country in the same scene
 
 ALSO = {  # other names people use
     "USA": ("United States", "USA", "U.S.", "America", "আমেরিকা", "যুক্তরাষ্ট্র", "মার্কিন যুক্তরাষ্ট্র"), "CHN": ("China", "চীন", "চিন", "গণচীন"),
@@ -95,6 +95,8 @@ def find(text: str) -> list:
             if any(a < y and b > x for x, y in taken):
                 continue
             taken.append((a, b))
+            if m.group() == "Congo" and re.search(r"(?<!in )(?<!of )\bthe $", before, re.I):
+                continue  # the river
             if NOT_BEFORE.search(before) or code == "USA" and NOT_AMERICA.search(before) and re.match("America|আমেরিকা", m.group()):
                 continue
             out[code] = min(out.get(code, 10 ** 6), len(before.split()) - (0 if not before or before[-1].isspace() else 1))
@@ -130,13 +132,20 @@ def place(scenes: list) -> list:
         if not named or maps >= MOST or s.get("shot") == "country" or s["type"] == "victory":
             out.append(s)
             continue
+        drawing = s["type"] in DRAWN
+        if drawing:  # it explains something: rather the map where the country is named again
+            later = {c for x in scenes[i + 1:] if x["type"] not in DRAWN for c, _ in find(x.get("say", ""))}
+            named = [x for x in named if x[0] not in later]
+            if not named:
+                out.append(s)
+                continue
         first, need = named[0][1], NEED + MORE * (len(named) - 1)
         start = first
         while start > 0 and first - start < 4 and words[start - 1][-1] not in "।?!.,;:—":
             start -= 1  # the few words that lead up to it
         end = max(named[-1][1] + 1, start + need)
-        while end < len(words) and end < start + need + 3 and words[end - 1][-1] not in "।?!.,;:—":
-            end += 1
+        stops = [k for k in range(max(named[-1][1] + 1, end - 2), min(len(words), end + 5) + 1) if words[k - 1][-1] in "।?!.,;:—"]
+        end = min(stops, key=lambda k: abs(k - end)) if stops else end  # best where the voice pauses
         end = min(end, len(words))
         if start < 5:
             start = 0
@@ -155,6 +164,14 @@ def place(scenes: list) -> list:
         if end - start < 4:
             out.append(s)
             continue
+        if drawing and (start or end < len(words)):  # what is left has to hold the whole drawing, with every word it waits for
+            left = words[:start] if start else words[end:]
+            bare = {re.sub(r"\W", "", w).lower() for w in left}
+            if len(left) < 8 or not all(re.sub(r"\W", "", str(x).split()[0]).lower() in bare for x in s.get("on") or [] if str(x).split()):
+                if len(words) > 24:
+                    out.append(s)
+                    continue
+                start, end = 0, len(words)
         said = " ".join(words[start:end])
         shot = {"type": "shot", "shot": "country", "body": "earth", "lands": [c for c, _ in named], "on": [words[k] for _, k in named if k < len(words)], "say": said}
         if start:
@@ -247,12 +264,16 @@ def _picture(box: tuple) -> str | None:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def name(code: str) -> str:
+    return SAY[config.LANG].get(code) or world()[code][config.LANG]
+
+
 def land(code: str, picture=_picture) -> dict:
     """Everything the drawing of one country needs."""
     c, v = world()[code], view(code)
     far = math.degrees(v.pop("far"))
-    s, n = max(-89.0, v["lat"] - far * .52 * 1.35), min(89.0, v["lat"] + far * .52 * 1.9)
-    half = min(172.0, far * .293 * 2.1 / max(.2, math.cos(math.radians(v["lat"]))))
+    s, n = max(-89.0, v["lat"] - far * .52 * 1.35), min(89.0, v["lat"] + far * .52 * 2.3)
+    half = min(172.0, far * .293 * 2.6 / max(.2, math.cos(math.radians(v["lat"]))))
     box = (s, v["lon"] - half, n, v["lon"] + half)
 
     def near(ring):  # does it touch the picture?
@@ -260,8 +281,7 @@ def land(code: str, picture=_picture) -> dict:
         return min(ys) < n and max(ys) > s and any(min(xs) + k < box[3] and max(xs) + k > box[1] for k in (-360, 0, 360))
 
     flat = lambda ring: [round(v, 4) for p in ring for v in p]
-    name = SAY[config.LANG].get(code) or c[config.LANG]
-    return dict(v, code=code, name=name, flag="".join(chr(0x1F1E6 + ord(x) - 65) for x in c["iso"].upper()), box=[round(x, 4) for x in box],
+    return dict(v, code=code, name=name(code), flag="".join(chr(0x1F1E6 + ord(x) - 65) for x in c["iso"].upper()), box=[round(x, 4) for x in box],
                 rings=[flat(r) for r in c["rings"]], others=[flat(r) for k, o in world().items() if k != code for r in o["rings"] if near(r)], img=picture(box))
 
 
@@ -270,6 +290,13 @@ def lands(scenes: list) -> dict:
     for code in dict.fromkeys(c for s in scenes for c in s.get("lands") or []):
         try:
             out[code] = land(code)
-        except Exception as e:  # the globe is shown instead
+        except Exception as e:
             print(f"  no map of {code}: {str(e)[:150]}", flush=True)
+    for s in scenes:
+        if s.get("lands") and not any(c in out for c in s["lands"]):  # the globe with a mark instead
+            v = view(s["lands"][0])
+            s.update(shot="globe", lat=s.get("lat", v["lat"]), lon=s.get("lon", v["lon"]), label=s.get("label") or name(s["lands"][0]))
+            s.pop("lands")
+        elif s.get("lands"):
+            s["lands"] = [c for c in s["lands"] if c in out]
     return out

@@ -10,7 +10,9 @@ const EX3 = (() => {
 
   // the picture's middle is the point [0, 0, 0]; the free space above the subtitles is about 6.4 wide and 6.8 high
   function cam(s, p, d, o = {}) {
-    const side = (s.idx || 0) % 2 ? 1 : -1, k = 0.45 * easeOut(p / 1.6) + 0.55 * clamp(p / Math.max(d, 0.1)), D = lerp(o.D0 || 15.5, o.D || 12.6, k), at = o.at || [0, 0, 0];
+    // five ways to come up to it: round from the side, down from above, close and back, up from the floor, straight in
+    const m = (s.move || 0) % 5, side = (s.idx || 0) % 2 ? 1 : -1, k = 0.45 * easeOut(p / 1.6) + 0.55 * clamp(p / Math.max(d, 0.1)), D = lerp((o.D0 || 15.5) * [1, 1.06, 0.8, 0.98, 1.4][m], o.D || 12.6, k), at = o.at || [0, 0, 0];
+    if (m) o = Object.assign({}, o, [0, { az0: 0.15, el0: 0.95 }, { az0: -0.45, el0: 0.12 }, { az0: 0.4, el0: 0.0 }, { az0: 0.05, el0: 0.18 }][m]);
     K.look(add(at, K.polar(D, side * lerp(o.az0 ?? 0.62, o.az ?? -0.2, k) + 0.02 * Math.sin(p * 0.9), lerp(o.el0 ?? 0.3, o.el ?? 0.13, k))), add(at, [0, -0.6 * D / 12.6, 0]), 55, side * 0.05 * (1 - k));
   }
   // writes on a thing: o is where, A and B its directions right and up; fn draws at 150 pixels a unit
@@ -46,7 +48,7 @@ const EX3 = (() => {
   }
   const plate = (w, h, d, o, ax, col, x = {}) => K.solid(K.rbox(w, h, d, Math.min(0.16, 0.2 * Math.min(w, h, d))), Object.assign({ at: o, col, gloss: 0.7 }, ax, x));
   const shown = (fn, t) => { const c = K.stage(fn, t); X.drawImage(c, 0, 0, W, H); };
-  const earth = () => D.topic === "earth", back = t => K.studio(t, earth());
+  const earth = () => D.topic === "earth", back = t => { K.studio(t, earth()); if (EX3.ROOMS && EX3.room) EX3.ROOMS[(EX3.room - 1) % EX3.ROOMS.length](t); };
   const cuesOf = (s, n, d) => Array.from({ length: n }, (_, i) => cue(s, i, n, d));
   const pillAt = (str, q, lx, ly, k) => {  // a name in a dark pill with a line to its place
     if (k <= 0 || !str || !q) return; str = bnDigits(str); X.save(); X.font = font(50); const w = Math.min(560, X.measureText(str).width); lx = clamp(lx, w / 2 + 72, W - w / 2 - 72); ly = clamp(ly, 330, 1340);
@@ -270,12 +272,12 @@ const EX3 = (() => {
     },
   };
   const LIST = q => typeof q === "string" ? { text: q } : q;
-  return { SHOW, can: () => S3.ready(), draw(s, p, d, t) {
+  return { SHOW, LOOKS: {}, kit: { cam, words, letters, thing, plate, cuesOf, shown, back, turn, gold, hex, dim, HOT, COLD, WHITE3, DARK, GREY, FLOW }, can: () => S3.ready(), draw(s, p, d, t) {
     if (s.cues && s.cues[0] > 0.25) s = Object.assign({}, s, { cues: [0.25, ...s.cues.slice(1)] });  // never an empty stage while its first part is awaited
-    X.save(); const kind = s.type === "explain" ? s.show : s.type; let q = s;
+    EX3.room = s.room || 0; X.save(); const kind = s.type === "explain" ? s.show : s.type; let q = s;
     if (kind === "list" || kind === "steps") q = Object.assign({}, s, { items: (s.steps || s.items || []).slice(0, 3).map(LIST) }); if (kind === "timeline") q = Object.assign({}, s, { items: (s.items || []).slice(0, 4).map(x => ({ display: x.when, text: x.text, icon: x.icon, body: x.body })) });
     (q.items || []).forEach((x, i) => { if (x && typeof x === "object") x.no = i + 1; });
-    if (kind === "list" || kind === "steps") cards(q, p, d, t, q.items, kind === "steps"); else (SHOW[kind === "timeline" ? "history" : kind] || SHOW.chain)(q, p, d, t);
+    if (kind === "list" || kind === "steps") cards(q, p, d, t, q.items, kind === "steps"); else { const name = kind === "timeline" ? "history" : kind, other = s.look ? (EX3.LOOKS[name] || [])[s.look - 1] : null; (other || SHOW[name] || SHOW.chain)(q, p, d, t); }
     X.restore();
   } };
 })();
