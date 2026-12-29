@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818187,
-  "next_job_id": 60,
+  "next_job_id": 61,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -60,14 +60,10 @@
     "Shoemaker-Levy 9 Comet Impact on Jupiter",
     "TRAPPIST-1 system exoplanets",
     "Pulsar PSR B1257+12 and its planets",
-    "Mars's moon Phobos crumbling to form a ring system"
+    "Mars's moon Phobos crumbling to form a ring system",
+    "The Mystery of the Tunguska Event"
   ],
   "slots_done": {
-    "2026-12-22": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-23": [
       "06:10",
       "11:10",
@@ -97,6 +93,9 @@
       "06:10",
       "11:10",
       "16:10"
+    ],
+    "2026-12-29": [
+      "06:10"
     ]
   },
   "jobs": {
@@ -15518,6 +15517,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIDxmsyYtAq-1AxziQU12b25lfppCIUAAKOIAACfcqZVUSfKrrPQgF6PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIDx2syYtGwJ3Pcx8ZCnn66qP7P0Wl5AAKPIAACfcqZVQaL45NSYPBPPQQ"
+    },
+    "60": {
+      "id": "60",
+      "status": "cloning",
+      "created": "2026-12-29T00:13:45+00:00",
+      "script": {
+        "topic": "The Mystery of the Tunguska Event",
+        "nearest": "The Chicxulub Asteroid Impact and the Extinction of Dinosaurs",
+        "repeat": "no",
+        "titles": [
+          "সাইবেরিয়ার বুকে না আছড়েও কীভাবে ধ্বংস হলো আস্ত বন?",
+          "৮ কোটি গাছ ধ্বংসকারী মহাকাশের বিস্ফোরণে কোনো গর্ত ছিল না!",
+          "তুঙ্গুস্কা রহস্য: আকাশে ফেটে যাওয়া গ্রহাণুর ধ্বংসলীলা"
+        ],
+        "thumbnail_ideas": [
+          "A massive glowing fireball exploding in the sky above a flattened pine forest, with text 'কোনো গর্ত নেই?'",
+          "A vast field of fallen tree trunks pointing outward under a dark smoky sky, with text 'আকাশে মহাবিস্ফোরণ!'"
+        ],
+        "script": "১৯০৮ সালের ৩০ জুন সকালে সাইবেরিয়ার আকাশে সূর্যের চেয়েও উজ্জ্বল এক আগুনের গোলক ফাটে, আর নিমেষেই মাটির সাথে মিশে যায় আট কোটি পাইন গাছ। কিন্তু বিজ্ঞানীদের সবচেয়ে বড় ধাক্কা দিয়েছিল ধ্বংসস্তূপের কেন্দ্র: দুই হাজার বর্গকিলোমিটার বন ধ্বংস হলেও সেখানে কোনো আঘাতের গর্ত বা ক্রেটার ছিল না কেন? বিস্ফোরণের ধাক্কায় ষাট কিলোমিটার দূরের এক কৃষকের গায়ের জামা উত্তাপে জ্বলে ওঠার উপক্রম হয়েছিল। সেই কম্পন লন্ডনের ভূকম্পন যন্ত্রে ধরা পড়ে এবং বাতাসের শকওয়েভ পুরো পৃথিবী দুইবার চক্কর দেয়। ধ্বংস হওয়া বনের আয়তন ছিল দুই হাজার একশো পঞ্চাশ বর্গকিলোমিটার, যা ঢাকা শহরের আয়তনের প্রায় সাত গুণ। ১৯২৭ সালে বিজ্ঞানী লিওনিদ কুলিক সেখানে পৌঁছে ভেবেছিলেন অ্যারিজোনার মতো সুবিশাল এক গর্ত দেখতে পাবেন। গর্তের বদলে তিনি দেখলেন, বিস্ফোরণের কেন্দ্রবিন্দুতে গাছগুলো ডালপালা হারিয়ে ছালহীন বিশালাকার টেলিফোন খাম্বার মতো সোজা দাঁড়িয়ে আছে! আর চারপাশের লক্ষ লক্ষ গাছ বাইরের দিকে মুখ করে উপড়ে পড়ে প্রজাপতির ডানার মতো নকশা তৈরি করেছে। এই রহস্যের সমাধান লুকানো ছিল বাতাসের সাথে মহাজাগতিক পাথরের এক ভয়াবহ যুদ্ধে। মহাকাশ থেকে প্রায় পঞ্চাশ মিটার চওড়া একটি পাথুরে গ্রহাণু ঘণ্টায় চুয়ান্ন হাজার কিলোমিটার গতিতে বায়ুমণ্ডলে ঢুকে পড়ে। গতি এত তীব্র ছিল যে সামনের বাতাস সরে যাওয়ার পথ পায়নি। ফলে সামনের বাতাস সংকুচিত হয়ে উত্তপ্ত হয়ে ওঠে, ঠিক যেমন সাইকেলের চাকায় দ্রুত পাম্প দিলে পাম্পারের মুখ গরম হয়। বাতাসের তাপমাত্রা পৌঁছে গিয়েছিল প্রায় চব্বিশ হাজার ডিগ্রি সেলসিয়াসে, যা সূর্যের পৃষ্ঠের চেয়ে চার গুণ বেশি উত্তপ্ত। প্রচণ্ড ঘর্ষণে গ্রহাণুর সামনের অংশ গলতে থাকে আর বাতাসের চাপ তাকে চ্যাপ্টা করতে শুরু করে। মাটিতে পৌঁছানোর আগেই, ভূপৃষ্ঠ থেকে আট কিলোমিটার উঁচুতে বাতাসের বাধায় পাথরটি হঠাৎ চূর্ণবিচূর্ণ হয়ে যায়। মুহূর্তে জমা সমস্ত শক্তি বারো মেগাটন টিএনটির মতো বাতাসে বিস্ফোরিত হয়, যা হিরোশিমার বোমার চেয়ে আটশো গুণ বেশি শক্তিশালী। আকাশে ঘটা এই ‘এয়ারবার্স্ট’-এর কারণেই মাটিতে কোনো গভীর গর্ত বা খাদ তৈরি হতে পারেনি। উপর থেকে আছড়ে পড়া বাতাসের তীব্র ধাক্কা নিচের গাছগুলোর ডালপালা ভেঙে দেয়, আর চারপাশের বনকে সোজা মাটিতে শুইয়ে ফেলে। তুঙ্গুস্কা প্রমাণ করেছে, মহাকাশের ঘাতক পাথর মাটিতে না পৌঁছেও শুধু বাতাসের চাপেই ধ্বংসের তাণ্ডব চালাতে পারে। আজকের দিনে এমন একটি মহাজাগতিক বিস্ফোরণ কোনো বড় শহরের ওপর ঘটলে মানবজাতি তা কীভাবে সামলাবে বলে আপনি মনে করেন?",
+        "description": "১৯০৮ সালের তুঙ্গুস্কা বিস্ফোরণে আট কোটি গাছ ধ্বংস হলেও কেন মাটিতে কোনো গর্ত তৈরি হয়নি? মহাকাশ থেকে আসা একটি পাথুরে গ্রহাণু কীভাবে বায়ুমণ্ডলের চাপে বিশাল বোমায় পরিণত হয়েছিল, জানুন এই ভিডিওতে।",
+        "tags": [
+          "তুঙ্গুস্কা বিস্ফোরণ",
+          "গ্রহাণু",
+          "মহাকাশ বিজ্ঞান",
+          "Tunguska Event",
+          "Meteor Airburst",
+          "Asteroid Impact",
+          "Space Mystery Bangla",
+          "মহাজাগতিক রহস্য",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "Siberia taiga forest",
+          "fireball meteor",
+          "Tunguska flattened trees",
+          "seismograph recording",
+          "Leonid Kulik expedition",
+          "Tunguska standing trees",
+          "asteroid in space",
+          "Earth atmosphere entry",
+          "plasma shockwave",
+          "meteor airburst explosion",
+          "aerial view forest",
+          "Chelyabinsk meteor trail"
+        ],
+        "title": "সাইবেরিয়ার বুকে না আছড়েও কীভাবে ধ্বংস হলো আস্ত বন?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tunguska_event",
+          "https://en.wikipedia.org/wiki/Tunguska_event_in_fiction"
+        ]
+      },
+      "script_msg_id": 972,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T00:13:47+00:00"
+      }
     }
   },
   "settings": {
