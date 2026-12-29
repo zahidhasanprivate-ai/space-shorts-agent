@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818188,
+  "telegram_offset": 284818189,
   "next_job_id": 63,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -15875,7 +15875,7 @@
     },
     "61": {
       "id": "61",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T05:31:29+00:00",
       "script": {
         "topic": "The potential collapse of the vacuum state",
@@ -16299,7 +16299,7 @@
       "script_msg_id": 983,
       "video_msg_id": 990,
       "video_file_id": "BAACAgUAAxkDAAID3mszmcsp_0Jmuq0p8su4fZraTe8mAAJMJAACfcqhVRN80GdCnGe1PQQ",
-      "youtube_id": null,
+      "youtube_id": "sDYh4RB14WI",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -16317,7 +16317,7 @@
     },
     "62": {
       "id": "62",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T09:17:41+00:00",
       "script": {
         "topic": "NASA DART mission deflecting asteroid Dimorphos",
@@ -16362,18 +16362,454 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Double_Asteroid_Redirection_Test",
           "https://en.wikipedia.org/wiki/Dimorphos"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "ঘণ্টায় তেইশ হাজার কিলোমিটার গতিতে ছুটে চলা একটি ধাতব মহাকাশযান",
+            "shot": "travel",
+            "vehicle": "ship",
+            "value": "২৩,০০০ কিমি/ঘণ্টা",
+            "on": [
+              "ঘণ্টায়"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "সজোরে আছড়ে পড়ল মহাশূন্যের এক পাথুরে দানবের বুকে।",
+            "shot": "impact",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষের তৈরি একটি ছোট যন্ত্র কি সত্যিই মহাকাশের কোটি কোটি টন ওজনের গ্রহাণুকে",
+            "query": "DART spacecraft space mission",
+            "view": "follow",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "নিজের কক্ষপথ থেকে সরিয়ে দিতে পারে?",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "asteroid",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "say": "সাড়ে ছয় কোটি বছর আগে দশ কিলোমিটার চওড়া একটি গ্রহাণু আছড়ে পড়ে",
+            "shot": "impact",
+            "body": "earth",
+            "value": "১০ কিমি",
+            "on": [
+              "দশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর বুক থেকে ডাইনোসরদের চিরতরে মুছে দিয়েছিল।",
+            "query": "dinosaur extinction asteroid impact anim",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "ডাইনোসরদের কোনো প্রযুক্তি ছিল না,",
+            "query": "Tyrannosaurus rex fossil skull museum",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু মানুষ নিজের অস্তিত্ব রক্ষার জন্য হাত গুটিয়ে বসে থাকতে রাজি নয়।",
+            "query": "NASA control room engineers celebrating",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "২০২২ সালের সেপ্টেম্বর মাসে নাসা প্রথমবারের মতো পরীক্ষা করে দেখল,",
+            "query": "DART mission trajectory diagram NASA",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "মানুষ কি চাইলে ভবিষ্যতের এমন মহাপ্রলয় রুখে দিতে পারে।",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "তাদের নিশানা ছিল ডিমরফোস নামের একটি গ্রহাণু,",
+            "query": "asteroid Dimorphos DART approach camera",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "যার চওড়া বিস্তার প্রায় একশত ষাট মিটার।",
+            "show": "meter",
+            "what": "height",
+            "value": 160.0,
+            "ref_value": 50.0,
+            "display": "১৬০ মিটার",
+            "ref_display": "৫০ মিটার",
+            "label": "ডিমরফোস",
+            "ref_label": "সাধারণ পাহাড়",
+            "on": [
+              "যার",
+              "একশত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এই আকার মিশরের গিজার পিরামিডের চেয়েও উঁচু",
+            "query": "Great Pyramid of Giza aerial view",
+            "view": "top",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "এবং দুটি ফুটবল মাঠের সমান।",
+            "query": "football stadium aerial view grass pitch",
+            "view": "top",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "সেই মুহূর্তে ডিমরফোস পৃথিবী থেকে এক কোটি দশ লাখ কিলোমিটার দূরে মহাশূন্যে",
+            "shot": "distance",
+            "from": "earth",
+            "to": "asteroid",
+            "from_label": "পৃথিবী",
+            "to_label": "ডিমরফোস",
+            "value": "১,১০,০০,০০০ কিমি",
+            "on": [
+              "এক"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "নিজের মাতৃগ্রহাণু ডিডিমোসকে ঘিরে চক্কর কাটছিল।",
+            "shot": "orbit",
+            "center": "asteroid",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "নাসার পাঠানো ডার্ট মহাকাশযানের ওজন ছিল মাত্র ছয়শত দশ কেজি,",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "ডার্ট যান",
+                "display": "৬১০ কেজি",
+                "icon": "🛰️",
+                "value": 610.0
+              },
+              {
+                "text": "প্রাইভেট কার",
+                "display": "১৫০০ কেজি",
+                "icon": "🚗",
+                "value": 1500.0
+              }
+            ],
+            "on": [
+              "নাসার",
+              "মাত্র"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যা একটি সাধারণ ছোট প্রাইভেট কারের সমান ভারী।",
+            "query": "compact hatchback private car driving",
+            "view": "follow",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "তার বিপরীতে ডিমরফোসের ওজন প্রায় পাঁচশত কোটি কেজি,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "ডার্ট যান",
+                "display": "৬১০ কেজি",
+                "icon": "🛰️"
+              },
+              {
+                "text": "ডিমরফোস",
+                "display": "৫০০ কোটি কেজি",
+                "icon": "🪨"
+              }
+            ],
+            "on": [
+              "তার",
+              "পাঁচশত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যা লাখ লাখ হাতির ওজনের সমান।",
+            "query": "African elephant herd savanna walking",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "একটি চলন্ত ছোট গাড়ি কীভাবে পাঁচশত কোটি কেজির এক ভাসমান পাহাড়ের",
+            "query": "car driving fast on highway road",
+            "view": "follow",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "গতিপথ বদলে দিতে পারে?",
+            "shot": "belt",
+            "body": "asteroid",
+            "mark": "question"
+          },
+          {
+            "type": "explain",
+            "say": "পদার্থবিজ্ঞানের ভরবেগ এবং ধাক্কার নিখুঁত নিয়ম এখানে আসল জাদু দেখিয়েছে।",
+            "show": "forces",
+            "in_label": "ডার্টের ধাক্কা",
+            "out_label": "ভরবেগ স্থায়িত্ব",
+            "wins": "in",
+            "on": [
+              "পদার্থবিজ্ঞানের",
+              "ধাক্কার"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "যানটিতে কোনো বিস্ফোরক বা পারমাণবিক বোমা ছিল না,",
+            "query": "military missile launch blast smoke",
+            "view": "wide",
+            "mark": "cross",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "body",
+            "say": "এটি কেবল নিজের প্রচণ্ড গতিশক্তি নিয়ে সেকেন্ডে ছয় কিলোমিটার বেগে সরাসরি আছড়ে পড়ে।",
+            "query": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "এটি একটি সাধারণ রাইফেলের বুলেটের চেয়েও প্রায় সাত গুণ বেশি দ্রুত গতি।",
+            "show": "times",
+            "value": 7.0,
+            "display": "৭ গুণ",
+            "ref_label": "বুলেটের গতি",
+            "label": "ডার্টের গতি",
+            "on": [
+              "এটি",
+              "সাত"
+            ],
+            "icon": "🔫"
+          },
+          {
+            "type": "footage",
+            "say": "প্রচণ্ড ধাক্কায় যানটি মুহূর্তেই গুঁড়ো হয়ে",
+            "query": "hypervelocity laboratory impact experime",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "ডিমরফোসের মাটিতে গভীর এক ক্ষত তৈরি করে।",
+            "query": "asteroid Dimorphos surface crater detail",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "একই সাথে গ্রহাণুর ভেতর থেকে হাজার হাজার টন ধুলো ও পাথর মহাকাশে ছিটকে বের হয়ে যায়।",
+            "query": "Hubble space telescope Dimorphos dust pl",
+            "view": "reveal",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "যেমন বন্দুকের গুলি ছুড়লে বন্দুকটি পেছনে ধাক্কা খায়,",
+            "query": "rifle firing bullet recoil action",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "তেমনি বিপরীত দিকে ছিটকে যাওয়া ধ্বংসাবশেষ গ্রহাণুটিকে পেছনে অতিরিক্ত ধাক্কা দেয়।",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "ধ্বংসাবশেষ",
+              "icon": "💥"
+            },
+            "to": {
+              "text": "গ্রহাণু",
+              "icon": "🪨"
+            },
+            "label": "প্রতিক্রিয়া বল",
+            "on": [
+              "তেমনি",
+              "ধ্বংসাবশেষ",
+              "অতিরিক্ত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "নাসার বিজ্ঞানীদের প্রাথমিক লক্ষ্য ছিল এই ধাক্কায়",
+            "query": "NASA scientists watching screens applaus",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "ডিমরফোসের কক্ষপথ যেন অন্তত তিয়াত্তর সেকেন্ড ছোট হয়।",
+            "show": "clock",
+            "display": "৭৩ সেকেন্ড",
+            "label": "লক্ষ্যমাত্রার সময়",
+            "on": [
+              "ডিমরফোসের",
+              "তিয়াত্তর"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর বড় বড় টেলিস্কোপ দিয়ে পরীক্ষা করে পাওয়া ফলাফল বিজ্ঞানীদের চমকে দিল।",
+            "query": "Very Large Telescope Atacama desert nigh",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "ডিমরফোসের বারো ঘণ্টার কক্ষপথ এক ধাক্কায় পাক্কা তেত্রিশ মিনিট কমে গেছে।",
+            "show": "clock",
+            "display": "৩৩ মিনিট",
+            "label": "কমে যাওয়া সময়",
+            "on": [
+              "ডিমরফোসের",
+              "তেত্রিশ"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "মহাশূন্যে পাথরটির স্বাভাবিক চলার পথ চিরতরে বেঁকে গেছে।",
+            "shot": "orbit",
+            "center": "asteroid",
+            "orbiter": "asteroid",
+            "mark": "check"
+          },
+          {
+            "type": "shot",
+            "say": "এই প্রথম মানুষ সৌরজগতের কোনো মহাজাগতিক বস্তুর কক্ষপথ",
+            "shot": "system",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "নিজের শক্তিতে বদলে দিল।",
+            "query": "Earth rising above Moon horizon Apollo",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "ভবিষ্যতে কোনো ভয়ংকর গ্রহাণু পৃথিবীর দিকে ধেয়ে এলে",
+            "shot": "planet",
+            "body": "earth",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষকে আর ডাইনোসরের মতো অসহায়ভাবে ধ্বংস হতে হবে না।",
+            "query": "dinosaur skeleton exhibit museum wide",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের এমন নিশ্চিত বিপদ থেকে মানুষ কি প্রযুক্তি দিয়ে চিরকাল পৃথিবীকে রক্ষা করতে পারবে বলে আপনি মনে করেন?",
+            "query": "Earth planet blue marble full view space",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          }
+        ],
+        "thumbnail": {
+          "text": "গ্রহাণুর পথ বদল!",
+          "badge": "৫০০ কোটি কেজি!",
+          "body": "asteroid",
+          "strong": "পথ",
+          "picture": "DART spacecraft collision asteroid Dimorphos",
+          "scene": {
+            "shot": "impact",
+            "body": "asteroid"
+          }
+        },
+        "thumbnail2": {
+          "text": "নাসার সফল আঘাত!",
+          "badge": "৩৩ মিনিট!",
+          "body": "asteroid",
+          "strong": "আঘাত!",
+          "picture": "asteroid Dimorphos dust plume tail photo",
+          "scene": {
+            "shot": "orbit",
+            "center": "asteroid",
+            "orbiter": "asteroid"
+          }
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Redletter",
+        "credits": [
+          "James St. John (CC BY 2.0), Confuciusornis sanctus fossil bird (Yixian Fo",
+          "James St. John (CC BY 2.0), Impact breccia (Early Permian, ~280 Ma; Terny",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 985,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 998,
+      "video_file_id": "BAACAgUAAxkDAAID5mszsvavaoGyFshOaWvt6K05hM99AAJ4JAACfcqhVfB3tlzPx7ClPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T09:17:43+00:00"
-      }
+        "requested": "2026-12-29T09:17:43+00:00",
+        "file_id": "CQACAgUAAxkDAAID3WszkhLlA_yFFWTJsTvUvP3digKMAAIzJAACfcqhVWr0ZwyDCenHPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAID3WszkhLlA_yFFWTJsTvUvP3digKMAAIzJAACfcqhVWr0ZwyDCenHPQQ",
+      "video_run": "52511352259",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAID52szsvjiWSJXNlZwR71KbQP_rNqoAAJ5JAACfcqhVTTIyVzX4t-9PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAID6GszsvkXorOWgxZA5LjL2mPdL2DFAAJ6JAACfcqhVatRoaMPFt76PQQ"
     }
   },
   "settings": {
