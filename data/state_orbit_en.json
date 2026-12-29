@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182672,
-  "next_job_id": 45,
+  "next_job_id": 46,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -45,7 +45,8 @@
     "The mystery of the Thorne-Żytkow Object",
     "Gliese 436 b: The Burning Ice Planet",
     "The mystery of the green flashes at sunset",
-    "The hexagonal storm on Saturn"
+    "The hexagonal storm on Saturn",
+    "The lonely ice volcano Ahuna Mons on dwarf planet Ceres"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -80,7 +81,8 @@
     ],
     "2026-12-29": [
       "05:15",
-      "10:15"
+      "10:15",
+      "15:15"
     ]
   },
   "jobs": {
@@ -14753,6 +14755,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICCWsza-klAQqI9hPmgKL2VnlpFdBQAALIIQACvG-gVea7I1nTIcNcPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICCmsza_DOwUWE88Cf68tFQ2BfPwP4AALJIQACvG-gVTK2ax89_qXEPQQ"
+    },
+    "45": {
+      "id": "45",
+      "status": "cloning",
+      "created": "2026-12-29T09:21:58+00:00",
+      "script": {
+        "topic": "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
+        "nearest": "Jupiter's Volcanic Moon Io",
+        "repeat": "no",
+        "titles": [
+          "Why Is an Ice Volcano Towering on Dwarf Planet Ceres?",
+          "A Mountain of Ice Half the Height of Everest on Ceres",
+          "The Lonely Cryovolcano of Dwarf Planet Ceres"
+        ],
+        "thumbnail_ideas": [
+          "Ahuna Mons towering over Ceres with white salt streaks, text: ICE VOLCANO",
+          "Ceres dwarf planet with glowing bright dome, text: ALIEN MOUNTAIN"
+        ],
+        "script": "A solitary pyramid of frozen mud and ice towers four thousand meters above the silent plains of dwarf planet Ceres. It stands alone, nearly half the height of Mount Everest, on an airless world where molten rock cannot exist. How did a freezing asteroid with no tectonic plates build a giant volcano out of salt and water? In 2015, NASA’s Dawn spacecraft swept through the asteroid belt to reach Ceres, a dark world roughly the width of Texas. Scientists expected to photograph only a battered, dead sphere covered in ancient craters. Instead, their cameras locked onto a steep, shimmering dome named Ahuna Mons, rising straight out of a flat desert of gray dust. Bright white streaks ran down its steep slopes like glowing rivers of salt. Volcanoes on Earth erupt scorching lava because our planet’s iron core burns like a fiery furnace. Ceres holds no molten rock at all. Deep beneath its surface, ancient radioactive rocks slowly decayed over billions of years, releasing gentle heat into the surrounding ice mantle. This heat melted hidden pockets of water mixed with sodium carbonate salts. Just like rock salt spread on a frozen road stops water from turning to ice, these dissolved minerals kept the underground liquid slushy at temperatures far below zero. This salty brine was lighter than the frozen rock and ice pressing around it. Heavy crust weighed downward, squeezing the pressurized slush toward weak fractures in the planetary shell. The slurry surged upward like cold toothpaste squeezed from a tube. The moment this salty fountain breached the surface into the airless vacuum, where temperatures plunge below minus one hundred degrees Celsius, the water flash-boiled and froze into solid ice. Eruption followed eruption over millions of years, stacking icy rubble higher and higher into the void. Gravity on Ceres pulls with less than three percent of Earth's strength, meaning an entire school bus would weigh as much as a motorcycle. This gentle pull allowed the freezing sludge to pile up into cliffs five times taller than the Burj Khalifa without tumbling down. Every year, solar radiation slowly wears down the icy crust, yet this lonely peak remains crisp and fresh. Planetary scientists now realize Ahuna Mons erupted in geologically recent times, proving that dwarf planet Ceres hid a slushy ocean long after everyone thought it froze solid. Would you hike a four-kilometer volcano of ice if one jump sent you soaring dozens of meters?",
+        "description": "On the dwarf planet Ceres, a massive four-kilometer-tall mountain of frozen ice and salt towers over an otherwise flat, cratered desert. Ahuna Mons is a cryovolcano that formed without magma or tectonic plates in deep space. Learn how pressurized salty slush erupted in the vacuum of space to build this impossible mountain.",
+        "tags": [
+          "Ceres",
+          "Ahuna Mons",
+          "ice volcano",
+          "cryovolcanism",
+          "Dawn spacecraft",
+          "dwarf planet",
+          "asteroid belt",
+          "astronomy",
+          "space science",
+          "NASA"
+        ],
+        "image_queries": [
+          "Ceres",
+          "Mount Everest",
+          "Dawn spacecraft",
+          "Ahuna Mons",
+          "volcano eruption",
+          "salt crystals",
+          "frozen lake ice",
+          "ice volcano",
+          "school bus",
+          "Burj Khalifa",
+          "Ceres surface",
+          "astronaut space walk"
+        ],
+        "title": "Why Is an Ice Volcano Towering on Dwarf Planet Ceres?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ahuna_Mons"
+        ]
+      },
+      "script_msg_id": 527,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T09:22:00+00:00"
+      }
     }
   },
   "reading": {
