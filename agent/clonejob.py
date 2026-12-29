@@ -159,11 +159,13 @@ def prepare(outdir: Path) -> None:
         # long parts: the free plan counts readings a day, and twelve videos need them
         parts = ct.speak_all(split_script(text, 200), VOICE, work, script.get("tts_style") or ct.dramatic_style(),
                              longest=0 if script.get("fixed") else MAX_SOURCE * 1.15)
+        # part by part: one is often read faster than the next
+        parts = [ct.usual_pace(p, c, work / f"paced{i}.wav") for i, (p, c) in enumerate(zip(parts, split_script(text, 200)))]
         gap = work / "gap.wav"
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"
         lst.write_text("".join(f"file '{p.resolve()}'\nfile '{gap.resolve()}'\n" for p in parts))
-        joined = ct.usual_pace(run_concat(lst, work / "tts_joined.wav"), text, work / "tts_paced.wav")
+        joined = run_concat(lst, work / "tts_joined.wav")
         # a Short is at most 3 minutes: speed up the reading itself if it is too long (cleaner than later)
         length = duration(joined)
         if length > MAX_SOURCE:
