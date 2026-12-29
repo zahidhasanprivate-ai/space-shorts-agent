@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383667,
-  "next_job_id": 44,
+  "next_job_id": 45,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -44,14 +44,10 @@
     "The Iron-Armored Snail of the Deep Ocean",
     "The migrating trees of Socotra (Dragon Blood Trees)",
     "The bioluminescent forest fungi",
-    "The Frost Flowers of the Arctic Ocean"
+    "The Frost Flowers of the Arctic Ocean",
+    "The Black Lava Volcano of Ol Doinyo Lengai"
   ],
   "slots_done": {
-    "2026-12-23": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-24": [
       "06:25",
       "11:25",
@@ -81,6 +77,9 @@
       "05:25",
       "10:25",
       "15:25"
+    ],
+    "2026-12-30": [
+      "05:25"
     ]
   },
   "jobs": {
@@ -13358,6 +13357,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB1Gszs5usiuSF3pM3r1Ahj60SJxpkAALkKAACB6WYVbPdUbIXYwKQPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB02szs5kwcHzKlUJjRe5qy2bhwKrmAALjKAACB6WYVfZDJQT7x2lnPQQ"
+    },
+    "44": {
+      "id": "44",
+      "status": "cloning",
+      "created": "2026-12-29T23:27:06+00:00",
+      "script": {
+        "topic": "The Black Lava Volcano of Ol Doinyo Lengai",
+        "nearest": "Kawah Ijen Blue Fire Volcano",
+        "repeat": "no",
+        "titles": [
+          "আগ্নেয়গিরি থেকে কেন কালো লাভা বের হয়?",
+          "এই পাহাড় থেকে লাল আগুনের বদলে বের হয় কালো লাভা!",
+          "কালো লাভা উগরে নিমেষেই সাদা হয়ে যাওয়া রহস্যময় পাহাড়"
+        ],
+        "thumbnail_ideas": [
+          "Close-up of a jet-black, runny lava stream pouring out of a dark volcanic cone under daylight, with bold text: কালো লাভা!",
+          "A mountain peak half pitch-black and half chalk-white under a blazing sun, with text: কালো আগুনে বরফ?"
+        ],
+        "script": "একটি ফুটন্ত আগ্নেয়গিরির মুখে দাঁড়িয়ে আপনি দেখলেন, গর্ত থেকে লাল আগুনের বদলে গড়িয়ে পড়ছে আলকাতরার মতো ঘন কালো তরল! কিছুক্ষণ পরেই সেই কালো স্রোত জমে পুরো পাহাড়টিকে বরফের মতো ধবধবে সাদা বানিয়ে দিল। কেন পৃথিবীর আর সব পাহাড় লাল লাভা উগরে দিলেও, এই একটি পাহাড় কালো তরল ছড়ায় এবং পরক্ষণেই সাদা হয়ে যায়? তানজানিয়ার দুর্গম প্রান্তরে দাঁড়িয়ে থাকা এই পর্বতটির নাম ওল দোইনিও লেঙ্গাই। প্রায় তিন হাজার মিটার উঁচু এই পর্বতটি বুর্জ খলিফার মতো সাড়ে তিনটি আকাশচুম্বী ভবনের সমান। সাধারণত যেকোনো আগ্নেয়গিরির লাভা বারো শত ডিগ্রি সেলসিয়াস তাপমাত্রায় জ্বলে, যা এক টুকরো লোহাকেও বাষ্প করে দেয়। ওল দোইনিও লেঙ্গাইয়ের এই লাভার তাপমাত্রা মাত্র পাঁচ শত দশ ডিগ্রি সেলসিয়াস—সাধারণ লাভার অর্ধেকেরও কম! রান্নার ওভেনের চেয়ে এটি প্রায় দ্বিগুণ গরম হলেও আগ্নেয়গিরির জগতে এটি অবিশ্বাস্য রকম ঠান্ডা। আপনি যদি সেখানে দাঁড়িয়ে একটি কাঠের টুকরো এই লাভার মধ্যে ফেলেন, তা সাথে সাথে আগুনে জ্বলে উঠবে না, বরং ধীরে ধীরে কালো কয়লা হয়ে ধোঁয়া ছাড়বে। কম তাপমাত্রার কারণে এই লাভা লাল আলো ছড়াতে পারে না, বরং সূর্যের আলোতে ঘন কালো তেলের মতো চকচক করে। লাভার চলাচলেও রয়েছে চোখ ধাঁধানো পার্থক্য। সচরাচর লাভার ভেতর প্রচুর সিলিকা বা গলিত পাথর থাকে। বেশি সিলিকা থাকার কারণে স্বাভাবিক লাভা ঘন মধুর মতো অত্যন্ত ধীর গতিতে পথ চলে। এই পাহাড়ে ভূগর্ভ থেকে আসা লাভার ভেতর সিলিকা শতকরা তিন ভাগের চেয়েও কম। তার বদলে মাটির গভীর থেকে উঠে আসে সোডিয়াম আর পটাশিয়াম কার্বনেট। সহজ কথায়, কাপড় কাচার সোডা প্রচণ্ড তাপে গলে গেলে যেমন পাতলা পানির মতো হয়ে যায়, এই লাভাও ঠিক তেমনই। কাপ থেকে চা ঢাললে যেভাবে পড়ে, এটিও সেভাবেই পানির মতো দ্রুত গতিতে চারপাশের উপত্যকা জুড়ে ছড়িয়ে পড়ে। সবচেয়ে বড় চমকটি ঘটে লাভা যখন চারপাশের বাতাসের সংস্পর্শে আসে। বাতাসের আর্দ্রতা বা সামান্য জলকণার ছোঁয়ায় এই খনিজগুলোতে তীব্র রাসায়নিক বিক্রিয়া শুরু হয়। মাত্র দুই রাতের ঘুমের সময়ের মধ্যে, অর্থাৎ আটচল্লিশ ঘণ্টায় পুরো কালো লাভা শুকিয়ে খাঁটি সাদা খনিজে রূপ নেয়। আফ্রিকার মরুভূমির তীব্র রোদে দূর থেকে দেখলে মনে হয়, জ্বলন্ত পাহাড়ের চূড়ায় কেউ যেন বরফের চাদর বিছিয়ে রেখেছে। আফ্রিকা মহাদেশের ভূত্বক ভেতরে ধীরে ধীরে ফেটে দুই ভাগ হয়ে যাওয়ার কারণেই মাটির গভীর থেকে বেরিয়ে আসছে এই অদ্ভুত বিরল লাভা। আপনি কি কোনোদিন কালো রঙের আগুন আর লাভার এমন নদী নিজের চোখে দেখতে যেতে চান?",
+        "description": "তানজানিয়ার ওল দোইনিও লেঙ্গাই পৃথিবীর একমাত্র সক্রিয় আগ্নেয়গিরি যা থেকে লাল আগুনের বদলে বের হয় ঘন কালো লাভা। এই লাভা বের হওয়ার মাত্র কয়েক ঘণ্টার মধ্যে কীভাবে ধবধবে সাদা পাথরে রূপ নেয়, জানুন এই ভিডিওতে। পৃথিবীর গভীরে লুকিয়ে থাকা বিরল রাসায়নিক প্রক্রিয়ার এক চমকপ্রদ ব্যাখ্যা।",
+        "tags": [
+          "Ol Doinyo Lengai",
+          "black lava",
+          "volcano mystery",
+          "Tanzania",
+          "আগ্নেয়গিরি",
+          "কালো লাভা",
+          "রহস্যময় পৃথিবী",
+          "bangla science",
+          "earth mysteries",
+          "geology facts"
+        ],
+        "image_queries": [
+          "Ol Doinyo Lengai",
+          "black lava flow",
+          "white volcanic ash",
+          "Burj Khalifa",
+          "red lava flow",
+          "volcano crater lava",
+          "burning charcoal",
+          "viscous honey pouring",
+          "sodium carbonate powder",
+          "hot tea pouring",
+          "snowy mountain summit",
+          "East African Rift"
+        ],
+        "title": "আগ্নেয়গিরি থেকে কেন কালো লাভা বের হয়?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ol_Doinyo_Lengai",
+          "https://en.wikipedia.org/wiki/Active_volcano"
+        ]
+      },
+      "script_msg_id": 475,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T23:27:08+00:00"
+      }
     }
   },
   "learned": 739974
