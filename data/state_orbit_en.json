@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182669,
-  "next_job_id": 43,
+  "next_job_id": 44,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -43,14 +43,10 @@
     "The mystery of the Oh-My-God particle",
     "The mystery of the Cold Spot in the Cosmic Microwave Background",
     "The mystery of the Thorne-Żytkow Object",
-    "Gliese 436 b: The Burning Ice Planet"
+    "Gliese 436 b: The Burning Ice Planet",
+    "The mystery of the green flashes at sunset"
   ],
   "slots_done": {
-    "2026-12-22": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-23": [
       "06:15",
       "11:15",
@@ -80,6 +76,9 @@
       "06:15",
       "11:15",
       "16:15"
+    ],
+    "2026-12-29": [
+      "06:15"
     ]
   },
   "jobs": {
@@ -14010,6 +14009,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB8WsyY7XWC5djuFyKqBaOe417fifHAAK9JwACvG-YVaMEf-c3zEW3PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB8GsyY7SAdSydBv0hfwJuiveLaKPCAAK8JwACvG-YVbpgC7AHMDDWPQQ"
+    },
+    "43": {
+      "id": "43",
+      "status": "cloning",
+      "created": "2026-12-29T00:20:05+00:00",
+      "script": {
+        "topic": "The mystery of the green flashes at sunset",
+        "nearest": "The runaway star AE Aurigae",
+        "repeat": "no",
+        "titles": [
+          "Why does the Sun turn green at sunset?",
+          "The split-second flash that blinds the ocean horizon",
+          "Chasing the elusive green flash"
+        ],
+        "thumbnail_ideas": [
+          "A vibrant green flash sitting on a sunset horizon with 2 words: GREEN FLASH",
+          "Close up of a sunset horizon with a bright green sliver and 3 words: WATCH THE COLOR"
+        ],
+        "script": "You stare at the ocean as the red Sun sinks below the horizon. Just as the last sliver of light vanishes, a bright emerald spark blinks into existence for a single heartbeat. How can a red Sun turn neon green in the blink of an eye? Imagine the Earth is wrapped in a thick blanket of air. This air acts like a giant glass prism. When sunlight hits the atmosphere, the thick air bends the light. This bending is called refraction. Red light bends the least, so it follows the curve of the horizon first. Blue and green light bend much more strongly. They stay visible a tiny fraction of a second longer than the red light. You are watching the atmosphere separate white sunlight into a spectrum like a rainbow. It is the same trick that makes a prism scatter light on your wall. Why do you usually only see a flash of green? Our atmosphere scatters blue light away quickly in all directions. The green light makes it through the long path of air just as the sun disappears. If the air is very clear and calm, you see a sharp, brilliant spark. If the air is turbulent, the light shimmers and breaks. You might see a green ray shooting upward into the sky. This is not a trick of the eye. It is the atmosphere acting as a lens to filter the star. You see the true colors of light that were always there. Stand at a beach with a flat horizon on a cloudless day. Keep your eyes steady on the very last point of the setting sun. If the air is perfectly still, you will catch that fleeting emerald glint. You are looking at the physics of light trapped in the atmosphere. The flash lasts less than a second because the Earth rotates. The planet turns at one thousand miles per hour at the equator. This speed pulls the horizon across the sun in an instant. You see the light split, then fade into the night. It is a rare reward for those who wait for the very last second of light. What is the most beautiful thing you have seen in the night sky?",
+        "description": "Discover the science behind the elusive green flash seen at sunset. This video explains how the Earth's atmosphere acts as a prism to bend light and reveal a hidden color of the sun.",
+        "tags": [
+          "astronomy",
+          "sunset",
+          "green flash",
+          "sunlight",
+          "atmosphere",
+          "refraction",
+          "physics",
+          "light spectrum",
+          "optical phenomenon",
+          "horizon"
+        ],
+        "image_queries": [
+          "sunset ocean horizon",
+          "sunlight atmosphere diagram",
+          "glass prism light refraction",
+          "sunset red sun",
+          "clear blue sky",
+          "rainbow spectrum",
+          "green flash sunset",
+          "atmospheric turbulence",
+          "green ray phenomenon",
+          "earth rotation",
+          "camera lens sunset",
+          "night sky ocean"
+        ],
+        "title": "Why does the Sun turn green at sunset?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Atmospheric_optics",
+          "https://en.wikipedia.org/wiki/Sunset_Shimmer"
+        ]
+      },
+      "script_msg_id": 504,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T00:20:06+00:00"
+      }
     }
   },
   "reading": {
