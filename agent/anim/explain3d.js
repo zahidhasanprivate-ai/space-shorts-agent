@@ -48,7 +48,7 @@ const EX3 = (() => {
   }
   const plate = (w, h, d, o, ax, col, x = {}) => K.solid(K.rbox(w, h, d, Math.min(0.16, 0.2 * Math.min(w, h, d))), Object.assign({ at: o, col, gloss: 0.7 }, ax, x));
   const shown = (fn, t) => { const c = K.stage(fn, t); X.drawImage(c, 0, 0, W, H); };
-  const earth = () => D.topic === "earth", back = t => { K.studio(t, earth()); if (EX3.ROOMS && EX3.room) EX3.ROOMS[(EX3.room - 1) % EX3.ROOMS.length](t); };
+  const earth = () => D.topic === "earth", back = t => { K.studio(t, earth(), EX3.room || 0); if (EX3.ROOMS && EX3.room) EX3.ROOMS[(EX3.room - 1) % EX3.ROOMS.length](t); };
   const cuesOf = (s, n, d) => Array.from({ length: n }, (_, i) => cue(s, i, n, d));
   const pillAt = (str, q, lx, ly, k) => {  // a name in a dark pill with a line to its place
     if (k <= 0 || !str || !q) return; str = bnDigits(str); X.save(); X.font = font(50); const w = Math.min(560, X.measureText(str).width); lx = clamp(lx, w / 2 + 72, W - w / 2 - 72); ly = clamp(ly, 330, 1340);

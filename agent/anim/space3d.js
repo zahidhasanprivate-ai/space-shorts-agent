@@ -519,8 +519,8 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
     blend("alpha"); depth(true, true); const P = use("floor", { VP: CAM.VP, C: [0, y, 0], R: 24, col: mul(ACC[TINT % 5], .045), accent: ACC[TINT % 5], time: t }); attrs(P, BUF.quad, [["a", 2, 0]], 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); things(false);
   }
   const STUDIO = [[[.015, .05, .10], [.04, .17, .25]], [[.05, .04, .07], [.2, .13, .11]], [[.04, .03, .10], [.14, .11, .28]], [[.01, .06, .07], [.03, .2, .19]], [[.05, .03, .08], [.2, .1, .14]]];
-  function studio(t, earth) {  // what is behind: the sky of space, or a deep soft light, with dust floating
-    const c = STUDIO[TINT % 5]; if (!earth) space(.6); else air(t, { Ld: norm([-.4, .5, -.7]), top: c[0], hor: c[1], sunc: mul(c[1], .9), cloud: 0 });
+  function studio(t, earth, shift = 0) {  // what is behind: the sky of space, or a deep soft light, with dust floating
+    const c = STUDIO[(TINT + shift) % 5]; if (!earth) space(.6); else air(t, { Ld: norm([-.4, .5, -.7]), top: c[0], hor: c[1], sunc: mul(c[1], .9), cloud: 0 });
     specks(130, 151, (i, r) => [(r() - .5) * 16 + .4 * Math.sin(t * .3 + i), (r() * 12 + t * .12) % 12 - 6, 5 - r() * 14, ...ACC[TINT % 5], .10 + .22 * r(), .03 + .07 * r() * r()]);
   }
   function stage(fn, t, fac = 1) {  // fn draws with the things above; the picture comes back as a canvas
