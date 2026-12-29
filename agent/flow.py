@@ -870,10 +870,17 @@ def _recent_pictures(script: dict) -> dict:
                 name = " ".join(filter(None, (s.get("shot"), s.get("body"))))
                 shots[name] = shots.get(name, 0) + 1
 
+    shows = {}
+    for x in jobs[-4:]:
+        for s in x["scenes"]:
+            if s.get("type") == "explain" and s.get("show"):
+                shows[s["show"]] = shows.get(s["show"], 0) + 1
+
     def first(s):
         return s.get("query") or " ".join(filter(None, (s.get("shot") or s.get("show") or s["type"], s.get("body"))))
 
     return {"queries": list(dict.fromkeys(queries))[-120:], "shots": sorted(shots, key=lambda k: -shots[k])[:8],
+            "shows": sorted((k for k, n in shows.items() if n > 2), key=lambda k: -shows[k])[:5],
             "first": list(dict.fromkeys(first(x["scenes"][0]) for x in jobs[-4:])),
             "thumbs": [x["thumbnail"]["body"] for x in jobs[-5:] if (x.get("thumbnail") or {}).get("body")] if config.TOPIC == "space" else []}
 

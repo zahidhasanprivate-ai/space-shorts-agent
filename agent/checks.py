@@ -15,7 +15,7 @@ VIEW_SAYS = {"wide": "wide shot, slow push in", "close": "close-up", "follow": "
              "top": "view from above"}
 CAMERA = {"planet": "glides round it", "orbit": "circles slowly", "globe": "dives to the place", "layers": "moves closer", "compare": "pulls back",
           "distance": "flies along the line", "travel": "flies through", "nebula": "flies through", "universe": "flies through",
-          "belt": "flies through", "black_hole": "circles, closing in", "galaxy": "circles slowly"}
+          "belt": "flies through", "black_hole": "circles, closing in", "galaxy": "circles slowly", "country": "dives from the whole Earth to the country"}
 
 
 def _clock(t: float) -> str:
@@ -25,10 +25,12 @@ def _clock(t: float) -> str:
 def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
     """One row for every scene. sources: {file: (what it is, licence)}"""
     rows = []
+    lands = data.get("lands") or {}
     for i, s in enumerate(data["scenes"]):
         real = s["type"] == "footage" and bool(clips.get(i))
         kind = s.get("shot") or s.get("show") or s["type"]
         named = [str(s[k]) for k in ("label", "value", "display") if s.get(k)]
+        named += [lands[c]["name"] for c in s.get("lands") or [] if c in lands]
         named += [str(x) for x in s.get("labels") or []]
         named += [" ".join(str(x[k]) for k in ("display", "text", "label") if x.get(k)) for x in s.get("items") or [] if isinstance(x, dict)]
         refs = s.get("refs") or []
@@ -36,7 +38,7 @@ def shot_list(data: dict, clips: dict, sources: dict, events: list) -> list:
             "no": i + 1, "at": round(s["start"], 2), "words": s.get("say", ""), "start": _clock(s["start"]), "seconds": round(s["end"] - s["start"], 1),
             "on screen": s.get("query", "") if real else " ".join(filter(None, (kind, s.get("body"), s.get("kind")))),
             "type": "film made by AI" if real and s.get("ai") else "artist's impression from an archive" if real and s.get("art") else "real footage" if real else "3D animation" if s["type"] == "shot" else "3D animation" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "the video's own picture" if s.get("pic") is not None else "animation",
-            "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, "swings slowly round it" if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "slow glide"),
+            "camera": VIEW_SAYS.get(s.get("view"), "slow zoom, closer on details") if real else CAMERA.get(kind, ["swings slowly round it", "comes down from above", "close, then back", "rises from the floor", "straight in"][s.get("move", 0) % 5] if s["type"] in ("explain", "bars", "number", "list", "steps", "timeline") else "slow glide"),
             "text": "; ".join(named),
             "sounds": ", ".join(dict.fromkeys(n for t, n, _ in events if s["start"] <= t < s["end"])),
             "source": " | ".join(f"{sources.get(r, ('',))[0][:80]} {r if '//' in r else 'images.nasa.gov/details/' + r}".strip() for r in refs) if real and not s.get("ai") else "made by the agent",

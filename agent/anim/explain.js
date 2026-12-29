@@ -226,6 +226,7 @@ const EX = (() => {
       it.forEach((_, j) => { X.fillStyle = j <= i ? YELLOW : "rgba(120,130,150,1)"; X.beginPath(); X.arc(X_(j), yy, j === i ? 22 + 3 * Math.sin(t * 4) : 15, 0, 7); X.fill(); }); X.restore();
     },
   };
-  return { SHOW, cue, on, say };
+  const big = (s, p, d) => { const b = on(p, cue(s, 1, 2, d)); say(s.icon, W / 2, 620, { size: 240, lines: 1, alpha: 1 }); say(s.display, W / 2, 900, { size: 170, maxW: 900, lines: 1, color: YELLOW, glow: YELLOW, alpha: b }); say(s.label, W / 2, 1080, { size: 70, maxW: 880, lines: 2 }); };
+  return { SHOW, big, cue, on, say };
 })();
-SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || EX.SHOW.chain)(s, p, d, t); };
+SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || ((s.items || []).length ? EX.SHOW.chain : EX.big))(s, p, d, t); };

@@ -550,6 +550,14 @@ def sound_events(data: dict) -> list:
                 add(t0, "rumble", -2 if shot == "travel" else -5)
             elif shot == "globe":
                 add(t0 + min(2.6, g * 0.6) * 0.8, "pop")
+            elif shot == "country":
+                n, cues = len(s.get("lands") or [0]), s.get("cues") or []
+                for k in range(n):
+                    a = t0 + (max(cues[k] - 0.9 if k < len(cues) else 0, k * min(d / n, 2.2)) if k else 0)
+                    dive = 1.5 if k else min(2.5, d * 0.46 / n)
+                    add(a + 0.1, "whoosh", -4)
+                    add(a + dive * 0.72, "boom", -5)
+                    add(a + dive * 0.8, "zip", -8)
             elif shot in ("compare", "gravity", "layers"):
                 add(t0 + 0.4, "riser", -8)
             elif shot in ("orbit", "system", "helix", "distance"):
@@ -559,7 +567,7 @@ def sound_events(data: dict) -> list:
         elif kind == "explain":
             show, parts = s["show"], len(s.get("items") or [0, 0])
             cues = s.get("cues") or [0.35 + k * max(0.7, (d - 1) / parts) for k in range(parts)]
-            if show in ("meter", "share"):
+            if show in ("meter", "share", "times", "clock"):
                 add(t0 + cues[0], "pop", -4)
                 for k in range(8):
                     add(t0 + cues[-1] + k * 0.15, "tick", -5)
@@ -570,7 +578,7 @@ def sound_events(data: dict) -> list:
             else:
                 for k, c in enumerate(cues):
                     add(t0 + c, "pop", -3)
-                    if k and show in ("chain", "cycle", "history", "evolve", "depth"):
+                    if k and show in ("chain", "cycle", "history", "evolve", "depth", "ladder"):
                         add(t0 + c - 0.25, "whoosh", -12)
                 if show == "terrain":
                     add(t0 + 0.3, "rumble", -4)
@@ -794,7 +802,7 @@ def cinematic(scenes: list) -> list:
     return out
 
 
-SAME_SHOT = ("shot", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
+SAME_SHOT = ("shot", "lands", "body", "center", "orbiter", "from", "to", "small", "big", "look", "lat", "lon", "victim")
 SUNS = {"moon": "earth", "exoplanet": "red_star", "io": "jupiter", "europa": "jupiter", "ganymede": "jupiter", "callisto": "jupiter",
         "titan": "saturn", "enceladus": "saturn", "triton": "neptune"}
 
@@ -841,6 +849,31 @@ PLAIN = ("travel", "universe", "galaxy", "nebula", "planet", "globe", "belt", "s
 
 CARDS = {"space": 0.35, "earth": 0.25}  # at most this much of a video is drawings; more of them looks like slides
 ICONS = ("chain", "history", "versus", "forces", "cycle", "share")  # drawings made of small pictures: the first to go
+
+
+LOOKS = {"chain": 3, "versus": 3, "share": 3, "meter": 2, "flow": 2, "cycle": 2, "bars": 2, "forces": 2, "history": 2, "evolve": 2}  # more3d.js
+HEAVY = re.compile(r"\b(kg|tons?|tonnes?|grams?|pounds?|lbs?|weigh\w*|heav\w*|mass)\b|কেজি|টন|গ্রাম|ওজন|ভারী|ভর", re.I)
+
+
+def looks(scenes: list, style: int) -> None:
+    """Which of its drawings, which room and which camera move every explanation gets: another one in every video, and
+    another one each time inside a video."""
+    seen, n = {}, 0
+    for s in scenes:
+        if s["type"] not in BUILT or s.get("room") is not None:
+            continue
+        kind = {"timeline": "history", "steps": "chain", "list": "chain"}.get(s["type"]) or s.get("show") or s["type"]
+        many, turn = LOOKS.get(kind, 1), seen.get(kind, 0)
+        seen[kind] = turn + 1
+        look = (style + turn + sum(map(ord, kind))) % many
+        if kind == "versus" and look == 2 and not HEAVY.search(" ".join(f"{x.get('text', '')} {x.get('display', '')}" for x in s.get("items") or [])):
+            look = (style // 3 + turn) % 2  # a balance is for what weighs something
+        if kind == "meter" and (s.get("what") == "temperature" or s.get("ref_value") is None or s.get("value", 0) <= 0 or s["ref_value"] < 0):
+            look = 0  # pipes cannot show degrees below zero
+        if s["type"] in ("list", "steps"):
+            look = 0
+        s.update(look=look, room=(style * 2 + n) % 5, move=(style + n * 2) % 5)
+        n += 1
 
 
 def lead_in(scenes: list, queries: list) -> list:
@@ -1093,14 +1126,14 @@ def _mend(data: dict, clips: dict, rows: list, title: str, workdir: Path, querie
 def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: Path | None = None) -> Path:
     """audio: the finished soundtrack (voice with music); end_card: seconds of it after the voice;
     voice: the cleaned voice alone, to time the subtitles by listening to it."""
-    from . import align, checks, footage, imagery
+    from . import align, checks, countries, footage, imagery
 
     total = duration(audio)
     if voice and not plan.get("words"):
         plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
     cinema = not plan.get("end_note")  # greeting cards keep their own look
     if cinema:
-        plan = dict(plan, scenes=lead_in(cinematic(plan["scenes"]), plan.get("image_queries")))
+        plan = dict(plan, scenes=countries.place(lead_in(cinematic(plan["scenes"]), plan.get("image_queries"))))
     data = timeline(plan, total - end_card)
     data["cinema"] = cinema
     data["duration"] = total
@@ -1119,6 +1152,8 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     if cinema:
         more_real(data["scenes"], plan.get("image_queries"))
         vary(data["scenes"], plan.get("image_queries"), style)
+        looks(data["scenes"], style)
+        data["lands"] = countries.lands(data["scenes"])
     join_shots(data["scenes"], style)
     transitions(data["scenes"], style, calm=bool(plan.get("end_note")))
     clips = footage.prepare(data["scenes"], workdir, budget=1100,
@@ -1183,6 +1218,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
             data["textures"] = imagery.planet_textures(names)
             if data["textures"]:
                 (workdir / "credits.json").write_text(_json.dumps([*footage.used_credits(), imagery.TEXTURE_CREDIT], ensure_ascii=False))
+        if data.get("lands"):
+            had = _json.loads((workdir / "credits.json").read_text())
+            (workdir / "credits.json").write_text(_json.dumps(list(dict.fromkeys([*had, countries.CREDIT])), ensure_ascii=False))
         data["pics"] = pictures(data, clips, variant, plan, workdir)
         data["backdrop"] = None if data["pics"] else imagery.backdrop(variant)
         return checks.shot_list(data, clips, footage.sources(), sound_events(data))
