@@ -1137,7 +1137,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                     print(f"  already seen in {where}: {ABOUT.get(ref, '')[:80]}", flush=True)
                     got = []
                 if got:
-                    piece = {"scene": i, "ref": ref, "frames": got}
+                    piece = {"scene": i, "ref": ref, "frames": got, "general": general}
                     pieces[i].append(piece)
                     if general:  # not the thing the label names
                         scenes[i].pop("label", None)
@@ -1176,6 +1176,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             refs = scenes[i]["refs"] = [p["ref"] for p in pieces[i]]
             if any(p.get("art") for p in pieces[i]):
                 scenes[i]["art"] = True
+            if all(p["general"] for p in pieces[i]):  # it shows the story, but not what these words are about
+                scenes[i]["general"] = True
             scenes[i]["own"] = not any(p.get("anywhere", True) for p in pieces[i])  # no filler for other scenes
             scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
             USED_URLS.extend(r for r in refs if r not in USED_URLS)

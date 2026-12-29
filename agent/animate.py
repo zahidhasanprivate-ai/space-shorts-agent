@@ -1131,8 +1131,10 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         if bare and spare:
             (workdir / "more").mkdir(exist_ok=True)
             got = footage.other_pictures(data, clips, dict(zip(bare, spare)), workdir / "more", plan.get("title") or "")
+            for i in got:
+                data["scenes"][i]["general"] = True  # looked for something else than its words are about
             print(f"  {len(got)} of {len(bare)} empty scenes filled at the second try", flush=True)
-    if cinema:  # no video and no picture anywhere: film made by AI
+    if cinema:  # no video and no picture of the thing itself anywhere: film made by AI
         try:
             from . import aifilm
 

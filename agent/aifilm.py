@@ -16,7 +16,7 @@ PATIENCE = 70 * 60  # seconds to wait for the clips
 KIND = "ai-film"  # how such a clip is named among the sources
 
 ASK = """For these scenes of a short documentary no real film and no photo exists in the free libraries. An AI will make a few seconds of
-photorealistic film for each: first a still picture from your "picture", then movement from your "motion".
+photorealistic film for some of them: first a still picture from your "picture", then movement from your "motion".
 
 Story: {title}
 
@@ -40,13 +40,15 @@ LOOK = """These pictures come from short AI-made film clips for a documentary ab
 side; the clip's number is in the grey strip above them.
 {lines}
 
-For every clip: "good" is true only if a viewer would take it for a natural film of what the words are about, and nothing is wrong: no melted or extra limbs,
-wings, eyes or heads, no thing that changes into another, no garbled letters, no impossible shape, not another animal or place than the one meant.
+For every clip first write "seen": what the pictures show, plainly, as if you had not read the words (material, shape, colours, surroundings; is it under
+water, on land, in a room; a man-made thing or a natural one). Then compare that with what a real photo of the thing looks like. "good" is true only if a viewer would take it for a natural film of what the words are about, and nothing is wrong: no melted or extra limbs,
+wings, eyes or heads, no thing that changes into another, no garbled letters, no impossible shape, not another animal or place than the one meant,
+no man-made looking pipe or wall where nature should be, no water surface in the deep sea.
 Be strict about the species, landform or object: compare its known traits with what you see (a white head means a bald eagle, not a white-tailed eagle).
 If you are not sure that it is the right one, it is not good.
 "why": a few words if it is not good.
 
-Return ONLY JSON: {{"clips": [{{"clip": 1, "good": true, "why": ""}}]}}"""
+Return ONLY JSON: {{"clips": [{{"clip": 1, "seen": "...", "good": true, "why": ""}}]}}"""
 
 
 def _orders(scenes: list, wanted: list, title: str) -> list:
@@ -103,20 +105,22 @@ def _look(clips: list, scenes: list, title: str, workdir: Path) -> set:
 
 
 def fill(data: dict, clips: dict, title: str, workdir: Path) -> list:
-    """Film for the footage scenes that have nothing yet, the longest ones first; returns the scenes that got some."""
+    """Film for the footage scenes that have nothing yet, then for those that only have a general picture of the story
+    (it stays if the film is no good); the longest ones first. Returns the scenes that got some."""
     scenes = data["scenes"]
-    bare = [i for i, s in enumerate(scenes) if s["type"] == "footage" and not clips.get(i)]
+    bare = [i for i, s in enumerate(scenes) if s["type"] == "footage" and (not clips.get(i) or s.get("general"))]
     if not bare or not (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
         return []
-    bare = sorted(sorted(bare, key=lambda i: scenes[i]["start"] - scenes[i]["end"])[:MOST])
-    orders = _orders(scenes, bare, title)
+    bare.sort(key=lambda i: (bool(clips.get(i)), scenes[i]["start"] - scenes[i]["end"]))
+    ready = {int(o["id"]): o for o in _orders(scenes, bare, title)}
+    orders = [ready[i] for i in bare if i in ready][:MOST]
     if not orders:
         print("  no scene that AI should picture", flush=True)
         return []
     started = time.time()
     tag = f"{os.environ.get('GITHUB_RUN_ID', 'local')}-{uuid.uuid4().hex[:8]}"
     github.start_film(tag, orders)
-    print(f"  AI film ordered for {len(orders)} of {len(bare)} scenes without any real picture", flush=True)
+    print(f"  AI film ordered for {len(orders)} of {len(bare)} scenes without a real picture of their own", flush=True)
     run = github.wait_film(tag, PATIENCE)
     if not run:
         print("  the AI film did not come in time", flush=True)
@@ -138,8 +142,11 @@ def fill(data: dict, clips: dict, title: str, workdir: Path) -> list:
             continue
         s = scenes[i]
         need = int((s["end"] - s["start"] + 0.6) * 30)
+        for ref in s.get("refs") or []:  # the general picture is not shown after all
+            if ref in footage.USED_URLS and not any(ref in (o.get("refs") or []) for o in scenes if o is not s):
+                footage.USED_URLS.remove(ref)
         clips[i] = stretch(frames, need)
-        for key in ("label", "mark", "nasa", "art"):
+        for key in ("label", "mark", "nasa", "art", "general"):
             s.pop(key, None)
         s.update(ai=True, own=True, refs=[f"{KIND}:{re.sub(r'[^a-z0-9]+', '-', str(s.get('query', '')).lower())}"])
     print(f"  AI film for {len(good)} scenes, {time.time() - started:.0f} s", flush=True)
