@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182671,
+  "telegram_offset": 265182672,
   "next_job_id": 45,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -14491,7 +14491,7 @@
     },
     "44": {
       "id": "44",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T05:27:07+00:00",
       "script": {
         "topic": "The hexagonal storm on Saturn",
@@ -14739,7 +14739,7 @@
       "script_msg_id": 516,
       "video_msg_id": 520,
       "video_file_id": "BAACAgUAAxkDAAICCGsza-fqze4XHUM1vC__AgK4IgHCAALHIQACvG-gVcAmIYuo0GKAPQQ",
-      "youtube_id": null,
+      "youtube_id": "ioyP_Ul7weQ",
       "parts": [],
       "part_voices": {},
       "clone": {
