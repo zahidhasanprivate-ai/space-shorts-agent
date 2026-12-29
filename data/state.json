@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818188,
-  "next_job_id": 61,
+  "next_job_id": 62,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -61,7 +61,8 @@
     "TRAPPIST-1 system exoplanets",
     "Pulsar PSR B1257+12 and its planets",
     "Mars's moon Phobos crumbling to form a ring system",
-    "The Mystery of the Tunguska Event"
+    "The Mystery of the Tunguska Event",
+    "The potential collapse of the vacuum state"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -95,7 +96,8 @@
       "16:10"
     ],
     "2026-12-29": [
-      "06:10"
+      "05:10",
+      "10:10"
     ]
   },
   "jobs": {
@@ -15868,6 +15870,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAID0WszHGwkrRX4vYkLDXfLpTAR6McwAAJPIQACfcqZVdd35ktLK6diPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAID0mszHG6dVK9br11wiqmVSZYqnlMfAAJQIQACfcqZVdJpblYGSyxuPQQ"
+    },
+    "61": {
+      "id": "61",
+      "status": "cloning",
+      "created": "2026-12-29T05:31:29+00:00",
+      "script": {
+        "topic": "The potential collapse of the vacuum state",
+        "nearest": "The Great Filter",
+        "repeat": "no",
+        "titles": [
+          "মহাবিশ্ব কি মুহূর্তেই মুছে যেতে পারে? ভেকুয়াম ডিকে-র ভয়ংকর রহস্য",
+          "অদৃশ্য এক বিপদে ধ্বংস হতে পারে পুরো মহাবিশ্ব!",
+          "ভেকুয়াম ডিকে: পদার্থবিজ্ঞানের সবচেয়ে বড় আতঙ্কের নাম"
+        ],
+        "thumbnail_ideas": [
+          "A glowing bubble of destruction expanding across a starry sky. Text: মহাবিশ্বের শেষ?",
+          "A split image showing a stable atom vs. a collapsing quantum field. Text: ভেকুয়াম ডিকে"
+        ],
+        "script": "আপনার ঘরের দেয়াল কিংবা হাতের মুঠোয় থাকা ফোনটি কি সত্যিই কঠিন পদার্থ? না, মহাবিশ্বের সব কিছুই আসলে এক অদৃশ্য শক্তির সমুদ্রে ভাসছে। আপনি কি জানেন, এই শক্তির সমুদ্র যেকোনো মুহূর্তে বিস্ফোরিত হয়ে পুরো মহাবিশ্বকে নিমেষেই মুছে দিতে পারে? পদার্থবিজ্ঞানীরা একে বলেন ভেকুয়াম ডিকে। ভাবুন একটি শান্ত পুকুরের কথা। পুকুরের পানি স্থির হয়ে আছে, ঠিক যেমন মহাবিশ্বের শক্তিস্তর। কিন্তু যদি পুকুরের গভীরে একটি গোপন গর্ত থাকে, তবে ওপরের পানি হঠাৎ সেই গর্তে ধসে পড়ে। মহাবিশ্বও আসলে খুব নিম্ন শক্তির স্তরে নেই, বরং এটি একটি মিথ্যে স্থিতিশীল অবস্থায় আটকে আছে। অনেকটা পাহাড়ের চূড়ায় রাখা একটি পাথরের মতো। পাথরটি স্থির মনে হলেও সামান্য ধাক্কায় এটি নিচে গড়িয়ে পড়বে। এই ধাক্কাটি আসতে পারে কোয়ান্টাম টানেলিংয়ের মাধ্যমে। এটি মহাবিশ্বের অতিপারমাণবিক স্তরের একটি অদ্ভুত নিয়ম। কোনো কারণ ছাড়াই কণাগুলো বাধা পেরিয়ে অন্য পাশে চলে যেতে পারে। যদি এমন কিছু মহাবিশ্বের কোনো এক কোণে হঠাৎ ঘটে, তবে সেখানে এক বিশাল বুদবুদ তৈরি হবে। বুদবুদটি আলোর গতিতে চারদিকে ছড়িয়ে পড়বে। আপনার চোখের পলক ফেলার আগেই সেটি আপনাকে ছুঁয়ে ফেলবে। সেই বুদবুদের ভেতর পদার্থবিজ্ঞানের সব নিয়ম বদলে যাবে। পরমাণুর গঠন ভেঙে পড়বে, নক্ষত্রগুলো জ্বলে উঠবে না, জীবন তো দূরের কথা, বস্তুর কোনো অস্তিত্বই থাকবে না। এটি কোনো আগ্নেয়গিরির অগ্নুৎপাত বা গ্রহাণুর আঘাতের মতো নয়। আপনি কিছুই বুঝতে পারবেন না, কারণ আপনার মস্তিষ্ক গঠনের আগে যে সংকেতগুলো প্রয়োজন, তা মুহূর্তেই বিলুপ্ত হয়ে যাবে। বিজ্ঞানীরা মনে করেন, এমন ঘটনার সম্ভাবনা অত্যন্ত কম। হয়তো আগামী বিলিয়ন বছরেও এটি ঘটবে না। তবে তাত্ত্বিকভাবে মহাবিশ্বের এই মৃত্যু অসম্ভব নয়। আমাদের পরিচিত মহাবিশ্বের প্রতিটি নক্ষত্র, গ্রহ আর আপনার অস্তিত্ব এক বিশাল অনিশ্চয়তার সুতোয় ঝুলে আছে। এই অজানা বিপদটি কি মহাবিশ্বের জন্য অনিবার্য পরিণতি বলে আপনার মনে হয়?",
+        "description": "মহাবিশ্বের শক্তির স্তরে লুকিয়ে থাকা এক ভয়াবহ বিপদের কথা জানুন। ভেকুয়াম ডিকে কী এবং কেন এটি আমাদের অস্তিত্বের জন্য হুমকি, তা সহজ ভাষায় ব্যাখ্যা করা হয়েছে এই ভিডিওতে।",
+        "tags": [
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "ভেকুয়াম ডিকে",
+          "Vacuum Decay",
+          "Space Mystery",
+          "Physics",
+          "মহাবিশ্ব",
+          "Science Explained",
+          "Astronomy",
+          "Cosmology"
+        ],
+        "image_queries": [
+          "atoms particles",
+          "calm ocean",
+          "mountain peak",
+          "boulder on cliff",
+          "quantum tunnel diagram",
+          "expanding bubble",
+          "light speed",
+          "star field",
+          "nebula explosion",
+          "empty dark space",
+          "telescope view",
+          "galaxy"
+        ],
+        "title": "মহাবিশ্ব কি মুহূর্তেই মুছে যেতে পারে? ভেকুয়াম ডিকে-র ভয়ংকর রহস্য",
+        "sources": [
+          "https://en.wikipedia.org/wiki/False_vacuum",
+          "https://en.wikipedia.org/wiki/State_collapse"
+        ]
+      },
+      "script_msg_id": 983,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T05:31:31+00:00"
+      }
     }
   },
   "settings": {
