@@ -307,8 +307,8 @@ def _commons_movies(query: str) -> list:
         if (BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or not _fits(title, f"{desc} {page.get('why', '')}", query)
                 or _off_topic(title + " " + desc, query)
                 or seen.known(info.get("url", ""), title[5:]) or not re.match("video|application/ogg", info.get("mime") or "video")
-                or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 240
-                or not re.search(r"public domain|cc0|cc by", licence, re.I)):
+                or (info.get("height") or 0) < 480 or not 4 <= (info.get("duration") or 0) <= 480
+                or not re.match(r"public domain|cc0|cc by \d", licence, re.I)):  # not share-alike, as for photos
             continue
         url = info.get("url", "").split("?", 1)[0]
         if not url:
@@ -410,6 +410,52 @@ def _commons_photos(query: str) -> list:
         kinds.setdefault(re.sub(r"\(.*?\)|[\d_\-]+|photo", "", title).strip().lower()[:30], []).append((url, title))
     most = 3 if CHOOSING["on"] else 1  # Gemini looks at them itself
     return [x for n in range(most) for series in kinds.values() for x in series[n:n + 1]][:12 if CHOOSING["on"] else 6]
+
+
+OPENVERSE = "https://api.openverse.org/v1/images/"
+OPENVERSE_TURN = threading.Lock()
+
+
+def _openverse_photos(query: str) -> list:
+    """Photos from Flickr and museums that may be used freely or with credit: [(url, title)]. For what Commons
+    and NASA have little of. It allows about 20 questions a minute, so one at a time."""
+    with OPENVERSE_TURN:
+        time.sleep(3)
+        resp = requests.get(OPENVERSE, params={"q": query, "license": "cc0,by,pdm", "page_size": 20}, headers=UA, timeout=TIMEOUT)
+    resp.raise_for_status()
+    out = []
+    for r in resp.json().get("results", []):
+        title, url, licence = str(r.get("title") or ""), r.get("url") or "", str(r.get("license") or "")
+        words = title + " " + " ".join(str(t.get("name", "")) for t in (r.get("tags") or [])[:25])
+        if (r.get("source") == "wikimedia" or licence not in ("cc0", "by", "pdm") or not url.startswith("https://")
+                or min(r.get("width") or 0, r.get("height") or 0) < 660 or max(r.get("width") or 0, r.get("height") or 0) < 1000
+                or MACHINE_MADE.search(words) or BAD_WORDS.search(title) or FAKE.search(words) or FIGURE.search(title)
+                or (config.TOPIC == "earth" and NOT_NATURE.search(title)) or _off_topic(words, query)
+                or seen.known(url, title) or not _fits(title, words, query)):
+            continue
+        named = f"CC BY {r.get('license_version') or ''}".strip()
+        if licence == "by":
+            CREDITS[url] = f"{str(r.get('creator') or 'unknown')[:40]} ({named}), {title[:45]}, {str(r.get('source') or 'Openverse').capitalize()}"
+        ABOUT[url] = title + ". " + words[len(title):][:120]
+        LICENCE[url] = named if licence == "by" else "CC0" if licence == "cc0" else "Public domain"
+        out.append((url, title))
+    out.sort(key=lambda x: -_score(x[1], query))
+    return out[:8]
+
+
+def _creature_photos(query: str) -> list:
+    """Photos of the very animal or plant, named by people who know it (iNaturalist): [(url, title)]."""
+    from . import poster
+
+    out = []
+    for url, credit in poster._creature(query) if config.TOPIC == "earth" else []:
+        if seen.known(url):
+            continue
+        if credit:
+            CREDITS[url] = credit
+        ABOUT[url], LICENCE[url] = f"{query}, a real one photographed in the wild (iNaturalist)", "CC BY 4.0" if credit else "CC0"
+        out.append((url, query))
+    return out
 
 
 def _commons_photo(query: str, dest: Path, used: set) -> Path | None:
@@ -550,7 +596,7 @@ def _seek(url: str, start: float) -> list:
 
 def _cut(url: str, seconds: float, dest: Path, used: set, query: str) -> Path | None:
     total = _length(url)
-    if total < 4 or total > 240:  # long ones are raw camera feeds: who knows what is on screen
+    if total < 4 or total > 480:  # long ones are raw camera feeds: who knows what is on screen
         return None
     need = min(seconds + 0.3, MAX_PIECE)
     start = max(0.0, min(total * 0.3, total - need - 0.5))
@@ -729,8 +775,8 @@ Files (v = video, p = photo):
 {files}
 
 For every scene give the files that really show its subject, the best first, at most 6 (the picture changes every 3-4 seconds). Judge by what
-would be SEEN, and by whether it belongs to this story: the thing itself, a place just like it, or a close relative of the animal. Prefer video when it fits
-as well as a photo. You may use files found for another scene. Never choose: drawings, cartoons, concept art, animations, documents, letters, book pages,
+would be SEEN, and by whether it belongs to this story: the thing itself, a place just like it, or a close relative of the animal. Video comes first: whenever a
+video really shows the subject, name it before every photo; photos are for what no video shows. You may use files found for another scene. Never choose: drawings, cartoons, concept art, animations, documents, letters, book pages,
 maps, coins, statues, museum objects, buildings or people that have nothing to do with the story, a person
 when the narrator names another person, or a file that only shares a word with the scene ("kettle" for a
 cave as hot as a kettle, a spaceship for "body", a university for a scientist). Where the words are only a comparison, choose the story's own subject. Where a scene has a label, the file must show exactly
@@ -779,17 +825,27 @@ def _candidates(s: dict, each: int = 5) -> list:
     """Everything the free libraries have for a scene: [("v" or "p", url or NASA id)]."""
     out = []
     for q in dict.fromkeys(x for x in (s["query"], s.get("other")) if x):
-        if len(out) >= 6:
+        if len(out) >= 6 and any(kind == "v" for kind, _ in out):
             break
         videos = _videos(q)[:5]
+        if len(out) >= 6:  # enough pictures, but a film of it would be better
+            out += [("v", u) for u in videos]
+            break
         photos = []
-        for search in (_commons_photos, _nasa_photos):
+        for search in (_creature_photos, _commons_photos, _nasa_photos, _openverse_photos):
+            if search is _openverse_photos and len(photos) >= 5:
+                break
             try:
                 photos += [ref for ref, _ in search(q)[:each]]
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  photo search '{q}' ({search.__name__}) failed: {e}", flush=True)
         out += [("v", u) for u in videos] + [("p", u) for u in photos]
     return list(dict.fromkeys(out))
+
+
+def films_first(files: list) -> list:
+    """Real film of the subject before any photo of it; otherwise in the order they were chosen."""
+    return sorted(files, key=lambda f: f[0] != "v")
 
 
 def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
@@ -808,10 +864,10 @@ def _choose(scenes: list, pools: dict, title: str, extra: list = ()) -> dict:
         data = data if isinstance(data, dict) else {"scenes": data}
         for row in data["scenes"]:
             if int(row["scene"]) in pools:
-                out[int(row["scene"])] = [names[f] for f in row.get("files") or [] if f in names][:6]
+                out[int(row["scene"])] = films_first([names[f] for f in row.get("files") or [] if f in names][:6])
         if not any(out.values()):
             raise ValueError("no files chosen")
-        out["any"] = [names[f] for f in data.get("any") or [] if f in names][:50]
+        out["any"] = films_first([names[f] for f in data.get("any") or [] if f in names][:50])
         return out
 
     return _ask_gemini(CHOOSE_PROMPT.format(
@@ -1081,7 +1137,7 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
                     print(f"  already seen in {where}: {ABOUT.get(ref, '')[:80]}", flush=True)
                     got = []
                 if got:
-                    piece = {"scene": i, "ref": ref, "frames": got}
+                    piece = {"scene": i, "ref": ref, "frames": got, "general": general}
                     pieces[i].append(piece)
                     if general:  # not the thing the label names
                         scenes[i].pop("label", None)
@@ -1120,6 +1176,8 @@ def _prepare_chosen(scenes: list, workdir: Path, budget: float, shuffle: int, ti
             refs = scenes[i]["refs"] = [p["ref"] for p in pieces[i]]
             if any(p.get("art") for p in pieces[i]):
                 scenes[i]["art"] = True
+            if all(p["general"] for p in pieces[i]):  # it shows the story, but not what these words are about
+                scenes[i]["general"] = True
             scenes[i]["own"] = not any(p.get("anywhere", True) for p in pieces[i])  # no filler for other scenes
             scenes[i]["nasa"] = any("//" not in r or "nasa.gov" in r for r in refs)
             USED_URLS.extend(r for r in refs if r not in USED_URLS)

@@ -130,3 +130,30 @@ def artifact_file(run_id, name: str, member: str, dest):
                 dest.write_bytes(z.read(next(m for m in z.namelist() if m.endswith(member))))
             return dest
     raise RuntimeError(f"no artifact {name}")
+
+
+def start_film(tag: str, scenes: list) -> None:
+    """Order AI film for scenes (ai-footage.yml)."""
+    resp = requests.post(f"{API}/repos/{_repo()}/actions/workflows/ai-footage.yml/dispatches", headers=_headers(),
+                         json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+                               "inputs": {"tag": tag, "scenes": json.dumps(scenes, ensure_ascii=False)}}, timeout=30)
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"could not start the AI film workflow ({resp.status_code}): {resp.text[:200]}")
+
+
+def wait_film(tag: str, patience: float) -> int | None:
+    """The run that made an order, once it has ended (some of its clips may have failed); None if it takes too long."""
+    import time
+
+    end = time.time() + patience
+    while time.time() < end:
+        time.sleep(30)
+        try:
+            resp = requests.get(f"{API}/repos/{_repo()}/actions/workflows/ai-footage.yml/runs", headers=_headers(), params={"per_page": 30}, timeout=30)
+            resp.raise_for_status()
+            run = next((r for r in resp.json().get("workflow_runs", []) if (r.get("display_title") or "").endswith(tag)), None)
+        except (requests.RequestException, ValueError):
+            continue  # GitHub is busy: ask again
+        if run and run["status"] == "completed":
+            return run["id"]
+    return None

@@ -27,12 +27,18 @@ def _is_mine(chat: dict) -> bool:
 
 # ---------- deciding whether there is anything to do (cheap, no installs needed) ----------
 
+def _near(a: str, b: str) -> bool:
+    """The same slot, also when its starting time was moved by up to two hours since."""
+    h, m, h2, m2 = map(int, f"{a}:{b}".split(":"))
+    return abs(h * 60 + m - h2 * 60 - m2) < 120
+
+
 def due_slot(state: dict) -> str | None:
     now = datetime.now(ZoneInfo(config.TIMEZONE))
     today = now.strftime("%Y-%m-%d")
     done = state["slots_done"].get(today, [])
     clock = now.strftime("%H:%M")
-    passed = [s for s in config.SLOTS if s <= clock < config.SLOT_LATEST[s] and s not in done]
+    passed = [s for s in config.SLOTS if s <= clock < config.SLOT_LATEST[s] and not any(_near(s, d) for d in done)]
     tries = state.get("slot_tries") or {}
     if tries.get("day") == today and time.time() - tries.get("at", 0) < 600:
         return None  # the script could not be written just now: wait a little
@@ -671,6 +677,14 @@ def _build_now(job: dict, voice_file_id, reply_to: int | None) -> None:
         import json as _json
 
         script["credits"] = _json.loads(credits.read_text())
+    try:
+        import json as _json
+
+        rows = _json.loads((workdir / "shots.json").read_text(encoding="utf-8"))["rows"]
+        script["ai"] = sum(r["real"].startswith("made by AI") for r in rows)
+        script["photo_sites"] = [n for n, mark in (("Flickr", "flickr"), ("iNaturalist", "inaturalist")) if any(mark in r["source"] for r in rows)]
+    except (OSError, KeyError, ValueError):
+        script["ai"] = 0
     if config.youtube_enabled():
         deliver = config.WORK_DIR / "deliver" / f"job{job['id']}.mp4"
         deliver.parent.mkdir(parents=True, exist_ok=True)
@@ -1030,9 +1044,12 @@ def _description(script: dict) -> str:
     if config.STYLE == "slideshow":
         lines += ["ছবি: NASA (images.nasa.gov)" if config.LANG == "bn" else "Images: NASA (images.nasa.gov)", ""]
     elif any(s.get("type") == "footage" for s in script.get("scenes") or []):
-        where = "NASA (images.nasa.gov), Wikimedia Commons" + (", Pexels" if config.TOPIC == "earth" and config.env("PEXELS_API_KEY") else "")
+        where = "NASA (images.nasa.gov), Wikimedia Commons" + (", Pexels" if config.TOPIC == "earth" and config.env("PEXELS_API_KEY") else "") + "".join(f", {n}" for n in script.get("photo_sites") or [])
         lines += [("ফুটেজ" if config.LANG == "bn" else "Footage") + ": " + where]
         lines += [f"• {c}" for c in script.get("credits") or []]
+        if script.get("ai"):
+            lines.append("কিছু দৃশ্যের আসল ভিডিও বা ছবি নেই, সেগুলো AI দিয়ে তৈরি।" if config.LANG == "bn"
+                         else "Some scenes, of which no real footage exists, were made with AI.")
         lines.append("")
     if script.get("sources"):
         lines += ["তথ্যসূত্র:" if config.LANG == "bn" else "Read more:", *(f"• {u}" for u in script["sources"]), ""]
@@ -1099,7 +1116,7 @@ def publish(job: dict) -> None:
     tg.send_message(f"⏫ ভিডিও #{job['id']} YouTube-এ আপলোড হচ্ছে…")
     try:
         path = _finished_video(job, workdir / "upload.mp4")
-        video_id = youtube.upload(path, script["title"], _description(script), script["tags"])
+        video_id = youtube.upload(path, script["title"], _description(script), script["tags"], ai=bool(script.get("ai")))
     except Exception as e:
         traceback.print_exc()
         job["status"] = st.WAITING_APPROVAL
