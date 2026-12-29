@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383661,
-  "next_job_id": 43,
+  "next_job_id": 44,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -43,7 +43,8 @@
     "The persistent circular storms of the eye of the Sahara",
     "The Iron-Armored Snail of the Deep Ocean",
     "The migrating trees of Socotra (Dragon Blood Trees)",
-    "The bioluminescent forest fungi"
+    "The bioluminescent forest fungi",
+    "The Frost Flowers of the Arctic Ocean"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -78,7 +79,8 @@
     ],
     "2026-12-29": [
       "05:25",
-      "10:25"
+      "10:25",
+      "15:25"
     ]
   },
   "jobs": {
@@ -12641,7 +12643,7 @@
     },
     "42": {
       "id": "42",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T05:12:05+00:00",
       "script": {
         "topic": "The bioluminescent forest fungi",
@@ -12690,9 +12692,468 @@
         "sources": [
           "https://en.wikipedia.org/wiki/List_of_bioluminescent_fungi",
           "https://en.wikipedia.org/wiki/Foxfire"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মাঝরাতে গভীর জঙ্গলের নিস্তব্ধতায়",
+            "query": "dark rainforest night",
+            "other": "night forest canopy",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি হঠাৎ দেখতে পান এক অদ্ভুত সবুজ আভা।",
+            "query": "glowing green forest",
+            "other": "bioluminescent light forest",
+            "view": "reveal",
+            "pace": "slow",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "গাছপালার নিচে নরম মাটিতে",
+            "query": "mossy forest floor",
+            "other": "damp jungle soil",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হাজারো ছোট ছোট মাশরুম যেন জোনাকির মতো জ্বলছে।",
+            "query": "glowing mushrooms timelapse",
+            "other": "bioluminescent fungi cluster",
+            "view": "wide",
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু এই আলো কি কোনো জাদুর খেলা নাকি বিজ্ঞানের নিখুঁত এক রহস্য?",
+            "query": "bioluminescent mushroom cluster",
+            "other": "panellus stipticus glowing",
+            "view": "close",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বনতলে ঝরে পড়া পচা কাঠ আর পাতার ভেতরে লুকিয়ে থাকে বিশেষ কিছু ছত্রাক।",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "ঝরা পাতা"
+              },
+              {
+                "text": "পচা কাঠ"
+              },
+              {
+                "text": "ছত্রাকজাল"
+              }
+            ],
+            "on": [
+              "ঝরে",
+              "পচা",
+              "ভেতরে"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এদের শরীর থেকে আলো বের হওয়ার মূল কারণ হলো এক রাসায়নিক বিক্রিয়া।",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "ছত্রাক কোষ",
+              "icon": "🍄"
+            },
+            "to": {
+              "text": "সবুজ আভা",
+              "icon": "✨"
+            },
+            "label": "রাসায়নিক আলো",
+            "on": [
+              "শরীর",
+              "আলো",
+              "বিক্রিয়া"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ছত্রাকের শরীরে লুসিফেরিন নামের এক বিশেষ উপাদান থাকে।",
+            "query": "bioluminescent mycelium macro",
+            "label": "লুসিফেরিন যুক্ত ছত্রাক",
+            "other": "glowing fungal threads",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যখন এটি বাতাসের অক্সিজেনের সংস্পর্শে আসে,",
+            "query": "forest air mist",
+            "other": "oxygen bubbles moss",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তখনই তৈরি হয় এই শীতল সবুজ আলো।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "লুসিফেরিন",
+                "icon": "🧪"
+              },
+              {
+                "text": "অক্সিজেন",
+                "icon": "💨"
+              },
+              {
+                "text": "সবুজ আলো",
+                "icon": "💚"
+              }
+            ],
+            "on": [
+              "তৈরি",
+              "শীতল",
+              "সবুজ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি হাত বাড়িয়ে ধরলে দেখবেন,",
+            "query": "hand touching moss",
+            "other": "hand near fungi",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার আঙুলেও লেগে থাকবে সেই আলোকরেণু।",
+            "query": "glowing spores fingers",
+            "other": "bioluminescent powder hand",
+            "view": "close",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই আলো শুধু সৌন্দর্য নয়,",
+            "query": "mycena chlorophos glowing",
+            "other": "green glowing mushroom",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বরং তাদের টিকে থাকার কৌশল।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সৌন্দর্য",
+                "icon": "✨"
+              },
+              {
+                "text": "টিকে থাকার কৌশল",
+                "icon": "🛡️"
+              }
+            ],
+            "on": [
+              "তাদের",
+              "কৌশল"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "পোকামাকড় এই আলোর টানে কাছে আসে",
+            "query": "beetle on mushroom",
+            "other": "insect attracted light",
+            "view": "close",
+            "mark": "arrow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আর ছত্রাকের রেণু ছড়িয়ে দেয় দূরে।",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "সবুজ আলো",
+                "icon": "✨"
+              },
+              {
+                "text": "কীটপতঙ্গ আকর্ষণ",
+                "icon": "🪲"
+              },
+              {
+                "text": "রেণু বিস্তার",
+                "icon": "💨"
+              }
+            ],
+            "on": [
+              "ছত্রাকের",
+              "ছড়িয়ে",
+              "দূরে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনার পায়ের কাছে পড়ে থাকা একটি মাশরুমের উজ্জ্বলতা দেখলে অবাক হবেন।",
+            "query": "single glowing mushroom",
+            "other": "mycena luxaeterna",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি প্রায় কয়েক ফুট পর্যন্ত বনতলকে আলোকিত করে রাখতে পারে।",
+            "query": "glowing forest ground",
+            "other": "bioluminescent log night",
+            "view": "reveal",
+            "on": [
+              "কয়েক"
+            ],
+            "mark": "target",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অন্ধকারে হাঁটার সময় এক কাপ চা হাতে নিলে যেমন উষ্ণতা অনুভব করেন,",
+            "query": "night forest walking",
+            "other": "dark woods night",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই আলোর কাছে দাঁড়ালে তেমন এক শিহরণ অনুভব করবেন।",
+            "query": "bioluminescent tree trunk",
+            "other": "glowing fungi log",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এদের আকার একটি ছোট বোতামের সমান হলেও, এদের বিস্তৃতি বিশাল।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বোতামের সমান",
+                "display": "২ সেমি",
+                "icon": "🔘"
+              },
+              {
+                "text": "বিশাল বিস্তার",
+                "display": "শত শত মিটার",
+                "icon": "🌲"
+              }
+            ],
+            "on": [
+              "আকার",
+              "বিস্তৃতি"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "একটি ফুটবল মাঠের ঘাসের সমান জায়গায় এরা একসঙ্গে জ্বলে উঠতে পারে।",
+            "show": "share",
+            "value": 95.0,
+            "display": "৯৫%",
+            "label": "আলোকিত এলাকা",
+            "on": [
+              "সমান",
+              "জ্বলে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "রাতে বনের পথে হাঁটলে আপনি হয়তো ভাববেন কোনো জাদুকর বন সাজিয়ে রেখেছে।",
+            "query": "magical glowing woods",
+            "other": "fairytale glowing forest",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে এটি প্রকৃতি তার নিজের ঘরকে আলোকসজ্জায় সাজিয়ে রাখার একটি পদ্ধতি।",
+            "query": "bioluminescent mushrooms roots",
+            "other": "glowing tree roots",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই আলো কোনো তাপ ছাড়াই উৎপন্ন হয়,",
+            "show": "meter",
+            "what": "temperature",
+            "value": 22.0,
+            "ref_value: ": 100,
+            "display": "২২°সে",
+            "label": "শীতল আলো",
+            "on": [
+              "তাপ",
+              "উৎপন্ন"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তাই এগুলো কখনোই পুড়ে যায় না।",
+            "query": "fresh glowing mushrooms",
+            "other": "intact glowing fungi",
+            "view": "close",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বছরের পর বছর বিজ্ঞানীরা এই আলোর রহস্য নিয়ে গবেষণা করছেন।",
+            "query": "botany research laboratory",
+            "other": "scientist studying fungi",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এটি যেমন বনের ভারসাম্য ধরে রাখে,",
+            "query": "temperate rainforest canopy",
+            "other": "lush night jungle",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তেমনি আমাদের পৃথিবীর এক অনন্য বিস্ময় হিসেবে টিকে আছে।",
+            "query": "earth rainforest aerial",
+            "other": "aerial rainforest landscape",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বনের গভীরে এমন আরও কী কী আলো লুকিয়ে আছে বলে আপনি মনে করেন?",
+            "query": "bioluminescent woodland panorama",
+            "other": "glowing mushrooms forest",
+            "view": "reveal",
+            "pace": "slow",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "জ্বলছে রাতের বন!",
+          "badge": "১০০% শীতল আলো!",
+          "body": "earth",
+          "strong": "জ্বলছে",
+          "picture": "bioluminescent mushroom"
+        },
+        "thumbnail2": {
+          "text": "গাছের নিচে আলো!",
+          "badge": "প্রাকৃতিক নিয়ন বাতি!",
+          "body": "earth",
+          "strong": "আলো",
+          "picture": "Mycena chlorophos"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Lost Frontier",
+        "credits": [
+          "Cassius V. Stevani, IQ-USP, Brazil (CC BY 3.0), Mycenaluxaeterna",
+          "VinothChandar (CC BY 2.0), Glowing Deers!, Flickr",
+          "Seiya Ishibashi  from Tokyo, Japan (CC BY 2.0), Armillariella mellea (7515957294)",
+          "Tero Karppinen  from Finland (CC BY 2.0), (Small Fungi 28) - Flickr - Tero Karppinen",
+          "Alan Rockefeller (CC BY 4.0), Entoloma conicum - Alan Rockefeller - 4411484",
+          "Katja Schulz  from Washington, D. C., US (CC BY 2.0), Pleasing Fungus Beetle Feeding on Mushroom (3",
+          "Thomas Heins (CC BY 4.0), Mycena mushroom (55620065503)",
+          "Thomas Heins (CC BY 4.0), Mycena mushrooms (55604895882)",
+          "Samuel Romero (CC BY 3.0), 500px photo (33223587)",
+          "mckaysavage (CC BY 2.0), Bali 045 - Ubud - tree roots",
+          "User:Nino Barbieri (CC BY 2.5), - Roots -",
+          "eflon  from Ithaca, NY (CC BY 2.0), Costa Rica rainforest",
+          "Jason Hollinger (CC BY 2.0), Bleeding Mycena (3306766878)",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Cheng-Tao Lin (CC BY 4.0), iNaturalist"
+        ],
+        "ai": 0,
+        "photo_sites": [
+          "Flickr"
         ]
       },
       "script_msg_id": 451,
+      "video_msg_id": 455,
+      "video_file_id": "BAACAgUAAxkDAAIBx2sziwd0QgxfVcuv3es2WutaGMh0AAJlKAACB6WYVZ1WmWoG5MwxPQQ",
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-29T06:48:49+00:00",
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIBxWszao_pQpkptwa-vCbv1dQeigkbAAItKAACB6WYVXERCEuk-BAnPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIBxWszao_pQpkptwa-vCbv1dQeigkbAAItKAACB6WYVXERCEuk-BAnPQQ",
+      "video_run": "52486065491",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIByGsziwjMbAmbkyhYwSVwRFKbmbN-AAJmKAACB6WYVTrQ96U8AyDVPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIByWsziwnjfPiIdG27-Qol-TwsurYjAAJnKAACB6WYVegIdGmiE7gLPQQ"
+    },
+    "43": {
+      "id": "43",
+      "status": "cloning",
+      "created": "2026-12-29T10:34:14+00:00",
+      "script": {
+        "topic": "The Frost Flowers of the Arctic Ocean",
+        "nearest": "Screaming Ice of the Antarctic Ice Shelf",
+        "repeat": "no",
+        "titles": [
+          "সমুদ্রের বুকে ফুটে ওঠা অদ্ভুত তুষার ফুল",
+          "কেন সমুদ্রের পানিতে বরফের ফুল ফোটে?",
+          "বরফের ফুল: এক অভাবনীয় প্রাকৃতিক দৃশ্য"
+        ],
+        "thumbnail_ideas": [
+          "Close up of delicate ice structures on ocean ice with the text 'বরফের ফুল'",
+          "Wide shot of Arctic ice sheet covered in tiny crystal flowers with the text 'অদ্ভুত রহস্য'"
+        ],
+        "script": "সমুদ্রের জমে যাওয়া পানির ওপর হুট করে ফুটে ওঠে হাজার হাজার সাদা তুষারের ফুল! আপনি কি কখনো ভেবেছেন, বরফ কেন সাধারণ ফুল বা লতাপাতার মতো আকার ধারণ করে? এই ফুলগুলো আসলে কোনো গাছ নয়, এগুলো তৈরি হয় বাতাস আর চরম ঠান্ডার এক বিশেষ বিক্রিয়ায়। যখন তাপমাত্রা হিমাঙ্কের অনেক নিচে নেমে যায়, তখন সমুদ্রের ওপরের পাতলা বরফের স্তর থেকে জলীয় বাষ্প ওপরে ওঠে। বাতাস যখন একদম স্থির থাকে, তখন এই বাষ্প বরফের সংস্পর্শে এসে স্ফটিকের আকার ধারণ করে। প্রতিটি ফুল কয়েক সেন্টিমিটার চওড়া হয়, যা আপনার হাতের তালুর চেয়েও ছোট। এই স্ফটিকগুলো আবার প্রচণ্ড লবণাক্ত। সমুদ্রের পানির বাষ্প হওয়ার সময় লবণের অণুগুলো এর ভেতরে আটকা পড়ে যায়। ফলে এই ফুলগুলো সাধারণ বরফের চেয়ে কয়েকগুণ বেশি লবণ ধরে রাখে। এগুলো এতই ভঙ্গুর যে, আপনার একটা মৃদু ফু দিলে বা বাতাসের সামান্য ধাক্কা লাগলেই এগুলো ভেঙে চুরমার হয়ে যায়। আপনি যদি সেখানে দাঁড়াতেন, তবে দেখবেন বরফের সাদা গালিচার ওপর যেন কোটি কোটি সাদা ধুলোবালি ছড়িয়ে আছে। কেন এমনটি ঘটে? এর কারণ হলো সুপার-স্যাচুরেশন। বাতাসের চেয়ে বরফের উপরিভাগ অনেক বেশি ঠান্ডা থাকায়, জলীয় বাষ্প দ্রুত জমে গিয়ে ফুলের পাপড়ির মতো নকশা তৈরি করে। এটি অনেকটা আপনার চায়ের কাপ থেকে ওঠা বাষ্পের শীতের সকালে জমে যাওয়ার মতো, তবে এখানে লবণের উপস্থিতি একে জটিল এক স্থাপত্যে পরিণত করে। এই প্রক্রিয়াটি চলে মাত্র কয়েক ঘণ্টা। যখনই সূর্যের আলো বা বাতাসের গতি বেড়ে যায়, এই ফুলগুলো দ্রুত বাষ্প হয়ে হারিয়ে যায়। চোখের পলকে তৈরি হয়ে আবার মিলিয়ে যাওয়া এই বরফের ফুলগুলো প্রকৃতির এক ক্ষণস্থায়ী জাদু। আপনি কি এর আগে এমন অদ্ভুত বরফের ফুল দেখেছেন?",
+        "description": "সমুদ্রের জমে যাওয়া পানির ওপর জন্ম নেওয়া তুষার ফুলের রহস্য নিয়ে এই ভিডিও। কীভাবে প্রচণ্ড ঠান্ডায় লবণাক্ত বাষ্প থেকে এই অপূর্ব বরফের স্ফটিক তৈরি হয়, তা সহজভাবে ব্যাখ্যা করা হয়েছে।",
+        "tags": [
+          "Frost flowers",
+          "Arctic mystery",
+          "প্রকৃতি",
+          "Ice crystals",
+          "বিজ্ঞান",
+          "রহস্য",
+          "Arctic ocean",
+          "তুষার ফুল",
+          "Nature facts",
+          "বিস্ময়কর পৃথিবী"
+        ],
+        "image_queries": [
+          "Arctic sea ice",
+          "Frost flowers on sea ice",
+          "ice crystal structure",
+          "arctic winter landscape",
+          "salt crystals on ice",
+          "cold air over ocean",
+          "macro photography ice crystals",
+          "brittle ice structures",
+          "frozen ocean surface",
+          "sublimation ice",
+          "sunlight on arctic ice",
+          "melting ice landscape"
+        ],
+        "title": "সমুদ্রের বুকে ফুটে ওঠা অদ্ভুত তুষার ফুল",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Frost_flower_(sea_ice)",
+          "https://en.wikipedia.org/wiki/Frost"
+        ]
+      },
+      "script_msg_id": 460,
       "video_msg_id": null,
       "video_file_id": null,
       "youtube_id": null,
@@ -12700,8 +13161,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T06:48:49+00:00",
-        "tries": 1
+        "requested": "2026-12-29T10:34:16+00:00"
       }
     }
   },
