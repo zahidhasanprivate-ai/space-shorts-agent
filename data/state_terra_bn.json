@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383664,
+  "telegram_offset": 824383666,
   "next_job_id": 44,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -13147,7 +13147,7 @@
           "sunlight on arctic ice",
           "melting ice landscape"
         ],
-        "title": "সমুদ্রের বুকে ফুটে ওঠা অদ্ভুত তুষার ফুল",
+        "title": "কেন সমুদ্রের পানিতে বরফের ফুল ফোটে?",
         "sources": [
           "https://en.wikipedia.org/wiki/Frost_flower_(sea_ice)",
           "https://en.wikipedia.org/wiki/Frost"
@@ -13356,8 +13356,8 @@
       "voice_file_id": "CQACAgUAAxkDAAIB0GsznHqjVrjOfDkXSmGK4zOoAQLhAAKkKAACB6WYVYX7gzlSml2mPQQ",
       "video_run": "52513105431",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIB02szs5kwcHzKlUJjRe5qy2bhwKrmAALjKAACB6WYVfZDJQT7x2lnPQQ",
-      "thumb2_file_id": "BQACAgUAAxkDAAIB1Gszs5usiuSF3pM3r1Ahj60SJxpkAALkKAACB6WYVbPdUbIXYwKQPQQ"
+      "thumb_file_id": "BQACAgUAAxkDAAIB1Gszs5usiuSF3pM3r1Ahj60SJxpkAALkKAACB6WYVbPdUbIXYwKQPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB02szs5kwcHzKlUJjRe5qy2bhwKrmAALjKAACB6WYVfZDJQT7x2lnPQQ"
     }
   },
   "learned": 739974
