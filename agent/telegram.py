@@ -55,12 +55,13 @@ def buttons(*rows):
 
 def get_updates(offset: int) -> list:
     # Reading with an offset confirms (deletes) every update below it on Telegram's side.
-    return _call(
-        "getUpdates",
-        offset=offset,
-        timeout=0,
-        allowed_updates=["message", "callback_query"],
-    )
+    for wait in (3, 8, 15, None):
+        try:
+            return _call("getUpdates", offset=offset, timeout=0, allowed_updates=["message", "callback_query"])
+        except TelegramError as e:  # the watcher was reading at the same moment: a run must not end over that
+            if wait is None or "Conflict" not in str(e):
+                raise
+            time.sleep(wait)
 
 
 def send_message(text: str, markup=None, reply_to: int | None = None, html: bool = False) -> dict:
