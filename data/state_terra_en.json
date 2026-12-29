@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235232,
-  "next_job_id": 45,
+  "next_job_id": 46,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -45,7 +45,8 @@
     "The Everlasting Whirlpool of Saltstraumen",
     "The Exploding Sandbox Tree",
     "The Growing Stones of Romania (Trovants)",
-    "The Living Rainbow of Grand Prismatic Spring"
+    "The Living Rainbow of Grand Prismatic Spring",
+    "The Giant Ice Blades of the Atacama (Penitentes)"
   ],
   "slots_done": {
     "2026-12-23": [
@@ -80,7 +81,8 @@
     ],
     "2026-12-29": [
       "05:20",
-      "10:20"
+      "10:20",
+      "15:20"
     ]
   },
   "jobs": {
@@ -14941,7 +14943,7 @@
     },
     "44": {
       "id": "44",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T05:20:44+00:00",
       "script": {
         "topic": "The Living Rainbow of Grand Prismatic Spring",
@@ -14988,9 +14990,502 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Michael_Jones_McKean",
           "https://en.wikipedia.org/wiki/List_of_Katy_Perry_live_performances"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 44.525,
+            "lon": -110.838,
+            "label": "Yellowstone",
+            "say": "In the middle of Yellowstone,"
+          },
+          {
+            "type": "footage",
+            "query": "steaming hot spring",
+            "label": "Grand Prismatic Spring",
+            "other": "Yellowstone thermal pool",
+            "view": "wide",
+            "pace": "slow",
+            "say": "a steaming pool of water wider than an entire city block",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Grand Prismatic aerial",
+            "label": "Grand Prismatic Spring",
+            "other": "colorful thermal pool",
+            "view": "top",
+            "say": "glows with the blazing rings of a giant rainbow.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "boiling water spring",
+            "other": "bubbling thermal spring",
+            "view": "close",
+            "mark": "question",
+            "say": "Why does this boiling cauldron arrange itself into sharp,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mineral ring spring",
+            "other": "microbial mat Yellowstone",
+            "view": "close",
+            "say": "brilliant bands of color that never bleed into each other?",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "erupt",
+            "items": [
+              {
+                "text": "magma chamber"
+              },
+              {
+                "text": "heat conduit"
+              },
+              {
+                "text": "thermal spring"
+              }
+            ],
+            "on": [
+              "magma",
+              "deep",
+              "Earth"
+            ],
+            "say": "Beneath your feet, magma from deep inside the Earth"
+          },
+          {
+            "type": "footage",
+            "query": "underground magma glow",
+            "other": "molten rock cave",
+            "view": "reveal",
+            "say": "acts like a colossal stove burner.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "magma heat",
+              "icon": "🌋"
+            },
+            "to": {
+              "text": "aquifer water",
+              "icon": "💧"
+            },
+            "label": "superheating water",
+            "on": [
+              "heats",
+              "past",
+              "boiling"
+            ],
+            "say": "It heats underground water past the boiling point"
+          },
+          {
+            "type": "footage",
+            "query": "geyser water surge",
+            "other": "boiling spring flow",
+            "view": "close",
+            "value": "2000 L/min",
+            "on": [
+              "two"
+            ],
+            "say": "and pumps over two thousand liters into the pool every minute.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "100 bathtubs",
+                "display": "100",
+                "icon": "🚿"
+              },
+              {
+                "text": "10 min shower",
+                "display": "10 min",
+                "icon": "⏱️"
+              }
+            ],
+            "on": [
+              "bathtubs",
+              "shower"
+            ],
+            "say": "That is enough scalding water to fill over a hundred bathtubs during a quick ten-minute shower."
+          },
+          {
+            "type": "footage",
+            "query": "geothermal boardwalk Yellowstone",
+            "other": "steam thermal edge",
+            "view": "follow",
+            "say": "If you walk up to the edge, the ground feels hot through the soles of your shoes.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "spring surface",
+                "display": "0 m"
+              },
+              {
+                "text": "underground shaft",
+                "display": "50 m"
+              }
+            ],
+            "on": [
+              "center",
+              "fifty"
+            ],
+            "say": "The center of the spring plunges fifty meters down, deeper than a twelve-story building."
+          },
+          {
+            "type": "footage",
+            "query": "deep blue vent",
+            "other": "underwater spring vent",
+            "view": "top",
+            "pace": "slow",
+            "say": "Out of this dark shaft,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 20.0,
+            "ref_display": "20°C",
+            "ref_label": "room temp",
+            "value": 87.0,
+            "display": "87°C",
+            "label": "pool core",
+            "on": [
+              "eighty-seven",
+              "Celsius"
+            ],
+            "say": "water surges up at eighty-seven degrees Celsius."
+          },
+          {
+            "type": "footage",
+            "query": "steaming clear water",
+            "other": "cyan water pool",
+            "view": "close",
+            "mark": "warning",
+            "say": "This extreme heat creates a dead zone where almost nothing can live.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pristine blue water",
+            "other": "clear thermal water",
+            "view": "reveal",
+            "say": "Because no algae or bacteria can survive in this boiling core, the water stays clear as crystal.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "deep water",
+              "icon": "💧"
+            },
+            "label": "red absorption",
+            "on": [
+              "sunlight",
+              "absorb",
+              "sapphire"
+            ],
+            "say": "When sunlight strikes the deep, empty pool, water molecules absorb the red wavelengths of light"
+          },
+          {
+            "type": "footage",
+            "query": "turquoise spring water",
+            "other": "blue thermal center",
+            "view": "close",
+            "say": "and scatter brilliant sapphire blue back to your eyes.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "mineral terrace runoff",
+            "other": "hot spring rim",
+            "view": "follow",
+            "say": "The real surprise begins as that boiling water spills outward over the stone terraces.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sinter terrace water",
+            "other": "Yellowstone runoff channel",
+            "view": "wide",
+            "say": "As the water flows away from the center, it cools down step by step.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "thermophile bacteria mat",
+            "label": "microbial mat",
+            "other": "bacterial mat Yellowstone",
+            "view": "close",
+            "say": "Each drop in temperature creates a completely new home for different types of microscopic life.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "yellow bacterial mat",
+            "other": "yellow thermal ring",
+            "view": "close",
+            "value": "74°C",
+            "on": [
+              "seventy-four"
+            ],
+            "say": "At seventy-four degrees Celsius, heat-loving bacteria called cyanobacteria take over the rock.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic cyanobacteria cells",
+            "label": "Synechococcus",
+            "other": "cyanobacteria microscope",
+            "view": "close",
+            "mark": "target",
+            "say": "These tiny cells produce yellow sunscreen chemicals to shield their bodies from the harsh mountain sun.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "emerald water edge",
+            "other": "green spring border",
+            "view": "reveal",
+            "say": "Their bright yellow pigments mix with the blue water beneath, creating a vibrant emerald green band.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "orange thermal runoff",
+            "other": "orange bacterial channels",
+            "view": "follow",
+            "value": "65°C",
+            "on": [
+              "sixty-five"
+            ],
+            "say": "Further outward, the water cools to sixty-five degrees Celsius.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "orange microbial mat",
+            "label": "Chloroflexus",
+            "other": "orange bacteria Yellowstone",
+            "view": "close",
+            "say": "Here, different bacteria multiply and pack their bodies with orange pigments to gather energy.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 40.0,
+            "ref_display": "40°C",
+            "ref_label": "hot bath",
+            "value": 50.0,
+            "display": "50°C",
+            "label": "outer rim",
+            "on": [
+              "fifty",
+              "bath"
+            ],
+            "say": "Near the outer edge, the water cools down to fifty degrees Celsius, about the temperature of a hot bath."
+          },
+          {
+            "type": "footage",
+            "query": "red microbial crust",
+            "other": "rust brown hot spring",
+            "view": "close",
+            "say": "At this cool rim, rust-colored microbes take over,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "fiery spring terraces",
+            "other": "red hydrothermal sinter",
+            "view": "wide",
+            "say": "painting the outermost terrace in fiery red and brown.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hydrothermal mineral deposit",
+            "other": "calcite silica crust",
+            "view": "close",
+            "mark": "cross",
+            "say": "The rainbow is not made of dissolved minerals or volcanic dyes.",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "outer ring",
+                "value": 50.0,
+                "display": "50°C"
+              },
+              {
+                "label": "middle ring",
+                "value": 65.0,
+                "display": "65°C"
+              },
+              {
+                "label": "inner ring",
+                "value": 74.0,
+                "display": "74°C"
+              },
+              {
+                "label": "center core",
+                "value": 87.0,
+                "display": "87°C"
+              }
+            ],
+            "say": "It is a living thermometer of microscopic life, where each ring marks an exact temperature zone."
+          },
+          {
+            "type": "footage",
+            "query": "Grand Prismatic drone",
+            "label": "Grand Prismatic Spring",
+            "other": "Yellowstone spring landscape",
+            "view": "reveal",
+            "mark": "warning",
+            "say": "If the spring cooled down by just ten degrees, the entire pattern would vanish forever.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "steaming rainbow spring",
+            "label": "Grand Prismatic Spring",
+            "other": "Yellowstone boiling pool",
+            "view": "wide",
+            "pace": "slow",
+            "mark": "question",
+            "say": "Which ring of this alien spring would you want to see with your own eyes?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "LIVING BOILING RAINBOW",
+          "badge": "87°C water!",
+          "body": "earth",
+          "strong": "BOILING",
+          "picture": "Grand Prismatic Spring"
+        },
+        "thumbnail2": {
+          "text": "EARTH'S HOTTEST EYE",
+          "badge": "50m deep shaft",
+          "body": "earth",
+          "strong": "HOTTEST",
+          "picture": "Yellowstone hot spring"
+        },
+        "mood": "wonder",
+        "setting": "fire",
+        "music": "Odyssey",
+        "credits": [
+          "G. Edward Johnson (CC BY 3.0), Beryl spring 20190715 135435 1",
+          "James St. John (CC BY 2.0), Surging Spring (5 June 2017) 1",
+          "James St. John (CC BY 2.0), Surging Spring (1 June 2017) 6",
+          "G. Edward Johnson (CC BY 4.0), Blesi Boiling hot spring Iceland 2026-02-06 0",
+          "James St. John (CC BY 2.0), Grand Prismatic Spring (11 August 2011) 18 (1",
+          "Wikimedia Commons (CC BY 1.0), Changbai hotspring",
+          "James St. John (CC BY 2.0), Orange Spring Mound's travertine terracettes ",
+          "Pacific Ring of Fire 2004 Expedition. NO (CC BY 4.0), Tappeto microbico - microbial mats",
+          "James St. John (CC BY 2.0), Doublet Pool (noon time, 2 June 2013) 8",
+          "James St. John (CC BY 2.0), Belgian Pool (14 August 2010) 5",
+          "Brandon Seah (CC BY 4.0), Cyanobacteria gliding DSC 1678.webm",
+          "Karel Stipek Austria (CC BY 4.0), 160909 Grand Prismatic Spring B 3867.CR2",
+          "James St. John (CC BY 2.0), Grand Prismatic Spring (11 August 2011) 1 (14",
+          "Tim Sheerman-Chase (CC BY 2.0), Coleman Dual Fuel 2-Burner Stove",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 479,
+      "video_msg_id": 483,
+      "video_file_id": "BAACAgUAAxkDAAIB42szfxvAVyGTIkzygmYiyaU0AAHOawACkiQAAkKTmFW94yaW5d8pIz0E",
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T05:44:20+00:00",
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIB4WszaGZZuJ8oR6o4n2fo4wRqz8ICAAI3JAACQpOYVR_t3nG395DbPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB4WszaGZZuJ8oR6o4n2fo4wRqz8ICAAI3JAACQpOYVR_t3nG395DbPQQ",
+      "video_run": "52477484289",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB5GszfxxvGRRBTJBQwg_PtW34AAF-igACkyQAAkKTmFWC8I8-YQYwBz0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB5Wszfx34-UquInm4guURobQkHrYXAAKUJAACQpOYVX_6dKRFspSdPQQ"
+    },
+    "45": {
+      "id": "45",
+      "status": "cloning",
+      "created": "2026-12-29T09:40:53+00:00",
+      "script": {
+        "topic": "The Giant Ice Blades of the Atacama (Penitentes)",
+        "nearest": "The Razor Forest of Tsingy de Bemaraha",
+        "repeat": "no",
+        "titles": [
+          "Why Does This Desert Grow Forests of Giant Ice Knives?",
+          "Giant 16-Foot Ice Blades Are Growing in the Driest Desert",
+          "The Bizarre Ice Forests of the High Andes"
+        ],
+        "thumbnail_ideas": [
+          "A person standing dwarfed beside towering, razor-sharp white ice blades in a red desert, with the text 'ICE KNIVES'.",
+          "A close-up of a giant five-meter ice spire slicing toward the sky under a blazing sun, with the text 'HOW DO THEY GROW?'."
+        ],
+        "script": "If you hike four thousand meters up into the driest desert on Earth, the bare dirt suddenly vanishes beneath a maze of gleaming white spears. Thousands of knife-sharp ice blades rise out of the gravel, standing shoulder to shoulder like a frozen army. How can towering forests of ice survive in a desert under blistering sunlight without melting away into mud? To find the answer, you must look at how water behaves when air gets brutally dry. High in the Andes Mountains, the air holds almost no moisture, and the atmospheric pressure is half of what presses on your chest at sea level. When intense sunlight beats down on snow here, the temperature stays far below freezing. Instead of turning into wet slush, the frozen crystals leap straight into invisible gas. Scientists call this sublimation, and it works like dry ice vanishing into thin air before your eyes. The transformation begins on a smooth sheet of high-altitude snow. Random sunbeams carve tiny dents across the white plain, no wider than a teacup. Because the curved walls of each dent trap sunlight like a satellite dish, light bounces inside the bowl and concentrates heat at the bottom. Ice at the floor of each bowl turns into vapor twice as fast as the snowy ridges beside it. As the dips sink deeper into the ground, the walls between them stay narrow and cold. Over several weeks, these ridges sharpen into razor-thin pyramids. They can shoot up to five meters tall, easily standing taller than a city transit bus and towering over your head. Their razor edges always tilt toward the midday sun, exposing only the thinnest sliver of ice to direct heat so their spines never collapse. In 2019, scientists discovered that deep inside these frozen blades, microscopic algae thrive in tiny pockets of captured meltwater, forming rare oases of life where almost nothing else can breathe. Similar knife-like towers may even cover Jupiter’s frozen moon Europa, carved by the same strange physics. If you were forced to cross this jagged labyrinth, would you try to climb through it or turn right around?",
+        "description": "High in the freezing, hyper-arid Andes Mountains, strange forests of five-meter-tall ice blades called penitentes rise from the desert gravel. Discover the extreme physics of sublimation that carves these razor-sharp frozen spires under the blazing sun.",
+        "tags": [
+          "penitentes",
+          "ice blades",
+          "atacama desert",
+          "strange nature",
+          "geology wonders",
+          "glacier science",
+          "andes mountains",
+          "earth mysteries",
+          "extreme weather",
+          "nature documentary"
+        ],
+        "image_queries": [
+          "Atacama desert landscape",
+          "Penitentes ice formations",
+          "penitentes high altitude",
+          "Andes mountains peak",
+          "dry ice sublimation",
+          "snow surface texture",
+          "curved snow hollow",
+          "penitentes ice forest",
+          "tall penitentes human scale",
+          "penitentes pointing to sun",
+          "microscopic algae in snow",
+          "Europa icy surface"
+        ],
+        "title": "Why Does This Desert Grow Forests of Giant Ice Knives?"
+      },
+      "script_msg_id": 488,
       "video_msg_id": null,
       "video_file_id": null,
       "youtube_id": null,
@@ -14998,8 +15493,7 @@
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T05:44:20+00:00",
-        "tries": 1
+        "requested": "2026-12-29T09:40:55+00:00"
       }
     }
   },
