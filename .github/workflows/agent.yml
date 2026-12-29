@@ -1,5 +1,5 @@
 name: Space Shorts Agent
-run-name: "Agent ${{ inputs.action || 'run' }} ${{ inputs.channel || 'all' }}"
+run-name: "Trial ${{ inputs.action || 'run' }} ${{ inputs.channel || 'all' }}"
 
 on:
   schedule:
@@ -107,7 +107,7 @@ jobs:
           ${{ fromJSON(inputs.channel && inputs.channel != 'all' && format('["{0}"]', inputs.channel) || ((inputs.action || 'run') == 'run' && '["orbit_bn","orbit_en","terra_en","terra_bn"]') || '["orbit_bn"]') }}
     # one run at a time per channel, so two runs never handle the same messages
     concurrency:
-      group: space-shorts-agent-${{ matrix.channel }}
+      group: trial-${{ inputs.job_id }}-${{ matrix.channel }}
       cancel-in-progress: false
     env:
       CHANNEL: ${{ matrix.channel }}

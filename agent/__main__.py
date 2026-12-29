@@ -320,8 +320,10 @@ def footage_check(job_id: str) -> None:
     else:  # no job yet (a new channel): write a new script just for this check
         script = writer.write_script(state["topics_done"])
         print(f"  new script: {script['title']}\n{script['script']}\n  tags: {script['tags']}", flush=True)
+    keep = config.CHANNEL == "terra_bn" and script.get("scenes")
+    board = {k: script[k] for k in ("scenes", "thumbnail", "thumbnail2") if k in script} if keep else None
     script.pop("scenes", None), script.pop("thumbnail", None)
-    board = writer.storyboard(script, flow._recent_pictures(script))
+    board = board or writer.storyboard(script, flow._recent_pictures(script))
     seen.load(job_id, again=True)
     print("  thumbnail:", board["thumbnail"], flush=True)
     for s in board["scenes"]:
