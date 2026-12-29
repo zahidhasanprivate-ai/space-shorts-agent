@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818187,
+  "telegram_offset": 284818188,
   "next_job_id": 61,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -15520,7 +15520,7 @@
     },
     "60": {
       "id": "60",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T00:13:45+00:00",
       "script": {
         "topic": "The Mystery of the Tunguska Event",
@@ -15854,7 +15854,7 @@
       "script_msg_id": 972,
       "video_msg_id": 976,
       "video_file_id": "BAACAgUAAxkDAAID0GszHGvFi1BaLSCvvNny1D3IxYgfAAJOIQACfcqZVdpa6bf5-RAXPQQ",
-      "youtube_id": null,
+      "youtube_id": "yYPla-QkU4M",
       "parts": [],
       "part_voices": {},
       "clone": {
