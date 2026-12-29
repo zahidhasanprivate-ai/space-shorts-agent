@@ -15875,7 +15875,7 @@
     },
     "61": {
       "id": "61",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T05:31:29+00:00",
       "script": {
         "topic": "The potential collapse of the vacuum state",
@@ -15922,19 +15922,398 @@
         "sources": [
           "https://en.wikipedia.org/wiki/False_vacuum",
           "https://en.wikipedia.org/wiki/State_collapse"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "আপনার ঘরের দেয়াল কিংবা হাতের মুঠোয় থাকা ফোনটি কি সত্যিই কঠিন পদার্থ?",
+            "query": "smartphone display touch",
+            "other": "brick wall masonry",
+            "view": "close",
+            "mark": "question",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "না, মহাবিশ্বের সব কিছুই আসলে এক অদৃশ্য শক্তির সমুদ্রে ভাসছে।",
+            "query": "CERN Large Hadron Collider",
+            "other": "particle physics laboratory",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি জানেন, এই শক্তির সমুদ্র যেকোনো মুহূর্তে বিস্ফোরিত হয়ে",
+            "query": "supernova remnant expanding",
+            "other": "cosmic explosion wave",
+            "view": "reveal",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "পুরো মহাবিশ্বকে নিমেষেই মুছে দিতে পারে?",
+            "shot": "universe",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "পদার্থবিজ্ঞানীরা একে বলেন ভেকুয়াম ডিকে।",
+            "query": "Peter Higgs physicist",
+            "label": "পিটার হিগস",
+            "other": "theoretical physicist lecture",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "ভাবুন একটি শান্ত পুকুরের কথা।",
+            "query": "placid lake water reflection",
+            "other": "calm pond surface",
+            "view": "wide",
+            "pace": "slow",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "পুকুরের পানি স্থির হয়ে আছে, ঠিক যেমন মহাবিশ্বের শক্তিস্তর।",
+            "show": "section",
+            "kind": "ocean",
+            "items": [
+              {
+                "text": "শান্ত জলস্তর",
+                "display": "০ মি"
+              },
+              {
+                "text": "স্থিতিশীল শক্তি",
+                "display": "-১০ মি"
+              }
+            ],
+            "on": [
+              "পুকুরের",
+              "শক্তিস্তর"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু যদি পুকুরের গভীরে একটি গোপন গর্ত থাকে,",
+            "query": "sinkhole lake drainage",
+            "other": "underwater sinkhole deep",
+            "view": "top",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "তবে ওপরের পানি হঠাৎ সেই গর্তে ধসে পড়ে।",
+            "query": "water whirlpool vortex drain",
+            "other": "draining whirlpool water",
+            "view": "close",
+            "pace": "fast",
+            "mark": "down",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "মহাবিশ্বও আসলে খুব নিম্ন শক্তির স্তরে নেই,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মিথ্যে শূন্যতা",
+                "icon": "⚡"
+              },
+              {
+                "text": "আসল শূন্যতা",
+                "icon": "🕳️"
+              }
+            ],
+            "on": [
+              "মহাবিশ্বও",
+              "স্তরে"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "বরং এটি একটি মিথ্যে স্থিতিশীল অবস্থায় আটকে আছে।",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "mark": "lock"
+          },
+          {
+            "type": "footage",
+            "say": "অনেকটা পাহাড়ের চূড়ায় রাখা একটি পাথরের মতো।",
+            "query": "balancing rock cliff",
+            "other": "precarious perched boulder",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "পাথরটি স্থির মনে হলেও সামান্য ধাক্কায় এটি নিচে গড়িয়ে পড়বে।",
+            "query": "rockslide mountain slope",
+            "other": "falling boulder hill",
+            "view": "follow",
+            "mark": "down",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "এই ধাক্কাটি আসতে পারে কোয়ান্টাম টানেলিংয়ের মাধ্যমে।",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "কণা",
+              "icon": "⚛️"
+            },
+            "to": {
+              "text": "বাধার ওপারে",
+              "icon": "🚪"
+            },
+            "label": "কোয়ান্টাম টানেলিং",
+            "on": [
+              "এই",
+              "মাধ্যমে",
+              "কোয়ান্টাম"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এটি মহাবিশ্বের অতিপারমাণবিক স্তরের একটি অদ্ভুত নিয়ম।",
+            "query": "transmission electron microscope",
+            "other": "scanning tunneling microscope",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "কোনো কারণ ছাড়াই কণাগুলো বাধা পেরিয়ে অন্য পাশে চলে যেতে পারে।",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "from_label": "শক্তির বাধা",
+            "to_label": "পার হওয়া কণা",
+            "on": [
+              "কোনো",
+              "বাধা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যদি এমন কিছু মহাবিশ্বের কোনো এক কোণে হঠাৎ ঘটে,",
+            "query": "deep sky galaxy cluster",
+            "other": "Hubble deep field galaxies",
+            "view": "reveal",
+            "pace": "slow",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "তবে সেখানে এক বিশাল বুদবুদ তৈরি হবে।",
+            "shot": "explosion",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "বুদবুদটি আলোর গতিতে চারদিকে ছড়িয়ে পড়বে।",
+            "show": "meter",
+            "what": "speed",
+            "value": 300000.0,
+            "ref_value": 1000.0,
+            "display": "৩,০০,০০০ কিমি/সে",
+            "ref_display": "১,০০০ কিমি/ঘ",
+            "label": "বুদবুদের গতি",
+            "ref_label": "জেট বিমান",
+            "on": [
+              "বুদবুদটি",
+              "ছড়িয়ে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনার চোখের পলক ফেলার আগেই সেটি আপনাকে ছুঁয়ে ফেলবে।",
+            "query": "human eye blinking macro",
+            "other": "eyeball close look",
+            "view": "close",
+            "pace": "fast",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "সেই বুদবুদের ভেতর পদার্থবিজ্ঞানের সব নিয়ম বদলে যাবে।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "ভেকুয়াম বুদবুদ",
+                "icon": "🫧"
+              },
+              {
+                "text": "ভৌত নিয়ম পতন",
+                "icon": "💥"
+              },
+              {
+                "text": "নতুন মহাবিশ্ব",
+                "icon": "🌌"
+              }
+            ],
+            "on": [
+              "সেই",
+              "পদার্থবিজ্ঞানের",
+              "যাবে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "পরমাণুর গঠন ভেঙে পড়বে,",
+            "query": "atomic nucleus animation",
+            "other": "subatomic particle model",
+            "view": "close",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "নক্ষত্রগুলো জ্বলে উঠবে না,",
+            "shot": "planet",
+            "body": "sun",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "জীবন তো দূরের কথা, বস্তুর কোনো অস্তিত্বই থাকবে না।",
+            "query": "arid dry cracked desert",
+            "other": "dead barren wasteland",
+            "view": "top",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এটি কোনো আগ্নেয়গিরির অগ্নুৎপাত বা গ্রহাণুর আঘাতের মতো নয়।",
+            "query": "Kilauea volcano eruption lava",
+            "label": "কিলাউয়েয়া",
+            "other": "volcano glowing lava flow",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কিছুই বুঝতে পারবেন না,",
+            "query": "human brain MRI scan",
+            "other": "brain scan medical imaging",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "কারণ আপনার মস্তিষ্ক গঠনের আগে যে সংকেতগুলো প্রয়োজন, তা মুহূর্তেই বিলুপ্ত হয়ে যাবে।",
+            "query": "neuron synapse firing microscope",
+            "other": "neural network brain activity",
+            "view": "close",
+            "pace": "fast",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "বিজ্ঞানীরা মনে করেন, এমন ঘটনার সম্ভাবনা অত্যন্ত কম।",
+            "show": "share",
+            "value": 1.0,
+            "display": "১%",
+            "label": "সম্ভাবনা",
+            "on": [
+              "বিজ্ঞানীরা",
+              "কম"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "হয়তো আগামী বিলিয়ন বছরেও এটি ঘটবে না।",
+            "show": "clock",
+            "display": "১০০ কোটি বছর",
+            "label": "প্রত্যাশিত সময়",
+            "on": [
+              "হয়তো",
+              "বছর"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "তবে তাত্ত্বিকভাবে মহাবিশ্বের এই মৃত্যু অসম্ভব নয়।",
+            "shot": "black_hole",
+            "victim": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "আমাদের পরিচিত মহাবিশ্বের প্রতিটি নক্ষত্র, গ্রহ আর আপনার অস্তিত্ব এক বিশাল অনিশ্চয়তার সুতোয় ঝুলে আছে।",
+            "shot": "galaxy",
+            "place": true
+          },
+          {
+            "type": "footage",
+            "say": "এই অজানা বিপদটি কি মহাবিশ্বের জন্য অনিবার্য পরিণতি বলে আপনার মনে হয়?",
+            "query": "Earth atmosphere edge space",
+            "other": "planet Earth curved horizon",
+            "view": "reveal",
+            "mark": "question",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "মুহূর্তেই ধ্বংস মহাবিশ্ব?",
+          "badge": "৩,০০,০০০ কিমি/সে",
+          "body": "galaxy",
+          "strong": "ধ্বংস",
+          "picture": "expanding cosmic bubble",
+          "scene": {
+            "shot": "explosion",
+            "body": "galaxy"
+          }
+        },
+        "thumbnail2": {
+          "text": "মিথ্যে স্থিতিশীল বিশ্ব!",
+          "badge": "ভেকুয়াম ডিকে",
+          "body": "earth",
+          "strong": "মিথ্যে",
+          "picture": "Higgs field collapse",
+          "scene": {
+            "shot": "black_hole",
+            "victim": "earth"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Willow and the Light",
+        "credits": [
+          "NASA, ESA, J. Mack, and J. Madrid et al. (CC BY 4.0), Clusters within clusters - Coma Cluster",
+          "CTIO/NOIRLab/DOE/NSF/AURA Image Processi (CC BY 4.0), Coma Cluster (noirlab2420a)",
+          "NASA Goddard Photo and Video (NASA Goddard Space Flight Center) (CC BY 2.0), Fermi Detects 'Shocking' Surprise from Supernova's Little Cousin -HD V",
+          "Bengt Nyman  from Vaxholm, Sweden (CC BY 2.0), Peter W. Higgs (50372668271) (cropped)",
+          "Randy Storey  from Victoria, Canada (CC BY 2.0), Inviting rope swing at placid Chickadee Lake",
+          "Grand Canyon National Park (CC BY 2.0), Grand Canyon Greenland Lake (NR) 0282 (589846",
+          "NASA's James Webb Space Telescope  from  (CC BY 2.0), A FEAST for the eyes (M51 Whirlpool Galaxy) (",
+          "Dustin Lang and SDSS Collaboration (CC BY 4.0), A Young Mammoth Cluster of Galaxies Sighted i",
+          "NOIRLab/AURA/ NSF (CC BY 4.0), Cluster of galaxies in Coma Berenices (noao-0",
+          "el Jundi B, Pfeiffer K, Homberg U (CC BY 2.5), A-Distinct-Layer-of-the-Medulla-Integrates-Sky-Compass-Signals-in-the-",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 2,
+        "photo_sites": []
       },
       "script_msg_id": 983,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 990,
+      "video_file_id": "BAACAgUAAxkDAAID3mszmcsp_0Jmuq0p8su4fZraTe8mAAJMJAACfcqhVRN80GdCnGe1PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-29T08:11:56+00:00",
-        "tries": 2
-      }
+        "tries": 2,
+        "file_id": "CQACAgUAAxkDAAID22szfqZgi9sfD8R2gPJjeTYqKYvPAAINJAACfcqhVf91E0BbBgrTPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAID22szfqZgi9sfD8R2gPJjeTYqKYvPAAINJAACfcqhVf91E0BbBgrTPQQ",
+      "video_run": "52492553722",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAID32szmc3sIC5iYbuJ1Oe3rqow1nC3AAJNJAACfcqhVdSVwRyAHkpCPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAID4Gszmc5fzP_UEFKy8mnN_TWrl_DoAAJOJAACfcqhVejMR19UuWa-PQQ"
     },
     "62": {
       "id": "62",
