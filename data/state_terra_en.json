@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235230,
-  "next_job_id": 43,
+  "next_job_id": 44,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -43,14 +43,10 @@
     "The subterranean lightning of the Zaire River",
     "The Fish with a Transparent Head",
     "The Everlasting Whirlpool of Saltstraumen",
-    "The Exploding Sandbox Tree"
+    "The Exploding Sandbox Tree",
+    "The Growing Stones of Romania (Trovants)"
   ],
   "slots_done": {
-    "2026-12-22": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-23": [
       "06:20",
       "11:20",
@@ -80,6 +76,9 @@
       "06:20",
       "11:20",
       "16:20"
+    ],
+    "2026-12-29": [
+      "06:20"
     ]
   },
   "jobs": {
@@ -14607,6 +14606,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIBzWsyZ7GlSHF2gvcPUU5GSjZbDKdlAAJ6IQACQpOQVQoZvUZMc40QPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIBzmsyZ7JhnAxpDPLUrZZzsIUFNivWAAJ7IQACQpOQVcJGi6ds9N9YPQQ"
+    },
+    "43": {
+      "id": "43",
+      "status": "cloning",
+      "created": "2026-12-29T00:26:04+00:00",
+      "script": {
+        "topic": "The Growing Stones of Romania (Trovants)",
+        "nearest": "The moving rocks of Death Valley (Sailing Stones)",
+        "repeat": "no",
+        "titles": [
+          "Why Do These Romanian Stones Grow After It Rains?",
+          "These Strange Stones Swell and Give Birth in Rain",
+          "The Bizarre Living Rocks of Costesti"
+        ],
+        "thumbnail_ideas": [
+          "A massive bulbous trovant stone swelling in wet mud with visible tree-like rings, text: 'THEY ARE GROWING'",
+          "A person's hand holding a small round baby stone beside a giant fifteen-foot boulder, text: 'ALIVE OR STONE?'"
+        ],
+        "script": "You step into a quiet Romanian valley after a sudden downpour, and the heavy boulders around your boots are swelling like rising dough. These gray, rounded rocks do not just sit in the mud; they expand, sprout bulbous limbs, and break off baby stones. How can a solid chunk of rock grow without being alive? To find the answer, you have to crack one open with a hammer. You find no muscle, cells, or plant roots inside. Instead, you see smooth circular rings, wrapped tightly around a hard center like the rings inside an ancient oak tree. Six million years ago, massive earthquakes churned up sandy sediment under a prehistoric sea. Violent shockwaves pressed sand grains and mineral water into dense, round clumps. Over millions of years, the ocean vanished, leaving these cement pockets buried in dry sand. Rainwater is what wakes them up today. When heavy storm clouds dump water across the valley, liquid soaks through the sandstone's microscopic pores. This water carries dissolved calcium carbonate, the exact same chalky mineral that coats the inside of your kitchen kettle. Inside the rock, the mineral strikes the dense core and rapidly turns into solid crystal. As new crystals crowd into the tiny gaps, they push against surrounding sand grains with intense mechanical force. This internal pressure drives outward from the middle, forcing the rock's outer shell to slowly bulge forward. The rock expands much like a hard ball of dough puffing up inside a warm oven. Weak spots on the surface crack open under the pressure and sprout heavy, round knobs. Each new storm pumps more minerals into the knob, swelling it until its own weight snaps it free. The fragment drops to the dirt, soaks up rainwater, and starts swelling as a brand new stone. Some begin as tiny pebbles smaller than a button on your shirt. After centuries of soaking, they turn into monsters measuring fifteen feet across and weighing several tons. That is wider than a city bus lane and heavier than a family car. They grow about two inches every twelve hundred years, which is slower than the tick of deep time, yet they are reshaping this whole valley. If you picked up one of these growing stones, would you take it home?",
+        "description": "In a quiet valley in Romania, bizarre boulders called trovants appear to grow, multiply, and sprout limbs every time it rains. Discover the seismic history and crystal chemistry that allow solid sandstone to swell from tiny pebbles into multi-ton giants. Learn how six million years of geological pressure created one of Earth's strangest natural wonders.",
+        "tags": [
+          "trovants",
+          "romania",
+          "geology",
+          "growing stones",
+          "costesti",
+          "earth science",
+          "nature mysteries",
+          "minerals",
+          "natural wonders",
+          "sandstone"
+        ],
+        "image_queries": [
+          "Costesti Romania",
+          "Trovant stones",
+          "Trovant cross section",
+          "tree growth rings",
+          "earthquake fissure",
+          "ancient seabed rock",
+          "rainstorm puddle",
+          "calcium carbonate crystals",
+          "sandstone concretion",
+          "bulbous trovant",
+          "giant trovant boulder",
+          "Trovants Museum Romania"
+        ],
+        "title": "Why Do These Romanian Stones Grow After It Rains?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Concretion"
+        ]
+      },
+      "script_msg_id": 467,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T00:26:06+00:00"
+      }
     }
   },
   "learned": 739974
