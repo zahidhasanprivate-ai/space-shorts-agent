@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182673,
-  "next_job_id": 46,
+  "next_job_id": 47,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -46,14 +46,10 @@
     "Gliese 436 b: The Burning Ice Planet",
     "The mystery of the green flashes at sunset",
     "The hexagonal storm on Saturn",
-    "The lonely ice volcano Ahuna Mons on dwarf planet Ceres"
+    "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
+    "The mystery of the cosmic dawn and the first stars"
   ],
   "slots_done": {
-    "2026-12-23": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-24": [
       "06:15",
       "11:15",
@@ -83,6 +79,9 @@
       "05:15",
       "10:15",
       "15:15"
+    ],
+    "2026-12-30": [
+      "05:15"
     ]
   },
   "jobs": {
@@ -15236,6 +15235,70 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICFGsztLdc6GpdhGXIR4mnNCOwq4jIAAIKIwACvG-gVeL-MLZFb9_RPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICFWsztLlDYxFe7WWpH6QmNslZNI02AAILIwACvG-gVbBeO22peoJTPQQ"
+    },
+    "46": {
+      "id": "46",
+      "status": "cloning",
+      "created": "2026-12-29T23:18:49+00:00",
+      "script": {
+        "topic": "The mystery of the cosmic dawn and the first stars",
+        "nearest": "The mystery of the cosmic lithium problem",
+        "repeat": "no",
+        "titles": [
+          "What did the universe look like when the first stars ignited?",
+          "The universe stayed dark for 400 million years",
+          "Revealing the birth of the first stars in our universe"
+        ],
+        "thumbnail_ideas": [
+          "First star igniting in dark gas, 'Cosmic Dawn'",
+          "Glowing clouds of hydrogen, 'Dark Universe'"
+        ],
+        "script": "The universe was once a perfectly black room for 400 million years. How did it suddenly burst into light? Imagine a vast, silent ocean of cold hydrogen gas filling every corner of space. This gas is so thin you could fit a city block's worth of atoms into the space of a single coffee cup. Gravity begins to pull this invisible mist into dense, growing clumps. These clumps get heavier, and their weight squeezes the gas tighter. This squeezing creates immense pressure, forcing the hydrogen atoms to collide and heat up. Think of a bicycle pump getting hot as you force air into a tire. The core of this gas clump reaches 10 million degrees Celsius. At this heat, atoms fuse together and release a flood of energy. A single, massive star ignites like a spark in the dark. It is 100 times larger than our Sun and shines with a light 1 million times brighter. Soon, millions of these stars pop into existence like city lights flickering on at dusk. This is the Cosmic Dawn. This light finally slams into the surrounding hydrogen fog. It strips electrons away and turns the opaque mist into transparent plasma. The universe is now see-through for the first time. We can finally peer across these vast distances using our largest telescopes. We are catching the fading glow of those first ancient suns. They were the architects that built the galaxies we live in today. These stars lived fast and died in violent explosions, seeding the universe with the building blocks for planets. Without those first giants, there would be no Earth and no you. You are literally made of the ashes of that first stellar fire. When you look at the night sky, you are looking back at the wreckage of our own birth. Does it make you feel smaller or more connected to know you are made of stardust?",
+        "description": "Discover the story of the Cosmic Dawn, the moment the very first stars ignited to end the dark ages of the early universe. Learn how cold hydrogen gas transformed into the first light that paved the way for all life today.",
+        "tags": [
+          "astronomy",
+          "cosmic dawn",
+          "first stars",
+          "early universe",
+          "space",
+          "hydrogen",
+          "big bang",
+          "stardust",
+          "science",
+          "astrophysics",
+          "universe",
+          "evolution of stars"
+        ],
+        "image_queries": [
+          "outer space",
+          "hydrogen gas clouds",
+          "gravity simulation",
+          "compressed gas",
+          "bicycle pump",
+          "fusion reaction",
+          "massive star",
+          "bright light",
+          "star cluster",
+          "galaxy formation",
+          "supernova explosion",
+          "night sky"
+        ],
+        "title": "What did the universe look like when the first stars ignited?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/MoM-BH*-1",
+          "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
+        ]
+      },
+      "script_msg_id": 538,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T23:18:51+00:00"
+      }
     }
   },
   "reading": {
