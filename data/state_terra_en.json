@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235234,
-  "next_job_id": 46,
+  "next_job_id": 47,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -46,14 +46,10 @@
     "The Exploding Sandbox Tree",
     "The Growing Stones of Romania (Trovants)",
     "The Living Rainbow of Grand Prismatic Spring",
-    "The Giant Ice Blades of the Atacama (Penitentes)"
+    "The Giant Ice Blades of the Atacama (Penitentes)",
+    "The Plasma-Blasting Pistol Shrimp"
   ],
   "slots_done": {
-    "2026-12-23": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-24": [
       "06:20",
       "11:20",
@@ -83,6 +79,9 @@
       "05:20",
       "10:20",
       "15:20"
+    ],
+    "2026-12-30": [
+      "05:20"
     ]
   },
   "jobs": {
@@ -15759,6 +15758,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB72szs7r8hUQVbg34_jgWUd3P3UZcAAJAJQACQpOYVXVH3nt-rwuIPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB8Gszs7sJRyHG-aiyJLZ9IVbirbkeAAJBJQACQpOYVcG-raIIzIo9PQQ"
+    },
+    "46": {
+      "id": "46",
+      "status": "cloning",
+      "created": "2026-12-29T23:22:00+00:00",
+      "script": {
+        "topic": "The Plasma-Blasting Pistol Shrimp",
+        "nearest": "The Fish with a Transparent Head",
+        "repeat": "no",
+        "titles": [
+          "How Does This Tiny Shrimp Shoot Hotter Than Lava?",
+          "The Pinky-Sized Shrimp That Strikes at 4,700 Degrees",
+          "The Living Underwater Pistol of the Ocean Floor"
+        ],
+        "thumbnail_ideas": [
+          "A magnified pistol shrimp claw snapping shut with a bright glowing plasma bubble underwater, and bold text 'HOTTER THAN LAVA'.",
+          "Extreme close-up of a pistol shrimp cocking its giant claw with a visible underwater shockwave ring, and bold text 'LIVING WEAPON'."
+        ],
+        "script": "A tiny creature resting on a shallow coral reef can strike with the heat of the sun using only its bare hand. How does an animal no larger than your pinky finger create underwater explosions hotter than molten lava? The creature is the pistol shrimp, measuring just four centimeters long. On one side of its body hangs a single enormous claw, weighing almost half of its entire body. You might expect this claw to pinch, yet it never touches its prey. Instead, the shrimp cocks open the movable half of the claw like a spring-loaded trigger. Small muscle locks hold it back until tension builds up. When the shrimp releases the lock, the hammer snaps shut in less than one millisecond. That is ten thousand times faster than the blink of an eye, moving with an acceleration greater than a bullet fired from a handgun. This violent snap forces out a jet of water traveling at more than one hundred kilometers per hour. Now the real magic begins inside the sea. As the jet shoots forward, the surrounding water cannot fill the empty space fast enough. The pressure drops instantly below the water's boiling point. This sudden vacuum tears the ocean apart, forming a tiny pocket of steam known as a cavitation bubble. The bubble grows for only a microsecond before the heavy ocean water pushes back. Millions of water molecules rush inward from every direction at supersonic speed to crush the bubble flat. When a bubble collapses this fast, all its trapped energy shrinks into a microscopic pinpoint. The air inside gets squeezed so hard that its temperature surges to over four thousand seven hundred degrees Celsius. That is four times hotter than glowing volcanic lava, and nearly matches the outer face of the Sun. The collapsing bubble produces a flash of light called sonoluminescence, alongside a thunderous shockwave reaching two hundred and ten decibels. That blast is louder than a commercial passenger jet roaring down a runway right beside your ears. During World War Two, thousands of these clicking shrimp actually blinded naval sonar across entire harbors. The shockwave hits nearby crabs like an invisible sledgehammer, knocking them unconscious in an instant so the shrimp can drag them into its burrow. Would you dare hold this living weapon in the palm of your hand?",
+        "description": "Discover the incredible physics behind the pistol shrimp, an ocean creature no bigger than your pinky finger that shoots shockwaves hotter than molten lava. Learn how a snap of its giant claw generates cavitation bubbles, flashes of light, and deafening blasts under the sea.",
+        "tags": [
+          "pistol shrimp",
+          "snapping shrimp",
+          "ocean mysteries",
+          "marine biology",
+          "cavitation bubble",
+          "sonoluminescence",
+          "strange animals",
+          "nature documentary",
+          "deep sea creatures",
+          "physics of nature"
+        ],
+        "image_queries": [
+          "pistol shrimp",
+          "coral reef",
+          "pistol shrimp claw",
+          "pistol shrimp claw open",
+          "bullet fired muzzle flash",
+          "underwater water jet",
+          "cavitation bubble",
+          "cavitation bubble collapse",
+          "volcanic lava flow",
+          "sonoluminescence flash",
+          "submarine sonar",
+          "shore crab underwater"
+        ],
+        "title": "How Does This Tiny Shrimp Shoot Hotter Than Lava?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cavitation",
+          "https://en.wikipedia.org/wiki/List_of_organisms_named_after_famous_people_(born_1950–1974)"
+        ]
+      },
+      "script_msg_id": 501,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-29T23:22:01+00:00"
+      }
     }
   },
   "learned": 739974
