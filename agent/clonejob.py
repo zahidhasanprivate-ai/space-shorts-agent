@@ -165,7 +165,7 @@ def prepare(outdir: Path) -> None:
         run(["ffmpeg", "-nostdin", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(gap)])
         lst = work / "tts.txt"
         lst.write_text("".join(f"file '{p.resolve()}'\nfile '{gap.resolve()}'\n" for p in parts))
-        joined = ct.usual_pace(run_concat(lst, work / "tts_joined.wav"), text, work / "tts_paced.wav")
+        joined = run_concat(lst, work / "tts_joined.wav")
         # a Short is at most 3 minutes: speed up the reading itself if it is too long (cleaner than later)
         length = duration(joined)
         if length > MAX_SOURCE:
