@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235232,
+  "telegram_offset": 749235233,
   "next_job_id": 46,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -14943,7 +14943,7 @@
     },
     "44": {
       "id": "44",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T05:20:44+00:00",
       "script": {
         "topic": "The Living Rainbow of Grand Prismatic Spring",
@@ -15422,7 +15422,7 @@
       "script_msg_id": 479,
       "video_msg_id": 483,
       "video_file_id": "BAACAgUAAxkDAAIB42szfxvAVyGTIkzygmYiyaU0AAHOawACkiQAAkKTmFW94yaW5d8pIz0E",
-      "youtube_id": null,
+      "youtube_id": "nzmvkmHfc3s",
       "parts": [],
       "part_voices": {},
       "clone": {
