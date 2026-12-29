@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235231,
+  "telegram_offset": 749235232,
   "next_job_id": 44,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -14609,7 +14609,7 @@
     },
     "43": {
       "id": "43",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T00:26:04+00:00",
       "script": {
         "topic": "The Growing Stones of Romania (Trovants)",
@@ -14922,7 +14922,7 @@
       "script_msg_id": 467,
       "video_msg_id": 471,
       "video_file_id": "BAACAgUAAxkDAAIB12szKeDDBS3WA-RcyDYr2GRYuSkTAAIjIwACQpOYVfqOUHBnZ6ElPQQ",
-      "youtube_id": null,
+      "youtube_id": "NmvRqYAr6gA",
       "parts": [],
       "part_voices": {},
       "clone": {
