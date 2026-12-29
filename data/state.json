@@ -15520,7 +15520,7 @@
     },
     "60": {
       "id": "60",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T00:13:45+00:00",
       "script": {
         "topic": "The Mystery of the Tunguska Event",
@@ -15566,18 +15566,308 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Tunguska_event",
           "https://en.wikipedia.org/wiki/Tunguska_event_in_fiction"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Siberian taiga wide",
+            "label": "সাইবেরিয়া",
+            "view": "wide",
+            "pace": "fast",
+            "say": "১৯০৮ সালের ৩০ জুন সকালে",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 1000.0,
+            "ref_value": 100.0,
+            "display": "১০০০°C",
+            "ref_display": "১০০°C",
+            "label": "অগ্নিনির্বারক",
+            "ref_label": "ফুটন্ত জল",
+            "say": "সাইবেরিয়ার আকাশে সূর্যের চেয়েও উজ্জ্বল এক আগুনের গোলক ফাটে,"
+          },
+          {
+            "type": "footage",
+            "query": "fallen pine forest aerial",
+            "label": "ধ্বংসস্তূপ",
+            "view": "top",
+            "pace": "fast",
+            "say": "আর নিমেষেই মাটির সাথে মিশে যায় আট কোটি পাইন গাছ।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "taiga crater aerial",
+            "label": "বনের কেন্দ্র",
+            "view": "wide",
+            "pace": "fast",
+            "say": "কিন্তু বিজ্ঞানীদের সবচেয়ে বড় ধাক্কা দিয়েছিল ধ্বংসস্তূপের কেন্দ্র:",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "items": [
+              {
+                "label": "বনের ক্ষেত্রফল",
+                "value": 2000.0,
+                "display": "২০০০ বর্গকিমি"
+              }
+            ],
+            "say": "দুই হাজার বর্গকিলোমিটার বন ধ্বংস হলেও সেখানে কোনো আঘাতের গর্ত বা ক্রেটার ছিল না কেন?",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "flames burning forest",
+            "label": "আগুন",
+            "view": "close",
+            "say": "বিস্ফোরণের ধাক্কায় ষাট কিলোমিটার দূরের এক কৃষকের গায়ের জামা উত্তাপে জ্বলে ওঠার উপক্রম হয়েছিল।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "seismograph needle recording",
+            "label": "ভূকম্পন",
+            "view": "close",
+            "say": "সেই কম্পন লন্ডনের ভূকম্পন যন্ত্রে ধরা পড়ে",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "shockwave ripple animation",
+            "label": "শকওয়েভ",
+            "view": "wide",
+            "say": "এবং বাতাসের শকওয়েভ পুরো পৃথিবী দুইবার চক্কর দেয়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "earth",
+            "ratio": 7.0,
+            "small_label": "ঢাকা শহর",
+            "big_label": "ধ্বংসপ্রাপ্ত বন",
+            "say": "ধ্বংস হওয়া বনের আয়তন ছিল দুই হাজার একশো পঞ্চাশ বর্গকিলোমিটার, যা ঢাকা শহরের আয়তনের প্রায় সাত গুণ।"
+          },
+          {
+            "type": "footage",
+            "query": "scientist in taiga",
+            "label": "বিজ্ঞানীর অন্বেষণ",
+            "view": "wide",
+            "say": "১৯২৭ সালে বিজ্ঞানী লিওনিদ কুলিক সেখানে পৌঁছে ভেবেছিলেন অ্যারিজোনার মতো সুবিশাল এক গর্ত দেখতে পাবেন।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "বায়ুর চাপ",
+            "out_label": "অভ্যন্তরীণ শক্তি",
+            "wins": "in",
+            "say": "গর্তের বদলে তিনি দেখলেন, বিস্ফোরণের কেন্দ্রবিন্দুতে গাছগুলো ডালপালা হারিয়ে ছালহীন বিশালাকার টেলিফোন খাম্বার মতো সোজা দাঁড়িয়ে আছে!",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "fallen trees radial pattern",
+            "label": "উপড়ে যাওয়া গাছ",
+            "view": "top",
+            "say": "আর চারপাশের লক্ষ লক্ষ গাছ বাইরের দিকে মুখ করে উপড়ে পড়ে প্রজাপতির ডানার মতো নকশা তৈরি করেছে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "meteorite impact concept",
+            "label": "মহাজাগতিক পাথর",
+            "view": "wide",
+            "say": "এই রহস্যের সমাধান লুকানো ছিল বাতাসের সাথে মহাজাগতিক পাথরের এক ভয়াবহ যুদ্ধে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "travel",
+            "vehicle": "light",
+            "say": "মহাকাশ থেকে প্রায় পঞ্চাশ মিটার চওড়া একটি পাথুরে গ্রহাণু ঘণ্টায় চুয়ান্ন হাজার কিলোমিটার গতিতে বায়ুমণ্ডলে ঢুকে পড়ে।"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "বায়ুর চাপ",
+            "out_label": "উত্তাপ",
+            "wins": "in",
+            "on": [
+              "গতি",
+              "বাতাস"
+            ],
+            "say": "গতি এত তীব্র ছিল যে সামনের বাতাস সরে যাওয়ার পথ পায়নি।",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 24000.0,
+            "ref_value": 5000.0,
+            "display": "২৪০০০°C",
+            "ref_display": "৫০০০°C",
+            "label": "বায়ুর তাপমাত্রা",
+            "ref_label": "সূর্যের পৃষ্ঠ",
+            "on": [
+              "চব্বিশ",
+              "সূর্যের"
+            ],
+            "say": "বাতাসের তাপমাত্রা পৌঁছে গিয়েছিল প্রায় চব্বিশ হাজার ডিগ্রি সেলসিয়াসে, যা সূর্যের পৃষ্ঠের চেয়ে চার গুণ বেশি উত্তপ্ত।"
+          },
+          {
+            "type": "footage",
+            "query": "melting metal glowing",
+            "label": "গলে যাওয়া",
+            "view": "close",
+            "say": "প্রচণ্ড ঘর্ষণে গ্রহাণুর সামনের অংশ গলতে থাকে আর বাতাসের চাপ তাকে চ্যাপ্টা করতে শুরু করে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "atmosphere upper layer",
+            "label": "বায়ুমণ্ডল",
+            "view": "wide",
+            "say": "মাটিতে পৌঁছানোর আগেই, ভূপৃষ্ঠ থেকে আট কিলোমিটার উঁচুতে বাতাসের বাধায় পাথরটি হঠাৎ চূর্ণবিচূর্ণ হয়ে যায়।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "পাথরের প্রবেশ",
+                "icon": "☄️"
+              },
+              {
+                "text": "বায়ুর বাধা",
+                "icon": "💨"
+              },
+              {
+                "text": "এয়ারবার্স্ট",
+                "icon": "💥"
+              }
+            ],
+            "say": "মুহূর্তে জমা সমস্ত শক্তি বারো মেগাটন টিএনটির মতো বাতাসে বিস্ফোরিত হয়, যা হিরোশিমার বোমার চেয়ে আটশো গুণ বেশি শক্তিশালী।"
+          },
+          {
+            "type": "footage",
+            "query": "nuclear airburst flash",
+            "label": "এয়ারবার্স্ট",
+            "view": "wide",
+            "say": "আকাশে ঘটা এই ‘এয়ারবার্স্ট’-এর কারণেই মাটিতে কোনো গভীর গর্ত বা খাদ তৈরি হতে পারেনি।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "downburst wind storm forest",
+            "label": "বায়ুর ধাক্কা",
+            "view": "wide",
+            "say": "উপর থেকে আছড়ে পড়া বাতাসের তীব্র ধাক্কা নিচের গাছগুলোর ডালপালা ভেঙে দেয়, আর চারপাশের বনকে সোজা মাটিতে শুইয়ে ফেলে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Siberian taiga autumn",
+            "label": "তুঙ্গুস্কা বন",
+            "view": "wide",
+            "pace": "slow",
+            "say": "তুঙ্গুস্কা প্রমাণ করেছে, মহাকাশের ঘাতক পাথর মাটিতে না পৌঁছেও শুধু বাতাসের চাপেই ধ্বংসের তাণ্ডব চালাতে পারে।",
+            "body": "asteroid",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "modern city night lights",
+            "label": "বড় শহর",
+            "view": "wide",
+            "pace": "slow",
+            "say": "আজকের দিনে এমন একটি মহাজাগতিক বিস্ফোরণ কোনো বড় শহরের ওপর ঘটলে মানবজাতি তা কীভাবে সামলাবে বলে আপনি মনে করেন?",
+            "body": "asteroid",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "আকাশে মহাবিস্ফোরণ!",
+          "badge": "১২ মেগাটন",
+          "body": "asteroid",
+          "strong": "মহাবিস্ফোরণ",
+          "picture": "meteor explosion",
+          "scene": {
+            "shot": "planet",
+            "body": "asteroid"
+          }
+        },
+        "thumbnail2": {
+          "text": "কোনো গর্ত নেই?",
+          "badge": "২০০০ বর্গকিমি",
+          "body": "earth",
+          "strong": "গর্ত",
+          "picture": "flattened forest",
+          "scene": {
+            "shot": "impact",
+            "body": "earth"
+          }
+        },
+        "mood": "tense",
+        "setting": "forest",
+        "music": "Simplex",
+        "credits": [
+          "Vyacheslav Argenberg (CC BY 4.0), Lake Baikal, Siberian taiga forest, Siberia, ",
+          "~jar{}  from Berkeley, CA (CC BY 2.0), Fallen (8903794101)",
+          "Ram samudrala (CC BY 4.0), Eternal flame falls",
+          "Vyacheslav Argenberg (CC BY 4.0), Lake Baikal, Pine forest, Siberian taiga, Sib",
+          "IvanSergeevGermanovich (CC BY 4.0), Пойдем со мной",
+          "IvanSergeevGermanovich (CC BY 4.0), Марш Марш",
+          "IvanSergeevGermanovich (CC BY 4.0), Почвовед",
+          "Lusyanya (CC BY 4.0), Fallen pines",
+          "Gerry Thomasen  from Nanaimo, Canada (CC BY 2.0), Fallen sentinel (9380477959)",
+          "Vad 7 (CC BY 3.0), 500px photo (89788365)",
+          "Дени Ингилизовски (CC BY-SA 4.0), 83. Боење на пламен.ogg",
+          "Maxim Bilovitskiy (CC BY-SA 4.0), Potassium metal in water.webm",
+          "International Gemini Observatory/NOIRLab (CC BY 4.0), Fireball over Maunakea in 2006 (200626-012912",
+          "Astronomical Institute of the Czech Acad (CC BY 4.0), Zdar nad Sazavou fireball (fireball zdar-cc)",
+          "Vyacheslav Argenberg (CC BY 4.0), Lake Baikal, Siberian mixed taiga forest, Sib",
+          "Vyacheslav Argenberg (CC BY 4.0), Lake Baikal, Siberian mixed forest, Taiga, Si",
+          "International Gemini Observatory/NOIRLab (CC BY 4.0), Fireball Flies Above Gemini North (iotw2602a)",
+          "NOIRLab/AURA/NSF (CC BY 4.0), Fireball from Maunakea (220220-212051-CC)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 972,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 976,
+      "video_file_id": "BAACAgUAAxkDAAID0GszHGvFi1BaLSCvvNny1D3IxYgfAAJOIQACfcqZVdpa6bf5-RAXPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T00:13:47+00:00"
-      }
+        "requested": "2026-12-29T00:13:47+00:00",
+        "file_id": "CQACAgUAAxkDAAIDzmszFGBJK-a92JViUDIXnOAGSE9xAAI_IQACfcqZVUP3xbZzqau2PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIDzmszFGBJK-a92JViUDIXnOAGSE9xAAI_IQACfcqZVUP3xbZzqau2PQQ",
+      "video_run": "52429911307",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAID0WszHGwkrRX4vYkLDXfLpTAR6McwAAJPIQACfcqZVdd35ktLK6diPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAID0mszHG6dVK9br11wiqmVSZYqnlMfAAJQIQACfcqZVdJpblYGSyxuPQQ"
     }
   },
   "settings": {
