@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818189,
+  "telegram_offset": 284818190,
   "next_job_id": 63,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -16317,7 +16317,7 @@
     },
     "62": {
       "id": "62",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T09:17:41+00:00",
       "script": {
         "topic": "NASA DART mission deflecting asteroid Dimorphos",
@@ -16796,7 +16796,7 @@
       "script_msg_id": 985,
       "video_msg_id": 998,
       "video_file_id": "BAACAgUAAxkDAAID5mszsvavaoGyFshOaWvt6K05hM99AAJ4JAACfcqhVfB3tlzPx7ClPQQ",
-      "youtube_id": null,
+      "youtube_id": "hfTBvqCga98",
       "parts": [],
       "part_voices": {},
       "clone": {
