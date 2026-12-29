@@ -563,6 +563,12 @@ def check_clones(state: dict) -> None:
             job["status"] = st.WAITING_VOICE  # until the video is made
             build_video(job, info["file_id"], info.get("message_id"))
             continue
+        if run and run.get("status") == "completed" and run.get("conclusion") == "failure":
+            try:
+                if github.run_again(run):
+                    continue
+            except Exception as e:
+                print(f"could not repeat the failed part: {str(e)[:150]}", flush=True)
         tries = int(job["clone"].get("tries", 0))
         if tries < CLONE_TRIES:  # more tries on its own: the free voice may be used up for a while
             voice = job["clone"]["voice"]
