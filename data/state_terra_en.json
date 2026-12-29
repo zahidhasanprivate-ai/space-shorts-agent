@@ -14609,7 +14609,7 @@
     },
     "43": {
       "id": "43",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T00:26:04+00:00",
       "script": {
         "topic": "The Growing Stones of Romania (Trovants)",
@@ -14655,18 +14655,287 @@
         "title": "Why Do These Romanian Stones Grow After It Rains?",
         "sources": [
           "https://en.wikipedia.org/wiki/Concretion"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Romanian valley hills",
+            "view": "wide",
+            "pace": "slow",
+            "say": "You step into a quiet Romanian valley after a sudden downpour, and the heavy boulders around your boots are swelling like rising dough.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "cement rocks ground",
+            "view": "close",
+            "say": "These gray, rounded rocks do not just sit in the mud; they expand, sprout bulbous limbs, and break off baby stones.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "quake",
+            "items": [
+              {
+                "text": "sandy sediment"
+              },
+              {
+                "text": "shockwaves"
+              },
+              {
+                "text": "dense clumps"
+              }
+            ],
+            "say": "How can a solid chunk of rock grow without being alive?"
+          },
+          {
+            "type": "footage",
+            "query": "hammer hitting rock",
+            "view": "close",
+            "say": "To find the answer, you have to crack one open with a hammer.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rock cross section rings",
+            "view": "close",
+            "say": "You find no muscle, cells, or plant roots inside.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "earthquake sediment",
+                "display": "6M years ago"
+              },
+              {
+                "text": "prehistoric sea pressure",
+                "display": "ancient sea"
+              }
+            ],
+            "say": "Instead, you see smooth circular rings, wrapped tightly around a hard center like the rings inside an ancient oak tree. Six million years ago, massive earthquakes churned up sandy sediment under a prehistoric sea."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "shocks",
+            "out_label": "dense clumps",
+            "wins": "in",
+            "say": "Violent shockwaves pressed sand grains and mineral water into dense, round clumps.",
+            "icon": "🪨"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "ocean vanished",
+                "display": "millions of years"
+              },
+              {
+                "text": "cement pockets",
+                "display": "dry sand"
+              }
+            ],
+            "say": "Over millions of years, the ocean vanished, leaving these cement pockets buried in dry sand."
+          },
+          {
+            "type": "footage",
+            "query": "heavy rain falling",
+            "view": "close",
+            "say": "Rainwater is what wakes them up today.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "storm rain",
+              "icon": "🌧️"
+            },
+            "to": {
+              "text": "sandstone pores",
+              "icon": "🪨"
+            },
+            "label": "soaks through",
+            "say": "When heavy storm clouds dump water across the valley, liquid soaks through the sandstone's microscopic pores."
+          },
+          {
+            "type": "footage",
+            "query": "calcium carbonate chalk",
+            "view": "close",
+            "say": "This water carries dissolved calcium carbonate, the exact same chalky mineral that coats the inside of your kitchen kettle.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "minerals",
+              "icon": "💧"
+            },
+            "to": {
+              "text": "dense core",
+              "icon": "⚪"
+            },
+            "label": "crystal growth",
+            "say": "Inside the rock, the mineral strikes the dense core and rapidly turns into solid crystal."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "crystals",
+            "out_label": "sand grains",
+            "wins": "out",
+            "say": "As new crystals crowd into the tiny gaps, they push against surrounding sand grains with intense mechanical force.",
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "query": "rock bulges surface",
+            "view": "close",
+            "say": "This internal pressure drives outward from the middle, forcing the rock's outer shell to slowly bulge forward.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "dough puffing oven",
+            "view": "close",
+            "say": "The rock expands much like a hard ball of dough puffing up inside a warm oven.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "rock surface cracking",
+            "view": "close",
+            "say": "Weak spots on the surface crack open under the pressure and sprout heavy, round knobs.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "stone swelling mineral",
+            "view": "close",
+            "say": "Each new storm pumps more minerals into the knob, swelling it until its own weight snaps it free.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "stone falling dirt",
+            "view": "close",
+            "say": "The fragment drops to the dirt, soaks up rainwater, and starts swelling as a brand new stone.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "tiny pebble on ground",
+            "view": "close",
+            "say": "Some begin as tiny pebbles smaller than a button on your shirt.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "After centuries of soaking, they turn into monsters measuring fifteen feet across and weighing several tons.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "match": "15 feet",
+            "say": "measuring fifteen feet across",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "city bus lane",
+                "value": 8.0,
+                "display": "8 feet"
+              },
+              {
+                "label": "growing stone",
+                "value": 15.0,
+                "display": "15 feet"
+              }
+            ],
+            "say": "That is wider than a city bus lane and heavier than a family car."
+          },
+          {
+            "type": "body",
+            "say": "They grow about two inches every twelve hundred years, which is slower than the tick of deep time, yet they are reshaping this whole valley.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "Romanian valley aerial",
+            "view": "wide",
+            "say": "If you picked up one of these growing stones, would you take it home?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "STORES GROW",
+          "badge": "15 feet across",
+          "body": "earth",
+          "strong": "GROW",
+          "picture": "trovant stone"
+        },
+        "thumbnail2": {
+          "text": "ALIVE OR STONE",
+          "badge": "2 inches per 1,200 years",
+          "body": "earth",
+          "strong": "STONE",
+          "picture": "grey rounded rock"
+        },
+        "mood": "mystery",
+        "setting": "cave",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Jeremy  from Sydney, Australia (CC BY 2.0), Chalk (25800474082)",
+          "Viorel Marcu (CC BY 3.0), Costesti, Romania - panoramio (10)",
+          "Viorel Marcu (CC BY 3.0), Costesti, Romania - panoramio (5)",
+          "Mike Beauregard  from Nunavut, Canada (CC BY 2.0), Once Crackling Hot (3006328693)",
+          "James St. John (CC BY 2.0), Azurite-kaolinite 1 (32878789928)",
+          "Rae Cho K, Kim Y, Yang P, Cai W, Pan H, Kulak A, Lau J, Kulshreshtha P, Armes S, (CC BY 4.0), Direct-observation-of-mineral–organic-composite-formation-reveals-occl",
+          "Planet maps: Solar System Scope, CC BY 4.0"
         ]
       },
       "script_msg_id": 467,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 471,
+      "video_file_id": "BAACAgUAAxkDAAIB12szKeDDBS3WA-RcyDYr2GRYuSkTAAIjIwACQpOYVfqOUHBnZ6ElPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T00:26:06+00:00"
-      }
+        "requested": "2026-12-29T00:26:06+00:00",
+        "file_id": "CQACAgUAAxkDAAIB1WszIih0xyUhikWgbrNflyr4wBZ8AALcIgACQpOYVR6ZjxEEfFKxPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB1WszIih0xyUhikWgbrNflyr4wBZ8AALcIgACQpOYVR6ZjxEEfFKxPQQ",
+      "video_run": "52437645061",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB2GszKeI07oaCRNQPHM_C7JWo4IoxAAIkIwACQpOYVXYyIB8h3nF2PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB2WszKeP1AW8YMYCP6QOBjO1zne5LAAIlIwACQpOYVeCafFlDO9qlPQQ"
     }
   },
   "learned": 739974
