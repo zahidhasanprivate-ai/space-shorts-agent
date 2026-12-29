@@ -13104,7 +13104,7 @@
     },
     "43": {
       "id": "43",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T10:34:14+00:00",
       "script": {
         "topic": "The Frost Flowers of the Arctic Ocean",
@@ -13151,18 +13151,213 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Frost_flower_(sea_ice)",
           "https://en.wikipedia.org/wiki/Frost"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "frost flowers on sea ice",
+            "say": "সমুদ্রের জমে যাওয়া পানির ওপর হুট করে ফুটে ওঠে হাজার হাজার সাদা তুষারের ফুল!",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ice crystal structure close",
+            "say": "আপনি কি কখনো ভেবেছেন, বরফ কেন সাধারণ ফুল বা লতাপাতার মতো আকার ধারণ করে?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "জলীয় বাষ্প",
+            "to_label": "তুষার স্ফটিক",
+            "say": "এই ফুলগুলো আসলে কোনো গাছ নয়, এগুলো তৈরি হয় বাতাস আর চরম ঠান্ডার এক বিশেষ বিক্রিয়ায়।"
+          },
+          {
+            "type": "body",
+            "say": "যখন তাপমাত্রা হিমাঙ্কের অনেক নিচে নেমে যায়, তখন সমুদ্রের ওপরের পাতলা বরফের স্তর থেকে জলীয় বাষ্প ওপরে ওঠে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "still arctic air",
+            "say": "বাতাস যখন একদম স্থির থাকে, তখন এই বাষ্প বরফের সংস্পর্শে এসে স্ফটিকের আকার ধারণ করে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "তুষার ফুল",
+                "display": "৩ সেমি",
+                "icon": "❄️",
+                "value": 3.0
+              },
+              {
+                "text": "হাতের তালু",
+                "display": "৮ সেমি",
+                "icon": "✋",
+                "value": 8.0
+              }
+            ],
+            "say": "প্রতিটি ফুল কয়েক সেন্টিমিটার চওড়া হয়, যা আপনার হাতের তালুর চেয়েও ছোট।"
+          },
+          {
+            "type": "footage",
+            "query": "salt crystals on ice",
+            "say": "এই স্ফটিকগুলো আবার প্রচণ্ড লবণাক্ত।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "সমুদ্রের পানি",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "লবণের অণু",
+              "icon": "🧂"
+            },
+            "label": "বাষ্পীভবন",
+            "say": "সমুদ্রের পানির বাষ্প হওয়ার সময় লবণের অণুগুলো এর ভেতরে আটকা পড়ে যায়।"
+          },
+          {
+            "type": "footage",
+            "query": "salty ice structure",
+            "say": "ফলে এই ফুলগুলো সাধারণ বরফের চেয়ে কয়েকগুণ বেশি লবণ ধরে রাখে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "breaking ice crystals",
+            "say": "এগুলো এতই ভঙ্গুর যে, আপনার একটা মৃদু ফু দিলে বা বাতাসের সামান্য ধাক্কা লাগলেই এগুলো ভেঙে চুরমার হয়ে যায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "vast frozen ocean surface",
+            "say": "আপনি যদি সেখানে দাঁড়াতেন, তবে দেখবেন বরফের সাদা গালিচার ওপর যেন কোটি কোটি সাদা ধুলোবালি ছড়িয়ে আছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "কেন এমনটি ঘটে? এর কারণ হলো সুপার-স্যাচুরেশন।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "বাতাসের চেয়ে বরফের উপরিভাগ অনেক বেশি ঠান্ডা থাকায়, জলীয় বাষ্প দ্রুত জমে গিয়ে ফুলের পাপড়ির মতো নকশা তৈরি করে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "steam rising from tea",
+            "say": "এটি অনেকটা আপনার চায়ের কাপ থেকে ওঠা বাষ্পের শীতের সকালে জমে যাওয়ার মতো,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "complex salt pattern",
+            "say": "তবে এখানে লবণের উপস্থিতি একে জটিল এক স্থাপত্যে পরিণত করে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "৪ ঘণ্টা",
+            "label": "স্থায়িত্ব",
+            "say": "এই প্রক্রিয়াটি চলে মাত্র কয়েক ঘণ্টা।"
+          },
+          {
+            "type": "footage",
+            "query": "sunlight melting ice",
+            "say": "যখনই সূর্যের আলো বা বাতাসের গতি বেড়ে যায়, এই ফুলগুলো দ্রুত বাষ্প হয়ে হারিয়ে যায়।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "frost flowers disappearing",
+            "say": "চোখের পলকে তৈরি হয়ে আবার মিলিয়ে যাওয়া এই বরফের ফুলগুলো প্রকৃতির এক ক্ষণস্থায়ী জাদু।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "frost flowers close up",
+            "say": "আপনি কি এর আগে এমন অদ্ভুত বরফের ফুল দেখেছেন?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "বরফ কেন ফুল?",
+          "badge": "কয়েক সেন্টিমিটার",
+          "body": "earth",
+          "strong": "ফুল",
+          "picture": "frost flowers on ice"
+        },
+        "thumbnail2": {
+          "text": "সমুদ্রের বুকে জাদু",
+          "badge": "অত্যন্ত ভঙ্গুর",
+          "body": "earth",
+          "strong": "জাদু",
+          "picture": "ice crystals"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Soaring",
+        "credits": [
+          "Larry-pilot (CC BY 4.0), Eiskristall 03",
+          "IvanSakhno (CC BY 4.0), Crystals Halite on matrix",
+          "brandmaier (CC BY 2.0), Ice Crystal, Flickr",
+          "Aniskov (CC BY 4.0), +ПЕРВЫЙ ИНЕЙ",
+          "Alexey Kljatov (CC BY 2.0), Real snowflake - Flickr - Alexey Kljatov (1)",
+          "Casualj20 (CC BY 4.0), Ice ice baby with snow crystals",
+          "Atmospheric Research,  CSIRO (CC BY 3.0), CSIRO ScienceImage 518 Air Bubbles Trapped in",
+          "Atmospheric Research,  CSIRO (CC BY 3.0), CSIRO ScienceImage 521 Bubbles in Ice",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Phil Dolby (CC BY 2.0), Ice Flowers (20790044151)"
+        ],
+        "ai": 2,
+        "photo_sites": [
+          "Flickr"
         ]
       },
       "script_msg_id": 460,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 466,
+      "video_file_id": "BAACAgUAAxkDAAIB0mszs5jRaWnznmyw0dofYThXgU1iAALiKAACB6WYVTa1FpMrq4xGPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T10:34:16+00:00"
-      }
+        "requested": "2026-12-29T10:34:16+00:00",
+        "file_id": "CQACAgUAAxkDAAIB0GsznHqjVrjOfDkXSmGK4zOoAQLhAAKkKAACB6WYVYX7gzlSml2mPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB0GsznHqjVrjOfDkXSmGK4zOoAQLhAAKkKAACB6WYVYX7gzlSml2mPQQ",
+      "video_run": "52513105431",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB02szs5kwcHzKlUJjRe5qy2bhwKrmAALjKAACB6WYVfZDJQT7x2lnPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB1Gszs5usiuSF3pM3r1Ahj60SJxpkAALkKAACB6WYVbPdUbIXYwKQPQQ"
     }
   },
   "learned": 739974
