@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383669,
-  "next_job_id": 46,
+  "next_job_id": 47,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -46,7 +46,8 @@
     "The bioluminescent forest fungi",
     "The Frost Flowers of the Arctic Ocean",
     "The Black Lava Volcano of Ol Doinyo Lengai",
-    "Frozen Methane Bubbles of Lake Abraham"
+    "Frozen Methane Bubbles of Lake Abraham",
+    "Deep-sea Anglerfish Mating"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -80,8 +81,9 @@
       "15:25"
     ],
     "2026-12-30": [
-      "05:25",
-      "10:25"
+      "04:25",
+      "09:25",
+      "14:25"
     ]
   },
   "jobs": {
@@ -14121,6 +14123,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB62s0uy5xi0xucPiYKuJMg_uq012QAAITIwACop-oVeeTQmmovDVzPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB7Gs0uzDqa-df9CqZLHSHbeAyMRclAAIUIwACop-oVVNRNx03bKIHPQQ"
+    },
+    "46": {
+      "id": "46",
+      "status": "cloning",
+      "created": "2026-12-30T09:05:52+00:00",
+      "script": {
+        "topic": "Deep-sea Anglerfish Mating",
+        "nearest": "The Fish with a Transparent Head",
+        "repeat": "no",
+        "titles": [
+          "সমুদ্রের নিচে পুরুষ মাছ কেন স্ত্রী মাছের অঙ্গ হয়ে যায়?",
+          "গভীর সমুদ্রের কিমাকার অ্যাংলারফিশের বিচিত্র মিলন রহস্য",
+          "অ্যাংলারফিশের শরীরে পুরুষ মাছ যেভাবে সারাজীবনের জন্য বিলীন হয়"
+        ],
+        "thumbnail_ideas": [
+          "A massive dark deep-sea anglerfish with a glowing lure and a tiny male attached to its belly, high contrast underwater background, text: 'শরীর গলে এক!'",
+          "Close-up of a female anglerfish with glowing antenna lure showing a small male fused to her skin, text: 'বিচিত্র মিলন!'"
+        ],
+        "script": "গভীর সমুদ্রের কিমাকার অ্যাংলারফিশের শরীরে পুরুষ মাছটি স্বাধীন প্রাণী হয়ে জন্ম নিলেও, বড় হয়ে সে আস্তে আস্তে অন্য একটি মাছের শরীরের অঙ্গে পরিণত হয়। সূর্যের আলো পৌঁছায় না এমন হাজার মিটার গভীরে, একজন পুরুষ অ্যাংলারফিশ কীভাবে স্ত্রী মাছের সঙ্গে আজীবনের জন্য রক্তে-মাংস মিশে এক হয়ে যায়? আর কেনই বা স্ত্রী মাছের শরীরের রোগ প্রতিরোধ ব্যবস্থা একে শত্রু ভেবে ধ্বংস করে দেয় না? সমুদ্রপৃষ্ঠ থেকে এক কিলোমিটার নিচে নামলে চারপাশের তাপমাত্রা নেমে আসে প্রায় তিন ডিগ্রি সেলসিয়াসে। সেখানে পানির চাপ এত বেশি যে, তা একটি সাধারণ চার চাকার গাড়িকে দুমড়ে-মুচড়ে একটি ছোট ফুটবলের আকারে চ্যাপ্টা করে দিতে পারে। এই অন্ধকারের বিশাল রাজ্যে অ্যাংলারফিশ বাস করে। একটি স্ত্রী অ্যাংলারফিশের দৈর্ঘ্য যদি হয় একটি বড় তরমুজের মতো ত্রিশ সেন্টিমিটার, তবে পুরুষ মাছটি মাত্র এক সেন্টিমিটারের—অর্থাৎ আকারে প্রায় ত্রিশ গুণ ছোট! যেন একজন প্রাপ্তবয়স্ক মানুষের পাশে সামান্য একটি চায়ের কাপ। নিঝুম অন্ধকারে এত বড় সমুদ্রে পুরুষ মাছের পক্ষে সঙ্গীকে খুঁজে পাওয়া লটারির মতো কঠিন। তাই পুরুষ মাছের নাকে থাকে বিশাল ঘ্রাণেন্দ্রিয়, যা দিয়ে সে পানিতে ভেসে থাকা হরমোনের গন্ধ শুঁকে এগোয়। স্ত্রী মাছের মাথায় থাকা আলো দেখে সে সোজাসুজি গিয়ে তার পেটে কামড়ে ধরে। কামড় দেওয়ার পর পুরুষ মাছের মুখ থেকে একধরনের গালানো রস বের হয়। এই রস স্ত্রী মাছের চামড়া এবং পুরুষ মাছের ঠোঁট একবারে গলিয়ে ফেলে। ফলে দুজনের চামড়ার কোষগুলো জোড়া লেগে যায়। অল্প দিনের মধ্যে তাদের সরু রক্তনালীগুলো একসাথে জোড়া লেগে রক্ত চলাচল শুরু করে। এখন স্ত্রী মাছটি খাবার খেলে সেই পুষ্টি রক্তের মাধ্যমে সরাসরি পুরুষ মাছের শরীরে পৌঁছায়। খাবারের চিন্তা ফুরালে পুরুষ মাছটি আর সাঁতার কাটে না। ধীরে ধীরে তার চোখ অন্ধ হয়ে যায়, সাঁতারের পাখনা খসে পড়ে এবং পেটের ভেতরের অঙ্গগুলো গলে মিলিয়ে যায়। কেবল শুক্রাণু তৈরির অঙ্গটুকু টিকে থাকে। সে এখন আর কোনো স্বাধীন মাছ নয়, স্ত্রী মাছের দেহের একটি স্থায়ী অঙ্গে পরিণত হয়েছে। অন্য প্রাণীর অংশ যুক্ত হলে রোগ প্রতিরোধ ব্যবস্থা তাকে পচিয়ে ফেলার কথা। ২০২০ সালের জিন গবেষণায় বিজ্ঞানীরা এক অভাবনীয় সত্য আবিষ্কার করেন। এরা বিবর্তনের ধারায় তাদের প্রধান প্রতিরক্ষাকারী জিনগুলোকেই পুরোপুরি হারিয়ে ফেলেছে। এই প্রতিরোধ দেয়াল না থাকায় স্ত্রী মাছের শরীর পুরুষটিকে নিজেরই শরীরের অংশ হিসেবে মেনে নেয়। সমুদ্রের ঘুটঘুঁটে একাকী জগতে এটিই তাদের বেঁচে থাকার একমাত্র উপায়। প্রকৃতির এই চরম আত্মত্যাগের গল্প আপনাকে কতটা অবাক করল?",
+        "description": "গভীর সমুদ্রের অন্ধকারে বাস করা কিমাকার অ্যাংলারফিশ কীভাবে প্রজননের জন্য দুটি আলাদা দেহকে একটি একক শরীরে পরিণত করে? জানুন তাদের বিচিত্র প্রজনন ও জিনগত বিবর্তনের বৈজ্ঞানিক ব্যাখ্যা।",
+        "tags": [
+          "অ্যাংলারফিশ",
+          "Deep sea anglerfish",
+          "Ocean mystery",
+          "Deep sea creatures",
+          "Bangla science video",
+          "nature wonders",
+          "anglerfish mating",
+          "সমুদ্রের রহস্য"
+        ],
+        "image_queries": [
+          "deep sea anglerfish glow lure",
+          "dark ocean abyssal zone 1000m",
+          "crushed metal high pressure ocean",
+          "female anglerfish size comparison",
+          "male anglerfish close up eyes nostrils",
+          "bioluminescent light deep sea ocean",
+          "anglerfish male biting female skin",
+          "fused tissue skin cells biology microscope",
+          "blood vessels joining connection diagram",
+          "male anglerfish body organ degeneration",
+          "dna genetics lab discovery research",
+          "deep sea anglerfish swimming dark water"
+        ],
+        "title": "সমুদ্রের নিচে পুরুষ মাছ কেন স্ত্রী মাছের অঙ্গ হয়ে যায়?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Anglerfish",
+          "https://en.wikipedia.org/wiki/Deep-sea_fish"
+        ]
+      },
+      "script_msg_id": 498,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-30T09:05:54+00:00"
+      }
     }
   },
   "learned": 739974
