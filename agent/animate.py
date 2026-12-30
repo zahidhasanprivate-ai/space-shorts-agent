@@ -354,7 +354,7 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(parts), "-i", str(audio),
          "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-r", str(config.FPS),
-         "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], timeout=1800)
+         "-c:a", "aac", "-b:a", "256k" if config.WIDE else "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], timeout=1800)
     for n, _, _ in pieces:
         (workdir / f"piece{n:03d}.mkv").unlink(missing_ok=True)
     print(f"  rendered in {time.time() - started:.0f} s, {out.stat().st_size / 1e6:.1f} MB", flush=True)
@@ -520,7 +520,7 @@ def sound_events(data: dict) -> list:
         ev.append((t, name, db))
 
     # the logo arrives in its corner, each video in its own way
-    for at, name, db in LOGO_SOUNDS[data.get("logo_style", 0) % LOGO_STYLES]:
+    for at, name, db in LOGO_SOUNDS[data.get("logo_style", 0) % LOGO_STYLES] if not data.get("logo_still") else ():
         add(at, name, db)
     for i, s in enumerate(data["scenes"]):
         t0, d, kind = s["start"], s["end"] - s["start"], s["type"]
@@ -1134,7 +1134,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
     cinema = not plan.get("end_note")  # greeting cards keep their own look
     if cinema:
-        plan = dict(plan, scenes=countries.place(lead_in(cinematic(plan["scenes"]), plan.get("image_queries"))))
+        plan = dict(plan, scenes=countries.place(lead_in(cinematic(plan["scenes"]), plan.get("image_queries")), set(plan.get("lands_shown") or [])))
     data = timeline(plan, total - end_card)
     data["cinema"] = cinema
     data["duration"] = total
@@ -1147,7 +1147,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     workdir.mkdir(parents=True, exist_ok=True)
     data["logo_style"] = int(plan.get("variant") or 0) % LOGO_STYLES
     style = int(plan.get("variant") or 0) % 1000 + int(plan.get("variant") or 0) // 1000
-    data["style"] = style
+    data["style"] = style  # the look of the letters, the same in every chapter of a long video
+    chapter = int(plan.get("chapter") or 0)
+    data["logo_still"], style = chapter > 0, style + 7 * chapter
     data["topic"] = config.TOPIC
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
     if cinema:
@@ -1259,4 +1261,5 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     except (OSError, KeyError, ValueError, TypeError) as e:
         print(f"  no shot list: {e}", flush=True)
     audio = add_effects(audio, data, workdir)
+    (workdir / "captions.json").write_text(_json.dumps(data["captions"], ensure_ascii=False), encoding="utf-8")
     return render(data, audio, workdir, clips)

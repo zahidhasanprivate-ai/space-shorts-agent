@@ -254,7 +254,8 @@ def _learned(state: dict) -> str:
 def send_new_script(state: dict, quiet: bool = False) -> bool:
     """False if no script could be written (quiet: without telling you, it is tried again soon)."""
     try:
-        script = writer.write_script(state["topics_done"], _sister_topics(), _learned(state))
+        planned, long_ones = _planned(state)
+        script = writer.write_script(state["topics_done"], [*long_ones, *_sister_topics()], planned + _learned(state))
     except writer.WriterError as e:
         print(f"Script writing failed: {e}", flush=True)
         if not quiet:
@@ -844,6 +845,19 @@ def _fit_shorts(voice, strict: bool = False):
     return voice
 
 
+def _planned(state: dict) -> tuple:
+    """(the Shorts topics you approved that are not made yet, as a request to the writer; the topics of the long videos)"""
+    if config.TOPIC != "earth":
+        return "", []
+    from . import longform
+
+    plan, both = longform.here(config.CHANNEL), []
+    for channel in longform.CHANNELS:
+        both += longform.here(channel)["topics_done"]
+    left = [t for t in plan["shorts"] if not writer.same_topic(t, state["topics_done"])]
+    return (f'The owner of the channel has approved these topics; take the first one that is not among those already made: {"; ".join(left[:5])}.\n' if left else ""), both
+
+
 def _sister_topics() -> list:
     """The latest topics of the channel about the same subject in the other language."""
     import json as _json
@@ -961,6 +975,17 @@ def on_button(state: dict, cb: dict) -> None:
         state.setdefault("settings", {})["voice_model"] = "ft" if job_id == "ft" else "base"
         tg.send_message("✅ এখন থেকে " + ("নতুন (আপনার গলায় শেখানো) পদ্ধতিতে" if job_id == "ft" else "আগের পদ্ধতিতে")
                         + " ভয়েস বানাব।")
+        return
+    if action == "long":  # the long videos of the Terra channels have a plan of their own
+        from . import longform
+
+        tg.remove_buttons(msg.get("message_id"))
+        tg.answer_callback(cb["id"], "ঠিক আছে")
+        try:
+            longform.on_button(job_id, arg)
+        except Exception as e:
+            print(f"long video button: {type(e).__name__} {str(e)[:200]}", flush=True)
+            tg.send_message("⚠️ কাজটা এখন করতে পারলাম না, একটু পরে আবার চেষ্টা করুন।", markup=tg.buttons([("🔁 আবার চেষ্টা", cb["data"])]))
         return
     job = state["jobs"].get(job_id)
     tg.remove_buttons(msg.get("message_id"))

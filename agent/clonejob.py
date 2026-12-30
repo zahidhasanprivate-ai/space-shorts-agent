@@ -38,11 +38,18 @@ def _model(state: dict) -> str:
         if (s.get("settings") or {}).get("voice_model"):
             return s["settings"]["voice_model"]
     return "base"
+
+
+def _long(job_id: str) -> bool:
+    """A long 16:9 video (longform.py): its number begins with an L."""
+    return job_id.startswith("L")
+
+
 MAX_SOURCE = 170.0  # seconds of reading that still fit a Short with the end card
 
 
-def _pieces(wav: Path, outdir: Path) -> list:
-    """Cut at the middle of pauses, each piece at most about PIECE seconds."""
+def _pieces(wav: Path, outdir: Path, first: int = 0) -> list:
+    """Cut at the middle of pauses, each piece at most about PIECE seconds. first: the number of the first one."""
     total = duration(wav)
     speech = align.speech_parts(wav)
     gaps = [(a[1] + b[0]) / 2 for a, b in zip(speech, speech[1:])]
@@ -56,7 +63,7 @@ def _pieces(wav: Path, outdir: Path) -> list:
         start = cut
     bounds = [0.0, *cuts, total]
     files = []
-    for i, (a, b) in enumerate(zip(bounds, bounds[1:])):
+    for i, (a, b) in enumerate(zip(bounds, bounds[1:]), first):
         dest = outdir / f"piece{i:02d}.wav"
         run(["ffmpeg", "-nostdin", "-y", "-i", str(wav), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", str(dest)])
         files.append(dest)
@@ -70,6 +77,12 @@ def _state_with(job_id: str) -> dict:
 
     from .github import text_id
 
+    state = st.load()
+    if _long(job_id):
+        from . import longform
+
+        state["jobs"][job_id] = {"id": job_id, "script": longform.script_of(job_id)}
+        return state
     want = os.environ.get("CLONE_TEXT_ID", "").strip()  # the script may just have been corrected: wait for that version
     for _ in range(40):
         state = st.load()
@@ -102,10 +115,10 @@ def _reuse(outdir: Path, target: str, text: str, model: str) -> bool:
             return False
         if not meta.get("shifts"):  # made before the pitch followed the reader
             return False
-        if meta.get("source_seconds", 0) > MAX_SOURCE * 1.05:  # read far too slowly: never again
+        if not _long(target) and meta.get("source_seconds", 0) > MAX_SOURCE * 1.05:  # read far too slowly: never again
             print(f"  the earlier reading is {meta['source_seconds']:.0f} s long: reading anew", flush=True)
             return False
-        wrong = (outdir / "source.wav").exists() and ct.misread(outdir / "source.wav", text, ct.dramatic_style())
+        wrong = not _long(target) and (outdir / "source.wav").exists() and ct.misread(outdir / "source.wav", text, ct.dramatic_style())
         if wrong:
             print(f"  the earlier reading {wrong}: reading anew", flush=True)
             return False
@@ -151,7 +164,18 @@ def prepare(outdir: Path) -> None:
     ref = ct.ai_enhance(ref, work / "ref_studio.wav") or ref
     shutil.copy(ref, outdir / "ref.wav")
 
-    if target:  # a real video: its whole script, read part by part, joined with short breaths
+    chapters = []  # a long video: the number of the first piece of every chapter
+    if target and _long(target):
+        script = state["jobs"][target]["script"]
+        text, said = script["script"], [c["script"] for c in script["chapters"]]
+        whole = [ct.usual_pace(p, c, work / f"paced{i}.wav") for i, (p, c) in enumerate(zip(ct.speak_all(said, VOICE, work, ct.dramatic_style()), said))]
+        src = outdir / "source.wav"
+        for i, part in enumerate(whole):  # a breath between two chapters
+            run(["ffmpeg", "-nostdin", "-y", "-i", str(part), "-af", "apad=pad_dur=0.9", "-ar", "44100", "-ac", "1", str(work / f"chapter{i}.wav")])
+        lst = work / "tts.txt"
+        lst.write_text("".join(f"file '{(work / f'chapter{i}.wav').resolve()}'\n" for i in range(len(whole))))
+        shutil.copy(run_concat(lst, work / "tts_joined.wav"), src)
+    elif target:  # a real video: its whole script, read part by part, joined with short breaths
         from .flow import split_script
 
         script = state["jobs"][target]["script"]
@@ -183,14 +207,20 @@ def prepare(outdir: Path) -> None:
     # reader slowly becomes higher or lower, the finished voice is still yours all along
     yours, track = ct._pitch(ref), ct.pitch_track(src)
     shift = round(12 * math.log2(yours / ct._pitch(src)))
-    files, shifts, t = _pieces(src, outdir), [], 0.0
+    if target and _long(target):
+        files, shifts, t = [], [], 0.0
+        for i in range(len(state["jobs"][target]["script"]["chapters"])):
+            chapters.append(len(files))
+            files += _pieces(work / f"chapter{i}.wav", outdir, len(files))
+    else:
+        files, shifts, t = _pieces(src, outdir), [], 0.0
     for f in files:
         near = ct.pitch_near(track, t, t + duration(f))
         exact = 12 * math.log2(yours / near) if near else shift
         shifts.append(round(max(shift - 6, min(shift + 6, exact))))
         t += duration(f)
     meta = {"text": text, "pieces": len(files), "shift": shift, "shifts": shifts, "pitch": yours, "source_seconds": duration(src),
-            "job": target, "voice": VOICE, "model": _model(state)}
+            "job": target, "voice": VOICE, "model": _model(state), "chapters": chapters}
     (outdir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False))
     print(f"  {len(files)} pieces, pitch shift {shift} semitones, piece by piece {shifts}", flush=True)
     _announce(len(files))
@@ -261,6 +291,10 @@ def finish(indir: Path, piecedir: Path) -> None:
     outs = [_level(p, indir / f"piece{i:02d}.wav", work / f"level{i:02d}.wav") for i, p in enumerate(outs)]
     lst = work / "pieces.txt"
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in outs))
+    if meta.get("chapters"):  # where each chapter begins in the finished voice
+        lengths = [duration(p) for p in outs]
+        meta["starts"] = [round(sum(lengths[:k]), 3) for k in meta["chapters"]]
+        print(f"  chapters begin at {meta['starts']}", flush=True)
     joined = run_concat(lst, work / "joined.wav")
     enhanced = all(next(piecedir.glob(f"**/out{i:02d}.enhanced"), None) for i in range(meta["pieces"]))
     final = joined if enhanced else (ct.ai_enhance(joined, work / "joined_ai.wav") or joined)
@@ -292,12 +326,12 @@ def _deliver(meta: dict, final: Path, work: Path) -> None:
     """Keep the finished voice in Telegram (so the agent can use it any time) and tell the agent
     where it is, in a small file the agent's run picks up."""
     m4a = work / "voice_clone.m4a"
-    run(["ffmpeg", "-nostdin", "-y", "-i", str(final), "-c:a", "aac", "-b:a", "192k", str(m4a)])
+    run(["ffmpeg", "-nostdin", "-y", "-i", str(final), "-c:a", "aac", "-b:a", "144k" if _long(meta["job"]) else "192k", str(m4a)])  # bots can fetch 20 MB
     msg = tg.send_audio(m4a, f"ভিডিও #{meta['job']}-এর ভয়েস (আপনার গলায়)",
                         caption=f"🎙️ ভিডিও #{meta['job']}-এর ভয়েস তৈরি ({meta['voice']} কণ্ঠের পড়া, আপনার গলায়)। "
                                 "এখন ভিডিও বানাচ্ছি…")
     info = {"job": meta["job"], "voice": meta["voice"], "file_id": msg["audio"]["file_id"],
-            "message_id": msg["message_id"], "seconds": duration(final)}
+            "message_id": msg["message_id"], "seconds": duration(final), **({"starts": meta["starts"]} if meta.get("starts") else {})}
     out = config.ROOT / "work" / "clone_result"
     out.mkdir(parents=True, exist_ok=True)
     (out / "voice.json").write_text(json.dumps(info))

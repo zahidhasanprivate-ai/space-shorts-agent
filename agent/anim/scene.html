@@ -1767,7 +1767,7 @@ function drawBrand(t) {
   }
   // the logo lives in the top-left corner; every video it arrives in a different way
   const W0 = LOGO.height / LOGO.width > 0.75 ? (WIDE ? 165 : 215) : WIDE ? 180 : 230, X0 = 30 + W0 / 2, Y0 = 26 + W0 * LOGO.height / LOGO.width / 2, T = 0.9;
-  const k = clamp(t / T);
+  const k = D.logo_still ? 1 : clamp(t / T);
   const shine = t < 3 ? clamp((t - T) / 0.9) : ((t % 6) / 1.2);
   if (k >= 1) return logoAt(X0, Y0, W0, 0.92, shine);
   const style = (D.logo_style || 0) % 8;

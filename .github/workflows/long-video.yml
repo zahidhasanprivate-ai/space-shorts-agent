@@ -1,0 +1,196 @@
+name: Long video
+run-name: "Long ${{ inputs.action || 'tick' }} ${{ inputs.channel || 'both' }} ${{ inputs.job_id }}"
+
+# Documentaries of 8-15 minutes for the two Terra channels, stage by stage (agent/longform.py).
+# Nothing is published without the owner's ✅ in Telegram.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Which stage"
+        type: choice
+        default: tick
+        options:
+          - tick # start whatever comes next
+          - topics # propose new topics on Telegram
+          - write # research, script, scenes
+          - build # the chapters of the film, then the whole film
+          - join # only put finished chapters together again (chapters_run)
+          - upload # an approved video to YouTube
+      channel:
+        type: choice
+        default: terra_en
+        options:
+          - terra_en
+          - terra_bn
+      job_id:
+        description: "Number of the long video, e.g. L1"
+        required: false
+        default: ""
+      chapters_run:
+        description: "For join: the run that made the chapters"
+        required: false
+        default: ""
+
+permissions:
+  contents: write # the plan, the scripts and the list of footage
+  actions: write # starts the next stage
+
+concurrency:
+  group: long-${{ inputs.action || 'tick' }}-${{ inputs.channel || 'both' }}-${{ inputs.job_id }}
+  cancel-in-progress: false
+
+env:
+  WIDE: "1"
+  CHANNEL: ${{ inputs.channel || 'terra_en' }}
+  JOB_ID: ${{ inputs.job_id }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_BOT_TOKEN_TERRA_EN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_EN }}
+  TELEGRAM_BOT_TOKEN_TERRA_BN: ${{ secrets.TELEGRAM_BOT_TOKEN_TERRA_BN || secrets.TELEGRAM_BOT_TOKEN_TERRA_B }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+  TIMEZONE: ${{ vars.TIMEZONE }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  small:
+    if: contains(fromJSON('["tick","topics","write","upload"]'), inputs.action || 'tick')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_TERRA_EN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_EN }}
+      YT_REFRESH_TOKEN_TERRA_BN: ${{ secrets.YT_REFRESH_TOKEN_TERRA_BN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+      ACTION: ${{ inputs.action || 'tick' }}
+      BOTH: ${{ inputs.channel == '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: |
+          if [ "$BOTH" = true ]; then  # the scheduled look: one channel's trouble must not stop the other
+            bad=0
+            for c in terra_en terra_bn; do CHANNEL=$c python -m agent.longform tick || bad=1; done
+            exit $bad
+          fi
+          python -m agent.longform "$ACTION" "$JOB_ID"
+
+  chapter:
+    if: inputs.action == 'build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: true
+      max-parallel: 1 # each chapter must know which pictures the ones before it show
+      matrix:
+        n: [0, 1, 2, 3, 4]
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      SFX_DB: ${{ vars.SFX_DB }}
+      WHISPER_MODEL: ${{ inputs.channel == 'terra_en' && 'small.en' || '' }}
+      N: ${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -q -r requirements.txt
+          for i in 1 2 3; do
+            (sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure*; sudo timeout -k 5 90 apt-get update -qq) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sudo sed -i "/azure/d" /etc/apt/apt-mirrors.txt 2>/dev/null || true; sleep 20; sudo dpkg --configure -a || true
+          done
+          python -m playwright install --with-deps chromium > /dev/null
+          if [ -n "$WHISPER_MODEL" ]; then pip install -q faster-whisper; fi
+      - name: Keep the Whisper model between runs
+        if: env.WHISPER_MODEL != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ env.WHISPER_MODEL }}
+      - name: The planet maps
+        uses: actions/cache/restore@v4
+        with:
+          path: .textures
+          key: planets-none
+          restore-keys: planets-
+      - name: What the chapters before this one show
+        uses: actions/download-artifact@v4
+        with:
+          pattern: long-seen-*
+          path: work/earlier
+      - run: python -m agent.longform chapter "$JOB_ID" "$N"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-chapter-${{ matrix.n }}
+          path: work/chapter/
+          retention-days: 14
+          compression-level: 0
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-seen-${{ matrix.n }}
+          path: work/chapter/seen*.json
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4 # stills, to check it
+        if: always()
+        with:
+          name: long-sheet-${{ matrix.n }}
+          path: |
+            work/sheet/*.jpg
+            work/sheet/*_shotlist.csv
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
+
+  join:
+    needs: chapter
+    if: always() && (needs.chapter.result == 'success' || inputs.action == 'join')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -q -r requirements.txt
+          for i in 1 2 3; do
+            (sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure*; sudo timeout -k 5 90 apt-get update -qq) && sudo timeout -k 5 240 apt-get install -y -qq ffmpeg > /dev/null && break
+            [ "$i" = 3 ] && exit 1
+            sudo sed -i "/azure/d" /etc/apt/apt-mirrors.txt 2>/dev/null || true; sleep 20; sudo dpkg --configure -a || true
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: long-chapter-*
+          path: work/chapters
+          run-id: ${{ inputs.chapters_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: python -m agent.longform join "$JOB_ID"
+      - uses: actions/upload-artifact@v4 # the full film: goes to YouTube after your ✅
+        with:
+          name: long-${{ inputs.channel }}-${{ inputs.job_id }}
+          path: work/deliver/
+          retention-days: 60
+          compression-level: 0
+          overwrite: true

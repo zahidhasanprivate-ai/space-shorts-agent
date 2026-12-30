@@ -85,6 +85,51 @@ def start_training() -> None:
         raise RuntimeError(f"could not start the training workflow ({resp.status_code}): {resp.text[:200]}")
 
 
+LONG_WORKFLOW = "long-video.yml"
+
+
+def start_long(action: str, job_id: str = "") -> None:
+    """One stage of a long video (longform.py) on a machine of its own."""
+    resp = requests.post(f"{API}/repos/{_repo()}/actions/workflows/{LONG_WORKFLOW}/dispatches", headers=_headers(),
+                         json={"ref": os.environ.get("GITHUB_REF_NAME", "main"),
+                               "inputs": {"action": action, "channel": config.CHANNEL, "job_id": str(job_id)}}, timeout=30)
+    if resp.status_code not in (200, 204):
+        raise RuntimeError(f"could not start the long video workflow ({resp.status_code}): {resp.text[:200]}")
+
+
+def find_long(action: str, job_id: str, since_iso: str) -> dict | None:
+    """The latest run of a stage started after since_iso (minus a little)."""
+    resp = requests.get(f"{API}/repos/{_repo()}/actions/workflows/{LONG_WORKFLOW}/runs", headers=_headers(), params={"per_page": 60}, timeout=30)
+    resp.raise_for_status()
+    runs = [r for r in resp.json().get("workflow_runs", []) if (r.get("display_title") or "") == f"Long {action} {config.CHANNEL} {job_id}"
+            and _time(r["created_at"]) >= _time(since_iso) - 30]
+    return max(runs, key=lambda r: r["created_at"]) if runs else None
+
+
+def read_file(path: str) -> tuple:
+    """(content, its mark) of a file as it is in the repository now; (None, None) if there is none."""
+    import base64
+
+    resp = requests.get(f"{API}/repos/{_repo()}/contents/{path}", headers=_headers(), params={"ref": os.environ.get("GITHUB_REF_NAME", "main")}, timeout=30)
+    if resp.status_code == 404:
+        return None, None
+    resp.raise_for_status()
+    return base64.b64decode(resp.json()["content"]).decode("utf-8"), resp.json()["sha"]
+
+
+def write_file(path: str, text: str, mark: str | None, message: str) -> bool:
+    """False if somebody else changed the file since it was read."""
+    import base64
+
+    resp = requests.put(f"{API}/repos/{_repo()}/contents/{path}", headers=_headers(), timeout=60,
+                        json={"message": message, "content": base64.b64encode(text.encode("utf-8")).decode(), "branch": os.environ.get("GITHUB_REF_NAME", "main"),
+                              **({"sha": mark} if mark else {})})
+    if resp.status_code in (409, 422):
+        return False
+    resp.raise_for_status()
+    return True
+
+
 def _time(s: str) -> float:
     return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
 
@@ -107,9 +152,14 @@ def run_again(run: dict) -> bool:
     tried, or if it was the reading itself that failed (a new run asks for that later)."""
     if int(run.get("run_attempt") or 1) >= 3:
         return False
-    jobs = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run['id']}/jobs", headers=_headers(), params={"per_page": 100}, timeout=30)
-    jobs.raise_for_status()
-    failed = [j["name"] for j in jobs.json().get("jobs", []) if j.get("conclusion") not in ("success", "skipped")]
+    found = []
+    for page in (1, 2, 3):  # a long voice has more than a hundred machines
+        jobs = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run['id']}/jobs", headers=_headers(), params={"per_page": 100, "page": page}, timeout=30)
+        jobs.raise_for_status()
+        found += jobs.json().get("jobs", [])
+        if len(jobs.json().get("jobs", [])) < 100:
+            break
+    failed = [j["name"] for j in found if j.get("conclusion") not in ("success", "skipped")]
     if not failed or any(n.startswith("prepare") for n in failed):
         return False
     resp = requests.post(f"{API}/repos/{_repo()}/actions/runs/{run['id']}/rerun-failed-jobs", headers=_headers(), timeout=30)

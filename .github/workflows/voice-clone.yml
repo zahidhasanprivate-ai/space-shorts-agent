@@ -66,7 +66,7 @@ env:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: ${{ startsWith(inputs.job_id, 'L') && 120 || 45 }} # a long video (L1, L2...) is read and checked for much longer
     outputs:
       pieces: ${{ steps.prep.outputs.pieces }}
     steps:
@@ -109,10 +109,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           READING_RUN: ${{ inputs.reading_run }}
         run: gh run download "$READING_RUN" -n clone-in -D work/clone_in
+      - name: What an earlier run has read of this long video
+        if: startsWith(inputs.job_id, 'L')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r id; do  # this run too: it may be its second try
+            gh run download "$id" -n tts-keep -D work/tts_keep 2>/dev/null && echo "readings of run $id" && break
+          done < runs.txt || true
       - id: prep
         env:
           CLONE_TEXT_ID: ${{ inputs.text_id }}
+          TTS_KEEP: ${{ startsWith(inputs.job_id, 'L') && 'work/tts_keep' || '' }}
+          GH_TOKEN: ${{ github.token }} # the script of a long video is read from the repository
         run: python -m agent.clonejob prepare work/clone_in
+      - uses: actions/upload-artifact@v4 # the free readings of a day may not be enough: the next try goes on from here
+        if: always() && startsWith(inputs.job_id, 'L')
+        with:
+          name: tts-keep
+          path: work/tts_keep
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
       - uses: actions/upload-artifact@v4
         with:
           name: clone-in
