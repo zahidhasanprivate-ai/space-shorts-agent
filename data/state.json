@@ -17532,7 +17532,7 @@
     },
     "65": {
       "id": "65",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T09:22:14+00:00",
       "script": {
         "topic": "The mystery of the Moon's two different faces",
@@ -17577,19 +17577,446 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Georgia_Byng",
           "https://en.wikipedia.org/wiki/Moon"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "রাতের আকাশে আপনি চাঁদের যে পরিচিত চেহারাটি দেখেন,",
+            "query": "Moon near side full view photo",
+            "label": "চাঁদের সামনের পিঠ",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "তার ঠিক পেছনের পিঠটি দেখতে এক অচেনা ধ্বংসস্তূপের মতো।",
+            "query": "Moon far side Lunar Reconnaissance Orbit",
+            "label": "চাঁদের উল্টোপিঠ",
+            "view": "reveal",
+            "pace": "fast",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "১৯৫৯ সালে মহাকাশযান লুনা ৩ যখন প্রথম চাঁদের উল্টোপিঠের ছবি পাঠাল,",
+            "query": "Luna 3 probe photograph",
+            "label": "লুনা ৩ (১৯৫৯)",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা দেখে চমকে গেলেন।",
+            "query": "Luna 3 first far side image moon",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "সামনের পিঠের মতো সেখানে কোনো মসৃণ অন্ধকার সমভূমি নেই,",
+            "query": "Lunar Maria surface view",
+            "label": "মারিয়া বা সমভূমি",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "পুরো পিঠটাই যেন হাজার হাজার দানবীয় গর্তে ক্ষতবিক্ষত।",
+            "query": "Moon crater Shackleton close",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "কেন একই চাঁদের দুটি পিঠ সম্পূর্ণ আলাদা দুটি গ্রহের মতো তৈরি হলো?",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "question"
+          },
+          {
+            "type": "body",
+            "say": "এই রহস্যের উত্তর লুকিয়ে আছে সাড়ে চারশো কোটি বছর আগের এক মহাপ্রলয়ে।",
+            "query": "",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "থিয়া নামের আদি গ্রহের ধাক্কায় যখন চাঁদের জন্ম হয়,",
+            "shot": "impact",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "তখন চাঁদ পৃথিবীর ছিল আজকের চেয়ে ষোলো গুণ কাছে,",
+            "show": "times",
+            "value": 16.0,
+            "display": "১৬ গুণ",
+            "ref_label": "বর্তমান দূরত্ব",
+            "label": "আদি দূরত্ব",
+            "on": [
+              "ষোলো"
+            ],
+            "icon": "🌕"
+          },
+          {
+            "type": "shot",
+            "say": "মাত্র চব্বিশ হাজার কিলোমিটার দূরত্বে।",
+            "shot": "distance",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "পৃথিবী",
+            "to_label": "চাঁদ",
+            "value": "২৪,০০০ কিমি",
+            "on": [
+              "চব্বিশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তখন আমাদের পৃথিবী ছিল গলিত লাভার এক ফুটন্ত সমুদ্র,",
+            "query": "magma ocean planet earth early",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "say": "যার উত্তাপ ছিল আড়াই হাজার ডিগ্রি সেলসিয়াস।",
+            "show": "meter",
+            "what": "temperature",
+            "value": 2500.0,
+            "ref_value": 100.0,
+            "display": "২৫০০ °সে",
+            "ref_display": "১০০ °সে",
+            "label": "গলিত পৃথিবী",
+            "ref_label": "ফুটন্ত পানি",
+            "on": [
+              "আড়াই"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশে এই ফুটন্ত পৃথিবী দাঁড়িয়ে ছিল বিশাল এক চুলার মতো,",
+            "query": "molten glowing Earth early solar system",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "say": "যা দিনরাত তীব্র তাপীয় বিকিরণ ছড়াচ্ছিল।",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "গলিত পৃথিবী",
+              "body": "earth"
+            },
+            "to": {
+              "text": "চাঁদ",
+              "body": "moon"
+            },
+            "label": "তাপীয় বিকিরণ",
+            "on": [
+              "তীব্র"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "চাঁদের এক পিঠ মহাকর্ষের টানে পৃথিবীর দিকে আটকে যাওয়ায়",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon",
+            "mark": "lock"
+          },
+          {
+            "type": "shot",
+            "say": "সেটি সরাসরি সেই ভয়ংকর তাপে পুড়তে লাগল।",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "উল্টো পিঠটি মুখ ঘুরিয়ে দাঁড়িয়ে রইল",
+            "query": "Moon far side view space darkness",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের হাড় কাঁপানো চরম শূন্যতার দিকে।",
+            "query": "deep space darkness stars light",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "এক কাপ গরম চায়ের ওপর ঠান্ডা বাতাসে যেভাবে সবার আগে সর জমে ওঠে,",
+            "query": "hot tea cup surface skin formation",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "say": "মহাকাশের ঠান্ডায় চাঁদের পেছনের পিঠ ঠিক সেভাবেই সবার আগে জমে শক্ত হয়ে গেল।",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "গলিত লাভা",
+            "to_label": "কঠিন আবরণ",
+            "on": [
+              "জমে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বাতাসের মতো উড়ে আসা অ্যালুমিনিয়াম ও ক্যালসিয়ামের বাষ্প",
+            "query": "mineral vapor condensing lab experiment",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "সেই ঠান্ডা জমিতে থিতিয়ে পড়ে এক দানবীয় পাথুরে আবরণ গড়ে তুলল।",
+            "query": "rocky crust lunar far side geology",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "নাসার মহাকাশযানের পরিমাপে দেখা গেছে,",
+            "query": "NASA Lunar Reconnaissance Orbiter spacec",
+            "label": "নাসা এলআরও",
+            "view": "follow",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "say": "উল্টোপিঠের এই কঠিন খোসা সামনের চেয়ে প্রায় বিশ কিলোমিটার বেশি পুরু,",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "উল্টোপিঠের খোসা",
+                "display": "২০ কিমি পুরু"
+              },
+              {
+                "text": "সামনের খোসা"
+              }
+            ],
+            "on": [
+              "বিশ"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "যা মাউন্ট এভারেস্টের দ্বিগুণের বেশি উচ্চতার সমান।",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "এভারেস্ট",
+                "display": "৮.৮ কিমি",
+                "icon": "🏔️",
+                "value": 8.8
+              },
+              {
+                "text": "চাঁদের বর্ম",
+                "display": "২০ কিমি",
+                "icon": "🛡️",
+                "value": 20.0
+              }
+            ],
+            "on": [
+              "দ্বিগুণের"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "এরপর মহাকাশ থেকে যখন দানবীয় উল্কাপিণ্ড এসে চাঁদের ওপর আছড়ে পড়ল,",
+            "shot": "belt",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "তখন এক চমকপ্রদ ঘটনা ঘটল।",
+            "query": "lunar crater Tycho central peak",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "সামনের পিঠের চামড়া পাতলা হওয়ায়",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "পাতলা খোসা",
+              "গলিত লাভা"
+            ],
+            "on": [
+              "পাতলা"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "উল্কার আঘাতে চাঁদের বুক ফেটে ভেতর থেকে গলিত লাভা ফোয়ারার মতো উপচে পড়ল।",
+            "show": "flow",
+            "kind": "lava",
+            "from": {
+              "text": "চাঁদের অভ্যন্তর",
+              "body": "moon"
+            },
+            "to": {
+              "text": "সামনের পিঠ",
+              "icon": "🌋"
+            },
+            "label": "গলিত লাভা",
+            "on": [
+              "উপচে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সেই তরল লাভা জমে গিয়ে তৈরি করল মসৃণ কালো সমভূমি,",
+            "query": "basalt plain lunar Maria surface",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "যাকে আমরা পৃথিবী থেকে ‘চাঁদের কলঙ্ক’ বা দাগ বলি।",
+            "query": "moon dark spots maria telescope view",
+            "label": "চাঁদের মারিয়া",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু উল্টোপিঠের বর্ম এভারেস্টের চেয়েও পুরু হওয়ায়",
+            "query": "Mount Everest snow peak wide",
+            "label": "এভারেস্ট পর্বত",
+            "view": "wide",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "কোনো উল্কাই চাঁদের হৃৎপিণ্ড পর্যন্ত পৌঁছাতে পারল না।",
+            "shot": "impact",
+            "body": "moon",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "say": "লাভা বাইরে আসতে না পেরে সেখানে কেবল সৃষ্টি হলো",
+            "shot": "planet",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "একের পর এক খামখেয়ালি গর্ত আর খাড়া পাহাড়।",
+            "query": "Lunar highlands crater field detailed",
+            "view": "close",
+            "other": "",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "say": "অর্থাৎ আদিম পৃথিবীর সেই তীব্র আগুনের আঁচই আজকের চাঁদের দুই পিঠের ভাগ্য চিরতরে আলাদা করে দিয়েছে।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "সামনের পিঠ (মসৃণ)"
+              },
+              {
+                "text": "উল্টোপিঠ (গর্তময়)"
+              }
+            ],
+            "on": [
+              "আলাদা"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "রাতের আকাশের চাঁদের এই গোপন রূপ নিয়ে আপনার চিন্তা কী?",
+            "query": "crescent moon setting night sky",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "moon"
+          }
+        ],
+        "thumbnail": {
+          "text": "চাঁদের রহস্যময় উল্টোপিঠ!",
+          "badge": "২০ কিমি পুরু",
+          "body": "moon",
+          "strong": "উল্টোপিঠ!",
+          "picture": "Moon far side craters",
+          "scene": {
+            "shot": "planet",
+            "body": "moon"
+          }
+        },
+        "thumbnail2": {
+          "text": "চাঁদের গোপন রহস্য!",
+          "badge": "২৪,০০০ কিমি",
+          "body": "moon",
+          "strong": "রহস্য!",
+          "picture": "lunar far side surface LRO",
+          "scene": {
+            "shot": "impact",
+            "body": "moon"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Penumbra",
+        "credits": [
+          "Главархив Москвы (CC BY 4.0), Moscow Planetarium in October 1959",
+          "Steve Jurvetson (CC BY 2.0), Moon meteorites collection",
+          "Arjola Dema (CC BY 4.0), Full moon Lipjan",
+          "Kevin Walsh (CC BY 2.0), Meteor Crater, Arizona",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 1031,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1035,
+      "video_file_id": "BAACAgUAAxkDAAIEC2s1AnuXpd-pznIhszzVTnldO7PHAAKBJgACphOoVYu_ZTTIh4QvPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-30T10:06:47+00:00",
-        "tries": 2
-      }
+        "tries": 2,
+        "file_id": "CQACAgUAAxkDAAIECWs07Hj6GvOWcE9FdYVzr0y6ojd6AAI8JgACphOoVYlIBUiYehuHPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIECWs07Hj6GvOWcE9FdYVzr0y6ojd6AAI8JgACphOoVYlIBUiYehuHPQQ",
+      "video_run": "52741929913",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEDGs1AnxXjEYkyysmr0sin8XMrrb0AAKCJgACphOoVYoji3iP80kYPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEDWs1An3lrfzMH6VMPBA7Q4Gcnt24AAKDJgACphOoVRJ9cdrdBY1qPQQ"
     }
   },
   "settings": {
