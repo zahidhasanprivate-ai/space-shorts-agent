@@ -40,7 +40,8 @@ permissions:
   actions: write # starts the next stage
 
 concurrency:
-  group: long-${{ inputs.action || 'tick' }}-${{ inputs.channel || 'both' }}-${{ inputs.job_id }}
+  # the lists of the two channels one after the other: the second must know the first
+  group: long-${{ inputs.action || 'tick' }}-${{ inputs.action == 'topics' && 'any' || inputs.channel || 'both' }}-${{ inputs.job_id }}
   cancel-in-progress: false
 
 env:

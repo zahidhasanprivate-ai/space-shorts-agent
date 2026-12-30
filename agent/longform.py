@@ -108,7 +108,8 @@ def topics_everywhere() -> list:
             out += json.loads((config.DATA_DIR / f"state_{channel}.json").read_text(encoding="utf-8")).get("topics_done", [])
         except (OSError, ValueError):
             pass
-        plan = here(channel) if channel != config.CHANNEL else load()
+        text, _ = github.read_file(f"data/long_{channel}.json")  # as it is now: the other channel may just have got a list
+        plan = dict(empty(), **json.loads(text)) if text else empty()
         proposal = plan.get("proposal") or {}
         out += plan["topics_done"] + [t["topic"] for t in [*proposal.get("long", []), *proposal.get("shorts", [])]] + plan["shorts"]
     return list(dict.fromkeys(out))
@@ -128,7 +129,7 @@ TOPICS_PROMPT = """You plan the videos of a YouTube channel in {language} about 
 Propose {n_long} topics for documentaries of 10-12 minutes and {n_short} for Shorts of about 2 minutes. A long topic must carry five
 chapters that each reveal something new, have much real film and many photos in free libraries (Wikimedia Commons, NASA), and be well described
 in an encyclopedia. The two kinds must not share a topic. Not two of the same sort (two islands, two caves), and spread over different continents.
-True things only: no myths sold as fact, no "scientists baffled". No current wars or politics; a disputed border only if it can be told neutrally.
+True things only: no myths sold as fact in a title or a question either (nobody "is forbidden to die" anywhere), no "scientists baffled". No current wars or politics; a disputed border only if it can be told neutrally.
 
 Already made or planned, never again, also not from another side or under another name:
 {done}
@@ -862,6 +863,8 @@ def main() -> None:
         chapter(job_id, int(sys.argv[3]))
     elif action in ("write", "join", "upload"):
         {"write": write, "join": join, "upload": upload}[action](job_id)
+    elif action == "topics" and job_id == "show":  # the open list once more
+        send_proposal(load()["proposal"])
     elif action == "topics":
         propose()
     elif action == "tick":
