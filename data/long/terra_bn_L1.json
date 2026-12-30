@@ -851,7 +851,301 @@
     "night golf glowing ball Coober Pedy",
     "metal tree sculpture Coober Pedy",
     "Riba underground camping"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "মাটির নিচে দিনরাত বাস করে মানুষ কীভাবে তাদের ধর্মবিশ্বাস, বিনোদন আর সামাজিক জীবনকে বাঁচিয়ে রেখেছিল?",
+     "query": "subterranean assembly hall",
+     "other": "underground public gathering",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কুবার পেডির মানুষ শুধু গুহায় ঘুমাতেন না,",
+     "query": "carved subterranean cave",
+     "other": "underground room carved",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তারা পাথরের বুক চিরে সম্পূর্ণ একটি সমাজ গড়ে তুলেছিলেন।",
+     "query": "underground sandstone cavern",
+     "other": "carved rock chamber",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "উনিশশো তিরানব্বই সালে স্থানীয় সার্বিয়ান ওপাল শ্রমিকরা মিলে",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "পাহাড়ের শক্ত বেলেপাথর কেটে তৈরি করেন সেন্ট এলিজা সার্বিয়ান অর্থোডক্স চার্চ।",
+     "query": "Saint Elijah church interior",
+     "label": "সেন্ট এলিজা চার্চ",
+     "other": "carved sandstone church",
+     "view": "reveal",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "মাটির তিন থেকে সতেরো মিটার গভীরে খনন করা এই চার্চটি",
+     "show": "depth",
+     "items": [
+      {
+       "text": "মরুভূমি পৃষ্ঠ",
+       "display": "০ মিটার",
+       "icon": "☀️",
+       "depth": 0.0
+      },
+      {
+       "text": "চার্চের ছাদ",
+       "display": "৩ মিটার",
+       "icon": "⛪",
+       "depth": 3.0
+      },
+      {
+       "text": "চার্চের মেঝে",
+       "display": "১৭ মিটার",
+       "icon": "🪨",
+       "depth": 17.0
+      }
+     ],
+     "on": [
+      "মাটির",
+      "তিন",
+      "সতেরো"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "ত্রিশ মিটার দীর্ঘ, পাঁচ দশমিক তিন মিটার চওড়া এবং সাত মিটার উঁচু।",
+     "show": "ladder",
+     "items": [
+      {
+       "text": "প্রস্থ",
+       "display": "৫.৩ মি",
+       "icon": "↔️",
+       "value": 5.3
+      },
+      {
+       "text": "উচ্চতা",
+       "display": "৭ মি",
+       "icon": "↕️",
+       "value": 7.0
+      },
+      {
+       "text": "দৈর্ঘ্য",
+       "display": "৩০ মি",
+       "icon": "📏",
+       "value": 30.0
+      }
+     ],
+     "on": [
+      "পাঁচ",
+      "সাত",
+      "ত্রিশ"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "চার্চের ছাদের জানালায় বসানো রঙিন কাঁচ",
+     "query": "stained glass underground church",
+     "other": "church stained glass window",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এবং পাথরের দেওয়ালে খোদাই করা সন্তদের অপূর্ব মূর্তি যেকোনো মানুষকে বিস্মিত করে।",
+     "query": "stone relief church wall",
+     "other": "rock carved saint relief",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এর সাথে রয়েছে মাটির নিচের কমিউনিটি হল ও ধর্মীয় বিদ্যালয়।",
+     "query": "underground hall room",
+     "other": "carved community hall",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "শহরের নয় নম্বর হাচিসন স্ট্রিটে রয়েছে মাটির নিচের ঐতিহাসিক এক ক্যাথলিক চার্চ।",
+     "query": "Catacomb church Coober Pedy",
+     "label": "ক্যাথলিক চার্চ",
+     "other": "subterranean catholic church",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "পর্যটকদের জন্য এখানে রয়েছে ভূগর্ভস্থ মোটেল",
+     "query": "underground hotel hallway",
+     "other": "subterranean motel room",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এবং রিবা নামের এক ক্যাম্পসাইট, যেখানে মাটির নিচের খোপে তাঁবু টানিয়ে নিশ্চিন্তে রাত কাটানো যায়।",
+     "query": "Riba underground camping",
+     "label": "রিবা ক্যাম্পসাইট",
+     "other": "underground tent camping",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "লাটভিয়ান কুমির শিকারি ও দ্বিতীয় বিশ্বযুদ্ধের সৈনিক আর্ভিড ব্লুমেনথাল,",
+     "query": "Crocodile Harry dugout entrance",
+     "label": "আর্ভিড ব্লুমেনথাল",
+     "other": "unique dugout facade",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "যিনি ক্রোকোডাইল হ্যারি নামে পরিচিত, তার খনন করা ডাগআউটটি আজ এক বিখ্যাত দর্শনীয় স্থান।",
+     "query": "Crocodile Harry dugout interior",
+     "label": "ক্রোকোডাইল হ্যারির বাসা",
+     "other": "eccentric carved dugout home",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "এটি পিচ ব্ল্যাক ও ম্যাড ম্যাক্স বিয়ন্ড থান্ডারডোম সিনেমার শুটিংয়ে ব্যবহৃত হয়েছিল।",
+     "show": "history",
+     "items": [
+      {
+       "text": "ম্যাড ম্যাক্স শুটিং",
+       "display": "১৯৮৫",
+       "icon": "🎬"
+      },
+      {
+       "text": "পিচ ব্ল্যাক শুটিং",
+       "display": "২০০০",
+       "icon": "👽"
+      }
+     ],
+     "on": [
+      "ম্যাড",
+      "পিচ"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "আর শহরের গলফ মাঠটি আরও অবিশ্বাস্য।",
+     "query": "Opal Fields Golf Club",
+     "label": "মরুভূমির গলফ মাঠ",
+     "other": "desert sand golf course",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "প্রচণ্ড গরমের কারণে কোনো ঘাস না থাকায়",
+     "show": "chain",
+     "items": [
+      {
+       "text": "তীব্র মরু উত্তাপ",
+       "icon": "🔥"
+      },
+      {
+       "text": "শুষ্ক পাথুরে মাটি",
+       "icon": "🏜️"
+      },
+      {
+       "text": "ঘাসহীন মরু প্রান্তর",
+       "icon": "❌"
+      }
+     ],
+     "on": [
+      "প্রচণ্ড",
+      "কোনো",
+      "থাকায়"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "রাতে উজ্জ্বল আলো জ্বলা বল দিয়ে এখানে গলফ খেলা হয়,",
+     "query": "glowing golf ball night",
+     "other": "luminous golf ball darkness",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "আর খেলোয়াড়রা সাথে করে কৃত্রিম ঘাসের টুকরো বয়ে নিয়ে বেড়ান।",
+     "query": "portable artificial grass mat",
+     "other": "golfer with turf mat",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "বিশ্বের একমাত্র মাঠ হিসেবে এটি স্কটল্যান্ডের বিখ্যাত সেন্ট অ্যান্ড্রুজ ক্লাবের সাথে পারস্পরিক খেলার মর্যাদা পায়।",
+     "show": "versus",
+     "items": [
+      {
+       "text": "কুবার পেডি ক্লাব",
+       "display": "মরুভূমির মাঠ",
+       "icon": "⛳"
+      },
+      {
+       "text": "সেন্ট অ্যান্ড্রুজ ক্লাব",
+       "display": "ঐতিহাসিক স্কটল্যান্ড",
+       "icon": "🏌️"
+      }
+     ],
+     "on": [
+      "একমাত্র",
+      "স্কটল্যান্ডের"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "শহরের পাহাড়ি ঢালে একমাত্র যে গাছটি দাঁড়িয়ে আছে,",
+     "query": "iron tree Coober Pedy hill",
+     "other": "metal tree on hill outback",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "সেটিও আসলে ধাতু দিয়ে তৈরি একটি ভাস্কর্য।",
+     "query": "metal scrap tree sculpture",
+     "other": "artificial scrap metal tree",
+     "view": "close",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির নিচে সাজানো এই অদ্ভুত জীবনের ভবিষ্যৎ আসলে কোন পথে চলেছে?",
+     "query": "sunset over Coober Pedy",
+     "other": "outback desert dusk landscape",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "question",
+     "body": "earth"
+    }
+   ],
+   "mood": "wonder",
+   "setting": "cave"
   },
   {
    "title": "মরুভূমির বুকে দীর্ঘ জীবন",
