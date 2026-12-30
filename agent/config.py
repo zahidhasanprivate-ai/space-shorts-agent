@@ -57,8 +57,8 @@ YT_CATEGORY_ID = env("YT_CATEGORY_ID", "28")  # 28 = Science & Technology
 # --- Schedule ---
 TIMEZONE = env("TIMEZONE", "Asia/Dhaka")
 # Times of day when a finished video should be waiting for your approval, for every channel
-# The Earth channels: the last one by 19:00, for Terra Tales by the clock of its viewers in the USA (Eastern time)
-READY_AT = {"terra_en": "09:00,14:00,19:00", "terra_bn": "09:00,14:00,19:00"}
+# The Earth channels: one Short a day besides the long videos, by 19:00, for Terra Tales by the clock of its viewers in the USA (Eastern time)
+READY_AT = {"terra_en": "19:00", "terra_bn": "19:00"}
 SLOT_ZONE = {"terra_en": "America/New_York"}.get(CHANNEL, TIMEZONE)
 READY = [s.strip() for s in env(f"SLOTS_{CHANNEL.upper()}", READY_AT.get(CHANNEL) or env("SLOTS", "10:00,15:00,20:00")).split(",") if s.strip()]
 # Work starts this many minutes earlier: four voices share the free machines (about 100 minutes),
