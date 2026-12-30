@@ -632,7 +632,238 @@
     "Schengen border sign Europe",
     "Peaceful European border village",
     "International Court of Justice Hague"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "The origin of this territorial maze",
+     "query": "medieval map maze reveal",
+     "view": "reveal",
+     "pace": "fast",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "explain",
+     "show": "history",
+     "items": [
+      {
+       "text": "Feudal Era",
+       "display": "1200s",
+       "icon": "⏳"
+      },
+      {
+       "text": "Modern Era",
+       "display": "2000s",
+       "icon": "🏙️"
+      }
+     ],
+     "say": "goes back hundreds of years"
+    },
+    {
+     "type": "footage",
+     "say": "to the Middle Ages.",
+     "query": "medieval castle fortress close",
+     "view": "close",
+     "pace": "fast",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "Noble landowners controlled the region",
+     "query": "medieval parchment manuscript reveal",
+     "view": "reveal",
+     "pace": "fast",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "explain",
+     "say": "through complex real-estate transactions, split property sales, and feudal land swaps.",
+     "show": "flow",
+     "kind": "matter",
+     "from": {
+      "text": "Feudal Lord",
+      "icon": "👑"
+     },
+     "to": {
+      "text": "Land Deed",
+      "icon": "📜"
+     },
+     "label": "Land Transaction"
+    },
+    {
+     "type": "explain",
+     "say": "Specifically, agreements were made between the Lords of Breda and the Dukes of Brabant.",
+     "show": "history",
+     "items": [
+      {
+       "text": "Lords of Breda",
+       "display": "Breda",
+       "icon": "🏰"
+      },
+      {
+       "text": "Dukes of Brabant",
+       "display": "Brabant",
+       "icon": "🛡️"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Imagine a ruler deciding to sell off individual fields while keeping the surrounding pastures.",
+     "query": "patchwork farm fields aerial top",
+     "view": "top",
+     "label": "Medieval Land Plot Division",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "As a general rule, areas that contained built-up houses or active farmland became part of Brabant.",
+     "query": "historic timber house village wide",
+     "view": "wide",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "explain",
+     "show": "terrain",
+     "kind": "valley",
+     "items": [
+      {
+       "text": "River basin"
+      },
+      {
+       "text": "Rock strata"
+      },
+      {
+       "text": "Breda pasture"
+      }
+     ],
+     "say": "The remaining surrounding areas devolved to the Lords of Breda."
+    },
+    {
+     "type": "body",
+     "say": "Over time, those holdings transformed into national territories.",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "say": "The land belonging to Brabant became part of the Belgian province of Antwerp,",
+     "lat": 51.2194,
+     "lon": 4.4025,
+     "label": "Antwerp Province",
+     "mark": "target"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "say": "while Breda's land became part of the Netherlands.",
+     "lat": 51.5866,
+     "lon": 4.7759,
+     "label": "Breda",
+     "mark": "target"
+    },
+    {
+     "type": "footage",
+     "say": "For centuries, these scattered holdings remained informal and disputed.",
+     "query": "old stone boundary marker close",
+     "view": "close",
+     "label": "Disputed Boundary Stone",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "In eighteen forty-three, representatives met to finalize the Treaty of Maastricht.",
+     "query": "historic treaty document close",
+     "view": "close",
+     "label": "Treaty of Maastricht 1843",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "This treaty formally ratified and clarified the precise border lines between Belgium and the Netherlands.",
+     "query": "Maastricht historic city hall wide",
+     "view": "wide",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "explain",
+     "show": "forces",
+     "in_label": "Legal Claims",
+     "out_label": "Border Treaty",
+     "wins": "out",
+     "say": "Even after eighteen forty-three, arguments over specific plots flared up.",
+     "icon": "⚖️"
+    },
+    {
+     "type": "body",
+     "say": "In nineteen fifty-nine, Belgium and the Netherlands took their long-running frontier dispute over Baarle-Hertog to international courts,",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "including the International Court of Justice and the Permanent Court of Arbitration.",
+     "query": "Peace Palace The Hague wide",
+     "view": "wide",
+     "label": "International Court of Justice",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "Eventually, twentieth-century agreements transformed how people lived with these borders.",
+     "query": "European flag flying slow",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "Since the nineteen nineties, tight integration within the European Union and the Schengen Agreement made everyday life substantially simpler.",
+     "query": "Schengen monument Luxembourg wide",
+     "view": "wide",
+     "label": "Schengen Agreement",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "Residents no longer face border checks or passport controls when walking across the street to buy bread.",
+     "query": "traditional bakery exterior close",
+     "view": "close",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "Yet history had already proven how critical these tiny dots of land could be during times of major global conflict.",
+     "query": "vintage military map close",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth",
+     "other": ""
+    },
+    {
+     "type": "footage",
+     "say": "What happened when war swallowed up the surrounding continent?",
+     "query": "World War one trench reveal",
+     "view": "reveal",
+     "pace": "fast",
+     "mark": "question",
+     "body": "earth",
+     "other": ""
+    }
+   ],
+   "mood": "mystery",
+   "setting": "sky"
   },
   {
    "title": "Wartime Sanctuary",
