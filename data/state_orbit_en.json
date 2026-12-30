@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182676,
-  "next_job_id": 48,
+  "next_job_id": 49,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -48,7 +48,8 @@
     "The hexagonal storm on Saturn",
     "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
     "The mystery of the cosmic dawn and the first stars",
-    "The boiling atmosphere of exoplanet KELT-9b"
+    "The boiling atmosphere of exoplanet KELT-9b",
+    "The Pioneer Anomaly: Why NASA Probes Slowed Down"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -83,7 +84,8 @@
     ],
     "2026-12-30": [
       "05:15",
-      "10:15"
+      "10:15",
+      "15:15"
     ]
   },
   "jobs": {
@@ -15828,6 +15830,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICK2s0pWoTmzTioXaJ8BgOSModtDohAAL7IwACc2SgVVSr0AHRzNLvPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICKms0pWkdstYoM3fa6_IUePkDBTMXAAL6IwACc2SgVUf4O8jvygMnPQQ"
+    },
+    "48": {
+      "id": "48",
+      "status": "cloning",
+      "created": "2026-12-30T09:24:54+00:00",
+      "script": {
+        "topic": "The Pioneer Anomaly: Why NASA Probes Slowed Down",
+        "nearest": "The edge of the heliosphere",
+        "repeat": "no",
+        "titles": [
+          "Why Did an Invisible Force Pull NASA's Probes Back?",
+          "NASA Probes Were Slowed Down by Their Own Heat",
+          "The Mystery of the Ghost Drag in Deep Space"
+        ],
+        "thumbnail_ideas": [
+          "Pioneer spacecraft in pitch-black space with its golden radio dish glowing faint infrared red, text: 'GHOST DRAG'",
+          "Close-up of the Pioneer radio antenna reflecting thermal light beams, text: 'SLOWED BY LIGHT'"
+        ],
+        "script": "An invisible drag pulled on two NASA spacecraft as they raced out of our solar system. Pioneer 10 and Pioneer 11 were flying into the dark void, yet both kept drifting off course, steadily tugged back toward the Sun. What unknown force in deep space was pulling them back? If gravity was acting differently out there, our whole understanding of the universe was wrong. Engineers watched the spacecraft signals travel for hours across billions of miles. Each year, both probes slowed down by just enough to fall behind their predicted paths. The drag was unimaginably faint: less than one billionth of a meter per second squared. To picture that force, imagine the gentle weight of a single eyelash resting on your palm. It was so weak that slowing a family car from highway speed would take over one thousand years. Yet over decades of coasting, that ghost tug pulled Pioneer 10 off course by over two hundred fifty thousand miles. That missing distance is wider than thirty Earths lined up in a row, farther than the entire gap to the Moon! Scientists wondered if dark matter was grabbing the metal hulls. Others suspected that Einstein’s laws of gravity broke down at the edge of the solar system. Then, a team of physicists gathered forty years of vintage telemetry tapes stored in dusty boxes. They built a complete three-dimensional model of the spacecraft down to the last bolt. The answer did not hide in dark matter or broken physics. It came from the probe’s own nuclear batteries. These generators sat on long booms, burning hot with decaying plutonium to provide electricity. They radiated invisible heat in all directions, just like an open oven door on a winter morning. Heat is made of infrared photons, tiny particles of light that carry real momentum. Most of that heat escaped harmlessly into the empty vacuum of space. A portion of the infrared radiation struck the curved back of the spacecraft’s radio dish, which spanned nearly nine feet across, wider than a bedroom ceiling is tall. When light bounces off a shiny surface, it delivers a microscopic kick, exactly like throwing a tennis ball against a brick wall. Because the dish pointed directly at Earth and the Sun, the bouncing heat pushed the spacecraft backward. A runaway spacecraft was slowing down simply because its own batteries were shining on its back. Do you think future interstellar probes will use their own heat to steer?",
+        "description": "For decades, NASA's Pioneer 10 and 11 spacecraft were mysteriously pulled back toward the Sun by an unknown force. Scientists feared the laws of gravity were broken until vintage telemetry tapes revealed an unexpected culprit. Here is how tiny particles of light solved the Pioneer Anomaly.",
+        "tags": [
+          "Pioneer anomaly",
+          "Pioneer 10",
+          "Pioneer 11",
+          "NASA",
+          "space exploration",
+          "astrophysics",
+          "physics mystery",
+          "space probe",
+          "thermal recoil",
+          "outer space"
+        ],
+        "image_queries": [
+          "Pioneer 10",
+          "solar system",
+          "Pioneer spacecraft",
+          "deep space network",
+          "paperclip",
+          "Earth Moon",
+          "telemetry tapes",
+          "radioisotope thermoelectric generator",
+          "infrared camera",
+          "spacecraft antenna",
+          "Pioneer 11",
+          "interstellar space"
+        ],
+        "title": "Why Did an Invisible Force Pull NASA's Probes Back?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/New_Horizons",
+          "https://en.wikipedia.org/wiki/Gravity_assist"
+        ]
+      },
+      "script_msg_id": 561,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-30T09:24:56+00:00"
+      }
     }
   },
   "reading": {
