@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182676,
+  "telegram_offset": 265182677,
   "next_job_id": 49,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -15833,7 +15833,7 @@
     },
     "48": {
       "id": "48",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T09:24:54+00:00",
       "script": {
         "topic": "The Pioneer Anomaly: Why NASA Probes Slowed Down",
@@ -16328,7 +16328,7 @@
       "script_msg_id": 561,
       "video_msg_id": 565,
       "video_file_id": "BAACAgUAAxkDAAICNWs1Ag0r3lm0s9bPMaMc6im4EKJvAAJoJwACc2SoVf7z7VFWzL8rPQQ",
-      "youtube_id": null,
+      "youtube_id": "bjlsgW5iYtM",
       "parts": [],
       "part_voices": {},
       "clone": {
