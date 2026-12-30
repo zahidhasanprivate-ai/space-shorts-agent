@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383669,
+  "telegram_offset": 824383670,
   "next_job_id": 47,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -13700,7 +13700,7 @@
     },
     "45": {
       "id": "45",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T04:26:37+00:00",
       "script": {
         "topic": "Frozen Methane Bubbles of Lake Abraham",
@@ -14108,7 +14108,7 @@
       "script_msg_id": 486,
       "video_msg_id": 490,
       "video_file_id": "BAACAgUAAxkDAAIB6ms0uywkUZVvD4cpudpV3yvlgkkDAAISIwACop-oVTVj3Ex04olmPQQ",
-      "youtube_id": null,
+      "youtube_id": "1IGHSh22HL4",
       "parts": [],
       "part_voices": {},
       "clone": {
