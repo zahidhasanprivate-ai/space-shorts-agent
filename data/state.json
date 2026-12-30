@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818196,
+  "telegram_offset": 284818197,
   "next_job_id": 65,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -17209,7 +17209,7 @@
     },
     "64": {
       "id": "64",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T04:22:35+00:00",
       "script": {
         "topic": "The mystery of the Moon's dust levitation",
@@ -17513,7 +17513,7 @@
       "script_msg_id": 1019,
       "video_msg_id": 1023,
       "video_file_id": "BAACAgUAAxkDAAID_2s0qxpe1pnhhafUqpWVqdeZOS5KAAKUIQACphOgVRFw1iuYhdHPPQQ",
-      "youtube_id": null,
+      "youtube_id": "UehT2SQENK0",
       "parts": [],
       "part_voices": {},
       "clone": {
