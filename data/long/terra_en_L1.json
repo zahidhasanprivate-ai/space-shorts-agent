@@ -1170,7 +1170,298 @@
     "Baarle village street view",
     "Europe enclave aerial view",
     "Border line passing through house"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "When you stand back on that town sidewalk",
+     "query": "walking shoes sidewalk",
+     "other": "pedestrian sidewalk boots",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "where a single step shifts your legal national jurisdiction,",
+     "query": "stepping white line",
+     "other": "foot crossing demarcation",
+     "view": "follow",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "say": "the complete story of this landscape comes into focus.",
+     "lat": 51.4433,
+     "lon": 4.9317,
+     "label": "Baarle Enclaves"
+    },
+    {
+     "type": "explain",
+     "say": "The thirty intertwined enclave parcels of Baarle-Hertog and Baarle-Nassau",
+     "show": "times",
+     "value": 30.0,
+     "display": "30 parcels",
+     "ref_label": "single enclave",
+     "label": "border enclaves",
+     "on": [
+      "thirty",
+      "enclave"
+     ],
+     "icon": "🗺️"
+    },
+    {
+     "type": "footage",
+     "say": "are not a modern mistake or a mapping glitch.",
+     "query": "antique cartography atlas",
+     "other": "printed surveyor chart",
+     "view": "top",
+     "mark": "cross",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "They are the direct physical outcome of medieval real-estate deals,",
+     "query": "wax seal parchment",
+     "other": "antique heraldic deed",
+     "view": "reveal",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "feudal swaps between the Dukes of Brabant and the Lords of Breda,",
+     "show": "versus",
+     "items": [
+      {
+       "text": "Duke of Brabant",
+       "icon": "👑"
+      },
+      {
+       "text": "Lord of Breda",
+       "icon": "⚔️"
+      }
+     ],
+     "on": [
+      "Dukes",
+      "Lords"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "and formal border agreements ratified under the Treaty of Maastricht in eighteen forty-three.",
+     "query": "quill signing treaty",
+     "other": "aged parchment agreement",
+     "view": "close",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Every marked border line dividing individual houses between two separate countries",
+     "query": "divided brick doorway",
+     "other": "dual front doors",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "reflects centuries of legal history that survived international court disputes",
+     "show": "clock",
+     "display": "800 years",
+     "label": "border law history",
+     "on": [
+      "centuries",
+      "history"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "before the International Court of Justice and the Permanent Court of Arbitration in nineteen fifty-nine.",
+     "query": "International Court justice",
+     "other": "The Hague courtroom",
+     "view": "wide",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "What once required wartime fences, strict passage controls,",
+     "query": "historical border checkpoint",
+     "other": "customs barrier vintage",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "and emergency schools built by the Dutch government",
+     "query": "historic rural classroom",
+     "other": "old school desks",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "has transformed into an era of deep European integration.",
+     "show": "evolve",
+     "items": [
+      {
+       "text": "wartime fence",
+       "display": "1914",
+       "icon": "🚧"
+      },
+      {
+       "text": "court ruling",
+       "display": "1959",
+       "icon": "⚖️"
+      },
+      {
+       "text": "open borders",
+       "display": "today",
+       "icon": "🇪🇺"
+      }
+     ],
+     "on": [
+      "transformed",
+      "era",
+      "integration"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Today, children in Baarle-Hertog attend De Vlinder or De Horizon elementary schools,",
+     "query": "children walking school",
+     "other": "elementary school entrance",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "residents browse books in a library staffed by both nationalities,",
+     "query": "library bookshelves browsing",
+     "other": "public library patrons",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "and police officers patrol together under the Benelux Police Treaty from a shared station in Baarle-Hertog.",
+     "show": "chain",
+     "items": [
+      {
+       "text": "Benelux Treaty",
+       "icon": "📜"
+      },
+      {
+       "text": "joint authority",
+       "icon": "🤝"
+      },
+      {
+       "text": "shared patrol",
+       "icon": "🚓"
+      }
+     ],
+     "on": [
+      "police",
+      "patrol",
+      "shared"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "The two thousand nine hundred and thirty-five residents of this seven point four eight square kilometre municipality",
+     "query": "village rooftops drone",
+     "other": "quaint town aerial",
+     "view": "top",
+     "value": "2,935 residents",
+     "on": [
+      "two"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "show how two sovereign nations can peacefully share a single community.",
+     "query": "open terrace cafe",
+     "other": "village square tables",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Whether it is Dutch tourists arriving to buy fireworks under Belgian laws,",
+     "query": "pyrotechnics retail shop",
+     "other": "fireworks shelf boxes",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "restaurant patrons shifting tables to extend their evening,",
+     "show": "cycle",
+     "items": [
+      {
+       "text": "Belgian curfew",
+       "icon": "🇧🇪"
+      },
+      {
+       "text": "table shift",
+       "icon": "🪑"
+      },
+      {
+       "text": "Dutch service",
+       "icon": "🇳🇱"
+      }
+     ],
+     "on": [
+      "restaurant",
+      "shifting",
+      "evening"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "or neighbours navigating pandemic rules metres apart,",
+     "query": "chalk distance line",
+     "other": "pavement queue markers",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "the geography of Baarle proves that borders can divide land without dividing people.",
+     "show": "forces",
+     "in_label": "community bond",
+     "out_label": "national borders",
+     "wins": "in",
+     "on": [
+      "borders",
+      "without"
+     ],
+     "icon": "🏘️"
+    },
+    {
+     "type": "footage",
+     "say": "Could you live in a town where individual houses belong to two different countries?",
+     "query": "residential front porch",
+     "other": "suburban brick home",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "More fascinating borders, isolated islands, and natural wonders are coming soon.",
+     "query": "remote ocean island",
+     "other": "dramatic sea cliff",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    }
+   ],
+   "mood": "hopeful",
+   "setting": "sky"
   }
  ],
  "description": "Explore the extraordinary border web of Baarle-Hertog and Baarle-Nassau, where thirty pieces of land weave back and forth between Belgium and the Netherlands. Discover how medieval land swaps created houses split by national boundaries, enclaves within enclaves, and unique legal quirks. Learn how history, war, and international treaties shaped one of the most complex geopolitical maps on Earth.",
