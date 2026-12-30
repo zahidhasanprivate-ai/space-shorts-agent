@@ -13698,7 +13698,7 @@
     },
     "45": {
       "id": "45",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T04:26:37+00:00",
       "script": {
         "topic": "Frozen Methane Bubbles of Lake Abraham",
@@ -13745,19 +13745,382 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Abraham_Lake",
           "https://en.wikipedia.org/wiki/Arctic_methane_emissions"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "frozen lake ice bubbles",
+            "view": "close",
+            "say": "স্বচ্ছ বরফের ওপর দিয়ে হাঁটতে গিয়ে পায়ের নিচে তাকালে আপনি হয়তো",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "পানি",
+            "to_label": "বরফ",
+            "parts": [
+              "স্বচ্ছ স্তর",
+              "সাদা চাকতি"
+            ],
+            "say": "চমকে উঠবেন। বরফের ভেতরে কাচের মতো স্তরে স্তরে সাজানো রয়েছে"
+          },
+          {
+            "type": "footage",
+            "query": "frozen air bubbles pattern",
+            "view": "close",
+            "say": "লাখ লাখ সাদা চাকতি। একটি চাকু দিয়ে সেই বরফ একটু ফুটো",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "lighting fire on ice",
+            "view": "close",
+            "say": "করে আগুন ছোঁয়ালে মুহূর্তে দাউদাউ করে নীল শিখা জ্বলে ওঠে!",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "frozen lake winter landscape",
+            "view": "wide",
+            "say": "হিমশীতল বরফের বুকে এই ভয়ংকর আগুন এলো কোথা থেকে? কে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "gas bubbles trapped in lake ice",
+            "view": "close",
+            "say": "তৈরি করল পানির নিচে আটকে থাকা এই রহস্যময় বুদ্বুদ? জায়গাটি",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "frozen mountain lake winter aerial",
+            "view": "top",
+            "say": "কানাডার রকি পর্বতমালার আব্রাহাম হ্রদ। শীতকালে এখানকার তাপমাত্রা",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "অনেক নিচে নেমে যায়। হিমাঙ্কের এত নিচে পুরো হ্রদের",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "thick frozen lake ice",
+            "view": "close",
+            "say": "ওপরের পানি শক্ত কাচের মতো জমে যায়। নিচের দৃশ্যটি",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "সম্পূর্ণ আলাদা। হ্রদের তলদেশে জমা হয়ে আছে হাজার হাজার"
+          },
+          {
+            "type": "footage",
+            "query": "submerged dead trees swamp",
+            "view": "close",
+            "other": "dark lake floor",
+            "body": "earth",
+            "say": "মরা গাছপালা আর শ্যাওলা। গভীর পানির সেই অন্ধকার তলায়"
+          },
+          {
+            "type": "body",
+            "say": "কোনো অক্সিজেন পৌঁছাতে পারে না। সেখানে বাস করে কোটি কোটি",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "microscopic bacteria culture under micro",
+            "view": "close",
+            "say": "বিশেষ ব্যাকটেরিয়া। অক্সিজেন ছাড়াই এই জীবাণুরা পচা পাতাগুলোকে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "পচা পাতা",
+              "icon": "🍂"
+            },
+            "to": {
+              "text": "মিথেন গ্যাস",
+              "icon": "🫧"
+            },
+            "label": "উৎপাদন",
+            "parts": [
+              "পচা পাতা",
+              "মিথেন গ্যাস",
+              "উৎপাদন"
+            ],
+            "on": [
+              "চিবিয়ে",
+              "ভেঙে",
+              "ফেলে"
+            ],
+            "say": "চিবিয়ে ভেঙে ফেলে। এই খাবার হজম করার সময় তারা প্রচুর"
+          },
+          {
+            "type": "footage",
+            "query": "underwater gas bubbles rising",
+            "view": "follow",
+            "say": "পরিমাণে মিথেন গ্যাস নির্গত করে। এই গ্যাস পানির চেয়ে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "quake",
+            "items": [
+              {
+                "text": "হালকা গ্যাস"
+              },
+              {
+                "text": "ওপরের দিক"
+              },
+              {
+                "text": "বুদ্বুদ"
+              }
+            ],
+            "say": "হালকা হওয়ায় তা বুদ্বুদ হয়ে সাঁ সাঁ করে ওপরের দিকে"
+          },
+          {
+            "type": "footage",
+            "query": "air bubbles rising in water",
+            "view": "close",
+            "say": "ছুটে যায়। একেকটি বুদ্বুদের আকার আমাদের চায়ের কাপ থেকে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "large air bubbles in water",
+            "view": "wide",
+            "say": "শুরু করে বড় ফুটবল পর্যন্ত হয়। গ্রীষ্মকালে এগুলো সোজা",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "bubbles bursting on water surface",
+            "view": "close",
+            "say": "ওপরে উঠে বাতাসের সাথে মিলিয়ে যায়। কিন্তু শীতকালে ওপরের",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ice freezing on lake surface",
+            "view": "close",
+            "say": "পানি বরফ হয়ে পাথরের মতো শক্ত হয়ে আটকে থাকে। প্রথম",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "trapped frozen air bubble",
+            "view": "close",
+            "say": "বুদ্বুদটি বরফের নিচে ধাক্কা খেয়ে সঙ্গে সঙ্গে জমে সাদা হয়ে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "দ্বিতীয় বুদ্বুদ",
+                "icon": "🫧"
+              },
+              {
+                "text": "বরফের নিচে চাপ",
+                "icon": "❄️"
+              },
+              {
+                "text": "স্থায়ী অবয়ব",
+                "icon": "🧊"
+              }
+            ],
+            "say": "যায়। তার ঠিক নিচেই উঠে আসে দ্বিতীয় বুদ্বুদ, আর সেটি আগেরটির"
+          },
+          {
+            "type": "footage",
+            "query": "vertical ice bubbles formation",
+            "view": "close",
+            "say": "নিচে আটকা পড়ে জমে যায়। এভাবে একটির নিচে আরেকটি জমে তৈরি",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "ice pillar texture macro",
+            "view": "close",
+            "say": "হয় মুক্তার মালার মতো নিখুঁত এক স্তম্ভ। এই হ্রদটি প্রায়",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "তেপ্পান্ন দশমিক সাত বর্গকিলোমিটার জুড়ে ছড়ানো, যা প্রায় সাড়ে সাত",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "football fields aerial view",
+            "view": "top",
+            "say": "হাজার ফুটবল মাঠের সমান বিশাল। এর বরফের নিচে প্রায়",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "depth",
+            "value": 100.0,
+            "ref_value": 0.0,
+            "display": "১০০ ফুট",
+            "ref_display": "০ ফুট",
+            "label": "গভীরতা",
+            "ref_label": "পৃষ্ঠদেশ",
+            "parts": [
+              "পৃষ্ঠদেশ",
+              "গভীরতা"
+            ],
+            "on": [
+              "একশো",
+              "ফুট"
+            ],
+            "say": "একশো ফুট গভীরে লাখ লাখ লিটার মিথেন গ্যাস খাঁচায় বন্দি থাকে।"
+          },
+          {
+            "type": "footage",
+            "query": "spring ice melting lake",
+            "view": "wide",
+            "say": "বসন্তকালে যখন বরফ গলে যায়, তখন এই কোটি কোটি বুদ্বুদ একসাথে",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "gas bubbles escaping water surface",
+            "view": "close",
+            "say": "ফেটে আকাশে উড়ে যায়। মিথেন গ্যাস আমাদের বাতাসের স্বাভাবিক",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মিথেন",
+                "display": "২৮x",
+                "icon": "🔥"
+              },
+              {
+                "text": "কার্বন ডাই-অক্সাইড",
+                "display": "১x",
+                "icon": "☁️"
+              }
+            ],
+            "say": "কার্বন ডাই-অক্সাইডের চেয়ে আটাশ গুণ বেশি তাপ আটকে রাখতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "climate change melting glacier",
+            "view": "wide",
+            "say": "বিজ্ঞানীরা দেখেছেন, তাপমাত্রা বাড়লে ব্যাকটেরিয়া আরও বেশি গ্যাস",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "person holding lighter on ice crack",
+            "view": "close",
+            "say": "বানায়, যা আমাদের পুরো পৃথিবীর আবহাওয়াকে দ্রুত গরম করে ফেলছে।",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "fire burning on frozen lake ice",
+            "view": "close",
+            "say": "বরফের পাতলা চাদর ভেদ করে আগুন জ্বলে ওঠার এই অদ্ভুত দৃশ্য আপনি কি নিজের চোখে দেখতে চাইবেন?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "বরফের নিচে আগুন",
+          "badge": "১০০ ফুট গভীর",
+          "body": "earth",
+          "strong": "আগুন",
+          "picture": "Abraham Lake frozen bubbles"
+        },
+        "thumbnail2": {
+          "text": "কাচে বন্দি বুদ্বুদ",
+          "badge": "৭৫০০ ফুটবল মাঠ",
+          "body": "earth",
+          "strong": "বুদ্বুদ",
+          "picture": "methane bubbles ice"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Magic Forest",
+        "credits": [
+          "Ruth Hartnup  from Vancouver, Canada (CC BY 2.0), Bubbles under the ice (22280072276)",
+          "stemberovi (CC BY 2.0), Frozen Bubbles",
+          "Anastasiia Starikova (CC BY 4.0), Пузыри воздуха в байкальском льду",
+          "Janusz Sobolewski  from Mississauga, Ont (CC BY 2.0), Canadian Rocky Mountains at winter evening, B",
+          "Mumbo jiggy (CC BY 3.0), Icefishing in Valmiera",
+          "DFID - UK Department for International D (CC BY 2.0), Antimicrobial resistance",
+          "James St. John (CC BY 2.0), Fountain Paint Pots (4 June 2013 early evenin",
+          "McKay Savage  from London, UK (CC BY 2.0), Argentina - Bariloche trekking 001 - icebergs",
+          "Guttorm Flatabø (CC BY 2.0), Glacier pond in the glacier cave underneath t",
+          "cogdogblog (CC BY 2.0), 2009-365-352 Documenting Global Warming (4196",
+          "Korinna (CC BY 4.0), Bacteria growing in interesting structures 20",
+          "PinchyCC (CC BY 4.0), Looking down on frozen Wakefield Lake",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 486,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 490,
+      "video_file_id": "BAACAgUAAxkDAAIB6ms0uywkUZVvD4cpudpV3yvlgkkDAAISIwACop-oVTVj3Ex04olmPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-30T04:48:10+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIB6Gs0osVh_dqiprMI6npa-F7UHV79AALrIwACop-gVf0UYT64jXzOPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB6Gs0osVh_dqiprMI6npa-F7UHV79AALrIwACop-gVf0UYT64jXzOPQQ",
+      "video_run": "52693979129",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB62s0uy5xi0xucPiYKuJMg_uq012QAAITIwACop-oVeeTQmmovDVzPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB7Gs0uzDqa-df9CqZLHSHbeAyMRclAAIUIwACop-oVVNRNx03bKIHPQQ"
     }
   },
   "learned": 739974
