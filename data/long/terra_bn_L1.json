@@ -597,7 +597,247 @@
     "opal mine shafts aerial view",
     "opalized fossil Umoonasaurus",
     "underground opal tunnel"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "কী এমন দুর্লভ সম্পদের লোভে মানুষ",
+     "query": "vintage opal mining",
+     "other": "opal mine shaft",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এই জলহীন ও গাছপালাহীন শুষ্ক পাথুরে জমিনে খননকাজ শুরু করেছিল?",
+     "query": "arid outback earth",
+     "other": "barren red desert",
+     "view": "wide",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "সেই রহস্যের নাম ওপাল,",
+     "query": "uncut precious opal",
+     "other": "rough boulder opal",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "যা আলোর ছটায় রঙধনুর মতো জ্বলজ্বল করা এক মহামূল্যবান রত্নপাথর।",
+     "query": "flashing polished opal",
+     "other": "shimmering opal macro",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "প্রাচীনকাল থেকেই এই অঞ্চলটি ছিল স্থানীয় আদিবাসী জনগোষ্ঠীর চারণভূমি।",
+     "shot": "globe",
+     "lat": -29.0139,
+     "lon": 134.7544,
+     "label": "কুবার পেডি"
+    },
+    {
+     "type": "footage",
+     "say": "আরাবানা, কোকাথা কিংবা ইয়ানকুন্তজাতজারা সম্প্রদায়ের মানুষেরা কুয়ার্টজ পাথরের সন্ধানে এই অঞ্চলে যাতায়াত করতেন।",
+     "query": "quartz desert stone",
+     "other": "quartz veins desert",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "আঠারোশো আটান্ন সালে স্কটিশ অভিযাত্রী জন ম্যাকডোয়াল স্টুয়ার্ট প্রথম ইউরোপীয় হিসেবে এই অঞ্চলের পাশ দিয়ে যান।",
+     "show": "history",
+     "on": [
+      "আঠারোশো",
+      "জন"
+     ],
+     "items": [
+      {
+       "text": "অভিযাত্রী স্টুয়ার্ট",
+       "display": "১৮৫৮",
+       "icon": "🧭"
+      },
+      {
+       "text": "প্রথম ইউরোপীয়",
+       "display": "অস্ট্রেলিয়া",
+       "icon": "🏜️"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু উনিশশো পনেরো সালের পহেলা ফেব্রুয়ারি উইলি হাচিসন নামের এক স্বর্ণসন্ধানীর হাত ধরে এখানে প্রথম ওপালের সন্ধান মেলে।",
+     "query": "prospector searching rocks",
+     "other": "early gold prospector",
+     "view": "follow",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এরপর উনিশশো ষোলো সাল থেকে দলে দলে খনিশ্রমিক এখানে এসে বসতি গড়তে শুরু করে।",
+     "query": "old mining settlement",
+     "other": "historic outback tents",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "প্রথম বিশ্বযুদ্ধের পর বহু সৈনিক এখানে জীবিকার খোঁজে আসেন।",
+     "query": "returning soldiers mining",
+     "other": "historical pickaxe miners",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "পরবর্তীতে দ্বিতীয় বিশ্বযুদ্ধের পর দক্ষিণ ও পূর্ব ইউরোপ থেকে আসা বহু অভিবাসী খনিশ্রমিক হিসেবে যুক্ত হন,",
+     "query": "post war migrants",
+     "other": "european miners working",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "যার ফলে শহরের শতকরা ষাট ভাগ খনিশ্রমিকই ছিলেন ইউরোপীয় বংশোদ্ভূত।",
+     "show": "share",
+     "value": 60.0,
+     "display": "৬০%",
+     "label": "ইউরোপীয় বংশোদ্ভূত",
+     "on": [
+      "শহরের",
+      "ষাট"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "উনিশশো পঁয়তাল্লিশ সালে টটি ব্রায়ান্ট নামের এক আদিবাসী নারী বড় একটি ওপাল ক্ষেত্র আবিষ্কার করেন।",
+     "query": "aboriginal woman portrait",
+     "other": "desert prospecting hands",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তবে এই শহরের ইতিহাসের সবচেয়ে চমকপ্রদ ঘটনাটি ঘটে উনিশশো ছাপ্পান্ন সালের আগস্ট মাসে।",
+     "query": "eight mile opal",
+     "other": "underground opal mine",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "এইট মাইল ওপাল ফিল্ডে মাটির মাত্র ত্রিশ ফুট নিচে পাওয়া যায় ‘অলিম্পিক অস্ট্রালিস’ নামের এক অবিশ্বাস্য ওপাল।",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "মরুভূমির উপরিভাগ",
+       "display": "০ ফুট"
+      },
+      {
+       "text": "অলিম্পিক অস্ট্রালিস",
+       "display": "-৩০ ফুট"
+      }
+     ],
+     "on": [
+      "এইট",
+      "ত্রিশ"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "সতেরো হাজার ক্যারেট বা তিন দশমিক চার কিলোগ্রাম ওজনের এই বিশাল রত্নটি বিশ্বের সর্ববৃহৎ ও অন্যতম মূল্যবান ওপাল,",
+     "show": "meter",
+     "what": "weight",
+     "value": 3.4,
+     "ref_value": 0.2,
+     "display": "৩.৪ কেজি",
+     "ref_display": "০.২ কেজি",
+     "label": "অলিম্পিক অস্ট্রালিস",
+     "ref_label": "সাধারণ ওপাল",
+     "on": [
+      "সতেরো",
+      "তিন"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "যার নিরানব্বই শতাংশই খাঁটি রত্ন।",
+     "query": "gemstone grade opal",
+     "other": "pure colorful opal",
+     "view": "close",
+     "value": "৯৯%",
+     "on": [
+      "নিরানব্বই"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এর আর্থিক মূল্য ধরা হয়েছিল প্রায় পঁচিশ লাখ অস্ট্রেলিয়ান ডলার!",
+     "query": "opal display museum",
+     "other": "precious opal showcase",
+     "view": "close",
+     "value": "২৫ লাখ ডলার",
+     "on": [
+      "পঁচিশ"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "উনিশশো নিরানব্বই সালের মধ্যে এখানে আড়াই লক্ষাধিক খনির সুড়ঙ্গমুখ তৈরি হয়।",
+     "query": "coober pedy mine shafts aerial",
+     "other": "endless mine holes desert",
+     "view": "top",
+     "value": "২,৫০,০০০ মুখ",
+     "on": [
+      "আড়াই"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "পুরো অঞ্চলে ছড়িয়ে আছে সত্তরটিরও বেশি ওপাল ক্ষেত্র।",
+     "query": "opal mining fields desert",
+     "other": "white mine dumps outback",
+     "view": "wide",
+     "value": "৭০+ ক্ষেত্র",
+     "on": [
+      "সত্তরটিরও"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এমনকি এখানে উমুনারাস প্রজাতির এরিক নামের এক প্রাণীর ওপালে রূপান্তরিত কঙ্কালও পাওয়া গেছে।",
+     "query": "opalized plesiosaur fossil",
+     "other": "opalized bone fossil",
+     "view": "close",
+     "pace": "slow",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু মাটির নিচে খনি খুঁড়তে খুঁড়তে মানুষ কীভাবে সেখানে সম্পূর্ণ একটি সমাজ গড়ে তুলল?",
+     "query": "underground community coober pedy",
+     "other": "underground dugout cavern",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    }
+   ],
+   "mood": "wonder",
+   "setting": "desert"
   },
   {
    "title": "সুড়ঙ্গের ভেতর মানুষের সমাজ",
