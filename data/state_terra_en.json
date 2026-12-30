@@ -15761,7 +15761,7 @@
     },
     "46": {
       "id": "46",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T23:22:00+00:00",
       "script": {
         "topic": "The Plasma-Blasting Pistol Shrimp",
@@ -15808,19 +15808,444 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Cavitation",
           "https://en.wikipedia.org/wiki/List_of_organisms_named_after_famous_people_(born_1950–1974)"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "A tiny creature resting on a shallow coral reef"
+          },
+          {
+            "type": "footage",
+            "query": "sun solar flare",
+            "view": "close",
+            "say": "can strike with the heat of the sun",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp claw",
+            "view": "close",
+            "say": "using only its bare hand.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "human pinky finger",
+            "view": "close",
+            "say": "How does an animal no larger than your pinky finger",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "volcano",
+            "say": "create underwater explosions hotter than molten lava?"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp seabed",
+            "label": "pistol shrimp",
+            "view": "reveal",
+            "say": "The creature is the pistol shrimp,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp walking",
+            "view": "close",
+            "value": "4 cm",
+            "on": [
+              "four"
+            ],
+            "say": "measuring just four centimeters long.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "snapping shrimp claw",
+            "view": "close",
+            "say": "On one side of its body hangs a single enormous claw,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 50.0,
+            "display": "50%",
+            "label": "of body mass",
+            "on": [
+              "half",
+              "entire"
+            ],
+            "say": "weighing almost half of its entire body."
+          },
+          {
+            "type": "footage",
+            "query": "crab claw pinching",
+            "view": "close",
+            "mark": "cross",
+            "say": "You might expect this claw to pinch,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "shrimp hunting prey",
+            "view": "wide",
+            "say": "yet it never touches its prey.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp cocking",
+            "view": "close",
+            "mark": "lock",
+            "say": "Instead, the shrimp cocks open the movable half of the claw",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "gun hammer cocking",
+            "view": "close",
+            "say": "like a spring-loaded trigger.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "claw lock",
+            "out_label": "muscle tension",
+            "on": [
+              "locks",
+              "tension"
+            ],
+            "say": "Small muscle locks hold it back until tension builds up.",
+            "icon": "🦞"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp snapping",
+            "view": "close",
+            "pace": "fast",
+            "value": "< 1 ms",
+            "on": [
+              "one"
+            ],
+            "say": "When the shrimp releases the lock, the hammer snaps shut in less than one millisecond.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 1000.0,
+            "display": "10,000x",
+            "ref_label": "eye blink",
+            "label": "faster snap",
+            "on": [
+              "blink",
+              "ten"
+            ],
+            "say": "That is ten thousand times faster than the blink of an eye,",
+            "icon": "👁️"
+          },
+          {
+            "type": "footage",
+            "query": "bullet firing barrel",
+            "view": "close",
+            "pace": "fast",
+            "say": "moving with an acceleration greater than a bullet fired from a handgun.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater water jet",
+            "view": "close",
+            "value": "100 km/h",
+            "on": [
+              "hundred"
+            ],
+            "say": "This violent snap forces out a jet of water traveling at more than one hundred kilometers per hour.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "clear",
+            "say": "Now the real magic begins inside the sea."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "speeding jet",
+                "icon": "💧"
+              },
+              {
+                "text": "void created",
+                "icon": "🕳️"
+              }
+            ],
+            "say": "As the jet shoots forward, the surrounding water cannot fill the empty space fast enough."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "kind": "water",
+            "from": "liquid",
+            "to": "gas",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "water",
+            "to_label": "cold steam",
+            "on": [
+              "pressure",
+              "boiling"
+            ],
+            "say": "The pressure drops instantly below the water's boiling point."
+          },
+          {
+            "type": "footage",
+            "query": "cavitation bubble underwater",
+            "view": "close",
+            "label": "cavitation bubble",
+            "say": "This sudden vacuum tears the ocean apart,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "water bubble forming",
+            "view": "close",
+            "mark": "warning",
+            "say": "forming a tiny pocket of steam known as a cavitation bubble.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "1 microsecond",
+            "label": "bubble expansion",
+            "on": [
+              "grows",
+              "microsecond"
+            ],
+            "say": "The bubble grows for only a microsecond before the heavy ocean water pushes back."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "ocean pressure",
+            "wins": "in",
+            "on": [
+              "supersonic",
+              "crush"
+            ],
+            "say": "Millions of water molecules rush inward from every direction at supersonic speed to crush the bubble flat.",
+            "icon": "🫧"
+          },
+          {
+            "type": "footage",
+            "query": "bubble collapse hydrodynamics",
+            "view": "close",
+            "pace": "fast",
+            "say": "When a bubble collapses this fast, all its trapped energy shrinks into a microscopic pinpoint.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "kind": "water",
+            "from": "gas",
+            "to": "gas",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "steam vapor",
+            "to_label": "plasma heat",
+            "on": [
+              "squeezed",
+              "thousand"
+            ],
+            "say": "The air inside gets squeezed so hard that its temperature surges to over four thousand seven hundred degrees Celsius."
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "lava",
+                "value": 1200.0,
+                "display": "1,200 °C"
+              },
+              {
+                "label": "bubble",
+                "value": 4700.0,
+                "display": "4,700 °C"
+              }
+            ],
+            "say": "That is four times hotter than glowing volcanic lava,"
+          },
+          {
+            "type": "footage",
+            "query": "sun corona surface",
+            "view": "wide",
+            "say": "and nearly matches the outer face of the Sun.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sonoluminescence light flash",
+            "label": "sonoluminescence",
+            "view": "close",
+            "pace": "fast",
+            "say": "The collapsing bubble produces a flash of light called sonoluminescence,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "shockwave underwater explosion",
+            "view": "close",
+            "value": "210 dB",
+            "on": [
+              "two"
+            ],
+            "say": "alongside a thunderous shockwave reaching two hundred and ten decibels.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "jet aircraft takeoff",
+            "view": "follow",
+            "say": "That blast is louder than a commercial passenger jet roaring down a runway right beside your ears.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "naval sonar jammed",
+                "display": "1942",
+                "icon": "🚢"
+              },
+              {
+                "text": "pistol shrimp noise",
+                "display": "WWII",
+                "icon": "🦞"
+              }
+            ],
+            "say": "During World War Two, thousands of these clicking shrimp actually blinded naval sonar across entire harbors."
+          },
+          {
+            "type": "footage",
+            "query": "crab on reef",
+            "view": "close",
+            "mark": "warning",
+            "say": "The shockwave hits nearby crabs like an invisible sledgehammer,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crab stunned underwater",
+            "view": "close",
+            "pace": "fast",
+            "say": "knocking them unconscious in an instant",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp burrow",
+            "view": "reveal",
+            "say": "so the shrimp can drag them into its burrow.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pistol shrimp macro",
+            "view": "close",
+            "mark": "question",
+            "say": "Would you dare hold this living weapon in the palm of your hand?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "HOTTER THAN LAVA",
+          "badge": "4,700 °C",
+          "body": "earth",
+          "strong": "LAVA",
+          "picture": "pistol shrimp"
+        },
+        "thumbnail2": {
+          "text": "TINY LIVING WEAPON",
+          "badge": "210 dB",
+          "body": "earth",
+          "strong": "WEAPON",
+          "picture": "snapping shrimp"
+        },
+        "mood": "wonder",
+        "setting": "ocean",
+        "music": "Shores of Avalon",
+        "credits": [
+          "Dan Schofield (CC BY 4.0), Alpheus bellulus 57108149",
+          "Donald Davesne (CC BY 4.0), iNaturalist",
+          "Kelvin Perrie (CC BY 4.0), iNaturalist",
+          "Julien Renoult (CC BY 4.0), iNaturalist",
+          "Emily Roberts (CC BY 4.0), iNaturalist",
+          "Sam Kieschnick (CC BY 4.0), iNaturalist",
+          "aquarist.me (CC BY 2.0), Standing Watch",
+          "Andrew Allen (CC BY 4.0), Alpheus richardsoni 119095776",
+          "Oscar Dove (CC BY 4.0), Alpheus richardsoni 200940455",
+          "Brandl S, Bellwood D (CC BY 4.0), Coordinated-vigilance-provides-evidence-for-direct-reciprocity-in-cora",
+          "Alessio Rovere (CC BY 4.0), Last Interglacial coral reef terrace",
+          "Quit work, Be happy! (CC BY 3.0), Funnel cloud!!! ...right behind our boat.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "q phia (CC BY 2.0), 2017, cuba, jardines aggressor, fraile II, sn"
+        ],
+        "ai": 1,
+        "photo_sites": [
+          "iNaturalist"
         ]
       },
       "script_msg_id": 501,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 505,
+      "video_file_id": "BAACAgUAAxkDAAIB-Ws0el2f15bHM2BrD9P7PSBuZvKRAAJUIwACPOqhVZuB0cw14kOpPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-29T23:43:56+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIB92s0ZNIZfQcdJvPxHXHxcFsmRqxXAAIOIwACPOqhVdwCZrK_rfKjPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB92s0ZNIZfQcdJvPxHXHxcFsmRqxXAAIOIwACPOqhVdwCZrK_rfKjPQQ",
+      "video_run": "52658832093",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB-ms0el-XGKlFXBQqv45-98ELYgllAAJVIwACPOqhVWwgdPPfPSKpPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB-2s0emA5YX_Pz6XBx6PpIf-VHflxAAJWIwACPOqhVYwYG3vhv5nLPQQ"
     }
   },
   "learned": 739974
