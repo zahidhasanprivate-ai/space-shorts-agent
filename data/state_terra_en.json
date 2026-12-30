@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235235,
-  "next_job_id": 47,
+  "next_job_id": 48,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -47,7 +47,8 @@
     "The Growing Stones of Romania (Trovants)",
     "The Living Rainbow of Grand Prismatic Spring",
     "The Giant Ice Blades of the Atacama (Penitentes)",
-    "The Plasma-Blasting Pistol Shrimp"
+    "The Plasma-Blasting Pistol Shrimp",
+    "The Giant Floating Pumice Rafts of the Pacific"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -81,7 +82,8 @@
       "15:20"
     ],
     "2026-12-30": [
-      "05:20"
+      "05:20",
+      "10:20"
     ]
   },
   "jobs": {
@@ -16246,13 +16248,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB-ms0el-XGKlFXBQqv45-98ELYgllAAJVIwACPOqhVWwgdPPfPSKpPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB-2s0emA5YX_Pz6XBx6PpIf-VHflxAAJWIwACPOqhVYwYG3vhv5nLPQQ"
+    },
+    "47": {
+      "id": "47",
+      "status": "cloning",
+      "created": "2026-12-30T04:49:06+00:00",
+      "script": {
+        "topic": "The Giant Floating Pumice Rafts of the Pacific",
+        "nearest": "The Black Lava Volcano of Ol Doinyo Lengai",
+        "repeat": "no",
+        "titles": [
+          "How Can a Solid Rock Float on the Ocean?",
+          "The Massive Pumice Rafts That Drift Across the Pacific",
+          "Volcanic Islands Created by Sea Foam"
+        ],
+        "thumbnail_ideas": [
+          "A massive field of light grey volcanic pumice covering the blue ocean. Text: FLOATING ROCKS",
+          "Close up of a porous pumice stone held in a hand over a vast sea. Text: FLOATING STONE"
+        ],
+        "script": "Imagine walking on a solid ocean surface that stretches for kilometers, only to realize the ground beneath your feet is made of millions of floating stones. How can heavy rock possibly stay on top of the water instead of sinking to the dark seafloor? This mystery starts deep under the waves where a hidden volcano wakes up. As molten rock erupts, it hits the freezing seawater and cools instantly into solid glass. This rapid cooling traps volcanic gases inside the rock like bubbles in a loaf of bread. The stone becomes so full of holes that it turns into a sponge of rock called pumice. Because it is lighter than water, it pops to the surface like a giant cork. Think of it like a massive ship made of millions of tiny air pockets. A single raft can grow to cover an area as large as a city like Paris. If you stood on this raft, you would feel a crunching sound under your boots as the stones rub against each other. Each rock is fragile, so it slowly breaks into smaller pieces as the waves push them. Marine life clings to these stones during their long journey across the Pacific. Barnacles, crabs, and tiny corals start building a new home on this drifting volcanic island. The raft acts like a floating nursery, carrying sea life across thousands of kilometers of deep ocean. Eventually, the air bubbles lose their pressure or the rock gets heavy with life, causing the pumice to sink. It drops down to the bottom of the sea, piling up into a fresh layer of volcanic sediment. This cycle moves minerals across the globe and helps new life find distant reefs. The heavy rock floats because the air trapped inside makes it less dense than the water it sits on. You are looking at a living, moving landscape that defies gravity itself. Have you ever seen a rock that could float on water?",
+        "description": "Discover the science behind pumice rafts, massive fields of volcanic rock that float across the ocean. Learn how trapped gases turn heavy lava into buoyant stones that carry marine life across the globe.",
+        "tags": [
+          "volcano",
+          "pumice",
+          "ocean",
+          "geology",
+          "nature",
+          "floating rocks",
+          "marine biology",
+          "underwater volcano",
+          "earth science"
+        ],
+        "image_queries": [
+          "underwater volcano eruption",
+          "lava hitting ocean",
+          "volcanic pumice stone",
+          "pumice stone macro",
+          "aerial view ocean pumice raft",
+          "pumice stone texture",
+          "barnacles on floating rock",
+          "crabs on pumice raft",
+          "drifting ocean debris",
+          "sinking pumice stones",
+          "deep sea ocean floor",
+          "coral reef life"
+        ],
+        "title": "How Can a Solid Rock Float on the Ocean?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pumice",
+          "https://en.wikipedia.org/wiki/Raft"
+        ]
+      },
+      "script_msg_id": 512,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-30T04:49:12+00:00"
+      }
     }
   },
-  "learned": 739974,
-  "slot_tries": {
-    "day": "2026-12-30",
-    "slot": "10:20",
-    "count": 1,
-    "at": 1798605331
-  }
+  "learned": 739974
 }
