@@ -876,7 +876,288 @@
     "Baarle Hertog fireworks store",
     "Petrus Christus painting portrait",
     "New Year fireworks celebration"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "The most surprising chapter in the history",
+     "query": "vintage archive footage",
+     "other": "sepia antique portrait",
+     "view": "close",
+     "pace": "fast",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "say": "of Baarle-Hertog unfolded",
+     "lat": 51.4433,
+     "lon": 4.9317,
+     "label": "Baarle-Hertog",
+     "mark": "target"
+    },
+    {
+     "type": "footage",
+     "say": "during the First World War.",
+     "query": "vintage artillery cannon",
+     "other": "historic battlefield cannon",
+     "view": "wide",
+     "pace": "fast",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "When the Imperial German Army invaded Belgium,",
+     "query": "historic infantry march",
+     "other": "vintage military troop",
+     "view": "follow",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "neutral Dutch territory surrounded the Belgian exclaves.",
+     "show": "versus",
+     "on": [
+      "neutral",
+      "Belgian"
+     ],
+     "items": [
+      {
+       "text": "Neutral Netherlands",
+       "icon": "🇳🇱"
+      },
+      {
+       "text": "Belgian Enclaves",
+       "icon": "🇧🇪"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Dutch authorities refused to permit German military troops to cross Netherlands land to enter the enclaves.",
+     "query": "historic military guard post",
+     "other": "vintage border gate",
+     "view": "wide",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "Because German armies could not step foot on Dutch soil without violating Dutch neutrality,",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "they could not reach these tiny island pockets of Belgium.",
+     "query": "enclave border stone field",
+     "other": "countryside stone boundary marker",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "As a result, these Belgian enclaves became safe havens in the middle of a war zone.",
+     "query": "historic brick farmhouse village",
+     "other": "old Flemish cottage brick",
+     "view": "wide",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Displaced refugees gathered in these isolated parcels",
+     "query": "vintage refugee crowd archive",
+     "other": "historic crowd gathering street",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "where they could safely stay during the fighting.",
+     "show": "clock",
+     "on": [
+      "where",
+      "fighting"
+     ],
+     "display": "4 Years",
+     "label": "WWI Sanctuary"
+    },
+    {
+     "type": "footage",
+     "say": "Resistance supporters managed to smuggle a clandestine radio transmitter into the enclaves.",
+     "query": "vintage vacuum tube radio",
+     "other": "antique wireless telegraph",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Operating right under the enemy's nose,",
+     "query": "attic vintage wooden interior",
+     "other": "old loft window light",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "this hidden radio worked directly with the Belgian resistance.",
+     "show": "chain",
+     "on": [
+      "this",
+      "worked",
+      "Belgian"
+     ],
+     "items": [
+      {
+       "text": "Clandestine Radio",
+       "icon": "📻"
+      },
+      {
+       "text": "Broadcast Signal",
+       "icon": "📡"
+      },
+      {
+       "text": "Allied Intelligence",
+       "icon": "📜"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "To maintain strict neutrality, the Dutch government built fences around the enclaves and controlled all access in and out.",
+     "query": "barbed wire border barrier",
+     "other": "vintage wire fence pole",
+     "view": "follow",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "They even constructed a church and a school specifically for the Belgian citizens who found themselves stranded inside.",
+     "query": "historic brick village church",
+     "other": "old rural schoolhouse brick",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "During the Second World War, however, this neutral protection vanished",
+     "show": "history",
+     "on": [
+      "During",
+      "protection"
+     ],
+     "items": [
+      {
+       "text": "Dutch Neutrality",
+       "display": "1914",
+       "icon": "🛡️"
+      },
+      {
+       "text": "German Occupation",
+       "display": "1940",
+       "icon": "⚔️"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "because Nazi Germany occupied both nations.",
+     "query": "vintage military convoy road",
+     "other": "historic military vehicle archive",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "In peacetime, the legal differences between the two countries created unusual commercial habits.",
+     "query": "Baarle town center cobblestones",
+     "other": "Baarle street storefronts",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "Belgian laws governing the sale of fireworks are far more lenient than Dutch regulations.",
+     "show": "ladder",
+     "on": [
+      "Belgian",
+      "Dutch"
+     ],
+     "items": [
+      {
+       "text": "Dutch Limit",
+       "display": "Strict Law",
+       "icon": "🇳🇱",
+       "value": 1.0
+      },
+      {
+       "text": "Belgian Sales",
+       "display": "Lenient Law",
+       "icon": "🇧🇪",
+       "value": 3.0
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "As a result, many fireworks shops set up business in Baarle-Hertog.",
+     "query": "fireworks storefront display",
+     "other": "pyrotechnics shop shelves",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Every year, crowds of Dutch tourists travel into the Belgian exclaves to purchase fireworks for New Year celebrations.",
+     "query": "New Year fireworks display",
+     "other": "celebration night fireworks",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "A famous historical figure also ties back to this unique spot,",
+     "query": "oil painting renaissance art",
+     "other": "flemish master painting museum",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "namely the fifteenth-century painter Petrus Christus, who is recorded as a notable inhabitant.",
+     "label": "Petrus Christus Portrait",
+     "query": "Petrus Christus painting portrait",
+     "other": "flemish renaissance portrait",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "How does living inside thirty intertwined pieces of land",
+     "show": "share",
+     "on": [
+      "How",
+      "thirty"
+     ],
+     "value": 30.0,
+     "display": "30 Enclaves",
+     "label": "Border Pockets"
+    },
+    {
+     "type": "footage",
+     "say": "shape the future of a community?",
+     "query": "border line crossing street",
+     "other": "Baarle pavement border marker",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    }
+   ],
+   "mood": "tense",
+   "setting": "forest"
   },
   {
    "title": "Harmonious Borderland",
