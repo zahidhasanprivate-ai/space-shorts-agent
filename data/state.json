@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818197,
-  "next_job_id": 65,
+  "next_job_id": 66,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -65,7 +65,8 @@
     "The potential collapse of the vacuum state",
     "NASA DART mission deflecting asteroid Dimorphos",
     "The ghost stars known as orphan stars",
-    "The mystery of the Moon's dust levitation"
+    "The mystery of the Moon's dust levitation",
+    "The mystery of the Moon's two different faces"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -100,7 +101,8 @@
     ],
     "2026-12-30": [
       "05:10",
-      "10:10"
+      "10:10",
+      "15:10"
     ]
   },
   "jobs": {
@@ -17527,6 +17529,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEAWs0qxxGm-wYiDnjyl_dYk1OTVDQAAKWIQACphOgVa-pFOxcEM01PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEAAFrNKsbITqwUO59J1BscqtDCrHf5QAClSEAAqYToFXBD9Cfr03t7z0E"
+    },
+    "65": {
+      "id": "65",
+      "status": "cloning",
+      "created": "2026-12-30T09:22:14+00:00",
+      "script": {
+        "topic": "The mystery of the Moon's two different faces",
+        "nearest": "Theia Giant Impact Hypothesis and Formation of the Moon",
+        "repeat": "no",
+        "titles": [
+          "চাঁদের উল্টোপিঠ দেখতে এমন অচেনা কেন?",
+          "পৃথিবীর আদিম আগুনে ঝলসে গিয়েছিল চাঁদের অর্ধেক মুখ!",
+          "চাঁদের পেছনের অদৃশ্য জগতের ভয়ংকর রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "A sharp split view showing the familiar smooth Moon on the left and the crater-battered Far Side on the right, with bold text 'অচেনা চাঁদ!'",
+          "A close-up of the heavily cratered lunar far side glowing against dark space, with bold text 'গোপন পিঠ'"
+        ],
+        "script": "রাতের আকাশে আপনি চাঁদের যে পরিচিত চেহারাটি দেখেন, তার ঠিক পেছনের পিঠটি দেখতে এক অচেনা ধ্বংসস্তূপের মতো। ১৯৫৯ সালে মহাকাশযান লুনা ৩ যখন প্রথম চাঁদের উল্টোপিঠের ছবি পাঠাল, বিজ্ঞানীরা দেখে চমকে গেলেন। সামনের পিঠের মতো সেখানে কোনো মসৃণ অন্ধকার সমভূমি নেই, পুরো পিঠটাই যেন হাজার হাজার দানবীয় গর্তে ক্ষতবিক্ষত। কেন একই চাঁদের দুটি পিঠ সম্পূর্ণ আলাদা দুটি গ্রহের মতো তৈরি হলো? এই রহস্যের উত্তর লুকিয়ে আছে সাড়ে চারশো কোটি বছর আগের এক মহাপ্রলয়ে। থিয়া নামের আদি গ্রহের ধাক্কায় যখন চাঁদের জন্ম হয়, তখন চাঁদ পৃথিবীর ছিল আজকের চেয়ে ষোলো গুণ কাছে, মাত্র চব্বিশ হাজার কিলোমিটার দূরত্বে। তখন আমাদের পৃথিবী ছিল গলিত লাভার এক ফুটন্ত সমুদ্র, যার উত্তাপ ছিল আড়াই হাজার ডিগ্রি সেলসিয়াস। মহাকাশে এই ফুটন্ত পৃথিবী দাঁড়িয়ে ছিল বিশাল এক চুলার মতো, যা দিনরাত তীব্র তাপীয় বিকিরণ ছড়াচ্ছিল। চাঁদের এক পিঠ মহাকর্ষের টানে পৃথিবীর দিকে আটকে যাওয়ায় সেটি সরাসরি সেই ভয়ংকর তাপে পুড়তে লাগল। উল্টো পিঠটি মুখ ঘুরিয়ে দাঁড়িয়ে রইল মহাকাশের হাড় কাঁপানো চরম শূন্যতার দিকে। এক কাপ গরম চায়ের ওপর ঠান্ডা বাতাসে যেভাবে সবার আগে সর জমে ওঠে, মহাকাশের ঠান্ডায় চাঁদের পেছনের পিঠ ঠিক সেভাবেই সবার আগে জমে শক্ত হয়ে গেল। বাতাসের মতো উড়ে আসা অ্যালুমিনিয়াম ও ক্যালসিয়ামের বাষ্প সেই ঠান্ডা জমিতে থিতিয়ে পড়ে এক দানবীয় পাথুরে আবরণ গড়ে তুলল। নাসার মহাকাশযানের পরিমাপে দেখা গেছে, উল্টোপিঠের এই কঠিন খোসা সামনের চেয়ে প্রায় বিশ কিলোমিটার বেশি পুরু, যা মাউন্ট এভারেস্টের দ্বিগুণের বেশি উচ্চতার সমান। এরপর মহাকাশ থেকে যখন দানবীয় উল্কাপিণ্ড এসে চাঁদের ওপর আছড়ে পড়ল, তখন এক চমকপ্রদ ঘটনা ঘটল। সামনের পিঠের চামড়া পাতলা হওয়ায় উল্কার আঘাতে চাঁদের বুক ফেটে ভেতর থেকে গলিত লাভা ফোয়ারার মতো উপচে পড়ল। সেই তরল লাভা জমে গিয়ে তৈরি করল মসৃণ কালো সমভূমি, যাকে আমরা পৃথিবী থেকে ‘চাঁদের কলঙ্ক’ বা দাগ বলি। কিন্তু উল্টোপিঠের বর্ম এভারেস্টের চেয়েও পুরু হওয়ায় কোনো উল্কাই চাঁদের হৃৎপিণ্ড পর্যন্ত পৌঁছাতে পারল না। লাভা বাইরে আসতে না পেরে সেখানে কেবল সৃষ্টি হলো একের পর এক খামখেয়ালি গর্ত আর খাড়া পাহাড়। অর্থাৎ আদিম পৃথিবীর সেই তীব্র আগুনের আঁচই আজকের চাঁদের দুই পিঠের ভাগ্য চিরতরে আলাদা করে দিয়েছে। রাতের আকাশের চাঁদের এই গোপন রূপ নিয়ে আপনার চিন্তা কী?",
+        "description": "আমরা পৃথিবী থেকে চাঁদের যে মসৃণ মুখটি দেখি, তার উল্টোপিঠটি কেন হাজার হাজার গর্তে ক্ষতবিক্ষত? সাড়ে চারশো কোটি বছর আগে আদিম পৃথিবীর উত্তাপ কীভাবে চাঁদের দুই পিঠকে চিরতরে আলাদা করে দিয়েছিল, তা জানুন এই ভিডিওতে।",
+        "tags": [
+          "চাঁদের উল্টোপিঠ",
+          "Moon far side",
+          "Lunar dichotomy",
+          "চাঁদের রহস্য",
+          "মহাকাশ বিজ্ঞান",
+          "Space bangla",
+          "NASA Moon",
+          "Astronomy bangla"
+        ],
+        "image_queries": [
+          "Full Moon",
+          "Luna 3",
+          "Far side Moon",
+          "Moon craters",
+          "Early Earth",
+          "Moon orbit Earth",
+          "Lava lake",
+          "Tidally locked Moon",
+          "Hot tea steam",
+          "Moon crust",
+          "Mount Everest",
+          "Meteor impact crater"
+        ],
+        "title": "চাঁদের উল্টোপিঠ দেখতে এমন অচেনা কেন?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Georgia_Byng",
+          "https://en.wikipedia.org/wiki/Moon"
+        ]
+      },
+      "script_msg_id": 1031,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-30T09:22:16+00:00"
+      }
     }
   },
   "settings": {
