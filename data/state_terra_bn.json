@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383667,
+  "telegram_offset": 824383668,
   "next_job_id": 45,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -13360,7 +13360,7 @@
     },
     "44": {
       "id": "44",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T23:27:06+00:00",
       "script": {
         "topic": "The Black Lava Volcano of Ol Doinyo Lengai",
@@ -13679,7 +13679,7 @@
       "script_msg_id": 475,
       "video_msg_id": 479,
       "video_file_id": "BAACAgUAAxkDAAIB32s0cFVwzGSDrjj6BZ60D4gZW76wAAJIIwACop-gVYAzU3uOmPz4PQQ",
-      "youtube_id": null,
+      "youtube_id": "JxJl5bXSa08",
       "parts": [],
       "part_voices": {},
       "clone": {
