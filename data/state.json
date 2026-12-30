@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818198,
-  "next_job_id": 66,
+  "next_job_id": 67,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -66,14 +66,10 @@
     "NASA DART mission deflecting asteroid Dimorphos",
     "The ghost stars known as orphan stars",
     "The mystery of the Moon's dust levitation",
-    "The mystery of the Moon's two different faces"
+    "The mystery of the Moon's two different faces",
+    "The mystery of the Moon's seismic tremors"
   ],
   "slots_done": {
-    "2026-12-24": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-25": [
       "06:10",
       "11:10",
@@ -103,6 +99,9 @@
       "05:10",
       "10:10",
       "15:10"
+    ],
+    "2026-12-31": [
+      "05:10"
     ]
   },
   "jobs": {
@@ -18017,6 +18016,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEDGs1AnxXjEYkyysmr0sin8XMrrb0AAKCJgACphOoVYoji3iP80kYPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEDWs1An3lrfzMH6VMPBA7Q4Gcnt24AAKDJgACphOoVRJ9cdrdBY1qPQQ"
+    },
+    "66": {
+      "id": "66",
+      "status": "cloning",
+      "created": "2026-12-30T23:14:45+00:00",
+      "script": {
+        "topic": "The mystery of the Moon's seismic tremors",
+        "nearest": "The mystery of the Moon's two different faces",
+        "repeat": "no",
+        "titles": [
+          "চাঁদ কি সত্যিই মৃত? অদ্ভুত কম্পন নিয়ে বিজ্ঞানীরা কী বলছেন?",
+          "চাঁদের ভেতরে ফাটছে মাটি! অদ্ভুত মুনকোয়েক রহস্য",
+          "চাঁদের মাটি কেন কাঁপে? অজানা এক মহাজাগতিক রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "A close-up of the Moon with deep surface cracks, text: চাঁদের কাঁপুনি",
+          "Lunar surface with an Apollo seismometer instrument, text: চাঁদ কাঁপছে"
+        ],
+        "script": "পৃথিবীর একমাত্র উপগ্রহ চাঁদ কি আসলেই মৃত এক পাথরখণ্ড? অথচ চাঁদের বুক চিরে মাঝে মাঝেই বেরিয়ে আসে এক অদ্ভুত গুঞ্জন, যা বিজ্ঞানীদের কপালে ভাঁজ ফেলেছে। কেন এমন কম্পন তৈরি হয় চাঁদের শক্ত ভূত্বকের ভেতরে? অ্যাপোলো অভিযানের সময় মহাকাশচারীরা চাঁদের মাটিতে বসিয়েছিলেন বিশেষ কিছু যন্ত্র, যার নাম সিসমোমিটার। এই যন্ত্রগুলোই প্রথমবার ধরে ফেলে চাঁদের ভেতরে চলতে থাকা অজানা সব কম্পন। আপনি কল্পনা করুন, গভীর রাতে এক নিস্তব্ধ বাড়িতে হঠাৎ কোনো ভারী বস্তু মেঝেতে গড়িয়ে পড়ার শব্দ শুনছেন, চাঁদের বুকও অনেকটা সেভাবেই মাঝেমধ্যে কেঁপে ওঠে। বিজ্ঞানীরা একে বলছেন মুনকোয়েক বা চন্দ্রকম্পন। এই কম্পন কয়েক মিনিট ধরে চলতে পারে, যা পৃথিবীর বড় ভূমিকম্পের তুলনায় অনেক দীর্ঘ। চাঁদের ভেতরে কোনো টেকটোনিক প্লেট নেই, তাহলে কেন ঘটে এই অদ্ভুত ঘটনা? প্রথমত, পৃথিবীর প্রবল মহাকর্ষীয় টান চাঁদের মাটিকে ভেতর থেকে টেনে লম্বা করে। এতে চাঁদের ভেতরে প্রবল চাপের সৃষ্টি হয়, যা থেকে তৈরি হয় এই কম্পন। দ্বিতীয় কারণটি হলো চাঁদের রাতের তাপমাত্রা, যা হিমাঙ্কের অনেক নিচে নেমে যায়। প্রচণ্ড ঠাণ্ডায় চাঁদের জমে যাওয়া মাটি সংকুচিত হয় এবং হঠাৎ ফাটল ধরে, যা মাটির গভীরে তৈরি করে শব্দের তরঙ্গ। আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে হয়তো পেতেন এক রহস্যময় অনুভবের ছোঁয়া। এটি শুধু পাথর ভাঙার শব্দ নয়, বরং একটি মৃতপ্রায় উপগ্রহের ভেতরে লুকিয়ে থাকা সুপ্ত শক্তির বহিঃপ্রকাশ। চাঁদের মাটির নিচে কি আরও কোনো বিস্ময় লুকিয়ে আছে? আমরা কেবল জানি যে চাঁদ প্রতিদিন সংকুচিত হচ্ছে, অনেকটা বয়সের ভারে নুয়ে পড়া শরীরের চামড়া কুঁচকে যাওয়ার মতো। প্রতিটি কম্পন আমাদের বলে দেয়, চাঁদ এখনো সক্রিয় এবং তার ভেতরে অনেক রহস্য আজও উন্মোচিত হওয়ার অপেক্ষায়। চাঁদের মাটি থেকে প্রাপ্ত ডেটা বলছে, এর ভেতরে গলিত পাথরের স্তর এখনো তার অস্তিত্ব টিকিয়ে রেখেছে। এই কম্পনগুলোর মাধ্যমে আমরা বুঝতে পারছি কীভাবে একটি উপগ্রহ সময়ের সাথে সাথে পরিবর্তিত হয়। আমাদের মাথার ওপর ঝুলে থাকা এই রহস্যময় গোলকটি কি কেবলই একটি পাথর, নাকি এক জীবন্ত ইতিহাস? আপনি কি কখনো ভেবেছেন, চাঁদে কোনোদিন মানুষের বসতি গড়ে উঠলে এই মুনকোয়েক তাদের জন্য কতটা বিপদের কারণ হতে পারে?",
+        "description": "পৃথিবীর উপগ্রহ চাঁদকে আমরা মৃত ভাবলেও এর ভেতরে নিয়মিত ঘটছে অদ্ভুত সব চন্দ্রকম্পন। কেন এই মুনকোয়েক ঘটে এবং এর পেছনে বিজ্ঞানীদের সাম্প্রতিক আবিষ্কার কী, তা নিয়েই এই ভিডিও।",
+        "tags": [
+          "চাঁদ",
+          "মহাকাশ বিজ্ঞান",
+          "মুনকোয়েক",
+          "Moon",
+          "Astronomy",
+          "Space mysteries",
+          "Apollo missions",
+          "Lunar exploration",
+          "মহাবিশ্ব",
+          "বিজ্ঞান"
+        ],
+        "image_queries": [
+          "Full Moon",
+          "Apollo lunar surface",
+          "Seismometer on Moon",
+          "Moon craters",
+          "Earth view from Moon",
+          "Lunar soil texture",
+          "Tidal force diagram",
+          "Deep space cold",
+          "Lunar rock surface",
+          "Moon core diagram",
+          "Lunar surface closeup",
+          "Astronaut on Moon"
+        ],
+        "title": "চাঁদ কি সত্যিই মৃত? অদ্ভুত কম্পন নিয়ে বিজ্ঞানীরা কী বলছেন?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Quake_(natural_phenomenon)",
+          "https://en.wikipedia.org/wiki/InSight"
+        ]
+      },
+      "script_msg_id": 1042,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-30T23:14:47+00:00"
+      }
     }
   },
   "settings": {
