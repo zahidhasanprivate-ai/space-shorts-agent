@@ -16812,7 +16812,7 @@
     },
     "63": {
       "id": "63",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T23:15:07+00:00",
       "script": {
         "topic": "The ghost stars known as orphan stars",
@@ -16859,18 +16859,351 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Matthew_Finlan",
           "https://en.wikipedia.org/wiki/List_of_Orphan_Black_episodes"
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "আমাদের ছায়াপথের বাইরে মহাশূন্যের অন্ধকার গহ্বরে কি কোটি কোটি তারা একা ঘুরে বেড়াচ্ছে?",
+            "shot": "planet",
+            "body": "blue_star",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "কেন তারা কোনো গ্যালাক্সির নিরাপদ আশ্রয়ে নেই?",
+            "query": "Andromeda galaxy core",
+            "other": "spiral galaxy view",
+            "view": "wide",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "সব তারার জন্ম হয় কোনো না কোনো গ্যালাক্সির ভেতরে।",
+            "shot": "galaxy",
+            "place": true
+          },
+          {
+            "type": "footage",
+            "say": "বিশাল গ্যাসের মেঘ থেকে হাজারো তারা একসাথে জন্ম নেয়।",
+            "query": "Carina Nebula Hubble",
+            "other": "star forming region",
+            "view": "close",
+            "pace": "slow",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "গ্যালাক্সির মহাকর্ষ বল তাদের শক্ত করে আটকে রাখে।",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "blue_star",
+            "mark": "lock"
+          },
+          {
+            "type": "shot",
+            "say": "হঠাৎ দুটি গ্যালাক্সির সংঘর্ষে সব হিসাব উল্টে যায়!",
+            "shot": "collision",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "সংঘর্ষের প্রচণ্ড ধাক্কায় কিছু তারা ছিটকে বেরিয়ে পড়ে।",
+            "query": "Antennae Galaxies collision",
+            "other": "galaxy merger Hubble",
+            "view": "wide",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "তারা গ্যালাক্সির মহাকর্ষীয় জাল ছিঁড়ে মহাশূন্যের অতল অন্ধকারে হারিয়ে যায়।",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "এদের বলা হয় ইন্টারগ্যালাকটিক স্টার বা অনাথ তারা।",
+            "query": "isolated star space",
+            "label": "অনাথ তারা",
+            "other": "intergalactic star",
+            "view": "follow",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "say": "এদের সংখ্যা কত জানেন?",
+            "show": "forces",
+            "in_label": "গ্যালাক্সির টান",
+            "out_label": "ছিটকে যাওয়া গতি",
+            "wins": "out",
+            "on": [
+              "সংখ্যা",
+              "কত"
+            ],
+            "icon": "⭐"
+          },
+          {
+            "type": "explain",
+            "say": "আমাদের ছায়াপথে যত তারা আছে, তার সমান বা তার চেয়ে বেশি তারা আজ অন্ধকারে একা ভাসছে।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "ছায়াপথের সব তারা",
+                "display": "১০,০০০ কোটি",
+                "icon": "🌌"
+              },
+              {
+                "text": "ভাসমান অনাথ তারা",
+                "display": ">১০,০০০ কোটি",
+                "icon": "✨"
+              }
+            ],
+            "on": [
+              "সমান",
+              "বেশি"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "কল্পনা করুন, আপনি এমন এক গ্রহে আছেন যা একটি অনাথ তারাকে কেন্দ্র করে ঘুরছে।",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "say": "আপনার রাতের আকাশ হবে একেবারেই অন্ধকার।",
+            "query": "pitch black night sky",
+            "other": "dark starry sky desert",
+            "view": "wide",
+            "pace": "slow",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে কোনো পরিচিত গ্যালাক্সির রুপালি আভা দেখা যাবে না।",
+            "query": "Milky Way arch desert",
+            "other": "galactic core night sky",
+            "view": "reveal",
+            "mark": "cross",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "চারপাশে শুধু ঘন কালো শূন্যতা ছাড়া আর কিছুই থাকবে না।",
+            "query": "Hubble Ultra Deep Field",
+            "other": "deep space galaxies distant",
+            "view": "wide",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "এই তারারা কেন ছিটকে পড়ে?",
+            "shot": "black_hole",
+            "victim": "blue_star",
+            "mark": "question"
+          },
+          {
+            "type": "explain",
+            "say": "গ্যালাক্সিগুলোর পারস্পরিক টানাপোড়েন বা বিশাল ব্ল্যাক হোলের গ্রাস থেকে বাঁচার চেষ্টায় তারা গতি পায়।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "গ্যালাক্সির সংঘর্ষ",
+                "icon": "🌀"
+              },
+              {
+                "text": "ব্ল্যাক হোলের মহাকর্ষ",
+                "icon": "🕳️"
+              },
+              {
+                "text": "তীব্র গতিতে নিক্ষেপ",
+                "icon": "🚀"
+              }
+            ],
+            "on": [
+              "টানাপোড়েন",
+              "গ্রাস",
+              "গতি"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তাদের গতিবেগ কল্পনা করাও কঠিন।",
+            "query": "supersonic shockwave laboratory",
+            "other": "high speed jet aircraft",
+            "view": "close",
+            "body": "blue_star"
+          },
+          {
+            "type": "body",
+            "say": "প্রতি সেকেন্ডে কয়েকশ কিলোমিটার বেগে তারা ছুটছে।",
+            "query": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "body",
+            "say": "একটি জেট বিমান যে গতিতে চলে, তার চেয়ে কয়েক হাজার গুণ বেশি গতি এদের।",
+            "query": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "কোটি কোটি বছর ধরে তারা এক গ্যালাক্সি থেকে অন্য গ্যালাক্সির দিকে ছুটে চলে।",
+            "query": "galaxy cluster simulation",
+            "other": "cosmic web filaments",
+            "view": "follow",
+            "pace": "slow",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "তারা কি ধ্বংস হয়ে যায়?",
+            "shot": "planet",
+            "body": "red_star",
+            "mark": "question"
+          },
+          {
+            "type": "explain",
+            "say": "না, তারা নিজের জ্বালানি শেষ না হওয়া পর্যন্ত জ্বলতে থাকে।",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "নবীন তারা",
+                "display": "শুরু",
+                "body": "blue_star"
+              },
+              {
+                "text": "মধ্যম বয়স",
+                "display": "৫০০ কোটি বছর",
+                "body": "sun"
+              },
+              {
+                "text": "জ্বালানি শেষ",
+                "display": "১০০০ কোটি বছর",
+                "body": "red_star"
+              }
+            ],
+            "on": [
+              "না",
+              "জ্বালানি",
+              "জ্বলতে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "তারা অনেকটা মহাকাশের ভবঘুরে নাবিকের মতো।",
+            "query": "sailing ship night ocean",
+            "other": "ocean sailboat dark night",
+            "view": "wide",
+            "pace": "slow",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "তাদের খুঁজে পাওয়া বিজ্ঞানীদের জন্য অনেক বড় চ্যালেঞ্জ।",
+            "query": "astronomer control room screens",
+            "other": "astronomers observatory computers",
+            "view": "follow",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "say": "তারা খুব ছোট আর দূরে থাকে বলে টেলিস্কোপে দেখা প্রায় অসম্ভব।",
+            "query": "James Webb Space Telescope mirrors",
+            "other": "JWST primary mirror cleanroom",
+            "view": "reveal",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "say": "মহাবিশ্বের কত শতাংশ ভর এই অনাথ তারার মাঝে লুকিয়ে আছে, তা নিয়ে এখনও চলছে গবেষণা।",
+            "show": "share",
+            "value": 15.0,
+            "display": "১৫%",
+            "label": "মহাবিশ্বের নাক্ষত্রিক ভর",
+            "on": [
+              "মহাবিশ্বের",
+              "শতাংশ"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "এই তারাদের জীবনরহস্য আমাদের বুঝতে সাহায্য করবে গ্যালাক্সি কীভাবে সময়ের সাথে নিজেকে বদলে ফেলে।",
+            "shot": "nebula"
+          },
+          {
+            "type": "footage",
+            "say": "এই অনাথ তারাদের অস্তিত্ব আমাদের শেখায়, মহাবিশ্বের বিশালতায় আমরা কতটা ছোট।",
+            "query": "Hubble Extreme Deep Field galaxies",
+            "other": "distant faint galaxies deep space",
+            "view": "wide",
+            "pace": "slow",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "say": "গ্যালাক্সির বাইরে একা থাকা কোনো তারার কথা আপনি আগে ভেবেছিলেন?",
+            "shot": "universe",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "ছায়াপথ ছাড়া নিঃসঙ্গ তারা!",
+          "badge": "কোটি কোটি তারা",
+          "body": "blue_star",
+          "strong": "নিঃসঙ্গ",
+          "picture": "intergalactic star space",
+          "scene": {
+            "shot": "planet",
+            "body": "blue_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "মহাশূন্যে ছিটকে পড়া তারা!",
+          "badge": "কয়েকশ কিমি/সেকেন্ড",
+          "body": "galaxy",
+          "strong": "ছিটকে",
+          "picture": "colliding galaxies Hubble",
+          "scene": {
+            "shot": "collision"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Magic Forest",
+        "credits": [
+          "ESA/Hubble &amp; NASA, D. Thilker, J. Lee and the PHANGS-HST Team (CC BY 4.0), One-sided spiral (potm2607a).webm",
+          "NASA, ESA, and M. Livio, The Hubble Heri (CC BY 4.0), Hubble captures spectacular “landscape” in th",
+          "ALMA (ESO/NAOJ/NRAO). Visible light imag (CC BY 4.0), Antennae Galaxies composite of ALMA and Hubbl",
+          "ESO (CC BY 4.0), The VLT records faint structures in colliding",
+          "ESA/Hubble &amp; NASA, A. Filippenko (CC BY 4.0), IC 1776 - Galactic isolation (potw2336a)",
+          "see above (CC BY 4.0), Hubblecast 58.webm",
+          "NASA, ESA, and S. Smartt (Queen's Univer (CC BY 4.0), A spiral home to exploding stars",
+          "NASA Goddard Photo and Video (CC BY 2.0), Hubble Watches an Intergalactic Dance, Nasa",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": [
+          "Flickr"
         ]
       },
       "script_msg_id": 1005,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1009,
+      "video_file_id": "BAACAgUAAxkDAAID8Ws0Z7M3dqkDbIZ8hAtkjimeuI9qAALuIAACphOgVUrJd5FGUBqMPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T23:15:09+00:00"
-      }
+        "requested": "2026-12-29T23:15:09+00:00",
+        "file_id": "CQACAgUAAxkDAAID72s0UO3PHvrKVvZArpk7gawVZRPmAALEIAACphOgVTLVN3j8-ZfEPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAID72s0UO3PHvrKVvZArpk7gawVZRPmAALEIAACphOgVTLVN3j8-ZfEPQQ",
+      "video_run": "52646644852",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAID8ms0Z7Td734RR3pm-K_GM92s-tnaAALvIAACphOgVc_q42W1gtPMPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAID82s0Z7WNb_maqh1z-tm26WVuwoLdAALwIAACphOgVVbMnVsIhMmbPQQ"
     }
   },
   "settings": {
