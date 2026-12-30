@@ -16248,5 +16248,11 @@
       "thumb2_file_id": "BQACAgUAAxkDAAIB-2s0emA5YX_Pz6XBx6PpIf-VHflxAAJWIwACPOqhVYwYG3vhv5nLPQQ"
     }
   },
-  "learned": 739974
+  "learned": 739974,
+  "slot_tries": {
+    "day": "2026-12-30",
+    "slot": "10:20",
+    "count": 1,
+    "at": 1798605331
+  }
 }
