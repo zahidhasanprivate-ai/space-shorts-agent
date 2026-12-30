@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182673,
+  "telegram_offset": 265182674,
   "next_job_id": 47,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -15238,7 +15238,7 @@
     },
     "46": {
       "id": "46",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T23:18:49+00:00",
       "script": {
         "topic": "The mystery of the cosmic dawn and the first stars",
@@ -15585,7 +15585,7 @@
       "script_msg_id": 538,
       "video_msg_id": 542,
       "video_file_id": "BAACAgUAAxkDAAICHms0cgTXcep3_Cde3e2913vfrH6FAAJxIwACc2SgVZLn9tmAqVxVPQQ",
-      "youtube_id": null,
+      "youtube_id": "zc4P6uMFsRE",
       "parts": [],
       "part_voices": {},
       "clone": {
