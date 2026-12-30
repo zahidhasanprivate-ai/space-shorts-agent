@@ -23,7 +23,7 @@ HTML = Path(__file__).with_name("anim") / "scene.html"
 # the channel logo, with a transparent background: anim/logo.png for Orbit Tales, anim/logo_<channel>.png
 # for the others (no logo file: the channel name is shown in its place)
 LOGO = HTML.with_name("logo.png" if config.CHANNEL == "orbit_bn" else f"logo_{config.CHANNEL}.png")
-PAGE = HTML.resolve().as_uri() + f"?lang={config.LANG}"
+PAGE = HTML.resolve().as_uri() + f"?lang={config.LANG}" + ("&wide=1" if config.WIDE else "")
 SENTENCE_END = "।?!."
 
 
@@ -149,7 +149,7 @@ def timeline(plan: dict, total: float) -> dict:
         "duration": total,
         "brand": config.CHANNEL_NAME,
         "scenes": scenes,
-        "captions": caption_groups(words),
+        "captions": caption_groups(words, 9, 46) if config.WIDE else caption_groups(words),
     }
 
 
@@ -211,13 +211,13 @@ def _launch(p):
 def _max_bytes() -> int:
     """Telegram bots may send 50 MB. (They can only download 20 MB back, so the file that goes to
     YouTube is kept with the GitHub run, see flow._finished_video.)"""
-    return 47_000_000
+    return 1_900_000_000 if config.WIDE else 47_000_000  # a long video goes to you as a smaller copy
 
 
 def _video_kbps(total: float) -> int:
     """Highest video bitrate that keeps the file under the size limit."""
     kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.93 - 160
-    return int(max(600, min(3000, kbps)))
+    return int(max(600, min(9000 if config.WIDE else 3000, kbps)))
 
 
 GRAB = ("async ([t, m]) => { await setFootage(m); frame(t);"
@@ -991,12 +991,13 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         """The parts of a still that have not been on screen: (left, top, right, bottom). The scene it was
         found for shows its middle."""
         w, h = stills[j][1].size
-        tall, parts = int(h * 9 / 16), []
+        tall, parts = int(h * config.SHAPE), []
         if w > tall * 2:
             parts = [(int((w - tall) * x), 0, int((w - tall) * x) + tall, h) for x in (0.1, 0.9)]
         if h >= 1500 and w >= 900:  # large enough to look closer at a corner of it
-            q = int(min(h * 0.5, w * 16 / 9 * 0.5))
-            parts += [(int((w - q * 9 / 16) * x), int((h - q) * y), int((w - q * 9 / 16) * x + q * 9 / 16), int((h - q) * y) + q)
+            q = int(min(h * 0.5, w / config.SHAPE * 0.5))
+            across = q * config.SHAPE
+            parts += [(int((w - across) * x), int((h - q) * y), int((w - across) * x + across), int((h - q) * y) + q)
                       for x, y in ((0.08, 0.1), (0.92, 0.9))]
         return [v for v in parts if (j, v) not in shown]
 

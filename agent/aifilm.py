@@ -9,9 +9,9 @@ import time
 import uuid
 from pathlib import Path
 
-from . import footage, github
+from . import config, footage, github
 
-MOST = 3  # scenes in one video: four channels share about twenty free machines
+MOST = 2 if config.WIDE else 3  # scenes in one video: four channels share about twenty free machines
 PATIENCE = 70 * 60  # seconds to wait for the clips
 KIND = "ai-film"  # how such a clip is named among the sources
 
@@ -62,10 +62,10 @@ def _orders(scenes: list, wanted: list, title: str) -> list:
             i = int(r["scene"])
             if i in wanted and r.get("make") is not False and len(str(r.get("picture") or "")) > 30 and r.get("motion"):
                 out.append({"id": str(i), "picture": "Photorealistic documentary photograph. " + str(r["picture"])[:700],
-                            "motion": str(r["motion"])[:400] + " Realistic documentary footage.", "seed": 100 + i})
+                            "motion": str(r["motion"])[:400] + " Realistic documentary footage.", "seed": 100 + i, **({"wide": True} if config.WIDE else {})})
         return out
 
-    return _ask_gemini(ASK.format(title=title, scenes="\n".join(
+    return _ask_gemini((ASK.replace("one vertical,", "one wide 16:9,").replace("in the upper two thirds", "in the middle") if config.WIDE else ASK).format(title=title, scenes="\n".join(
         f'{i}. looking for "{scenes[i].get("query", "")}", narrator: "{scenes[i].get("say", "")}"' for i in wanted)),
         check, "orders for AI film", light=True)
 
@@ -78,7 +78,7 @@ def _look(clips: list, scenes: list, title: str, workdir: Path) -> set:
 
     from .writer import _ask_gemini
 
-    wide, tall, strip = 270, 480, 52
+    wide, tall, strip = (480, 270, 52) if config.WIDE else (270, 480, 52)
     sheet = Image.new("RGB", (wide * 2 * len(clips) + 20 * len(clips), tall + strip), "#d8d8d8")
     pen = ImageDraw.Draw(sheet)
     for n, (_, frames) in enumerate(clips):
@@ -163,7 +163,7 @@ def steady(frames: list) -> list:
 
     step, first = 5, None
     for k in range(0, len(frames), step):
-        light = ImageStat.Stat(Image.open(frames[k]).convert("L").resize((36, 64))).mean[0]
+        light = ImageStat.Stat(Image.open(frames[k]).convert("L").resize((64, 36) if config.WIDE else (36, 64))).mean[0]
         first = light if first is None else first
         if light < 14 or light < first * .45:
             return frames[:max(0, k - 2 * step)]
