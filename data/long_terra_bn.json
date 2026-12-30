@@ -1,0 +1,206 @@
+{
+ "started": true,
+ "next": 1,
+ "proposal": {
+  "long": [
+   {
+    "topic": "Baarle Enclaves",
+    "article": "Baarle-Hertog",
+    "title": "বার্লে: ড্রয়িংরুম আর ক্যাফের মাঝখান দিয়ে যাওয়া আন্তর্জাতিক সীমান্ত",
+    "why": "ইউরোপের এক শান্ত শহরে একই বাড়ির এক ঘর নেদারল্যান্ডস আর অন্য ঘর বেলজিয়ামে কীভাবে বিভক্ত হয়ে শতাব্দী ধরে টিকে রইল?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 8,
+     "search": 7,
+     "visual": 8,
+     "story": 9,
+     "competition": 8,
+     "originality": 9
+    },
+    "score": 8.3
+   },
+   {
+    "topic": "Coober Pedy",
+    "article": "Coober Pedy",
+    "title": "কুবার পেডি: মাটির নিচের আস্ত এক শহর",
+    "why": "মরুভূমির অসহ্য উত্তাপ থেকে বাঁচতে একটি গোটা শহরের মানুষ কেন চার্চ, হোটেল ও বাড়িঘর মাটির নিচে তৈরি করল?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 9,
+     "search": 8,
+     "visual": 9,
+     "story": 8,
+     "competition": 6,
+     "originality": 8
+    },
+    "score": 8.1
+   },
+   {
+    "topic": "Longyearbyen, Svalbard",
+    "article": "Longyearbyen",
+    "title": "লংইয়ারবিয়েন: পৃথিবীর উত্তরের এমন এক শহর যেখানে মৃত্যু নিষিদ্ধ",
+    "why": "উত্তর মেরুর চিরহিমায়িত প্রান্তরে অবস্থিত এই আধুনিক শহরে কেন কাউকে কবর দেওয়ার বা সেখানে জন্ম নেওয়ার অনুমতি মেলে না?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 9,
+     "search": 8,
+     "visual": 9,
+     "story": 8,
+     "competition": 6,
+     "originality": 8
+    },
+    "score": 8.1
+   },
+   {
+    "topic": "Tristan da Cunha",
+    "article": "Tristan da Cunha",
+    "title": "ত্রিস্টান দা কুনহা: পৃথিবীর সবচেয়ে বিচ্ছিন্ন জনপদ",
+    "why": "সবচেয়ে কাছের মহাদেশ থেকে আড়াই হাজার কিলোমিটার দূরে এক জীবন্ত আগ্নেয়গিরির পাদদেশে মানুষ কীভাবে বংশপরম্পরায় বেঁচে আছে?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 8,
+     "search": 7,
+     "visual": 8,
+     "story": 9,
+     "competition": 7,
+     "originality": 8
+    },
+    "score": 8.0
+   },
+   {
+    "topic": "Danakil Depression",
+    "article": "Danakil Depression",
+    "title": "দানাকিল ডিপ্রেশন: পৃথিবীর সবচেয়ে উষ্ণ ও নিষ্ঠুর ভূখণ্ড",
+    "why": "বিষাক্ত গন্ধক গ্যাস, ফুটন্ত অ্যাসিড পুল আর চরম খরা সত্ত্বেও কোন প্রাকৃতিক সম্পদের টানে মানুষ এখানে শতাব্দীর পর শতাব্দী ধরে কাজ করে চলেছে?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 8,
+     "search": 6,
+     "visual": 10,
+     "story": 8,
+     "competition": 6,
+     "originality": 9
+    },
+    "score": 8.0
+   }
+  ],
+  "shorts": [
+   {
+    "topic": "Deep-sea Anglerfish Mating",
+    "article": "Ceratiidae",
+    "title": "অ্যাংলারফিশ: টিকে থাকার অদ্ভুততম পরজীবী মিলন",
+    "why": "সূর্যহীন অতল সমুদ্রে খাদ্য ও সঙ্গীর চরম সংকটে পুরুষ অ্যাংলারফিশ কেন স্ত্রীর শরীরে স্থায়ীভাবে একীভূত হয়ে যায়?",
+    "scores": {
+     "curiosity": 10,
+     "audience": 8,
+     "search": 7,
+     "visual": 8,
+     "story": 9,
+     "competition": 6,
+     "originality": 8
+    },
+    "score": 8.0
+   },
+   {
+    "topic": "Diomede Islands",
+    "article": "Diomede Islands",
+    "title": "ডায়োমিড দ্বীপপুঞ্জ: দুই মাইল দূরে আজ ও আগামীকাল",
+    "why": "মাত্র চার কিলোমিটার দূরত্বের দুটি দ্বীপের মাঝে কীভাবে পুরো ২১ ঘণ্টার সময়ের পার্থক্য গড়ে উঠল?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 9,
+     "search": 9,
+     "visual": 8,
+     "story": 8,
+     "competition": 5,
+     "originality": 7
+    },
+    "score": 7.9
+   },
+   {
+    "topic": "Whittier, Alaska",
+    "article": "Whittier, Alaska",
+    "title": "হুইটিয়ার: একটি মাত্র ভবনের ভেতরের গোটা শহর",
+    "why": "একটি পুরো শহরের সব বাসিন্দার শোবার ঘর, স্কুল, বাজার ও থানা কীভাবে একটি ১৪ তলা অ্যাপার্টমেন্টের ভেতর সীমাবদ্ধ?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 9,
+     "search": 7,
+     "visual": 9,
+     "story": 8,
+     "competition": 5,
+     "originality": 8
+    },
+    "score": 7.9
+   },
+   {
+    "topic": "The Devil's Kettle",
+    "article": "The Devil's Kettle",
+    "title": "ডেভিলস কেটল: যে জলপ্রপাতের অর্ধেক পানি গায়েব হয়ে যায়",
+    "why": "একটি নদীর জলধারা পাথুরে গহ্বরে ঢুকে কোথায় হারিয়ে যায় তা বের করতে বিজ্ঞানীদের কেন কয়েক দশক অপেক্ষা করতে হয়েছিল?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 8,
+     "search": 7,
+     "visual": 8,
+     "story": 9,
+     "competition": 6,
+     "originality": 8
+    },
+    "score": 7.9
+   },
+   {
+    "topic": "Point Nemo",
+    "article": "Point Nemo",
+    "title": "পয়েন্ট নিমো: মহাকাশযানের নির্জন সমাধি",
+    "why": "পৃথিবীর সবচেয়ে দূরবর্তী সামুদ্রিক বিন্দুতে কেন মহাকাশ স্টেশন ও স্যাটেলাইটগুলোকে ধ্বংস করে ফেলা হয়?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 8,
+     "search": 8,
+     "visual": 8,
+     "story": 8,
+     "competition": 6,
+     "originality": 7
+    },
+    "score": 7.7
+   },
+   {
+    "topic": "Superb Lyrebird",
+    "article": "Superb lyrebird",
+    "title": "লায়াবার্ড: নিখুঁত নকলকারী এই পাখি কীভাবে ক্যামেরা আর করাতের শব্দ তোলে?",
+    "why": "জঙ্গলের গভীরের এক পাখি কৃত্রিম মেশিনের শব্দ অবিকল শুনে মনে রেখে কেন অন্যকে চমকে দিতে ব্যবহার করে?",
+    "scores": {
+     "curiosity": 9,
+     "audience": 9,
+     "search": 7,
+     "visual": 9,
+     "story": 8,
+     "competition": 5,
+     "originality": 7
+    },
+    "score": 7.7
+   },
+   {
+    "topic": "Spotted Lake",
+    "article": "Spotted Lake",
+    "title": "স্পটেড লেক: গরমে গোল গোল বৃত্তে ভাগ হয়ে যাওয়া হ্রদ",
+    "why": "গ্রীষ্মের খরতাপে একটি হ্রদের পানি শুকিয়ে গিয়ে শত শত রঙিন বৃত্তাকার পাথুরে পথের সৃষ্টি কীভাবে করে?",
+    "scores": {
+     "curiosity": 8,
+     "audience": 7,
+     "search": 6,
+     "visual": 9,
+     "story": 7,
+     "competition": 8,
+     "originality": 9
+    },
+    "score": 7.7
+   }
+  ],
+  "at": "2026-12-30T08:11:00+00:00"
+ },
+ "shorts": [],
+ "topics_done": [],
+ "jobs": {}
+}
