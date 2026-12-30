@@ -15604,7 +15604,7 @@
     },
     "47": {
       "id": "47",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T04:20:08+00:00",
       "script": {
         "topic": "The boiling atmosphere of exoplanet KELT-9b",
@@ -15650,18 +15650,184 @@
         "sources": [
           "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
           "https://en.wikipedia.org/wiki/WASP-178b"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "exoplanet",
+            "say": "You would melt in a second on a world where the air itself is boiling away into space."
+          },
+          {
+            "type": "footage",
+            "query": "solar flare",
+            "view": "wide",
+            "pace": "fast",
+            "say": "How can an entire planet lose its atmosphere and survive?",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "footage",
+            "query": "blue supergiant star",
+            "view": "wide",
+            "say": "The culprit is a giant gas world named KELT-9b, locked in a tight grip around a scorching blue star.",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 10000.0,
+            "ref_value": 6000.0,
+            "display": "10,000 K",
+            "ref_display": "6,000 K",
+            "label": "KELT-9b Star",
+            "ref_label": "Sun",
+            "parts": [
+              {
+                "text": "Sun"
+              },
+              {
+                "text": "scorching star",
+                "on": "Kelvin"
+              }
+            ],
+            "say": "This star burns at nearly ten thousand Kelvin, heating the day side of the planet past four thousand three hundred degrees Celsius."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "KELT-9b",
+                "display": "4300 C",
+                "icon": "🪐"
+              },
+              {
+                "text": "Typical Star",
+                "display": "3000 C",
+                "icon": "⭐"
+              }
+            ],
+            "say": "That heat makes the planet hotter than most stars in the night sky."
+          },
+          {
+            "type": "footage",
+            "query": "aurora from space",
+            "view": "close",
+            "say": "Intense ultraviolet rays hit the upper gas layer, so hydrogen molecules break apart and swell up.",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "exoplanet",
+            "orbiter": "exoplanet",
+            "say": "This sudden expansion pushes the outer gas higher and higher until gravity can no longer hold it down."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "exoplanet",
+            "say": "Hot gas escapes into the vacuum, trailing behind the planet like a glowing purple comet tail."
+          },
+          {
+            "type": "footage",
+            "query": "nebula gas cloud",
+            "view": "wide",
+            "pace": "slow",
+            "say": "You would see a giant purple plume stretching millions of kilometers across the dark void.",
+            "other": "",
+            "body": "exoplanet"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 100.0,
+            "display": "100 Earths",
+            "ref_label": "1 Earth mass",
+            "label": "yearly loss",
+            "parts": [
+              {
+                "text": "1 Earth"
+              },
+              {
+                "text": "100 Earth masses",
+                "on": "hundred"
+              }
+            ],
+            "say": "This steady loss strips away hundreds of Earth masses of gas every single year.",
+            "icon": "🌍"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "exoplanet",
+            "say": "The star will swallow the remaining rocky core long before its natural lifetime ends."
+          },
+          {
+            "type": "footage",
+            "query": "deep space stars wide",
+            "view": "wide",
+            "pace": "slow",
+            "say": "What other secrets are hiding in the atmospheres of ultra-hot worlds?",
+            "other": "",
+            "body": "exoplanet"
+          }
+        ],
+        "thumbnail": {
+          "text": "BOILING AWAY",
+          "badge": "4,300 degrees",
+          "body": "exoplanet",
+          "strong": "BOILING",
+          "picture": "hot blue star",
+          "scene": {
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "exoplanet"
+          }
+        },
+        "thumbnail2": {
+          "text": "PLANET DISSOLVES",
+          "badge": "10,000 Kelvin",
+          "body": "exoplanet",
+          "strong": "DISSOLVES",
+          "picture": "glowing purple gas",
+          "scene": {
+            "shot": "planet",
+            "body": "exoplanet"
+          }
+        },
+        "mood": "tense",
+        "setting": "fire",
+        "music": "Redletter",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 549,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 553,
+      "video_file_id": "BAACAgUAAxkDAAICKWs0pWfOulR2ARnzzZ-Eh7iMOmbFAAL4IwACc2SgVSeXBUxj_TINPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-30T04:20:10+00:00"
-      }
+        "requested": "2026-12-30T04:20:10+00:00",
+        "file_id": "CQACAgUAAxkDAAICJ2s0lerjyQICJ91dEwPc6FB09XxpAALgIwACc2SgVaKhss9cg4g1PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICJ2s0lerjyQICJ91dEwPc6FB09XxpAALgIwACc2SgVaKhss9cg4g1PQQ",
+      "video_run": "52686837224",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICKms0pWkdstYoM3fa6_IUePkDBTMXAAL6IwACc2SgVUf4O8jvygMnPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICK2s0pWoTmzTioXaJ8BgOSModtDohAAL7IwACc2SgVVSr0AHRzNLvPQQ"
     }
   },
   "reading": {
