@@ -314,7 +314,276 @@
     "Coober Pedy underground bedroom",
     "desert rock formations outback",
     "underground home architecture"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "প্রশ্ন হলো, কেন এখানকার মানুষ সাধারণ পাকা বাড়ি ছেড়ে",
+     "query": "desert town abandoned house",
+     "view": "wide",
+     "pace": "fast",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির নিচের এই পাথুরে গুহায় আশ্রয় নিতে বাধ্য হয়েছিল?",
+     "query": "underground dugout living room",
+     "view": "reveal",
+     "pace": "fast",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এর পেছনে রয়েছে এখানকার চরম বৈরী আবহাওয়া",
+     "query": "australian desert sun flare",
+     "view": "wide",
+     "pace": "fast",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "ও মাটির ভূপ্রাকৃতিক বিজ্ঞান।",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "বেলেপাথর",
+       "display": "১০ মি"
+      },
+      {
+       "text": "পলিমাটি",
+       "display": "৩০ মি"
+      }
+     ]
+    },
+    {
+     "type": "shot",
+     "say": "কুবার পেডির অবস্থান স্টুয়ার্ট রেঞ্জের প্রান্তে,",
+     "shot": "globe",
+     "lat": -29.0135,
+     "lon": 134.7544,
+     "label": "কুবার পেডি"
+    },
+    {
+     "type": "explain",
+     "say": "যেখানে মাটির নিচে প্রায় ত্রিশ মিটার বা একশো ফুট গভীর বেলেপাথর ও পলিমাটির শক্ত স্তর রয়েছে।",
+     "show": "meter",
+     "what": "depth",
+     "value": 30.0,
+     "ref_value": 0.0,
+     "display": "৩০ মিটার",
+     "ref_display": "০ মিটার",
+     "label": "শক্ত স্তর",
+     "ref_label": "পৃষ্ঠতল"
+    },
+    {
+     "type": "footage",
+     "say": "এখানকার জলবায়ু অত্যন্ত চরমভাবাপন্ন ও খটখটে শুকনো।",
+     "query": "cracked dry desert earth",
+     "view": "close",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "গ্রীষ্মকালে মরুভূমির তাপমাত্রা প্রায়ই চল্লিশ ডিগ্রি সেলসিয়াসের ওপরে উঠে যায়,",
+     "show": "meter",
+     "what": "temperature",
+     "value": 40.0,
+     "ref_value": 25.0,
+     "display": "৪০°C",
+     "ref_display": "২৫°C",
+     "label": "মরুভূমির তাপ",
+     "ref_label": "স্বাভাবিক"
+    },
+    {
+     "type": "footage",
+     "say": "এমনকি কখনো কখনো তা আটচল্লিশ ডিগ্রি সেলসিয়াসও ছাড়িয়ে গেছে।",
+     "query": "heat wave distortion desert",
+     "view": "wide",
+     "value": "৪৮°C",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "বাতাসে আর্দ্রতা থাকে শতকরা বিশ ভাগের নিচে,",
+     "show": "share",
+     "value": 20.0,
+     "display": "২০%",
+     "label": "বাতাসের আর্দ্রতা"
+    },
+    {
+     "type": "explain",
+     "say": "ফলে তৃষ্ণার্ত মরুভূমি যেন মানুষের শরীর থেকে সমস্ত জল শুষে নিতে চায়।",
+     "show": "flow",
+     "kind": "water",
+     "from": {
+      "text": "মানুষের শরীর",
+      "icon": "👤"
+     },
+     "to": {
+      "text": "শুষ্ক বাতাস",
+      "icon": "🌵"
+     },
+     "label": "জল বাষ্পীভবন"
+    },
+    {
+     "type": "footage",
+     "say": "শীতকালে আবার উল্টো রূপ দেখা যায়,",
+     "query": "australian outback dusk cold",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "রাতের বেলা তাপমাত্রা নেমে শূন্যের নিচে মাইনাস দুই ডিগ্রি পর্যন্ত পৌঁছাতে পারে।",
+     "query": "desert night frost ground",
+     "view": "close",
+     "value": "-২°C",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "কিন্তু আপনি যদি মাটির অন্তত চার মিটার বা তেরো ফুট গভীরে একটি গুহা খনন করেন,",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "বাইরের বাতাস",
+       "display": "০ মি"
+      },
+      {
+       "text": "বেলেপাথর স্তর",
+       "display": "৪ মি"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "তবে বিজ্ঞানের নিয়মে পরিবেশ সম্পূর্ণ বদলে যায়।",
+     "query": "carved underground tunnel walls",
+     "view": "reveal",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "ওপরের পুরু বেলেপাথর বাইরের প্রচণ্ড তাপকে নিচে পৌঁছাতে বাধা দেয়।",
+     "show": "forces",
+     "in_label": "প্রচণ্ড তাপ",
+     "out_label": "পুরু বেলেপাথর",
+     "wins": "out",
+     "icon": "🪨"
+    },
+    {
+     "type": "footage",
+     "say": "ফলে বাইরে যখন সূর্যের প্রখর তাপে বাতাস জ্বলে যায় কিংবা শীতে বরফজমা ঠান্ডা পড়ে,",
+     "query": "australian desert sun blazing",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির নিচের এই গুহায় সবসময় তেইশ ডিগ্রি সেলসিয়াসের কাছাকাছি আরামদায়ক তাপমাত্রা বজায় থাকে।",
+     "query": "coober pedy home interior",
+     "view": "wide",
+     "value": "২৩°C",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "পাহাড়ের পাথর কেটে একটি তিন কামরার শোবার ঘর, বসার ঘর, রান্নাঘর আর বাথরুম সমেত ভূগর্ভস্থ বাড়ি তৈরি করতে",
+     "query": "underground kitchen dining area",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "মাটির ওপর সাধারণ বাড়ি বানানোর সমান খরচই হয়।",
+     "show": "versus",
+     "items": [
+      {
+       "text": "ওপরের বাড়ি",
+       "icon": "🏠"
+      },
+      {
+       "text": "মাটির নিচের বাড়ি",
+       "icon": "⛏️"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "তবে ওপরের ঘরে সবসময় এয়ার কন্ডিশনার চালিয়ে বিপুল বিদ্যুৎ খরচ করতে হয়,",
+     "query": "air conditioner unit wall spinning",
+     "view": "close",
+     "mark": "up",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "যা মাটির নিচের ডাগআউটে একেবারেই লাগে না।",
+     "query": "rock wall underground home carved",
+     "view": "close",
+     "mark": "check",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "গ্রেট আর্টেসিয়ান বেসিন থেকে পাম্প করে জল আনা হলেও",
+     "query": "water pipeline desert outback",
+     "view": "follow",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "bars",
+     "say": "এখানে জলের খরচ দক্ষিণ অস্ট্রেলিয়ার মধ্যে সবচেয়ে বেশি।",
+     "items": [
+      {
+       "label": "অন্যান্য শহর",
+       "value": 50.0,
+       "display": "কম"
+      },
+      {
+       "label": "কুবার পেডি",
+       "value": 100.0,
+       "display": "সবচেয়ে বেশি"
+      }
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "এত বৈরী আবহাওয়া আর জলের সংকটের মাঝেও মানুষ কেন এখানে ছুটে এসেছিল?",
+     "query": "historical opal miner outback",
+     "view": "wide",
+     "mark": "question",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "সেই উত্তর লুকিয়ে আছে মাটির নিচের এক লোভনীয় সম্পদের ভেতর।",
+     "query": "rough opal gemstone in rock",
+     "view": "close",
+     "pace": "slow",
+     "other": "",
+     "body": "earth"
+    }
+   ],
+   "mood": "wonder",
+   "setting": "desert"
   },
   {
    "title": "মাটির গভীরে ঝলমলে রত্ন",
