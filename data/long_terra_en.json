@@ -20,13 +20,15 @@
  "jobs": {
   "L1": {
    "id": "L1",
-   "status": "planned",
+   "status": "writing",
    "day": "2027-01-03",
    "topic": "Baarle Enclaves Border Web",
    "article": "Baarle-Hertog",
    "title": "The Town Sliced into 30 Pieces by Two Countries",
    "why": "How did medieval real-estate deals create thirty intertwined enclaves?",
-   "score": 7.9
+   "score": 7.9,
+   "stage": "2026-12-30T09:06:01+00:00",
+   "tries": 0
   },
   "L2": {
    "id": "L2",
