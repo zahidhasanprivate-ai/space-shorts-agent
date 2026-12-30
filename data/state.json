@@ -17209,7 +17209,7 @@
     },
     "64": {
       "id": "64",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T04:22:35+00:00",
       "script": {
         "topic": "The mystery of the Moon's dust levitation",
@@ -17256,18 +17256,277 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Moon",
           "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "say": "চাঁদের বুকে কোনো বাতাস নেই,"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "moon",
+            "orbiter": "asteroid",
+            "say": "তবুও সেখানকার ধুলিকণা সবসময় শূন্যে ভেসে বেড়ায় কেন?"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "অভিকর্ষ",
+            "out_label": "বিদ্যুৎ",
+            "wins": "out",
+            "say": "এই ধুলো কি কোনো অদৃশ্য শক্তির টানে মহাকাশে উড়ছে?",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "query": "Moon soil sample",
+            "label": "চাঁদের মাটি",
+            "view": "close",
+            "say": "চাঁদের মাটি আসলে একদম মিহি পাউডারের মতো।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "sun",
+            "say": "সূর্যের আলো যখন এই ধুলোর ওপর পড়ে,"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "kind": "water",
+            "hot": true,
+            "from_label": "সাধারণ কণা",
+            "to_label": "চার্জড কণা",
+            "on": [
+              "ইলেকট্রন",
+              "হারাতে"
+            ],
+            "say": "তখন ধুলিকণাগুলো ইলেকট্রন হারাতে শুরু করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "mark": "up",
+            "say": "এতে প্রতিটি ধুলিকণা ধনাত্মক চার্জযুক্ত হয়ে পড়ে।"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "বিকর্ষণ",
+            "out_label": "আকর্ষণ",
+            "wins": "out",
+            "on": [
+              "বিকর্ষণ",
+              "করে।"
+            ],
+            "say": "একই চার্জের কারণে ধুলিকণাগুলো একে অপরকে বিকর্ষণ করে।",
+            "body": "moon"
+          },
+          {
+            "type": "compare",
+            "small": "moon",
+            "big": "sun",
+            "ratio": 400.0,
+            "small_label": "ধুলিকণা",
+            "big_label": "চুম্বক",
+            "say": "ঠিক যেমন দুটি চুম্বকের সমমেরু পরস্পরকে ঠেলে সরিয়ে দেয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "moon",
+            "orbiter": "asteroid",
+            "mark": "up",
+            "say": "এই বিকর্ষণ বল মাধ্যাকর্ষণ শক্তির চেয়ে বেশি শক্তিশালী হয়ে ওঠে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "moon",
+            "orbiter": "asteroid",
+            "say": "ফলে ধুলোরা মাটি থেকে কিছুটা উপরে উঠে ভেসে থাকে।"
+          },
+          {
+            "type": "footage",
+            "query": "balloon static electricity hair",
+            "label": "ইলেকট্রিক বেলুন",
+            "view": "close",
+            "say": "বিষয়টি একটি ইলেকট্রিক বেলুনের মতো, যা আপনার চুলের সাথে লেগে থাকে।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "say": "চাঁদের অন্ধকার দিকেও একই ঘটনা ঘটে।"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "moon",
+            "say": "সেখানে সৌর বাতাসের ইলেকট্রনগুলো ধুলিকণাকে ঋণাত্মক চার্জ দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "nebula gas cloud",
+            "label": "কুয়াশার আস্তরণ",
+            "view": "wide",
+            "say": "এই চার্জযুক্ত কণাগুলো চাঁদের ওপরের অংশে একটা হালকা কুয়াশার মতো আস্তরণ তৈরি করে।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে নিজের পায়ের নিচে এই অদ্ভুত ধুলোর খেলা দেখতে পেতেন।"
+          },
+          {
+            "type": "footage",
+            "query": "sharp glass shards macro",
+            "label": "ধারালো কাঁচ",
+            "view": "close",
+            "say": "এই ভাসমান ধুলো আবার খুব ধারালো কাঁচের মতো।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "astronaut space suit glove",
+            "label": "মহাকাশচারীর পোশাক",
+            "view": "close",
+            "say": "এগুলো মহাকাশচারীদের পোশাক বা যন্ত্রপাতির ভেতরে ঢুকে পড়ার বড় ঝুঁকি তৈরি করে।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "ধুলোর আস্তরণ",
+                "body": "moon"
+              },
+              {
+                "text": "আলোর প্রতিফলন",
+                "icon": "✨"
+              },
+              {
+                "text": "উজ্জ্বল রেখা",
+                "icon": "🌅"
+              }
+            ],
+            "say": "ধুলোর এই আস্তরণ চাঁদের দিগন্তরেখায় এক রহস্যময় উজ্জ্বল রেখা তৈরি করে।"
+          },
+          {
+            "type": "footage",
+            "query": "Apollo moon landing",
+            "label": "অ্যাপোলো মিশন",
+            "view": "wide",
+            "say": "অ্যাপোলো মিশনের নভোচারীরা এই দৃশ্য বারবার লক্ষ্য করেছিলেন।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "moon",
+            "say": "সূর্যের আলো আসার সাথে সাথে চাঁদের ধুলোরা যেন নতুন প্রাণ পায়।"
+          },
+          {
+            "type": "footage",
+            "query": "ocean wave ripples",
+            "label": "ঢেউ",
+            "view": "wide",
+            "say": "তাদের এই নাচ অনেকটা ঢেউয়ের মতো এক জায়গা থেকে অন্য জায়গায় ছড়িয়ে পড়ে।",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "বায়ুমণ্ডল",
+              "মাটি"
+            ],
+            "say": "চাঁদের এই ধুলো কেবল মাটি নয়, এটি চাঁদের বায়ুমণ্ডলের এক অদ্ভুত রূপ।"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "মহাকাশ গবেষণার জন্য এই ধুলো বড় চ্যালেঞ্জ হলেও এটি বিজ্ঞানের বড় রহস্য।"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 10.0,
+            "display": "১০ গুণ",
+            "ref_label": "কল্পনা",
+            "label": "মহাজাগতিক বিস্ময়",
+            "say": "চাঁদের এই ভাসমান ধুলো আপনার কল্পনাকে কীভাবে প্রভাবিত করে?",
+            "icon": "💭"
+          }
+        ],
+        "thumbnail": {
+          "text": "ভাসমান মাটি",
+          "badge": "ধনাত্মক চার্জ",
+          "body": "moon",
+          "strong": "ভাসমান",
+          "picture": "Moon surface",
+          "scene": {
+            "shot": "planet",
+            "body": "moon"
+          }
+        },
+        "thumbnail2": {
+          "text": "চাঁদের ধুলোর রহস্য",
+          "badge": "ধারালো কাঁচ",
+          "body": "moon",
+          "strong": "রহস্য",
+          "picture": "Lunar dust",
+          "scene": {
+            "shot": "orbit",
+            "center": "moon",
+            "orbiter": "asteroid"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 1019,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1023,
+      "video_file_id": "BAACAgUAAxkDAAID_2s0qxpe1pnhhafUqpWVqdeZOS5KAAKUIQACphOgVRFw1iuYhdHPPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-30T04:22:37+00:00"
-      }
+        "requested": "2026-12-30T04:22:37+00:00",
+        "file_id": "CQACAgUAAxkDAAID_Ws0mI29uxLGle9g7rwWqS3GZbp2AAJuIQACphOgVSYo_fO5wYHKPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAID_Ws0mI29uxLGle9g7rwWqS3GZbp2AAJuIQACphOgVSYo_fO5wYHKPQQ",
+      "video_run": "52688299059",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEAAFrNKsbITqwUO59J1BscqtDCrHf5QAClSEAAqYToFXBD9Cfr03t7z0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEAWs0qxxGm-wYiDnjyl_dYk1OTVDQAAKWIQACphOgVa-pFOxcEM01PQQ"
     }
   },
   "settings": {
