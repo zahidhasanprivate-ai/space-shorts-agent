@@ -168,7 +168,20 @@ def prepare(outdir: Path) -> None:
     if target and _long(target):
         script = state["jobs"][target]["script"]
         text, said = script["script"], [c["script"] for c in script["chapters"]]
-        whole = [ct.usual_pace(p, c, work / f"paced{i}.wav") for i, (p, c) in enumerate(zip(ct.speak_all(said, VOICE, work, ct.dramatic_style()), said))]
+        from .flow import split_script
+
+        # the English reader gives no sound at all for a whole chapter: it gets halves
+        bits = [[c] if config.LANG == "bn" else split_script(c, 200) for c in said]
+        flat = [b for x in bits for b in x]
+        read = [ct.usual_pace(p, c, work / f"paced{i}.wav") for i, (p, c) in enumerate(zip(ct.speak_all(flat, VOICE, work, ct.dramatic_style()), flat))]
+        whole, at = [], 0
+        for i, x in enumerate(bits):
+            part = work / f"whole{i}.txt"
+            for k, p in enumerate(read[at:at + len(x)]):
+                run(["ffmpeg", "-nostdin", "-y", "-i", str(p), "-af", "apad=pad_dur=0.35" if k < len(x) - 1 else "anull", "-ar", "44100", "-ac", "1", str(work / f"bit{i}_{k}.wav")])
+            part.write_text("".join(f"file '{(work / f'bit{i}_{k}.wav').resolve()}'\n" for k in range(len(x))))
+            whole.append(run_concat(part, work / f"whole{i}.wav"))
+            at += len(x)
         src = outdir / "source.wav"
         for i, part in enumerate(whole):  # a breath between two chapters
             run(["ffmpeg", "-nostdin", "-y", "-i", str(part), "-af", "apad=pad_dur=0.9", "-ar", "44100", "-ac", "1", str(work / f"chapter{i}.wav")])

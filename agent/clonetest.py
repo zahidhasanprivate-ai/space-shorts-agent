@@ -437,6 +437,9 @@ class Misread(RuntimeError):
     """The reading says something else than the script, or is so long that it must."""
 
 
+LONG_READINGS = 4  # free readings a long video may take in one day
+
+
 def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: float = 0) -> list:
     """Every part of a script read by one and the same Gemini model: two models in one video sound
     like two different readers. A model that is only busy is waited for; if it can't read every part,
@@ -450,6 +453,7 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
     if keep:
         keep.mkdir(parents=True, exist_ok=True)
         models = models[:1]
+    asked = 0
     for turn, model in enumerate(models[:1] + models):
         if turn == 1 and spare is None:
             continue  # it could not read the script at all: no use asking again
@@ -461,6 +465,10 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
                 parts.append(Path(shutil.copy(kept, workdir / f"tts{i}.wav")))
                 continue
             for attempt in range(5):
+                if keep:  # the Shorts of the day need the free readings too
+                    if asked >= LONG_READINGS:
+                        raise RuntimeError(f"{asked} readings for the long video today, the rest tomorrow")
+                    asked += 1
                 try:
                     wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=notes, models=[model])
                     if duration(wav) < len(chunk.split()) / 3.8:  # nobody reads that fast: it stopped early

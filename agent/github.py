@@ -85,6 +85,12 @@ def start_training() -> None:
         raise RuntimeError(f"could not start the training workflow ({resp.status_code}): {resp.text[:200]}")
 
 
+def has_artifact(run_id, name: str) -> bool:
+    resp = requests.get(f"{API}/repos/{_repo()}/actions/runs/{run_id}/artifacts", headers=_headers(), params={"name": name}, timeout=30)
+    resp.raise_for_status()
+    return any(not a.get("expired") for a in resp.json().get("artifacts", []))
+
+
 LONG_WORKFLOW = "long-video.yml"
 
 

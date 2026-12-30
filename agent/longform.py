@@ -801,6 +801,10 @@ def fresh_quota() -> bool:
     return dt.datetime.now(ZoneInfo("America/Los_Angeles")).hour < 8
 
 
+def _quota_day(iso: str) -> str:
+    return dt.datetime.fromisoformat(iso).astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+
 def _again(job: dict, start) -> None:
     """A stage that ended badly is started once more; after some tries you are told."""
     tries = int(job.get("tries", 0)) + 1
@@ -831,7 +835,11 @@ def tick() -> None:
                     github.start_long("build", job["id"])
                     continue
             if run and run.get("status") == "completed":
-                if not github.run_again(run) and since > 3:  # mostly the free readings of the day: later again
+                if not github.has_artifact(run["id"], "clone-in"):  # not read to the end: some of it every day, when the free readings are new
+                    if fresh_quota() and _quota_day(job["stage"]) != _quota_day(st.now_iso()):
+                        set_job(job["id"], stage=st.now_iso())
+                        github.dispatch(job["id"], config.CLONE_VOICE, script_of(job["id"])["script"])
+                elif not github.run_again(run) and since > 3:
                     _again(job, lambda: github.dispatch(job["id"], config.CLONE_VOICE, script_of(job["id"])["script"]))
             elif not run and since > 1:
                 _again(job, lambda: github.dispatch(job["id"], config.CLONE_VOICE, script_of(job["id"])["script"]))
