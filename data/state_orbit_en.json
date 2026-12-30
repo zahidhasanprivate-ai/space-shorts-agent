@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182674,
-  "next_job_id": 47,
+  "next_job_id": 48,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -47,7 +47,8 @@
     "The mystery of the green flashes at sunset",
     "The hexagonal storm on Saturn",
     "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
-    "The mystery of the cosmic dawn and the first stars"
+    "The mystery of the cosmic dawn and the first stars",
+    "The boiling atmosphere of exoplanet KELT-9b"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -81,7 +82,8 @@
       "15:15"
     ],
     "2026-12-30": [
-      "05:15"
+      "05:15",
+      "10:15"
     ]
   },
   "jobs": {
@@ -15599,6 +15601,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICH2s0cgZtXM0epfdOmUObEVICB_bZAAJyIwACc2SgVcj2KmSfNCykPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICIGs0cggvY-fKNX2MxqSIGIVKJU07AAJzIwACc2SgVbmI0kSUZiRvPQQ"
+    },
+    "47": {
+      "id": "47",
+      "status": "cloning",
+      "created": "2026-12-30T04:20:08+00:00",
+      "script": {
+        "topic": "The boiling atmosphere of exoplanet KELT-9b",
+        "nearest": "The runaway greenhouse effect on Venus",
+        "repeat": "no",
+        "titles": [
+          "Why Is This Planet Boiling Its Own Air Away?",
+          "A World So Hot Its Atmosphere Is Boiling Into Space",
+          "The Planet That Is Vaporizing Before Our Eyes"
+        ],
+        "thumbnail_ideas": [
+          "A purple glowing planet next to a blazing blue star with 4 words: Boiling Away Into Space",
+          "A rocky planet with a glowing purple gas tail streaming behind it and 3 words: Hotter Than Stars"
+        ],
+        "script": "You would melt in a second on a world where the air itself is boiling away into space. How can an entire planet lose its atmosphere and survive? The culprit is a giant gas world named KELT-9b, locked in a tight grip around a scorching blue star. This star burns at nearly ten thousand Kelvin, heating the day side of the planet past four thousand three hundred degrees Celsius. That heat makes the planet hotter than most stars in the night sky. Intense ultraviolet rays hit the upper gas layer, so hydrogen molecules break apart and swell up. This sudden expansion pushes the outer gas higher and higher until gravity can no longer hold it down. Hot gas escapes into the vacuum, trailing behind the planet like a glowing purple comet tail. You would see a giant purple plume stretching millions of kilometers across the dark void. This steady loss strips away hundreds of Earth masses of gas every single year. The star will swallow the remaining rocky core long before its natural lifetime ends. What other secrets are hiding in the atmospheres of ultra-hot worlds?",
+        "description": "Discover KELT-9b, the ultra-hot exoplanet whose atmosphere is boiling away into space under the intense heat of its parent star.",
+        "tags": [
+          "KELT-9b",
+          "exoplanet",
+          "astronomy",
+          "space",
+          "hot Jupiter",
+          "atmosphere",
+          "space exploration",
+          "universe",
+          "science"
+        ],
+        "image_queries": [
+          "blue star",
+          "gas giant planet",
+          "ultraviolet rays",
+          "hydrogen molecule",
+          "planet atmosphere",
+          "escaping gas",
+          "comet tail",
+          "purple plume",
+          "space vacuum",
+          "rocky core",
+          "star system",
+          "deep space"
+        ],
+        "title": "Why Is This Planet Boiling Its Own Air Away?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+          "https://en.wikipedia.org/wiki/WASP-178b"
+        ]
+      },
+      "script_msg_id": 549,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-30T04:20:10+00:00"
+      }
     }
   },
   "reading": {
