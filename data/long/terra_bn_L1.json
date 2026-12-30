@@ -17,7 +17,290 @@
     "Coober Pedy sand pyramids",
     "red desert outback Australia",
     "underground living room Coober Pedy"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "মরুভূমির তপ্ত বাতাসে চারদিক পুরোপুরি থমথমে,",
+     "query": "outback heat shimmer",
+     "other": "desert heat haze",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "desert",
+     "say": "মাইলের পর মাইল কোথাও কোনো মানুষের দেখা নেই।"
+    },
+    {
+     "type": "footage",
+     "say": "বিস্তীর্ণ লালচে-গোলাপি ধূলির ওপর অদ্ভুতভাবে দাঁড়িয়ে আছে ছোট ছোট বালির পিরামিড,",
+     "query": "Coober Pedy mullock heaps",
+     "label": "কুবার পেডির বালির ঢিবি",
+     "other": "opal mine mounds",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "আর মাটির বুক চিরে ওপরে উঠে এসেছে সাদা রঙের কিছু বাতাস চলাচলের পাইপ।",
+     "query": "ventilation pipe desert dugout",
+     "label": "বাতাস চলাচলের পাইপ",
+     "other": "white ventilation shaft outback",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "ওপর থেকে দেখলে মনে হবে এটি সম্পূর্ণ পরিত্যক্ত কোনো প্রান্তর,",
+     "query": "Coober Pedy aerial barren",
+     "label": "কুবার পেডি",
+     "other": "arid outback settlement aerial",
+     "view": "top",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "অথচ এই শক্ত মাটির মাত্র কয়েক মিটার নিচেই নিঃশব্দে চলছে শত শত পরিবারের প্রাত্যহিক সংসার।",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "তপ্ত মরুভূমি",
+       "display": "০ মি"
+      },
+      {
+       "text": "বেলেপাথরের স্তর",
+       "display": "২ মি"
+      },
+      {
+       "text": "মাটির নিচের বসতি",
+       "display": "৪-৬ মি"
+      }
+     ],
+     "on": [
+      "মাটির",
+      "কয়েক",
+      "সংসার"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "কেন একটি গোটা শহরের মানুষ খোলা আকাশের নিচে বাড়ি না বানিয়ে",
+     "query": "Coober Pedy dugout interior",
+     "label": "মাটির নিচের বসার ঘর",
+     "other": "underground house interior",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির তলায় চার্চ, হোটেল আর শোবার ঘর খুঁড়ে নিল?",
+     "query": "Coober Pedy underground church",
+     "label": "মাটির নিচের গির্জা",
+     "other": "underground Serbian Orthodox Church",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "lat": -29.0135,
+     "lon": 134.7544,
+     "label": "কুবার পেডি",
+     "say": "আমরা এখন দাঁড়িয়ে আছি দক্ষিণ অস্ট্রেলিয়ার নির্জন মরু অঞ্চলে, যে স্থানটির নাম কুবার পেডি।"
+    },
+    {
+     "type": "footage",
+     "say": "অ্যাডিলেড শহর থেকে স্টুয়ার্ট হাইওয়ে ধরে উত্তর দিকে প্রায় আটশো ছেচল্লিশ কিলোমিটার পথ পাড়ি দিলে এই মরু জনপদের দেখা মেলে।",
+     "query": "Stuart Highway straight road",
+     "label": "স্টুয়ার্ট হাইওয়ে",
+     "other": "outback highway Australia",
+     "view": "follow",
+     "value": "৮৪৬ কিমি",
+     "on": [
+      "আটশো"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "শহরটি অ্যালিস স্প্রিংস এবং অ্যাডিলেডের মাঝামাঝি এক অতি প্রত্যন্ত অঞ্চলে অবস্থিত।",
+     "show": "chain",
+     "items": [
+      {
+       "text": "অ্যাডিলেড",
+       "icon": "🏙️"
+      },
+      {
+       "text": "কুবার পেডি",
+       "icon": "⛏️"
+      },
+      {
+       "text": "অ্যালিস স্প্রিংস",
+       "icon": "🏜️"
+      }
+     ],
+     "on": [
+      "অ্যাডিলেডের",
+      "মাঝামাঝি",
+      "অবস্থিত"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "এ এখানকার রাস্তায় কোনো ট্রাফিক নেই, ভবনের দীর্ঘ সারি নেই,",
+     "query": "Coober Pedy quiet street",
+     "label": "কুবার পেডির রাস্তা",
+     "other": "empty outback town road",
+     "view": "wide",
+     "mark": "cross",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "অথচ মাটির তলায় রয়েছে সম্পূর্ণ ভিন্ন এক কর্মচঞ্চল জগৎ।",
+     "query": "dugout underground hallway carved",
+     "label": "মাটির নিচের করিডোর",
+     "other": "sandstone underground tunnel home",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "আমাদের বাংলাদেশ বা ভারতের গাঙ্গেয় সমভূমির আর্দ্র শ্যামল প্রান্তর",
+     "query": "green paddy field Bengal",
+     "label": "গাঙ্গেয় সমভূমি",
+     "other": "lush green agricultural landscape",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিংবা আষাঢ়ের অবিশ্রান্ত বৃষ্টির সাথে এই রুক্ষ ভূখণ্ডের কোনো মিল নেই।",
+     "query": "heavy monsoon rain field",
+     "label": "বর্ষার বৃষ্টি",
+     "other": "tropical torrential downpour",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এখানকার আকাশ বছরে বেশিরভাগ দিনই একদম মেঘহীন থাকে,",
+     "query": "scorching desert sun clear sky",
+     "label": "মেঘহীন মরু আকাশ",
+     "other": "bright harsh blue sky desert",
+     "view": "top",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "আর স্টুয়ার্ট রেঞ্জের পাথুরে জমিনে কোনো স্বাভাবিক গাছপালা টিকে থাকতে পারে না।",
+     "query": "Stuart Range barren rock",
+     "label": "স্টুয়ার্ট রেঞ্জ",
+     "other": "arid stony desert ground",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "দূর থেকে দেখলে শহরটিকে জনশূন্য মনে হয়, পথঘাট থাকে ধূলিময় ও নিস্তব্ধ।",
+     "query": "Coober Pedy town panoramic",
+     "label": "ধূলিময় শহরতলির দৃশ্য",
+     "other": "dusty outback landscape Coober Pedy",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু এই শহরের প্রায় আড়াই হাজার বাসিন্দার",
+     "query": "Coober Pedy resident town",
+     "label": "মরু শহরের বাসিন্দা",
+     "other": "outback town local person",
+     "view": "follow",
+     "value": "২,৫০০ জন",
+     "on": [
+      "আড়াই"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "অন্তত ষাট শতাংশ মানুষই মাটির নিচের গুহাবাড়িতে বাস করেন।",
+     "show": "share",
+     "value": 60.0,
+     "display": "৬০%",
+     "label": "পাতালবাসী নাগরিক",
+     "on": [
+      "অন্তত",
+      "ষাট"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "স্থানীয় ভাষায় এই গুহাবাড়িগুলোকে বলা হয় ডাগআউট।",
+     "query": "underground dugout bedroom Coober Pedy",
+     "label": "ডাগআউট শোবার ঘর",
+     "other": "dugout sandstone interior home",
+     "view": "wide",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "বাইরে যখন দুপুরের গনগনে রোদ সবকিছু পুড়িয়ে দেয়,",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির নিচের পাথুরে কামরায় তখন বিরাজ করে পরম প্রশান্তি।",
+     "query": "cool underground cave bedroom",
+     "label": "স্বস্তিদায়ক পাতাল কক্ষ",
+     "other": "subterranean dugout living space",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু খোলা আকাশ ছেড়ে মানুষ কেন এই অন্ধকার মাটির নিচে নিজের অস্তিত্বকে লুকিয়ে রাখল?",
+     "query": "dugout dark entrance tunnel",
+     "label": "পাতাল সুরঙ্গের প্রবেশপথ",
+     "other": "underground dugout doorway desert",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "সেই অজানা সত্য জানতে হলে আমাদের এই অঞ্চলের প্রকৃতি ও মাটির গঠনের দিকে তাকাতে হবে।",
+     "show": "terrain",
+     "kind": "valley",
+     "items": [
+      {
+       "text": "প্রাচীন জলপ্রবাহ"
+      },
+      {
+       "text": "বেলেপাথর স্তর"
+      },
+      {
+       "text": "ওপাল সমৃদ্ধ মাটির স্তর"
+      }
+     ],
+     "on": [
+      "অজানা",
+      "প্রকৃতি",
+      "গঠনের"
+     ]
+    }
+   ],
+   "mood": "mystery",
+   "setting": "desert"
   },
   {
    "title": "পাথরের নিচে প্রাকৃতিক আশ্রয়",
@@ -281,5 +564,19 @@
    "url": "https://www.ecsa.sa.gov.au/electoral-districts/electoral-district-profiles/stuart#:~:text=Coober%20Pedy",
    "accessed": "2026-12-30"
   }
- ]
+ ],
+ "thumbnail": {
+  "text": "মাটির নিচে আস্ত শহর!",
+  "badge": "৬০% মানুষ পাতালবাসী!",
+  "body": "earth",
+  "strong": "মাটির নিচে",
+  "picture": "Coober Pedy dugout"
+ },
+ "thumbnail2": {
+  "text": "মরুভূমির তলায় লুকানো জীবন",
+  "badge": "৮৪৬ কিমি নির্জনতা",
+  "body": "earth",
+  "strong": "লুকানো",
+  "picture": "underground church Coober Pedy"
+ }
 }
