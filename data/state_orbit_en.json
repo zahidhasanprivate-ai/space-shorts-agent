@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182675,
+  "telegram_offset": 265182676,
   "next_job_id": 48,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -15604,7 +15604,7 @@
     },
     "47": {
       "id": "47",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T04:20:08+00:00",
       "script": {
         "topic": "The boiling atmosphere of exoplanet KELT-9b",
@@ -15814,7 +15814,7 @@
       "script_msg_id": 549,
       "video_msg_id": 553,
       "video_file_id": "BAACAgUAAxkDAAICKWs0pWfOulR2ARnzzZ-Eh7iMOmbFAAL4IwACc2SgVSeXBUxj_TINPQQ",
-      "youtube_id": null,
+      "youtube_id": "YXQVxV329v0",
       "parts": [],
       "part_voices": {},
       "clone": {
