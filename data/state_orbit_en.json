@@ -15833,7 +15833,7 @@
     },
     "48": {
       "id": "48",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T09:24:54+00:00",
       "script": {
         "topic": "The Pioneer Anomaly: Why NASA Probes Slowed Down",
@@ -15880,18 +15880,468 @@
         "sources": [
           "https://en.wikipedia.org/wiki/New_Horizons",
           "https://en.wikipedia.org/wiki/Gravity_assist"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "An invisible drag pulled on two NASA spacecraft",
+            "query": "Pioneer 10 spacecraft",
+            "view": "follow",
+            "mark": "warning",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 2.0,
+            "display": "2 probes",
+            "ref_label": "Pioneer",
+            "label": "NASA spacecraft",
+            "on": [
+              "two"
+            ],
+            "say": "as they raced out of our solar system.",
+            "icon": "🚀"
+          },
+          {
+            "type": "footage",
+            "say": "Pioneer 10 and Pioneer 11 were flying into the dark void,",
+            "query": "Pioneer 11 spacecraft",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "yet both kept drifting off course,",
+            "vehicle": "ship",
+            "mark": "cross"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "say": "steadily tugged back toward the Sun.",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "say": "What unknown force in deep space was pulling them back?",
+            "query": "Goldstone Deep Space Complex",
+            "view": "reveal",
+            "mark": "question",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "If gravity was acting differently out there,",
+            "query": "gravitational lensing cluster",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "our whole understanding of the universe was wrong."
+          },
+          {
+            "type": "footage",
+            "say": "Engineers watched the spacecraft signals travel for hours",
+            "query": "NASA Mission Control Center",
+            "view": "wide",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "say": "across billions of miles.",
+            "from": "earth",
+            "to": "sun",
+            "from_label": "Earth",
+            "on": [
+              "billions"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Each year, both probes slowed down by just enough",
+            "query": "Parkes Observatory dish",
+            "view": "follow",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "say": "to fall behind their predicted paths.",
+            "body": "exoplanet",
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "The drag was unimaginably faint:",
+            "query": "vacuum chamber testing",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "less than one billionth of a meter per second squared.",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "To picture that force, imagine the gentle weight of a single eyelash resting on your palm.",
+            "query": "human hand palm",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "It was so weak that slowing a family car from highway speed",
+            "query": "sedan car driving highway",
+            "view": "follow",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "would take over one thousand years.",
+            "body": "sun"
+          },
+          {
+            "type": "footage",
+            "say": "Yet over decades of coasting,",
+            "query": "digital clock counter",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "that ghost tug pulled Pioneer 10 off course",
+            "vehicle": "ship",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "by over two hundred fifty thousand miles.",
+            "query": "spacecraft flight trajectory map",
+            "view": "top",
+            "value": "250,000 miles",
+            "on": [
+              "two"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "That missing distance is wider than thirty Earths lined up in a row,",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "say": "farther than the entire gap to the Moon!",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "Earth",
+            "to_label": "Moon"
+          },
+          {
+            "type": "footage",
+            "say": "Scientists wondered if dark matter was grabbing the metal hulls.",
+            "query": "bullet cluster dark matter",
+            "view": "wide",
+            "mark": "question",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "say": "Others suspected that Einstein’s laws of gravity broke down at the edge of the solar system.",
+            "body": "exoplanet",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "Then, a team of physicists gathered forty years of vintage telemetry tapes stored in dusty boxes.",
+            "query": "magnetic tape reel computer",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "blueprints",
+                "icon": "📐"
+              },
+              {
+                "text": "computer model",
+                "icon": "💻"
+              },
+              {
+                "text": "every bolt",
+                "icon": "🔩"
+              }
+            ],
+            "say": "They built a complete three-dimensional model of the spacecraft down to the last bolt."
+          },
+          {
+            "type": "footage",
+            "say": "The answer did not hide in dark matter or broken physics.",
+            "query": "astronomy paper archive",
+            "view": "close",
+            "mark": "cross",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "It came from the probe’s own nuclear batteries.",
+            "query": "radioisotope thermoelectric generator",
+            "view": "close",
+            "mark": "check",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "These generators sat on long booms,",
+            "query": "Pioneer spacecraft boom",
+            "view": "follow",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "plutonium",
+              "icon": "☢️"
+            },
+            "to": {
+              "text": "electricity",
+              "icon": "⚡"
+            },
+            "label": "decay",
+            "say": "burning hot with decaying plutonium to provide electricity."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "kind": "water",
+            "hot": true,
+            "from_label": "generator",
+            "to_label": "radiated heat",
+            "say": "They radiated invisible heat in all directions,"
+          },
+          {
+            "type": "footage",
+            "say": "just like an open oven door on a winter morning.",
+            "query": "kitchen oven door open",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Heat is made of infrared photons,",
+            "query": "thermal camera image heat",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "photon",
+                "display": "1 nm",
+                "icon": "💡",
+                "value": 1.0
+              },
+              {
+                "text": "light particle",
+                "display": "5 nm",
+                "icon": "✨",
+                "value": 5.0
+              }
+            ],
+            "say": "tiny particles of light that carry real momentum."
+          },
+          {
+            "type": "shot",
+            "shot": "helix",
+            "say": "Most of that heat escaped harmlessly into the empty vacuum of space."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "radiation",
+              "icon": "🔥"
+            },
+            "to": {
+              "text": "radio dish",
+              "icon": "📡"
+            },
+            "label": "infrared",
+            "say": "A portion of the infrared radiation struck the curved back of the spacecraft’s radio dish,"
+          },
+          {
+            "type": "footage",
+            "say": "which spanned nearly nine feet across,",
+            "query": "parabolic reflector dish construction",
+            "view": "wide",
+            "value": "9 feet",
+            "on": [
+              "nine"
+            ],
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "bedroom ceiling",
+                "display": "8 feet",
+                "icon": "🏠",
+                "value": 8.0
+              },
+              {
+                "text": "radio dish",
+                "display": "9 feet",
+                "icon": "📡",
+                "value": 9.0
+              }
+            ],
+            "say": "wider than a bedroom ceiling is tall."
+          },
+          {
+            "type": "footage",
+            "say": "When light bounces off a shiny surface, it delivers a microscopic kick,",
+            "query": "laser reflecting mirror experiment",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "exactly like throwing a tennis ball against a brick wall.",
+            "query": "tennis ball hitting wall rebound",
+            "view": "close",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "say": "Because the dish pointed directly at Earth and the Sun,",
+            "center": "sun",
+            "orbiter": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "bouncing heat",
+            "out_label": "forward flight",
+            "wins": "in",
+            "say": "the bouncing heat pushed the spacecraft backward.",
+            "icon": "🛰️"
+          },
+          {
+            "type": "footage",
+            "say": "A runaway spacecraft was slowing down simply because its own batteries were shining on its back.",
+            "query": "Pioneer 10 spacecraft space",
+            "view": "follow",
+            "mark": "lock",
+            "body": "sun",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "past probes",
+                "display": "Pioneer",
+                "icon": "🚀"
+              },
+              {
+                "text": "future probes",
+                "display": "Interstellar",
+                "icon": "🛸"
+              }
+            ],
+            "say": "Do you think future interstellar probes will use their own heat to steer?"
+          }
+        ],
+        "thumbnail": {
+          "text": "GHOST DRAG",
+          "badge": "250,000 miles",
+          "body": "sun",
+          "strong": "GHOST",
+          "picture": "Pioneer spacecraft"
+        },
+        "thumbnail2": {
+          "text": "SLOWED BY LIGHT",
+          "badge": "9 ft dish",
+          "body": "exoplanet",
+          "strong": "LIGHT",
+          "picture": "Pioneer 10 spacecraft"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Magic Forest",
+        "credits": [
+          "David McClenaghan,  CSIRO (CC BY 3.0), CSIRO ScienceImage 3987 The view of the CSIRO",
+          "ESEMES (CC BY 3.0), Human Palm",
+          "NASA, ESA, CSA, STScI, J. Jee (Yonsei Un (CC BY 4.0), Bullet Cluster (NIRCam Image) (bullet-cluster",
+          "David Shankbone (CC BY 3.0), Solar dish at Ben-Gurion National Solar Energ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 561,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 565,
+      "video_file_id": "BAACAgUAAxkDAAICNWs1Ag0r3lm0s9bPMaMc6im4EKJvAAJoJwACc2SoVf7z7VFWzL8rPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-30T09:24:56+00:00"
-      }
+        "requested": "2026-12-30T09:24:56+00:00",
+        "file_id": "CQACAgUAAxkDAAICM2s06iZkKA-iXU9ObVk8ScYUUtXdAAKeJAACc2SgVfWl2kRTnMz8PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICM2s06iZkKA-iXU9ObVk8ScYUUtXdAAKeJAACc2SgVfWl2kRTnMz8PQQ",
+      "video_run": "52740158620",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICNms1Ag84lBbCJ19pwN3kGClYcPMvAAJpJwACc2SoVVCeSF6I3uU_PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICN2s1AhFNNn3kKXQCklQ6YZHxpClsAAJqJwACc2SoVfWHv7OV5xhwPQQ"
     }
   },
   "reading": {
