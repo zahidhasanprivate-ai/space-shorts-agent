@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383670,
+  "telegram_offset": 824383672,
   "next_job_id": 47,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -14126,7 +14126,7 @@
     },
     "46": {
       "id": "46",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T09:05:52+00:00",
       "script": {
         "topic": "Deep-sea Anglerfish Mating",
@@ -14171,19 +14171,502 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Anglerfish",
           "https://en.wikipedia.org/wiki/Deep-sea_fish"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "গভীর সমুদ্রের কিমাকার অ্যাংলারফিশের শরীরে",
+            "query": "deep sea anglerfish swimming",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "পুরুষ মাছটি স্বাধীন প্রাণী হয়ে জন্ম নিলেও,",
+            "query": "tiny male anglerfish swimming",
+            "other": "small anglerfish",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বড় হয়ে সে আস্তে আস্তে অন্য একটি মাছের শরীরের অঙ্গে পরিণত হয়।",
+            "query": "anglerfish sexual parasitism detail",
+            "other": "male fused to female anglerfish",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "সূর্যের আলো পৌঁছায় না এমন হাজার মিটার গভীরে,",
+            "value": "১,০০০ মিটার",
+            "on": [
+              "হাজার"
+            ],
+            "mark": "down"
+          },
+          {
+            "type": "footage",
+            "say": "একজন পুরুষ অ্যাংলারফিশ কীভাবে স্ত্রী মাছের সঙ্গে আজীবনের জন্য",
+            "query": "anglerfish bioluminescent lure ocean",
+            "view": "reveal",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "say": "রক্তে-মাংস মিশে এক হয়ে যায়?",
+            "items": [
+              {
+                "text": "পুরুষ মাছ",
+                "icon": "🐟"
+              },
+              {
+                "text": "রক্ত সঞ্চালন",
+                "icon": "🩸"
+              },
+              {
+                "text": "স্ত্রী মাছের দেহ",
+                "icon": "🐡"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আর কেনই বা স্ত্রী মাছের শরীরের রোগ প্রতিরোধ ব্যবস্থা",
+            "query": "microscopic immune cells attacking",
+            "other": "immune system cells macro",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "একে শত্রু ভেবে ধ্বংস করে দেয় না?",
+            "query": "immune system phagocyte macro",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "depth",
+            "say": "সমুদ্রপৃষ্ঠ থেকে এক কিলোমিটার নিচে নামলে",
+            "items": [
+              {
+                "text": "সমুদ্রপৃষ্ঠ",
+                "display": "০ মি",
+                "icon": "☀️",
+                "depth": 0.0
+              },
+              {
+                "text": "গভীর সমুদ্র",
+                "display": "১,০০০ মি",
+                "icon": "🌊",
+                "depth": 1000.0
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "say": "চারপাশের তাপমাত্রা নেমে আসে প্রায় তিন ডিগ্রি সেলসিয়াসে।",
+            "value": 3.0,
+            "ref_value": 25.0,
+            "display": "৩° সে",
+            "ref_display": "২৫° সে",
+            "label": "গভীর সমুদ্র",
+            "ref_label": "সমুদ্রপৃষ্ঠ",
+            "on": [
+              "সমুদ্রপৃষ্ঠ",
+              "তিন"
+            ]
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "say": "সেখানে পানির চাপ এত বেশি যে,",
+            "in_label": "প্রচণ্ড চাপ",
+            "wins": "in",
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "তা একটি সাধারণ চার চাকার গাড়িকে দুমড়ে-মুচড়ে",
+            "query": "crushed car metal scrap",
+            "view": "wide",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "একটি ছোট ফুটবলের আকারে চ্যাপ্টা করে দিতে পারে।",
+            "query": "crushed crumpled metal ball",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "underwater",
+            "look": "deep",
+            "say": "এই অন্ধকারের বিশাল রাজ্যে অ্যাংলারফিশ বাস করে।"
+          },
+          {
+            "type": "footage",
+            "say": "একটি স্ত্রী অ্যাংলারফিশের দৈর্ঘ্য যদি হয়",
+            "query": "black anglerfish swimming ocean",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "একটি বড় তরমুজের মতো ত্রিশ সেন্টিমিটার,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "say": "তবে পুরুষ মাছটি মাত্র এক সেন্টিমিটারের—অর্থাৎ আকারে প্রায় ত্রিশ গুণ ছোট!",
+            "items": [
+              {
+                "text": "পুরুষ মাছ",
+                "display": "১ সেমি",
+                "icon": "🐟",
+                "value": 1.0
+              },
+              {
+                "text": "স্ত্রী মাছ",
+                "display": "৩০ সেমি",
+                "icon": "🐡",
+                "value": 30.0
+              }
+            ],
+            "value": "৩০ গুণ",
+            "on": [
+              "ত্রিশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যেন একজন প্রাপ্তবয়স্ক মানুষের পাশে সামান্য একটি চায়ের কাপ।",
+            "query": "ceramic tea cup table",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "নিঝুম অন্ধকারে এত বড় সমুদ্রে",
+            "query": "dark abyss deep sea footage",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "পুরুষ মাছের পক্ষে সঙ্গীকে খুঁজে পাওয়া লটারির মতো কঠিন।",
+            "query": "tiny marine organism drifting",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "তাই পুরুষ মাছের নাকে থাকে বিশাল ঘ্রাণেন্দ্রিয়,",
+            "query": "male anglerfish olfactory organ close",
+            "other": "anglerfish male head macro",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "যা দিয়ে সে পানিতে ভেসে থাকা হরমোনের গন্ধ শুঁকে এগোয়।",
+            "query": "deep sea bioluminescent particles",
+            "view": "follow",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "স্ত্রী মাছের মাথায় থাকা আলো দেখে",
+            "query": "bioluminescent anglerfish lure glowing",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "সে সোজাসুজি গিয়ে তার পেটে কামড়ে ধরে।",
+            "query": "male anglerfish biting female belly",
+            "other": "anglerfish mating pair attached",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কামড় দেওয়ার পর পুরুষ মাছের মুখ থেকে একধরনের গালানো রস বের হয়।",
+            "query": "anglerfish skin fusion macro",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "say": "এই রস স্ত্রী মাছের চামড়া এবং পুরুষ মাছের ঠোঁট একবারে গলিয়ে ফেলে।",
+            "from": "solid",
+            "to": "liquid",
+            "from_label": "টিস্যু",
+            "to_label": "গলিত কোষ",
+            "on": [
+              "চামড়া",
+              "গলিয়ে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ফলে দুজনের চামড়ার কোষগুলো জোড়া লেগে যায়।",
+            "query": "fused tissue cells microscope",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "অল্প দিনের মধ্যে তাদের সরু রক্তনালীগুলো একসাথে জোড়া লেগে রক্ত চলাচল শুরু করে।",
+            "query": "capillary blood vessels microscope",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এখন স্ত্রী মাছটি খাবার খেলে সেই পুষ্টি রক্তের মাধ্যমে সরাসরি পুরুষ মাছের শরীরে পৌঁছায়।",
+            "query": "large anglerfish eating prey underwater",
+            "view": "reveal",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "খাবারের চিন্তা ফুরালে পুরুষ মাছটি আর সাঁতার কাটে না।",
+            "query": "attached male anglerfish belly motionles",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "say": "ধীরে ধীরে তার চোখ অন্ধ হয়ে যায়, সাঁতারের পাখনা খসে পড়ে এবং পেটের ভেতরের অঙ্গগুলো গলে মিলিয়ে যায়।",
+            "items": [
+              {
+                "text": "পূর্ণাঙ্গ মাছ",
+                "icon": "🐟"
+              },
+              {
+                "text": "দৃষ্টিহীন",
+                "icon": "👁️"
+              },
+              {
+                "text": "অঙ্গক্ষয়",
+                "icon": "⚪"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "কেবল শুক্রাণু তৈরির অঙ্গটুকু টিকে থাকে।",
+            "query": "parasitic male anglerfish gonads",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "সে এখন আর কোনো স্বাধীন মাছ নয়, স্ত্রী মাছের দেহের একটি স্থায়ী অঙ্গে পরিণত হয়েছে।",
+            "query": "anglerfish female with male parasite",
+            "view": "wide",
+            "mark": "lock",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "অন্য প্রাণীর অংশ যুক্ত হলে রোগ প্রতিরোধ ব্যবস্থা তাকে পচিয়ে ফেলার কথা।",
+            "query": "immune tissue rejection histology",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "২০২০ সালের জিন গবেষণায় বিজ্ঞানীরা এক অভাবনীয় সত্য আবিষ্কার করেন।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এরা বিবর্তনের ধারায় তাদের প্রধান প্রতিরক্ষাকারী জিনগুলোকেই পুরোপুরি হারিয়ে ফেলেছে।",
+            "query": "dna double helix molecular model",
+            "view": "close",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এই প্রতিরোধ দেয়াল না থাকায় স্ত্রী মাছের শরীর পুরুষটিকে নিজেরই শরীরের অংশ হিসেবে মেনে নেয়।",
+            "query": "anglerfish fused male female close up",
+            "view": "close",
+            "mark": "check",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "একাকী অন্ধকার",
+                "icon": "🌊"
+              },
+              {
+                "text": "বিশেষ বিবর্তন",
+                "icon": "🧬"
+              },
+              {
+                "text": "বেঁচে থাকার উপায়",
+                "icon": "🔒"
+              }
+            ],
+            "say": "সমুদ্রের ঘুটঘুঁটে একাকী জগতে এটিই তাদের বেঁচে থাকার একমাত্র উপায়।"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই চরম আত্মত্যাগের গল্প আপনাকে কতটা অবাক করল?",
+            "query": "glowing anglerfish in dark ocean",
+            "view": "reveal",
+            "pace": "slow",
+            "mark": "question",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "দেহ গলে এক!",
+          "badge": "৩০ গুণ ছোট",
+          "body": "earth",
+          "strong": "এক!",
+          "picture": "deep sea anglerfish"
+        },
+        "thumbnail2": {
+          "text": "স্ত্রী মাছের অঙ্গ!",
+          "badge": "১০০০ মিটার গভীরে",
+          "body": "earth",
+          "strong": "অঙ্গ!",
+          "picture": "female anglerfish glowing lure"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "MARUM − Zentrum für Marine Umweltwissens (CC BY 4.0), MARUM Tiere 01 HiRes",
+          "dave_7  from Lethbridge, Canada (CC BY 2.0), Crushed Cars (2986828403)",
+          "Fabio Achilli  from Milano, Italy (CC BY 2.0), The Abyss Lookout, Grand Canyon (21243918195)",
+          "ArthurLau1997 (CC BY 4.0), Nikon-Inverted fluorescence microscope",
+          "MARUM - Zentrum für Marine Umweltwissens (CC BY 4.0), MARUM-MEBO200",
+          "FishesAreFriends1982 (CC BY 4.0), Cyclothone signata",
+          "Ady J, Desir S, Thayanithy V, Vogel R, Moreira A, Downey R, Fong Y, Manova-Todor (CC BY 4.0), Intercellular-communication-in-malignant-pleural-mesothelioma-properti",
+          "Piotr Cywoniuk, Foundation of Research a (CC BY 4.0), Formation of the new blood vessels",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 498,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 510,
+      "video_file_id": "BAACAgUAAxkDAAIB_ms0-aFVD5yfaQdxVoaTA6mm0uK1AAK1IwACop-oVSdvV1T-g-fOPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-30T09:05:54+00:00"
-      }
+        "requested": "2026-12-30T09:05:54+00:00",
+        "file_id": "CQACAgUAAxkDAAIB-Ws04v-baTCtly7S7YYhLh37IT6_AAJ7IwACop-oVZF3GfnuN3PzPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB-Ws04v-baTCtly7S7YYhLh37IT6_AAJ7IwACop-oVZF3GfnuN3PzPQQ",
+      "video_run": "52735250299",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB_2s0-aM1MUm9llZqfk4Ddaf_G47jAAK2IwACop-oVSfRQ_TK1QoHPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICAAFrNPmllKLYclUaPI9fjYxDmKjf-QACtyMAAqKfqFV2mpy7IJ_-Hz0E"
     }
   },
-  "learned": 739974
+  "learned": 739974,
+  "settings": {
+    "voice_model": "base"
+  },
+  "held": [
+    {
+      "update_id": 824383671,
+      "callback_query": {
+        "id": "6353384155876519930",
+        "from": {
+          "id": 7921713466,
+          "is_bot": false,
+          "first_name": "Mr",
+          "last_name": "Zahid",
+          "username": "mrhasanzahid",
+          "language_code": "en"
+        },
+        "message": {
+          "message_id": 509,
+          "from": {
+            "id": 8689348871,
+            "is_bot": true,
+            "first_name": "Terra Tales Bangla",
+            "username": "Terra_Tales_Bangla_bot"
+          },
+          "chat": {
+            "id": 7921713466,
+            "first_name": "Mr",
+            "last_name": "Zahid",
+            "username": "mrhasanzahid",
+            "type": "private"
+          },
+          "date": 1798628268,
+          "text": "🎧 ক আর খ শুনে বলুন, কোনটা আপনার গলার মতো বেশি লাগছে? এখন থেকে সেটাই ব্যবহার হবে।",
+          "reply_markup": {
+            "inline_keyboard": [
+              [
+                {
+                  "text": "ক: আগের মতো",
+                  "callback_data": "vmodel:base"
+                },
+                {
+                  "text": "খ: নতুন",
+                  "callback_data": "vmodel:ft"
+                }
+              ]
+            ]
+          }
+        },
+        "chat_instance": "3558248220120541236",
+        "data": "vmodel:ft"
+      }
+    }
+  ]
 }
