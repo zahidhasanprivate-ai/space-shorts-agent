@@ -141,6 +141,15 @@ def read(answer: dict, count: int, wanted: int) -> dict:
 def frames(width: int, height: int, over: bool) -> list:
     """Ways to put a picture behind the words: [(x, y, w, h)] of the whole thumbnail, in parts of the picture. A frame may
     reach beyond the picture above and below (the rest is filled with its own blur)."""
+    if config.WIDE:  # the words stand on one side (over: the right one), the subject on the other
+        w, h = min(1.0, config.SHAPE * height / width), min(1.0, width / config.SHAPE / height)
+        out = [(x * (1 - w) / 2, y * (1 - h) / 4, w, h) for y in (range(5) if h < 0.8 else (2,)) for x in ((0, 1, 2) if w < 0.9 else (1,))]
+        for z in (1.0, 0.8, 0.6) if min(width, height) >= 900 else (1.0,):  # moved so that the middle of the picture is beside the words
+            ww, hh = w * z, h * z
+            for cx in (0.3, 0.5, 0.7):
+                x = cx - ww * (0.3 if over else 0.7)
+                out += [(max(0.0, min(1 - ww, x)), y * (1 - hh) / 2, ww, hh) for y in range(3)]
+        return list(dict.fromkeys((round(a, 3), round(b, 3), round(c, 3), round(d, 3)) for a, b, c, d in out))[:20]
     w, h = 0.5625 * height / width, 1.0
     if w > 1:  # narrower than the thumbnail
         w, h = 1.0, width / 0.5625 / height
@@ -160,7 +169,7 @@ def _tiles(options: list) -> bytes:
     """The frames as they will look, the part under the words darkened. options: [(picture, frame, over)]."""
     from PIL import Image, ImageDraw, ImageFont
 
-    wide, tall, strip, cols = 180, 320, 34, 8
+    wide, tall, strip, cols = (320, 180, 34, 5) if config.WIDE else (180, 320, 34, 8)
     sheet = Image.new("RGB", (wide * cols, (tall + strip) * ((len(options) - 1) // cols + 1)), "#d8d8d8")
     pen = ImageDraw.Draw(sheet)
     for n, (img, (x, y, w, h), over) in enumerate(options):
@@ -171,6 +180,8 @@ def _tiles(options: list) -> bytes:
         part = part.resize((wide - 6, max(1, round((bottom - top) * k))))
         tile.paste(part, (0, round((top - y * img.height) * k)))
         zone = (0, 0, wide - 6, round(tall * 0.42)) if over else (0, round(tall * 0.57), wide - 6, tall)
+        if config.WIDE:
+            zone = (round(wide * 0.52), 0, wide - 6, tall - 6) if over else (0, 0, round(wide * 0.48), tall - 6)
         tile.paste(Image.eval(tile.crop(zone), lambda v: v // 5), zone[:2])
         px, py = n % cols * wide, n // cols * (tall + strip)
         sheet.paste(tile, (px + 3, py + strip))

@@ -59,17 +59,17 @@ def calm(still, film) -> str:
     return f"lutyuv=y='clip((val-{m2:.1f})*{gain:.3f}+{mean:.1f},0,255)':u='(val-128)*{colour:.3f}+128':v='(val-128)*{colour:.3f}+128'"
 
 
-def finish(still, film, clip) -> None:
+def finish(still, film, clip, size="1080:1920") -> None:
     # the first pictures still have the light of the still picture: without them there is no jump
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(film), "-vf", f"trim=start_frame={SKIP},setpts=PTS-STARTPTS,format=yuv444p,"
-                    + calm(still, film) + ",scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:0.6,fps=30",
+                    + calm(still, film) + f",scale={size}:force_original_aspect_ratio=increase:flags=lanczos,crop={size},unsharp=5:5:0.6,fps=30",
                     "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", str(clip)], check=True)
 
 
 def main() -> None:
     scene, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
-    t = time.time()
+    t, wide = time.time(), bool(scene.get("wide"))  # wide: for a long 16:9 video
 
     def lap(what):
         nonlocal t
@@ -80,15 +80,15 @@ def main() -> None:
     models = [get(n) for n in ("klein", "qwen", "vae")]
     lap("picture models")
     sd("--diffusion-model", models[0], "--llm", models[1], "--vae", models[2], "-p", scene["picture"], "--cfg-scale", "1.0",
-       "--sampling-method", "euler", "--steps", "4", "-W", "480", "-H", "832", "-s", scene.get("seed", 7), "--diffusion-fa", "-o", still)
+       "--sampling-method", "euler", "--steps", "4", *(("-W", 832, "-H", 480) if wide else ("-W", 480, "-H", 832)), "-s", scene.get("seed", 7), "--diffusion-fa", "-o", still)
     lap("picture")
     models = [get(n) for n in ("wan", "umt5", SMALL)]
     lap("film models")
     sd("-M", "vid_gen", "--diffusion-model", models[0], "--t5xxl", models[1], "--tae", models[2], "-i", still, "-p", scene["motion"],
-       "--sampling-method", "lcm", "--steps", "3", "--cfg-scale", "1", "--sigmas", "1,0.757,0.522,0", "-W", WIDE, "-H", TALL,
+       "--sampling-method", "lcm", "--steps", "3", "--cfg-scale", "1", "--sigmas", "1,0.757,0.522,0", *(("-W", TALL, "-H", WIDE) if wide else ("-W", WIDE, "-H", TALL)),
        "--video-frames", FRAMES, "--fps", FPS, "--diffusion-fa", "-s", scene.get("seed", 7), "-o", film)
     lap("film")
-    finish(still, film, clip)
+    finish(still, film, clip, "1920:1080" if wide else "1080:1920")
     lap("finish")
 
 

@@ -43,7 +43,7 @@ void main(){ vec3 m=texture2D(texc,q).rgb, g=texture2D(tex,q).rgb; g=pow(g,vec3(
 
   // where the camera ends up over a country, w: how much of the way has been gone (0: the whole Earth, 1: there)
   function seat(l, w, sway) {
-    const P = dir(l.lat, l.lon), E = norm(cross([0, 1, 0], P)), N = cross(P, E), rad = l.view * PI / 180, near = R * Math.max(Math.sin(Math.min(1.35, l.hw * PI / 180)) / (.293 * .80), Math.sin(Math.min(1.35, l.hh * PI / 180)) / (.5206 * .47), Math.sin(.5 * PI / 180) / .25), D = Math.exp(Math.log(R * 2.6) * (1 - w) + Math.log(Math.min(R * 2.6, near)) * w);
+    const P = dir(l.lat, l.lon), E = norm(cross([0, 1, 0], P)), N = cross(P, E), rad = l.view * PI / 180, near = R * Math.max(Math.sin(Math.min(1.35, l.hw * PI / 180)) / (WIDE ? .5 : .293 * .80), Math.sin(Math.min(1.35, l.hh * PI / 180)) / (.5206 * .47), Math.sin(.5 * PI / 180) / .25), D = Math.exp(Math.log(R * 2.6) * (1 - w) + Math.log(Math.min(R * 2.6, near)) * w);
     const lean = .52 * w * cl(1.25 - rad * 1.1, .25, 1); return { P, E, N, D, lean, at: mul(P, R), eye: add(mul(P, R), add(mul(P, D * Math.cos(lean)), add(mul(N, -D * Math.sin(lean) * Math.cos(sway)), mul(E, D * Math.sin(lean) * Math.sin(sway))))) };
   }
 

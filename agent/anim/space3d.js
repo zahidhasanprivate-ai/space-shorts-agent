@@ -171,15 +171,16 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   const SHIFT = 0.055;  // the subject sits a little above the middle, over the subtitles
   function look(eye, at, fov = 55, roll = 0) {
     const F = norm(sub(at, eye)); let Rt = norm(cross(F, [Math.sin(roll), Math.cos(roll), 0])); const U = cross(Rt, F);
-    const fy = Math.tan(fov * Math.PI / 360), fx = fy * GW / GH, n = NEAR, f = 900;
+    const up = 960 * VK / (CH / 2), low = VC === 960 ? 0 : (VC - 960) * VK / (CH / 2), SH = SHIFT * up + low;  // where the tall picture lies on a wide one
+    const fy = Math.tan(fov * Math.PI / 360) / up, fx = fy * GW / GH, n = NEAR, f = 900;
     const V = [Rt[0], U[0], -F[0], 0, Rt[1], U[1], -F[1], 0, Rt[2], U[2], -F[2], 0, -dot(Rt, eye), -dot(U, eye), dot(F, eye), 1];
-    const P = [1 / fx, 0, 0, 0, 0, 1 / fy, 0, 0, 0, -SHIFT, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0], VP = new Float32Array(16);
+    const P = [1 / fx, 0, 0, 0, 0, 1 / fy, 0, 0, 0, -SH, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0], VP = new Float32Array(16);
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += P[k * 4 + r] * V[c * 4 + k]; VP[c * 4 + r] = s; }
-    CAM = { eye, at, F: sub(F, mul(U, SHIFT * fy)), U, Rt, f: [fx, fy], VP, px: GH * FAC / fy };
+    CAM = { eye, at, F: sub(F, mul(U, SH * fy)), U, Rt, f: [fx, fy], VP, px: GH * FAC / fy };
   }
   const clip = p => { const m = CAM.VP; return [0, 1, 2, 3].map(r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r]); };
   // where a point is on the 1080x1920 picture, and how many pixels one unit is there
-  function at2d(p) { const c = clip(p); return c[3] < 0.03 ? null : { x: (c[0] / c[3] * .5 + .5) * 1080, y: (.5 - c[1] / c[3] * .5) * 1920, s: 960 / CAM.f[1] / c[3] }; }
+  function at2d(p) { const c = clip(p); return c[3] < 0.03 ? null : { x: 540 + c[0] / c[3] * CW / 2 / VK, y: VC - c[1] / c[3] * CH / 2 / VK, s: CH / 2 / VK / CAM.f[1] / c[3] }; }
   const polar = (r, az, el) => [r * Math.cos(el) * Math.sin(az), r * Math.sin(el), r * Math.cos(el) * Math.cos(az)];
 
   // ---------- things ----------
@@ -252,7 +253,7 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   // pts: [[x,y,z]...]; width in picture pixels; col(k) -> [r,g,b,a] along the line
   let LV = [];
   function line(pts, width, col) {
-    const s = pts.map(p => { const c = clip(p); return c[3] < .05 ? null : [c[0] / c[3], c[1] / c[3], c[2] / c[3]]; }), hw = width / 1080, asp = GW / GH, n = pts.length;
+    const s = pts.map(p => { const c = clip(p); return c[3] < .05 ? null : [c[0] / c[3], c[1] / c[3], c[2] / c[3]]; }), hw = width * VK / CW, asp = GW / GH, n = pts.length;
     const f = typeof col === "function" ? col : () => col; let prev = null;
     for (let i = 0; i < n; i++) {
       const p = s[i]; if (!p) { prev = null; continue; }
@@ -539,9 +540,9 @@ void main(){ vec3 M=g(vec2(0.)); float m=l(M),a=l(g(vec2(-1.,-1.))),b=l(g(vec2(1
   async function setup(o) {  // o: {scale, textures: {name: url}, variant}
     if (failed) return false;
     try {
-      if (gl && o.scale) { GW = cv.width = Math.round(1080 * o.scale); GH = cv.height = Math.round(1920 * o.scale); if (SKY) return true; }
+      if (gl && o.scale) { GW = cv.width = Math.round(CW * o.scale); GH = cv.height = Math.round(CH * o.scale); if (SKY) return true; }
       if (!gl) {
-        cv = document.createElement("canvas"); GW = cv.width = Math.round(1080 * (o.scale || .75)); GH = cv.height = Math.round(1920 * (o.scale || .75));
+        cv = document.createElement("canvas"); GW = cv.width = Math.round(CW * (o.scale || .75)); GH = cv.height = Math.round(CH * (o.scale || .75));
         gl = cv.getContext("webgl", { antialias: false, alpha: false, preserveDrawingBuffer: true }); if (!gl) throw new Error("no WebGL");
         const sph = n => { const v = [], P = (i, j) => { const a = j / n * TAU * 1, b = i / (n / 2) * Math.PI; return [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]; }; for (let i = 0; i < n / 2; i++) for (let j = 0; j < n; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), d = P(i + 1, j + 1); v.push(...a, ...b, ...c, ...c, ...b, ...d); } return new Float32Array(v); };
         for (const [k, n] of [["big", 120], ["small", 36]]) { const v = sph(n); upload(k, v); BUF[k + "N"] = v.length / 3; } upload("quad", new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));

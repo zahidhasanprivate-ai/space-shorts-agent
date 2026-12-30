@@ -10,6 +10,7 @@ has to be recorded. The results go to Telegram next to a clip of the real voice,
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -444,11 +445,21 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
     gets a second turn before anybody else is asked."""
     spare, least = None, 0.0  # whole and correct, but not quite the usual voice: better than no video
     errors, words, models = [], max(1, sum(len(c.split()) for c in chunks)), tts_models()
+    # a long video (KEEP): only the usual reader, and what it has read is kept for the next try, on another day if need be
+    keep = Path(os.environ["TTS_KEEP"]) if os.environ.get("TTS_KEEP") else None
+    if keep:
+        keep.mkdir(parents=True, exist_ok=True)
+        models = models[:1]
     for turn, model in enumerate(models[:1] + models):
         if turn == 1 and spare is None:
             continue  # it could not read the script at all: no use asking again
         parts, notes = [], style
         for i, chunk in enumerate(chunks):
+            kept = keep / f"{hashlib.sha1(f'{model}|{voice}|{chunk}'.encode()).hexdigest()[:16]}.wav" if keep else None
+            if kept and kept.exists() and not (turn and spare):
+                print(f"  part {i + 1} was read before", flush=True)
+                parts.append(Path(shutil.copy(kept, workdir / f"tts{i}.wav")))
+                continue
             for attempt in range(5):
                 try:
                     wav = gemini_speak(chunk, voice, workdir / f"tts{i}.wav", style=notes, models=[model])
@@ -460,6 +471,8 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
                     if wrong:
                         raise Misread(f"{model}: {wrong}")
                     parts.append(wav)
+                    if kept:
+                        shutil.copy(wav, kept)
                     break
                 except RuntimeError as e:
                     errors.append(str(e))

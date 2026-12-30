@@ -63,6 +63,21 @@ def load(job_id: str = "", again: bool = False) -> None:
     print(f"  {len(REFS | ABOUTS)} marks of footage from earlier videos to stay away from", flush=True)
 
 
+def more(rows: list) -> None:
+    """What the earlier chapters of the same video show (lines as save() writes them)."""
+    for row in rows:
+        ref, about, look = (row.split(":") + ["", "", ""])[:3]
+        REFS.add(ref)
+        if about:
+            ABOUTS.add(about)
+        if look:
+            LOOKS.append(int(look, 16))
+
+
+def rows_now() -> list:
+    return [f"{ref_key(ref)}:{about_key(about)}:{f'{number(bits):x}' if bits else ''}" for ref, (about, bits) in SHOWN.items()]
+
+
 def known(ref: str, about: str = "") -> bool:
     return ref_key(ref) in REFS or (bool(about) and about_key(about) in ABOUTS)
 
@@ -81,12 +96,12 @@ def note(ref: str, about: str = "", bits: list | None = None) -> None:
     SHOWN[ref] = (about, bits or [])
 
 
-def save(job_id: str) -> None:
+def save(job_id: str, rows: list | None = None) -> None:
     """Add what this video shows to the channel's list."""
-    if not SHOWN:
+    if not SHOWN and not rows:
         return
     data = _read(config.CHANNEL)
-    rows = [f"{ref_key(ref)}:{about_key(about)}:{f'{number(bits):x}' if bits else ''}" for ref, (about, bits) in SHOWN.items()]
+    rows = rows or rows_now()
     data[str(job_id)] = list(dict.fromkeys(data.get(str(job_id), []) + rows))
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     _file(config.CHANNEL).write_text(json.dumps(data, indent=0) + "\n", encoding="utf-8")

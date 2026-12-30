@@ -209,7 +209,7 @@ const EX = (() => {
     depth(s, p, d, t) {
       const it = s.items, n = it.length, cs = it.map((_, i) => cue(s, i, n, d)), m = it.map((q, i) => Number(q.depth) || (i ? 1000 * i : 0)); let f = 0; cs.forEach((c, i) => { if (i) f += easeInOut((p - c + 0.7) / 1.0); });
       const i0 = Math.min(n - 1, Math.floor(f)), now = lerp(m[i0], m[Math.min(n - 1, i0 + 1)], f - i0), dark = clamp(Math.log(1 + now / 12) / Math.log(1 + 1000 / 12)), mixc = (a, b, k) => `rgb(${a.map((v, j) => Math.round(lerp(v, b[j], k))).join(",")})`;
-      const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mixc([70, 190, 232], [2, 9, 26], dark)); g.addColorStop(1, mixc([10, 92, 160], [0, 1, 6], dark)); X.fillStyle = g; X.fillRect(-100, -100, W + 200, H + 200);
+      const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mixc([70, 190, 232], [2, 9, 26], dark)); g.addColorStop(1, mixc([10, 92, 160], [0, 1, 6], dark)); X.fillStyle = g; everywhere();
       X.save(); X.globalCompositeOperation = "lighter"; for (let i = 0; i < 7; i++) { const x = 60 + i * 170 + 40 * Math.sin(t * 0.4 + i); X.fillStyle = `rgba(190,240,255,${0.12 * Math.pow(1 - dark, 1.5)})`; X.beginPath(); X.moveTo(x, -100); X.lineTo(x + 70, -100); X.lineTo(x + 260 - i * 60, H); X.lineTo(x - 60 - i * 60, H); X.fill(); }
       for (let i = 0; i < 60; i++) { const r = hash("w" + i), y = ((r % 1920) - f * 900 * (0.5 + (r % 7) / 9) - t * 12) % 1920; X.fillStyle = `rgba(200,240,255,${0.1 + (r % 5) / 25})`; X.beginPath(); X.arc((r >> 6) % W, (y + 1920) % 1920, 2 + r % 4, 0, 7); X.fill(); } X.restore();
       X.save(); X.strokeStyle = "rgba(255,255,255,0.5)"; X.lineWidth = 4; X.beginPath(); X.moveTo(110, 300); X.lineTo(110, 1340); X.stroke(); for (let i = 0; i < 24; i++) { const y = 300 + (((i * 52 - f * 624) % 1248) + 1248) % 1248; if (y > 1340) continue; X.beginPath(); X.moveTo(110, y); X.lineTo(i % 4 ? 135 : 160, y); X.stroke(); } X.restore();
@@ -229,4 +229,4 @@ const EX = (() => {
   const big = (s, p, d) => { const b = on(p, cue(s, 1, 2, d)); say(s.icon, W / 2, 620, { size: 240, lines: 1, alpha: 1 }); say(s.display, W / 2, 900, { size: 170, maxW: 900, lines: 1, color: YELLOW, glow: YELLOW, alpha: b }); say(s.label, W / 2, 1080, { size: 70, maxW: 880, lines: 2 }); };
   return { SHOW, big, cue, on, say };
 })();
-SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; X.fillRect(-100, -100, W + 200, H + 200); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || ((s.items || []).length ? EX.SHOW.chain : EX.big))(s, p, d, t); };
+SCENES.explain = (s, p, d, t) => { X.fillStyle = "rgba(2,5,16,0.45)"; everywhere(); (s.items || []).forEach((q, i) => { q.no = i + 1; }); (EX.SHOW[s.show] || ((s.items || []).length ? EX.SHOW.chain : EX.big))(s, p, d, t); };

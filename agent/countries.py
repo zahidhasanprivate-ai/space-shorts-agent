@@ -122,10 +122,10 @@ def at(lat: float, lon: float) -> str | None:
 DRAWN = ("explain", "bars", "number", "list", "steps", "timeline")
 
 
-def place(scenes: list) -> list:
+def place(scenes: list, known: set = frozenset()) -> list:
     """The scenes with a map wherever a country is named for the first time. A long scene is divided, so that the map comes
-    with the very words; the rest of it keeps its picture."""
-    out, seen, maps, scenes = [], set(), 0, [dict(s) for s in scenes]
+    with the very words; the rest of it keeps its picture. known: countries an earlier chapter has shown."""
+    out, seen, maps, scenes = [], set(known), 0, [dict(s) for s in scenes]
     for i, s in enumerate(scenes):
         words = str(s.get("say", "")).split()
         named = [(c, k) for c, k in find(" ".join(words)) if c not in seen][:3]

@@ -23,7 +23,7 @@ HTML = Path(__file__).with_name("anim") / "scene.html"
 # the channel logo, with a transparent background: anim/logo.png for Orbit Tales, anim/logo_<channel>.png
 # for the others (no logo file: the channel name is shown in its place)
 LOGO = HTML.with_name("logo.png" if config.CHANNEL == "orbit_bn" else f"logo_{config.CHANNEL}.png")
-PAGE = HTML.resolve().as_uri() + f"?lang={config.LANG}"
+PAGE = HTML.resolve().as_uri() + f"?lang={config.LANG}" + ("&wide=1" if config.WIDE else "")
 SENTENCE_END = "।?!."
 
 
@@ -149,7 +149,7 @@ def timeline(plan: dict, total: float) -> dict:
         "duration": total,
         "brand": config.CHANNEL_NAME,
         "scenes": scenes,
-        "captions": caption_groups(words),
+        "captions": caption_groups(words, 9, 46) if config.WIDE else caption_groups(words),
     }
 
 
@@ -211,13 +211,13 @@ def _launch(p):
 def _max_bytes() -> int:
     """Telegram bots may send 50 MB. (They can only download 20 MB back, so the file that goes to
     YouTube is kept with the GitHub run, see flow._finished_video.)"""
-    return 47_000_000
+    return 1_900_000_000 if config.WIDE else 47_000_000  # a long video goes to you as a smaller copy
 
 
 def _video_kbps(total: float) -> int:
     """Highest video bitrate that keeps the file under the size limit."""
     kbps = _max_bytes() * 8 / max(total, 1) / 1000 * 0.93 - 160
-    return int(max(600, min(3000, kbps)))
+    return int(max(600, min(9000 if config.WIDE else 3000, kbps)))
 
 
 GRAB = ("async ([t, m]) => { await setFootage(m); frame(t);"
@@ -354,7 +354,7 @@ def render(data: dict, audio: Path, workdir: Path, clips: dict | None = None) ->
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(parts), "-i", str(audio),
          "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-r", str(config.FPS),
-         "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], timeout=1800)
+         "-c:a", "aac", "-b:a", "256k" if config.WIDE else "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)], timeout=1800)
     for n, _, _ in pieces:
         (workdir / f"piece{n:03d}.mkv").unlink(missing_ok=True)
     print(f"  rendered in {time.time() - started:.0f} s, {out.stat().st_size / 1e6:.1f} MB", flush=True)
@@ -520,7 +520,7 @@ def sound_events(data: dict) -> list:
         ev.append((t, name, db))
 
     # the logo arrives in its corner, each video in its own way
-    for at, name, db in LOGO_SOUNDS[data.get("logo_style", 0) % LOGO_STYLES]:
+    for at, name, db in LOGO_SOUNDS[data.get("logo_style", 0) % LOGO_STYLES] if not data.get("logo_still") else ():
         add(at, name, db)
     for i, s in enumerate(data["scenes"]):
         t0, d, kind = s["start"], s["end"] - s["start"], s["type"]
@@ -991,12 +991,13 @@ def pictures(data: dict, clips: dict, variant: int, plan: dict, workdir: Path) -
         """The parts of a still that have not been on screen: (left, top, right, bottom). The scene it was
         found for shows its middle."""
         w, h = stills[j][1].size
-        tall, parts = int(h * 9 / 16), []
+        tall, parts = int(h * config.SHAPE), []
         if w > tall * 2:
             parts = [(int((w - tall) * x), 0, int((w - tall) * x) + tall, h) for x in (0.1, 0.9)]
         if h >= 1500 and w >= 900:  # large enough to look closer at a corner of it
-            q = int(min(h * 0.5, w * 16 / 9 * 0.5))
-            parts += [(int((w - q * 9 / 16) * x), int((h - q) * y), int((w - q * 9 / 16) * x + q * 9 / 16), int((h - q) * y) + q)
+            q = int(min(h * 0.5, w / config.SHAPE * 0.5))
+            across = q * config.SHAPE
+            parts += [(int((w - across) * x), int((h - q) * y), int((w - across) * x + across), int((h - q) * y) + q)
                       for x, y in ((0.08, 0.1), (0.92, 0.9))]
         return [v for v in parts if (j, v) not in shown]
 
@@ -1133,7 +1134,7 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
         plan = dict(plan, words=align.word_times(voice, plan["script"], total - end_card))
     cinema = not plan.get("end_note")  # greeting cards keep their own look
     if cinema:
-        plan = dict(plan, scenes=countries.place(lead_in(cinematic(plan["scenes"]), plan.get("image_queries"))))
+        plan = dict(plan, scenes=countries.place(lead_in(cinematic(plan["scenes"]), plan.get("image_queries")), set(plan.get("lands_shown") or [])))
     data = timeline(plan, total - end_card)
     data["cinema"] = cinema
     data["duration"] = total
@@ -1146,7 +1147,9 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     workdir.mkdir(parents=True, exist_ok=True)
     data["logo_style"] = int(plan.get("variant") or 0) % LOGO_STYLES
     style = int(plan.get("variant") or 0) % 1000 + int(plan.get("variant") or 0) // 1000
-    data["style"] = style
+    data["style"] = style  # the look of the letters, the same in every chapter of a long video
+    chapter = int(plan.get("chapter") or 0)
+    data["logo_still"], style = chapter > 0, style + 7 * chapter
     data["topic"] = config.TOPIC
     data["setting"] = plan.get("setting") or ("sky" if config.TOPIC == "earth" else "space")
     if cinema:
@@ -1258,4 +1261,5 @@ def build(audio: Path, plan: dict, workdir: Path, end_card: float = 0.0, voice: 
     except (OSError, KeyError, ValueError, TypeError) as e:
         print(f"  no shot list: {e}", flush=True)
     audio = add_effects(audio, data, workdir)
+    (workdir / "captions.json").write_text(_json.dumps(data["captions"], ensure_ascii=False), encoding="utf-8")
     return render(data, audio, workdir, clips)

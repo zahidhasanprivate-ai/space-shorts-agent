@@ -17,6 +17,13 @@
 const C = document.getElementById("c");
 let X = C.getContext("2d");  // solidly() lends it out for a moment
 const W = 1080, H = 1920;
+// A wide film (?wide=1) is drawn on 1920x1080. Everything is still placed on the tall 1080x1920 picture, which is
+// drawn a little smaller in the middle; what fills the screen fills VX..VH, the part of the tall picture's plane one sees.
+const WIDE = new URLSearchParams(location.search).get("wide") === "1", CW = WIDE ? 1920 : W, CH = WIDE ? 1080 : H, VK = WIDE ? 0.785 : 1, VC = WIDE ? 933 : H / 2;
+const VW = CW / VK, VH = CH / VK, VX = W / 2 - VW / 2, VY = VC - VH / 2;
+C.width = CW; C.height = CH;
+const placed = () => X.setTransform(VK, 0, 0, VK, CW / 2 - W / 2 * VK, CH / 2 - VC * VK), plain = () => X.setTransform(1, 0, 0, 1, 0, 0);
+const everywhere = () => X.fillRect(VX - 200, VY - 200, VW + 400, VH + 400);
 const LANG = new URLSearchParams(location.search).get("lang") || "bn";
 const FONT = LANG === "bn" ? "'Noto Sans Bengali', 'Kohinoor Bangla', 'Bangla Sangam MN', sans-serif"
                            : "'Noto Sans', 'Helvetica Neue', Arial, sans-serif";
@@ -197,7 +204,7 @@ function drawGround(t) {
   const g = X.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, H * 0.85);
   g.addColorStop(0, c[0]); g.addColorStop(0.5, c[1]); g.addColorStop(1, c[2]);
   X.fillStyle = g;
-  X.fillRect(-200, -200, W + 400, H + 400);
+  everywhere();
 }
 
 function drawHaze(t, k = 1) {
@@ -286,7 +293,7 @@ function vignette(a = 0.6) {
   const v = X.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, `rgba(0,0,0,${a})`);
   X.fillStyle = v;
-  X.fillRect(-200, -200, W + 400, H + 400);
+  everywhere();
 }
 
 // the whole background of one scene (footage covers it completely, so it needs none)
@@ -297,10 +304,10 @@ function drawSceneGround(s, p, d, t) {
     const dir = s.idx % 2 ? 1 : -1;
     X.save();
     X.globalAlpha *= D.topic === "earth" ? 0.75 : 0.66;
-    cover(im, -40, -40, W + 80, H + 80, 1.08 + 0.08 * k, dir * (k - 0.5) * 60, (0.5 - k) * 50);
+    cover(im, VX - 40, VY - 40, VW + 80, VH + 80, 1.08 + 0.08 * k, dir * (k - 0.5) * 60, (0.5 - k) * 50);
     X.restore();
     X.fillStyle = D.topic === "earth" ? "rgba(0,0,0,0.38)" : "rgba(2,4,14,0.36)";
-    X.fillRect(-200, -200, W + 400, H + 400);
+    everywhere();
   }
   drawHaze(t, im ? 0.5 : 1);
   if (D.topic === "earth") drawAir(t);
@@ -1104,6 +1111,15 @@ function flagShot(x, y, w, t, p, pole_ = 0.42) {
   X.restore();
 }
 
+// an upright picture on a wide screen: whole and unstretched, in front of its own blur
+function upright(im, q) {
+  const c = upright.c || (upright.c = document.createElement("canvas")), g = c.getContext("2d"); c.width = 48; c.height = 27;
+  const sc = Math.max(48 / im.width, 27 / im.height); g.drawImage(im, 24 - im.width * sc / 2, 13.5 - im.height * sc / 2, im.width * sc, im.height * sc);
+  X.save(); X.imageSmoothingEnabled = true; X.imageSmoothingQuality = "high"; X.drawImage(c, VX - 60, VY - 60, VW + 120, VH + 120); X.fillStyle = "rgba(0,0,0,0.42)"; everywhere();
+  const h = VH * (1.02 + 0.08 * q), w = h * im.width / im.height; X.shadowColor = "rgba(0,0,0,0.75)"; X.shadowBlur = 60;
+  X.drawImage(im, W / 2 - w / 2, VC - h * (0.5 + 0.03 * (q - 0.5)), w, h); X.restore();
+}
+
 // a slow camera move over a full-screen picture; neighbouring scenes move differently
 function camera(im, s, k) {
   const mv = (s.idx * 5 + KIT.variant * 3) % 6, e = k;
@@ -1113,22 +1129,23 @@ function camera(im, s, k) {
   const q = easeInOut(clamp(k)), f = s.idx % 2 ? 1 : -1, view = {  // how the storyboard wants it seen: [zoom, sideways, up and down]
     wide: [1.03 + 0.07 * q, 0, 0], close: [1.24 + 0.12 * q, 0, 0], follow: [1.2, f * (q - 0.5) * 170, 0],
     reveal: [1.42 - 0.37 * q, 0, (1 - q) * 210 * (s.idx % 3 ? 1 : -1)], top: [1.16 - 0.1 * q, 0, 0] }[s.view];
-  if (view) cover(im, 0, 0, W, H, ...view); else cover(im, 0, 0, W, H, z, dx, dy);
+  if (WIDE && im.width < im.height * 1.2) return upright(im, q);
+  if (view) cover(im, VX, VY, VW, VH, ...view); else cover(im, VX, VY, VW, VH, z, dx, dy);
   // one colour mood for the whole video
   const tones = TONE[setting()];
   X.save();
   X.globalCompositeOperation = "soft-light";
   X.globalAlpha *= 0.28;
   X.fillStyle = `rgb(${tones[KIT.variant % tones.length]})`;
-  X.fillRect(-100, -100, W + 200, H + 200);
+  everywhere();
   X.restore();
 }
 
 function readable() {  // darker at the top and bottom so the title and subtitles stay readable
-  const g = X.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "rgba(0,0,0,0.66)"); g.addColorStop(0.24, "rgba(0,0,0,0.08)");
+  const g = X.createLinearGradient(0, VY, 0, VY + VH);
+  g.addColorStop(0, WIDE ? "rgba(0,0,0,0.42)" : "rgba(0,0,0,0.66)"); g.addColorStop(0.24, "rgba(0,0,0,0.08)");
   g.addColorStop(0.6, "rgba(0,0,0,0.04)"); g.addColorStop(1, "rgba(0,0,0,0.78)");
-  X.fillStyle = g; X.fillRect(-100, -100, W + 200, H + 200);
+  X.fillStyle = g; everywhere();
 }
 
 function photoCard(im, x, y, w, h, k, r = 36) {
@@ -1218,7 +1235,7 @@ const SCENES = {
   shot(s, p, d, t) {
     const g0 = s.g0 ?? s.start, g1 = s.g1 ?? s.end, a = S3.draw(s, t - g0, g1 - g0, t, s.v || 0);
     if (!a) return SCENES.body(Object.assign({}, s, { body: s.body || s.center || s.from || (D.topic === "earth" ? "earth" : "galaxy") }), p, d, t);
-    X.drawImage(a.canvas, 0, 0, W, H);
+    X.drawImage(a.canvas, VX, VY, VW, VH);
     if (s.shot === "country") LAND3.title(s);
     overlay(s, p, d, a);
   },
@@ -1460,7 +1477,7 @@ const SCENES = {
       shockwave(x, y, boom + 0.25, p, 700, "140,200,255", 1.2);
       burst(x, y, boom, p, { n: 110, seed: 9, speed: 900, colors: ["255,200,90", "255,90,60", "140,200,255", "255,255,230"] });
       const fl = clamp(1 - q / 0.5);
-      if (fl > 0) { X.fillStyle = `rgba(255,250,235,${fl * 0.85})`; X.fillRect(-200, -200, W + 400, H + 400); }
+      if (fl > 0) { X.fillStyle = `rgba(255,250,235,${fl * 0.85})`; everywhere(); }
     }
     X.restore();
     if (s.text) popPill(s.text, W / 2, 1330, p, boom + 0.6, { size: 54, color: YELLOW, border: YELLOW });
@@ -1498,7 +1515,7 @@ const SCENES = {
     if (!img) return SCENES[s.pic != null && PICS[s.pic] ? "picture" : "body"](Object.assign({}, s, { type: "body", body: s.body || "galaxy" }), p, d, t);
     camera(img, s, clamp(p / Math.max(d, 1)));
     readable();
-    if (s.nasa) text("NASA", W - 90, 1800, { size: 26, alpha: 0.6, lines: 1 });
+    if (s.nasa) text("NASA", VX + VW - 90, VY + VH - 120, { size: 26, alpha: 0.6, lines: 1 });
     heading(s, p);
     if (D.cinema) return overlay(s, p, d, null);
     if (s.label) popPill(s.label, W / 2, 1330, p, 0.7, { color: YELLOW, border: YELLOW });
@@ -1660,16 +1677,16 @@ function drawCaptions(t) {
   let g = null;
   for (const c of groups) { if (t >= c.s && t < c.e) { g = c; break; } }
   if (!g) return;
-  const size0 = 74, y = 1480;
+  const size0 = WIDE ? 52 : 74, y = WIDE ? 985 : 1480;
   X.font = font(size0);
   const space = X.measureText(" ").width * 1.8;
   const widths = g.words.map(w => X.measureText(w.w).width);
   let total = widths.reduce((a, b) => a + b, 0) + space * (g.words.length - 1);
-  const scale = Math.min(1, 960 / total);
+  const scale = Math.min(1, (WIDE ? 1560 : 960) / total);
   const size = size0 * scale;
   total *= scale;
   const pop = backOut((t - g.s) / 0.25);
-  let x = W / 2 - total / 2;
+  let x = CW / 2 - total / 2;
   const look = KIT.caption;  // 0 coloured word, 1 word on a label, 2 growing underline, 3 soft fade
   X.save();
   X.textAlign = "left"; X.textBaseline = "middle"; X.lineJoin = "round";
@@ -1749,8 +1766,8 @@ function drawBrand(t) {
     return;
   }
   // the logo lives in the top-left corner; every video it arrives in a different way
-  const W0 = LOGO.height / LOGO.width > 0.75 ? 215 : 230, X0 = 30 + W0 / 2, Y0 = 26 + W0 * LOGO.height / LOGO.width / 2, T = 0.9;
-  const k = clamp(t / T);
+  const W0 = LOGO.height / LOGO.width > 0.75 ? (WIDE ? 165 : 215) : WIDE ? 180 : 230, X0 = 30 + W0 / 2, Y0 = 26 + W0 * LOGO.height / LOGO.width / 2, T = 0.9;
+  const k = D.logo_still ? 1 : clamp(t / T);
   const shine = t < 3 ? clamp((t - T) / 0.9) : ((t % 6) / 1.2);
   if (k >= 1) return logoAt(X0, Y0, W0, 0.92, shine);
   const style = (D.logo_style || 0) % 8;
@@ -1800,11 +1817,11 @@ function drawEndCard(t) {
   const last = D.scenes[D.scenes.length - 1] || {}, behind = PICS[D.end_pic ?? last.bg ?? 0];
   if (behind) {
     X.globalAlpha = clamp(p / 0.5);
-    cover(behind, 0, 0, W, H, 1.1 + 0.02 * p);
+    cover(behind, VX, VY, VW, VH, 1.1 + 0.02 * p);
     X.globalAlpha = 1;
     X.fillStyle = `rgba(0,0,0,${0.55 * clamp(p / 0.5)})`;
   } else X.fillStyle = `rgba(2,5,16,${clamp(p / 0.5)})`;
-  X.fillRect(0, 0, W, H);
+  everywhere();
   X.restore();
   const k = backOut((p - 0.2) / 0.6);
   X.save();
@@ -2053,7 +2070,21 @@ function posterBadge(str, x, y, rot, col) {
   X.shadowColor = "transparent"; X.lineWidth = 9; X.strokeStyle = "#fff"; X.stroke(); X.fillStyle = col === "#ffe21a" || col === "#38f0ff" ? "#0b0b0f" : "#fff"; X.fillText(str, 0, 4); X.restore();
 }
 
+// the thumbnail of a wide video: the words on one side, the subject on the other
+function posterWide(th, im, box, real) {
+  const n = th.layout || 0, right = n % 2 === 1, col = LOUD[(KIT.variant + (th.second ? 2 : 0)) % LOUD.length], red = col === "#ff5340" ? "#1d56ff" : "#e5142e";
+  plain(); X.save(); X.imageSmoothingQuality = "high"; X.filter = POSTER_LOOK;
+  if (real) { const [x, y, w] = box, k = CW / (w * im.width); X.drawImage(im, -x * im.width * k, -y * im.height * k, im.width * k, im.height * k); } else cover(im, 0, 0, CW, CH, 1.02);
+  X.restore();
+  const g = X.createLinearGradient(right ? CW : 0, 0, right ? CW * .3 : CW * .7, 0); g.addColorStop(0, "rgba(0,0,0,.92)"); g.addColorStop(.55, "rgba(0,0,0,.66)"); g.addColorStop(1, "rgba(0,0,0,0)"); X.fillStyle = g; X.fillRect(0, 0, CW, CH);
+  const cx = right ? CW - 500 : 500, y0 = 150, y1 = th.badge ? 800 : 960; X.save(); X.translate(cx - W / 2, 0);
+  const tall = posterWords(th.text || "", y0, y1, { strong: th.strong, color: col, maxW: 880, rot: n % 3 === 1 ? -.035 : 0, box: n % 4 >= 2, up: true });
+  if (th.badge) posterBadge(th.badge, W / 2 - (right ? 60 : 0), Math.min(910, y0 + tall + 120), -.025, red);
+  X.restore(); logoAt(right ? 120 : CW - 120, 95, 170);
+}
+
 function poster(th, im, box, real) {
+  if (WIDE) return posterWide(th, im, box, real);
   const n = th.layout || 0, over = n % 2 === 1, col = LOUD[(KIT.variant + (th.second ? 2 : 0)) % LOUD.length], red = col === "#ff5340" ? "#1d56ff" : "#e5142e", cy = over ? 1220 : 690;
   if (real) posterPhoto(im, box); else posterPicture(im, box, W / 2, cy, 1.7);
   // dark round the subject, so that the eye goes there first
@@ -2087,7 +2118,7 @@ window.thumbnail = function (th) {
     S3.setup({ scale: 1 }); const earth = s.shot === "planet" && (s.body || b) === "earth", t = MOMENT[s.shot] ?? 2.5;
     const r = S3.draw(Object.assign({ body: b, pick: [0, 7, 2, 3, 5, 1][(KIT.variant + (th.second ? 3 : 0)) % 6] }, s), t, 5, t + 2, earth ? hash(th.text || "") % 97 : s.shot === "planet" ? [0, 2, 4, 6][KIT.variant % 4] : s.shot === "collision" ? 3 : KIT.variant);
     if (r) {
-      const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(r.canvas, 0, 0, W, H); let q = r.at || { x: W / 2, y: 907, r: 300 }, R = Math.max(230, q.r * 1.1);
+      const c = document.createElement("canvas"); c.width = CW; c.height = CH; c.getContext("2d").drawImage(r.canvas, 0, 0, CW, CH); let q = r.at || { x: W / 2, y: 907, r: 300 }, R = Math.max(230, q.r * 1.1);
       if (["compare", "collision", "orbit", "gravity", "explosion", "galaxy", "belt", "universe", "nebula"].includes(s.shot)) { q = { x: W / 2, y: s.shot === "collision" ? 850 : 907 }; R = 440; }  // all of it matters
       poster(th, c, [(q.x - R) / W, (q.y - R) / H, (q.x + R) / W, (q.y + R) / H], false); return true;
     }
@@ -2135,16 +2166,16 @@ const TR_TIME = { cut: 0.01, fade: 0.55, push: 0.55, rise: 0.6, zoom: 0.5, wipe:
 function transition(name, k, incoming, idx) {
   const e = easeInOut(k), dir = idx % 2 ? 1 : -1;
   const zoomTo = z => { X.translate(W / 2, CY); X.scale(z, z); X.translate(-W / 2, -CY); };
-  if (name === "push" || name === "whip") { X.translate(dir * W * (incoming ? 1 - e : -e), 0); return 1; }
-  if (name === "rise") { X.translate(0, H * (incoming ? 1 - e : -0.35 * e)); return 1; }
+  if (name === "push" || name === "whip") { X.translate(dir * VW * (incoming ? 1 - e : -e), 0); return 1; }
+  if (name === "rise") { X.translate(0, VH * (incoming ? 1 - e : -0.35 * e)); return 1; }
   if (name === "zoom") { zoomTo(incoming ? 1.35 - 0.35 * easeOut(k) : 1 + 0.9 * e * e); return incoming ? clamp(k * 1.8) : 1; }
   if (name === "dip") return incoming ? clamp(k * 2 - 1) : clamp(1 - k * 2);
   if (name === "fade") { if (incoming) zoomTo(1.06 - 0.06 * easeOut(k)); return incoming ? e : 1; }
-  if (incoming && name === "wipe") { X.beginPath(); X.moveTo(-50, -50); const x = -300 + (W + 600) * e; X.lineTo(x + 220, -50); X.lineTo(x - 220, H + 50); X.lineTo(-50, H + 50); X.closePath(); X.clip(); }
-  if (incoming && name === "iris") { X.beginPath(); X.arc(W / 2, CY, 1300 * e * e + 1, 0, 6.29); X.clip(); }
+  if (incoming && name === "wipe") { X.beginPath(); X.moveTo(VX - 50, VY - 50); const x = VX - 300 + (VW + 600) * e; X.lineTo(x + 220, VY - 50); X.lineTo(x - 220, VY + VH + 50); X.lineTo(VX - 50, VY + VH + 50); X.closePath(); X.clip(); }
+  if (incoming && name === "iris") { X.beginPath(); X.arc(W / 2, CY, (WIDE ? 1560 : 1300) * e * e + 1, 0, 6.29); X.clip(); }
   if (incoming && name === "blinds") {
     X.beginPath();
-    for (let i = 0; i < 6; i++) { const q = easeOut(k * 1.7 - i * 0.14), h = H / 6 + 1; X.rect(dir > 0 ? 0 : W * (1 - q), i * H / 6, W * q, h); }
+    for (let i = 0; i < 6; i++) { const q = easeOut(k * 1.7 - i * 0.14), h = VH / 6 + 1; X.rect(dir > 0 ? VX : VX + VW * (1 - q), VY + i * VH / 6, VW * q, h); }
     X.clip();
   }
   return 1;
@@ -2167,7 +2198,8 @@ window.frame = function (t) {
   X.setTransform(1, 0, 0, 1, 0, 0);
   X.globalAlpha = 1;
   X.globalCompositeOperation = "source-over";
-  X.fillStyle = "#000"; X.fillRect(0, 0, W, H);
+  X.fillStyle = "#000"; X.fillRect(0, 0, CW, CH);
+  placed();
   const scenes = D.scenes;
   let whip = 0;
   for (let i = 0; i < scenes.length; i++) {
@@ -2191,11 +2223,12 @@ window.frame = function (t) {
     }
     X.restore();
     if (i && p < T && name === "wipe") {  // a bright edge on the wipe
-      const x = -300 + (W + 600) * easeInOut(p / T);
+      const x = VX - 300 + (VW + 600) * easeInOut(p / T);
       X.save(); X.strokeStyle = YELLOW; X.lineWidth = 10; X.shadowColor = YELLOW; X.shadowBlur = 30;
-      X.beginPath(); X.moveTo(x + 220, -50); X.lineTo(x - 220, H + 50); X.stroke(); X.restore();
+      X.beginPath(); X.moveTo(x + 220, VY - 50); X.lineTo(x - 220, VY + VH + 50); X.stroke(); X.restore();
     }
   }
+  plain();
   if (Math.abs(whip) > 0.05) {  // motion blur: the frame smeared sideways
     X.save();
     for (let j = 1; j <= 5; j++) { X.globalAlpha = 0.28; X.drawImage(C, whip * j * 26, 0); }
@@ -2203,12 +2236,12 @@ window.frame = function (t) {
   }
   X.save();  // film grain
   X.globalCompositeOperation = "overlay"; X.globalAlpha = 0.045;
-  X.drawImage(GRAIN[Math.floor(t * 12) % GRAIN.length], 0, 0, W, H);
+  X.drawImage(GRAIN[Math.floor(t * 12) % GRAIN.length], 0, 0, CW, CH);
   X.restore();
   drawCaptions(t);
-  drawEndCard(t);
+  placed(); drawEndCard(t); plain();
   drawBrand(t);
-  drawProgress(t);
+  if (!WIDE) drawProgress(t);
   return true;
 };
 </script>

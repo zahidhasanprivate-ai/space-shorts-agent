@@ -86,7 +86,10 @@ CLONE_VOICES = ([] if LANG == "bn" else [("Charon", "ডকুমেন্টা
 CAN_BUILD = env("CAN_BUILD", "true").lower() != "false"
 
 # --- Video ---
-WIDTH, HEIGHT, FPS = 1080, 1920, 30
+# WIDE=1: a long 16:9 video (agent/longform.py); otherwise a vertical Short
+WIDE = env("WIDE") == "1"
+WIDTH, HEIGHT, FPS = (1920, 1080, 30) if WIDE else (1080, 1920, 30)
+SHAPE = WIDTH / HEIGHT
 IMAGES_PER_VIDEO = int(env("IMAGES_PER_VIDEO", "12") or 12)
 # Telegram bots can only download files up to 20 MB, so keep the video below that
 VIDEO_MAX_BITRATE = env("VIDEO_MAX_BITRATE", "2000k")

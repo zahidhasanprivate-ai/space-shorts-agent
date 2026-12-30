@@ -89,7 +89,7 @@ def review(stills: list, rows: list, title: str, workdir: Path) -> dict | None:
 
     from .writer import WriterError, _ask_gemini
 
-    wide, tall, strip, cols = 243, 432, 46, 7
+    wide, tall, strip, cols = (432, 243, 46, 4) if config.WIDE else (243, 432, 46, 7)
     sheet = Image.new("RGB", (wide * cols, (tall + strip) * ((len(rows) - 1) // cols + 1)), "#d8d8d8")
     pen = ImageDraw.Draw(sheet)
     for n, still in enumerate(stills):

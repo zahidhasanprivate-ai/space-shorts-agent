@@ -114,9 +114,16 @@ TOPICS = {
     },
 }
 
+LONG_EARTH = {  # the long 16:9 videos of the two Terra channels (longform.py)
+    "about": "the geography and nature of planet Earth: unusual countries, islands and borders, abandoned, underground and mysterious "
+             "places, natural wonders and wildlife (never outer space)",
+    "footage_examples": '"Bir Tawil desert", "Svalbard Longyearbyen", "Derinkuyu underground city", "Bouvet Island", "Aral Sea ship", '
+                        '"Socotra dragon tree", "Himalaya aerial", "Venice canal", "fishing boats harbour", "desert caravan"',
+}
+
 
 def _words() -> dict:
-    return {**WORDS[config.LANG], **TOPICS[config.TOPIC]}
+    return {**WORDS[config.LANG], **TOPICS[config.TOPIC], **(LONG_EARTH if config.WIDE else {})}
 
 
 class WriterError(RuntimeError):
@@ -176,8 +183,9 @@ def _limit(resp) -> tuple:
 
 
 def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False,
-                sharp: bool = False, calm: bool = False) -> dict:
-    """images: JPEG bytes Gemini should look at. light: a small job that can be done without."""
+                sharp: bool = False, calm: bool = False, best: bool = False) -> dict:
+    """images: JPEG bytes Gemini should look at. light: a small job that can be done without.
+    best: rather nobody than one of the small models."""
     import base64
 
     parts = [{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images or []]
@@ -186,7 +194,7 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light or calm else 1.0},
     }
     errors = []
-    for model in pick_models(light, sharp):
+    for model in [m for m in pick_models(light, sharp) if not (best and "lite" in m)]:
         for attempt in range(2 if light else 3):
             try:
                 resp = requests.post(
@@ -616,13 +624,24 @@ def _earth_shows() -> str:
     return EARTH_SHOWS.replace("{{", "{").replace("}}", "}") if config.TOPIC == "earth" else ""
 
 
+def _wide(prompt: str) -> str:
+    """The same request for one chapter of a long 16:9 documentary."""
+    for old, new in (("a YouTube Shorts channel", "a YouTube channel for long 16:9 documentaries"), ("best animated science Shorts", "best geography documentaries"),
+                     ("The narration is fixed (below).", "This is ONE CHAPTER of a longer film. The narration is fixed (below)."),
+                     ("about\n3-6 seconds of speech", "about\n4-8 seconds of speech"),
+                     ("a vertical poster that has to make somebody stop scrolling and tap", "a wide 16:9 picture (words on one side, the subject on the other) that has to make somebody click")):
+        assert old in prompt, old
+        prompt = prompt.replace(old, new)
+    return prompt
+
+
 def storyboard(script: dict, recent: dict | None = None) -> dict:
     """Ask Gemini for the scenes of an animated video and its thumbnail: {"scenes", "thumbnail"}.
     recent: what the channel's last videos looked like, {"queries": [...], "shots": [...], "first": [...]}."""
     if not config.GEMINI_API_KEY:
         raise WriterError("GEMINI_API_KEY is not set")
     words = len(script["script"].split())
-    lo = max(8, round(words / 11))  # about one scene per 4-5 seconds of speech
+    lo = max(8, round(words / (13 if config.WIDE else 11)))  # about one scene per 4-5 seconds of speech
     shots = "\n".join(f'    "{k}": {v}' for k, v in SHOTS[config.TOPIC].items())
     seen = ""
     if recent and any(recent.values()):
@@ -634,7 +653,7 @@ def storyboard(script: dict, recent: dict | None = None) -> dict:
                 + (f"- the last thumbnails showed: {', '.join(recent['thumbs'])}. Show another body unless the story is about nothing else.\n" if recent.get("thumbs") else ""))
     if script.get("thumbnail_ideas"):
         seen += "Ideas for the two thumbnails: " + " / ".join(script["thumbnail_ideas"]) + "\n"
-    prompt = STORYBOARD_PROMPT.format(
+    prompt = (_wide(STORYBOARD_PROMPT) if config.WIDE else STORYBOARD_PROMPT).format(
         seen=seen,
         title=script["title"], script=script["script"], bodies=", ".join(b for b in bodies() if b != "rocket"),
         n_scenes=f"{lo}-{lo + 8}", shots=shots, mix=MIX[config.TOPIC], terrain=_earth_shows(), **_words(),

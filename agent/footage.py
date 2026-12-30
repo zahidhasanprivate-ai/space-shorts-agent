@@ -52,6 +52,8 @@ GOOD_NASA = re.compile(r"launch|liftoff|flyover|fly-over|flyby|time-?lapse|hubbl
 TIMEOUT = (10, 30)
 # the middle of the picture (a little wider than the tall screen, for camera moves), as sharp as it gets
 TALL = ("crop='min(iw,ih*0.66)':ih,scale=-2:'min(1920,ih*2.5)':flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30")
+if config.WIDE:  # nearly the whole picture; an upright one stays whole too, the drawing puts it on its own blur
+    TALL = "crop='min(iw,ih*1.95)':ih,scale=-2:'min(1140,ih*2.5)':flags=lanczos,unsharp=5:5:0.4:5:5:0,fps=30"
 PACE = {"slow": 1.35, "fast": 0.62}  # how long a picture stays, by the feeling of the moment
 MAX_PIECE = 9.5  # never more than this many seconds in a row from one source video
 VIDEO_TURN, PHOTO_TURN = 5.5, 3.6  # about this long on screen, then the next picture
@@ -152,7 +154,7 @@ def _svs_movies(query: str) -> list:
                 if (inst.get("media_type") == "Movie" and url.endswith(".mp4") and h >= 700
                         and not BAD_WORDS.search(name) and "print" not in name):
                     # prefer vertical, then 1080p, then the smallest that is still sharp
-                    movies.append((0 if h > w else 1, abs(h - 1080), w * h, url.replace("http://", "https://")))
+                    movies.append((0 if (h > w) != config.WIDE else 1, abs(h - 1080), w * h, url.replace("http://", "https://")))
         if movies:
             urls.append(sorted(movies)[0][3])
     return urls
@@ -330,7 +332,7 @@ def _pexels_movies(query: str) -> list:
     if not key:
         return []
     out = []
-    for orientation in ("portrait", "landscape"):
+    for orientation in ("landscape", "portrait") if config.WIDE else ("portrait", "landscape"):
         resp = requests.get(PEXELS, headers={"Authorization": key}, timeout=TIMEOUT,
                             params={"query": query, "orientation": orientation, "per_page": 8, "size": "medium"})
         resp.raise_for_status()
@@ -393,7 +395,7 @@ def _commons_photos(query: str) -> list:
         if (info.get("mime") != "image/jpeg" or min(info.get("width") or 0, info.get("height") or 0) < 1000
                 or not re.match(r"public domain|cc0|cc by \d", licence, re.I)  # not share-alike
                 or BAD_WORDS.search(title) or FAKE.search(title + " " + desc) or TRAGEDY.search(title)
-                or FIGURE.search(title + " " + desc) or (config.TOPIC == "earth" and NOT_NATURE.search(title))
+                or FIGURE.search(title + " " + desc) or (config.TOPIC == "earth" and not config.WIDE and NOT_NATURE.search(title))
                 or _off_topic(title + " " + desc, query) or seen.known(info.get("url", ""), title)
                 or not _fits(title, f"{desc} {page.get('why', '')}", query)):
             continue
@@ -430,7 +432,7 @@ def _openverse_photos(query: str) -> list:
         if (r.get("source") == "wikimedia" or licence not in ("cc0", "by", "pdm") or not url.startswith("https://")
                 or min(r.get("width") or 0, r.get("height") or 0) < 660 or max(r.get("width") or 0, r.get("height") or 0) < 1000
                 or MACHINE_MADE.search(words) or BAD_WORDS.search(title) or FAKE.search(words) or FIGURE.search(title)
-                or (config.TOPIC == "earth" and NOT_NATURE.search(title)) or _off_topic(words, query)
+                or (config.TOPIC == "earth" and not config.WIDE and NOT_NATURE.search(title)) or _off_topic(words, query)
                 or seen.known(url, title) or not _fits(title, words, query)):
             continue
         named = f"CC BY {r.get('license_version') or ''}".strip()
@@ -700,9 +702,9 @@ def _closer(still: Path) -> Path | None:
         img = Image.open(still)
         w, h = img.size
         high = int(h * 0.6)
-        if high < 560 or w < high * 9 / 16:
+        if high < 560 or w < high * config.SHAPE:
             return None
-        wide = min(w, int(high * 0.7))
+        wide = min(w, int(high * config.SHAPE * 1.25))
         left, top = int((w - wide) / 2 + min((w - wide) / 2, h * 0.08)), int((h - high) * 0.42)
         img.crop((left, top, left + wide, top + high)).save(near, "JPEG", quality=92)
         return near
@@ -906,13 +908,13 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
 
     from .writer import _ask_gemini
 
-    wide, tall, strip, cols = 270, 480, 52, 6
+    wide, tall, strip, cols = (480, 270, 52, 4) if config.WIDE else (270, 480, 52, 6)
     row = tall + strip
     sheet = Image.new("RGB", (wide * cols, row * ((len(pieces) - 1) // cols + 1)), "#d8d8d8")
     pen = ImageDraw.Draw(sheet)
     for n, piece in enumerate(pieces):
         img = Image.open(piece["frames"][len(piece["frames"]) // 2]).convert("RGB")
-        w = min(img.width, int(img.height * 9 / 16))  # the part that is seen
+        w = min(img.width, int(img.height * config.SHAPE))  # the part that is seen
         img = img.crop(((img.width - w) // 2, 0, (img.width + w) // 2, img.height)).resize((wide - 6, tall - 6))
         x, y = n % cols * wide, n // cols * row
         sheet.paste(img, (x, y + strip))
@@ -950,6 +952,8 @@ def _reject(pieces: list, scenes: list, title: str, workdir: Path) -> dict:
             scenes[pieces[n]["scene"]].pop("label", None)  # whatever is shown there, the words go
         if fit >= 3 and problem == "person":
             problem = ""  # somebody for scale beside the very thing that is spoken of
+        if config.WIDE and fit >= 2 and problem in ("person", "building"):
+            problem = ""  # the long videos are about countries and places people live in too
         if config.TOPIC == "space" and fit >= 2 and problem == "person":
             problem = ""  # engineers beside the very spacecraft: that is how it was filmed
         if config.TOPIC == "space" and fit >= 2 and problem == "drawing":

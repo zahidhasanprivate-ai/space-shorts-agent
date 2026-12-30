@@ -52,8 +52,8 @@ def explain(e: Exception) -> str:
     return text[:300]
 
 
-def upload(path: Path, title: str, description: str, tags: list, ai: bool = False) -> str:
-    """Upload and return the new video's id."""
+def upload(path: Path, title: str, description: str, tags: list, ai: bool = False, publish_at: str = "", category: str = "") -> str:
+    """Upload and return the new video's id. publish_at: it stays private until that moment (UTC), then YouTube makes it public."""
     from googleapiclient.http import MediaFileUpload
 
     client = _client()
@@ -63,12 +63,13 @@ def upload(path: Path, title: str, description: str, tags: list, ai: bool = Fals
             "title": title[:100],
             "description": description[:4900].replace("<", "").replace(">", ""),  # YouTube refuses < and >
             "tags": tags,
-            "categoryId": config.YT_CATEGORY_ID,
+            "categoryId": category or config.YT_CATEGORY_ID,
             "defaultLanguage": config.LANG,
             "defaultAudioLanguage": config.LANG,
         },
         "status": {
-            "privacyStatus": config.YT_PRIVACY,
+            "privacyStatus": "private" if publish_at else config.YT_PRIVACY,
+            **({"publishAt": publish_at} if publish_at else {}),
             "selfDeclaredMadeForKids": False,
             **({"containsSyntheticMedia": True} if ai else {}),  # YouTube asks to be told of realistic AI scenes
         },
