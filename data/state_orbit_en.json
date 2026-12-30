@@ -15238,7 +15238,7 @@
     },
     "46": {
       "id": "46",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T23:18:49+00:00",
       "script": {
         "topic": "The mystery of the cosmic dawn and the first stars",
@@ -15287,18 +15287,318 @@
         "sources": [
           "https://en.wikipedia.org/wiki/MoM-BH*-1",
           "https://en.wikipedia.org/wiki/Chronology_of_the_universe"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "The universe was once a perfectly black room for 400 million years.",
+            "shot": "universe"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "from_label": "darkness",
+            "to_label": "burst of light",
+            "hot": true,
+            "parts": [
+              {
+                "icon": "⬛",
+                "text": "darkness"
+              },
+              {
+                "icon": "✨",
+                "text": "burst of light"
+              }
+            ],
+            "on": [
+              {
+                "word": "suddenly",
+                "part": 1
+              }
+            ],
+            "say": "How did it suddenly burst into light?"
+          },
+          {
+            "type": "shot",
+            "say": "Imagine a vast, silent ocean of cold hydrogen gas filling every corner of space.",
+            "shot": "nebula"
+          },
+          {
+            "type": "compare",
+            "small": "earth",
+            "big": "red_star",
+            "ratio": 100.0,
+            "small_label": "city block",
+            "big_label": "coffee cup",
+            "say": "This gas is so thin you could fit a city block's worth of atoms into the space of a single coffee cup."
+          },
+          {
+            "type": "shot",
+            "body": "nebula",
+            "orbiter": "asteroid",
+            "say": "Gravity begins to pull this invisible mist into dense, growing clumps.",
+            "shot": "gravity"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "These clumps get heavier, and their weight squeezes the gas tighter."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "weight",
+            "out_label": "pressure",
+            "wins": "out",
+            "parts": [
+              {
+                "icon": "⬇️",
+                "text": "weight"
+              },
+              {
+                "icon": "⬆️",
+                "text": "pressure"
+              }
+            ],
+            "say": "This squeezing creates immense pressure, forcing the hydrogen atoms to collide and heat up.",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "bicycle pump",
+            "other": "pump",
+            "view": "close",
+            "say": "Think of a bicycle pump getting hot as you force air into a tire.",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 10000000.0,
+            "ref_value": 20.0,
+            "display": "10 million °C",
+            "ref_display": "20 °C",
+            "label": "core heat",
+            "ref_label": "room temp",
+            "parts": [
+              {
+                "icon": "🌡️",
+                "text": "room temp"
+              },
+              {
+                "icon": "🔥",
+                "text": "core heat"
+              }
+            ],
+            "on": [
+              "10",
+              "million"
+            ],
+            "say": "The core of this gas clump reaches 10 million degrees Celsius."
+          },
+          {
+            "type": "body",
+            "from": "blue_star",
+            "to": "blue_star",
+            "kind": "water",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "hydrogen",
+            "left": "atoms",
+            "to_label": "fusion",
+            "say": "At this heat, atoms fuse together and release a flood of energy.",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "say": "A single, massive star ignites like a spark in the dark."
+          },
+          {
+            "type": "compare",
+            "small": "sun",
+            "big": "blue_star",
+            "ratio": 100.0,
+            "small_label": "our Sun",
+            "big_label": "massive star",
+            "value": "100",
+            "mark": "target",
+            "on": [
+              "100"
+            ],
+            "say": "It is 100 times larger than our Sun and shines with a light 1 million times brighter."
+          },
+          {
+            "type": "footage",
+            "query": "city lights at dusk",
+            "other": "city lights",
+            "view": "wide",
+            "pace": "fast",
+            "say": "Soon, millions of these stars pop into existence like city lights flickering on at dusk.",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "aurora borealis space",
+            "other": "aurora",
+            "view": "wide",
+            "label": "Cosmic Dawn",
+            "say": "This is the Cosmic Dawn.",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "This light finally slams into the surrounding hydrogen fog."
+          },
+          {
+            "type": "body",
+            "from": "blue_star",
+            "to": "blue_star",
+            "kind": "water",
+            "hot": true,
+            "from_label": "opaque mist",
+            "to_label": "transparent plasma",
+            "say": "It strips electrons away and turns the opaque mist into transparent plasma.",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "The universe is now see-through for the first time."
+          },
+          {
+            "type": "footage",
+            "query": "Keck observatory telescope",
+            "other": "telescope",
+            "view": "wide",
+            "say": "We can finally peer across these vast distances using our largest telescopes.",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "ancient suns",
+                "display": "400M yrs",
+                "icon": "🌟"
+              },
+              {
+                "text": "fading glow",
+                "display": "Today",
+                "icon": "🔭"
+              }
+            ],
+            "say": "We are catching the fading glow of those first ancient suns."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "They were the architects that built the galaxies we live in today."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "blue_star",
+            "remnant": "neutron_star",
+            "say": "These stars lived fast and died in violent explosions, seeding the universe with the building blocks for planets."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "Without those first giants, there would be no Earth and no you."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "You are literally made of the ashes of that first stellar fire."
+          },
+          {
+            "type": "footage",
+            "query": "stargazer night sky",
+            "other": "night sky",
+            "view": "wide",
+            "say": "When you look at the night sky, you are looking back at the wreckage of our own birth.",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "stardust",
+                "icon": "✨"
+              },
+              {
+                "text": "connection",
+                "icon": "🧬"
+              }
+            ],
+            "say": "Does it make you feel smaller or more connected to know you are made of stardust?"
+          }
+        ],
+        "thumbnail": {
+          "text": "FIRST STAR IGNITES",
+          "badge": "1M times brighter",
+          "body": "blue_star",
+          "strong": "IGNITES",
+          "picture": "Orion Nebula",
+          "scene": {
+            "shot": "explosion",
+            "body": "blue_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "DARK UNIVERSE AWAKES",
+          "badge": "400M years",
+          "body": "red_star",
+          "strong": "AWAKES",
+          "picture": "Carina Nebula"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Undaunted",
+        "credits": [
+          "CTIO/NOIRLab/SOAR/NSF/AURA Image process (CC BY 4.0), Glowing Hydrogen Bauble in the Small Magellan",
+          "ESA/Hubble &amp; NASA, D. Thilker, J. Lee and the PHANGS-HST Team (CC BY 4.0), One-sided spiral (potm2607a).webm",
+          "ESA/Webb, NASA, CSA, K. Luhman, C. Alves De Oliveira, M. Zamani (ESA/Webb) (CC BY 4.0), Collage of cutouts of star-forming region IC 348 (Webb NIRCam image) (",
+          "Robert Linsdell  from St. Andrews, Canad (CC BY 2.0), Subaru and Keck Telescopes. Mauna Kea Summit ",
+          "Robert Linsdell (CC BY 3.0), Keck and NASA Telescopes. Mauna Kea Summit - ",
+          "ESO/Nick Risinger (skysurvey.org) Music: movetwo (CC BY 4.0), Zooming into the open star cluster NGC 2547.ogv",
+          "KPNO/NOIRLab/ NSF /AURA (CC BY 4.0), Trails Through the Night Sky (iotw2033a)",
+          "CTIO/NOIRLab/NSF/AURA/D. Munizaga (CC BY 4.0), Star Trails and Stargazers at Cerro Tololo (C",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 538,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 542,
+      "video_file_id": "BAACAgUAAxkDAAICHms0cgTXcep3_Cde3e2913vfrH6FAAJxIwACc2SgVZLn9tmAqVxVPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-29T23:18:51+00:00"
-      }
+        "requested": "2026-12-29T23:18:51+00:00",
+        "file_id": "CQACAgUAAxkDAAICHGs0WUa_RJC8OUUiWRownPgmuAKNAAJLIwACc2SgVW0hLQ6Reeb5PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICHGs0WUa_RJC8OUUiWRownPgmuAKNAAJLIwACc2SgVW0hLQ6Reeb5PQQ",
+      "video_run": "52651800307",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICH2s0cgZtXM0epfdOmUObEVICB_bZAAJyIwACc2SgVcj2KmSfNCykPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICIGs0cggvY-fKNX2MxqSIGIVKJU07AAJzIwACc2SgVbmI0kSUZiRvPQQ"
     }
   },
   "reading": {
