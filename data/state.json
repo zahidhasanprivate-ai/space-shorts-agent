@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818193,
+  "telegram_offset": 284818195,
   "next_job_id": 64,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -16812,7 +16812,7 @@
     },
     "63": {
       "id": "63",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T23:15:07+00:00",
       "script": {
         "topic": "The ghost stars known as orphan stars",
@@ -17190,7 +17190,7 @@
       "script_msg_id": 1005,
       "video_msg_id": 1009,
       "video_file_id": "BAACAgUAAxkDAAID8Ws0Z7M3dqkDbIZ8hAtkjimeuI9qAALuIAACphOgVUrJd5FGUBqMPQQ",
-      "youtube_id": null,
+      "youtube_id": "BNeC_MTLpXY",
       "parts": [],
       "part_voices": {},
       "clone": {
