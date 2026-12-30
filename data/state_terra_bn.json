@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383673,
+  "telegram_offset": 824383674,
   "next_job_id": 47,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -14126,7 +14126,7 @@
     },
     "46": {
       "id": "46",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T09:05:52+00:00",
       "script": {
         "topic": "Deep-sea Anglerfish Mating",
@@ -14599,7 +14599,7 @@
       "script_msg_id": 498,
       "video_msg_id": 510,
       "video_file_id": "BAACAgUAAxkDAAIB_ms0-aFVD5yfaQdxVoaTA6mm0uK1AAK1IwACop-oVSdvV1T-g-fOPQQ",
-      "youtube_id": null,
+      "youtube_id": "HPEm-KM5MUY",
       "parts": [],
       "part_voices": {},
       "clone": {
