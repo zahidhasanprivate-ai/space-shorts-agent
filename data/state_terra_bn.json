@@ -13360,7 +13360,7 @@
     },
     "44": {
       "id": "44",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-29T23:27:06+00:00",
       "script": {
         "topic": "The Black Lava Volcano of Ol Doinyo Lengai",
@@ -13407,18 +13407,292 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Ol_Doinyo_Lengai",
           "https://en.wikipedia.org/wiki/Active_volcano"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Ol Doinyo Lengai lava",
+            "say": "একটি ফুটন্ত আগ্নেয়গিরির মুখে দাঁড়িয়ে আপনি দেখলেন,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "black liquid lava",
+            "say": "গর্ত থেকে লাল আগুনের বদলে গড়িয়ে পড়ছে আলকাতরার মতো ঘন কালো তরল!",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "white volcanic rock landscape",
+            "say": "কিছুক্ষণ পরেই সেই কালো স্রোত জমে পুরো পাহাড়টিকে বরফের মতো ধবধবে সাদা বানিয়ে দিল।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কেন পৃথিবীর আর সব পাহাড় লাল লাভা উগরে দিলেও,",
+            "shot": "volcano"
+          },
+          {
+            "type": "footage",
+            "query": "black lava flow",
+            "say": "এই একটি পাহাড় কালো তরল ছড়ায় এবং পরক্ষণেই সাদা হয়ে যায়?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": -2.755,
+            "lon": 35.913,
+            "label": "ওল দোইনিও লেঙ্গাই",
+            "say": "তানজানিয়ার দুর্গম প্রান্তরে দাঁড়িয়ে থাকা এই পর্বতটির নাম ওল দোইনিও লেঙ্গাই।",
+            "shot": "globe"
+          },
+          {
+            "type": "footage",
+            "query": "mountain peak aerial",
+            "say": "প্রায় তিন হাজার মিটার উঁচু এই পর্বতটি",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "বুর্জ খলিফা",
+                "display": "৮২৮ মিটার",
+                "icon": "🏙️",
+                "value": 828.0
+              },
+              {
+                "text": "পাহাড়",
+                "display": "২৯৬২ মিটার",
+                "icon": "🌋",
+                "value": 2962.0
+              }
+            ],
+            "say": "বুর্জ খলিফার মতো সাড়ে তিনটি আকাশচুম্বী ভবনের সমান।"
+          },
+          {
+            "type": "footage",
+            "query": "glowing red lava",
+            "say": "সাধারণত যেকোনো আগ্নেয়গিরির লাভা বারো শত ডিগ্রি সেলসিয়াস তাপমাত্রায় জ্বলে,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 1200.0,
+            "ref_value": 510.0,
+            "display": "১২০০° সে.",
+            "ref_display": "৫১০° সে.",
+            "label": "সাধারণ লাভা",
+            "ref_label": "এই লাভা",
+            "on": [
+              "১২০০",
+              "৫১০"
+            ],
+            "say": "যা এক টুকরো লোহাকেও বাষ্প করে দেয়। ওল দোইনিও লেঙ্গাইয়ের এই লাভার তাপমাত্রা মাত্র পাঁচ শত দশ ডিগ্রি সেলসিয়াস—সাধারণ লাভার অর্ধেকেরও কম!"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "রান্নার ওভেন",
+                "display": "250",
+                "icon": "🍳"
+              },
+              {
+                "text": "এই লাভা",
+                "display": "510",
+                "icon": "🌋"
+              }
+            ],
+            "say": "রান্নার ওভেনের চেয়ে এটি প্রায় দ্বিগুণ গরম হলেও আগ্নেয়গিরির জগতে এটি অবিশ্বাস্য রকম ঠান্ডা।"
+          },
+          {
+            "type": "footage",
+            "query": "burning wood ember",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে একটি কাঠের টুকরো এই লাভার মধ্যে ফেলেন,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "charcoal glowing",
+            "say": "তা সাথে সাথে আগুনে জ্বলে উঠবে না, বরং ধীরে ধীরে কালো কয়লা হয়ে ধোঁয়া ছাড়বে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "sunlight reflecting on black surface",
+            "say": "কম তাপমাত্রার কারণে এই লাভা লাল আলো ছড়াতে পারে না, বরং সূর্যের আলোতে ঘন কালো তেলের মতো চকচক করে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "viscous lava flow",
+            "say": "লাভার চলাচলেও রয়েছে চোখ ধাঁধানো পার্থক্য।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "সচরাচর লাভার ভেতর প্রচুর সিলিকা বা গলিত পাথর থাকে। বেশি সিলিকা থাকার কারণে স্বাভাবিক লাভা ঘন মধুর মতো অত্যন্ত ধীর গতিতে পথ চলে।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "এই পাহাড়ে ভূগর্ভ থেকে আসা লাভার ভেতর সিলিকা শতকরা তিন ভাগের চেয়েও কম।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "soda powder",
+            "say": "তার বদলে মাটির গভীর থেকে উঠে আসে সোডিয়াম আর পটাশিয়াম কার্বনেট।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "flowing water",
+            "say": "সহজ কথায়, কাপড় কাচার সোডা প্রচণ্ড তাপে গলে গেলে যেমন পাতলা পানির মতো হয়ে যায়, এই লাভাও ঠিক তেমনই।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pouring tea",
+            "say": "কাপ থেকে চা ঢাললে যেভাবে পড়ে, এটিও সেভাবেই পানির মতো দ্রুত গতিতে চারপাশের উপত্যকা জুড়ে ছড়িয়ে পড়ে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic ash wind",
+            "say": "সবচেয়ে বড় চমকটি ঘটে লাভা যখন চারপাশের বাতাসের সংস্পর্শে আসে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "বাতাসের আর্দ্রতা",
+              "icon": "☁️"
+            },
+            "to": {
+              "text": "লাভা",
+              "icon": "🌋"
+            },
+            "label": "রাসায়নিক বিক্রিয়া",
+            "say": "বাতাসের আর্দ্রতা বা সামান্য জলকণার ছোঁয়ায় এই খনিজগুলোতে তীব্র রাসায়নিক বিক্রিয়া শুরু হয়।"
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "৪৮ ঘণ্টা",
+            "label": "শুকানো",
+            "say": "মাত্র দুই রাতের ঘুমের সময়ের মধ্যে, অর্থাৎ আটচল্লিশ ঘণ্টায় পুরো কালো লাভা শুকিয়ে খাঁটি সাদা খনিজে রূপ নেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "white salt desert aerial",
+            "say": "আফ্রিকার মরুভূমির তীব্র রোদে দূর থেকে দেখলে মনে হয়, জ্বলন্ত পাহাড়ের চূড়ায় কেউ যেন বরফের চাদর বিছিয়ে রেখেছে।",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "rift",
+            "items": [
+              {
+                "text": "ভূত্বক ফাটল"
+              },
+              {
+                "text": "গভীর লাভা"
+              },
+              {
+                "text": "উপত্যকা"
+              }
+            ],
+            "say": "আফ্রিকা মহাদেশের ভূত্বক ভেতরে ধীরে ধীরে ফেটে দুই ভাগ হয়ে যাওয়ার কারণেই মাটির গভীর থেকে বেরিয়ে আসছে এই অদ্ভুত বিরল লাভা।"
+          },
+          {
+            "type": "footage",
+            "query": "volcano crater closeup",
+            "say": "আপনি কি কোনোদিন কালো রঙের আগুন আর লাভার এমন নদী নিজের চোখে দেখতে যেতে চান?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "আগ্নেয়গিরির কালো লাভা",
+          "badge": "৫১০ ডিগ্রি সেলসিয়াস",
+          "body": "earth",
+          "strong": "কালো",
+          "picture": "Ol Doinyo Lengai"
+        },
+        "thumbnail2": {
+          "text": "বরফের মতো সাদা পাহাড়",
+          "badge": "৪৮ ঘণ্টা",
+          "body": "earth",
+          "strong": "সাদা",
+          "picture": "Ol Doinyo Lengai"
+        },
+        "mood": "mystery",
+        "setting": "fire",
+        "music": "River of Io",
+        "credits": [
+          "Imatges, algunes lle… (CC BY 3.0), Ol Doinyo Lengai - panoramio",
+          "Ninara (CC BY 2.0), Shetani Lava Flow 15",
+          "gailhampshire  from Cradley, Malvern, U. (CC BY 2.0), Volcanic eruption on Ol Doinyo Lengai. - Flic",
+          "EagleView 🦅 (CC BY 3.0), Flying the Rocky Mountains- Stunning FPV Drone Footage.webm",
+          "NOAA Photo Library (CC BY 2.0), Red-hot submarine lava, Lau Basin (Expl2296 5",
+          "Vikramdeep Sidhu  from Jhajjar, India (CC BY 2.0), Flaming wood and embers (15659654283)",
+          "Copyright (CC BY 3.0), Glowing charcoal",
+          "Cessna 206  from Africa (CC BY 2.0), Ol Doinyo Lengai, November 2008",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (7)",
+          "Justeraren (CC BY 4.0), A running tap of water.webm",
+          "James St. John (CC BY 2.0), Andesitic ash & lapilli (summer 1997 pyroclas",
+          "Marks6651 (CC BY 4.0), Mt Yazur crater",
+          "James St. John (CC BY 2.0), Pumice Desert (north of Crater Lake Caldera, ",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth",
+          "Richard Mortel  from Riyadh, Saudi Arabi (CC BY 2.0), Ol Doinyo Lengai volcano near Lake Natron (5)"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 475,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 479,
+      "video_file_id": "BAACAgUAAxkDAAIB32s0cFVwzGSDrjj6BZ60D4gZW76wAAJIIwACop-gVYAzU3uOmPz4PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-29T23:27:08+00:00"
-      }
+        "requested": "2026-12-29T23:27:08+00:00",
+        "file_id": "CQACAgUAAxkDAAIB3Ws0WZNydXo53A9KLATg-zTdSNt1AAIoIwACop-gVTVOL4GZmP2_PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIB3Ws0WZNydXo53A9KLATg-zTdSNt1AAIoIwACop-gVTVOL4GZmP2_PQQ",
+      "video_run": "52652022623",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIB4Gs0cF9UvENQz952suYk2Xf-qgTeAAJJIwACop-gVR3w_AsEzDUOPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB4Ws0cGFnZSgvB_gTyAABrgLv710CYQACSiMAAqKfoFUp259y_3M_LD0E"
     }
   },
   "learned": 739974
