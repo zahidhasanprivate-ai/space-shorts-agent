@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182677,
-  "next_job_id": 49,
+  "next_job_id": 50,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -49,14 +49,10 @@
     "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
     "The mystery of the cosmic dawn and the first stars",
     "The boiling atmosphere of exoplanet KELT-9b",
-    "The Pioneer Anomaly: Why NASA Probes Slowed Down"
+    "The Pioneer Anomaly: Why NASA Probes Slowed Down",
+    "The mystery of the cosmic radio signal from Proxima Centauri"
   ],
   "slots_done": {
-    "2026-12-24": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-25": [
       "06:15",
       "11:15",
@@ -86,6 +82,9 @@
       "05:15",
       "10:15",
       "15:15"
+    ],
+    "2026-12-31": [
+      "05:15"
     ]
   },
   "jobs": {
@@ -16342,6 +16341,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICNms1Ag84lBbCJ19pwN3kGClYcPMvAAJpJwACc2SoVVCeSF6I3uU_PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICN2s1AhFNNn3kKXQCklQ6YZHxpClsAAJqJwACc2SoVfWHv7OV5xhwPQQ"
+    },
+    "49": {
+      "id": "49",
+      "status": "cloning",
+      "created": "2026-12-30T23:19:19+00:00",
+      "script": {
+        "topic": "The mystery of the cosmic radio signal from Proxima Centauri",
+        "nearest": "The mystery of the fast radio bursts",
+        "repeat": "no",
+        "titles": [
+          "Why did we hear a mysterious signal from our nearest neighbor star?",
+          "The 982 megahertz signal coming from Proxima Centauri",
+          "Decoding the BLC1 signal from Proxima"
+        ],
+        "thumbnail_ideas": [
+          "Radio telescope antenna and stars with 'Strange Signal' text",
+          "Proxima Centauri star system with mysterious radio waves"
+        ],
+        "script": "Imagine you are listening to the hum of the universe and hear a sound that should not exist. A signal suddenly erupts from Proxima Centauri, the closest star to our own Sun. Could this be the first whisper of a civilization living just four light-years away? To understand this, look at how we listen to space. We use giant radio dishes, like massive ears pointed at the sky, to catch faint electromagnetic waves. These waves are like ripples in a pond, created by natural objects like pulsars or spinning stars. In 2020, astronomers found something that did not fit the pattern. It appeared on the exact frequency of 982 megahertz. This frequency is special because it is mostly clear of interference from human-made satellites. Usually, radio signals from space drift as the planets move, like the pitch of a siren changing as an ambulance speeds past you. This signal, named BLC1, stayed steady. It was as if someone had locked onto a single radio station and refused to let go. Scientists were stunned. They pointed their telescopes at Proxima again, hoping to hear it one more time. They waited, listened, and watched the data flow, but the signal never returned. If you held a cup of tea and waited for a single bubble to pop in the exact same spot, you know how hard it is to catch a repeat. Without a repeat, we cannot prove it was an intentional message. After months of checking every cable and circuit, the team found the source. It was not a message from space aliens. It was radio interference from human technology on Earth, cleverly hiding in the background noise of our own planet. The signal behaved like a message because our own equipment accidentally echoed its own electronics. We tricked ourselves by looking for patterns in the static. We learned that the universe is noisy, and our machines are louder than we think. The mystery of BLC1 was solved, but the search continues. We now look deeper and wider, hoping that the next ripple in the pond is not a ghost from our own backyard. What would you do if you were the first person to receive a real signal from an alien world?",
+        "description": "Astronomers once picked up a strange, steady signal from our closest star, Proxima Centauri. We explore why this signal looked like a potential alien message and how scientists eventually tracked down the real, earthbound source.",
+        "tags": [
+          "astronomy",
+          "Proxima Centauri",
+          "BLC1",
+          "space mysteries",
+          "SETI",
+          "radio astronomy",
+          "exoplanets",
+          "alien signals",
+          "science explained",
+          "space communication"
+        ],
+        "image_queries": [
+          "radio telescope",
+          "Proxima Centauri",
+          "star field",
+          "radio waves",
+          "pulsar",
+          "radio frequency spectrum",
+          "satellite",
+          "Doppler effect",
+          "astronomy observatory",
+          "computer data",
+          "electronics",
+          "deep space"
+        ],
+        "title": "Why did we hear a mysterious signal from our nearest neighbor star?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Voyager_1",
+          "https://en.wikipedia.org/wiki/Ross_128"
+        ]
+      },
+      "script_msg_id": 572,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-30T23:19:21+00:00"
+      }
     }
   },
   "reading": {
