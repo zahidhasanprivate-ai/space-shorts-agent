@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235234,
+  "telegram_offset": 749235235,
   "next_job_id": 47,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -15761,7 +15761,7 @@
     },
     "46": {
       "id": "46",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-29T23:22:00+00:00",
       "script": {
         "topic": "The Plasma-Blasting Pistol Shrimp",
@@ -16231,7 +16231,7 @@
       "script_msg_id": 501,
       "video_msg_id": 505,
       "video_file_id": "BAACAgUAAxkDAAIB-Ws0el2f15bHM2BrD9P7PSBuZvKRAAJUIwACPOqhVZuB0cw14kOpPQQ",
-      "youtube_id": null,
+      "youtube_id": "E4FFzT7b1Ew",
       "parts": [],
       "part_voices": {},
       "clone": {
