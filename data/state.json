@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818195,
-  "next_job_id": 64,
+  "next_job_id": 65,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -64,7 +64,8 @@
     "The Mystery of the Tunguska Event",
     "The potential collapse of the vacuum state",
     "NASA DART mission deflecting asteroid Dimorphos",
-    "The ghost stars known as orphan stars"
+    "The ghost stars known as orphan stars",
+    "The mystery of the Moon's dust levitation"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -98,7 +99,8 @@
       "15:10"
     ],
     "2026-12-30": [
-      "05:10"
+      "05:10",
+      "10:10"
     ]
   },
   "jobs": {
@@ -17204,6 +17206,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAID82s0Z7WNb_maqh1z-tm26WVuwoLdAALwIAACphOgVVbMnVsIhMmbPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAID8ms0Z7Td734RR3pm-K_GM92s-tnaAALvIAACphOgVc_q42W1gtPMPQQ"
+    },
+    "64": {
+      "id": "64",
+      "status": "cloning",
+      "created": "2026-12-30T04:22:35+00:00",
+      "script": {
+        "topic": "The mystery of the Moon's dust levitation",
+        "nearest": "The Moon is slowly leaving Earth",
+        "repeat": "no",
+        "titles": [
+          "চাঁদের মাটি কেন সবসময় ভেসে থাকে?",
+          "চাঁদের ধুলো কেন অভিকর্ষ উপেক্ষা করে ওড়ে?",
+          "চাঁদের রহস্যময় ভাসমান ধুলোর কাহিনী"
+        ],
+        "thumbnail_ideas": [
+          "Close up of Moon dust floating above surface, 'ভাসমান মাটি'",
+          "Astronaut boot leaving footprint on Moon, 'চাঁদের ধুলোর রহস্য'"
+        ],
+        "script": "চাঁদের বুকে কোনো বাতাস নেই, তবুও সেখানকার ধুলিকণা সবসময় শূন্যে ভেসে বেড়ায় কেন? এই ধুলো কি কোনো অদৃশ্য শক্তির টানে মহাকাশে উড়ছে? চাঁদের মাটি আসলে একদম মিহি পাউডারের মতো। সূর্যের আলো যখন এই ধুলোর ওপর পড়ে, তখন ধুলিকণাগুলো ইলেকট্রন হারাতে শুরু করে। এতে প্রতিটি ধুলিকণা ধনাত্মক চার্জযুক্ত হয়ে পড়ে। একই চার্জের কারণে ধুলিকণাগুলো একে অপরকে বিকর্ষণ করে। ঠিক যেমন দুটি চুম্বকের সমমেরু পরস্পরকে ঠেলে সরিয়ে দেয়। এই বিকর্ষণ বল মাধ্যাকর্ষণ শক্তির চেয়ে বেশি শক্তিশালী হয়ে ওঠে। ফলে ধুলোরা মাটি থেকে কিছুটা উপরে উঠে ভেসে থাকে। বিষয়টি একটি ইলেকট্রিক বেলুনের মতো, যা আপনার চুলের সাথে লেগে থাকে। চাঁদের অন্ধকার দিকেও একই ঘটনা ঘটে। সেখানে সৌর বাতাসের ইলেকট্রনগুলো ধুলিকণাকে ঋণাত্মক চার্জ দেয়। এই চার্জযুক্ত কণাগুলো চাঁদের ওপরের অংশে একটা হালকা কুয়াশার মতো আস্তরণ তৈরি করে। আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে নিজের পায়ের নিচে এই অদ্ভুত ধুলোর খেলা দেখতে পেতেন। এই ভাসমান ধুলো আবার খুব ধারালো কাঁচের মতো। এগুলো মহাকাশচারীদের পোশাক বা যন্ত্রপাতির ভেতরে ঢুকে পড়ার বড় ঝুঁকি তৈরি করে। ধুলোর এই আস্তরণ চাঁদের দিগন্তরেখায় এক রহস্যময় উজ্জ্বল রেখা তৈরি করে। অ্যাপোলো মিশনের নভোচারীরা এই দৃশ্য বারবার লক্ষ্য করেছিলেন। সূর্যের আলো আসার সাথে সাথে চাঁদের ধুলোরা যেন নতুন প্রাণ পায়। তাদের এই নাচ অনেকটা ঢেউয়ের মতো এক জায়গা থেকে অন্য জায়গায় ছড়িয়ে পড়ে। চাঁদের এই ধুলো কেবল মাটি নয়, এটি চাঁদের বায়ুমণ্ডলের এক অদ্ভুত রূপ। মহাকাশ গবেষণার জন্য এই ধুলো বড় চ্যালেঞ্জ হলেও এটি বিজ্ঞানের বড় রহস্য। চাঁদের এই ভাসমান ধুলো আপনার কল্পনাকে কীভাবে প্রভাবিত করে?",
+        "description": "চাঁদের পৃষ্ঠে বাতাসের অভাব থাকা সত্ত্বেও ধুলিকণা কেন ভেসে থাকে তার বৈজ্ঞানিক কারণ এই ভিডিওতে ব্যাখ্যা করা হয়েছে। সূর্যালোক এবং ইলেকট্রোস্ট্যাটিক শক্তির প্রভাবে চাঁদের ধুলোর এই রহস্যময় আচরণের কথা তুলে ধরা হয়েছে।",
+        "tags": [
+          "চাঁদ",
+          "মহাকাশ বিজ্ঞান",
+          "Moon dust",
+          "Lunar surface",
+          "Space mystery",
+          "বিজ্ঞান",
+          "Astronomy",
+          "Electrostatic levitation",
+          "মহাকাশচারী",
+          "Bangla science"
+        ],
+        "image_queries": [
+          "Moon surface",
+          "Lunar dust particles",
+          "Sunlight hitting Moon",
+          "Static electricity spark",
+          "Moon horizon",
+          "Apollo moon mission photo",
+          "Lunar soil microscope",
+          "Astronaut moon boot",
+          "Moon crescent",
+          "Space sun radiation",
+          "Moon landscape",
+          "Lunar night side"
+        ],
+        "title": "চাঁদের মাটি কেন সবসময় ভেসে থাকে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Moon",
+          "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories"
+        ]
+      },
+      "script_msg_id": 1019,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-30T04:22:37+00:00"
+      }
     }
   },
   "settings": {
