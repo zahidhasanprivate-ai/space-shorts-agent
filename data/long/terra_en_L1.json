@@ -312,7 +312,314 @@
     "Baarle house front door border",
     "Baarle Hertog police station",
     "Baarle library interior"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "If you look at an overhead map,",
+     "query": "satellite border view",
+     "other": "satellite map topography",
+     "view": "top",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "shot": "globe",
+     "say": "the municipality of Baarle-Hertog",
+     "lat": 51.4433,
+     "lon": 4.9317,
+     "label": "Baarle-Hertog"
+    },
+    {
+     "type": "explain",
+     "show": "times",
+     "say": "is broken into twenty-six separate parcels of land.",
+     "value": 26.0,
+     "display": "26 parcels",
+     "ref_label": "municipality",
+     "label": "land parcels",
+     "on": [
+      "twenty-six",
+      "land"
+     ],
+     "icon": "🇧🇪"
+    },
+    {
+     "type": "footage",
+     "say": "Four of these parcels",
+     "query": "Belgian farmland aerial",
+     "other": "green fields Belgium",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "connect directly to other Belgian municipalities.",
+     "query": "Belgian border highway",
+     "other": "Flanders countryside road",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "For example, Zondereigen, the largest single Belgian section,",
+     "query": "Zondereigen village church",
+     "other": "rural Belgian village",
+     "view": "reveal",
+     "label": "Zondereigen",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "sits on the main border north of Merksplas.",
+     "query": "Merksplas Belgium landscape",
+     "other": "Merksplas colony aerial",
+     "view": "wide",
+     "label": "Merksplas",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Two villages, Zondereigen and Ginhoven, lie within Belgium's continuous main territory.",
+     "query": "Flemish countryside path",
+     "other": "Belgian rural landscape",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "forces",
+     "say": "The remaining twenty-two fragments are Belgian exclaves completely surrounded by Dutch territory.",
+     "in_label": "Dutch land",
+     "out_label": "Belgian exclave",
+     "wins": "in",
+     "on": [
+      "surrounded",
+      "Dutch"
+     ],
+     "icon": "🇧🇪"
+    },
+    {
+     "type": "footage",
+     "say": "Inside those Belgian exclaves, the puzzle deepens.",
+     "query": "enclave boundary stone",
+     "other": "historic boundary marker",
+     "view": "close",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "You can walk into seven Dutch enclaves",
+     "query": "Dutch pedestrian street",
+     "other": "brick sidewalk Netherlands",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "chain",
+     "say": "that sit inside the Belgian exclaves, creating enclaves within enclaves.",
+     "items": [
+      {
+       "text": "Netherlands",
+       "icon": "🇳🇱"
+      },
+      {
+       "text": "Belgian exclave",
+       "icon": "🇧🇪"
+      },
+      {
+       "text": "Counter enclave",
+       "icon": "🇳🇱"
+      }
+     ],
+     "on": [
+      "inside",
+      "Belgian",
+      "within"
+     ]
+    },
+    {
+     "type": "explain",
+     "show": "times",
+     "say": "Six of these Dutch counter-exclaves sit inside the largest Belgian exclave,",
+     "value": 6.0,
+     "display": "6 enclaves",
+     "ref_label": "Belgian enclave",
+     "label": "Dutch enclaves",
+     "on": [
+      "Six",
+      "largest"
+     ],
+     "icon": "🇳🇱"
+    },
+    {
+     "type": "footage",
+     "say": "while a seventh sits inside the second largest.",
+     "query": "Dutch farmland canal",
+     "other": "polder ditch countryside",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "An eighth Dutch exclave lies near Ginhoven.",
+     "query": "rural crossroad border",
+     "other": "country road hedgerow",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "One tiny Belgian parcel, designated as H twenty-two, forms the municipality's smallest enclave.",
+     "query": "grassy field plot",
+     "other": "small parcel meadow",
+     "view": "close",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "It sits at fifty-one degrees, twenty-six minutes, fifty-four seconds North latitude,",
+     "query": "GPS surveyor equipment",
+     "other": "land surveyor tripod",
+     "view": "close",
+     "value": "51°26'54\" N",
+     "on": [
+      "fifty-one"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "and four degrees, fifty minutes, ten seconds East longitude.",
+     "query": "digital compass coordinates",
+     "other": "survey marker ground",
+     "view": "close",
+     "value": "4°50'10\" E",
+     "on": [
+      "four"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Daily life in this border web requires extraordinary coordination.",
+     "query": "Dutch bicycle commute",
+     "other": "cyclists village street",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Children in Baarle-Hertog attend two local elementary schools named De Vlinder and De Horizon.",
+     "query": "Belgian school playground",
+     "other": "elementary school exterior",
+     "view": "wide",
+     "label": "De Vlinder",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "flow",
+     "say": "Residents share a single public library managed jointly by Belgian and Dutch staff.",
+     "kind": "matter",
+     "from": {
+      "text": "Belgian readers",
+      "icon": "🇧🇪"
+     },
+     "to": {
+      "text": "Dutch library",
+      "icon": "🇳🇱"
+     },
+     "label": "Shared books",
+     "on": [
+      "Residents",
+      "managed",
+      "jointly"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "When crimes occur, law enforcement operates from a shared police station located in Baarle-Hertog,",
+     "query": "European police station",
+     "other": "police department building",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "chain",
+     "say": "where Belgian and Dutch officers work together under the Benelux Police Treaty.",
+     "items": [
+      {
+       "text": "Benelux Treaty",
+       "icon": "📜"
+      },
+      {
+       "text": "Shared station",
+       "icon": "🏢"
+      },
+      {
+       "text": "Joint officers",
+       "icon": "👮"
+      }
+     ],
+     "on": [
+      "officers",
+      "together",
+      "Treaty"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Yet despite this modern harmony, the legal borders remain razor-sharp down to individual property plots.",
+     "query": "residential property line",
+     "other": "suburban garden fence",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "You can see houses where the international boundary passes directly through the property,",
+     "query": "house divided border",
+     "other": "brick house facade",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "versus",
+     "say": "dividing homes between two separate sovereign countries.",
+     "items": [
+      {
+       "text": "Belgium",
+       "icon": "🇧🇪"
+      },
+      {
+       "text": "Netherlands",
+       "icon": "🇳🇱"
+      }
+     ],
+     "on": [
+      "between",
+      "countries"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "How did such an absurdly fractured landscape ever come to exist in the first place?",
+     "query": "European border crossing",
+     "other": "frontier marker landscape",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    }
+   ],
+   "mood": "mystery",
+   "setting": "forest"
   },
   {
    "title": "Deals of the Middle Ages",
