@@ -16,7 +16,290 @@
     "street pavement border cross",
     "Dutch border town aerial",
     "Baarle town map aerial"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "Imagine sitting at a dinner table inside a warm restaurant, enjoying your meal,",
+     "query": "cozy Dutch restaurant interior dining",
+     "other": "restaurant table dining",
+     "view": "close",
+     "pace": "fast",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "when the waiter asks you to move to a table on the Belgian side.",
+     "query": "waiter serving table restaurant border l",
+     "other": "waiter serving dining room",
+     "view": "close",
+     "pace": "fast",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "At one time, differences between national laws meant restaurants in the Netherlands had to close earlier than those in Belgium,",
+     "show": "versus",
+     "items": [
+      {
+       "text": "Dutch curfew 10pm",
+       "icon": "🇳🇱"
+      },
+      {
+       "text": "Belgian open late",
+       "icon": "🇧🇪"
+      }
+     ],
+     "on": [
+      "differences"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "but moving to a table in Belgian territory allowed customers to continue dining.",
+     "query": "Baarle border line inside restaurant",
+     "label": "Baarle border line",
+     "other": "border marker inside building",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "In twenty twenty, during global pandemic restrictions,",
+     "query": "empty European village street lockdown",
+     "other": "quiet town street drone",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "differing national rules prevented a Belgian citizen living metres away from an open Dutch bar from patronising it.",
+     "show": "versus",
+     "items": [
+      {
+       "text": "Belgian lockdown",
+       "icon": "🚪"
+      },
+      {
+       "text": "Dutch bar open",
+       "icon": "🍺"
+      }
+     ],
+     "on": [
+      "differing"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Some residential houses in this town are divided directly between the two separate sovereign nations.",
+     "query": "Baarle Nassau border line house front do",
+     "label": "House split by border",
+     "other": "house divided by border line",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "How did medieval land deals slice a single community into thirty intertwined enclave pieces across two nations?",
+     "show": "history",
+     "items": [
+      {
+       "text": "Medieval land deal",
+       "display": "1198",
+       "icon": "📜"
+      },
+      {
+       "text": "30 enclave pieces",
+       "display": "2024",
+       "icon": "🧩"
+      }
+     ],
+     "on": [
+      "medieval"
+     ]
+    },
+    {
+     "type": "shot",
+     "say": "To find out, you must travel to Northwestern Europe,",
+     "shot": "globe",
+     "lat": 51.4433,
+     "lon": 4.9317,
+     "label": "Northwestern Europe"
+    },
+    {
+     "type": "footage",
+     "say": "right along the frontier between Belgium and the Netherlands.",
+     "query": "Belgium Netherlands border post aerial",
+     "other": "European country border road",
+     "view": "top",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Here, the Belgian municipality of Baarle-Hertog lies surrounded by the Dutch province of North Brabant,",
+     "query": "Baarle Hertog street sign enclave",
+     "label": "Baarle-Hertog",
+     "other": "Belgian town village entrance",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "forming part of Antwerp province.",
+     "query": "Antwerp province countryside aerial",
+     "other": "Flemish countryside aerial",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "The entire Belgian municipality covers seven point four eight square kilometres,",
+     "show": "meter",
+     "what": "area",
+     "value": 7.48,
+     "ref_value": 100.0,
+     "display": "7.48 km²",
+     "ref_display": "100 km²",
+     "label": "Baarle-Hertog area",
+     "ref_label": "Typical municipality",
+     "on": [
+      "seven"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "or two point eight nine square miles.",
+     "query": "Baarle Hertog aerial map enclave patchwo",
+     "other": "town countryside fields drone",
+     "view": "top",
+     "value": "2.89 sq mi",
+     "on": [
+      "two"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "This is a very compact jurisdiction encompassing several separated plots.",
+     "show": "ladder",
+     "items": [
+      {
+       "text": "Single enclave plot",
+       "display": "0.3 km²",
+       "icon": "🧱",
+       "value": 0.3
+      },
+      {
+       "text": "Total municipality",
+       "display": "7.48 km²",
+       "icon": "🗺️",
+       "value": 7.48
+      }
+     ],
+     "on": [
+      "This"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "Yet inside this compact footprint lives a population of two thousand nine hundred and thirty-five people as of twenty twenty-one.",
+     "query": "Baarle town center pedestrians walking",
+     "other": "European town street people",
+     "view": "wide",
+     "value": "2,935 people",
+     "on": [
+      "two"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "They live side by side with the Dutch municipality of Baarle-Nassau",
+     "query": "Baarle Nassau Dutch town street view",
+     "label": "Baarle-Nassau",
+     "other": "Dutch village street scenery",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "in one of the most complex geopolitical webs on Earth.",
+     "show": "chain",
+     "items": [
+      {
+       "text": "Feudal lords",
+       "icon": "🏰"
+      },
+      {
+       "text": "Treaty split",
+       "icon": "📜"
+      },
+      {
+       "text": "Complex enclaves",
+       "icon": "🧩"
+      }
+     ],
+     "on": [
+      "one"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "When you stand on these streets,",
+     "query": "cobblestone street Baarle border marking",
+     "other": "street sidewalk pavement tile",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "you are looking at a living map of medieval Europe that survived into the modern age.",
+     "query": "medieval historic building Baarle town",
+     "other": "historic old brick town hall",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "Every step you take forces you to leap back and forth between two sovereign states",
+     "query": "person stepping over border line pavemen",
+     "other": "walking across street border line",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "without ever leaving the town center.",
+     "query": "Baarle central plaza cafes aerial",
+     "other": "European town square aerial",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "But as you look closer at the pavement beneath your feet,",
+     "query": "pavement border tiles N and B marking",
+     "other": "border pins in street pavement",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "you realize the border patchwork is far more fractured than it first appears.",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "What weird shapes does this territory actually make across the landscape?",
+     "query": "Baarle enclave map drone view countrysid",
+     "other": "fields and town border map aerial",
+     "view": "top",
+     "body": "earth"
+    }
+   ],
+   "mood": "mystery",
+   "setting": "sky"
   },
   {
    "title": "The Enclave Labyrinth",
@@ -281,5 +564,19 @@
    "url": "https://www.bbc.com/news/world-europe-40449776",
    "accessed": "2026-12-30"
   }
- ]
+ ],
+ "thumbnail": {
+  "text": "SPLIT BY A LINE",
+  "badge": "30 enclaves!",
+  "body": "earth",
+  "strong": "SPLIT",
+  "picture": "Baarle Nassau border line"
+ },
+ "thumbnail2": {
+  "text": "TWO NATIONS ONE HOUSE",
+  "badge": "2935 residents",
+  "body": "earth",
+  "strong": "HOUSE",
+  "picture": "Baarle Hertog house border"
+ }
 }
