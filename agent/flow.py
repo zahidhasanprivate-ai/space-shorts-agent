@@ -34,7 +34,7 @@ def _near(a: str, b: str) -> bool:
 
 
 def due_slot(state: dict) -> str | None:
-    now = datetime.now(ZoneInfo(config.TIMEZONE))
+    now = datetime.now(ZoneInfo(config.SLOT_ZONE))
     today = now.strftime("%Y-%m-%d")
     done = state["slots_done"].get(today, [])
     clock = now.strftime("%H:%M")
@@ -202,7 +202,7 @@ def run(state: dict) -> None:
 
     slot = due_slot(state)
     if slot:
-        today = datetime.now(ZoneInfo(config.TIMEZONE)).strftime("%Y-%m-%d")
+        today = datetime.now(ZoneInfo(config.SLOT_ZONE)).strftime("%Y-%m-%d")
         # mark every slot up to now as done, so a late run doesn't send a burst of scripts
         state["slots_done"][today] = [s for s in config.SLOTS if s <= slot] + [
             s for s in state["slots_done"].get(today, []) if s > slot
@@ -1204,5 +1204,5 @@ def status_text(state: dict) -> str:
         lines.append(f"#{j['id']} {j['script']['title']}: {names[j['status']]}")
     if not open_jobs:
         lines.append("এখন কোনো কাজ বাকি নেই।")
-    lines.append(f"প্রতিদিন ভিডিও তৈরি থাকবে: {', '.join(config.READY)} ({config.TIMEZONE})")
+    lines.append(f"প্রতিদিন ভিডিও তৈরি থাকবে: {', '.join(config.READY)} ({config.SLOT_ZONE})")
     return "\n".join(lines)
