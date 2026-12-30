@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235235,
+  "telegram_offset": 749235239,
   "next_job_id": 48,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -16251,7 +16251,7 @@
     },
     "47": {
       "id": "47",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T04:49:06+00:00",
       "script": {
         "topic": "The Giant Floating Pumice Rafts of the Pacific",
@@ -16297,20 +16297,543 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Pumice",
           "https://en.wikipedia.org/wiki/Raft"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "floating pumice ocean",
+            "view": "wide",
+            "say": "Imagine walking on a solid ocean surface that stretches for kilometers,",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pumice stone close up",
+            "view": "close",
+            "say": "only to realize the ground beneath your feet is made of millions of floating stones.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "seafloor dark abyss",
+            "view": "wide",
+            "say": "How can heavy rock possibly stay on top of the water instead of sinking to the dark seafloor?",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "lat": 19.8968,
+            "lon": -155.5828,
+            "label": "Pacific Ocean",
+            "say": "This mystery starts deep under the waves where a hidden volcano wakes up.",
+            "shot": "globe"
+          },
+          {
+            "type": "body",
+            "kind": "erupt",
+            "items": [
+              {
+                "text": "magma chamber"
+              },
+              {
+                "text": "the pipe"
+              },
+              {
+                "text": "eruption"
+              }
+            ],
+            "say": "As molten rock erupts, it hits the freezing seawater and cools instantly into solid glass.",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "molten rock",
+            "to_label": "solid glass",
+            "on": [
+              "As molten rock erupts,",
+              "it hits the freezing seawater and cools instantly into solid glass."
+            ],
+            "say": "As molten rock erupts, it hits the freezing seawater and cools instantly into solid glass."
+          },
+          {
+            "type": "footage",
+            "query": "volcanic gas bubbles rock",
+            "view": "close",
+            "say": "This rapid cooling traps volcanic gases inside the rock like bubbles in a loaf of bread.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pumice stone texture",
+            "view": "close",
+            "say": "The stone becomes so full of holes that it turns into a sponge of rock called pumice.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "Because it is lighter than water, it pops to the surface like a giant cork.",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ship hull water surface",
+            "view": "wide",
+            "say": "Think of it like a massive ship made of millions of tiny air pockets.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "pumice raft satellite view",
+            "view": "top",
+            "say": "A single raft can grow to cover an area as large as a city like Paris.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "walking on pumice",
+            "view": "close",
+            "say": "If you stood on this raft, you would feel a crunching sound under your boots as the stones rub against each other.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "waves crashing pumice",
+            "view": "close",
+            "say": "Each rock is fragile, so it slowly breaks into smaller pieces as the waves push them.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "barnacles on floating rock",
+            "view": "close",
+            "say": "Marine life clings to these stones during their long journey across the Pacific.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crabs on drifting pumice",
+            "view": "close",
+            "say": "Barnacles, crabs, and tiny corals start building a new home on this drifting volcanic island.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "ocean current drifting raft",
+            "view": "wide",
+            "say": "The raft acts like a floating nursery, carrying sea life across thousands of kilometers of deep ocean.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "gas leaves",
+                "icon": "🪨"
+              },
+              {
+                "text": "soaks water",
+                "icon": "💧"
+              },
+              {
+                "text": "sinks deep",
+                "icon": "⬇️"
+              }
+            ],
+            "say": "Eventually, the air bubbles lose their pressure or the rock gets heavy with life, causing the pumice to sink."
+          },
+          {
+            "type": "footage",
+            "query": "deep sea sediment",
+            "view": "wide",
+            "say": "It drops down to the bottom of the sea, piling up into a fresh layer of volcanic sediment.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "underwater ocean current",
+            "view": "wide",
+            "say": "This cycle moves minerals across the globe and helps new life find distant reefs.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "pumice",
+                "display": "0.8",
+                "icon": "🪨"
+              },
+              {
+                "text": "water",
+                "display": "1.0",
+                "icon": "💧"
+              }
+            ],
+            "say": "The heavy rock floats because the air trapped inside makes it less dense than the water it sits on."
+          },
+          {
+            "type": "footage",
+            "query": "floating pumice sunset",
+            "view": "wide",
+            "say": "You are looking at a living, moving landscape that defies gravity itself.",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hand holding pumice",
+            "view": "close",
+            "say": "Have you ever seen a rock that could float on water?",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "STONE THAT FLOATS",
+          "badge": "1000s of kilometers",
+          "body": "earth",
+          "strong": "FLOATS",
+          "picture": "pumice"
+        },
+        "thumbnail2": {
+          "text": "CAN ROCKS SWIM",
+          "badge": "5000 square km",
+          "body": "earth",
+          "strong": "SWIM",
+          "picture": "floating pumice raft"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Vanishing",
+        "credits": [
+          "Annette Teng (CC BY 3.0), Floating Pumice islands - panoramio",
+          "Ambuj Saxena (CC BY 2.0), Pumice Stone",
+          "James St. John (CC BY 2.0), Dacite ash & dacite pumice (15 June 1991 erup",
+          "James St. John (CC BY 2.0), Vesicular tholeiitic olivine basalt (Boring V",
+          "James St. John (CC BY 2.0), Dacite pumice (15 June 1991 eruption of Mt. P",
+          "James St. John (CC BY 2.0), Airfall pumice (~1065 A.D. eruption of Medici",
+          "Sasivarnan k c (CC BY 4.0), Floating Stone",
+          "Rennett Stowe  from USA (CC BY 2.0), Lava Into the Sea at Night, Big Island of Haw",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 512,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 518,
+      "video_file_id": "BAACAgUAAxkDAAICBms0yPg8jF9hH_Z5ik2UlU9NFjzBAAIsKgACPOqpVWuGAAFpIL5w5z0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-30T05:12:11+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAICAms0q-DbB5lYskcGpi4-cTKjL_FrAAIeJAACPOqhVf7HGtTZ-YhvPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICAms0q-DbB5lYskcGpi4-cTKjL_FrAAIeJAACPOqhVf7HGtTZ-YhvPQQ",
+      "video_run": "52702393347",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICB2s0yPqkVaZlXN1zVmCGM2hP38udAAItKgACPOqpVdkM1hszktcHPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICCGs0yP2pY0wqsfdGSt4G1CfqThXdAAIuKgACPOqpVTTmM7b1JKS2PQQ"
     }
   },
-  "learned": 739974
+  "learned": 739974,
+  "held": [
+    {
+      "update_id": 749235235,
+      "callback_query": {
+        "id": "6353384154278562949",
+        "from": {
+          "id": 7921713466,
+          "is_bot": false,
+          "first_name": "Mr",
+          "last_name": "Zahid",
+          "username": "mrhasanzahid",
+          "language_code": "en"
+        },
+        "message": {
+          "message_id": 516,
+          "from": {
+            "id": 9126478009,
+            "is_bot": true,
+            "first_name": "Terra Tales",
+            "username": "Terra_tales_bot"
+          },
+          "chat": {
+            "id": 7921713466,
+            "first_name": "Mr",
+            "last_name": "Zahid",
+            "username": "mrhasanzahid",
+            "type": "private"
+          },
+          "date": 1798618109,
+          "text": "🗂️ Terra Tales: নতুন বিষয়ের তালিকা\n\n🎬 লম্বা ভিডিও (৮-১৫ মিনিট):\n১. The Town Sliced into 30 Pieces by Two Countries\n   Baarle Enclaves Border Web · স্কোর ৭.৯/১০ · রবিবার, ৩ জানুয়ারি\n   How did medieval real-estate deals create thirty intertwined enclaves?\n২. The 1,800-Foot Needle Rising from the Open Ocean\n   Ball's Pyramid Sea Stack · স্কোর ৭.৯/১০ · বুধবার, ৬ জানুয়ারি\n   How did an eroded caldera spire preserve an insect thought extinct?\n৩. Where Earth Is Tearing Apart at 120 Degrees\n   Danakil Continental Breakup · স্কোর ৭.৭/১০ · রবিবার, ১০ জানুয়ারি\n   What happens when three tectonic plates pull apart below sea level?\n৪. The Land the Ice Age Missed\n   The Driftless Area · স্কোর ৭.৭/১০ · বুধবার, ১৩ জানুয়ারি\n   Why did glaciers flatten the American Midwest but spare this pocket?\n৫. The Only Sea on Earth with No Coastline\n   Sargasso Sea Boundary Currents · স্কোর ৭.৬/১০ · রবিবার, ১৭ জানুয়ারি\n   How do four rotating ocean currents trap a distinct ecosystem in place?\n\n📱 Shorts:\n১. Two Islands 2.4 Miles Apart with a 21-Hour Gap (স্কোর ৭.৭)\n২. The Flat Mountain in the Clouds (স্কোর ৭.৪)\n৩. Antarctica's 19-Mile Inland Desert River (স্কোর ৭.৪)\n৪. The Natural River Linking Two Great Basins (স্কোর ৭.৩)\n৫. The African Lake Holding Billions of Tons of Gas (স্কোর ৭.৩)\n৬. Why This Bay Has 50-Foot Tides Every 12 Hours (স্কোর ৭.৩)\n৭. The Desert Crater That Has Burned for Decades (স্কোর ৭.৩)\n\n✅ চাপলে এই বিষয়গুলো নিয়ে কাজ শুরু হবে। প্রতিটা ভিডিও তৈরি হলে আলাদা করে আপনার অনুমতি চাইব, তার আগে কিছু প্রকাশ হবে না।",
+          "reply_markup": {
+            "inline_keyboard": [
+              [
+                {
+                  "text": "✅ তালিকা ঠিক আছে",
+                  "callback_data": "long:topics"
+                },
+                {
+                  "text": "🔄 নতুন তালিকা",
+                  "callback_data": "long:again"
+                }
+              ],
+              [
+                {
+                  "text": "❌ ১",
+                  "callback_data": "long:drop1"
+                },
+                {
+                  "text": "❌ ২",
+                  "callback_data": "long:drop2"
+                },
+                {
+                  "text": "❌ ৩",
+                  "callback_data": "long:drop3"
+                },
+                {
+                  "text": "❌ ৪",
+                  "callback_data": "long:drop4"
+                },
+                {
+                  "text": "❌ ৫",
+                  "callback_data": "long:drop5"
+                }
+              ]
+            ]
+          }
+        },
+        "chat_instance": "7934295599894712874",
+        "data": "long:topics"
+      }
+    },
+    {
+      "update_id": 749235236,
+      "callback_query": {
+        "id": "6353384154373205308",
+        "from": {
+          "id": 7921713466,
+          "is_bot": false,
+          "first_name": "Mr",
+          "last_name": "Zahid",
+          "username": "mrhasanzahid",
+          "language_code": "en"
+        },
+        "message": {
+          "message_id": 517,
+          "from": {
+            "id": 9126478009,
+            "is_bot": true,
+            "first_name": "Terra Tales",
+            "username": "Terra_tales_bot"
+          },
+          "chat": {
+            "id": 7921713466,
+            "first_name": "Mr",
+            "last_name": "Zahid",
+            "username": "mrhasanzahid",
+            "type": "private"
+          },
+          "date": 1798618345,
+          "text": "🗂️ Terra Tales: নতুন বিষয়ের তালিকা\n\n🎬 লম্বা ভিডিও (৮-১৫ মিনিট):\n১. The Town Sliced into 30 Pieces by Two Countries\n   Baarle Enclaves Border Web · স্কোর ৭.৯/১০ · রবিবার, ৩ জানুয়ারি\n   How did medieval real-estate deals create thirty intertwined enclaves?\n২. The 1,800-Foot Needle Rising from the Open Ocean\n   Ball's Pyramid Sea Stack · স্কোর ৭.৯/১০ · বুধবার, ৬ জানুয়ারি\n   How did an eroded caldera spire preserve an insect thought extinct?\n৩. The Land the Ice Age Missed\n   The Driftless Area · স্কোর ৭.৭/১০ · রবিবার, ১০ জানুয়ারি\n   Why did glaciers flatten the American Midwest but spare this pocket?\n৪. The Only Sea on Earth with No Coastline\n   Sargasso Sea Boundary Currents · স্কোর ৭.৬/১০ · বুধবার, ১৩ জানুয়ারি\n   How do four rotating ocean currents trap a distinct ecosystem in place?\n\n📱 Shorts:\n১. Two Islands 2.4 Miles Apart with a 21-Hour Gap (স্কোর ৭.৭)\n২. The Flat Mountain in the Clouds (স্কোর ৭.৪)\n৩. Antarctica's 19-Mile Inland Desert River (স্কোর ৭.৪)\n৪. The Natural River Linking Two Great Basins (স্কোর ৭.৩)\n৫. The African Lake Holding Billions of Tons of Gas (স্কোর ৭.৩)\n৬. Why This Bay Has 50-Foot Tides Every 12 Hours (স্কোর ৭.৩)\n৭. The Desert Crater That Has Burned for Decades (স্কোর ৭.৩)\n\n✅ চাপলে এই বিষয়গুলো নিয়ে কাজ শুরু হবে। প্রতিটা ভিডিও তৈরি হলে আলাদা করে আপনার অনুমতি চাইব, তার আগে কিছু প্রকাশ হবে না।",
+          "reply_markup": {
+            "inline_keyboard": [
+              [
+                {
+                  "text": "✅ তালিকা ঠিক আছে",
+                  "callback_data": "long:topics"
+                },
+                {
+                  "text": "🔄 নতুন তালিকা",
+                  "callback_data": "long:again"
+                }
+              ],
+              [
+                {
+                  "text": "❌ ১",
+                  "callback_data": "long:drop1"
+                },
+                {
+                  "text": "❌ ২",
+                  "callback_data": "long:drop2"
+                },
+                {
+                  "text": "❌ ৩",
+                  "callback_data": "long:drop3"
+                },
+                {
+                  "text": "❌ ৪",
+                  "callback_data": "long:drop4"
+                }
+              ]
+            ]
+          }
+        },
+        "chat_instance": "7934295599894712874",
+        "data": "long:topics"
+      }
+    },
+    {
+      "update_id": 749235237,
+      "callback_query": {
+        "id": "6353384155236483993",
+        "from": {
+          "id": 7921713466,
+          "is_bot": false,
+          "first_name": "Mr",
+          "last_name": "Zahid",
+          "username": "mrhasanzahid",
+          "language_code": "en"
+        },
+        "message": {
+          "message_id": 517,
+          "from": {
+            "id": 9126478009,
+            "is_bot": true,
+            "first_name": "Terra Tales",
+            "username": "Terra_tales_bot"
+          },
+          "chat": {
+            "id": 7921713466,
+            "first_name": "Mr",
+            "last_name": "Zahid",
+            "username": "mrhasanzahid",
+            "type": "private"
+          },
+          "date": 1798618345,
+          "text": "🗂️ Terra Tales: নতুন বিষয়ের তালিকা\n\n🎬 লম্বা ভিডিও (৮-১৫ মিনিট):\n১. The Town Sliced into 30 Pieces by Two Countries\n   Baarle Enclaves Border Web · স্কোর ৭.৯/১০ · রবিবার, ৩ জানুয়ারি\n   How did medieval real-estate deals create thirty intertwined enclaves?\n২. The 1,800-Foot Needle Rising from the Open Ocean\n   Ball's Pyramid Sea Stack · স্কোর ৭.৯/১০ · বুধবার, ৬ জানুয়ারি\n   How did an eroded caldera spire preserve an insect thought extinct?\n৩. The Land the Ice Age Missed\n   The Driftless Area · স্কোর ৭.৭/১০ · রবিবার, ১০ জানুয়ারি\n   Why did glaciers flatten the American Midwest but spare this pocket?\n৪. The Only Sea on Earth with No Coastline\n   Sargasso Sea Boundary Currents · স্কোর ৭.৬/১০ · বুধবার, ১৩ জানুয়ারি\n   How do four rotating ocean currents trap a distinct ecosystem in place?\n\n📱 Shorts:\n১. Two Islands 2.4 Miles Apart with a 21-Hour Gap (স্কোর ৭.৭)\n২. The Flat Mountain in the Clouds (স্কোর ৭.৪)\n৩. Antarctica's 19-Mile Inland Desert River (স্কোর ৭.৪)\n৪. The Natural River Linking Two Great Basins (স্কোর ৭.৩)\n৫. The African Lake Holding Billions of Tons of Gas (স্কোর ৭.৩)\n৬. Why This Bay Has 50-Foot Tides Every 12 Hours (স্কোর ৭.৩)\n৭. The Desert Crater That Has Burned for Decades (স্কোর ৭.৩)\n\n✅ চাপলে এই বিষয়গুলো নিয়ে কাজ শুরু হবে। প্রতিটা ভিডিও তৈরি হলে আলাদা করে আপনার অনুমতি চাইব, তার আগে কিছু প্রকাশ হবে না।",
+          "reply_markup": {
+            "inline_keyboard": [
+              [
+                {
+                  "text": "✅ তালিকা ঠিক আছে",
+                  "callback_data": "long:topics"
+                },
+                {
+                  "text": "🔄 নতুন তালিকা",
+                  "callback_data": "long:again"
+                }
+              ],
+              [
+                {
+                  "text": "❌ ১",
+                  "callback_data": "long:drop1"
+                },
+                {
+                  "text": "❌ ২",
+                  "callback_data": "long:drop2"
+                },
+                {
+                  "text": "❌ ৩",
+                  "callback_data": "long:drop3"
+                },
+                {
+                  "text": "❌ ৪",
+                  "callback_data": "long:drop4"
+                }
+              ]
+            ]
+          }
+        },
+        "chat_instance": "7934295599894712874",
+        "data": "long:topics"
+      }
+    },
+    {
+      "update_id": 749235238,
+      "callback_query": {
+        "id": "6353384157449896539",
+        "from": {
+          "id": 7921713466,
+          "is_bot": false,
+          "first_name": "Mr",
+          "last_name": "Zahid",
+          "username": "mrhasanzahid",
+          "language_code": "en"
+        },
+        "message": {
+          "message_id": 516,
+          "from": {
+            "id": 9126478009,
+            "is_bot": true,
+            "first_name": "Terra Tales",
+            "username": "Terra_tales_bot"
+          },
+          "chat": {
+            "id": 7921713466,
+            "first_name": "Mr",
+            "last_name": "Zahid",
+            "username": "mrhasanzahid",
+            "type": "private"
+          },
+          "date": 1798618109,
+          "text": "🗂️ Terra Tales: নতুন বিষয়ের তালিকা\n\n🎬 লম্বা ভিডিও (৮-১৫ মিনিট):\n১. The Town Sliced into 30 Pieces by Two Countries\n   Baarle Enclaves Border Web · স্কোর ৭.৯/১০ · রবিবার, ৩ জানুয়ারি\n   How did medieval real-estate deals create thirty intertwined enclaves?\n২. The 1,800-Foot Needle Rising from the Open Ocean\n   Ball's Pyramid Sea Stack · স্কোর ৭.৯/১০ · বুধবার, ৬ জানুয়ারি\n   How did an eroded caldera spire preserve an insect thought extinct?\n৩. Where Earth Is Tearing Apart at 120 Degrees\n   Danakil Continental Breakup · স্কোর ৭.৭/১০ · রবিবার, ১০ জানুয়ারি\n   What happens when three tectonic plates pull apart below sea level?\n৪. The Land the Ice Age Missed\n   The Driftless Area · স্কোর ৭.৭/১০ · বুধবার, ১৩ জানুয়ারি\n   Why did glaciers flatten the American Midwest but spare this pocket?\n৫. The Only Sea on Earth with No Coastline\n   Sargasso Sea Boundary Currents · স্কোর ৭.৬/১০ · রবিবার, ১৭ জানুয়ারি\n   How do four rotating ocean currents trap a distinct ecosystem in place?\n\n📱 Shorts:\n১. Two Islands 2.4 Miles Apart with a 21-Hour Gap (স্কোর ৭.৭)\n২. The Flat Mountain in the Clouds (স্কোর ৭.৪)\n৩. Antarctica's 19-Mile Inland Desert River (স্কোর ৭.৪)\n৪. The Natural River Linking Two Great Basins (স্কোর ৭.৩)\n৫. The African Lake Holding Billions of Tons of Gas (স্কোর ৭.৩)\n৬. Why This Bay Has 50-Foot Tides Every 12 Hours (স্কোর ৭.৩)\n৭. The Desert Crater That Has Burned for Decades (স্কোর ৭.৩)\n\n✅ চাপলে এই বিষয়গুলো নিয়ে কাজ শুরু হবে। প্রতিটা ভিডিও তৈরি হলে আলাদা করে আপনার অনুমতি চাইব, তার আগে কিছু প্রকাশ হবে না।",
+          "reply_markup": {
+            "inline_keyboard": [
+              [
+                {
+                  "text": "✅ তালিকা ঠিক আছে",
+                  "callback_data": "long:topics"
+                },
+                {
+                  "text": "🔄 নতুন তালিকা",
+                  "callback_data": "long:again"
+                }
+              ],
+              [
+                {
+                  "text": "❌ ১",
+                  "callback_data": "long:drop1"
+                },
+                {
+                  "text": "❌ ২",
+                  "callback_data": "long:drop2"
+                },
+                {
+                  "text": "❌ ৩",
+                  "callback_data": "long:drop3"
+                },
+                {
+                  "text": "❌ ৪",
+                  "callback_data": "long:drop4"
+                },
+                {
+                  "text": "❌ ৫",
+                  "callback_data": "long:drop5"
+                }
+              ]
+            ]
+          }
+        },
+        "chat_instance": "7934295599894712874",
+        "data": "long:topics"
+      }
+    }
+  ]
 }
