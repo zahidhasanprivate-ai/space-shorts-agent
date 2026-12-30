@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235239,
+  "telegram_offset": 749235240,
   "next_job_id": 48,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -16251,7 +16251,7 @@
     },
     "47": {
       "id": "47",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T04:49:06+00:00",
       "script": {
         "topic": "The Giant Floating Pumice Rafts of the Pacific",
@@ -16544,7 +16544,7 @@
       "script_msg_id": 512,
       "video_msg_id": 518,
       "video_file_id": "BAACAgUAAxkDAAICBms0yPg8jF9hH_Z5ik2UlU9NFjzBAAIsKgACPOqpVWuGAAFpIL5w5z0E",
-      "youtube_id": null,
+      "youtube_id": "T1D6NWuRqTU",
       "parts": [],
       "part_voices": {},
       "clone": {
