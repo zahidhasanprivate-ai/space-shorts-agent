@@ -486,9 +486,12 @@ def speak_all(chunks: list, voice: str, workdir: Path, style: str, longest: floa
                     errors.append(str(e))
                     print(f"  {str(e)[:120]}", flush=True)
                     if isinstance(e, Misread):
-                        if notes == SHORT_STYLE[config.LANG]:
+                        if notes == SHORT_STYLE[config.LANG] and not os.environ.get("CLONE_JOB", "").strip():
+                            notes = ""  # a sample: nothing but the text, so that nothing else can be read aloud
+                        elif notes in (SHORT_STYLE[config.LANG], ""):
                             break  # not even with the short request: the next model
-                        notes = SHORT_STYLE[config.LANG]
+                        else:
+                            notes = SHORT_STYLE[config.LANG]
                     if attempt == 4 or ("429" in str(e) and "PerDay" in str(e)):
                         break  # used up for today, or never free
                     time.sleep(45)  # the free plan allows only a few readings a minute
