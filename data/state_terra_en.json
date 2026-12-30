@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235240,
-  "next_job_id": 48,
+  "next_job_id": 49,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -48,7 +48,8 @@
     "The Living Rainbow of Grand Prismatic Spring",
     "The Giant Ice Blades of the Atacama (Penitentes)",
     "The Plasma-Blasting Pistol Shrimp",
-    "The Giant Floating Pumice Rafts of the Pacific"
+    "The Giant Floating Pumice Rafts of the Pacific",
+    "Mount Roraima's Isolated Ecosystem"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -82,8 +83,7 @@
       "15:20"
     ],
     "2026-12-30": [
-      "05:20",
-      "10:20"
+      "14:20"
     ]
   },
   "jobs": {
@@ -16559,6 +16559,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICB2s0yPqkVaZlXN1zVmCGM2hP38udAAItKgACPOqpVdkM1hszktcHPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICCGs0yP2pY0wqsfdGSt4G1CfqThXdAAIuKgACPOqpVTTmM7b1JKS2PQQ"
+    },
+    "48": {
+      "id": "48",
+      "status": "cloning",
+      "created": "2026-12-30T19:22:56+00:00",
+      "script": {
+        "topic": "Mount Roraima's Isolated Ecosystem",
+        "nearest": "The Razor Forest of Tsingy de Bemaraha",
+        "repeat": "no",
+        "titles": [
+          "Why Is This Mountain Floating Above the Clouds?",
+          "Mount Roraima: The Island in the Sky That Time Forgot",
+          "The Isolated World of a Tepui Summit"
+        ],
+        "thumbnail_ideas": [
+          "Mount Roraima plateau with mist",
+          "Sheer cliff face of Roraima"
+        ],
+        "script": "You are standing on a sheer wall of rock, one thousand meters above the dense jungle floor. You look up and see a flat, dark plateau stretching to the horizon, completely cut off from the world below. How does an entire ecosystem survive for millions of years on a floating island of stone? This is Mount Roraima, a tepui, or house of the gods. These mountains are not pushed up from the ground like typical peaks. They are the leftovers of ancient sandstone layers that once covered this entire region. Over millions of years, water carved away the softer surrounding rock, leaving behind these isolated, flat-topped fortresses. Imagine the height of three Eiffel Towers stacked on top of each other. That is the distance from the jungle base to the summit. Because the cliffs are nearly vertical, almost nothing can climb up or down. Plants and animals here have been trapped for eons, evolving in total seclusion. You would walk across the surface and find bizarre, carnivorous pitcher plants found nowhere else on Earth. You would see black frogs that cannot jump, only walk, because they never needed to evade predators in their isolated kingdom. Rain falls here almost every single day, washing away the soil. This creates a landscape of dark, jagged rock and crystal-lined pools. It is a harsh, alien environment that acts like a biological time capsule. One idea is that this extreme isolation forced species to specialize just to survive on the nutrient-poor summit. Every drop of rain that falls on the plateau eventually spills over the edges, creating massive waterfalls that turn into mist before they hit the jungle below. The sheer cliffs act as a natural barrier, keeping the life on top perfectly preserved in its own private world. You are looking at a prehistoric stage that has never been reached by the changing world outside. If you could climb to the top, what kind of undiscovered creature would you look for first?",
+        "description": "Explore the mysterious tepui of Mount Roraima, a flat-topped mountain in South America that has been isolated for millions of years. Discover how this natural fortress protects a unique world of plants and animals found nowhere else.",
+        "tags": [
+          "Mount Roraima",
+          "Tepui",
+          "Venezuela",
+          "Isolated Ecosystem",
+          "Natural Wonders",
+          "Geology",
+          "Evolution",
+          "Lost World",
+          "South America",
+          "Sandstone plateau"
+        ],
+        "image_queries": [
+          "Mount Roraima",
+          "Tepui cliff",
+          "South American jungle",
+          "Sandstone rock formation",
+          "Waterfall over cliff",
+          "Carnivorous pitcher plant",
+          "Black frog",
+          "Plateau landscape",
+          "Rain forest mist",
+          "Summit rock formations",
+          "Crystal pool",
+          "Aerial view tepui"
+        ],
+        "title": "Why Is This Mountain Floating Above the Clouds?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tepui",
+          "https://en.wikipedia.org/wiki/Cerro_Sarisariñama"
+        ]
+      },
+      "script_msg_id": 530,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-30T19:22:58+00:00"
+      }
     }
   },
   "learned": 739974,
