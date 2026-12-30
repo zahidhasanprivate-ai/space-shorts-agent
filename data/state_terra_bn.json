@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383672,
+  "telegram_offset": 824383673,
   "next_job_id": 47,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -14611,8 +14611,8 @@
       "voice_file_id": "CQACAgUAAxkDAAIB-Ws04v-baTCtly7S7YYhLh37IT6_AAJ7IwACop-oVZF3GfnuN3PzPQQ",
       "video_run": "52735250299",
       "auto_upload": true,
-      "thumb_file_id": "BQACAgUAAxkDAAIB_2s0-aM1MUm9llZqfk4Ddaf_G47jAAK2IwACop-oVSfRQ_TK1QoHPQQ",
-      "thumb2_file_id": "BQACAgUAAxkDAAICAAFrNPmllKLYclUaPI9fjYxDmKjf-QACtyMAAqKfqFV2mpy7IJ_-Hz0E"
+      "thumb_file_id": "BQACAgUAAxkDAAICAAFrNPmllKLYclUaPI9fjYxDmKjf-QACtyMAAqKfqFV2mpy7IJ_-Hz0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIB_2s0-aM1MUm9llZqfk4Ddaf_G47jAAK2IwACop-oVSfRQ_TK1QoHPQQ"
     }
   },
   "learned": 739974,
