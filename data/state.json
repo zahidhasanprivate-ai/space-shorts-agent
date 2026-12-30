@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818197,
+  "telegram_offset": 284818198,
   "next_job_id": 66,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -17532,7 +17532,7 @@
     },
     "65": {
       "id": "65",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T09:22:14+00:00",
       "script": {
         "topic": "The mystery of the Moon's two different faces",
@@ -18002,7 +18002,7 @@
       "script_msg_id": 1031,
       "video_msg_id": 1035,
       "video_file_id": "BAACAgUAAxkDAAIEC2s1AnuXpd-pznIhszzVTnldO7PHAAKBJgACphOoVYu_ZTTIh4QvPQQ",
-      "youtube_id": null,
+      "youtube_id": "fN9hKbhm5NU",
       "parts": [],
       "part_voices": {},
       "clone": {
