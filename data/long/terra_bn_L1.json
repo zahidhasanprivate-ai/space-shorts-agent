@@ -1159,7 +1159,294 @@
     "outback desert landscape South Australia",
     "underground museum Coober Pedy",
     "aerial view Coober Pedy town"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "সূর্যের অসহ্য তাপ থেকে বাঁচতে মানুষের এই ভূগর্ভস্থ লড়াই",
+     "query": "desert sun halo",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "শেষ পর্যন্ত মরুভূমির মাঝে টিকে থাকার",
+     "shot": "desert"
+    },
+    {
+     "type": "footage",
+     "say": "এক অনন্য রূপকথা হয়ে উঠেছে।",
+     "query": "underground dwelling door",
+     "view": "reveal",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "শুরুতে আমরা যে সাদা পাইপগুলো লালচে মরুভূমির বুকে জেগে থাকতে দেখেছিলাম,",
+     "query": "desert air vent",
+     "view": "close",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "সেগুলো কোনো ভিনগ্রহের ধ্বংসাবশেষ নয়।",
+     "query": "metal vent pipe",
+     "view": "follow",
+     "mark": "cross",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "ওগুলো হলো মাটির নিচের সেই শীতল ঘরের ভেন্টিলেশন পাইপ,",
+     "query": "subterranean room window",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "যা নিচের মানুষকে তাজা বাতাস জোগায়।",
+     "show": "flow",
+     "kind": "gas",
+     "from": {
+      "text": "বাইরের মুক্ত বাতাস",
+      "icon": "🌬️"
+     },
+     "to": {
+      "text": "মাটির নিচের ঘর",
+      "icon": "🕳️"
+     },
+     "label": "শীতল বায়ুপ্রবাহ",
+     "on": [
+      "যা",
+      "মানুষকে",
+      "বাতাস"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "উনিশশো কুড়ি সালে একটি ডাকঘর প্রতিষ্ঠার সময়",
+     "show": "clock",
+     "display": "১৯২০ সাল",
+     "label": "ডাকঘর প্রতিষ্ঠা",
+     "on": [
+      "উনিশশো",
+      "সময়"
+     ]
+    },
+    {
+     "type": "shot",
+     "say": "কোকাথা ভাষার শব্দ কুপা-পিতি থেকে এই শহরের নাম রাখা হয়েছিল কুবার পেডি,",
+     "shot": "globe",
+     "lat": -29.0135,
+     "lon": 134.7544,
+     "label": "কুবার পেডি"
+    },
+    {
+     "type": "explain",
+     "say": "যার সাধারণ অর্থ মাটির গর্তে থাকা শ্বেতাঙ্গ মানুষ।",
+     "show": "versus",
+     "items": [
+      {
+       "text": "কুপা (গর্ত)",
+       "icon": "🕳️"
+      },
+      {
+       "text": "পিতি (শ্বেতাঙ্গ ব্যক্তি)",
+       "icon": "👤"
+      }
+     ],
+     "on": [
+      "যার",
+      "শ্বেতাঙ্গ"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "পরবর্তীতে উনিশশো পঁচাত্তর সালের জুলাই মাসে স্থানীয় আদিবাসীরা এই শহরের নাম দেয় উমুনা।",
+     "query": "aboriginal elders meeting",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "এই শব্দের অর্থ হলো দীর্ঘ জীবন,",
+     "show": "cycle",
+     "items": [
+      {
+       "text": "সহনশীল অঙ্কুর",
+       "icon": "🌱"
+      },
+      {
+       "text": "অনুকূল বিস্তার",
+       "icon": "🌳"
+      },
+      {
+       "text": "দীর্ঘ জীবন",
+       "icon": "🏜️"
+      }
+     ],
+     "on": [
+      "এই",
+      "অর্থ",
+      "জীবন"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "যা স্থানীয় মুলগা বা অ্যাকাশিয়া অ্যানিউরা গাছের আদিবাসী নামও বটে।",
+     "query": "Acacia aneura outback",
+     "label": "মুলগা গাছ",
+     "view": "close",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "আজ ওপাল উত্তোলনের পাশাপাশি",
+     "query": "miner holding gem",
+     "view": "close",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "বিশ্বজুড়ে পর্যটনই এই শহরের অর্থনীতিকে টিকিয়ে রেখেছে।",
+     "query": "tourists underground museum",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মরুভূমির রুক্ষতা আর তীব্র জলের অভাব সত্ত্বেও",
+     "query": "dry desert cracked",
+     "view": "wide",
+     "mark": "warning",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "মাটির অন্তত চার মিটার গভীরে প্রবেশ করে",
+     "show": "depth",
+     "items": [
+      {
+       "text": "উত্তপ্ত ভূপৃষ্ঠ",
+       "display": "০ মি",
+       "icon": "☀️",
+       "depth": 0.0
+      },
+      {
+       "text": "বেলেপাথর স্তর",
+       "display": "২ মি",
+       "icon": "🪨",
+       "depth": 2.0
+      },
+      {
+       "text": "শীতল ঘর",
+       "display": "৪ মি",
+       "icon": "🏠",
+       "depth": 4.0
+      }
+     ],
+     "on": [
+      "মাটির",
+      "অন্তত",
+      "প্রবেশ"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "মানুষ প্রকৃতির সাথে এক অপূর্ব ভারসাম্য গড়ে তুলেছে।",
+     "show": "forces",
+     "in_label": "মরুভূমির রুক্ষতা",
+     "out_label": "মানুষের সহনশীলতা",
+     "wins": "out",
+     "on": [
+      "মানুষ",
+      "অপূর্ব"
+     ],
+     "icon": "🪨"
+    },
+    {
+     "type": "footage",
+     "say": "কৃত্রিম যন্ত্রপাতির ওপর পুরোপুরি নির্ভর না করে",
+     "query": "electric fan spinning",
+     "view": "close",
+     "mark": "cross",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "পাথরের নিজস্ব শীতলতাকে কাজে লাগিয়ে তারা প্রমাণ করেছে,",
+     "show": "flow",
+     "kind": "heat",
+     "from": {
+      "text": "বাইরের প্রচণ্ড উত্তাপ",
+      "icon": "☀️"
+     },
+     "to": {
+      "text": "প্রাকৃতিক বেলেপাথর",
+      "icon": "🪨"
+     },
+     "label": "স্বাভাবিক শীতলীকরণ",
+     "on": [
+      "পাথরের",
+      "কাজে",
+      "করেছে"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "পরিবেশ যত প্রতিকূলই হোক না কেন, মানিয়ে নেওয়ার ইচ্ছা থাকলে মানুষ যেকোনো স্থানে নিজের সংসার সাজিয়ে নিতে পারে।",
+     "query": "underground cozy room",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মাটির নিচের শান্ত ঘরগুলো আজও স্মরণ করিয়ে দেয়,",
+     "query": "cave home bookshelf",
+     "view": "reveal",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "টিকে থাকার জন্য প্রকৃতিকে ধ্বংস করতে হয় না, বরং তার গভীরে গিয়েও পরম আশ্রয়ে বেঁচে থাকা যায়।",
+     "query": "subterranean tunnel archway",
+     "view": "follow",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "যদি কখনো সুযোগ পান, তবে প্রচণ্ড গরমে খোলা আকাশ ছেড়ে আপনি কি মাটির নিচের এমন এক পাথুরে গুহায় নিজের জীবন কাটাতে চাইবেন?",
+     "query": "looking up cave entrance",
+     "view": "wide",
+     "mark": "question",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "আমাদের এই গ্রহের বুকে ছড়িয়ে থাকা আরও বহু অচেনা, রহস্যময় ও অদ্ভুত প্রান্তরের গল্প নিয়ে আমরা খুব শীঘ্রই ফিরে আসছি।",
+     "shot": "globe",
+     "lat": -25.2744,
+     "lon": 133.7751,
+     "label": "অস্ট্রেলিয়া"
+    }
+   ],
+   "mood": "wonder",
+   "setting": "desert"
   }
  ],
  "description": "অস্ট্রেলিয়ার দুর্গম লাল মরুভূমির বুকে গড়ে উঠেছে এমন এক অদ্ভুত শহর, যেখানে দিনের পর দিন শত শত মানুষ বাস করেন মাটির গভীরে। বাইরে যখন সূর্যের গনগনে রোদ সবকিছু জ্বালিয়ে দেয়, মাটির নিচের চার্চ, হোটেল আর বাড়িঘরে তখন থাকে শান্ত শীতল পরিবেশ। মাটির নিচে সম্পূর্ণ একটি সমাজ গড়ে তোলার এই বিস্ময়কর কাহিনি জানলে আপনি চমকে উঠবেন।",
