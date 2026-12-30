@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383668,
-  "next_job_id": 45,
+  "next_job_id": 46,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -45,7 +45,8 @@
     "The migrating trees of Socotra (Dragon Blood Trees)",
     "The bioluminescent forest fungi",
     "The Frost Flowers of the Arctic Ocean",
-    "The Black Lava Volcano of Ol Doinyo Lengai"
+    "The Black Lava Volcano of Ol Doinyo Lengai",
+    "Frozen Methane Bubbles of Lake Abraham"
   ],
   "slots_done": {
     "2026-12-24": [
@@ -79,7 +80,8 @@
       "15:25"
     ],
     "2026-12-30": [
-      "05:25"
+      "05:25",
+      "10:25"
     ]
   },
   "jobs": {
@@ -13693,6 +13695,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIB4Gs0cF9UvENQz952suYk2Xf-qgTeAAJJIwACop-gVR3w_AsEzDUOPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIB4Ws0cGFnZSgvB_gTyAABrgLv710CYQACSiMAAqKfoFUp259y_3M_LD0E"
+    },
+    "45": {
+      "id": "45",
+      "status": "cloning",
+      "created": "2026-12-30T04:26:37+00:00",
+      "script": {
+        "topic": "Frozen Methane Bubbles of Lake Abraham",
+        "nearest": "The Frost Flowers of the Arctic Ocean",
+        "repeat": "no",
+        "titles": [
+          "বরফের নিচে কেন দাউদাউ করে আগুন জ্বলে?",
+          "হ্রদের বরফে আটকে থাকা কোটি কোটি জ্বলন্ত বুদ্বুদ",
+          "আব্রাহাম হ্রদের বরফে বন্দি রহস্যময় আগুনের ফাঁদ"
+        ],
+        "thumbnail_ideas": [
+          "A person holding a lighter over a crack in clear blue ice as a tall bright flame erupts, with bold text 'বরফের নিচে আগুন!'",
+          "Close-up of white disc-shaped bubbles frozen inside crystal-clear lake ice, with bold text 'বরফের গোপন ফাঁদ'"
+        ],
+        "script": "স্বচ্ছ বরফের ওপর দিয়ে হাঁটতে গিয়ে পায়ের নিচে তাকালে আপনি হয়তো চমকে উঠবেন। বরফের ভেতরে কাচের মতো স্তরে স্তরে সাজানো রয়েছে লাখ লাখ সাদা চাকতি। একটি চাকু দিয়ে সেই বরফ একটু ফুটো করে আগুন ছোঁয়ালে মুহূর্তে দাউদাউ করে নীল শিখা জ্বলে ওঠে! হিমশীতল বরফের বুকে এই ভয়ংকর আগুন এলো কোথা থেকে? কে তৈরি করল পানির নিচে আটকে থাকা এই রহস্যময় বুদ্বুদ? জায়গাটি কানাডার রকি পর্বতমালার আব্রাহাম হ্রদ। শীতকালে এখানকার তাপমাত্রা অনেক নিচে নেমে যায়। হিমাঙ্কের এত নিচে পুরো হ্রদের ওপরের পানি শক্ত কাচের মতো জমে যায়। নিচের দৃশ্যটি সম্পূর্ণ আলাদা। হ্রদের তলদেশে জমা হয়ে আছে হাজার হাজার মরা গাছপালা আর শ্যাওলা। গভীর পানির সেই অন্ধকার তলায় কোনো অক্সিজেন পৌঁছাতে পারে না। সেখানে বাস করে কোটি কোটি বিশেষ ব্যাকটেরিয়া। অক্সিজেন ছাড়াই এই জীবাণুরা পচা পাতাগুলোকে চিবিয়ে ভেঙে ফেলে। এই খাবার হজম করার সময় তারা প্রচুর পরিমাণে মিথেন গ্যাস নির্গত করে। এই গ্যাস পানির চেয়ে হালকা হওয়ায় তা বুদ্বুদ হয়ে সাঁ সাঁ করে ওপরের দিকে ছুটে যায়। একেকটি বুদ্বুদের আকার আমাদের চায়ের কাপ থেকে শুরু করে বড় ফুটবল পর্যন্ত হয়। গ্রীষ্মকালে এগুলো সোজা ওপরে উঠে বাতাসের সাথে মিলিয়ে যায়। কিন্তু শীতকালে ওপরের পানি বরফ হয়ে পাথরের মতো শক্ত হয়ে আটকে থাকে। প্রথম বুদ্বুদটি বরফের নিচে ধাক্কা খেয়ে সঙ্গে সঙ্গে জমে সাদা হয়ে যায়। তার ঠিক নিচেই উঠে আসে দ্বিতীয় বুদ্বুদ, আর সেটি আগেরটির নিচে আটকা পড়ে জমে যায়। এভাবে একটির নিচে আরেকটি জমে তৈরি হয় মুক্তার মালার মতো নিখুঁত এক স্তম্ভ। এই হ্রদটি প্রায় তেপ্পান্ন দশমিক সাত বর্গকিলোমিটার জুড়ে ছড়ানো, যা প্রায় সাড়ে সাত হাজার ফুটবল মাঠের সমান বিশাল। এর বরফের নিচে প্রায় একশো ফুট গভীরে লাখ লাখ লিটার মিথেন গ্যাস খাঁচায় বন্দি থাকে। বসন্তকালে যখন বরফ গলে যায়, তখন এই কোটি কোটি বুদ্বুদ একসাথে ফেটে আকাশে উড়ে যায়। মিথেন গ্যাস আমাদের বাতাসের স্বাভাবিক কার্বন ডাই-অক্সাইডের চেয়ে আটাশ গুণ বেশি তাপ আটকে রাখতে পারে। বিজ্ঞানীরা দেখেছেন, তাপমাত্রা বাড়লে ব্যাকটেরিয়া আরও বেশি গ্যাস বানায়, যা আমাদের পুরো পৃথিবীর আবহাওয়াকে দ্রুত গরম করে ফেলছে। বরফের পাতলা চাদর ভেদ করে আগুন জ্বলে ওঠার এই অদ্ভুত দৃশ্য আপনি কি নিজের চোখে দেখতে চাইবেন?",
+        "description": "কানাডার আব্রাহাম হ্রদের স্বচ্ছ বরফের নিচে জমে থাকে লাখ লাখ সাদা চাকতি, যাতে আগুন ছোঁয়ালে মুহূর্তে নীল শিখা জ্বলে ওঠে। হ্রদের তলদেশের ব্যাকটেরিয়া কীভাবে এই মিথেন গ্যাস তৈরি করে এবং বরফের নিচে তা স্তরে স্তরে জমে যায়, জেনে নিন তার রোমাঞ্চকর বৈজ্ঞানিক ব্যাখ্যা।",
+        "tags": [
+          "আব্রাহাম হ্রদ",
+          "মিথেন বুদ্বুদ",
+          "Lake Abraham",
+          "Methane bubbles",
+          "Canadian Rockies",
+          "বিজ্ঞান রহস্য",
+          "অদ্ভুত পৃথিবী",
+          "Frozen lake",
+          "Ice bubbles",
+          "Earth science"
+        ],
+        "image_queries": [
+          "Lake Abraham winter",
+          "frozen methane bubbles",
+          "lighting methane ice",
+          "Canadian Rockies winter",
+          "frozen lake surface",
+          "lake bottom plants",
+          "anaerobic bacteria microscope",
+          "methane gas bubbles",
+          "stacked ice bubbles",
+          "Lake Abraham aerial",
+          "ice melting spring",
+          "burning methane flame"
+        ],
+        "title": "বরফের নিচে কেন দাউদাউ করে আগুন জ্বলে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Abraham_Lake",
+          "https://en.wikipedia.org/wiki/Arctic_methane_emissions"
+        ]
+      },
+      "script_msg_id": 486,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-30T04:26:39+00:00"
+      }
     }
   },
   "learned": 739974
