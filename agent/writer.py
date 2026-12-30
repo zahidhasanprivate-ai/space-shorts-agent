@@ -183,8 +183,9 @@ def _limit(resp) -> tuple:
 
 
 def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, light: bool = False,
-                sharp: bool = False, calm: bool = False) -> dict:
-    """images: JPEG bytes Gemini should look at. light: a small job that can be done without."""
+                sharp: bool = False, calm: bool = False, best: bool = False) -> dict:
+    """images: JPEG bytes Gemini should look at. light: a small job that can be done without.
+    best: rather nobody than one of the small models."""
     import base64
 
     parts = [{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in images or []]
@@ -193,7 +194,7 @@ def _ask_gemini(prompt: str, validate, what: str, images: list | None = None, li
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2 if light or calm else 1.0},
     }
     errors = []
-    for model in pick_models(light, sharp):
+    for model in [m for m in pick_models(light, sharp) if not (best and "lite" in m)]:
         for attempt in range(2 if light else 3):
             try:
                 resp = requests.post(

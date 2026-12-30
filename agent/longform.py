@@ -169,7 +169,7 @@ def propose() -> None:
         return out
 
     found = writer._ask_gemini(TOPICS_PROMPT.format(viewers=VIEWERS[config.LANG], n_long=9, n_short=12, done="\n".join(f"- {t}" for t in done[-300:]) or "- (none)",
-                                                     **writer._words()), check, "topics")
+                                                     **writer._words()), check, "topics", best=True)
     change(lambda p: p.update(started=True, proposal=dict(found, at=st.now_iso())))
     send_proposal(found)
 
@@ -386,6 +386,19 @@ Return ONLY JSON: {{"problems": [{{"chapter": 1, "claim": "...", "truth": "...",
 
 
 def write(job_id: str) -> None:
+    """The free requests of a day may run out on the way: what is finished is kept, and the next try goes on from there."""
+    try:
+        script = script_of(job_id)
+    except RuntimeError:
+        script = write_text(job_id)
+        save_script(job_id, script)
+    plan_scenes(job_id, script)
+    set_job(job_id, title=script["title"])
+    send_research(job_id, script)
+    start_voice(job_id, script)
+
+
+def write_text(job_id: str) -> dict:
     job = load()["jobs"][job_id]
     pages = research(job)
     sources = "\n\n".join(f"[{p['n']}] {p['title']} ({p['url']})\n{p['text']}" for p in pages)
@@ -417,7 +430,7 @@ def write(job_id: str) -> None:
     prompt = SCRIPT_PROMPT.format(viewers=VIEWERS[config.LANG], topic=job["topic"], title=job["title"], why=job["why"], lo=lo, hi=hi, chapters=CHAPTERS, each=(lo + hi) // 2 // CHAPTERS,
                                   least=int(lo / CHAPTERS * 0.9), texts=sources, **words)
     try:
-        script = writer._ask_gemini(prompt, check, "long script")
+        script = writer._ask_gemini(prompt, check, "long script", best=True)
     except writer.WriterError:
         least = SHORTEST * 2.05 if config.LANG == "bn" else SHORTEST * 2.35  # words that still make eight minutes
         if not short or max(short, key=lambda x: x[0])[0] < least:
@@ -434,7 +447,7 @@ def write(job_id: str) -> None:
         return dict(d, chapters=texts)
 
     done = writer._ask_gemini(CHECK_PROMPT.format(chapters="\n\n".join(f"Chapter {n}:\n{c['script']}" for n, c in enumerate(script["chapters"], 1)), titles=" | ".join(script["titles"]),
-                                                  description=script["description"], texts=sources, **words), checked, "fact check of the long script", calm=True)
+                                                  description=script["description"], texts=sources, **words), checked, "fact check of the long script", calm=True, best=True)
     for c, text in zip(script["chapters"], done["chapters"]):
         c["script"] = text
     script["titles"] = [str(t).replace("#", "").strip()[:90] for t in done["titles"] if str(t).strip()][:3] or script["titles"]
@@ -443,22 +456,24 @@ def write(job_id: str) -> None:
         print(f"  corrected: {str(p)[:240]}", flush=True)
     script.update(title=script["titles"][0], topic=job["topic"], script=" ".join(c["script"] for c in script["chapters"]),
                   sources=[{k: p[k] for k in ("n", "title", "url", "accessed")} for p in pages])
+    return script
 
+
+def plan_scenes(job_id: str, script: dict) -> None:
     from .flow import _recent_pictures
 
-    recent = _recent_pictures({"topic": job["topic"]})  # what the Shorts have shown lately
+    recent = _recent_pictures({"topic": script["topic"]})  # what the Shorts have shown lately
     for n, c in enumerate(script["chapters"]):  # one after another: each knows what the ones before it show
-        board = writer.storyboard({"title": f"{script['title']}, chapter {n + 1} of {CHAPTERS}: {c['title']}", "script": c["script"], "topic": c.get("topic", "")}, recent)
-        c.update({k: board[k] for k in ("scenes", "mood", "setting")})
-        if n == 0:
+        board = None if c.get("scenes") else writer.storyboard({"title": f"{script['title']}, chapter {n + 1} of {CHAPTERS}: {c['title']}", "script": c["script"], "topic": c.get("topic", "")}, recent)
+        if board:
+            c.update({k: board[k] for k in ("scenes", "mood", "setting")})
+        if board and n == 0:
             script.update(thumbnail=board["thumbnail"], thumbnail2=board["thumbnail2"])
         recent["queries"] = (recent["queries"] + [s["query"] for s in c["scenes"] if s.get("query")])[-160:]
         kinds = [s["show"] for x in script["chapters"][:n + 1] for s in x["scenes"] if s["type"] == "explain"]
         recent.update(shows=sorted({k for k in kinds if kinds.count(k) > 1}), first=[], shots=[], thumbs=[])
-    save_script(job_id, script)
-    set_job(job_id, title=script["title"])
-    send_research(job_id, script)
-    start_voice(job_id, script)
+        if board:
+            save_script(job_id, script)
 
 
 def research_text(job_id: str, script: dict) -> str:
@@ -780,6 +795,11 @@ def _hours(iso: str) -> float:
     return (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(iso)).total_seconds() / 3600
 
 
+def fresh_quota() -> bool:
+    """The free requests of the good Gemini models start anew at midnight in California and are gone some hours later."""
+    return dt.datetime.now(ZoneInfo("America/Los_Angeles")).hour < 8
+
+
 def _again(job: dict, start) -> None:
     """A stage that ended badly is started once more; after some tries you are told."""
     tries = int(job.get("tries", 0)) + 1
@@ -820,9 +840,9 @@ def tick() -> None:
         if (run and run.get("status") == "completed") or (not run and since > 1):
             if run and action == "build" and run.get("conclusion") != "success" and github.run_again(run):
                 continue
-            if since > 1:
+            if since > 1 and (action != "write" or fresh_quota()):
                 _again(job, lambda: github.start_long(action, job["id"]))
-    if not any(j["status"] in BUSY for j in jobs):  # one long video at a time on each channel
+    if fresh_quota() and not any(j["status"] in BUSY for j in jobs):  # one long video at a time on each channel
         soon = [j for j in jobs if j["status"] == "planned" and dt.date.fromisoformat(j["day"]) - today() <= dt.timedelta(days=AHEAD)]
         if soon:
             job = soon[0]
@@ -830,7 +850,7 @@ def tick() -> None:
                 change(lambda p: p["jobs"][job["id"]].update(day=free_days(p, 1)[0]))
             set_job(job["id"], status="writing", stage=st.now_iso(), tries=0)
             github.start_long("write", job["id"])
-    if plan["started"] and not plan["proposal"] and sum(j["status"] == "planned" for j in jobs) < 2:
+    if fresh_quota() and plan["started"] and not plan["proposal"] and sum(j["status"] == "planned" for j in jobs) < 2:
         propose()
 
 

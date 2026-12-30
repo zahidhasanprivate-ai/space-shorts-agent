@@ -5,6 +5,8 @@ run-name: "Long ${{ inputs.action || 'tick' }} ${{ inputs.channel || 'both' }} $
 # Nothing is published without the owner's ✅ in Telegram.
 
 on:
+  schedule:
+    - cron: "20 */2 * * *" # looks what comes next for the long videos; does nothing before a list of topics is approved
   workflow_dispatch:
     inputs:
       action:
