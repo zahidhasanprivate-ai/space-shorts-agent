@@ -16562,7 +16562,7 @@
     },
     "48": {
       "id": "48",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T19:22:56+00:00",
       "script": {
         "topic": "Mount Roraima's Isolated Ecosystem",
@@ -16609,18 +16609,477 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Tepui",
           "https://en.wikipedia.org/wiki/Cerro_Sarisariñama"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You are standing on a sheer wall of rock,",
+            "query": "sheer rock wall height",
+            "other": "rock cliff drop",
+            "view": "close",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "one thousand meters above the dense jungle floor.",
+            "query": "amazon rainforest canopy drone",
+            "other": "jungle canopy top view",
+            "view": "top",
+            "value": "1,000 m",
+            "on": [
+              "thousand"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You look up and see a flat, dark plateau",
+            "query": "Roraima flat plateau reveal",
+            "other": "tepui summit aerial",
+            "view": "reveal",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "stretching to the horizon,",
+            "query": "Mount Roraima plateau horizon",
+            "other": "flat top mountain aerial",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "completely cut off from the world below.",
+            "query": "Roraima mountain clouds surrounding",
+            "other": "tepui above clouds view",
+            "view": "wide",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "How does an entire ecosystem survive for millions of years",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "on a floating island of stone?",
+            "query": "Mount Roraima floating in clouds",
+            "other": "tepui rock island clouds",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "This is Mount Roraima,",
+            "shot": "globe",
+            "lat": 5.14,
+            "lon": -60.76,
+            "label": "Mount Roraima"
+          },
+          {
+            "type": "footage",
+            "say": "a tepui, or house of the gods.",
+            "query": "Mount Roraima cliff aerial mist",
+            "label": "Tepui",
+            "other": "venezuela tepui landscape",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "These mountains are not pushed up from the ground like typical peaks.",
+            "show": "terrain",
+            "kind": "collide",
+            "items": [
+              {
+                "text": "Left Plate"
+              },
+              {
+                "text": "Right Plate"
+              },
+              {
+                "text": "Tectonic Peaks"
+              }
+            ],
+            "on": [
+              "pushed"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "They are the leftovers of ancient sandstone layers",
+            "query": "sandstone cliff texture layers",
+            "other": "ancient rock strata detail",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "that once covered this entire region.",
+            "query": "Guiana Highlands aerial panorama",
+            "other": "tepui region landscape",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Over millions of years, water carved away the softer surrounding rock,",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "River Water"
+              },
+              {
+                "text": "Soft Sandstone"
+              },
+              {
+                "text": "Eroded Valley"
+              }
+            ],
+            "on": [
+              "carved"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "leaving behind these isolated, flat-topped fortresses.",
+            "query": "Mount Roraima sheer fortress cliffs",
+            "other": "tepui isolated rock face",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Imagine the height of three Eiffel Towers stacked on top of each other.",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "One Eiffel Tower",
+                "display": "330 m",
+                "icon": "🗼",
+                "value": 330.0
+              },
+              {
+                "text": "Three Eiffel Towers",
+                "display": "1,000 m",
+                "icon": "🏗️",
+                "value": 1000.0
+              }
+            ],
+            "on": [
+              "three"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That is the distance from the jungle base to the summit.",
+            "query": "Mount Roraima base to summit reveal",
+            "other": "tepui height vertical shot",
+            "view": "reveal",
+            "value": "1,000 m",
+            "on": [
+              "summit"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Because the cliffs are nearly vertical, almost nothing can climb up or down.",
+            "show": "forces",
+            "in_label": "Gravity Barrier",
+            "out_label": "Climbing Path",
+            "wins": "in",
+            "on": [
+              "climb"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "Plants and animals here have been trapped for eons,",
+            "query": "Mount Roraima endemic flora",
+            "other": "tepui summit vegetation",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "evolving in total seclusion.",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Ancient Ancestor",
+                "icon": "🌿"
+              },
+              {
+                "text": "Isolated Variant",
+                "icon": "🌱"
+              },
+              {
+                "text": "Unique Endemic",
+                "icon": "🪴"
+              }
+            ],
+            "on": [
+              "evolving"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "You would walk across the surface and find bizarre,",
+            "query": "walking Mount Roraima rock summit",
+            "other": "tepui surface exploration",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "carnivorous pitcher plants found nowhere else on Earth.",
+            "query": "Heliamphora pitcher plant Roraima",
+            "label": "Heliamphora",
+            "other": "tepui carnivorous plant",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You would see black frogs that cannot jump, only walk,",
+            "query": "Oreophrynella pebble toad Roraima",
+            "label": "Roraima Pebble Toad",
+            "other": "black frog walking rock",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "because they never needed to evade predators in their isolated kingdom.",
+            "query": "pebble toad crawling on rock macro",
+            "other": "black toad close up",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Rain falls here almost every single day, washing away the soil.",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Daily Rain",
+                "icon": "🌧️"
+              },
+              {
+                "text": "Soil Washout",
+                "icon": "🌊"
+              },
+              {
+                "text": "Exposed Rock",
+                "icon": "🪨"
+              }
+            ],
+            "on": [
+              "washing"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This creates a landscape of dark, jagged rock",
+            "query": "Mount Roraima jagged black rocks",
+            "other": "tepui dark rock surface",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and crystal-lined pools.",
+            "query": "Roraima quartz crystal pool",
+            "label": "Valley of Crystals",
+            "other": "tepui quartz crystals surface",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "It is a harsh, alien environment",
+            "query": "Mount Roraima misty rocks landscape",
+            "other": "tepui alien summit mist",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "that acts like a biological time capsule.",
+            "show": "history",
+            "items": [
+              {
+                "text": "Ancient Region",
+                "display": "200M YRS AGO",
+                "icon": "🦕"
+              },
+              {
+                "text": "Living Capsule",
+                "display": "PRESENT DAY",
+                "icon": "⛰️"
+              }
+            ],
+            "on": [
+              "capsule"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "One idea is that this extreme isolation forced species to specialize",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Sheer Isolation",
+                "icon": "⛰️"
+              },
+              {
+                "text": "Nutrient Washout",
+                "icon": "🌧️"
+              },
+              {
+                "text": "Specialized Life",
+                "icon": "🪴"
+              }
+            ],
+            "on": [
+              "isolation"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "just to survive on the nutrient-poor summit.",
+            "query": "barren rock plant growing tepui",
+            "other": "rare plant on bare rock",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Every drop of rain that falls on the plateau eventually spills over the edges,",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "Summit Rain",
+              "icon": "🌧️"
+            },
+            "to": {
+              "text": "Cliff Edge",
+              "icon": "💧"
+            },
+            "label": "Water Flow",
+            "on": [
+              "spills"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "creating massive waterfalls that turn into mist before they hit the jungle below.",
+            "query": "Mount Roraima waterfall cliff mist",
+            "other": "tepui waterfall turning to mist",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The sheer cliffs act as a natural barrier,",
+            "query": "vertical rock wall Roraima cliff",
+            "other": "massive tepui cliff wall",
+            "view": "wide",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "keeping the life on top perfectly preserved in its own private world.",
+            "query": "Mount Roraima summit cloud plateau",
+            "other": "tepui top preserved landscape",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You are looking at a prehistoric stage that has never been reached by the changing world outside.",
+            "query": "Mount Roraima ancient landscape mist",
+            "other": "prehistoric looking rock plateau",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you could climb to the top, what kind of undiscovered creature would you look for first?",
+            "query": "Mount Roraima summit cloud sunset",
+            "other": "tepui mountain top clouds view",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "ISLAND IN THE SKY",
+          "badge": "",
+          "body": "earth",
+          "strong": "ISLAND",
+          "picture": "Mount Roraima plateau"
+        },
+        "thumbnail2": {
+          "text": "THE LOST WORLD ROCK",
+          "badge": "200M years",
+          "body": "earth",
+          "strong": "LOST",
+          "picture": "Mount Roraima sheer cliff"
+        },
+        "mood": "mystery",
+        "setting": "sky",
+        "music": "Lost Frontier",
+        "credits": [
+          "Stefan Karpiniec (CC BY 2.0), Booroomba Rocks - Integral Crack - 2",
+          "Stig Nygaard (CC BY 2.0), Tepui vom Flugzeug",
+          "Inti  from Barquisimeto, Venezuela (CC BY 2.0), TepuiRio",
+          "Pierre-Selim Huard (CC BY 4.0), Cape Town - 2018-07-16 - Table Mountain - 764",
+          "S. Rae  from Scotland, UK (CC BY 2.0), Pico Blanco",
+          "Sardaka  (  talk  ) 08:40, 19 February 2 (CC BY 3.0), (1)Saunders Quarry-1",
+          "Stig Nygaard (CC BY 2.0), Lake Canaima with Tepui",
+          "lienyuan lee (CC BY 3.0), Hukou Waterfall 壺口瀑布 - panoramio (1)",
+          "LlawisoSY (CC BY 3.0), Roraima - Oct 2011.webm",
+          "Bruce Calvert (CC BY 4.0), Alseuosmia quercifolia fruit (Of juvenile)",
+          "guilherme jofili (CC BY 2.0), Oreophrynella nigra on top of a hand",
+          "Morten Ross (CC BY 4.0), Oreophrynella quelchii 111466589",
+          "R Vasconcellos (CC BY 4.0), Oreophrynella quelchii 377211982",
+          "John Philip Green  from Toronto, Canada (CC BY 2.0), Top of Cathedral Rock (3368783869)",
+          "Taken by  Fanghong (CC BY 2.5), HukouWaterfall3",
+          "Jbjensen1 (CC BY 4.0), Cliff overlook mesa mountains 02",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 530,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 534,
+      "video_file_id": "BAACAgUAAxkDAAICFms1jXvAUISM50nJyqOcn2RVeOf7AAJcKwACPOqpVVZd8lRUhegfPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-30T19:22:58+00:00"
-      }
+        "requested": "2026-12-30T19:22:58+00:00",
+        "file_id": "CQACAgUAAxkDAAICFGs1dFqY9k69AtYwqKKHYNIKOGcPAAJSKwACPOqpVbtwMIfkoi0YPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICFGs1dFqY9k69AtYwqKKHYNIKOGcPAAJSKwACPOqpVbtwMIfkoi0YPQQ",
+      "video_run": "52841518503",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICF2s1jX3pn4DKTR_Pc7JODJSd-auIAAJdKwACPOqpVXIb95xOjKh6PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICGGs1jX5EMGWwq8r1c8kyQyQWUprHAAJeKwACPOqpVdmi8XaSs3hkPQQ"
     }
   },
   "learned": 739974,
