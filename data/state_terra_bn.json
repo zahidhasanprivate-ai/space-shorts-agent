@@ -14617,56 +14617,7 @@
   },
   "learned": 739974,
   "settings": {
-    "voice_model": "base"
+    "voice_model": "ft"
   },
-  "held": [
-    {
-      "update_id": 824383671,
-      "callback_query": {
-        "id": "6353384155876519930",
-        "from": {
-          "id": 7921713466,
-          "is_bot": false,
-          "first_name": "Mr",
-          "last_name": "Zahid",
-          "username": "mrhasanzahid",
-          "language_code": "en"
-        },
-        "message": {
-          "message_id": 509,
-          "from": {
-            "id": 8689348871,
-            "is_bot": true,
-            "first_name": "Terra Tales Bangla",
-            "username": "Terra_Tales_Bangla_bot"
-          },
-          "chat": {
-            "id": 7921713466,
-            "first_name": "Mr",
-            "last_name": "Zahid",
-            "username": "mrhasanzahid",
-            "type": "private"
-          },
-          "date": 1798628268,
-          "text": "🎧 ক আর খ শুনে বলুন, কোনটা আপনার গলার মতো বেশি লাগছে? এখন থেকে সেটাই ব্যবহার হবে।",
-          "reply_markup": {
-            "inline_keyboard": [
-              [
-                {
-                  "text": "ক: আগের মতো",
-                  "callback_data": "vmodel:base"
-                },
-                {
-                  "text": "খ: নতুন",
-                  "callback_data": "vmodel:ft"
-                }
-              ]
-            ]
-          }
-        },
-        "chat_instance": "3558248220120541236",
-        "data": "vmodel:ft"
-      }
-    }
-  ]
+  "held": []
 }
