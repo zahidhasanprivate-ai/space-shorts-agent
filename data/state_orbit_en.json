@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182678,
-  "next_job_id": 50,
+  "next_job_id": 51,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -50,7 +50,8 @@
     "The mystery of the cosmic dawn and the first stars",
     "The boiling atmosphere of exoplanet KELT-9b",
     "The Pioneer Anomaly: Why NASA Probes Slowed Down",
-    "The mystery of the cosmic radio signal from Proxima Centauri"
+    "The mystery of the cosmic radio signal from Proxima Centauri",
+    "The mystery of the fast radio burst from the edge of the universe"
   ],
   "slots_done": {
     "2026-12-25": [
@@ -84,7 +85,8 @@
       "15:15"
     ],
     "2026-12-31": [
-      "05:15"
+      "05:15",
+      "10:15"
     ]
   },
   "jobs": {
@@ -16686,6 +16688,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICQWs1yF0QDkSx5EqCIDsaU3EICadaAALpKAACc2SoVdH7wf3xaLtaPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICQms1yF6rbTpvMFOSopynfLLu0uRwAALqKAACc2SoVThttbKGIWXsPQQ"
+    },
+    "50": {
+      "id": "50",
+      "status": "cloning",
+      "created": "2026-12-31T04:19:22+00:00",
+      "script": {
+        "topic": "The mystery of the fast radio burst from the edge of the universe",
+        "nearest": "The mystery of the cosmic radio signal from Proxima Centauri",
+        "repeat": "no",
+        "titles": [
+          "What is sending these mysterious radio signals from deep space?",
+          "A single millisecond burst from the edge of the universe",
+          "Decoding the strange signals hitting Earth"
+        ],
+        "thumbnail_ideas": [
+          "Glowing radio waves hitting Earth, 'Cosmic Radio Burst'",
+          "Massive radio telescope in forest, 'Space Signal Mystery'"
+        ],
+        "script": "Imagine a radio signal so loud it could be heard across the entire universe, but it lasts for less than a thousandth of a second. This is a Fast Radio Burst, or FRB. What kind of monster in space could scream that loudly in such a tiny blink of an eye? Imagine a camera flash going off. It is bright, sharp, and gone before you can even blink. An FRB is like that flash, but for radio waves. It releases as much energy in one millisecond as our Sun pours into space over three whole days. This energy travels billions of light years across the dark void. It eventually bumps into the big metal dishes of our telescopes on Earth. These signals arrive from galaxies so far away that their light takes billions of years to reach us. For a long time, we were stumped. One idea is that these bursts come from magnetars. These are dead stars crushed down to the size of a city like London, but packed with the mass of a Sun. Because they are so small and dense, they spin incredibly fast, like a ballerina doing thousands of turns in one second. Their magnetic fields are trillions of times stronger than Earth’s. This field is so intense it actually warps the structure of space itself. Sometimes, the crust of the magnetar snaps under this pressure. The snap releases a massive surge of energy that rips through the cosmos as a radio wave. You are seeing the death rattle of a star. Every time a telescope catches one of these, we learn more about the invisible gas hidden between galaxies. It acts like a cosmic flashlight, lighting up the deep dark space for us. We now know that these bursts are happening thousands of times every single day. If you were standing near one, the sheer radiation would be lethal instantly. Luckily, they are all far away, leaving us safe to study their secrets. Does this make you worry about what else might be out there in the dark?",
+        "description": "Fast Radio Bursts are powerful, mysterious signals that travel across the universe. We explain how magnetars create these cosmic flashes and what they reveal about the space between galaxies.",
+        "tags": [
+          "space",
+          "astronomy",
+          "fast radio burst",
+          "magnetar",
+          "radio waves",
+          "universe",
+          "science",
+          "stars",
+          "astrophysics",
+          "cosmos"
+        ],
+        "image_queries": [
+          "radio telescope",
+          "deep space",
+          "sun",
+          "galaxy",
+          "night sky",
+          "magnetar",
+          "city landscape",
+          "spinning pulsar",
+          "magnetic field",
+          "star crust",
+          "cosmic gas",
+          "distant galaxies"
+        ],
+        "title": "What is sending these mysterious radio signals from deep space?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe",
+          "https://en.wikipedia.org/wiki/The_Universe_(TV_series)"
+        ]
+      },
+      "script_msg_id": 584,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-31T04:19:24+00:00"
+      }
     }
   },
   "reading": {
@@ -16730,5 +16794,5 @@
       "17": "AwACAgUAAxkBAAM1ayGPaItxbm4bgVMN7rfLhyvI30sAAnEuAAKu1QlV9ZtFMkelRFY9BA"
     }
   },
-  "learned": 739974
+  "learned": 739981
 }
