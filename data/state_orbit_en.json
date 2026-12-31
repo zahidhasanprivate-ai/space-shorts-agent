@@ -17004,7 +17004,7 @@
     },
     "51": {
       "id": "51",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T09:19:21+00:00",
       "script": {
         "topic": "Why Mercury is shrinking",
@@ -17051,18 +17051,456 @@
         "sources": [
           "https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)",
           "https://en.wikipedia.org/wiki/Bay_Area_News_Group"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "mercury",
+            "say": "Right now, the closest planet to the Sun"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "mercury",
+            "mark": "down",
+            "say": "is physically shrinking."
+          },
+          {
+            "type": "footage",
+            "query": "Mercury mosaic MESSENGER",
+            "view": "wide",
+            "other": "Mercury planet MESSENGER",
+            "mark": "question",
+            "say": "Why is a solid ball of rock collapsing inward",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Caloris Planitia Mercury",
+            "view": "close",
+            "other": "Mercury surface MESSENGER",
+            "say": "without falling apart?",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mercury crater rim",
+            "view": "reveal",
+            "other": "crater landscape MESSENGER",
+            "say": "If you stood on the plains of Mercury,",
+            "body": "mercury"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 430.0,
+            "display": "430 °C",
+            "label": "furnace hot",
+            "on": [
+              "four",
+              "noon"
+            ],
+            "say": "the ground beneath you would swing between four hundred and thirty degrees Celsius at noon"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": -180.0,
+            "display": "-180 °C",
+            "label": "deep freeze",
+            "on": [
+              "minus",
+              "night"
+            ],
+            "say": "and minus one hundred and eighty degrees at night."
+          },
+          {
+            "type": "footage",
+            "query": "Enterprise Rupes scarp",
+            "label": "Enterprise Rupes",
+            "view": "wide",
+            "pace": "slow",
+            "other": "Mercury lobate scarp",
+            "say": "Yet you would look up at gargantuan cliff walls",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mercury fault cliff",
+            "view": "close",
+            "other": "MESSENGER scarp shadow",
+            "say": "rising straight out of the dust.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Discovery Rupes cliff",
+            "label": "Enterprise Rupes",
+            "view": "reveal",
+            "other": "Mercury rupes scarp",
+            "say": "One of these jagged ridges, called Enterprise Rupes,",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mercury scarp MESSENGER",
+            "view": "wide",
+            "value": "3 km",
+            "on": [
+              "three"
+            ],
+            "other": "Mercury thrust fault",
+            "say": "climbs three kilometers into the black sky.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Burj Khalifa Dubai",
+            "label": "Burj Khalifa",
+            "view": "wide",
+            "pace": "slow",
+            "other": "Burj Khalifa skyscraper",
+            "say": "That sheer cliff stands more than three times higher",
+            "body": "mercury"
+          },
+          {
+            "type": "body",
+            "say": "than the Burj Khalifa, the tallest skyscraper on Earth.",
+            "query": "",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mercury scarp topography",
+            "view": "top",
+            "pace": "slow",
+            "other": "Mercury elevation map",
+            "say": "These colossal ramps run for hundreds of miles across the scorched landscape.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "geological thrust fault",
+            "view": "close",
+            "mark": "warning",
+            "other": "rock strata fracture",
+            "say": "They formed because the rock beneath your boots literally buckled and broke.",
+            "body": "mercury"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "mercury",
+            "labels": [
+              "crust",
+              "mantle",
+              "core"
+            ],
+            "on": [
+              "rock",
+              "inside",
+              "planet"
+            ],
+            "say": "To understand this violent crushing, you have to look deep inside the planet."
+          },
+          {
+            "type": "footage",
+            "query": "Mercury full globe",
+            "view": "wide",
+            "other": "Mercury MESSENGER color",
+            "say": "Mercury is surprisingly tiny.",
+            "body": "mercury"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "mercury",
+            "big": "earth",
+            "ratio": 2.6,
+            "small_label": "Mercury",
+            "big_label": "Earth",
+            "mark": "target",
+            "say": "You could line up two and a half Mercurys across the diameter of Earth."
+          },
+          {
+            "type": "footage",
+            "query": "iron meteorite polished",
+            "view": "close",
+            "other": "metallic iron meteorite",
+            "say": "Yet almost all of this miniature world is one giant ball of metallic iron.",
+            "body": "mercury"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 17.0,
+            "display": "17%",
+            "label": "Earth Core Volume",
+            "on": [
+              "Earth’s",
+              "seventeen"
+            ],
+            "say": "Earth’s core makes up only seventeen percent of its total volume,"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 60.0,
+            "display": "60%",
+            "label": "Mercury Core Volume",
+            "on": [
+              "Mercury’s",
+              "sixty"
+            ],
+            "say": "but Mercury’s immense core fills sixty percent of the entire planet."
+          },
+          {
+            "type": "footage",
+            "query": "molten iron blast furnace",
+            "view": "close",
+            "pace": "slow",
+            "other": "liquid iron flow",
+            "say": "Billions of years ago, this colossal heart glowed white-hot as molten metal.",
+            "body": "mercury"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Core Heat",
+              "body": "mercury"
+            },
+            "to": {
+              "text": "Space",
+              "icon": "🌌"
+            },
+            "label": "Radiating Heat",
+            "on": [
+              "heat",
+              "vacuum",
+              "space"
+            ],
+            "say": "Over cosmic time, heat escaped into the freezing vacuum of space."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "from_label": "liquid iron",
+            "to_label": "solid iron crystals",
+            "on": [
+              "liquid",
+              "crystals"
+            ],
+            "say": "When hot liquid iron cools, its atoms settle and lock together into dense crystals."
+          },
+          {
+            "type": "footage",
+            "query": "wax candle cooling",
+            "view": "close",
+            "pace": "slow",
+            "other": "candle wax depression",
+            "say": "Think of a candle: when liquid wax cools and hardens, the center sinks into a hollow dent.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "cast iron cooling",
+            "view": "close",
+            "other": "molten metal solidification",
+            "say": "Iron does the exact same thing as it freezes.",
+            "body": "mercury"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "thermal shrinkage",
+            "out_label": "internal pressure",
+            "wins": "in",
+            "on": [
+              "packed",
+              "volume"
+            ],
+            "say": "As Mercury’s metallic core solidified, its atoms packed tightly together, shedding volume.",
+            "body": "mercury"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "mercury",
+            "mark": "down",
+            "say": "The shrinking core pulled the outer rocky shell inward with immense force."
+          },
+          {
+            "type": "footage",
+            "query": "rock fracture hammer",
+            "view": "close",
+            "mark": "cross",
+            "other": "brittle rock cracking",
+            "say": "Because cold rock is brittle, it cannot stretch like rubber.",
+            "body": "mercury"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "Overthrust Plate",
+                "display": "top crust"
+              },
+              {
+                "text": "Buckled Fault Line",
+                "display": "fault zone"
+              },
+              {
+                "text": "Deep Bedrock",
+                "display": "rigid mantle"
+              }
+            ],
+            "on": [
+              "crust",
+              "plates",
+              "trains"
+            ],
+            "say": "The planet’s crust cracked into jagged plates that shoved over each other like colliding trains."
+          },
+          {
+            "type": "footage",
+            "query": "Mercury crater deformation",
+            "view": "top",
+            "value": "14 km",
+            "on": [
+              "fourteen"
+            ],
+            "mark": "down",
+            "other": "Mercury compressional ridge",
+            "say": "This slow crushing has shaved fourteen kilometers off Mercury’s total diameter,",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mariana Trench bathymetry",
+            "label": "Mariana Trench",
+            "view": "wide",
+            "other": "ocean trench bathymetry",
+            "say": "a distance deeper than Earth's deepest ocean trench.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "MESSENGER spacecraft Mercury",
+            "label": "MESSENGER",
+            "view": "follow",
+            "other": "MESSENGER orbital view",
+            "say": "In 2015, NASA’s MESSENGER spacecraft photographed tiny, crisp fractures",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "Mercury small scarps",
+            "view": "close",
+            "other": "Mercury thrust fault close",
+            "say": "cutting across the towering cliffs.",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "seismograph needle recording",
+            "view": "close",
+            "pace": "fast",
+            "other": "seismometer drum recording",
+            "say": "These sharp scars show that the rock broke recently,",
+            "body": "mercury"
+          },
+          {
+            "type": "footage",
+            "query": "rockslide mountain cliff",
+            "view": "wide",
+            "mark": "warning",
+            "other": "earthquake rock displacement",
+            "say": "suggesting Mercury is still shuddering with powerful quakes today.",
+            "body": "mercury"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "mercury",
+            "say": "Our Solar System is not a static museum, but a living machine where worlds contract as their hearts freeze."
+          },
+          {
+            "type": "footage",
+            "query": "Mercury cratered landscape",
+            "view": "reveal",
+            "pace": "slow",
+            "mark": "question",
+            "other": "Mercury horizon MESSENGER",
+            "say": "Would you ever dare to stand on a world that is crushing itself alive?",
+            "body": "mercury"
+          }
+        ],
+        "thumbnail": {
+          "text": "CRUSHED ALIVE",
+          "badge": "14 km smaller!",
+          "body": "mercury",
+          "strong": "CRUSHED",
+          "picture": "Enterprise Rupes Mercury",
+          "scene": {
+            "shot": "layers",
+            "body": "mercury"
+          }
+        },
+        "thumbnail2": {
+          "text": "PLANET IS SHRINKING",
+          "badge": "60% core!",
+          "body": "mercury",
+          "strong": "SHRINKING",
+          "picture": "MESSENGER Mercury crater",
+          "scene": {
+            "shot": "compare",
+            "small": "mercury",
+            "big": "earth",
+            "ratio": 2.6
+          }
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Satiate - only strings",
+        "credits": [
+          "Graeme Churchard (CC BY 2.0), Folded Keuper strata at Coll de sa Gramola, M",
+          "James St. John (CC BY 2.0), Fukang meteorite, pallasite (14609062158)",
+          "Graeme Churchard (CC BY 2.0), Australian iron meteorites",
+          "Paul Nguyen (CC BY 3.0), Lighting Up The Sidewalk (58776538)",
+          "NASA/Johns Hopkins University Applied Ph (CC BY 2.0), Crater Hokusai, Mercury, MESSENGER",
+          "James St. John (CC BY 2.0), Folded magnetite-quartz meta-iron formation (",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 596,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 600,
+      "video_file_id": "BAACAgUAAxkDAAICWGs2R1r1k5XU1bDn5ZYQFCSpnyRqAAJ5IgACOuq5VTfUsMf54nOYPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-31T09:19:22+00:00"
-      }
+        "requested": "2026-12-31T09:19:22+00:00",
+        "file_id": "CQACAgUAAxkDAAICVms2PtgPCBppLrIZKf6AofBH1erqAAKIIQACOuq5VQk_6ZNxZkzJPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICVms2PtgPCBppLrIZKf6AofBH1erqAAKIIQACOuq5VQk_6ZNxZkzJPQQ",
+      "video_run": "52958090542",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICWWs2R1uZm1PHh_-NSmgCb8x4ht2oAAJ6IgACOuq5VZIUu2Uq2sz6PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICWms2R10gpb1HmiTicsnk17aCCYNqAAJ7IgACOuq5VXhbWOOhBpIFPQQ"
     }
   },
   "reading": {
