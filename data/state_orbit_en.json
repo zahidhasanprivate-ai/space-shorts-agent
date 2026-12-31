@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182681,
-  "next_job_id": 52,
+  "next_job_id": 53,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -52,14 +52,10 @@
     "The Pioneer Anomaly: Why NASA Probes Slowed Down",
     "The mystery of the cosmic radio signal from Proxima Centauri",
     "The mystery of the fast radio burst from the edge of the universe",
-    "Why Mercury is shrinking"
+    "Why Mercury is shrinking",
+    "Why Pluto's moon Charon has a blood-red north pole"
   ],
   "slots_done": {
-    "2026-12-25": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-26": [
       "06:15",
       "11:15",
@@ -89,6 +85,9 @@
       "05:15",
       "10:15",
       "15:15"
+    ],
+    "2027-01-01": [
+      "05:15"
     ]
   },
   "jobs": {
@@ -17501,6 +17500,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICWWs2R1uZm1PHh_-NSmgCb8x4ht2oAAJ6IgACOuq5VZIUu2Uq2sz6PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICWms2R10gpb1HmiTicsnk17aCCYNqAAJ7IgACOuq5VXhbWOOhBpIFPQQ"
+    },
+    "52": {
+      "id": "52",
+      "status": "cloning",
+      "created": "2026-12-31T23:18:37+00:00",
+      "script": {
+        "topic": "Why Pluto's moon Charon has a blood-red north pole",
+        "nearest": "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
+        "repeat": "no",
+        "titles": [
+          "Why Is Pluto's Moon Covered in Blood-Red Ice?",
+          "Pluto Is Painting Its Own Moon Blood Red",
+          "The Mystery of Charon's Red North Pole"
+        ],
+        "thumbnail_ideas": [
+          "Charon showing its vivid dark-red north pole against jet-black space, with bold text 'STOLEN RED'",
+          "Pluto venting gas toward Charon's frozen crimson polar cap, with text 'RED MYSTERY'"
+        ],
+        "script": "If you landed on Pluto's giant moon Charon, you would step onto blinding white water ice, until you hiked toward its north pole and watched the ground turn the color of dried blood. A rust-red stain spreads across a patch of ice roughly three hundred miles wide, big enough to cover the entire island of Ireland. How did a frozen ice ball at the edge of our solar system get dipped in red paint? Space scientists were completely baffled when the New Horizons probe beamed back the first close-up photos in twenty fifteen. Charon is an airless, dead world of pure water ice, with no volcanoes, no air, and no natural red minerals on its surface. The answer actually begins on Pluto, orbiting twelve thousand miles away, a gap longer than a single flight between London and Sydney. Pluto's weak gravity cannot hold onto its atmosphere, so its sunlit surface slowly boils off thin methane gas straight into space. Charon sweeps through this drifting plume of Pluto's lost gas and pulls the stray molecules down toward its own surface. Now, Charon's seasons are extreme because one single orbit around the Sun takes two hundred forty-eight Earth years. Its north pole plunges into continuous pitch-black night for over a century, cold enough to freeze your breath into solid stones instantly. Temperatures drop to minus four hundred degrees Fahrenheit, barely sixty degrees above absolute zero, far colder than any commercial freezer on Earth. At that extreme chill, the captured methane gas cannot bounce away; it freezes instantly out of the vacuum, coating the dark polar ice like frost on a winter windowpane. When Charon's pole finally tilts back toward the Sun after a hundred-year winter, sunlight strikes that trapped methane ice. Solar ultraviolet rays break the chemical bonds of the methane molecules apart, snapping them like dry twigs. The atoms reassemble into complex organic sludges called tholins, which turn dark brick red under radiation. Unlike light methane, heavy tholins cannot evaporate into space when the ice warms up, so they stay welded to the ice cap forever. Pluto is literally spraying its companion with gas, and the Sun is slowly baking it into red tar. Which moon in our solar system do you think looks the most terrifying?",
+        "description": "Pluto's giant moon Charon hides a bizarre secret: a massive, rust-red stain covering its frozen north pole. Learn how Charon steals gas from Pluto and how centuries of cosmic cold and sunlight bake it into blood-red tholins.",
+        "tags": [
+          "Pluto",
+          "Charon",
+          "space mysteries",
+          "astronomy",
+          "solar system",
+          "New Horizons",
+          "space science",
+          "tholins",
+          "NASA discoveries"
+        ],
+        "image_queries": [
+          "Charon moon",
+          "Pluto New Horizons",
+          "Australia map",
+          "New Horizons spacecraft",
+          "Pluto atmosphere",
+          "London Sydney flight",
+          "Pluto surface",
+          "deep space stars",
+          "frost on glass",
+          "Sun ultraviolet light",
+          "organic molecules",
+          "Charon Mordor Macula"
+        ],
+        "title": "Why Is Pluto's Moon Covered in Blood-Red Ice?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Moon",
+          "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)"
+        ]
+      },
+      "script_msg_id": 607,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-31T23:18:38+00:00"
+      }
     }
   },
   "reading": {
