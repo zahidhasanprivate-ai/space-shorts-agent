@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182680,
-  "next_job_id": 51,
+  "next_job_id": 52,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -51,7 +51,8 @@
     "The boiling atmosphere of exoplanet KELT-9b",
     "The Pioneer Anomaly: Why NASA Probes Slowed Down",
     "The mystery of the cosmic radio signal from Proxima Centauri",
-    "The mystery of the fast radio burst from the edge of the universe"
+    "The mystery of the fast radio burst from the edge of the universe",
+    "Why Mercury is shrinking"
   ],
   "slots_done": {
     "2026-12-25": [
@@ -86,7 +87,8 @@
     ],
     "2026-12-31": [
       "05:15",
-      "10:15"
+      "10:15",
+      "15:15"
     ]
   },
   "jobs": {
@@ -16999,6 +17001,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICTms2BsyPDJrgPyIunyBONs-_RJaSAAJYHgACOuqxVUNQx_NpA45FPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICTWs2BsuPXpUJm76Vd2zG7eSz8nS-AAJXHgACOuqxVXppBaigb3PKPQQ"
+    },
+    "51": {
+      "id": "51",
+      "status": "cloning",
+      "created": "2026-12-31T09:19:21+00:00",
+      "script": {
+        "topic": "Why Mercury is shrinking",
+        "nearest": "The lonely ice volcano Ahuna Mons on dwarf planet Ceres",
+        "repeat": "no",
+        "titles": [
+          "Why Is Mercury Literally Shrinking?",
+          "Mercury Has Shrunk by Fourteen Kilometers",
+          "The Planet Crushing Itself Alive"
+        ],
+        "thumbnail_ideas": [
+          "Mercury showing a massive cracked fault line glowing red against the black void of space, with the words: PLANET IS SHRINKING",
+          "A towering jagged cliff wall rising over the cratered surface of Mercury, with the words: CRUSHED ALIVE"
+        ],
+        "script": "Right now, the closest planet to the Sun is physically shrinking. Why is a solid ball of rock collapsing inward without falling apart? If you stood on the plains of Mercury, the ground beneath you would swing between four hundred and thirty degrees Celsius at noon and minus one hundred and eighty degrees at night. Yet you would look up at gargantuan cliff walls rising straight out of the dust. One of these jagged ridges, called Enterprise Rupes, climbs three kilometers into the black sky. That sheer cliff stands more than three times higher than the Burj Khalifa, the tallest skyscraper on Earth. These colossal ramps run for hundreds of miles across the scorched landscape. They formed because the rock beneath your boots literally buckled and broke. To understand this violent crushing, you have to look deep inside the planet. Mercury is surprisingly tiny. You could line up two and a half Mercurys across the diameter of Earth. Yet almost all of this miniature world is one giant ball of metallic iron. Earth’s core makes up only seventeen percent of its total volume, but Mercury’s immense core fills sixty percent of the entire planet. Billions of years ago, this colossal heart glowed white-hot as molten metal. Over cosmic time, heat escaped into the freezing vacuum of space. When hot liquid iron cools, its atoms settle and lock together into dense crystals. Think of a candle: when liquid wax cools and hardens, the center sinks into a hollow dent. Iron does the exact same thing as it freezes. As Mercury’s metallic core solidified, its atoms packed tightly together, shedding volume. The shrinking core pulled the outer rocky shell inward with immense force. Because cold rock is brittle, it cannot stretch like rubber. The planet’s crust cracked into jagged plates that shoved over each other like colliding trains. This slow crushing has shaved fourteen kilometers off Mercury’s total diameter, a distance deeper than Earth's deepest ocean trench. In 2015, NASA’s MESSENGER spacecraft photographed tiny, crisp fractures cutting across the towering cliffs. These sharp scars show that the rock broke recently, suggesting Mercury is still shuddering with powerful quakes today. Our Solar System is not a static museum, but a living machine where worlds contract as their hearts freeze. Would you ever dare to stand on a world that is crushing itself alive?",
+        "description": "The closest planet to the Sun is actively shrinking, buckling its own crust into towering mountain-sized cliffs. As Mercury's massive iron core slowly cools and solidifies, the entire world contracts from the inside out. Recent space probe images suggest that these planetary quakes and crustal fractures are still happening today.",
+        "tags": [
+          "Mercury",
+          "space mystery",
+          "astronomy",
+          "NASA MESSENGER",
+          "solar system",
+          "planets",
+          "space exploration",
+          "planetary science",
+          "space science",
+          "geology"
+        ],
+        "image_queries": [
+          "Mercury planet",
+          "Mercury surface",
+          "Mercury scarp",
+          "Burj Khalifa",
+          "Mercury landscape",
+          "Earth from space",
+          "Earth core",
+          "molten iron",
+          "burning candle",
+          "fault line",
+          "MESSENGER spacecraft",
+          "Mercury craters"
+        ],
+        "title": "Why Is Mercury Literally Shrinking?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama)",
+          "https://en.wikipedia.org/wiki/Bay_Area_News_Group"
+        ]
+      },
+      "script_msg_id": 596,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-31T09:19:22+00:00"
+      }
     }
   },
   "reading": {
