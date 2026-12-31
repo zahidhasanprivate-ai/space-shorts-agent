@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818201,
+  "telegram_offset": 284818202,
   "next_job_id": 68,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -18386,7 +18386,7 @@
     },
     "67": {
       "id": "67",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T04:15:05+00:00",
       "script": {
         "topic": "The mystery of the Moon's 'lunar swirl' patterns",
@@ -18716,7 +18716,7 @@
       "script_msg_id": 1054,
       "video_msg_id": 1060,
       "video_file_id": "BAACAgUAAxkDAAIEJGs2BJfutEr9mEfO-wbm6U1pR8-HAAJ-JgACx0yxVcPWVbEabew4PQQ",
-      "youtube_id": null,
+      "youtube_id": "-J6gPfvRF1U",
       "parts": [],
       "part_voices": {},
       "clone": {
