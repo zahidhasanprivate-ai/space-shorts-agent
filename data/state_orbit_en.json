@@ -16344,7 +16344,7 @@
     },
     "49": {
       "id": "49",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T23:19:19+00:00",
       "script": {
         "topic": "The mystery of the cosmic radio signal from Proxima Centauri",
@@ -16391,19 +16391,301 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Voyager_1",
           "https://en.wikipedia.org/wiki/Ross_128"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Parkes Observatory dish",
+            "view": "wide",
+            "pace": "fast",
+            "say": "Imagine you are listening to the hum of the universe and hear a sound that should not exist.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "red_star",
+            "say": "A signal suddenly erupts from Proxima Centauri, the closest star to our own Sun."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "red_star",
+            "from_label": "Earth",
+            "to_label": "Proxima",
+            "say": "Could this be the first whisper of a civilization living just four light-years away?"
+          },
+          {
+            "type": "footage",
+            "query": "radio telescope antenna",
+            "view": "wide",
+            "say": "To understand this, look at how we listen to space.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "parabolic reflector dish construction",
+            "view": "close",
+            "say": "We use giant radio dishes, like massive ears pointed at the sky, to catch faint electromagnetic waves.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "electricity",
+            "from": {
+              "text": "natural source",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "radio dish",
+              "icon": "📡"
+            },
+            "label": "wave capture",
+            "say": "These waves are like ripples in a pond, created by natural objects like pulsars or spinning stars."
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "prior data",
+                "display": "2019",
+                "icon": "📅"
+              },
+              {
+                "text": "signal found",
+                "display": "2020",
+                "icon": "🔭"
+              }
+            ],
+            "say": "In 2020, astronomers found something that did not fit the pattern."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet",
+            "value": "982 megahertz",
+            "say": "It appeared on the exact frequency of 982 megahertz."
+          },
+          {
+            "type": "footage",
+            "query": "city lights at dusk",
+            "view": "wide",
+            "say": "This frequency is special because it is mostly clear of interference from human-made satellites.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "drifting signal",
+                "icon": "🛰️"
+              },
+              {
+                "text": "fixed signal",
+                "display": "BLC1",
+                "icon": "📍"
+              }
+            ],
+            "say": "Usually, radio signals from space drift as the planets move, like the pitch of a siren changing as an ambulance speeds past you."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet",
+            "mark": "lock",
+            "say": "This signal, named BLC1, stayed steady."
+          },
+          {
+            "type": "footage",
+            "query": "astronomer telescope monitor",
+            "view": "close",
+            "say": "It was as if someone had locked onto a single radio station and refused to let go.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "stargazer night sky",
+            "view": "wide",
+            "say": "Scientists were stunned.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "Keck observatory telescope",
+            "view": "follow",
+            "say": "They pointed their telescopes at Proxima again, hoping to hear it one more time.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "body",
+            "say": "They waited, listened, and watched the data flow, but the signal never returned.",
+            "query": "",
+            "body": "red_star"
+          },
+          {
+            "type": "body",
+            "say": "If you held a cup of tea and waited for a single bubble to pop in the exact same spot, you know how hard it is to catch a repeat.",
+            "query": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy paper archive",
+            "view": "close",
+            "say": "Without a repeat, we cannot prove it was an intentional message.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "check cables",
+                "icon": "🔍"
+              },
+              {
+                "text": "find source",
+                "icon": "⚙️"
+              },
+              {
+                "text": "local interference",
+                "icon": "📻"
+              }
+            ],
+            "say": "After months of checking every cable and circuit, the team found the source."
+          },
+          {
+            "type": "footage",
+            "query": "digital clock counter",
+            "view": "close",
+            "say": "It was not a message from space aliens.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "It was radio interference from human technology on Earth, cleverly hiding in the background noise of our own planet."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "echo",
+            "out_label": "signal",
+            "wins": "in",
+            "say": "The signal behaved like a message because our own equipment accidentally echoed its own electronics.",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "magnetic tape reel computer",
+            "view": "close",
+            "say": "We tricked ourselves by looking for patterns in the static.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "footage",
+            "query": "vacuum chamber testing",
+            "view": "wide",
+            "say": "We learned that the universe is noisy, and our machines are louder than we think.",
+            "other": "",
+            "body": "red_star"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "red_star",
+            "orbiter": "exoplanet",
+            "mark": "check",
+            "say": "The mystery of BLC1 was solved, but the search continues."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "Milky Way",
+            "say": "We now look deeper and wider, hoping that the next ripple in the pond is not a ghost from our own backyard."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "exoplanet",
+            "from_label": "Earth",
+            "to_label": "Alien World",
+            "say": "What would you do if you were the first person to receive a real signal from an alien world?"
+          }
+        ],
+        "thumbnail": {
+          "text": "SIGNAL FROM PROXIMA",
+          "badge": "982 MHz",
+          "body": "red_star",
+          "strong": "SIGNAL",
+          "picture": "Parkes Observatory dish",
+          "scene": {
+            "shot": "orbit",
+            "center": "red_star",
+            "orbiter": "exoplanet"
+          }
+        },
+        "thumbnail2": {
+          "text": "ALIEN WHISPER",
+          "badge": "4 light-years",
+          "body": "red_star",
+          "strong": "WHISPER",
+          "picture": "telescope"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Ian Sutton (CC BY 2.0), Parkes Observatory -Australia -landscape-15Au",
+          "ESO (CC BY 4.0), ESOcast 136 Light.webm",
+          "Serge Yerin (YeS) (CC BY 4.0), West arm of UTR-2 radio telescope phased arra",
+          "Steve Jurvetson  from Menlo Park, USA (CC BY 2.0), Radio telescope The Dish",
+          "NOIRLab/NSF/AURA/E. Slawik (CC BY 4.0), 88 Constellations Piece (17h21m-30-1706-CC)",
+          "Robert Linsdell (CC BY 3.0), Keck Telescopes. Mauna Kea Summit - panoramio",
+          "Robert Linsdell (CC BY 3.0), Keck, NASA and Canada-France Telescopes. Maun",
+          "Fukumoto (CC BY 4.0), 6m Millimeter Radio Telescope PA265769",
+          "NOIRLab/NSF/AURA/E. Slawik (CC BY 4.0), 88 Constellations Piece (13h25m0-1693-CC)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 572,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 576,
+      "video_file_id": "BAACAgUAAxkDAAICQGs1yFy5kiimBP_amPESKeDsjqF6AALoKAACc2SoVW_xBBL2CLUDPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
         "requested": "2026-12-30T23:41:03+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAICPms1s2il4APSdVzEYoDtCQOp8Lk9AAJ6KAACc2SoVe9Yi-Yz0SoiPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICPms1s2il4APSdVzEYoDtCQOp8Lk9AAJ6KAACc2SoVe9Yi-Yz0SoiPQQ",
+      "video_run": "52880938275",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICQWs1yF0QDkSx5EqCIDsaU3EICadaAALpKAACc2SoVdH7wf3xaLtaPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICQms1yF6rbTpvMFOSopynfLLu0uRwAALqKAACc2SoVThttbKGIWXsPQQ"
     }
   },
   "reading": {
