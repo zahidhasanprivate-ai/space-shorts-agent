@@ -18386,7 +18386,7 @@
     },
     "67": {
       "id": "67",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T04:15:05+00:00",
       "script": {
         "topic": "The mystery of the Moon's 'lunar swirl' patterns",
@@ -18433,19 +18433,304 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Lunar_swirls",
           "https://en.wikipedia.org/wiki/Jupiter"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "চাঁদের ধূসর মরুভূমিতে",
+            "query": "Moon surface high contrast",
+            "label": "চাঁদের পৃষ্ঠ",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "হঠাৎ চোখে পড়ে অদ্ভুত উজ্জ্বল কিছু প্যাঁচানো দাগ।",
+            "query": "lunar swirl Reiner Gamma",
+            "label": "লুনার সোয়ার্ল",
+            "view": "top",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এই রহস্যময় আঁকিবুঁকিগুলো আসলে কী?",
+            "query": "moon mare surface detail",
+            "label": "চাঁদের মাটি",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "চাঁদের এই নকশাগুলোকে বিজ্ঞানীরা বলেন 'লুনার সোয়ার্ল' বা চন্দ্র ঘূর্ণি।",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "এগুলো দেখতে অনেকটা বিশাল আঙুলের ছাপের মতো।",
+            "query": "lunar swirl formation",
+            "label": "ঘূর্ণির প্যাটার্ন",
+            "view": "top",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "কিছু কিছু ঘূর্ণি প্রায় ৫০ কিলোমিটার পর্যন্ত বিস্তৃত।",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু অবাক করা বিষয় হলো, এই দাগগুলোতে চাঁদের অন্য জায়গার তুলনায় পাথরের স্তর পাতলা নয়।",
+            "query": "lunar regolith surface",
+            "label": "চাঁদের পাথর",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "তাহলে এগুলো কীভাবে তৈরি হলো?",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "দীর্ঘদিন বিজ্ঞানীরা মনে করতেন এগুলো হয়তো ধূমকেতুর ধাক্কায় তৈরি।",
+            "query": "comet impact simulation",
+            "label": "ধূমকেতুর আঘাত",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু সাম্প্রতিক গবেষণায় বেরিয়ে এসেছে এক চমকপ্রদ তথ্য।",
+            "query": "modern astrophysics laboratory",
+            "label": "বিজ্ঞানীদের গবেষণা",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "চাঁদের মাটি",
+                "icon": "🌑"
+              },
+              {
+                "text": "চৌম্বক ক্ষেত্র",
+                "icon": "🧲"
+              },
+              {
+                "text": "লুকানো শক্তি",
+                "icon": "🔒"
+              }
+            ],
+            "say": "চাঁদের নির্দিষ্ট কিছু জায়গায় মাটির নিচে লুকানো আছে শক্তিশালী চৌম্বক ক্ষেত্র।"
+          },
+          {
+            "type": "footage",
+            "say": "এই চৌম্বক ক্ষেত্রগুলো সূর্যের তেজস্ক্রিয় কণা থেকে চাঁদকে একটি ঢালের মতো রক্ষা করে।",
+            "query": "solar flare space weather",
+            "label": "সৌর বায়ু",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "সূর্যের বাতাস",
+                "icon": "☀️"
+              },
+              {
+                "text": "ধুলোর আঘাত",
+                "icon": "☄️"
+              },
+              {
+                "text": "রাসায়নিক বিক্রিয়া",
+                "icon": "⚗️"
+              }
+            ],
+            "say": "সূর্যের বাতাস যখন চাঁদের ধুলো বা রেগোলিথকে আঘাত করে, তখন সেখানে রাসায়নিক বিক্রিয়া ঘটে।"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে সেই জায়গাটি ধীরে ধীরে গাঢ় রঙের হয়ে যায়।",
+            "query": "dark lunar maria",
+            "label": "গাঢ় মাটি",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "চুম্বক সক্রিয়",
+            "out_label": "সূর্যরশ্মি",
+            "wins": "in",
+            "say": "কিন্তু যে জায়গাগুলোতে চুম্বক সক্রিয়, সেখানে সূর্যরশ্মি পৌঁছাতে পারে না।",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে ওই অংশটুকু সবসময় উজ্জ্বল বা নতুনের মতো থেকে যায়।",
+            "query": "bright lunar crater ray",
+            "label": "উজ্জ্বল অংশ",
+            "view": "top",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "কোটি বছর",
+                "icon": "⏳"
+              },
+              {
+                "text": "রোদে না পোড়া",
+                "icon": "🛡️"
+              },
+              {
+                "text": "সংরক্ষিত মাটি",
+                "icon": "✨"
+              }
+            ],
+            "say": "অর্থাৎ, আপনি যে সাদা দাগগুলো দেখছেন, তা আসলে কয়েক কোটি বছর ধরে সূর্যের রোদে না পোড়া এক টুকরো সংরক্ষিত মাটি!"
+          },
+          {
+            "type": "footage",
+            "say": "এটি ঠিক যেন পুরোনো আসবাবের ওপর রাখা ডলি বা কাপড়ের মতো, যা সরিয়ে ফেললে নিচের অংশটি নতুনের মতোই ঝকঝকে থাকে।",
+            "query": "fabric texture pattern macro",
+            "label": "কাপড়ের নকশা",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "কীভাবে তৈরি",
+                "icon": "❓"
+              },
+              {
+                "text": "অনিশ্চিত রহস্য",
+                "icon": "🔍"
+              }
+            ],
+            "say": "তবে এই চৌম্বক ক্ষেত্রগুলো কেন বা কীভাবে তৈরি হলো, তা এখনো পুরোপুরি নিশ্চিত নয়।"
+          },
+          {
+            "type": "footage",
+            "say": "একদল বিজ্ঞানীর মতে, এগুলো প্রাচীন আগ্নেয়গিরির নিচে থাকা ম্যাগমা ঠান্ডা হওয়ার সময় তৈরি হয়েছিল।",
+            "query": "volcanic magma cooling",
+            "label": "ম্যাগমা ঠান্ডা হওয়া",
+            "view": "close",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "আবার অনেকের মতে, বড় কোনো গ্রহাণুর আঘাতের ফলে স্থানীয়ভাবে চৌম্বক আবেশ তৈরি হয়েছে।",
+            "query": "asteroid impact crater",
+            "label": "গ্রহাণুর আঘাত",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "full moon glowing night",
+            "label": "চাঁদের দীপ্তি",
+            "view": "wide",
+            "body": "moon",
+            "say": "এই দাগগুলো আমাদের জানায়, চাঁদ মৃত মনে হলেও ভেতরে এর রহস্য এখনো ফুরিয়ে যায়নি।",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "ভবিষ্যতে মহাকাশচারীরা যখন এই ঘূর্ণিগুলোর কাছে যাবেন, তখন হয়তো আমরা জানতে পারব মহাজাগতিক এই চুম্বকগুলো কীভাবে চাঁদের চেহারা বদলে দিয়েছে।",
+            "query": "astronaut on moon surface",
+            "label": "মহাকাশচারী",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "এই রহস্যময় দাগগুলো দেখে আপনার কী মনে হয়, এগুলো কি শুধুই প্রাকৃতিক নাকি আরও গভীরে কিছু আছে?",
+            "query": "deep space stars background",
+            "label": "গভীর মহাকাশ",
+            "view": "wide",
+            "body": "moon",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "চাঁদের সাদা দাগ",
+          "badge": "৫০ কিমি",
+          "body": "moon",
+          "strong": "সাদা দাগ",
+          "picture": "Lunar swirl Reiner Gamma",
+          "scene": {
+            "shot": "planet",
+            "body": "moon"
+          }
+        },
+        "thumbnail2": {
+          "text": "রহস্যময় আঁকিবুঁকি",
+          "badge": "কয়েক কোটি বছর",
+          "body": "moon",
+          "strong": "আঁকিবুঁকি",
+          "picture": "Moon surface close up",
+          "scene": {
+            "shot": "orbit",
+            "center": "moon",
+            "orbiter": "asteroid"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Mirage",
+        "credits": [
+          "Capvideo (CC BY 4.0), Waxing Moon and craters, August 3 2025",
+          "S.R. Yates (CC BY 4.0), The Moon 2024-05-15 01-17 UTC",
+          "NASA Hubble (CC BY 2.0), Crater Tycho on the Moon",
+          "Carsten Frenzl  from Deutschland (CC BY 2.0), Moon crater Clavisus 13012020 - Flickr - cast",
+          "Campbell et al. 2023 (CC BY 4.0), Chang.eBooster.LunarImpactCrater",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 1054,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1060,
+      "video_file_id": "BAACAgUAAxkDAAIEJGs2BJfutEr9mEfO-wbm6U1pR8-HAAJ-JgACx0yxVcPWVbEabew4PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2026-12-31T04:37:37+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIEIms18TKkJ4aeSr_zcXv4IaHbqiO3AALSIwACphOwVUXLyYAh57RqPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEIms18TKkJ4aeSr_zcXv4IaHbqiO3AALSIwACphOwVUXLyYAh57RqPQQ",
+      "video_run": "52913671458",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEJWs2BJgzfMOIZ4EGWe8GRp5MV9llAAJ_JgACx0yxVXWN-2k6Op0AAT0E",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEJms2BJrOtzSMYSJG2VUzsBTMSIM0AAKAJgACx0yxVVZAuy7XGcjpPQQ"
     }
   },
   "settings": {
