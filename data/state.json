@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818200,
-  "next_job_id": 67,
+  "next_job_id": 68,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -67,7 +67,8 @@
     "The ghost stars known as orphan stars",
     "The mystery of the Moon's dust levitation",
     "The mystery of the Moon's two different faces",
-    "The mystery of the Moon's seismic tremors"
+    "The mystery of the Moon's seismic tremors",
+    "The mystery of the Moon's 'lunar swirl' patterns"
   ],
   "slots_done": {
     "2026-12-25": [
@@ -101,7 +102,8 @@
       "15:10"
     ],
     "2026-12-31": [
-      "05:10"
+      "05:10",
+      "10:10"
     ]
   },
   "jobs": {
@@ -18381,10 +18383,72 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEGGs1vULU8FApHB-gerzwb71zpypuAAJHJwACphOoVckCgkAk8nvdPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEF2s1vUGLdtmoctLGDBzdKGLeJ2tEAAJGJwACphOoVdOH1jMyHpfAPQQ"
+    },
+    "67": {
+      "id": "67",
+      "status": "cloning",
+      "created": "2026-12-31T04:15:05+00:00",
+      "script": {
+        "topic": "The mystery of the Moon's 'lunar swirl' patterns",
+        "nearest": "The mystery of the Moon's two different faces",
+        "repeat": "no",
+        "titles": [
+          "চাঁদের পিঠে রহস্যময় আঁকিবুঁকি! এগুলো কী?",
+          "চাঁদের গায়ে কেন অদ্ভুত সাদা রঙের দাগ?",
+          "চাঁদের লুকানো রহস্য: চন্দ্র ঘূর্ণি বা লুনার সোয়ার্ল"
+        ],
+        "thumbnail_ideas": [
+          "Lunar Reiner Gamma swirl, bright patterns on grey moon surface, 'রহস্যময় আঁকিবুঁকি'",
+          "Moon surface close-up, high contrast swirls, 'চাঁদের সাদা দাগ'"
+        ],
+        "script": "চাঁদের ধূসর মরুভূমিতে হঠাৎ চোখে পড়ে অদ্ভুত উজ্জ্বল কিছু প্যাঁচানো দাগ। এই রহস্যময় আঁকিবুঁকিগুলো আসলে কী? এগুলো কি প্রাচীন কোনো এলিয়েন সভ্যতার নকশা নাকি মহাজাগতিক কোনো চিহ্ন? চাঁদের এই নকশাগুলোকে বিজ্ঞানীরা বলেন 'লুনার সোয়ার্ল' বা চন্দ্র ঘূর্ণি। এগুলো দেখতে অনেকটা বিশাল আঙুলের ছাপের মতো। কিছু কিছু ঘূর্ণি প্রায় ৫০ কিলোমিটার পর্যন্ত বিস্তৃত। আপনি যদি চাঁদের বুকে দাঁড়িয়ে এগুলো দেখতেন, তবে মনে হতো মাটির ওপর কেউ সাদা রঙের পশম বিছিয়ে রেখেছে। কিন্তু অবাক করা বিষয় হলো, এই দাগগুলোতে চাঁদের অন্য জায়গার তুলনায় পাথরের স্তর পাতলা নয়। তাহলে এগুলো কীভাবে তৈরি হলো? দীর্ঘদিন বিজ্ঞানীরা মনে করতেন এগুলো হয়তো ধূমকেতুর ধাক্কায় তৈরি। কিন্তু সাম্প্রতিক গবেষণায় বেরিয়ে এসেছে এক চমকপ্রদ তথ্য। চাঁদের নির্দিষ্ট কিছু জায়গায় মাটির নিচে লুকানো আছে শক্তিশালী চৌম্বক ক্ষেত্র। এই চৌম্বক ক্ষেত্রগুলো সূর্যের তেজস্ক্রিয় কণা থেকে চাঁদকে একটি ঢালের মতো রক্ষা করে। সূর্যের বাতাস যখন চাঁদের ধুলো বা রেগোলিথকে আঘাত করে, তখন সেখানে রাসায়নিক বিক্রিয়া ঘটে। ফলে সেই জায়গাটি ধীরে ধীরে গাঢ় রঙের হয়ে যায়। কিন্তু যে জায়গাগুলোতে চুম্বক সক্রিয়, সেখানে সূর্যরশ্মি পৌঁছাতে পারে না। ফলে ওই অংশটুকু সবসময় উজ্জ্বল বা নতুনের মতো থেকে যায়। অর্থাৎ, আপনি যে সাদা দাগগুলো দেখছেন, তা আসলে কয়েক কোটি বছর ধরে সূর্যের রোদে না পোড়া এক টুকরো সংরক্ষিত মাটি! এটি ঠিক যেন পুরোনো আসবাবের ওপর রাখা ডলি বা কাপড়ের মতো, যা সরিয়ে ফেললে নিচের অংশটি নতুনের মতোই ঝকঝকে থাকে। তবে এই চৌম্বক ক্ষেত্রগুলো কেন বা কীভাবে তৈরি হলো, তা এখনো পুরোপুরি নিশ্চিত নয়। একদল বিজ্ঞানীর মতে, এগুলো প্রাচীন আগ্নেয়গিরির নিচে থাকা ম্যাগমা ঠান্ডা হওয়ার সময় তৈরি হয়েছিল। আবার অনেকের মতে, বড় কোনো গ্রহাণুর আঘাতের ফলে স্থানীয়ভাবে চৌম্বক আবেশ তৈরি হয়েছে। এই দাগগুলো আমাদের জানায়, চাঁদ মৃত মনে হলেও ভেতরে এর রহস্য এখনো ফুরিয়ে যায়নি। ভবিষ্যতে মহাকাশচারীরা যখন এই ঘূর্ণিগুলোর কাছে যাবেন, তখন হয়তো আমরা জানতে পারব মহাজাগতিক এই চুম্বকগুলো কীভাবে চাঁদের চেহারা বদলে দিয়েছে। এই রহস্যময় দাগগুলো দেখে আপনার কী মনে হয়, এগুলো কি শুধুই প্রাকৃতিক নাকি আরও গভীরে কিছু আছে?",
+        "description": "চাঁদের বুকে থাকা রহস্যময় লুনার সোয়ার্ল বা চন্দ্র ঘূর্ণিগুলো কীভাবে তৈরি হয়েছে তা ব্যাখ্যা করা হয়েছে এই ভিডিওতে। সূর্যের তেজস্ক্রিয় কণা এবং চাঁদের চৌম্বক ক্ষেত্রের পারস্পরিক ক্রিয়া কীভাবে এই অদ্ভুত প্যাটার্ন তৈরি করে, তা সহজ ভাষায় তুলে ধরা হয়েছে।",
+        "tags": [
+          "Moon",
+          "Space Mystery",
+          "Lunar Swirls",
+          "Astronomy Bangla",
+          "চাঁদ",
+          "মহাকাশ বিজ্ঞান",
+          "মহাকাশ",
+          "বিজ্ঞান",
+          "Lunar Science",
+          "Moon Facts"
+        ],
+        "image_queries": [
+          "Moon surface",
+          "Reiner Gamma lunar swirl",
+          "Moon crater",
+          "Space dust",
+          "Solar wind illustration",
+          "Magnetic field lines",
+          "Moon rock regolith",
+          "Sun rays",
+          "Old furniture vintage",
+          "Lunar volcanic lava",
+          "Asteroid impact crater",
+          "Astronaut on Moon"
+        ],
+        "title": "চাঁদের পিঠে রহস্যময় আঁকিবুঁকি! এগুলো কী?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lunar_swirls",
+          "https://en.wikipedia.org/wiki/Jupiter"
+        ]
+      },
+      "script_msg_id": 1054,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-31T04:15:07+00:00"
+      }
     }
   },
   "settings": {
     "voice_model": "ft"
   },
-  "learned": 739974
+  "learned": 739981
 }
