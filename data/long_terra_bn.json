@@ -19,14 +19,14 @@
  "jobs": {
   "L1": {
    "id": "L1",
-   "status": "building",
+   "status": "waiting",
    "day": "2027-01-03",
    "topic": "Coober Pedy",
    "article": "Coober Pedy",
    "title": "কুবার পেডি: মাটির নিচের আস্ত এক শহর",
    "why": "মরুভূমির অসহ্য উত্তাপ থেকে বাঁচতে একটি গোটা শহরের মানুষ কেন চার্চ, হোটেল ও বাড়িঘর মাটির নিচে তৈরি করল?",
    "score": 8.1,
-   "stage": "2026-12-31T15:00:04+00:00",
+   "stage": "2026-12-31T21:38:27+00:00",
    "tries": 0,
    "voice": {
     "file_id": "CQACAgUAAxkDAAICEWs2Zl90ep5pe0KLyi0ZBEv1VNx-AAKHKwACNP64VTASLSXnD9c7PQQ",
@@ -38,7 +38,11 @@
      510.038
     ],
     "seconds": 625.174063
-   }
+   },
+   "video_run": "52986428946",
+   "message": 540,
+   "thumb": "BQACAgUAAxkDAAICFGs2y0U01EdTL4kh6lfN9ezRzZ0AA34sAAI0_rhViZGpwudi8fQ9BA",
+   "seconds": 634
   },
   "L2": {
    "id": "L2",
