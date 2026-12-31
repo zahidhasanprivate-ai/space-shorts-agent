@@ -18736,7 +18736,7 @@
     },
     "68": {
       "id": "68",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T09:17:00+00:00",
       "script": {
         "topic": "Verona Rupes: The tallest cliff in the solar system on Miranda",
@@ -18783,18 +18783,405 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Verona_Rupes",
           "https://en.wikipedia.org/wiki/Miranda_(moon)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "সম্ভবত সৌরজগতের সবচেয়ে উঁচু খাদের কিনারা থেকে লাফ দিলে",
+            "query": "Verona Rupes cliff",
+            "other": "Miranda moon surface",
+            "view": "reveal",
+            "pace": "fast",
+            "mark": "down",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "১২ মিনিট",
+            "label": "পতনের সময়",
+            "on": [
+              "১২",
+              "মিনিট"
+            ],
+            "say": "আপনি প্রায় বারো মিনিট ধরে শূন্যে ভেসে নিচে পড়তে থাকবেন।"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু প্রশ্ন হলো, এভারেস্টের চেয়েও দ্বিগুণের বেশি গভীর এই গিরিখাত কীভাবে জন্ম নিল,",
+            "query": "Mount Everest aerial",
+            "other": "Himalaya mountain ridge",
+            "view": "wide",
+            "pace": "fast",
+            "mark": "question",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "আর এত উঁচু থেকে পড়েও মানুষ বেঁচে থাকা কি আসলেই সম্ভব?",
+            "query": "astronaut spacewalk earth",
+            "other": "astronaut zero gravity",
+            "view": "close",
+            "pace": "fast",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "uranus",
+            "say": "ইউরেনাসের বরফে ঢাকা অদ্ভুত এক চাঁদ হলো মিরান্ডা।"
+          },
+          {
+            "type": "footage",
+            "say": "উনিশশো ছিয়াশি সালে ভয়জার দুই মহাকাশযান এর পাশ দিয়ে যাওয়ার সময় বিজ্ঞানীরা স্তম্ভিত হয়ে যান।",
+            "query": "Voyager 2 spacecraft",
+            "label": "ভয়েজার ২",
+            "other": "Voyager probe space",
+            "view": "follow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "মিরান্ডার বুকে দেখা যায় ভেরোনা রুপিস নামের মহাদানবীয় খাড়া দেয়াল,",
+            "query": "Verona Rupes Miranda",
+            "label": "ভেরোনা রুপিস",
+            "other": "Miranda moon Voyager",
+            "view": "wide",
+            "pace": "slow",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "height",
+            "ref_value": 8.8,
+            "ref_display": "৮.৮ কিমি",
+            "ref_label": "এভারেস্ট",
+            "value": 20.0,
+            "display": "২০ কিমি",
+            "label": "ভেরোনা রুপিস",
+            "on": [
+              "সর্বোচ্চ",
+              "বিশ"
+            ],
+            "say": "যার সর্বোচ্চ উচ্চতা প্রায় বিশ কিলোমিটার।"
+          },
+          {
+            "type": "footage",
+            "say": "সাধারণ যাত্রীবাহী বিমান মাটি থেকে যে উচ্চতায় ওড়ে,",
+            "query": "commercial airliner cruising",
+            "other": "passenger plane clouds",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "বিমান ওড়ার উচ্চতা",
+                "display": "১০ কিমি"
+              },
+              {
+                "text": "ভেরোনা রুপিস তলা",
+                "display": "২০ কিমি"
+              }
+            ],
+            "on": [
+              "দ্বিগুণ",
+              "গভীর"
+            ],
+            "say": "এটি তার দ্বিগুণ গভীর এক অতল গহ্বর।"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "মাউন্ট এভারেস্ট",
+                "value": 8.8,
+                "display": "৮.৮ কিমি"
+              },
+              {
+                "label": "দুইটি এভারেস্ট",
+                "value": 17.6,
+                "display": "১৭.৬ কিমি"
+              },
+              {
+                "label": "ভেরোনা রুপিস",
+                "value": 20.0,
+                "display": "২০ কিমি"
+              }
+            ],
+            "say": "আমাদের পৃথিবীর সর্বোচ্চ শৃঙ্গ মাউন্ট এভারেস্টকে এই খাদের তলায় বসিয়ে দিলে তার ওপর আরও একটি আস্ত এভারেস্ট অনায়াসে এঁটে যাবে।"
+          },
+          {
+            "type": "footage",
+            "say": "এত বিশাল উচ্চতা সত্ত্বেও সেখানে পতনটি এত ধীরগতির কেন?",
+            "query": "cliff edge vertigo",
+            "other": "canyon cliff drop",
+            "view": "top",
+            "mark": "question",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "এর কারণ লুকিয়ে আছে মিরান্ডার ভরে।",
+            "query": "Miranda moon Voyager",
+            "other": "Miranda full disk",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "ঢাকা পঞ্চগড়",
+                "icon": "🏙️"
+              },
+              {
+                "text": "মিরান্ডার ব্যাস",
+                "body": "asteroid"
+              }
+            ],
+            "on": [
+              "চারশত",
+              "ঢাকা"
+            ],
+            "say": "এই উপগ্রহটি চওড়ায় মাত্র চারশত সত্তর কিলোমিটার, যা আমাদের ঢাকা থেকে পঞ্চগড়ের দূরত্বের সমান।"
+          },
+          {
+            "type": "explain",
+            "show": "share",
+            "value": 1.0,
+            "display": "১%",
+            "label": "মহাকর্ষ বল",
+            "on": [
+              "আসলে",
+              "এক"
+            ],
+            "say": "এত ছোট আর হালকা বরফের তৈরি হওয়ায় এর মহাকর্ষ শক্তি আসলে পৃথিবীর এক শতাংশেরও কম।"
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীতে কোনো বস্তু ওপর থেকে পড়লে তা প্রতি সেকেন্ডে তীব্র গতি বাড়ায়।",
+            "query": "skydiver free fall",
+            "other": "free fall parachute",
+            "view": "follow",
+            "pace": "fast",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "মিরান্ডার দুর্বল টান আপনাকে এক টুকরো পালকের মতো আলতো করে নিচের দিকে টানবে।",
+            "query": "feather falling slow",
+            "other": "feather floating air",
+            "view": "close",
+            "pace": "slow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "বিশ হাজার মিটার নিচে নামতে আপনার সময় লাগবে প্রায় বারো মিনিট,",
+            "value": "২০,০০০ মিটার",
+            "on": [
+              "বিশ"
+            ],
+            "query": "deep canyon descent",
+            "other": "giant crevasse ice",
+            "view": "reveal",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "যা একটি ছোটখাটো বাসের ভ্রমণের সমান!",
+            "query": "bus travel highway",
+            "other": "commuter bus road",
+            "view": "follow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে কোনো বায়ুমণ্ডল নেই, যার ফলে বাতাসের ঘর্ষণ আপনাকে পুড়িয়ে মারবে না।",
+            "query": "meteor burning atmosphere",
+            "other": "reentry fireball space",
+            "view": "wide",
+            "mark": "cross",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "দ্রুতগামী ট্রেন",
+                "icon": "🚄"
+              },
+              {
+                "text": "পতনের গতি",
+                "icon": "🧑‍🚀"
+              }
+            ],
+            "on": [
+              "সর্বোচ্চ",
+              "ট্রেনের"
+            ],
+            "say": "নিচে আছড়ে পড়ার আগমুহূর্তে আপনার সর্বোচ্চ গতি দাঁড়াবে ঘণ্টায় মাত্র দুইশত কিলোমিটার, যা পৃথিবীর একটি দ্রুতগামী ট্রেনের সমান।"
+          },
+          {
+            "type": "footage",
+            "say": "তাই উন্নত কোনো এয়ারব্যাগ কিংবা পিঠের থ্রাস্টার থাকলে",
+            "query": "astronaut jetpack propulsion",
+            "other": "manned maneuvering unit",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "এই দানবীয় খাদে পড়েও একজন মানুষ অক্ষত বেঁচে ফিরতে পারবে।",
+            "query": "astronaut standing moon",
+            "other": "astronaut surface walking",
+            "view": "wide",
+            "mark": "check",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "এত ছোট্ট এক চাঁদে এমন আকাশছোঁয়া গিরিখাত তৈরি হলো কীভাবে?",
+            "query": "Verona Rupes fault",
+            "other": "Miranda geology scarp",
+            "view": "close",
+            "mark": "question",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "uranus",
+            "say": "বিজ্ঞানীদের অনুমান, অতীতে এর পেছনের কারিগর ছিল গ্রহ ইউরেনাস।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "uranus",
+            "orbiter": "asteroid",
+            "say": "ইউরেনাসের দানবীয় মহাকর্ষ বল মিরান্ডাকে অতীতে প্রচণ্ডভাবে মোচড় দিত।"
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "মহাকর্ষীয় টান",
+                "icon": "🪐"
+              },
+              {
+                "text": "অভ্যন্তরীণ ঘর্ষণ",
+                "icon": "⚡"
+              },
+              {
+                "text": "উত্তপ্ত তরল সাগর",
+                "icon": "🔥"
+              }
+            ],
+            "on": [
+              "সেই",
+              "ভেতরের",
+              "তরল"
+            ],
+            "say": "সেই মোচড়ের ঘর্ষণে ভেতরের বরফ তাপে গলে উত্তপ্ত তরল সাগরে রূপ নিয়েছিল বলে ধারণা।"
+          },
+          {
+            "type": "footage",
+            "say": "সেই গলিত হালকা বরফ যখন ওপরের দিকে তীব্র চাপে উঠে আসে,",
+            "query": "ice geyser cryovolcano",
+            "other": "ice fissure steam",
+            "view": "close",
+            "pace": "fast",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "তখন ওপরের শক্ত ভূত্বক ফেটে চৌচির হয়ে যায়।",
+            "query": "glacier ice crack",
+            "other": "iceberg splitting break",
+            "view": "wide",
+            "mark": "warning",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে ভূত্বকের একটি বিশাল পাথুরে বরফের খণ্ড সোজা নিচের দিকে ধসে গিয়ে সৃষ্টি করে এই খাড়া খাদ।",
+            "query": "calving glacier collapse",
+            "other": "ice cliff collapse",
+            "view": "reveal",
+            "mark": "down",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "asteroid",
+            "say": "বিজ্ঞানীদের অন্য একটি ধারণা হলো, কোনো প্রাচীন সংঘর্ষে চাঁদটি ভেঙে টুকরো হয়ে আবার জোড়া লাগার সময় এই দানবীয় খাদ গঠিত হয়েছিল।"
+          },
+          {
+            "type": "footage",
+            "query": "dark canyon drop",
+            "other": "steep cliff precipice",
+            "view": "top",
+            "pace": "slow",
+            "mark": "question",
+            "body": "uranus",
+            "say": "এমন গা ছমছমে রূপকথার খাদের কিনারে দাঁড়ালে আপনি কি বারো মিনিটের সেই মরণঝাঁপ দিতে চাইবেন?"
+          }
+        ],
+        "thumbnail": {
+          "text": "১২ মিনিটের মরণঝাঁপ!",
+          "badge": "২০ কিমি গভীর!",
+          "body": "uranus",
+          "strong": "মরণঝাঁপ!",
+          "picture": "Verona Rupes Miranda"
+        },
+        "thumbnail2": {
+          "text": "এভারেস্টের দ্বিগুণ গভীর খাদ!",
+          "badge": "১২ মিনিট পতন!",
+          "body": "asteroid",
+          "strong": "দ্বিগুণ",
+          "picture": "Miranda moon Uranus"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Ascending the Vale",
+        "credits": [
+          "Portraits du Monde (CC BY 3.0), Mount Everest from a plane.webm",
+          "The original uploader was  Daniel  at  E (CC BY 2.0), Mt Everest Aerial",
+          "Jorge Láscar  from Australia (CC BY 2.0), Qantas Airbus A380 (5478680641)",
+          "The Coaster Scoop (CC BY 4.0), Giant Drop FREEFALL TOWER - Tallest Ride in Southern Hemisphere - Drea",
+          "3sat/nano/mobyDOK/Alexander Lahl/Max Mönch/Jean Schablin/Robert Coellen/Mirko Tr (CC BY 4.0), Warum schmilzt das Schelfeis?.webm",
+          "Shoka95 (CC BY 3.0), Everest April 18th 2014 Massive Avalanche Sweeps.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 1067,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1071,
+      "video_file_id": "BAACAgUAAxkDAAIEL2s2TmjIe2EE4tx_DiP0Hk9FA2zNAAJ0JQACx0y5VVCPkdm357MaPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-31T09:17:02+00:00"
-      }
+        "requested": "2026-12-31T09:17:02+00:00",
+        "file_id": "CQACAgUAAxkDAAIELWs2M8kmaPAoyqxp5TlT8p8LeqvgAAIJJQACx0y5VVIonIu2UqAlPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIELWs2M8kmaPAoyqxp5TlT8p8LeqvgAAIJJQACx0y5VVIonIu2UqAlPQQ",
+      "video_run": "52951506897",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEMGs2Tml2_2XCJ2zB9buw_zGf9ui-AAJ1JQACx0y5VchqrfQuDYgDPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEMWs2Tmv92AJkchlpz5VgZQrgeSLXAAJ2JQACx0y5VW2gW_bNRVvVPQQ"
     }
   },
   "settings": {
