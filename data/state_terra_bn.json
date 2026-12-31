@@ -14615,7 +14615,7 @@
     },
     "47": {
       "id": "47",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T08:47:46+00:00",
       "script": {
         "topic": "Whittier Alaska One Building Town",
@@ -14662,18 +14662,429 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Whittier,_Alaska",
           "https://en.wikipedia.org/wiki/Buckner_Building"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি পুরো শহরের সব মানুষ যদি",
+            "query": "Begich Towers winter",
+            "other": "snowy residential building",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "বাইরের বাতাস স্পর্শ না করে",
+            "shot": "ice"
+          },
+          {
+            "type": "footage",
+            "say": "একই ছাদের নিচে সারাজীবন কাটিয়ে দেয়,",
+            "query": "Begich Towers aerial",
+            "other": "large isolated building",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কেমন লাগবে?",
+            "query": "Whittier Alaska winter",
+            "other": "snowbound remote town",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "আলাস্কার তুষারাবৃত দুর্গম উপত্যকার হুইটিয়ার শহরের",
+            "shot": "globe",
+            "lat": 60.7731,
+            "lon": -148.6839,
+            "label": "হুইটিয়ার শহর"
+          },
+          {
+            "type": "footage",
+            "say": "প্রায় তিনশত বাসিন্দা কেন নিজেদের",
+            "query": "Whittier Alaska harbor",
+            "other": "cold harbor village",
+            "view": "wide",
+            "value": "৩০০ বাসিন্দা",
+            "on": [
+              "তিনশত"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চৌদ্দ তলা একটিমাত্র ভবনের ভেতর আজীবন বন্দি করে রেখেছেন?",
+            "query": "Begich Towers exterior",
+            "other": "fourteen story building",
+            "view": "reveal",
+            "value": "১৪ তলা ভবন",
+            "on": [
+              "চৌদ্দ"
+            ],
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "চারপাশে খাড়া পাথুরে পাহাড় আর",
+            "shot": "mountain"
+          },
+          {
+            "type": "footage",
+            "say": "হিমশীতল সমুদ্রের খাঁড়িতে ঘেরা এই অদ্ভুত শহরে যাওয়ার পথটি চরম রোমাঞ্চকর।",
+            "query": "Prince William Sound",
+            "other": "Alaskan icy fjord",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাইরের পৃথিবী থেকে সেখানে পৌঁছানোর একমাত্র সড়কপথ হলো",
+            "query": "Anton Anderson tunnel",
+            "other": "mountain tunnel entrance",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পাহাড়ের ভেতর দিয়ে যাওয়া চার কিলোমিটার দীর্ঘ একটি একমুখী অন্ধকার সুরঙ্গ।",
+            "query": "dark tunnel interior",
+            "other": "single lane tunnel",
+            "view": "follow",
+            "value": "৪ কিমি",
+            "on": [
+              "চার"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই সুরঙ্গটি লম্বায় প্রায় চল্লিশটি ফুটবল মাঠের সমান,",
+            "show": "times",
+            "value": 40.0,
+            "display": "৪০টি মাঠ",
+            "ref_label": "ফুটবল মাঠ",
+            "label": "সুরঙ্গের দৈর্ঘ্য",
+            "on": [
+              "চল্লিশটি",
+              "মাঠের"
+            ],
+            "icon": "⚽"
+          },
+          {
+            "type": "explain",
+            "say": "যা সাধারণ বাসে পার হতে প্রায় দশ মিনিট সময় লাগে।",
+            "show": "clock",
+            "display": "১০ মিনিট",
+            "label": "সুরঙ্গ পার হতে",
+            "on": [
+              "সাধারণ",
+              "দশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সুরঙ্গটি ট্রেনের বগির মতোই সংকীর্ণ হওয়ায়",
+            "query": "tunnel railway tracks",
+            "other": "narrow tunnel road",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে প্রতি আধা ঘণ্টা পর পর গাড়ির চলার দিক বদলে দেওয়া হয়।",
+            "query": "cars exiting tunnel",
+            "other": "tunnel traffic light",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "রাত সাড়ে দশটা বাজলেই সুরঙ্গের ভারী লোহার দরজা শক্তভাবে তালাবন্ধ করে রাখা হয়।",
+            "query": "heavy tunnel gate",
+            "other": "metal gate closed",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তখন হঠাৎ কোনো তীব্র বিপদ ঘটলেও",
+            "query": "blizzard night road",
+            "other": "snowstorm night mountain",
+            "view": "wide",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পরের দিন সকাল না হওয়া পর্যন্ত শহরের বাইরে কোনো হাসপাতালে যাওয়ার উপায় থাকে না।",
+            "query": "ambulance in snowstorm",
+            "other": "blocked snowy road",
+            "view": "reveal",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই চরম বিচ্ছিন্নতার আসল কারণটি লুকিয়ে আছে অঞ্চলটির হিংস্র জলবায়ুর এক জটিল নিয়মে।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "উষ্ণ সাগর বাষ্প",
+                "icon": "🌊"
+              },
+              {
+                "text": "পাহাড়ি হিমবাতাস",
+                "icon": "🏔️"
+              },
+              {
+                "text": "দানবীয় তুষারপাত",
+                "icon": "❄️"
+              }
+            ],
+            "on": [
+              "চরম",
+              "হিংস্র",
+              "জটিল"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "শীতকালে এখানকার সাগরের উষ্ণ আর্দ্র বাষ্প",
+            "query": "ocean sea smoke",
+            "other": "fog over water",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আলাস্কার তীব্র বরফশীতল পাহাড়ি বাতাসের ধাক্কা খায়।",
+            "query": "snow blowing mountains",
+            "other": "cold mountain gale",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "বাতাস ঠান্ডা হতেই জলীয় বাষ্প ঘনীভূত হয়ে দ্রুত জমাট বাঁধে",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "জলীয় বাষ্প",
+            "to_label": "বরফ স্ফটিক",
+            "on": [
+              "বাতাস",
+              "জমাট"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এবং আকাশ থেকে সাদা দানবের মতো অবিশ্রান্ত বরফ পড়তে থাকে।",
+            "query": "heavy snowfall blizzard",
+            "other": "extreme snow fall",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বছরে সেখানে প্রায় দশ মিটার পুরু বরফ জমা হয়,",
+            "query": "deep snow wall",
+            "other": "massive snow accumulation",
+            "view": "reveal",
+            "value": "১০ মিটার বরফ",
+            "on": [
+              "দশ"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "যা একটি তিন তলা ভবনের সমান উঁচু।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "একই সাথে সমুদ্র থেকে ছুটে আসে ঘণ্টায় প্রায় একশো কিলোমিটার গতির প্রাণঘাতী তুষারঝড়।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এমন ঝড়ের মাঝে আপনি যদি এক কাপ গরম চা হাতে বাইরে দাঁড়ান,",
+            "query": "snowstorm blowing violently",
+            "other": "blizzard whiteout wind",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাতাসের টানে চায়ের কাপসহ আপনি নিজেই শূন্যে ছিটকে পড়বেন।",
+            "query": "hurricane force blizzard",
+            "other": "gale force winter",
+            "view": "wide",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "হিমাঙ্কের বিশ ডিগ্রি নিচের এই প্রচণ্ড ঠান্ডায়",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 0.0,
+            "ref_display": "০° সে",
+            "ref_label": "হিমাঙ্ক",
+            "value": -20.0,
+            "display": "-২০° সে",
+            "label": "হুইটিয়ার শীত",
+            "on": [
+              "হিমাঙ্কের",
+              "বিশ"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "খোলা চামড়ায় রক্ত চলাচল বন্ধ হয়ে মাত্র দশ মিনিটে তীব্র ফ্রস্টবাইট শুরু হয়।",
+            "show": "clock",
+            "display": "১০ মিনিট",
+            "label": "ফ্রস্টবাইটের ঝুঁকি",
+            "on": [
+              "খোলা",
+              "দশ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির এই চরম প্রতিকূলতা থেকে বাঁচতেই",
+            "query": "alaska winter blizzard",
+            "other": "subzero winter storm",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "body",
+            "say": "১৯৫৭ সালে নির্মিত 'বেগিচ টাওয়ার্স' নামের ভবনে সবাই একসঙ্গে আবাস গড়ে তোলেন।",
+            "query": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "কংক্রিটের ঘন দেয়াল বাইরের হিমশীতল বাতাস আটকে ঘরের ভেতরের উষ্ণতাকে দীর্ঘক্ষণ ধরে রাখে।",
+            "show": "forces",
+            "in_label": "বাইরের হিমবাতাস",
+            "out_label": "ভেতরের উষ্ণতা",
+            "wins": "out",
+            "on": [
+              "কংক্রিটের",
+              "উষ্ণতাকে"
+            ],
+            "icon": "🏢"
+          },
+          {
+            "type": "footage",
+            "say": "বাসিন্দাদের দৈনন্দিন জীবনের কোনো প্রয়োজনেই এখন আর কাউকে বরফের মাঝে পা ফেলতে হয় না।",
+            "query": "deep snow outdoors",
+            "other": "snow drifts building",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "লিফটে চড়েই ভবনের ভেতর তারা পেয়ে যান মুদি দোকান, ডাকঘর, পুলিশ ফাঁড়ি, চিকিৎসা কেন্দ্র এমনকি প্রার্থনালয়ও।",
+            "query": "apartment building hallway",
+            "other": "indoor building corridor",
+            "view": "follow",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "স্কুলপড়ুয়া ছোট শিশুরা ক্লাসে যাওয়ার জন্য ভবনের নিচতলার সাথে যুক্ত একটি ভূগর্ভস্থ সুরঙ্গ পথ ব্যবহার করে।",
+            "query": "underground pedestrian tunnel",
+            "other": "indoor basement walkway",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাইরে যখন বরফের তাণ্ডব চলে, ভবনের ভেতরে সবাই একটি উষ্ণানুরাগী পরিবারের মতো শান্তিতে দিন কাটায়।",
+            "query": "warm cozy apartment",
+            "other": "window snow outside",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাইরের জগতের কোনো ছোঁয়া ছাড়া এমন এক ভবনের ভেতরে পুরো জীবন কাটিয়ে দিতে আপনার কেমন লাগতো?",
+            "query": "Begich Towers Whittier",
+            "other": "isolated town building",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "এক ভবনে পুরো শহর!",
+          "badge": "১০ মিটার বরফ!",
+          "body": "earth",
+          "strong": "শহর",
+          "picture": "Begich Towers building"
+        },
+        "thumbnail2": {
+          "text": "এক ভবনেই আজীবন বন্দি!",
+          "badge": "৩০০ বাসিন্দা!",
+          "body": "earth",
+          "strong": "বন্দি",
+          "picture": "Whittier Alaska winter"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Penumbra",
+        "credits": [
+          "Barbara Ann Spengler  from Arizona &amp; (CC BY 2.0), Alaska - Whittier - Begich Towers - May 2008 ",
+          "Quintin Soloviev (CC BY 4.0), Whittier, Alaska aerial view 2026",
+          "Frank Kovalchek (CC BY 2.0), The Alaska Railroad bringing a load of touris",
+          "Laura Alier (CC BY 4.0), Alaska Railroad in Whittier Alaska",
+          "Quintin Soloviev (CC BY 4.0), Begich Towers Condominium (Whittier, Alaska)",
+          "sf-dvs (CC BY 2.0), Begich Towers, 2019",
+          "Aerospectra (CC BY 4.0), A glimpse of light through darkness",
+          "Thomas Tolkien  from Scarborough, UK (CC BY 2.0), Blizzard",
+          "Pink Sherbet Photography  from USA (CC BY 2.0), Free snow blizzard with tree branches texture",
+          "Michael Pardo  from Niagara, Canada (CC BY 2.0), Fire and Ice (16677202315)",
+          "Arthur T. LaBar  from Central Kentucky,  (CC BY 2.0), Ground Blizzard - Flickr - Ted LaBar",
+          "Paxson Woelber (CC BY 2.0), Alaska Railroad (32032760291)",
+          "Jesselikeswx (CC BY 4.0), Blowing Snow in Milton, Florida.webm",
+          "Jessica Spengler (CC BY 2.0), Whittier, Alaska",
+          "Barbara Ann Spengler  from Arizona &amp; (CC BY 2.0), Back to Whittier...Sun is out...Water is Roug",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 520,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 524,
+      "video_file_id": "BAACAgUAAxkDAAICDGs2RwtYlxJLUMDKIv8uLXyo25MWAAJZKwACNP64VbvTQUa6QuysPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-31T08:47:48+00:00"
-      }
+        "requested": "2026-12-31T08:47:48+00:00",
+        "file_id": "CQACAgUAAxkDAAICCms2LFFUipVhVTd5DKUAAR72zVQyvwAC7yoAAjT-uFUm_wkPTZD9Aj0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICCms2LFFUipVhVTd5DKUAAR72zVQyvwAC7yoAAjT-uFUm_wkPTZD9Aj0E",
+      "video_run": "52947039744",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICDWs2RwxJHiRQtM7vPf_5lTwutL66AAJaKwACNP64VWn3qzczUg9UPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICDms2Rw5NhCLlCoY6wOqQ6LJtgOBbAAJbKwACNP64Vb_m0d_5TlvwPQQ"
     }
   },
   "learned": 739981,
