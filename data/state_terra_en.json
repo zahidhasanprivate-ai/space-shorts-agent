@@ -17082,7 +17082,7 @@
     },
     "49": {
       "id": "49",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T19:26:47+00:00",
       "script": {
         "topic": "Diomede Islands Date Line Border",
@@ -17129,18 +17129,492 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Diomede_Islands",
           "https://en.wikipedia.org/wiki/Little_Diomede_Island"
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You are standing on a freezing Alaskan beach,",
+            "query": "snowy shore pebbles",
+            "other": "arctic pebble beach",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "staring across a strip of water at a snow-covered cliff two point four miles away.",
+            "query": "distant sea cliff",
+            "other": "snowy island cliff",
+            "view": "reveal",
+            "value": "2.4 miles",
+            "on": [
+              "two"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "On that opposite cliff, the sun is shining on tomorrow.",
+            "query": "sunlit arctic bluff",
+            "other": "frozen sea bluff",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "How can two rocky islands sit close enough to see each other,",
+            "query": "Diomede Islands aerial",
+            "other": "arctic strait islands",
+            "view": "top",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "yet remain trapped twenty-one hours apart in time?",
+            "show": "clock",
+            "display": "21 hours",
+            "label": "time gap",
+            "on": [
+              "twenty-one",
+              "hours"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "These are the Diomede Islands,",
+            "shot": "globe",
+            "lat": 65.76,
+            "lon": -168.95,
+            "label": "Diomede Islands"
+          },
+          {
+            "type": "shot",
+            "say": "resting in the stormy waters of the Bering Strait between Alaska and Siberia.",
+            "shot": "ocean",
+            "look": "storm"
+          },
+          {
+            "type": "footage",
+            "say": "Little Diomede belongs to the United States,",
+            "query": "Little Diomede village",
+            "label": "Little Diomede",
+            "other": "arctic coastal settlement",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "while Big Diomede belongs to Russia.",
+            "query": "Big Diomede cliff",
+            "label": "Big Diomede",
+            "other": "rocky arctic island",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "The stretch of ocean separating them measures three point eight kilometers across.",
+            "show": "meter",
+            "what": "distance",
+            "value": 3.8,
+            "display": "3.8 km",
+            "label": "island gap",
+            "ref_value": 0.0,
+            "ref_display": "0 km",
+            "ref_label": "Little Diomede",
+            "on": [
+              "ocean",
+              "three"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That narrow gap is longer than a forty-minute neighborhood walk,",
+            "query": "walking snowy trail",
+            "other": "winter walking path",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "or forty football fields placed end to end.",
+            "show": "times",
+            "value": 40.0,
+            "display": "40 fields",
+            "ref_label": "football field",
+            "label": "island strait",
+            "on": [
+              "forty",
+              "fields"
+            ],
+            "icon": "🏈"
+          },
+          {
+            "type": "explain",
+            "say": "If you stand on the shoreline of Little Diomede on Thursday afternoon,",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Thursday PM",
+                "display": "Thursday",
+                "icon": "🇺🇸"
+              },
+              {
+                "text": "Friday AM",
+                "display": "Friday",
+                "icon": "🇷🇺"
+              }
+            ],
+            "on": [
+              "shoreline",
+              "Thursday"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "you can watch Russian watchtowers across the water",
+            "query": "arctic watchtower",
+            "other": "tundra observation tower",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "where Friday morning has already begun.",
+            "query": "arctic sunrise horizon",
+            "other": "polar morning sun",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Roaring arctic winds whip salt spray into your eyes,",
+            "query": "arctic blizzard coast",
+            "other": "stormy sea spray",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "freezing into frost on your eyelashes within seconds.",
+            "query": "frost forming ice",
+            "other": "freezing ice crystals",
+            "view": "close",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "In the dead of winter, ocean water turns into slush,",
+            "show": "particles",
+            "from": "liquid",
+            "to": "solid",
+            "kind": "water",
+            "from_label": "ocean water",
+            "to_label": "sea slush",
+            "on": [
+              "ocean",
+              "slush"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "crushing together into a solid bridge of sea ice between the two cliffs.",
+            "query": "pack ice pressure",
+            "other": "crushed sea ice",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "This temporal leap does not happen by magic,",
+            "shot": "ice"
+          },
+          {
+            "type": "explain",
+            "say": "but through geometry and human maps.",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Earth Rotation",
+                "display": "spin",
+                "icon": "🌍"
+              },
+              {
+                "text": "Solar Angle",
+                "display": "light",
+                "icon": "☀️"
+              },
+              {
+                "text": "Time Zones",
+                "display": "borders",
+                "icon": "🗺️"
+              }
+            ],
+            "on": [
+              "through",
+              "geometry",
+              "maps"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Earth spins like a giant carousel,",
+            "query": "spinning terrestrial globe",
+            "other": "rotating globe model",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "completing one full turn of three hundred sixty degrees every twenty-four hours.",
+            "show": "meter",
+            "what": "time",
+            "value": 24.0,
+            "display": "24 hrs",
+            "label": "full turn",
+            "ref_value": 0.0,
+            "ref_display": "0 hrs",
+            "ref_label": "start",
+            "on": [
+              "three",
+              "twenty-four"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Because of that spin, sunlight moves across the planet,",
+            "query": "day night terminator",
+            "other": "earth sunlight shadow",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "shifting solar time by one hour for every fifteen degrees of longitude.",
+            "items": [
+              {
+                "label": "15 deg",
+                "value": 1.0,
+                "display": "1 hr"
+              },
+              {
+                "label": "30 deg",
+                "value": 2.0,
+                "display": "2 hrs"
+              },
+              {
+                "label": "360 deg",
+                "value": 24.0,
+                "display": "24 hrs"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "To prevent calendars from tangling into endless confusion,",
+            "query": "vintage nautical charts",
+            "other": "antique navigation map",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "nations agreed to draw a line in the ocean where each calendar day officially starts and ends.",
+            "query": "nautical boundary buoy",
+            "other": "ocean border marker",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This International Date Line slices straight down the Bering Strait,",
+            "query": "Bering Strait aerial",
+            "label": "Bering Strait",
+            "other": "arctic strait aerial",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "slicing right between the two islands.",
+            "query": "Diomede Islands channel",
+            "other": "frozen sea passage",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Russia chose to tether Big Diomede to its easternmost military clock,",
+            "query": "military outpost snow",
+            "other": "arctic station snow",
+            "view": "reveal",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "while America locked Little Diomede to Alaskan time.",
+            "query": "Little Diomede houses",
+            "other": "arctic cliff village",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "That political choice stretches a twenty-one-hour canyon across a puddle of water.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Russian Side",
+                "display": "Tomorrow",
+                "icon": "🇷🇺"
+              },
+              {
+                "text": "American Side",
+                "display": "Today",
+                "icon": "🇺🇸"
+              }
+            ],
+            "on": [
+              "political",
+              "twenty-one-hour"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "When you look across the ice,",
+            "query": "sea ice ridge",
+            "other": "frozen strait ice",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "light takes only twelve microseconds to travel between the islands,",
+            "query": "arctic ice expanse",
+            "other": "flat sea ice",
+            "view": "close",
+            "value": "12 microseconds",
+            "on": [
+              "twelve"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "reaching your eyes almost instantly.",
+            "query": "sunlight on ice",
+            "other": "ice surface glare",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Yet that brief blink carries photons from a landscape living in the next day.",
+            "query": "arctic mirage horizon",
+            "other": "frozen horizon haze",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "If you were legally permitted to step across the winter ice,",
+            "query": "walking on sea ice",
+            "other": "trekking frozen ocean",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "twenty minutes of walking would throw your calendar forward by nearly an entire day.",
+            "show": "clock",
+            "display": "20 min",
+            "label": "ice walk",
+            "on": [
+              "twenty",
+              "walking"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Human borders carved the calendar,",
+            "query": "boundary marker arctic",
+            "other": "tundra border monument",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "turning this narrow arctic strait into the only place on Earth where you can literally see into the future.",
+            "query": "Diomede Islands winter",
+            "other": "twin frozen islands",
+            "view": "wide",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "Would you walk across that ice bridge into tomorrow?",
+            "shot": "ice",
+            "mark": "question"
+          }
+        ],
+        "thumbnail": {
+          "text": "LOOK INTO TOMORROW",
+          "badge": "21 hours apart!",
+          "body": "earth",
+          "strong": "TOMORROW",
+          "picture": "Diomede Islands"
+        },
+        "thumbnail2": {
+          "text": "TIME TRAVEL ON ICE",
+          "badge": "2.4 miles away!",
+          "body": "earth",
+          "strong": "TIME",
+          "picture": "Bering Strait ice"
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Willow and the Light",
+        "credits": [
+          "Bex Walton  from London, England (CC BY 2.0), The view west from Cabo Girão (52892772936)",
+          "Carlquist, Sherwin John, 1930-2021 (CC BY 4.0), (Landscape of eroding cliffs and distant ocea",
+          "USFWS Mountain-Prairie (CC BY 2.0), Walking Trail on Bowdoin NWR (13095610954)",
+          "---=XEON=--- (CC BY 3.0), Frozen Sea - panoramio",
+          "The National Guard (CC BY 2.0), U.S. Army and Canadian Soldiers during Guerri",
+          "Bering Land Bridge National Preserve (CC BY 2.0), Sea Ice Wedges (8287944603)",
+          "Bering Land Bridge National Preserve (CC BY 2.0), Reindeer Herd on Ikpek Beach (7726663570)",
+          "Christopher Michel (CC BY 2.0), Sea Ice (19433906738)",
+          "naql (CC BY 2.0), Little Diomede, Flickr",
+          "naql (CC BY 2.0), Little Diomede Sunrise, Flickr",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth",
+          "naql  from Kodiak, AK, US (CC BY 2.0), Little Diomede Island, Alaska, August 25, 201"
+        ],
+        "ai": 1,
+        "photo_sites": [
+          "Flickr"
         ]
       },
       "script_msg_id": 542,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 546,
+      "video_file_id": "BAACAgUAAxkDAAICIms23-fmppTkZBsap_rXPtGM3alUAAK1JwACJh24VRwuYXBgq7hJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-31T19:26:49+00:00"
-      }
+        "requested": "2026-12-31T19:26:49+00:00",
+        "file_id": "CQACAgUAAxkDAAICIGs2y4tIcufbrmTRUVx9EM5no3ZVAAKzJwACJh24VZhZzTGgdXO0PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICIGs2y4tIcufbrmTRUVx9EM5no3ZVAAKzJwACJh24VZhZzTGgdXO0PQQ",
+      "video_run": "53042641714",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICI2s23-iuGMCNvSfmdrO2YO11BEeFAAK2JwACJh24Vd9Kjffdgfs1PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICJGs23-q76B617WYKlKUq2eqwTx0IAAK3JwACJh24VTl8U3q9xNiZPQQ"
     }
   },
   "learned": 739981,
