@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235241,
-  "next_job_id": 49,
+  "next_job_id": 50,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -49,14 +49,10 @@
     "The Giant Ice Blades of the Atacama (Penitentes)",
     "The Plasma-Blasting Pistol Shrimp",
     "The Giant Floating Pumice Rafts of the Pacific",
-    "Mount Roraima's Isolated Ecosystem"
+    "Mount Roraima's Isolated Ecosystem",
+    "Diomede Islands Date Line Border"
   ],
   "slots_done": {
-    "2026-12-24": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-25": [
       "06:20",
       "11:20",
@@ -83,6 +79,9 @@
       "15:20"
     ],
     "2026-12-30": [
+      "14:20"
+    ],
+    "2026-12-31": [
       "14:20"
     ]
   },
@@ -17080,8 +17079,70 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICF2s1jX3pn4DKTR_Pc7JODJSd-auIAAJdKwACPOqpVXIb95xOjKh6PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICGGs1jX5EMGWwq8r1c8kyQyQWUprHAAJeKwACPOqpVdmi8XaSs3hkPQQ"
+    },
+    "49": {
+      "id": "49",
+      "status": "cloning",
+      "created": "2026-12-31T19:26:47+00:00",
+      "script": {
+        "topic": "Diomede Islands Date Line Border",
+        "nearest": "Baarle Enclaves Border Web",
+        "repeat": "no",
+        "titles": [
+          "Why Does Tomorrow Sit Two Point Four Miles Away?",
+          "These Two Islands Are Separated by 21 Hours",
+          "The Arctic Strait Where You Can See Tomorrow"
+        ],
+        "thumbnail_ideas": [
+          "Two snow-covered rocky islands separated by a narrow strip of sea ice, with the bold text 'YESTERDAY VS TOMORROW'.",
+          "A Russian military watchtower overlooking frozen sea ice toward an American island, with the bold text '21 HOURS APART'."
+        ],
+        "script": "You are standing on a freezing Alaskan beach, staring across a strip of water at a snow-covered cliff two point four miles away. On that opposite cliff, the sun is shining on tomorrow. How can two rocky islands sit close enough to see each other, yet remain trapped twenty-one hours apart in time? These are the Diomede Islands, resting in the stormy waters of the Bering Strait between Alaska and Siberia. Little Diomede belongs to the United States, while Big Diomede belongs to Russia. The stretch of ocean separating them measures three point eight kilometers across. That narrow gap is longer than a forty-minute neighborhood walk, or forty football fields placed end to end. If you stand on the shoreline of Little Diomede on Thursday afternoon, you can watch Russian watchtowers across the water where Friday morning has already begun. Roaring arctic winds whip salt spray into your eyes, freezing into frost on your eyelashes within seconds. In the dead of winter, ocean water turns into slush, crushing together into a solid bridge of sea ice between the two cliffs. This temporal leap does not happen by magic, but through geometry and human maps. Earth spins like a giant carousel, completing one full turn of three hundred sixty degrees every twenty-four hours. Because of that spin, sunlight moves across the planet, shifting solar time by one hour for every fifteen degrees of longitude. To prevent calendars from tangling into endless confusion, nations agreed to draw a line in the ocean where each calendar day officially starts and ends. This International Date Line slices straight down the Bering Strait, slicing right between the two islands. Russia chose to tether Big Diomede to its easternmost military clock, while America locked Little Diomede to Alaskan time. That political choice stretches a twenty-one-hour canyon across a puddle of water. When you look across the ice, light takes only twelve microseconds to travel between the islands, reaching your eyes almost instantly. Yet that brief blink carries photons from a landscape living in the next day. If you were legally permitted to step across the winter ice, twenty minutes of walking would throw your calendar forward by nearly an entire day. Human borders carved the calendar, turning this narrow arctic strait into the only place on Earth where you can literally see into the future. Would you walk across that ice bridge into tomorrow?",
+        "description": "Two rocky islands in the Bering Strait sit less than three miles apart, yet their clocks are separated by twenty-one hours. Discover how Earth's rotation and political borders turned this freezing channel into a real-life time bridge. Standing on one island allows you to look directly into tomorrow.",
+        "tags": [
+          "Diomede Islands",
+          "International Date Line",
+          "Bering Strait",
+          "Big Diomede",
+          "Little Diomede",
+          "geography mysteries",
+          "time zones",
+          "Earth science",
+          "Alaska",
+          "Siberia"
+        ],
+        "image_queries": [
+          "Little Diomede",
+          "Big Diomede",
+          "Bering Strait",
+          "Little Diomede village",
+          "sea ice",
+          "frozen ocean",
+          "globe rotation",
+          "world time zones",
+          "International Date Line",
+          "Bering Strait ice",
+          "arctic watchtower",
+          "Diomede Islands aerial"
+        ],
+        "title": "Why Does Tomorrow Sit Two Point Four Miles Away?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Diomede_Islands",
+          "https://en.wikipedia.org/wiki/Little_Diomede_Island"
+        ]
+      },
+      "script_msg_id": 542,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2026-12-31T19:26:49+00:00"
+      }
     }
   },
-  "learned": 739974,
+  "learned": 739981,
   "held": []
 }
