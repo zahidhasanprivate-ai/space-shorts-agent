@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818202,
-  "next_job_id": 68,
+  "next_job_id": 69,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -68,7 +68,8 @@
     "The mystery of the Moon's dust levitation",
     "The mystery of the Moon's two different faces",
     "The mystery of the Moon's seismic tremors",
-    "The mystery of the Moon's 'lunar swirl' patterns"
+    "The mystery of the Moon's 'lunar swirl' patterns",
+    "Verona Rupes: The tallest cliff in the solar system on Miranda"
   ],
   "slots_done": {
     "2026-12-25": [
@@ -103,7 +104,8 @@
     ],
     "2026-12-31": [
       "05:10",
-      "10:10"
+      "10:10",
+      "15:10"
     ]
   },
   "jobs": {
@@ -18731,6 +18733,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEJWs2BJgzfMOIZ4EGWe8GRp5MV9llAAJ_JgACx0yxVXWN-2k6Op0AAT0E",
       "thumb2_file_id": "BQACAgUAAxkDAAIEJms2BJrOtzSMYSJG2VUzsBTMSIM0AAKAJgACx0yxVVZAuy7XGcjpPQQ"
+    },
+    "68": {
+      "id": "68",
+      "status": "cloning",
+      "created": "2026-12-31T09:17:00+00:00",
+      "script": {
+        "topic": "Verona Rupes: The tallest cliff in the solar system on Miranda",
+        "nearest": "Olympus Mons: The giant volcano on Mars",
+        "repeat": "no",
+        "titles": [
+          "সম্ভবত সৌরজগতের সবচেয়ে উঁচু খাদ থেকে লাফ দিলে কী ঘটবে?",
+          "যে খাদ থেকে নিচে পড়তে প্রায় ১২ মিনিট সময় লাগতে পারে!",
+          "এভারেস্টের চেয়ে দ্বিগুণ গভীর খাদ ভেরোনা রুপিসের রহস্য"
+        ],
+        "thumbnail_ideas": [
+          "A tiny astronaut in a spacesuit standing on the sheer edge of a massive vertical ice cliff with Uranus glowing in the background. Text: ১২ মিনিটের পতন!",
+          "Massive cracked ice wall of Verona Rupes with an outline of Mount Everest placed inside to show depth. Text: এভারেস্টের দ্বিগুণ গভীর!"
+        ],
+        "script": "সম্ভবত সৌরজগতের সবচেয়ে উঁচু খাদের কিনারা থেকে লাফ দিলে আপনি প্রায় বারো মিনিট ধরে শূন্যে ভেসে নিচে পড়তে থাকবেন। কিন্তু প্রশ্ন হলো, এভারেস্টের চেয়েও দ্বিগুণের বেশি গভীর এই গিরিখাত কীভাবে জন্ম নিল, আর এত উঁচু থেকে পড়েও মানুষ বেঁচে থাকা কি আসলেই সম্ভব? ইউরেনাসের বরফে ঢাকা অদ্ভুত এক চাঁদ হলো মিরান্ডা। উনিশশো ছিয়াশি সালে ভয়জার দুই মহাকাশযান এর পাশ দিয়ে যাওয়ার সময় বিজ্ঞানীরা স্তম্ভিত হয়ে যান। মিরান্ডার বুকে দেখা যায় ভেরোনা রুপিস নামের মহাদানবীয় খাড়া দেয়াল, যার সর্বোচ্চ উচ্চতা প্রায় বিশ কিলোমিটার। সাধারণ যাত্রীবাহী বিমান মাটি থেকে যে উচ্চতায় ওড়ে, এটি তার দ্বিগুণ গভীর এক অতল গহ্বর। আমাদের পৃথিবীর সর্বোচ্চ শৃঙ্গ মাউন্ট এভারেস্টকে এই খাদের তলায় বসিয়ে দিলে তার ওপর আরও একটি আস্ত এভারেস্ট অনায়াসে এঁটে যাবে। এত বিশাল উচ্চতা সত্ত্বেও সেখানে পতনটি এত ধীরগতির কেন? এর কারণ লুকিয়ে আছে মিরান্ডার ভরে। এই উপগ্রহটি চওড়ায় মাত্র চারশত সত্তর কিলোমিটার, যা আমাদের ঢাকা থেকে পঞ্চগড়ের দূরত্বের সমান। এত ছোট আর হালকা বরফের তৈরি হওয়ায় এর মহাকর্ষ শক্তি আসলে পৃথিবীর এক শতাংশেরও কম। পৃথিবীতে কোনো বস্তু ওপর থেকে পড়লে তা প্রতি সেকেন্ডে তীব্র গতি বাড়ায়। মিরান্ডার দুর্বল টান আপনাকে এক টুকরো পালকের মতো আলতো করে নিচের দিকে টানবে। বিশ হাজার মিটার নিচে নামতে আপনার সময় লাগবে প্রায় বারো মিনিট, যা একটি ছোটখাটো বাসের ভ্রমণের সমান! সেখানে কোনো বায়ুমণ্ডল নেই, যার ফলে বাতাসের ঘর্ষণ আপনাকে পুড়িয়ে মারবে না। নিচে আছড়ে পড়ার আগমুহূর্তে আপনার সর্বোচ্চ গতি দাঁড়াবে ঘণ্টায় মাত্র দুইশত কিলোমিটার, যা পৃথিবীর একটি দ্রুতগামী ট্রেনের সমান। তাই উন্নত কোনো এয়ারব্যাগ কিংবা পিঠের থ্রাস্টার থাকলে এই দানবীয় খাদে পড়েও একজন মানুষ অক্ষত বেঁচে ফিরতে পারবে। এত ছোট্ট এক চাঁদে এমন আকাশছোঁয়া গিরিখাত তৈরি হলো কীভাবে? বিজ্ঞানীদের অনুমান, অতীতে এর পেছনের কারিগর ছিল গ্রহ ইউরেনাস। ইউরেনাসের দানবীয় মহাকর্ষ বল মিরান্ডাকে অতীতে প্রচণ্ডভাবে মোচড় দিত। সেই মোচড়ের ঘর্ষণে ভেতরের বরফ তাপে গলে উত্তপ্ত তরল সাগরে রূপ নিয়েছিল বলে ধারণা। সেই গলিত হালকা বরফ যখন ওপরের দিকে তীব্র চাপে উঠে আসে, তখন ওপরের শক্ত ভূত্বক ফেটে চৌচির হয়ে যায়। ফলে ভূত্বকের একটি বিশাল পাথুরে বরফের খণ্ড সোজা নিচের দিকে ধসে গিয়ে সৃষ্টি করে এই খাড়া খাদ। বিজ্ঞানীদের অন্য একটি ধারণা হলো, কোনো প্রাচীন সংঘর্ষে চাঁদটি ভেঙে টুকরো হয়ে আবার জোড়া লাগার সময় এই দানবীয় খাদ গঠিত হয়েছিল। এমন গা ছমছমে রূপকথার খাদের কিনারে দাঁড়ালে আপনি কি বারো মিনিটের সেই মরণঝাঁপ দিতে চাইবেন?",
+        "description": "ইউরেনাসের চাঁদ মিরান্ডায় অবস্থিত সৌরজগতের সম্ভাব্য সবচেয়ে উঁচু খাদ ভেরোনা রুপিসের উচ্চতা প্রায় ২০ কিলোমিটার পর্যন্ত হতে পারে। মাউন্ট এভারেস্টের দ্বিগুণেরও বেশি গভীর এই খাড়া গিরিখাত কীভাবে তৈরি হলো এবং এখান থেকে নিচে লাফ দিলে কী ঘটবে, জানুন এই ভিডিওতে। মহাকাশ বিজ্ঞানের চমকপ্রদ তথ্য নিয়ে বিস্তারিত আলোচনা করা হয়েছে।",
+        "tags": [
+          "Verona Rupes",
+          "Miranda Moon",
+          "Uranus",
+          "সৌরজগত",
+          "মহাকাশ বিজ্ঞান",
+          "Space Bengali",
+          "Astronomy Shorts",
+          "Tallest Cliff",
+          "Voyager 2",
+          "Bangla Space Video"
+        ],
+        "image_queries": [
+          "Miranda moon",
+          "Verona Rupes",
+          "Uranus",
+          "Mount Everest",
+          "Voyager 2",
+          "Miranda surface",
+          "canyon cliff",
+          "astronaut suit",
+          "bullet train",
+          "ice fissure",
+          "Uranus rings",
+          "deep space"
+        ],
+        "title": "সম্ভবত সৌরজগতের সবচেয়ে উঁচু খাদ থেকে লাফ দিলে কী ঘটবে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Verona_Rupes",
+          "https://en.wikipedia.org/wiki/Miranda_(moon)"
+        ]
+      },
+      "script_msg_id": 1067,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-31T09:17:02+00:00"
+      }
     }
   },
   "settings": {
