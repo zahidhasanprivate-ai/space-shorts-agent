@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818200,
+  "telegram_offset": 284818201,
   "next_job_id": 68,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -18021,7 +18021,7 @@
     },
     "66": {
       "id": "66",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T23:14:45+00:00",
       "script": {
         "topic": "The mystery of the Moon's seismic tremors",
@@ -18369,7 +18369,7 @@
       "script_msg_id": 1042,
       "video_msg_id": 1046,
       "video_file_id": "BAACAgUAAxkDAAIEFms1vUCAN4jKoMlM1Y8JFCAJE37GAAJFJwACphOoVQJS7ED4b7drPQQ",
-      "youtube_id": null,
+      "youtube_id": "oEk37kcc-Ho",
       "parts": [],
       "part_voices": {},
       "clone": {
