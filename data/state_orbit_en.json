@@ -16691,7 +16691,7 @@
     },
     "50": {
       "id": "50",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T04:19:22+00:00",
       "script": {
         "topic": "The mystery of the fast radio burst from the edge of the universe",
@@ -16738,18 +16738,267 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe",
           "https://en.wikipedia.org/wiki/The_Universe_(TV_series)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "radio telescope dish",
+            "view": "wide",
+            "say": "Imagine a radio signal so loud it could be heard across the entire universe, but it lasts for less than a thousandth of a second.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "1 ms",
+            "label": "Fast Radio Burst",
+            "say": "This is a Fast Radio Burst, or FRB."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "neutron_star",
+            "say": "What kind of monster in space could scream that loudly in such a tiny blink of an eye?"
+          },
+          {
+            "type": "footage",
+            "query": "camera flash bright",
+            "view": "close",
+            "say": "Imagine a camera flash going off.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "neutron_star",
+            "ratio": 10.0,
+            "small_label": "Flash",
+            "big_label": "FRB Wave",
+            "say": "It is bright, sharp, and gone before you can even blink."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "An FRB is like that flash, but for radio waves."
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 3.0,
+            "display": "3 days",
+            "ref_label": "1 millisecond",
+            "label": "Sun energy",
+            "say": "It releases as much energy in one millisecond as our Sun pours into space over three whole days.",
+            "icon": "☀️"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "galaxy",
+            "to": "earth",
+            "from_label": "Deep Space",
+            "to_label": "Earth",
+            "say": "This energy travels billions of light years across the dark void."
+          },
+          {
+            "type": "footage",
+            "query": "radio telescope antenna",
+            "view": "wide",
+            "say": "It eventually bumps into the big metal dishes of our telescopes on Earth.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": "universe",
+            "say": "These signals arrive from galaxies so far away that their light takes billions of years to reach us."
+          },
+          {
+            "type": "footage",
+            "query": "astronomy paper archive",
+            "view": "close",
+            "say": "For a long time, we were stumped.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Magnetar",
+                "body": "neutron_star"
+              },
+              {
+                "text": "Radio Burst",
+                "icon": "⚡"
+              }
+            ],
+            "say": "One idea is that these bursts come from magnetars."
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "London City",
+                "display": "50 km",
+                "icon": "🏙️",
+                "value": 50.0
+              },
+              {
+                "text": "Mass of Sun",
+                "display": "1 Sun",
+                "body": "sun",
+                "value": 100.0
+              }
+            ],
+            "say": "These are dead stars crushed down to the size of a city like London, but packed with the mass of a Sun."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "neutron_star",
+            "orbiter": "asteroid",
+            "say": "Because they are so small and dense, they spin incredibly fast, like a ballerina doing thousands of turns in one second."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "neutron_star",
+            "say": "Their magnetic fields are trillions of times stronger than Earth’s."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "asteroid",
+            "say": "This field is so intense it actually warps the structure of space itself."
+          },
+          {
+            "type": "shot",
+            "shot": "explosion",
+            "body": "neutron_star",
+            "say": "Sometimes, the crust of the magnetar snaps under this pressure."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "The snap releases a massive surge of energy that rips through the cosmos as a radio wave."
+          },
+          {
+            "type": "footage",
+            "query": "supernova remnant nebula",
+            "view": "wide",
+            "say": "You are seeing the death rattle of a star.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Parkes Observatory dish",
+            "view": "wide",
+            "say": "Every time a telescope catches one of these, we learn more about the invisible gas hidden between galaxies.",
+            "body": "earth",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "It acts like a cosmic flashlight, lighting up the deep dark space for us."
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 1000.0,
+            "display": "thousands",
+            "ref_label": "one day",
+            "label": "Daily bursts",
+            "say": "We now know that these bursts are happening thousands of times every single day.",
+            "icon": "⚡"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "neutron_star",
+            "orbiter": "earth",
+            "say": "If you were standing near one, the sheer radiation would be lethal instantly."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "neutron_star",
+            "to": "earth",
+            "from_label": "Magnetar",
+            "to_label": "Earth Safe",
+            "say": "Luckily, they are all far away, leaving us safe to study their secrets."
+          },
+          {
+            "type": "footage",
+            "query": "deep space stars wide",
+            "view": "wide",
+            "say": "Does this make you worry about what else might be out there in the dark?",
+            "body": "earth",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "COSMIC RADIO BURST",
+          "badge": "1 millisecond",
+          "body": "earth",
+          "strong": "BURST",
+          "picture": "radio telescope antenna"
+        },
+        "thumbnail2": {
+          "text": "SPACE SIGNAL MYSTERY",
+          "badge": "3 days sun energy",
+          "body": "neutron_star",
+          "strong": "MYSTERY",
+          "picture": "Parkes Observatory dish",
+          "scene": {
+            "shot": "magnetic",
+            "body": "neutron_star"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Penumbra",
+        "credits": [
+          "Marc Smith (CC BY 2.0), Radio telescope The Dish at Stanford Universi",
+          "Richard Porcas (CC BY 3.0), 300 foot Radio Telescope before collapsed",
+          "David McClenaghan,  CSIRO (CC BY 3.0), CSIRO ScienceImage 3663 The CSIRO Parkes radi",
+          "Shixart1985 (CC BY 2.0), A classic camera rests on a polished wooden t",
+          "Robert Ashworth (CC BY 2.0), An earlier version of the antennas at this ra",
+          "David Moore,  CSIRO (CC BY 3.0), CSIRO ScienceImage 1930 Austie Helm Mustering",
+          "division,  CSIRO (CC BY 3.0), CSIRO ScienceImage 2337 Sunset at The Dish",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 584,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 588,
+      "video_file_id": "BAACAgUAAxkDAAICTGs2BsnK7uMkT5BL22yQIyP_ycqNAAJWHgACOuqxVfiGKAPgvSyPPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-31T04:19:24+00:00"
-      }
+        "requested": "2026-12-31T04:19:24+00:00",
+        "file_id": "CQACAgUAAxkDAAICSms18PvxVOlFU9yBaYBxehLMa1QNAAKLKQACc2SoVRVfixBkOdmVPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICSms18PvxVOlFU9yBaYBxehLMa1QNAAKLKQACc2SoVRVfixBkOdmVPQQ",
+      "video_run": "52913421209",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICTWs2BsuPXpUJm76Vd2zG7eSz8nS-AAJXHgACOuqxVXppBaigb3PKPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICTms2BsyPDJrgPyIunyBONs-_RJaSAAJYHgACOuqxVUNQx_NpA45FPQQ"
     }
   },
   "reading": {
