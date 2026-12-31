@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818203,
-  "next_job_id": 69,
+  "next_job_id": 70,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -69,14 +69,10 @@
     "The mystery of the Moon's two different faces",
     "The mystery of the Moon's seismic tremors",
     "The mystery of the Moon's 'lunar swirl' patterns",
-    "Verona Rupes: The tallest cliff in the solar system on Miranda"
+    "Verona Rupes: The tallest cliff in the solar system on Miranda",
+    "Gravitational Lensing and Einstein Rings"
   ],
   "slots_done": {
-    "2026-12-25": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-26": [
       "06:10",
       "11:10",
@@ -106,6 +102,9 @@
       "05:10",
       "10:10",
       "15:10"
+    ],
+    "2027-01-01": [
+      "05:10"
     ]
   },
   "jobs": {
@@ -19147,6 +19146,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEMGs2Tml2_2XCJ2zB9buw_zGf9ui-AAJ1JQACx0y5VchqrfQuDYgDPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEMWs2Tmv92AJkchlpz5VgZQrgeSLXAAJ2JQACx0y5VW2gW_bNRVvVPQQ"
+    },
+    "69": {
+      "id": "69",
+      "status": "cloning",
+      "created": "2026-12-31T23:19:19+00:00",
+      "script": {
+        "topic": "Gravitational Lensing and Einstein Rings",
+        "nearest": "James Webb Space Telescope seeing the first galaxies",
+        "repeat": "no",
+        "titles": [
+          "মহাকাশে একই তারার ৪টি প্রতিচ্ছবি কেন দেখা যায়?",
+          "শূন্য মহাকাশ যেভাবে কাঁচের মতো আলোকে বাঁকিয়ে দেয়!",
+          "আইনস্টাইন রিং: মহাবিশ্বের সবচেয়ে অদ্ভুত দৃষ্টিবিভ্রম"
+        ],
+        "thumbnail_ideas": [
+          "A glowing golden Einstein Ring warping distant starlight in deep space with bold Bangla text 'আলো বাঁকছে!'",
+          "The iconic Einstein Cross with four sharp blue stars around a bright galaxy core and contrast Bangla text 'মহাজাগতিক লেন্স'"
+        ],
+        "script": "মহাকাশের একটি নির্দিষ্ট বিন্দুতে টেলিস্কোপ তাক করলে আপনি একই দূরবর্তী ছায়াপথের হুবহু চারটি প্রতিচ্ছবি ফুটে উঠতে দেখবেন, যেন শূন্য মহাশূন্যে কেউ অতিকায় চারটি আয়না বসিয়ে রেখেছে! আলো যেখানে সবসময় সোজা পথে চলে, সেখানে মহাশূন্যের শূন্য বুক কীভাবে পেছনের দৃশ্যকে কাঁচের লেন্সের মতো ভেঙে বাঁকিয়ে এক অদ্ভুত গোল বলয়ে রূপ দেয়? এই রহস্যের উত্তর লুকিয়ে আছে এমন এক নিয়মে, যা আমাদের চোখের দেখাকে সম্পূর্ণ উল্টে দেয়। আমরা জানি, ঘরের শান্ত বাতাসে এক কাপ গরম চা থেকে ধোঁয়া যেভাবে সোজা ওপরে ওঠে, মহাশূন্যে আলোর রশ্মিও ঠিক তেমনই সরলরেখায় ছুটে চলে। ১৯১৫ সালে বিজ্ঞানী অ্যালবার্ট আইনস্টাইন প্রমাণ করেন, মহাকাশ আসলে নিছক ফাঁকা জায়গা নয়; এটি একটি বিশাল অদৃশ্য রাবারের চাদরের মতো পাতা রয়েছে। একটি নরম বিছানার ওপর ভারী লোহার গোলক রাখলে তোশকটি যেমন নিচের দিকে দেবে যায়, মহাকাশের ভারী বস্তুগুলোও স্থান-কালকে ঠিক সেভাবেই বাঁকিয়ে গর্ত তৈরি করে। আমাদের সূর্য পৃথিবীর চেয়ে তিন লাখ গুণ ভারী হয়ে নিজের চারপাশে স্থানকে কিছুটা দোমড়ায়। কোনো গ্যালাক্সি ক্লাস্টারে যখন শত শত ছায়াপথ একসাথে জমা হয়, তাদের সম্মিলিত ওজন হয় সূর্যের চেয়ে শত ট্রিলিয়ন গুণ বেশি। মাউন্ট এভারেস্টের মতো কোটি কোটি পর্বত চূর্ণ করলেও এই দানবীয় ভরের সামান্য অংশের সমান হবে না। এই অকল্পনীয় ভরের চাপে চারপাশের মহাকাশের চাদরটি ভীষণভাবে দুমড়ে-মুচড়ে এক মহাজাগতিক খাদের সৃষ্টি করে। দূর কোনো ছায়াপথ থেকে ছুটে আসা আলো যখন সেই খাদের পাশ দিয়ে যায়, তখন সে সোজা পথে বেরিয়ে যেতে পারে না। আলো আসলে নিজের নিয়ম ভেঙে বাঁকে না; যে মহাকাশের পথ ধরে সে ছুটছে, সেই পথটিই বাঁকা হয়ে আলোটিকে পেঁচিয়ে দেয়। খাবার টেবিলের একটি গোল কাঁচের গ্লাসের তলা দিয়ে মোমবাতির দিকে তাকালে যেমন শিখাটি গোল চাকার মতো বেঁকে যায়, এখানেও ঘটে অবিকল সেই ঘটনা। সামনের ভারী গ্যালাক্সিটি একটি মহাজাগতিক আতশ কাঁচের মতো কাজ করে পেছনের আলোকে চতুর্দিক থেকে বাঁকিয়ে আমাদের দিকে কেন্দ্রীভূত করে। পৃথিবী, সেই গ্যালাক্সি এবং পেছনের বস্তুটি এক সরলরেখায় এলে রাতের আকাশে ফুটে ওঠে এক নিখুঁত আলোর বৃত্ত, যার নাম ‘আইনস্টাইন রিং’। এভাবেই মহাবিশ্বের এই প্রাকৃতিক লেন্স পেছনের অস্পষ্ট আলোকে শত গুণ উজ্জ্বল ও বড় করে সরাসরি আপনার চোখে তুলে ধরে। মহাকাশের এই দূরবীন না থাকলে জেমস ওয়েব টেলিস্কোপ দিয়েও আমরা মহাবিশ্বের জন্মলগ্নের প্রথম গ্যালাক্সিগুলো কখনো খুঁজে পেতাম না। মহাকাশের তৈরি এই প্রাকৃতিক কাঁচ দিয়ে আপনি কি মহাবিশ্বের প্রথম আলো দেখতে চাইবেন?",
+        "description": "মহাকাশের শূন্য বুকে আলো সরলরেখা ছেড়ে কীভাবে দানবীয় বলয়ে বেঁকে যায়? আলবার্ট আইনস্টাইনের আপেক্ষিকতা তত্ত্ব কীভাবে গ্র্যাভিটেশনাল লেন্সিং ও আইনস্টাইন রিংয়ের ব্যাখ্যা দেয়, জানুন এই ভিডিওতে।",
+        "tags": [
+          "Gravitational Lensing",
+          "Einstein Ring",
+          "আইনস্টাইন রিং",
+          "মহাকাশ বিজ্ঞান",
+          "General Relativity",
+          "James Webb Telescope",
+          "মহাকর্ষীয় লেন্সিং",
+          "Space Documentary Bangla",
+          "Astronomy Bangla",
+          "Physics in Bangla"
+        ],
+        "image_queries": [
+          "Einstein Cross",
+          "gravitational lens",
+          "deep space",
+          "Einstein Ring",
+          "solar flare",
+          "galaxy cluster",
+          "Hubble space telescope",
+          "warped spacetime",
+          "curved light",
+          "MACS J1149",
+          "James Webb telescope",
+          "early universe galaxy"
+        ],
+        "title": "মহাকাশে একই তারার ৪টি প্রতিচ্ছবি কেন দেখা যায়?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Einstein_ring",
+          "https://en.wikipedia.org/wiki/Gravitational_lens"
+        ]
+      },
+      "script_msg_id": 1078,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2026-12-31T23:19:21+00:00"
+      }
     }
   },
   "settings": {
