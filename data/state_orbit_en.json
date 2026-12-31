@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182679,
+  "telegram_offset": 265182680,
   "next_job_id": 51,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -16691,7 +16691,7 @@
     },
     "50": {
       "id": "50",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T04:19:22+00:00",
       "script": {
         "topic": "The mystery of the fast radio burst from the edge of the universe",
@@ -16985,7 +16985,7 @@
       "script_msg_id": 584,
       "video_msg_id": 588,
       "video_file_id": "BAACAgUAAxkDAAICTGs2BsnK7uMkT5BL22yQIyP_ycqNAAJWHgACOuqxVfiGKAPgvSyPPQQ",
-      "youtube_id": null,
+      "youtube_id": "ZpAp4KGHtIE",
       "parts": [],
       "part_voices": {},
       "clone": {
