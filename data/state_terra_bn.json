@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383674,
+  "telegram_offset": 824383675,
   "next_job_id": 48,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -14615,7 +14615,7 @@
     },
     "47": {
       "id": "47",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T08:47:46+00:00",
       "script": {
         "topic": "Whittier Alaska One Building Town",
@@ -15071,7 +15071,7 @@
       "script_msg_id": 520,
       "video_msg_id": 524,
       "video_file_id": "BAACAgUAAxkDAAICDGs2RwtYlxJLUMDKIv8uLXyo25MWAAJZKwACNP64VbvTQUa6QuysPQQ",
-      "youtube_id": null,
+      "youtube_id": "YKrZKzMgAOk",
       "parts": [],
       "part_voices": {},
       "clone": {
