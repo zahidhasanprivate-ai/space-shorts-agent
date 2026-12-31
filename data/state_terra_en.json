@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235240,
+  "telegram_offset": 749235241,
   "next_job_id": 49,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -16562,7 +16562,7 @@
     },
     "48": {
       "id": "48",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-30T19:22:56+00:00",
       "script": {
         "topic": "Mount Roraima's Isolated Ecosystem",
@@ -17066,7 +17066,7 @@
       "script_msg_id": 530,
       "video_msg_id": 534,
       "video_file_id": "BAACAgUAAxkDAAICFms1jXvAUISM50nJyqOcn2RVeOf7AAJcKwACPOqpVVZd8lRUhegfPQQ",
-      "youtube_id": null,
+      "youtube_id": "dJnvO6UELm4",
       "parts": [],
       "part_voices": {},
       "clone": {
