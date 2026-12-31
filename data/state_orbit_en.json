@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182680,
+  "telegram_offset": 265182681,
   "next_job_id": 52,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -17004,7 +17004,7 @@
     },
     "51": {
       "id": "51",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T09:19:21+00:00",
       "script": {
         "topic": "Why Mercury is shrinking",
@@ -17487,7 +17487,7 @@
       "script_msg_id": 596,
       "video_msg_id": 600,
       "video_file_id": "BAACAgUAAxkDAAICWGs2R1r1k5XU1bDn5ZYQFCSpnyRqAAJ5IgACOuq5VTfUsMf54nOYPQQ",
-      "youtube_id": null,
+      "youtube_id": "vsDPZ_C4Kds",
       "parts": [],
       "part_voices": {},
       "clone": {
