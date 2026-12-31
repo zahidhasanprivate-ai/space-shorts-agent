@@ -18019,7 +18019,7 @@
     },
     "66": {
       "id": "66",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-30T23:14:45+00:00",
       "script": {
         "topic": "The mystery of the Moon's seismic tremors",
@@ -18066,18 +18066,321 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Quake_(natural_phenomenon)",
           "https://en.wikipedia.org/wiki/InSight"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "পৃথিবীর একমাত্র উপগ্রহ চাঁদ কি আসলেই মৃত এক পাথরখণ্ড?",
+            "query": "Moon surface flyover",
+            "other": "lunar surface video",
+            "view": "wide",
+            "mark": "question",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "চাঁদের অভ্যন্তর",
+              "body": "moon"
+            },
+            "to": {
+              "text": "ভূত্বক",
+              "icon": "🔊"
+            },
+            "label": "অদ্ভুত গুঞ্জন",
+            "say": "অথচ চাঁদের বুক চিরে মাঝে মাঝেই বেরিয়ে আসে এক অদ্ভুত গুঞ্জন,"
+          },
+          {
+            "type": "footage",
+            "say": "যা বিজ্ঞানীদের কপালে ভাঁজ ফেলেছে।",
+            "query": "laboratory astrophysicist",
+            "other": "geologist analyzing data",
+            "view": "close",
+            "body": "moon"
+          },
+          {
+            "type": "body",
+            "say": "কেন এমন কম্পন তৈরি হয় চাঁদের শক্ত ভূত্বকের ভেতরে?",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "অ্যাপোলো অভিযানের সময় মহাকাশচারীরা চাঁদের মাটিতে বসিয়েছিলেন বিশেষ কিছু যন্ত্র,",
+            "query": "Apollo 11 ALSEP",
+            "other": "Apollo lunar surface experiment",
+            "label": "আলসেপ যন্ত্র",
+            "view": "follow",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "যার নাম সিসমোমিটার।",
+            "query": "Apollo passive seismometer",
+            "other": "lunar passive seismometer",
+            "label": "সিসমোমিটার",
+            "view": "close",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "এই যন্ত্রগুলোই প্রথমবার ধরে ফেলে চাঁদের ভেতরে চলতে থাকা অজানা সব কম্পন।",
+            "query": "seismic signal display",
+            "other": "seismograph digital trace",
+            "view": "reveal",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কল্পনা করুন, গভীর রাতে এক নিস্তব্ধ বাড়িতে হঠাৎ কোনো ভারী বস্তু মেঝেতে গড়িয়ে পড়ার শব্দ শুনছেন,",
+            "query": "dark abandoned mansion",
+            "other": "empty dark hallway",
+            "view": "wide",
+            "pace": "slow",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "চাঁদের বুকও অনেকটা সেভাবেই মাঝেমধ্যে কেঁপে ওঠে।",
+            "query": "lunar boulder tracks",
+            "other": "moon rock rolling track",
+            "view": "follow",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা একে বলছেন মুনকোয়েক বা চন্দ্রকম্পন।",
+            "query": "Apollo mission seismogram",
+            "other": "moonquake seismic graph",
+            "label": "চন্দ্রকম্পন সিগন্যাল",
+            "view": "close",
+            "body": "moon"
+          },
+          {
+            "type": "body",
+            "say": "এই কম্পন কয়েক মিনিট ধরে চলতে পারে,",
+            "body": "moon"
+          },
+          {
+            "type": "bars",
+            "say": "যা পৃথিবীর বড় ভূমিকম্পের তুলনায় অনেক দীর্ঘ।",
+            "items": [
+              {
+                "label": "ভূমিকম্প",
+                "value": 2.0,
+                "display": "২ মিনিট"
+              },
+              {
+                "label": "মুনকোয়েক",
+                "value": 15.0,
+                "display": "১৫ মিনিট"
+              }
+            ],
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "say": "চাঁদের ভেতরে কোনো টেকটোনিক প্লেট নেই,",
+            "query": "Moon South Pole Aitken",
+            "other": "lunar crater rim high resolution",
+            "view": "wide",
+            "mark": "cross",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "অভ্যন্তরীণ টান",
+            "out_label": "ভূত্বকের প্রতিরোধ",
+            "wins": "in",
+            "say": "তাহলে কেন ঘটে এই অদ্ভুত ঘটনা?",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "প্রথমত, পৃথিবীর প্রবল মহাকর্ষীয় টান চাঁদের মাটিকে ভেতর থেকে টেনে লম্বা করে।",
+            "shot": "gravity",
+            "body": "earth",
+            "orbiter": "moon"
+          },
+          {
+            "type": "body",
+            "say": "এতে চাঁদের ভেতরে প্রবল চাপের সৃষ্টি হয়, যা থেকে তৈরি হয় এই কম্পন।",
+            "body": "moon"
+          },
+          {
+            "type": "body",
+            "say": "দ্বিতীয় কারণটি হলো চাঁদের রাতের তাপমাত্রা, যা হিমাঙ্কের অনেক নিচে নেমে যায়।",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "solid",
+            "squeeze": true,
+            "hot": false,
+            "from_label": "জমে যাওয়া মাটি",
+            "to_label": "সংকুচিত ফাটল",
+            "say": "প্রচণ্ড ঠাণ্ডায় চাঁদের জমে যাওয়া মাটি সংকুচিত হয় এবং হঠাৎ ফাটল ধরে,"
+          },
+          {
+            "type": "footage",
+            "say": "যা মাটির গভীরে তৈরি করে শব্দের তরঙ্গ।",
+            "query": "lunar graben fault",
+            "other": "lunar surface rille fault",
+            "view": "close",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি সেখানে দাঁড়িয়ে থাকতেন, তবে হয়তো পেতেন এক রহস্যময় অনুভবের ছোঁয়া।",
+            "query": "astronaut footprint Moon",
+            "other": "Apollo astronaut boot print",
+            "view": "close",
+            "pace": "slow",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "এটি শুধু পাথর ভাঙার শব্দ নয়, বরং একটি মৃতপ্রায় উপগ্রহের ভেতরে লুকিয়ে থাকা সুপ্ত শক্তির বহিঃপ্রকাশ।",
+            "query": "Aristarchus crater Moon",
+            "other": "Moon Aristarchus crater plateau",
+            "view": "wide",
+            "body": "moon"
+          },
+          {
+            "type": "shot",
+            "say": "চাঁদের মাটির নিচে কি আরও কোনো বিস্ময় লুকিয়ে আছে?",
+            "shot": "layers",
+            "body": "moon",
+            "labels": [
+              "পৃষ্ঠতল",
+              "ম্যান্টল",
+              "কোর"
+            ],
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "আমরা কেবল জানি যে চাঁদ প্রতিদিন সংকুচিত হচ্ছে,",
+            "query": "lunar lobate scarp",
+            "other": "Moon lobate scarp thrust fault",
+            "label": "লোবেট স্কার্প",
+            "view": "close",
+            "mark": "down",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "অনেকটা বয়সের ভারে নুয়ে পড়া শরীরের চামড়া কুঁচকে যাওয়ার মতো।",
+            "query": "wrinkled apple skin macro",
+            "other": "dried wrinkled plum",
+            "view": "close",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "প্রতিটি কম্পন আমাদের বলে দেয়, চাঁদ এখনো সক্রিয় এবং তার ভেতরে অনেক রহস্য আজও উন্মোচিত হওয়ার অপেক্ষায়।",
+            "query": "Copernicus crater Moon view",
+            "other": "lunar Copernicus crater rim",
+            "view": "reveal",
+            "body": "moon"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "lava",
+            "from": {
+              "text": "গলিত কোর",
+              "body": "moon"
+            },
+            "to": {
+              "text": "পাথরের স্তর",
+              "icon": "🪨"
+            },
+            "label": "গলিত পাথর",
+            "say": "চাঁদের মাটি থেকে প্রাপ্ত ডেটা বলছে, এর ভেতরে গলিত পাথরের স্তর এখনো তার অস্তিত্ব টিকিয়ে রেখেছে।"
+          },
+          {
+            "type": "explain",
+            "show": "clock",
+            "display": "৪.৫ শতকোটি বছর",
+            "label": "উপগ্রহের পরিবর্তন",
+            "say": "এই কম্পনগুলোর মাধ্যমে আমরা বুঝতে পারছি কীভাবে একটি উপগ্রহ সময়ের সাথে সাথে পরিবর্তিত হয়।"
+          },
+          {
+            "type": "shot",
+            "say": "আমাদের মাথার ওপর ঝুলে থাকা এই রহস্যময় গোলকটি কি কেবলই একটি পাথর, নাকি এক জীবন্ত ইতিহাস?",
+            "shot": "distance",
+            "from": "earth",
+            "to": "moon",
+            "from_label": "পৃথিবী",
+            "to_label": "চাঁদ",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি কখনো ভেবেছেন, চাঁদে কোনোদিন মানুষের বসতি গড়ে উঠলে",
+            "query": "lunar base concept art",
+            "other": "moon outpost astronaut render",
+            "view": "wide",
+            "body": "moon"
+          },
+          {
+            "type": "footage",
+            "say": "এই মুনকোয়েক তাদের জন্য কতটা বিপদের কারণ হতে পারে?",
+            "query": "lunar lander on Moon",
+            "other": "Apollo lunar module surface",
+            "view": "reveal",
+            "mark": "warning",
+            "body": "moon"
+          }
+        ],
+        "thumbnail": {
+          "text": "চাঁদের বুকে কাঁপুনি!",
+          "badge": "মুনকোয়েক",
+          "body": "moon",
+          "strong": "কাঁপুনি!",
+          "picture": "Apollo seismometer"
+        },
+        "thumbnail2": {
+          "text": "চাঁদ কি জীবন্ত?",
+          "badge": "রহস্যময় কম্পন",
+          "body": "moon",
+          "strong": "জীবন্ত?",
+          "scene": {
+            "shot": "layers",
+            "body": "moon"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 2,
+        "photo_sites": []
       },
       "script_msg_id": 1042,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1046,
+      "video_file_id": "BAACAgUAAxkDAAIEFms1vUCAN4jKoMlM1Y8JFCAJE37GAAJFJwACphOoVQJS7ED4b7drPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-30T23:14:47+00:00"
-      }
+        "requested": "2026-12-30T23:14:47+00:00",
+        "file_id": "CQACAgUAAxkDAAIEFGs1pjT6okh90OwEX1WR6F25TYhBAAIHJwACphOoVa3kgdjYsJUJPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEFGs1pjT6okh90OwEX1WR6F25TYhBAAIHJwACphOoVa3kgdjYsJUJPQQ",
+      "video_run": "52873503776",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEF2s1vUGLdtmoctLGDBzdKGLeJ2tEAAJGJwACphOoVdOH1jMyHpfAPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEGGs1vULU8FApHB-gerzwb71zpypuAAJHJwACphOoVckCgkAk8nvdPQQ"
     }
   },
   "settings": {
