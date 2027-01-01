@@ -982,7 +982,208 @@
     "Isfjorden ice melting climate change Sva",
     "Empty streets Longyearbyen twilight wint",
     "Longyearbyen panoramic view summer green"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "লংইয়ারবিয়েন শহরে জীবনের স্বাভাবিক হিসাব মূল ভূখণ্ডের মতো নয়।",
+     "query": "empty arctic settlement",
+     "other": "isolated polar town",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এখানে কোনো বৃদ্ধাশ্রম নেই,",
+     "query": "snowy residential street",
+     "other": "cold empty street",
+     "view": "reveal",
+     "mark": "cross",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কোনো জটিল নার্সিং সেবা বা সমাজকল্যাণ ভাতাও দেওয়া হয় না।",
+     "query": "remote clinic exterior",
+     "other": "arctic small hospital",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কেউ মারাত্মক অসুস্থ হয়ে পড়লে তাকে দ্রুত বিমানে করে মূল ভূখণ্ডে পাঠানো হয়,",
+     "query": "propeller air ambulance",
+     "other": "arctic medical flight",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কারণ স্থানীয় হাসপাতালে দীর্ঘমেয়াদি সেবা নেওয়ার সুবিধা নেই।",
+     "query": "medical ward empty",
+     "other": "hospital corridor quiet",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তবে পরিবার ও শিশুদের জন্য তিনটি কিন্ডারগার্টেন এবং স্কুল থাকলেও",
+     "query": "arctic school exterior",
+     "other": "nordic school snow",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "প্রবীণদের চিকিৎসার অভাবে বয়স্ক মানুষদের সংখ্যা এখানে অত্যন্ত নগণ্য।",
+     "query": "lonely walking snow",
+     "other": "person walking blizzard",
+     "view": "wide",
+     "mark": "down",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "প্রায় সত্তর শতাংশ পরিবার এখানে একা বাস করে",
+     "show": "share",
+     "value": 70.0,
+     "display": "৭০%",
+     "label": "একাকী বসবাসকারী",
+     "on": [
+      "প্রায়",
+      "সত্তর"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "এবং বেশিরভাগ মানুষ গড়ে মাত্র ছয় দশমিক তিন বছর বসবাস করে ফিরে যায়।",
+     "show": "meter",
+     "what": "time",
+     "value": 6.3,
+     "ref_value": 70.0,
+     "display": "৬.৩ বছর",
+     "ref_display": "৭০ বছর",
+     "label": "লংইয়ারবিয়েনে স্থায়িত্ব",
+     "ref_label": "স্বাভাবিক জীবনকাল",
+     "on": [
+      "এবং",
+      "ছয়"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "এটি এমন এক সমাজ, যা কখনো স্থায়ী রূপ ধারণ করে না।",
+     "query": "packed luggage snow",
+     "other": "moving out winter",
+     "view": "close",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "শুরুর সেই দৃশ্যটির মতোই, কফিন নিয়ে স্থানীয় বিধিনিষেধ কোনো অমূলক ভয় নয়,",
+     "query": "snowy coffin transport",
+     "other": "wooden casket snow",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "বরং প্রকৃতির সেই চিরহিমায়িত মাটি যা কোনো জৈব পদার্থকে মাটিতে বিলীন হতে দেয় না।",
+     "show": "chain",
+     "items": [
+      {
+       "text": "চিরহিমায়িত পারমাফ্রস্ট",
+       "icon": "❄️"
+      },
+      {
+       "text": "জীবাণু নিষ্ক্রিয়",
+       "icon": "🛑"
+      },
+      {
+       "text": "পচনহীন দেহ",
+       "icon": "⚰️"
+      }
+     ],
+     "on": [
+      "প্রকৃতির",
+      "জৈব",
+      "বিলীন"
+     ]
+    },
+    {
+     "type": "shot",
+     "say": "কিন্তু সেই চিরহিমায়িত জগতও এখন দ্রুত বদলে যাচ্ছে।",
+     "shot": "ice"
+    },
+    {
+     "type": "explain",
+     "say": "দুই হাজার একুশ সালের তথ্য অনুযায়ী লংইয়ারবিয়েন বিশ্বের সবচেয়ে দ্রুত উষ্ণ হতে থাকা শহর,",
+     "show": "history",
+     "items": [
+      {
+       "text": "চরম হিমশীতল",
+       "display": "১৯৭১",
+       "icon": "❄️"
+      },
+      {
+       "text": "দ্রুততম উষ্ণায়ন",
+       "display": "২০২১",
+       "icon": "📈"
+      }
+     ],
+     "on": [
+      "দুই",
+      "লংইয়ারবিয়েন"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "যেখানে ইসফজর্ডেনের পানি আগের মতো আর জমে বরফ হয় না।",
+     "show": "particles",
+     "from": "solid",
+     "to": "liquid",
+     "kind": "water",
+     "hot": true,
+     "from_label": "জমাট বরফ",
+     "to_label": "উন্মুক্ত পানি",
+     "on": [
+      "যেখানে",
+      "জমে"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "প্রকৃতি যেখানে জীবন ও মৃত্যুর স্বাভাবিক ছন্দকে সীমাবদ্ধ করে রেখেছে,",
+     "query": "dark arctic mountain",
+     "other": "spitsbergen cliff fog",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "সেই জমাট বাঁধা বরফের রাজ্য কি চিরকাল এমন রহস্যময় থাকবে?",
+     "query": "arctic twilight horizon",
+     "other": "polar twilight landscape",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "পৃথিবীর এমন অচেনা এবং দুর্গম জনপদের গল্প জানতে আপনি কি আমাদের সাথে পরবর্তী যাত্রায় অংশ নেবেন?",
+     "shot": "globe",
+     "lat": 78.2232,
+     "lon": 15.6267,
+     "label": "লংইয়ারবিয়েন"
+    }
+   ],
+   "mood": "mystery",
+   "setting": "ice"
   }
  ],
  "description": "উত্তর মেরুর কাছাকাছি অবস্থিত নরওয়ের স্‌ভালবার্দ দ্বীপপুঞ্জের লংইয়ারবিয়েন শহরে মানুষের শেষকৃত্য সম্পন্ন করা কেন নিষিদ্ধ? চিরহিমায়িত মাটির নিচে ভাইরাস বেঁচে থাকার রহস্য এবং মেরু ভালুকের ভয়ের মাঝে মানুষের বেঁচে থাকার এক অবিশ্বাস্য আখ্যান এই তথ্যচিত্রে উন্মোচিত হয়েছে। চরম শীত, দীর্ঘ অন্ধকার ও প্রকৃতির অমোঘ নিয়মের সাথে লড়াই করা এক ব্যতিক্রমী শহরের রোমাঞ্চকর জীবনের গল্প।",
