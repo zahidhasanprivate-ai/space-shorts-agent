@@ -17917,7 +17917,7 @@
     },
     "53": {
       "id": "53",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T04:21:20+00:00",
       "script": {
         "topic": "The mystery of the cosmic X-ray shadow",
@@ -17965,18 +17965,262 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Cosmic_ray",
           "https://en.wikipedia.org/wiki/Galactus"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "A giant hole is tearing through the glow of the universe."
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "nebula",
+            "say": "Why does a massive patch of space appear completely empty in X-ray light?"
+          },
+          {
+            "type": "footage",
+            "query": "deep space stars wide",
+            "other": "starry night sky",
+            "view": "wide",
+            "say": "Imagine you are looking at the sky, but instead of stars, you see a uniform, soft glow coming from every direction.",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "query": "cosmic microwave background",
+            "other": "universe map",
+            "view": "top",
+            "say": "This is the Cosmic X-ray Background.",
+            "body": "nebula"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 100.0,
+            "display": "100x",
+            "ref_label": "faint hum",
+            "label": "distant city",
+            "parts": [
+              "faint",
+              "distant city"
+            ],
+            "say": "It is like the faint hum of a busy city heard from miles away.",
+            "icon": "🔊"
+          },
+          {
+            "type": "shot",
+            "shot": "black_hole",
+            "victim": "nebula",
+            "say": "Most of this light comes from gas falling into supermassive black holes across the deep cosmos."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "Now, think of a massive cloud of cold gas sitting between us and that distant glow."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "X-rays",
+            "out_label": "Cloud curtain",
+            "wins": "out",
+            "parts": [
+              "X-rays",
+              "Cloud curtain"
+            ],
+            "say": "This cloud acts like a giant curtain.",
+            "icon": "🛡️"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "X-rays",
+              "icon": "✨"
+            },
+            "to": {
+              "text": "atoms",
+              "icon": "⚛️"
+            },
+            "label": "Absorbed",
+            "parts": [
+              "X-rays",
+              "atoms",
+              "Absorbed"
+            ],
+            "say": "As X-rays hit the atoms in the cloud, the light gets absorbed."
+          },
+          {
+            "type": "shot",
+            "shot": "nebula",
+            "say": "The atoms grab the X-ray energy, and the light disappears."
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "vehicle": "light",
+            "say": "If you stood inside this cloud, you would see nothing but dark, cold fog."
+          },
+          {
+            "type": "footage",
+            "query": "Chandra X-ray Observatory",
+            "other": "space telescope",
+            "view": "reveal",
+            "say": "We can see this effect because the X-rays are blocked, leaving a black void on our maps.",
+            "body": "nebula"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "It is not an empty hole in space; it is a giant shadow."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "say": "This shadow reveals something hidden."
+          },
+          {
+            "type": "footage",
+            "query": "gas cloud",
+            "other": "interstellar cloud",
+            "view": "wide",
+            "say": "It maps out cold, normal matter that would otherwise be invisible to our best telescopes.",
+            "body": "nebula"
+          },
+          {
+            "type": "body",
+            "say": "We calculate these clouds can be hundreds of thousands of light-years across.",
+            "body": "nebula"
+          },
+          {
+            "type": "compare",
+            "small": "nebula",
+            "big": "galaxy",
+            "ratio": 1.0,
+            "small_label": "Cold Cloud",
+            "big_label": "Milky Way",
+            "say": "That is wide enough to fit a few Milky Way galaxies inside."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "X-ray shadow",
+                "icon": "🌑"
+              },
+              {
+                "text": "cold gas cloud",
+                "icon": "☁️"
+              },
+              {
+                "text": "massive structure",
+                "icon": "🌌"
+              }
+            ],
+            "say": "Without these shadows, we would have no way to find these massive, cold structures."
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": true,
+            "say": "They are the scaffolding of the universe."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Measure shape",
+                "icon": "📐"
+              },
+              {
+                "text": "Learn mass",
+                "icon": "⚖️"
+              },
+              {
+                "text": "Build skeleton",
+                "icon": "🦴"
+              }
+            ],
+            "say": "By measuring the shape of the shadow, we learn the mass of the gas. This tells us how the universe built its skeleton over billions of years."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "nebula",
+            "say": "You are seeing the invisible hand that pulls the universe together."
+          },
+          {
+            "type": "footage",
+            "query": "X-ray space telescope data",
+            "other": "Chandra data map",
+            "view": "top",
+            "say": "The shadow does not just hide the light; it proves that the space we thought was empty is actually full of hidden structure.",
+            "body": "nebula"
+          },
+          {
+            "type": "footage",
+            "query": "astronomy telescope monitor",
+            "other": "telescope screen",
+            "view": "close",
+            "say": "Could there be other types of light that have their own invisible shadows waiting to be found?",
+            "body": "nebula"
+          }
+        ],
+        "thumbnail": {
+          "text": "INVISIBLE GIANT SHADOW",
+          "badge": "100K light-years",
+          "body": "nebula",
+          "strong": "SHADOW",
+          "picture": "Chandra X-ray Observatory",
+          "scene": {
+            "shot": "black_hole",
+            "victim": "nebula"
+          }
+        },
+        "thumbnail2": {
+          "text": "HIDDEN IN THE GLOW",
+          "badge": "Cold gas cloud",
+          "body": "galaxy",
+          "strong": "HIDDEN",
+          "picture": "deep space stars wide"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Vanishing",
+        "credits": [
+          "ESO (CC BY 4.0), The glowing gas cloud LHA 120-N55 in the Larg",
+          "ESO (CC BY 4.0), Two very different glowing gas clouds in the ",
+          "ESO/APEX (MPIfR/ESO/OSO)/T. Stanke et al (CC BY 4.0), Cosmic dust clouds in reflection nebula Messi",
+          "ESA/Webb, NASA &amp; CSA, G. Gozaliasl,  (CC BY 4.0), A visual feast of galaxies, from infrared to ",
+          "CTIO/NOIRLab/DOE/NSF/AURA Image Processi (CC BY 4.0), Dark Energy Camera Captures Circinus West Mol",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 616,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 623,
+      "video_file_id": "BAACAgUAAxkDAAICb2s3U-qsJHiyPiuXa7_f9nwOvNSlAAI3JAACOurBVQ8AAaBWRz6N0z0E",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-01T04:21:22+00:00"
-      }
+        "requested": "2027-01-01T04:21:22+00:00",
+        "file_id": "CQACAgUAAxkDAAICbWs3QIQ6Zj0n3PN8cnQAAebR2N7McQACHSQAAjrqwVVwefVtVeqQwj0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICbWs3QIQ6Zj0n3PN8cnQAAebR2N7McQACHSQAAjrqwVVwefVtVeqQwj0E",
+      "video_run": "53097633734",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICcGs3U-tdqAw33l2T-oN458WDWWfmAAI4JAACOurBVeVbDFGsVOAgPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICcWs3U-2utCS19DVyRI5qm72pXnSHAAI5JAACOurBVdcol0c3xNtZPQQ"
     }
   },
   "reading": {
