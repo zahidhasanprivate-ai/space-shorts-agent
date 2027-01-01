@@ -18762,7 +18762,7 @@
     },
     "55": {
       "id": "55",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T13:33:40+00:00",
       "script": {
         "topic": "Why Asteroid Bennu Acted Like Liquid",
@@ -18809,18 +18809,353 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Venus",
           "https://en.wikipedia.org/wiki/NASA"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "Osiris Rex spacecraft launch",
+            "other": "spacecraft launch",
+            "view": "wide",
+            "pace": "fast",
+            "say": "When NASA sent a robotic arm to touch asteroid Bennu,",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "the mountain of rock swallowed the spacecraft like a pit of plastic balls.",
+            "shot": "planet"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "solid rock",
+                "icon": "🪨"
+              },
+              {
+                "text": "pool of liquid",
+                "icon": "🎱"
+              }
+            ],
+            "say": "Why did a five-hundred-meter mountain in space behave like a pool of liquid instead of solid rock?"
+          },
+          {
+            "type": "bars",
+            "items": [
+              {
+                "label": "football fields",
+                "value": 5.0,
+                "display": "5"
+              },
+              {
+                "label": "Empire State",
+                "value": 443.0,
+                "display": "443m"
+              }
+            ],
+            "say": "Bennu is wider than five football fields and taller than the Empire State Building,"
+          },
+          {
+            "type": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "yet it drifts alone two hundred million miles from Earth."
+          },
+          {
+            "type": "footage",
+            "query": "asteroid Bennu shape model",
+            "label": "Asteroid Bennu",
+            "other": "asteroid shape",
+            "view": "close",
+            "say": "In twenty-twenty, the Osiris-Rex probe flew out to scoop up a small handful of gravel from its face.",
+            "body": "asteroid"
+          },
+          {
+            "type": "body",
+            "say": "Mission scientists expected a tough, crunchy crust, like stepping onto a frozen gravel driveway.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "landing pads",
+            "out_label": "firm rock",
+            "wins": "out",
+            "parts": [
+              "landing",
+              "bounce"
+            ],
+            "say": "You would expect metal landing pads to hit firm rock and bounce.",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "asteroid Bennu surface boulders",
+            "label": "Bennu surface",
+            "other": "asteroid surface",
+            "view": "reveal",
+            "pace": "slow",
+            "say": "Instead, when the collector head touched down at the gentle speed of a crawling turtle, the ground vanished beneath it.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "depth",
+            "value": 20.0,
+            "ref_value": 0.0,
+            "display": "20 inches",
+            "ref_display": "0 inches",
+            "label": "sunk depth",
+            "ref_label": "surface",
+            "parts": [
+              "metal",
+              "resistance"
+            ],
+            "say": "The metal arm sank twenty inches deep into the asteroid without meeting any resistance,"
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 1.5,
+            "small_label": "Bennu arm sink",
+            "big_label": "human knees",
+            "say": "sliding in past your knees."
+          },
+          {
+            "type": "footage",
+            "query": "asteroid Bennu touch down event",
+            "label": "Touchdown moment",
+            "other": "asteroid surface",
+            "view": "close",
+            "say": "Bennu was swallowing the probe like quicksand.",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "query": "spacecraft thruster firing test",
+            "label": "Thruster firing",
+            "other": "rocket engine fire",
+            "view": "wide",
+            "pace": "fast",
+            "say": "Thrusters fired instantly at emergency blast to rip the spacecraft backward,",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "blowing open a crater wider than a city bus.",
+            "shot": "impact"
+          },
+          {
+            "type": "footage",
+            "query": "deep space telemetry data screen",
+            "label": "Telemetry data",
+            "other": "control room screen",
+            "view": "close",
+            "say": "Data beamed back to Earth revealed the terrifying truth behind this ghost surface.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "solid stone",
+                "icon": "🗿"
+              },
+              {
+                "text": "rubble pile",
+                "icon": "🪨"
+              }
+            ],
+            "say": "Bennu is not a solid stone boulder."
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "It is an enormous rubble pile, a floating heap of thousands of boulders held together by almost nothing.",
+            "shot": "planet"
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "gravity",
+            "out_label": "zero",
+            "wins": "out",
+            "parts": [
+              "gravity",
+              "Earth"
+            ],
+            "say": "Gravity on Bennu is ten thousand times weaker than what keeps your shoes pinned to Earth.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "strong gravity",
+                "icon": "🌍"
+              },
+              {
+                "text": "squeezes stones",
+                "icon": "🪨"
+              },
+              {
+                "text": "rigid rock",
+                "icon": "🔒"
+              }
+            ],
+            "say": "On Earth, strong gravity squeezes stones together until friction locks them into rigid rock."
+          },
+          {
+            "type": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 1.0,
+            "small_label": "Bennu boulder",
+            "big_label": "water drop",
+            "say": "Out on Bennu, the boulders weigh less than a drop of water, so they never press against each other."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "solid",
+            "to": "gas",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "boulders",
+            "to_label": "popcorn box",
+            "parts": [
+              "drift",
+              "box"
+            ],
+            "say": "They drift together as lightly as popcorn floating in a paper box."
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "solid rock",
+                "display": "0%"
+              },
+              {
+                "text": "empty space",
+                "display": "50%+"
+              }
+            ],
+            "say": "Between every rock lie vast empty pockets of open space, leaving more than half the asteroid completely hollow."
+          },
+          {
+            "type": "footage",
+            "query": "ball pit children playground",
+            "label": "Play pit balls",
+            "other": "plastic balls",
+            "view": "wide",
+            "say": "When the probe pressed down, the loose pebbles slipped sideways with zero friction, exactly like plastic balls parting in a children's play pit.",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "sudden discovery",
+                "icon": "🔍"
+              },
+              {
+                "text": "world defense",
+                "icon": "🛡️"
+              }
+            ],
+            "say": "This sudden discovery completely changes how we must protect our own world."
+          },
+          {
+            "type": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "Bennu could cross Earth's orbit in the late twenty-second century."
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "asteroid",
+            "say": "If an asteroid like this ever heads our way, firing a heavy battering ram into it will not shatter it."
+          },
+          {
+            "type": "shot",
+            "body": "asteroid",
+            "say": "The impact would simply sink into the fluff like a pebble dropped in flour, soaking up the energy and leaving the path unchanged.",
+            "shot": "impact"
+          },
+          {
+            "type": "footage",
+            "query": "asteroid surface rocks",
+            "label": "Bennu ground",
+            "other": "rocky ground",
+            "view": "close",
+            "pace": "slow",
+            "say": "Would you dare to set foot on a world where the ground is an illusion?",
+            "body": "asteroid"
+          }
+        ],
+        "thumbnail": {
+          "text": "QUICKSAND IN SPACE",
+          "badge": "20 inches deep",
+          "body": "asteroid",
+          "strong": "QUICKSAND",
+          "picture": "asteroid Bennu",
+          "scene": {
+            "shot": "impact",
+            "body": "asteroid"
+          }
+        },
+        "thumbnail2": {
+          "text": "IT'S NOT SOLID",
+          "badge": "half hollow",
+          "body": "asteroid",
+          "strong": "SOLID",
+          "picture": "asteroid Bennu",
+          "scene": {
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "earth",
+            "ratio": 25.0
+          }
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Redletter",
+        "credits": [
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 642,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 646,
+      "video_file_id": "BAACAgUAAxkDAAIChms35ysRXX-TPOsKGokTorBdTns5AALUJQACOurBVZjNx_qdJQGWPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-01T13:33:42+00:00"
-      }
+        "requested": "2027-01-01T13:33:42+00:00",
+        "file_id": "CQACAgUAAxkDAAIChGs3zec-VMjFhaTV2tWw3WxkMns-AAK1JQACOurBVZvhVOpRCd1-PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIChGs3zec-VMjFhaTV2tWw3WxkMns-AAK1JQACOurBVZvhVOpRCd1-PQQ",
+      "video_run": "53162932767",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICh2s35y3wd-nHZ7DpC9yPC9-ZDds4AALVJQACOurBVdvYW55r--gpPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICiGs35y_gThJDSTfOs7pGai2kAlJjAALWJQACOurBVa9b_jTdGvqxPQQ"
     }
   },
   "reading": {
