@@ -17503,7 +17503,7 @@
     },
     "52": {
       "id": "52",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T23:18:37+00:00",
       "script": {
         "topic": "Why Pluto's moon Charon has a blood-red north pole",
@@ -17549,18 +17549,369 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Moon",
           "https://en.wikipedia.org/wiki/Orders_of_magnitude_(length)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "New Horizons Pluto",
+            "say": "If you landed on Pluto's giant moon Charon,",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "triton",
+            "say": "you would step onto blinding white water ice,"
+          },
+          {
+            "type": "footage",
+            "query": "glacier ice crevasse",
+            "view": "close",
+            "say": "until you hiked toward its north pole",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "mars",
+            "say": "and watched the ground turn the color of dried blood."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "moon",
+            "big": "earth",
+            "ratio": 4.0,
+            "small_label": "red stain",
+            "big_label": "Ireland",
+            "say": "A rust-red stain spreads across a patch of ice roughly three hundred miles wide, big enough to cover the entire island of Ireland."
+          },
+          {
+            "type": "footage",
+            "query": "Pluto surface New Horizons",
+            "label": "Pluto surface",
+            "say": "How did a frozen ice ball at the edge of our solar system get dipped in red paint?",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "New Horizons spacecraft",
+            "say": "Space scientists were completely baffled when the New Horizons probe beamed back the first close-up photos in twenty fifteen.",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "europa",
+            "say": "Charon is an airless, dead world of pure water ice, with no volcanoes, no air, and no natural red minerals on its surface."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "pluto",
+            "orbiter": "triton",
+            "say": "The answer actually begins on Pluto, orbiting twelve thousand miles away,"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "mars",
+            "from_label": "London",
+            "to_label": "Sydney",
+            "say": "a gap longer than a single flight between London and Sydney."
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "pluto",
+            "orbiter": "comet",
+            "say": "Pluto's weak gravity cannot hold onto its atmosphere,"
+          },
+          {
+            "type": "body",
+            "shot": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": "pluto",
+            "to": "pluto",
+            "label": "methane gas",
+            "say": "so its sunlit surface slowly boils off thin methane gas straight into space.",
+            "body": "pluto"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "pluto",
+            "orbiter": "asteroid",
+            "say": "Charon sweeps through this drifting plume of Pluto's lost gas"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "triton",
+            "orbiter": "asteroid",
+            "say": "and pulls the stray molecules down toward its own surface."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "earth",
+            "say": "Now, Charon's seasons are extreme because one single orbit around the Sun takes two hundred forty-eight Earth years."
+          },
+          {
+            "type": "footage",
+            "query": "polar night aurora",
+            "view": "wide",
+            "say": "Its north pole plunges into continuous pitch-black night for over a century,",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": -400.0,
+            "ref_value": 0.0,
+            "display": "-400°F",
+            "ref_display": "0°F",
+            "label": "surface chill",
+            "ref_label": "freezing point",
+            "on": [
+              "solid",
+              "minus"
+            ],
+            "say": "cold enough to freeze your breath into solid stones instantly. Temperatures drop to minus four hundred degrees Fahrenheit,"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "moon",
+            "big": "earth",
+            "ratio": 10.0,
+            "small_label": "absolute zero",
+            "big_label": "freezer",
+            "say": "barely sixty degrees above absolute zero, far colder than any commercial freezer on Earth."
+          },
+          {
+            "type": "explain",
+            "show": "particles",
+            "from": "gas",
+            "to": "solid",
+            "kind": "water",
+            "squeeze": false,
+            "hot": false,
+            "from_label": "methane gas",
+            "to_label": "solid frost",
+            "on": [
+              "methane",
+              "vacuum"
+            ],
+            "say": "At that extreme chill, the captured methane gas cannot bounce away; it freezes instantly out of the vacuum,"
+          },
+          {
+            "type": "footage",
+            "query": "frost window glass",
+            "view": "close",
+            "say": "coating the dark polar ice like frost on a winter windowpane.",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "sunrise over ice landscape",
+            "view": "reveal",
+            "pace": "slow",
+            "say": "When Charon's pole finally tilts back toward the Sun after a hundred-year winter,",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "pluto",
+            "say": "sunlight strikes that trapped methane ice."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "solar rays",
+                "icon": "☀️"
+              },
+              {
+                "text": "chemical bonds",
+                "icon": "🧪"
+              },
+              {
+                "text": "molecules split",
+                "icon": "⚡"
+              }
+            ],
+            "on": [
+              "ultraviolet",
+              "bonds",
+              "apart"
+            ],
+            "say": "Solar ultraviolet rays break the chemical bonds of the methane molecules apart, snapping them like dry twigs."
+          },
+          {
+            "type": "explain",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "loose atoms",
+                "icon": "⚛️"
+              },
+              {
+                "text": "organic sludge",
+                "icon": "🧪"
+              },
+              {
+                "text": "tholins formed",
+                "icon": "🧱"
+              }
+            ],
+            "on": [
+              "reassemble",
+              "organic",
+              "tholins"
+            ],
+            "say": "The atoms reassemble into complex organic sludges called tholins,"
+          },
+          {
+            "type": "footage",
+            "query": "red sand desert",
+            "other": "red rocks",
+            "view": "close",
+            "say": "which turn dark brick red under radiation.",
+            "body": "pluto"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "light methane",
+                "icon": "💨"
+              },
+              {
+                "text": "heavy tholins",
+                "icon": "🧱"
+              }
+            ],
+            "on": [
+              "methane",
+              "tholins"
+            ],
+            "say": "Unlike light methane, heavy tholins cannot evaporate into space when the ice warms up,"
+          },
+          {
+            "type": "footage",
+            "query": "frozen glacier ice",
+            "other": "polar ice cap",
+            "view": "top",
+            "say": "so they stay welded to the ice cap forever.",
+            "body": "pluto"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "gas",
+            "from": {
+              "text": "Pluto",
+              "body": "pluto"
+            },
+            "to": {
+              "text": "Charon",
+              "body": "triton"
+            },
+            "label": "spraying gas",
+            "on": [
+              "literally",
+              "companion",
+              "gas"
+            ],
+            "say": "Pluto is literally spraying its companion with gas,"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare space",
+            "view": "wide",
+            "say": "and the Sun is slowly baking it into red tar.",
+            "body": "pluto",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "query": "Io moon Jupiter",
+            "view": "wide",
+            "label": "moon Io",
+            "say": "Which moon in our solar system do you think looks the most terrifying?",
+            "body": "pluto",
+            "other": ""
+          }
+        ],
+        "thumbnail": {
+          "text": "STOLEN RED",
+          "badge": "300 miles",
+          "body": "pluto",
+          "strong": "RED",
+          "picture": "Charon north pole",
+          "scene": {
+            "shot": "planet",
+            "body": "pluto"
+          }
+        },
+        "thumbnail2": {
+          "text": "RED MYSTERY",
+          "badge": "12,000 miles",
+          "body": "pluto",
+          "picture": "New Horizons Pluto",
+          "scene": {
+            "shot": "orbit",
+            "center": "pluto",
+            "orbiter": "triton"
+          }
+        },
+        "mood": "mystery",
+        "setting": "ice",
+        "music": "Mirage",
+        "credits": [
+          "NASA/Johns Hopkins University Applied Ph (CC BY 4.0), LORRI on NASA’s New Horizons spacecraft (1379",
+          "APOD Videos (CC BY 3.0), Pluto Flyover from New Horizons.webm",
+          "James  from Boulder, USA (CC BY 2.0), Frosted Glass",
+          "Ruth Hartnup  from Vancouver, Canada (CC BY 2.0), Frost shadows on glass (32336016548)",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 607,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 611,
+      "video_file_id": "BAACAgUAAxkDAAICY2s3FKUvSgABZxme_gABWeYW6M3DxhYAArIjAAI66rlVXyWWDycWheA9BA",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2026-12-31T23:18:38+00:00"
-      }
+        "requested": "2026-12-31T23:18:38+00:00",
+        "file_id": "CQACAgUAAxkDAAICYWs2_juuQEdZSKb3PPbtS1Ik2IVcAAJzIwACOuq5VTwB1GzofapQPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICYWs2_juuQEdZSKb3PPbtS1Ik2IVcAAJzIwACOuq5VTwB1GzofapQPQQ",
+      "video_run": "53067853632",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICZGs3FKcnwshvK4t9DNKDhLoL4DV0AAKzIwACOuq5VZpYvh0Ygh1kPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICZWs3FKlX7Y0eBlecu8HbRMdfzDvRAAK0IwACOuq5VbsKm6btWAgqPQQ"
     }
   },
   "reading": {
