@@ -249,7 +249,220 @@
     "Historic Longyear City wooden cemetery",
     "Spanish flu archive Svalbard",
     "Microscopic virus frozen ice research"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "লংইয়ারবিয়েনের কবরস্থানটিতে কেন নতুন সমাধি দেওয়া বন্ধ করে দেওয়া হয়েছিল?",
+     "query": "Svalbard frozen hillside",
+     "view": "wide",
+     "mark": "question",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "উনিশশো আঠারো সালের কথা।",
+     "query": "vintage medical archive",
+     "view": "close",
+     "pace": "slow",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "সে বছর স্প্যানিশ ফ্লু মহামারির কবলে পড়ে এই শহরের এগারো জন মানুষ প্রাণ হারিয়েছিলেন।",
+     "show": "versus",
+     "items": [
+      {
+       "text": "স্প্যানিশ ফ্লু",
+       "icon": "🦠"
+      },
+      {
+       "text": "১১ জন মৃত",
+       "display": "১১",
+       "icon": "⚰️"
+      }
+     ],
+     "on": [
+      "মহামারির",
+      "এগারো"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "তখন এই শহরে একটি কবরস্থান স্থাপন করা হয় এবং মৃত ব্যক্তিদের সেখানে সমাহিত করা হয়।",
+     "query": "spitsbergen historic settlement",
+     "view": "wide",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "এরপর থেকে উনিশশো পঞ্চাশ সাল পর্যন্ত এই ছোট কবরস্থানে মোট চুয়াল্লিশ জন মানুষকে সমাহিত করা হয়েছিল।",
+     "show": "history",
+     "items": [
+      {
+       "text": "প্রথম সমাধি",
+       "display": "১৯১৮",
+       "icon": "⚰️"
+      },
+      {
+       "text": "৪৪ জন সমাহিত",
+       "display": "১৯৫০",
+       "icon": "🪦"
+      }
+     ],
+     "on": [
+      "উনিশশো",
+      "চুয়াল্লিশ"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু ঠিক সেই সময়ই এক অদ্ভুত এবং ভীতিকর সত্য সবার সামনে ধরা পড়ে।",
+     "query": "snow covered cemetery hillside",
+     "view": "reveal",
+     "pace": "slow",
+     "mark": "warning",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কবর দেওয়ার বহু বছর পেরিয়ে গেলেও মৃতদেহগুলো মাটির নিচে বিন্দুমাত্র পচেনি!",
+     "query": "permafrost ice core",
+     "view": "close",
+     "mark": "cross",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "এর পেছনের বৈজ্ঞানিক কারণটি হলো চিরহিমায়িত মাটি বা পারমাফ্রস্ট।",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "সক্রিয় স্তর",
+       "display": "১ মিটার"
+      },
+      {
+       "text": "চিরহিমায়িত পারমাফ্রস্ট",
+       "display": "১০০ মিটার"
+      }
+     ],
+     "on": [
+      "মাটি",
+      "পারমাফ্রস্ট"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "এখানে মাটির উপরিভাগের নিচে সবকিছু শূন্য ডিগ্রির নিচে জমে শক্ত বরফ হয়ে থাকে।",
+     "show": "meter",
+     "what": "temperature",
+     "ref_value": 0.0,
+     "ref_display": "০°C",
+     "ref_label": "হিমাঙ্ক",
+     "value": -4.0,
+     "display": "-৪°C",
+     "label": "পারমাফ্রস্ট",
+     "on": [
+      "শূন্য",
+      "বরফ"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "ফলে কোনো ব্যাকটেরিয়া বা অণুজীব মৃতদেহকে পচিয়ে মাটিতে মিশিয়ে দিতে পারে না।",
+     "show": "forces",
+     "in_label": "অণুজীব নিষ্ক্রিয়",
+     "out_label": "জমাট বরফ",
+     "wins": "out",
+     "on": [
+      "অণুজীব",
+      "মিশিয়ে"
+     ],
+     "icon": "🦠"
+    },
+    {
+     "type": "footage",
+     "say": "বিজ্ঞানীরা কয়েক দশক পরে এখানকার এক মৃত ব্যক্তির দেহ থেকে নমুনা সংগ্রহ করে পরীক্ষা করেন।",
+     "query": "arctic science excavation",
+     "view": "close",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তারা দেখতে পান, সেই মহামারির ইনফ্লুয়েঞ্জা ভাইরাসের নমুনা বরফের নিচে এখনো সংরক্ষিত রয়েছে!",
+     "query": "influenza virus microscope",
+     "view": "close",
+     "mark": "warning",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "অর্থাৎ হিমায়িত মরদেহগুলো বছরের পর বছর ধরে বিপজ্জনক সব জীবাণু এবং ভাইরাস অক্ষুণ্ণ রেখেছিল।",
+     "show": "chain",
+     "items": [
+      {
+       "text": "জমাট পারমাফ্রস্ট",
+       "icon": "🧊"
+      },
+      {
+       "text": "দেহ অক্ষত",
+       "icon": "⏳"
+      },
+      {
+       "text": "জীবন্ত ভাইরাস",
+       "icon": "☣️"
+      }
+     ],
+     "on": [
+      "হিমায়িত",
+      "ধরে",
+      "ভাইরাস"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "মাটি সামান্য নড়ে উঠলে বা উষ্ণ হলে সেই পুরনো মহামারির জীবাণু আবার ছড়িয়ে পড়ার ভয় ছিল।",
+     "query": "arctic thaw mudflow",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "warning",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "ঠিক এই আশঙ্কায় উনিশশো পঞ্চাশ সাল থেকে লংইয়ারবিয়েনে নতুন কাউকে কবর দেওয়া বন্ধ রাখা হয়।",
+     "query": "abandoned arctic wooden church",
+     "view": "reveal",
+     "mark": "lock",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তখন থেকেই যেকোনো মৃতদেহ শেষকৃত্যের জন্য বিমানে বা জাহাজে মূল ভূখণ্ডে পাঠানো শুরু হয়।",
+     "query": "cargo ship arctic fjord",
+     "view": "follow",
+     "other": "",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "কিন্তু প্রকৃতির এই জমাট বরফের রাজ্যে বসবাস করতে গিয়ে এখানকার বাসিন্দারা আর কী ধরনের চরম বিপদের মুখে পড়েন?",
+     "shot": "ice",
+     "mark": "question"
+    }
+   ],
+   "mood": "mystery",
+   "setting": "ice"
   },
   {
    "title": "বন্দুক হাতে দৈনন্দিন জীবন",
