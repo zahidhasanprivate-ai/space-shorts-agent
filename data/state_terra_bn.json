@@ -15087,7 +15087,7 @@
     },
     "48": {
       "id": "48",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T08:28:24+00:00",
       "script": {
         "topic": "The Devil's Kettle",
@@ -15133,18 +15133,433 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Judge_C._R._Magney_State_Park",
           "https://en.wikipedia.org/wiki/Brule_River_(Minnesota)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "একটি আস্ত নদী পাথুরে পাহাড়ে এসে",
+            "query": "rushing river rocks",
+            "other": "rapid river rapids",
+            "view": "wide",
+            "pace": "fast",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "হঠাৎ দুই ভাগে ভাগ হয়ে যায়।",
+            "query": "Devils Kettle waterfall",
+            "other": "split waterfall aerial",
+            "view": "top",
+            "pace": "fast",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এক ভাগ স্বাভাবিকভাবে নিচে নেমে গেলেও,",
+            "query": "waterfall plunge pool",
+            "other": "cascading waterfall gorge",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "অন্য ভাগটি সোজা ঢুকে যায় এক অন্ধ কালো গহ্বরে।",
+            "query": "water swirling hole",
+            "other": "waterfall into pothole",
+            "view": "close",
+            "mark": "down",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই গহ্বরে ঢোকার পর নদীর লাখ লাখ লিটার পানি",
+            "query": "water rushing dark hole",
+            "other": "water churning in chasm",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আসলে কোথায় উধাও হয়?",
+            "query": "deep dark sinkhole mist",
+            "other": "abyss water drop",
+            "view": "reveal",
+            "mark": "question",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "globe",
+            "lat": 47.83,
+            "lon": -90.05,
+            "label": "ব্রুল নদী",
+            "say": "আমেরিকার মিনেসোটা রাজ্যের ব্রুল নদী নিয়ে এই রহস্য"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীদের মাথায় ঘুরপাক খাচ্ছিল বহু বছর ধরে।",
+            "query": "geologists waterfall study",
+            "other": "hydrologist measuring stream",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জায়গাটির নাম ডেভিলস কেটলি বা শয়তানের কেতলি।",
+            "label": "ডেভিলস কেটলি",
+            "query": "Devils Kettle Minnesota",
+            "other": "rocky river canyon waterfall",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এখানে প্রতি সেকেন্ডে প্রায় সাড়ে তিন হাজার লিটার পানি",
+            "query": "violent waterfall rapids",
+            "other": "churning white water gorge",
+            "view": "close",
+            "value": "৩,৫০০ লিটার/সে",
+            "on": [
+              "সাড়ে"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সশব্দে নিচে আছড়ে পড়ে।",
+            "query": "waterfall spray mist rock",
+            "other": "torrential water crash",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 4.0,
+            "display": "৪টি ট্যাংক",
+            "ref_label": "পানির ট্যাংক",
+            "label": "প্রতি সেকেন্ডের পানি",
+            "say": "এই পানির পরিমাণ আপনার বাসার প্রায় তিন-চারটি পানির ট্যাংকের সমান।",
+            "on": [
+              "আপনার",
+              "তিন-চারটি"
+            ],
+            "icon": "🛢️"
+          },
+          {
+            "type": "footage",
+            "say": "নদীটির ডান পাশ সাধারণ জলপ্রপাতের মতো গভীর খাদে গড়িয়ে পড়ে।",
+            "query": "waterfall pouring cliff",
+            "other": "classic forest waterfall gorge",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বাম পাশের ধারাটি আছড়ে পড়ে একটি গোল পাথুরে সুড়ঙ্গে।",
+            "query": "rushing water into hole",
+            "other": "pothole whirlpool river",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বহু বছর ধরে মানুষ রঙিন ডাই,",
+            "query": "fluorescent dye water test",
+            "other": "colored dye tracing water",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কাঠের গুঁড়ি আর পিংপং বল এই গহ্বরে ফেলে পরীক্ষা চালিয়েছে।",
+            "query": "floating logs river",
+            "other": "ping pong balls floating",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "তাদের ধারণা ছিল, পানি নিশ্চয়ই কয়েক কিলোমিটার দূরে",
+            "query": "Brule River mouth",
+            "other": "river entering great lake",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "লেক সুপিরিয়রে গিয়ে পড়বে।",
+            "label": "লেক সুপিরিয়র",
+            "query": "Lake Superior shoreline waves",
+            "other": "Lake Superior coast aerial",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আশ্চর্যের বিষয় হলো, ফেলা কোনো বল বা চিহ্ন কখনো",
+            "query": "lake shore calm water",
+            "other": "clear lake water rocks",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "লেকের পানিতে ভেসে ওঠেনি।",
+            "query": "empty lake waves surface",
+            "other": "rippling lake surface empty",
+            "view": "wide",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "নদীর তলদেশ",
+                "display": "০ মি"
+              },
+              {
+                "text": "অজানা ফাটল",
+                "display": "-৫০ মি"
+              },
+              {
+                "text": "পাতাল খাদ",
+                "display": "-২০০ মি"
+              }
+            ],
+            "say": "কানাডার গভীর ভূগর্ভস্থ কোনো ফাটলে এই পানি চিরতরে তলিয়ে যাচ্ছে কি না, এমন ধারণাও ছড়িয়ে পড়েছিল।"
+          },
+          {
+            "type": "footage",
+            "say": "ভূতাত্ত্বিকরা পাথরের স্তর মেপে দেখলেন,",
+            "query": "geologist rock outcrop inspection",
+            "other": "geologist inspecting cliff",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই পাহাড় শক্ত আগ্নেয় শিলা দিয়ে তৈরি।",
+            "query": "basalt rock texture",
+            "other": "dark volcanic rhyolite cliff",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "শক্ত ব্যাসাল্ট",
+                "icon": "🪨"
+              },
+              {
+                "text": "দীর্ঘ সুড়ঙ্গ অসম্ভব",
+                "icon": "🕳️"
+              }
+            ],
+            "say": "এমন শক্ত ব্যাসাল্ট ও রায়োলাইটে কোনো বিশাল পাতালে যাওয়ার সুড়ঙ্গ দীর্ঘকাল টিকে থাকা অসম্ভব।"
+          },
+          {
+            "type": "footage",
+            "say": "২০১৬ সালে হাইড্রোলজিস্ট জেফ গ্রিন এক নতুন পরীক্ষার সিদ্ধান্ত নেন।",
+            "query": "hydrologist measuring water flow",
+            "other": "scientist stream gauge equipment",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "উপরের প্রবাহ পরিমাপ",
+                "icon": "💧"
+              },
+              {
+                "text": "অ্যাকোস্টিক সেন্সর",
+                "icon": "📡"
+              },
+              {
+                "text": "নিচের মোট প্রবাহ",
+                "icon": "🌊"
+              }
+            ],
+            "say": "তিনি সুড়ঙ্গে নামার আগের এবং জলপ্রপাতের নিচের মোট পানির প্রবাহ মাপার সেন্সর বসান।"
+          },
+          {
+            "type": "footage",
+            "say": "একটি সাধারণ চায়ের কেটলির ফুটো দিয়ে বাষ্প বের হওয়ার মতো,",
+            "query": "boiling kettle spout steam",
+            "other": "steam from tea kettle",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "পানির প্রবাহের হিসাবে সামান্যতম ফাঁকও লুকানো যায় না।",
+            "query": "turbulent river gauge measurement",
+            "other": "stream velocity sensor water",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে দেখা গেল, জলপ্রপাতের উপরে প্রতি সেকেন্ডে ৩ দশমিক ৫ কিউবিক মিটার পানি বইছিল।",
+            "query": "river flowing rapids top",
+            "other": "river rapids water stream",
+            "view": "follow",
+            "value": "৩.৫ মি³/সেকেন্ড",
+            "on": [
+              "৩"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জলপ্রপাতের ঠিক নিচেই আবার নিখুঁতভাবে সেই একই ৩ দশমিক ৫ কিউবিক মিটার পানি বয়ে চলেছে।",
+            "query": "downstream river current rapids",
+            "other": "river rushing downstream gorge",
+            "view": "wide",
+            "value": "৩.৫ মি³/সেকেন্ড",
+            "on": [
+              "৩"
+            ],
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা নিশ্চিত হলেন, পানি কোথাও উধাও হয়নি।",
+            "query": "waterfall pool roaring water",
+            "other": "waterfall spray canyon base",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "terrain",
+            "kind": "valley",
+            "items": [
+              {
+                "text": "নদীর ধারা"
+              },
+              {
+                "text": "পাথুরে স্তর"
+              },
+              {
+                "text": "গোপন সংযোগ"
+              }
+            ],
+            "say": "জলপ্রপাতের গভীর খাদের নিচে পানির তীব্র চাপে পাথর কেটে এক গোপন সংযোগ তৈরি হয়েছে।"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "পাথুরে সুড়ঙ্গ",
+              "icon": "🌀"
+            },
+            "to": {
+              "text": "মূল নদী",
+              "icon": "🌊"
+            },
+            "label": "ভূগর্ভস্থ পথ",
+            "say": "বাম পাশের পুরো পানি এই প্রাকৃতিক ঘূর্ণির ভেতর ঢুকে মাটির নিচ দিয়ে সেকেন্ডের মধ্যে মূল নদীতেই মিশে যাচ্ছে।"
+          },
+          {
+            "type": "footage",
+            "say": "তীব্র ঘূর্ণি আর পাথরের খাঁজে সব পিংপং বল",
+            "query": "water vortex whirlpool rapids",
+            "other": "violent water whirlpool rocks",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আর ভাসমান কাঠ পিষে আটকে যেত, তাই বাইরে বের হতো না।",
+            "query": "driftwood lodged in rocks water",
+            "other": "trapped logs river rocks",
+            "view": "close",
+            "mark": "lock",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মানুষ যেটিকে পাতালপুরীর রাস্তা ভেবেছিল, তা ছিল প্রকৃতির তৈরি এক জলের গোলকধাঁধা।",
+            "query": "Devils Kettle aerial view",
+            "other": "Devils Kettle falls panorama",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আপনি কি এমন কোনো রহস্যময় জলপ্রপাতের গল্প আগে শুনেছেন?",
+            "query": "roaring waterfall mist gorge",
+            "other": "spectacular wild waterfall mist",
+            "view": "wide",
+            "mark": "question",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "কোথায় হারায় নদীর পানি?",
+          "badge": "৩,৫০০ লিটার/সেকেন্ড",
+          "body": "earth",
+          "strong": "হারায়",
+          "picture": "Devils Kettle waterfall"
+        },
+        "thumbnail2": {
+          "text": "অর্ধেক নদী পাতালে গায়েব!",
+          "badge": "রহস্য উন্মোচন",
+          "body": "earth",
+          "strong": "গায়েব!",
+          "picture": "Devils Kettle pothole"
+        },
+        "mood": "mystery",
+        "setting": "forest",
+        "music": "Ossuary 7 - Resolve",
+        "credits": [
+          "Lebu Ayiga (CC BY 4.0), Front view video of Kawaida Waterfall, Cianda, Kiambu County.webm",
+          "August Schwerdfeger (CC BY 4.0), Devil's Kettle - 2015-09-13 - 1",
+          "Lebu Ayiga (CC BY 4.0), Side view video of Kawaida Waterfall cascading, Cianda, Kiambu County.",
+          "Pavel Špindler (CC BY 3.0), Bourke's Luck Potholes, Jihoafrická republika",
+          "August Schwerdfeger (CC BY 4.0), Devil's Kettle - 2015-09-13 - 2",
+          "David Fulmer (CC BY 2.0), Vernal Falls and Mist Trail",
+          "Marcia Wright (CC BY 3.0), Rubicon River flowing through cataract to Hel",
+          "James St. John (CC BY 2.0), Kelleys Island & Lake Erie (far-northern Ohio",
+          "James St. John (CC BY 2.0), Scoriaceous basalt (Holocene; Kilauea Volcano",
+          "James St. John (CC BY 2.0), Ayres Natural Bridge (west of Douglas, Wyomin",
+          "G och J (CC BY 4.0), 2008-12-25 002 Virvel i litet vattendrag",
+          "Alasdairaph (CC BY 3.0), Burn O'Vat waterfall",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 543,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 548,
+      "video_file_id": "BAACAgUAAxkDAAICJGs3mA_Mjcjq1Uxws9jEK8DhLVqAAALJKQACNP7AVRb73Y9wq5pDPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-01T08:28:26+00:00"
-      }
+        "requested": "2027-01-01T08:28:26+00:00",
+        "file_id": "CQACAgUAAxkDAAICIms3eXba6ECZHuO9MQ3Msk4-GpEWAAJwKQACNP7AVSyqeQV7kPHePQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICIms3eXba6ECZHuO9MQ3Msk4-GpEWAAJwKQACNP7AVSyqeQV7kPHePQQ",
+      "video_run": "53122986685",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICJWs3mBFsso-LgScd54yIpVdXAo9iAALKKQACNP7AVcfsLuc40qj0PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICJms3mBI9FLirwZG-QKpNxZGoVC_WAALLKQACNP7AVXX8QTdIZ5JZPQQ"
     }
   },
   "learned": 739981,
