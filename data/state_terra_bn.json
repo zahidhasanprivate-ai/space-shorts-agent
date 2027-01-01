@@ -1,6 +1,6 @@
 {
   "telegram_offset": 824383676,
-  "next_job_id": 48,
+  "next_job_id": 49,
   "topics_done": [
     "Blood Falls of Antarctica",
     "Victory Day of Bangladesh greeting 2026",
@@ -48,14 +48,10 @@
     "The Black Lava Volcano of Ol Doinyo Lengai",
     "Frozen Methane Bubbles of Lake Abraham",
     "Deep-sea Anglerfish Mating",
-    "Whittier Alaska One Building Town"
+    "Whittier Alaska One Building Town",
+    "The Devil's Kettle"
   ],
   "slots_done": {
-    "2026-12-25": [
-      "06:25",
-      "11:25",
-      "16:25"
-    ],
     "2026-12-26": [
       "06:25",
       "11:25",
@@ -82,6 +78,9 @@
       "14:25"
     ],
     "2026-12-31": [
+      "14:25"
+    ],
+    "2027-01-01": [
       "14:25"
     ]
   },
@@ -15085,6 +15084,67 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICDWs2RwxJHiRQtM7vPf_5lTwutL66AAJaKwACNP64VWn3qzczUg9UPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICDms2Rw5NhCLlCoY6wOqQ6LJtgOBbAAJbKwACNP64Vb_m0d_5TlvwPQQ"
+    },
+    "48": {
+      "id": "48",
+      "status": "cloning",
+      "created": "2027-01-01T08:28:24+00:00",
+      "script": {
+        "topic": "The Devil's Kettle",
+        "nearest": "The subterranean River of Puerto Princesa",
+        "repeat": "no",
+        "titles": [
+          "অর্ধেক নদী কেন পাতালে হারিয়ে যায়?",
+          "ডেভিলস কেটলি: আস্ত জলপ্রপাত গিলে ফেলা গহ্বর",
+          "নদীর অর্ধেক পানি যেখানে চিরতরে উধাও"
+        ],
+        "thumbnail_ideas": [
+          "A roaring waterfall splitting in two, with one half plunging into a dark gaping rock hole, with bold text 'কোথায় হারায় পানি?'",
+          "Close-up of the churning dark pothole swallowing white river water at Devil's Kettle, with text 'রহস্যময় পাতাল ফাঁদ'"
+        ],
+        "script": "একটি আস্ত নদী পাথুরে পাহাড়ে এসে হঠাৎ দুই ভাগে ভাগ হয়ে যায়। এক ভাগ স্বাভাবিকভাবে নিচে নেমে গেলেও, অন্য ভাগটি সোজা ঢুকে যায় এক অন্ধ কালো গহ্বরে। এই গহ্বরে ঢোকার পর নদীর লাখ লাখ লিটার পানি আসলে কোথায় উধাও হয়? আমেরিকার মিনেসোটা রাজ্যের ব্রুল নদী নিয়ে এই রহস্য বিজ্ঞানীদের মাথায় ঘুরপাক খাচ্ছিল বহু বছর ধরে। জায়গাটির নাম ডেভিলস কেটলি বা শয়তানের কেতলি। এখানে প্রতি সেকেন্ডে প্রায় সাড়ে তিন হাজার লিটার পানি সশব্দে নিচে আছড়ে পড়ে। এই পানির পরিমাণ আপনার বাসার প্রায় তিন-চারটি পানির ট্যাংকের সমান। নদীটির ডান পাশ সাধারণ জলপ্রপাতের মতো গভীর খাদে গড়িয়ে পড়ে। বাম পাশের ধারাটি আছড়ে পড়ে একটি গোল পাথুরে সুড়ঙ্গে। বহু বছর ধরে মানুষ রঙিন ডাই, কাঠের গুঁড়ি আর পিংপং বল এই গহ্বরে ফেলে পরীক্ষা চালিয়েছে। তাদের ধারণা ছিল, পানি নিশ্চয়ই কয়েক কিলোমিটার দূরে লেক সুপিরিয়রে গিয়ে পড়বে। আশ্চর্যের বিষয় হলো, ফেলা কোনো বল বা চিহ্ন কখনো লেকের পানিতে ভেসে ওঠেনি। কানাডার গভীর ভূগর্ভস্থ কোনো ফাটলে এই পানি চিরতরে তলিয়ে যাচ্ছে কি না, এমন ধারণাও ছড়িয়ে পড়েছিল। ভূতাত্ত্বিকরা পাথরের স্তর মেপে দেখলেন, এই পাহাড় শক্ত আগ্নেয় শিলা দিয়ে তৈরি। এমন শক্ত ব্যাসাল্ট ও রায়োলাইটে কোনো বিশাল পাতালে যাওয়ার সুড়ঙ্গ দীর্ঘকাল টিকে থাকা অসম্ভব। ২০১৬ সালে হাইড্রোলজিস্ট জেফ গ্রিন এক নতুন পরীক্ষার সিদ্ধান্ত নেন। তিনি সুড়ঙ্গে নামার আগের এবং জলপ্রপাতের নিচের মোট পানির প্রবাহ মাপার সেন্সর বসান। একটি সাধারণ চায়ের কেটলির ফুটো দিয়ে বাষ্প বের হওয়ার মতো, পানির প্রবাহের হিসাবে সামান্যতম ফাঁকও লুকানো যায় না। ফলে দেখা গেল, জলপ্রপাতের উপরে প্রতি সেকেন্ডে ৩ দশমিক ৫ কিউবিক মিটার পানি বইছিল। জলপ্রপাতের ঠিক নিচেই আবার নিখুঁতভাবে সেই একই ৩ দশমিক ৫ কিউবিক মিটার পানি বয়ে চলেছে। বিজ্ঞানীরা নিশ্চিত হলেন, পানি কোথাও উধাও হয়নি। জলপ্রপাতের গভীর খাদের নিচে পানির তীব্র চাপে পাথর কেটে এক গোপন সংযোগ তৈরি হয়েছে। বাম পাশের পুরো পানি এই প্রাকৃতিক ঘূর্ণির ভেতর ঢুকে মাটির নিচ দিয়ে সেকেন্ডের মধ্যে মূল নদীতেই মিশে যাচ্ছে। তীব্র ঘূর্ণি আর পাথরের খাঁজে সব পিংপং বল আর ভাসমান কাঠ পিষে আটকে যেত, তাই বাইরে বের হতো না। মানুষ যেটিকে পাতালপুরীর রাস্তা ভেবেছিল, তা ছিল প্রকৃতির তৈরি এক জলের গোলকধাঁধা। আপনি কি এমন কোনো রহস্যময় জলপ্রপাতের গল্প আগে শুনেছেন?",
+        "description": "আমেরিকার মিনেসোটা রাজ্যের ডেভিলস কেটলি জলপ্রপাতের অর্ধেক পানি কীভাবে রহস্যময় গহ্বরে হারিয়ে যেত, তা নিয়ে বিজ্ঞানীদের দীর্ঘ গবেষণার সত্য উন্মোচিত হয়েছে। ২০১৬ সালে পানির প্রবাহ মেপে কীভাবে এই প্রাকৃতিক ধাঁধার সমাধান হলো, তা বিস্তারিত জেনে নিন। প্রকৃতির এই আশ্চর্য রূপ আমাদের বিস্মিত করে।",
+        "tags": [
+          "Devils Kettle",
+          "Minnesota mystery",
+          "Brule River waterfall",
+          "ডেভিলস কেটলি",
+          "রহস্যময় জলপ্রপাত",
+          "geology mystery solved",
+          "waterfall physics",
+          "nature facts Bangla",
+          "science shorts"
+        ],
+        "image_queries": [
+          "Brule River Minnesota",
+          "Devils Kettle waterfall",
+          "waterfall pothole",
+          "whitewater gorge",
+          "Lake Superior shoreline",
+          "colored water tracer",
+          "basalt rock layer",
+          "rhyolite cliff",
+          "streamflow meter river",
+          "waterfall mist",
+          "underwater whirlpool river",
+          "Judge Magney park"
+        ],
+        "title": "অর্ধেক নদী কেন পাতালে হারিয়ে যায়?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Judge_C._R._Magney_State_Park",
+          "https://en.wikipedia.org/wiki/Brule_River_(Minnesota)"
+        ]
+      },
+      "script_msg_id": 543,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2027-01-01T08:28:26+00:00"
+      }
     }
   },
   "learned": 739981,
