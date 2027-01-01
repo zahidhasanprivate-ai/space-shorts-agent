@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182683,
+  "telegram_offset": 265182684,
   "next_job_id": 55,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -17919,7 +17919,7 @@
     },
     "53": {
       "id": "53",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-01T04:21:20+00:00",
       "script": {
         "topic": "The mystery of the cosmic X-ray shadow",
@@ -18209,7 +18209,7 @@
       "script_msg_id": 616,
       "video_msg_id": 623,
       "video_file_id": "BAACAgUAAxkDAAICb2s3U-qsJHiyPiuXa7_f9nwOvNSlAAI3JAACOurBVQ8AAaBWRz6N0z0E",
-      "youtube_id": null,
+      "youtube_id": "ezzR0Jj2P0Y",
       "parts": [],
       "part_voices": {},
       "clone": {
