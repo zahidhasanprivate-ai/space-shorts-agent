@@ -17617,7 +17617,7 @@
     },
     "50": {
       "id": "50",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T19:26:01+00:00",
       "script": {
         "topic": "Onyx River Reversed Flow",
@@ -17664,18 +17664,502 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Endorheic_basin",
           "https://en.wikipedia.org/wiki/Cape_Town_CBD"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You are standing in Antarctica,",
+            "query": "Antarctic mountain valley",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "watching a meltwater river rush thirty-two kilometers",
+            "query": "glacial meltwater river",
+            "view": "follow",
+            "value": "32 km",
+            "on": [
+              "thirty-two"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "in the completely wrong direction.",
+            "shot": "globe",
+            "lat": -77.52333333333333,
+            "lon": 161.5666666666667,
+            "label": "Onyx River",
+            "mark": "cross",
+            "path": [
+              [
+                -77.53,
+                161.8
+              ],
+              [
+                -77.52,
+                161.6
+              ],
+              [
+                -77.52,
+                161.3
+              ]
+            ],
+            "span": 0.01
+          },
+          {
+            "type": "footage",
+            "say": "Instead of draining into the ocean just miles away,",
+            "query": "Antarctic coastal ice",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "the Onyx River flows straight toward the frozen interior of the continent.",
+            "query": "dry valley stream",
+            "view": "follow",
+            "label": "Onyx River",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Why would a river in the driest desert on Earth run backward away from the sea?",
+            "query": "Antarctic dry valley",
+            "view": "reveal",
+            "mark": "question",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Every normal river you have ever seen follows gravity toward the coast.",
+            "query": "mountain stream flowing",
+            "view": "follow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Rain falls on hills, gathers into valleys,",
+            "query": "mountain rainfall river",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "and runs downward until it empties into the open sea.",
+            "query": "river delta ocean",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Antarctica breaks this rule entirely.",
+            "query": "McMurdo Dry Valleys",
+            "view": "wide",
+            "mark": "cross",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The Onyx River carries no fish and has no trees along its banks,",
+            "query": "bare gravel riverbed",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "running across bare gravel like a stream on Mars.",
+            "query": "Mars red landscape",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "For nine months of the year, absolute silence grips the Wright Valley,",
+            "query": "Wright Valley winter",
+            "view": "wide",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "with temperatures plunging below minus fifty degrees Celsius.",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 0.0,
+            "ref_display": "0 °C",
+            "ref_label": "Freezing point",
+            "value": -50.0,
+            "display": "-50 °C",
+            "label": "Wright Valley winter",
+            "on": [
+              "zero",
+              "fifty"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The riverbed stays bone-dry, frozen solid beneath winter storms.",
+            "query": "dry frozen ground",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "When midsummer arrives in December,",
+            "show": "clock",
+            "display": "24 hours",
+            "label": "Continuous day",
+            "on": [
+              "midsummer",
+              "December"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "twenty-four hours of continuous sunlight strike the eastern edge of the valley.",
+            "query": "Antarctic summer sun",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Sunlight warms the dark rock walls until they radiate heat like a brick oven.",
+            "show": "flow",
+            "kind": "heat",
+            "from": {
+              "text": "Sunlight",
+              "icon": "☀️"
+            },
+            "to": {
+              "text": "Dark Rock Walls",
+              "icon": "🪨"
+            },
+            "label": "Radiant Heat",
+            "on": [
+              "Sunlight",
+              "dark",
+              "radiate"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "This radiant heat melts the face of the coastal Wright Lower Glacier.",
+            "query": "glacier melting edge",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Water trickles across cold stones,",
+            "query": "meltwater trickle stones",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "gathering speed until a rushing torrent cuts through the gravel.",
+            "query": "fast glacial stream",
+            "view": "follow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Now look at the ground beneath your boots.",
+            "query": "Antarctic gravel ground",
+            "view": "close",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "You would expect the water to spill eastward into the Ross Sea,",
+            "query": "Ross Sea coast",
+            "view": "wide",
+            "label": "Ross Sea",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "which sits just a short twenty-minute bus ride away.",
+            "query": "Antarctic ocean coast",
+            "view": "wide",
+            "value": "20 min",
+            "on": [
+              "twenty-minute"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "Yet the land slopes the other way.",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "High Coastal Ridge",
+                "display": "Coast"
+              },
+              {
+                "text": "Inland Valley Floor",
+                "display": "Interior"
+              }
+            ],
+            "on": [
+              "slopes",
+              "way"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Millions of years ago, massive glaciers gouged this valley deeper in the center than at the coast.",
+            "show": "terrain",
+            "kind": "valley",
+            "ice": true,
+            "items": [
+              {
+                "text": "Glacier"
+              },
+              {
+                "text": "Bedrock"
+              },
+              {
+                "text": "Gouged Valley"
+              }
+            ],
+            "on": [
+              "Millions",
+              "gouged",
+              "deeper"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "The rocky threshold near the coast stands higher than the valley floor behind it.",
+            "query": "rocky valley ridge",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "This shape forms a giant inland bowl,",
+            "query": "Wright Valley basin",
+            "view": "wide",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "dropping down toward Lake Vanda,",
+            "query": "Lake Vanda view",
+            "view": "reveal",
+            "label": "Lake Vanda",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "a deep basin lying lower than the coastal ice.",
+            "show": "section",
+            "kind": "ground",
+            "items": [
+              {
+                "text": "Coastal Ice Threshold",
+                "display": "High"
+              },
+              {
+                "text": "Lake Vanda Basin",
+                "display": "Low"
+              }
+            ],
+            "on": [
+              "deep",
+              "lower"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Gravity pulls the fresh meltwater westward, downhill into the heart of the continent.",
+            "query": "river running downhill",
+            "view": "follow",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "The Onyx River dumps this water into Lake Vanda,",
+            "query": "river entering lake",
+            "view": "top",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "a sealed lake capped by four meters of crystal-clear ice.",
+            "query": "clear lake ice",
+            "view": "close",
+            "value": "4 meters",
+            "on": [
+              "four"
+            ],
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Because no water ever escapes to the ocean,",
+            "query": "frozen lake mountains",
+            "view": "wide",
+            "mark": "lock",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "dissolved salts pile up over thousands of years.",
+            "show": "history",
+            "items": [
+              {
+                "text": "Fresh Inflow",
+                "display": "Past",
+                "icon": "💧"
+              },
+              {
+                "text": "Salt Accumulation",
+                "display": "Present",
+                "icon": "🧂"
+              }
+            ],
+            "on": [
+              "salts",
+              "thousands"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "The deep bottom water turns three times saltier than the sea,",
+            "show": "times",
+            "value": 3.0,
+            "display": "3x",
+            "ref_label": "Ocean Salinity",
+            "label": "Lake Vanda Bottom",
+            "on": [
+              "three",
+              "saltier"
+            ],
+            "icon": "🧂"
+          },
+          {
+            "type": "explain",
+            "say": "trapping solar heat until the lake floor reaches a balmy twenty-five degrees Celsius.",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 0.0,
+            "ref_display": "0 °C",
+            "ref_label": "Ice Surface",
+            "value": 25.0,
+            "display": "25 °C",
+            "label": "Lake Bottom",
+            "on": [
+              "zero",
+              "twenty-five"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "A backward river creates a hidden warm bath inside the coldest desert on our planet.",
+            "query": "transparent ice blue water",
+            "view": "reveal",
+            "other": "",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dare to dip your hand into this ice-covered lake?",
+            "query": "frozen transparent lake ice",
+            "view": "close",
+            "pace": "slow",
+            "other": "",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "THIS RIVER FLOWS BACKWARD",
+          "badge": "32 km long",
+          "body": "earth",
+          "strong": "BACKWARD",
+          "picture": "Onyx River Antarctica"
+        },
+        "thumbnail2": {
+          "text": "WARM LAKE UNDER ICE",
+          "badge": "25°C lake floor",
+          "body": "earth",
+          "strong": "WARM",
+          "picture": "Lake Vanda Antarctica"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Odyssey",
+        "credits": [
+          "NASA / Maria-Jose Vinas (CC BY 2.0), Coastal mountains - Antarctic Peninsula",
+          "owamux (CC BY 2.0), Ancient Dead Seal In Taylor Valley, Antarctic",
+          "owamux (CC BY 2.0), Dead Seal In Taylor Valley, Antarctica",
+          "owamux (CC BY 2.0), An Ancient Seal Carcass in Taylor Valley",
+          "Saxphile (CC BY 3.0), Miers Valley CKL",
+          "Pierre Roudier (CC BY 2.0), Upper Wright Valley 2016 01",
+          "Tony Webster  from Minneapolis, Minnesot (CC BY 2.0), Dry Ice Smoke (17490817535)",
+          "Pierre Roudier (CC BY 2.0), Miers Glacier 2016 01",
+          "Pierre Roudier (CC BY 2.0), Miers Valley 2016 01",
+          "NASA's Earth Observatory (CC BY 2.0), A Mélange of Ice - NASA Earth Observatory",
+          "Jason Auch (CC BY 2.0), Iceberg near Antarctic coast",
+          "owamux (CC BY 2.0), Taylor Valley, Antarctica",
+          "cogdogblog (CC BY 2.0), 2014-365-134 On The Shores of Lake Winnipeg (",
+          "Patrick (CC BY 3.0), Angara-Lake Baikal.ogv",
+          "Pierre Roudier (CC BY 2.0), Dead seal, South Fork, Upper Wright Valley 20",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 554,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 558,
+      "video_file_id": "BAACAgUAAxkDAAICLms4MnWJMe71P55Q045MjN_6yL45AAJUIgAC-qjAVaitgQQhyrM3PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-01T19:26:03+00:00"
-      }
+        "requested": "2027-01-01T19:26:03+00:00",
+        "file_id": "CQACAgUAAxkDAAICLGs4HJUEb9ZXjjr6QbuZSwAB5wqQqQACUCIAAvqowFUnvaM2Syy89z0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICLGs4HJUEb9ZXjjr6QbuZSwAB5wqQqQACUCIAAvqowFUnvaM2Syy89z0E",
+      "video_run": "53203535376",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICL2s4MnZmqH-tCmvCEti6vebQ578GAAJVIgAC-qjAVUKmVvrkz7F_PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICMGs4Mngi55GrRz0wC95EPCavkuVkAAJWIgAC-qjAVYGm9_TyE9SuPQQ"
     }
   },
   "learned": 739981,
