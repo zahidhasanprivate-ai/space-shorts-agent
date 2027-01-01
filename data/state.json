@@ -19601,7 +19601,7 @@
     },
     "70": {
       "id": "70",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T04:14:19+00:00",
       "script": {
         "topic": "The 2013 Chelyabinsk meteor explosion",
@@ -19646,18 +19646,431 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Chelyabinsk_meteor",
           "https://en.wikipedia.org/wiki/Russian_meteor"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "২০১৩ সালের ১৫ই ফেব্রুয়ারি সকালে",
+            "query": "Chelyabinsk morning winter",
+            "label": "চেলিয়াবিনস্ক, রাশিয়া",
+            "view": "wide",
+            "pace": "fast",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "রাশিয়ার চেলিয়াবিনস্ক শহরের আকাশে",
+            "query": "Chelyabinsk dashcam streak",
+            "view": "follow",
+            "pace": "fast",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের চেয়েও উজ্জ্বল একটি দানবীয় আলোর গোলক",
+            "query": "Chelyabinsk fireball flash",
+            "view": "wide",
+            "pace": "fast",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "হঠাৎ ফেটে পড়ে।",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "কোনো ধরনের সতর্কবার্তা ছাড়াই",
+            "query": "civil defense siren",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "এই প্রচণ্ড বিস্ফোরণে দেড় হাজারেরও বেশি মানুষ আহত হন",
+            "query": "Chelyabinsk meteor aftermath victims",
+            "view": "follow",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "এবং ছয়টি শহরের হাজার হাজার ভবনের জানালার কাঁচ ভেঙে চুরমার হয়ে যায়।",
+            "query": "Chelyabinsk blast shattered factory",
+            "view": "reveal",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর সব আধুনিক টেলিস্কোপ ২৪ ঘণ্টা মহাকাশের দিকে নজর রাখার পরও",
+            "query": "Keck Observatory twilight",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "কেন এত বড় একটি মহাজাগতিক বিপদ আগে থেকে শনাক্ত করতে পারল না?",
+            "query": "space surveillance telescope radar",
+            "view": "close",
+            "mark": "question",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "আসলে আঘাত হানা গ্রহাণুটি ছিল একটি ছয় তলা ভবনের সমান উঁচু,",
+            "shot": "planet",
+            "body": "asteroid",
+            "value": "২০ মিটার",
+            "on": [
+              "সমান"
+            ]
+          },
+          {
+            "type": "body",
+            "say": "যার ওজন ছিল প্রায় দশ হাজার টন—যা প্রায় দুই হাজার প্রাপ্তবয়স্ক হাতির মোট ওজনের সমান।",
+            "query": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "এই বিশাল পাথরটি প্রতি সেকেন্ডে ১৯ কিলোমিটার গতিতে,",
+            "show": "meter",
+            "what": "speed",
+            "ref_value": 1.0,
+            "ref_display": "১ কিমি/সেকেন্ড",
+            "ref_label": "বুলেট",
+            "value": 19.0,
+            "display": "১৯ কিমি/সেকেন্ড",
+            "label": "গ্রহাণুর গতি",
+            "on": [
+              "প্রতি",
+              "১৯"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "অর্থাৎ শব্দের চেয়ে প্রায় ৫৫ গুণ বেশি দ্রুত বেগে আমাদের বায়ুমণ্ডলে এসে ধাক্কা মারে।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "শব্দ",
+                "display": "১ গুণ",
+                "icon": "✈️"
+              },
+              {
+                "text": "গ্রহাণু",
+                "display": "৫৫ গুণ",
+                "body": "asteroid"
+              }
+            ],
+            "on": [
+              "অর্থাৎ",
+              "৫৫"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এত বড় একটি বিপদ বিজ্ঞানীদের নজর এড়িয়ে যাওয়ার মূল কারণ ছিল গ্রহাণুটির গতিপথ।",
+            "query": "astrophysics trajectory simulation orbit",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "এটি ঠিক সূর্যের দিক থেকে",
+            "shot": "planet",
+            "body": "sun"
+          },
+          {
+            "type": "shot",
+            "say": "সরাসরি পৃথিবীর দিকে ছুটে আসছিল।",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "সূর্য",
+            "to_label": "পৃথিবী"
+          },
+          {
+            "type": "footage",
+            "say": "রাতে মহাকাশ পর্যবেক্ষণ করা আমাদের শক্তিশালী টেলিস্কোপগুলো",
+            "query": "optical telescope dome night",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "সূর্যের প্রচণ্ড তীব্র আলোর আড়ালে থাকা এই মহাবিপদকে দেখতেই পায়নি।",
+            "query": "blinding sun glare space SOHO",
+            "view": "close",
+            "mark": "cross",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "পৃথিবীর বায়ুমণ্ডলে ঢোকার পরই শুরু হয় এক অবিশ্বাস্য পদার্থবিদ্যার খেলা।",
+            "query": "Earth atmosphere limb orbit ISS",
+            "view": "reveal",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "গ্রহাণুটি যত দ্রুত নিচের দিকে নামছিল,",
+            "shot": "planet",
+            "body": "asteroid",
+            "mark": "down"
+          },
+          {
+            "type": "explain",
+            "say": "তার সামনের বাতাসের অণুগুলো সরার সুযোগ না পেয়ে প্রচণ্ড চাপে সংকুচিত হচ্ছিল।",
+            "show": "particles",
+            "from": "gas",
+            "to": "gas",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "স্বাভাবিক বাতাস",
+            "to_label": "সংকুচিত বাতাস",
+            "on": [
+              "তার",
+              "প্রচণ্ড"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যখন একটি সাইকেলের পাম্পার দিয়ে দ্রুত বাতাস পাম্প করেন,",
+            "query": "bicycle tire air pump",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "তখন বায়ুর চাপে পাম্পারটি গরম হয়ে ওঠে।",
+            "query": "thermal imaging heat friction",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "বায়ুমণ্ডলের বাতাস ঠিক একইভাবে গ্রহাণুটির সামনে দুমড়ে-মুচড়ে গিয়ে প্রায় চার হাজার ডিগ্রি সেলসিয়াস উত্তাপ তৈরি করে,",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 1500.0,
+            "ref_display": "১,৫০০° সে.",
+            "ref_label": "গলিত লাভা",
+            "value": 4000.0,
+            "display": "৪,০০০° সে.",
+            "label": "শক কম্প্রেশন উত্তাপ",
+            "on": [
+              "বায়ুমণ্ডলের",
+              "চার"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "যা সূর্যের উপরিভাগের তাপমাত্রার কাছাকাছি।",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বাতাসের প্রাচীর",
+                "display": "৪,০০০° সে.",
+                "body": "asteroid"
+              },
+              {
+                "text": "সূর্যের পৃষ্ঠ",
+                "display": "৫,৫০০° সে.",
+                "body": "sun"
+              }
+            ],
+            "on": [
+              "যা",
+              "সূর্যের"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "বাতাসের এই অতি উত্তপ্ত দেয়াল পাথরটির ওপর এক দানবীয় চাপ সৃষ্টি করে।",
+            "show": "forces",
+            "in_label": "বায়ুর প্রচণ্ড চাপ",
+            "wins": "in",
+            "on": [
+              "বাতাসের",
+              "দানবীয়"
+            ],
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "সেই চাপ পাথরের গায়ে থাকা ছোট ছোট ফাটল ও গর্তের ভেতরে ঝড়ের বেগে ঢুকে পড়ে।",
+            "query": "porous chondrite meteorite crust macro",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "বাইরের প্রবল চাপ আর ভেতরের প্রচণ্ড উত্তাপ সহ্য করতে না পেরে",
+            "show": "forces",
+            "in_label": "বাইরের চাপ",
+            "out_label": "ভেতরের উত্তাপ",
+            "on": [
+              "বাইরের",
+              "ভেতরের"
+            ],
+            "body": "asteroid"
+          },
+          {
+            "type": "explain",
+            "say": "মাটি থেকে ৩০ কিলোমিটার উঁচুতে পাথরটি হঠাৎ ফেটে শূন্যে মিলিয়ে যায়।",
+            "show": "section",
+            "kind": "air",
+            "items": [
+              {
+                "text": "বায়ুমণ্ডল",
+                "display": "১০০ কিমি"
+              },
+              {
+                "text": "বিস্ফোরণ বিন্দু",
+                "display": "৩০ কিমি"
+              },
+              {
+                "text": "শহরের ভূপৃষ্ঠ",
+                "display": "০ কিমি"
+              }
+            ],
+            "on": [
+              "মাটি",
+              "পাথরটি",
+              "শূন্যে"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এই বিস্ফোরণ থেকে নির্গত শক্তির পরিমাণ ছিল হিরোশিমায় ফেলা পারমাণবিক বোমার চেয়ে অন্তত ৩০ গুণ বেশি।",
+            "show": "times",
+            "value": 30.0,
+            "display": "৩০ গুণ",
+            "ref_label": "হিরোশিমা বোমা",
+            "label": "চেলিয়াবিনস্ক শক্তি",
+            "on": [
+              "এই",
+              "৩০"
+            ],
+            "icon": "💥"
+          },
+          {
+            "type": "footage",
+            "say": "বায়ুমণ্ডলের বাতাসের এই স্বাভাবিক বাধার কারণেই",
+            "query": "Earth mesosphere atmosphere blue layer",
+            "view": "wide",
+            "mark": "check",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "বিশাল পাথরটি সরাসরি শহরের মাটিতে আছড়ে পড়তে পারেনি",
+            "query": "Chelyabinsk snow plain landscape aerial",
+            "view": "top",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "এবং লাখ লাখ মানুষ এক ভয়াবহ ধ্বংসস্তূপের হাত থেকে বেঁচে যান।",
+            "query": "Chelyabinsk city crowd streets",
+            "view": "wide",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "তবে এই ঘটনা আমাদের চোখ খুলে দিয়েছে যে",
+            "query": "astronomer looking through large telesco",
+            "view": "close",
+            "other": "",
+            "body": "asteroid"
+          },
+          {
+            "type": "shot",
+            "say": "মহাকাশের সবচেয়ে বিপজ্জনক হুমকিগুলো দিনদুপুরে আমাদের চোখের সামনেই লুকিয়ে আসতে পারে।",
+            "shot": "distance",
+            "from": "sun",
+            "to": "earth",
+            "from_label": "সূর্যের আলো",
+            "to_label": "লুকানো গ্রহাণু",
+            "mark": "warning"
+          },
+          {
+            "type": "footage",
+            "say": "দিনের আলোয় আড়ালে থাকা এমন বিপজ্জনক গ্রহাণু আগেভাগে খুঁজে বের করতে বিজ্ঞানীদের কী করা উচিত বলে আপনি মনে করেন?",
+            "query": "NEO Surveyor space telescope concept",
+            "view": "follow",
+            "mark": "question",
+            "other": "",
+            "body": "asteroid"
+          }
+        ],
+        "thumbnail": {
+          "text": "সূর্য থেকে এল মহাবিপদ!",
+          "badge": "১০,০০০ টন!",
+          "body": "asteroid",
+          "strong": "মহাবিপদ!",
+          "picture": "Chelyabinsk meteor fireball"
+        },
+        "thumbnail2": {
+          "text": "আকাশে ফাটল দানব!",
+          "badge": "৫৫ গুণ গতি!",
+          "body": "earth",
+          "strong": "দানব!",
+          "picture": "Chelyabinsk meteor streak"
+        },
+        "mood": "tense",
+        "setting": "sky",
+        "music": "Redletter",
+        "credits": [
+          "Андрюша Романов (CC BY 4.0), По зимней тропинке на речке, по пути на родни",
+          "Corey Coyle (CC BY 3.0), Fennimore Civil Defense Siren - panoramio",
+          "ESO (CC BY 4.0), A guiding light (ELT4k-9-Night1 cc)",
+          "NASA's Earth Observatory (CC BY 2.0), Hovering on the Horizon - NASA Earth Observat",
+          "Missvain (CC BY 4.0), Bike pump in Berea - October 2023 - Sarah Sti",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 1087,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1093,
+      "video_file_id": "BAACAgUAAxkDAAIERWs3WBlNkyqHnPDSUjfoYspsLLIDAAISKQACx0zBVZv2P1ONtecaPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-01T04:14:21+00:00"
-      }
+        "requested": "2027-01-01T04:14:21+00:00",
+        "file_id": "CQACAgUAAxkDAAIEQ2s3Pr7ussQaEtlwZx75uCnIk14cAAJRKAACx0zBVZPnp8OTo-SAPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEQ2s3Pr7ussQaEtlwZx75uCnIk14cAAJRKAACx0zBVZPnp8OTo-SAPQQ",
+      "video_run": "53096916263",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIERms3WCdaqZS0RoHb1vbfxQQ0gBBTAAIUKQACx0zBVWxdPhfE9kv_PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIER2s3WCn1VxiPIEXWJQja_Awut31oAAIVKQACx0zBVfSU6oYbdLJ_PQQ"
     }
   },
   "settings": {
