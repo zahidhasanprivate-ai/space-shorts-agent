@@ -18226,7 +18226,7 @@
     },
     "54": {
       "id": "54",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T09:23:28+00:00",
       "script": {
         "topic": "The Fermi Bubbles of the Milky Way",
@@ -18273,18 +18273,491 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Galactic_Center",
           "https://en.wikipedia.org/wiki/Fermi_Gamma-ray_Space_Telescope"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "Two invisible, glowing balloons of lethal radiation",
+            "shot": "galaxy",
+            "place": true,
+            "mark": "warning"
+          },
+          {
+            "type": "shot",
+            "say": "are swelling out from the center of our galaxy right now.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "explain",
+            "say": "What cataclysm blew these twenty-five-thousand-light-year monsters",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "Milky Way Core",
+                "display": "10,000 ly",
+                "icon": "🌌",
+                "value": 10000.0
+              },
+              {
+                "text": "Fermi Bubble",
+                "display": "25,000 ly",
+                "icon": "🟣",
+                "value": 25000.0
+              }
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "into empty space?",
+            "shot": "distance",
+            "from": "black_hole",
+            "to": "galaxy",
+            "from_label": "Galactic Center",
+            "to_label": "Bubble Edge"
+          },
+          {
+            "type": "footage",
+            "say": "Astronomers discovered these twin shapes, called the Fermi Bubbles,",
+            "query": "Fermi space telescope",
+            "view": "follow",
+            "other": "gamma ray satellite",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "when NASA’s space telescope mapped the sky in high-energy gamma rays.",
+            "query": "gamma ray sky survey",
+            "label": "Gamma Ray Map",
+            "view": "wide",
+            "other": "all sky survey",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "Our eyes cannot see gamma rays,",
+            "query": "human eye iris",
+            "view": "close",
+            "other": "human pupil macro",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "but if you could see them in the night sky,",
+            "query": "Atacama night sky",
+            "view": "wide",
+            "other": "starry night sky",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "these two cosmic plumes would stretch halfway across your view of the stars.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Visible Horizon",
+                "display": "180 deg",
+                "icon": "🌌"
+              },
+              {
+                "text": "Fermi Plumes",
+                "display": "90 deg",
+                "icon": "🟣"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "If you shrank our Milky Way galaxy down to the length of a football field,",
+            "query": "American football field",
+            "view": "top",
+            "other": "football stadium aerial",
+            "body": "galaxy"
+          },
+          {
+            "type": "bars",
+            "say": "these two gas towers would stand twenty-five meters tall,",
+            "items": [
+              {
+                "label": "Goalpost",
+                "value": 3.0,
+                "display": "3 m"
+              },
+              {
+                "label": "Gas Tower",
+                "value": 25.0,
+                "display": "25 m"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "rising higher than a seven-story building above and below the center.",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "7-Story Block",
+                "display": "22 m",
+                "icon": "🏢",
+                "value": 22.0
+              },
+              {
+                "text": "Gas Tower",
+                "display": "25 m",
+                "icon": "🫧",
+                "value": 25.0
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "They are expanding like steam out of a pressure cooker,",
+            "query": "pressure cooker steam",
+            "view": "close",
+            "other": "steam vent boiling",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "pushing gas outward at three million kilometers per hour.",
+            "show": "meter",
+            "what": "speed",
+            "ref_value": 900.0,
+            "ref_display": "900 km/h",
+            "ref_label": "Jet Airliner",
+            "value": 3000000.0,
+            "display": "3,000,000 km/h",
+            "label": "Bubble Gas",
+            "on": [
+              "pushing",
+              "three"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "At that speed, an airliner could circle the entire circumference of Earth in forty-eight seconds,",
+            "query": "jet airliner flying",
+            "view": "follow",
+            "other": "commercial airplane flight",
+            "value": "48 s",
+            "on": [
+              "forty-eight"
+            ],
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "faster than you can steep a cup of tea.",
+            "show": "clock",
+            "display": "48 s",
+            "label": "Global Flight",
+            "on": [
+              "faster",
+              "tea"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Scientists knew something immense must have created them,",
+            "query": "astronomers control room",
+            "view": "wide",
+            "other": "observatory control center",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "because only a sudden burst of violent energy could inflate two bubbles of this size.",
+            "show": "forces",
+            "in_label": "Gravity",
+            "out_label": "Violent Energy",
+            "wins": "out",
+            "on": [
+              "sudden",
+              "burst"
+            ],
+            "icon": "🫧"
+          },
+          {
+            "type": "footage",
+            "say": "The trail led directly to Sagittarius A*,",
+            "query": "Milky Way center zoom",
+            "label": "Galactic Center",
+            "view": "reveal",
+            "other": "Sagittarius A center",
+            "body": "galaxy"
+          },
+          {
+            "type": "body",
+            "say": "the four-million-solar-mass supermassive black hole at the center of the Milky Way.",
+            "query": "",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "Today, that black hole sits quiet, sipping tiny wisps of hydrogen.",
+            "query": "ALMA Galactic Center",
+            "label": "ALMA Observatory",
+            "view": "close",
+            "other": "radio Galactic Center",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "A few million years ago, an enormous buffet of cold gas and stars",
+            "query": "Galactic Center stars",
+            "view": "follow",
+            "other": "star cluster center",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "fell straight into its gravitational trap.",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "blue_star",
+            "mark": "down"
+          },
+          {
+            "type": "explain",
+            "say": "As matter plunges toward a black hole, it cannot all squeeze down the throat at once.",
+            "show": "forces",
+            "in_label": "Inflow",
+            "out_label": "Choke Pressure",
+            "on": [
+              "matter",
+              "squeeze"
+            ],
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "The incoming material packs together, rubbing against itself in a furious celestial traffic jam.",
+            "shot": "black_hole",
+            "victim": "blue_star"
+          },
+          {
+            "type": "explain",
+            "say": "Friction heats the swirling whirlpool of plasma to millions of degrees,",
+            "show": "meter",
+            "what": "temperature",
+            "ref_value": 5500.0,
+            "ref_display": "5,500 C",
+            "ref_label": "Sun Surface",
+            "value": 10000000.0,
+            "display": "10,000,000 C",
+            "label": "Whirlpool Plasma",
+            "on": [
+              "Friction",
+              "millions"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "making it boil and glow.",
+            "query": "fusion plasma glow",
+            "view": "close",
+            "other": "tokamak plasma glow",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "Magnetic lines of force snap tight around the spinning core, acting like a cosmic slingshot.",
+            "shot": "magnetic",
+            "body": "black_hole",
+            "mark": "lock"
+          },
+          {
+            "type": "explain",
+            "say": "They whipped superheated particles out along the poles before the black hole could swallow them,",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Infalling Plasma",
+                "icon": "🌀"
+              },
+              {
+                "text": "Magnetic Twist",
+                "icon": "🧲"
+              },
+              {
+                "text": "Polar Ejection",
+                "icon": "⚡"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "firing two beam cannons into space.",
+            "query": "astrophysical jet space",
+            "label": "Relativistic Jet",
+            "view": "reveal",
+            "other": "galaxy plasma jet",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "These twin jets plowed through interstellar dust,",
+            "query": "interstellar dust lanes",
+            "view": "wide",
+            "other": "dark nebula dust",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "say": "carving out two giant cavities.",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "Inside these hollowed-out zones,",
+            "query": "gas cavity nebula",
+            "view": "wide",
+            "other": "nebula hollow",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "say": "shockwaves keep slamming energetic electrons into ordinary starlight.",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Relativistic Electron",
+                "icon": "⚡"
+              },
+              {
+                "text": "Starlight Photon",
+                "icon": "✨"
+              }
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "Each collision kicks that faint light up into blistering gamma rays,",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "Visible Photon",
+                "display": "Low Energy",
+                "icon": "✨"
+              },
+              {
+                "text": "Inverse Compton",
+                "display": "Collision",
+                "icon": "💥"
+              },
+              {
+                "text": "Gamma Ray",
+                "display": "High Energy",
+                "icon": "🟣"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "illuminating the edges of the bubbles like neon signs.",
+            "query": "neon sign glow",
+            "view": "close",
+            "other": "neon light tube",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "This ancient feast proves our quiet black hole can suddenly awaken,",
+            "query": "active galactic nucleus",
+            "view": "reveal",
+            "other": "quasar galaxy core",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "reshaping the galactic weather above our heads.",
+            "query": "supercell thunderstorm aerial",
+            "view": "top",
+            "other": "thunderstorm cloud aerial",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "Would you look at the night sky differently",
+            "query": "Milky Way panorama",
+            "view": "wide",
+            "other": "night sky panorama",
+            "mark": "question",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "if you could see these giant ghosts glowing purple?",
+            "query": "Fermi gamma map",
+            "label": "Fermi Bubbles",
+            "view": "wide",
+            "other": "Fermi gamma sky",
+            "pace": "slow",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "OUR GALAXY'S GHOSTS",
+          "badge": "25,000 ly tall!",
+          "body": "galaxy",
+          "strong": "GHOSTS",
+          "picture": "Fermi Gamma-ray Space Telescope",
+          "scene": {
+            "shot": "galaxy",
+            "place": true
+          }
+        },
+        "thumbnail2": {
+          "text": "THE AWAKENED MONSTER",
+          "badge": "3,000,000 km/h!",
+          "body": "black_hole",
+          "strong": "MONSTER",
+          "picture": "Sagittarius A accretion disk",
+          "scene": {
+            "shot": "black_hole",
+            "victim": "blue_star"
+          }
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Undaunted",
+        "credits": [
+          "Kamil Saitov (CC BY 4.0), Human eye iris 2",
+          "ESO (CC BY 4.0), ESOcast 82.webm",
+          "Bobak Ha'Eri (CC BY 3.0), 2026-0119 NCG postgame on field celebration.webm",
+          "Wikimedia Commons (CC BY 4.0), Memoire sur l'usage œconomique du digesteur W",
+          "Esteban Saborío H (CC BY 3.0), El Misterio De Volar (142862989)",
+          "ESO/IDA/Danish 1.5 m/ R. Gendler, U.G. J (CC BY 4.0), Lagoon Nebula",
+          "ESO/H. Drass et al. (CC BY 4.0), A deep infrared view of the Orion Nebula from",
+          "Brainandforce (CC BY 4.0), Atmospheric convection over New Braunfels.webm",
+          "S3 Channel (CC BY 3.0), JAPAN Milk Way 4K - Beautiful Star and Sky at Night Time Lapse.webm",
+          "[1] (CC BY 2.0), Timelapse of Milky way changing colors during Aurora.webm",
+          "[1] (CC BY 2.0), Timelapse of Milky way changing colors during Aurora - 53921478021.web",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 628,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 634,
+      "video_file_id": "BAACAgUAAxkDAAICems3qTsj0lSw84clODy5c9kEEhcMAAJ-JQACOurBVViVKni5PjsTPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-01T09:23:29+00:00"
-      }
+        "requested": "2027-01-01T09:23:29+00:00",
+        "file_id": "CQACAgUAAxkDAAICeGs3jrrjomT1etSk-HsKrclGaed0AAI7JQACOurBVa3GcaeF3IhtPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICeGs3jrrjomT1etSk-HsKrclGaed0AAI7JQACOurBVa3GcaeF3IhtPQQ",
+      "video_run": "53132507183",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICe2s3qT0XTAKx_M68G1UG8efS7y_xAAJ_JQACOurBVaoaWc8F6w4rPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICfGs3qT5F9fTPiDdfLDOhbJ_jwBI1AAKAJQACOurBVT-3-ExbtQjQPQQ"
     }
   },
   "reading": {
