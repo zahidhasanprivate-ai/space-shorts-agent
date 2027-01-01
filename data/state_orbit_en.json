@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182687,
+  "telegram_offset": 265182689,
   "next_job_id": 56,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -18762,7 +18762,7 @@
     },
     "55": {
       "id": "55",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-01T13:33:40+00:00",
       "script": {
         "topic": "Why Asteroid Bennu Acted Like Liquid",
@@ -19142,7 +19142,7 @@
       "script_msg_id": 642,
       "video_msg_id": 646,
       "video_file_id": "BAACAgUAAxkDAAIChms35ysRXX-TPOsKGokTorBdTns5AALUJQACOurBVZjNx_qdJQGWPQQ",
-      "youtube_id": null,
+      "youtube_id": "m7VcGwI4EuY",
       "parts": [],
       "part_voices": {},
       "clone": {
