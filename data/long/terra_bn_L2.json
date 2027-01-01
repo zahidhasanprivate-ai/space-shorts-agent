@@ -475,7 +475,251 @@
     "Longyearbyen polar night dark blue",
     "Kindergarten Longyearbyen children winte",
     "Svalbard University Centre UNIS shooting"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "লংইয়ারবিয়েনে বসবাস করার সবচেয়ে অদ্ভুত অভিজ্ঞতা হলো প্রতিদিনের বিপদ।",
+     "query": "arctic pedestrian gun",
+     "other": "arctic rifle walker",
+     "view": "follow",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এই অঞ্চলে মেরু ভালুকের আতঙ্ক স্থানীয় বাসিন্দাদের নিত্যসঙ্গী।",
+     "query": "polar bear wandering",
+     "other": "polar bear tundra",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "মেরু ভালুক শিকার করা এখানে সম্পূর্ণ বেআইনি,",
+     "query": "polar bear arctic",
+     "other": "polar bear pack",
+     "view": "close",
+     "mark": "cross",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কেবল আত্মরক্ষার খাতিরে গুলি চালানোর অনুমতি রয়েছে।",
+     "query": "hunting rifle snow",
+     "other": "arctic guard rifle",
+     "view": "close",
+     "mark": "check",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "আর কোনো ভালুককে গুলি করা হলে তা সরাসরি দ্বীপের গভর্নরকে জানাতে হয়।",
+     "show": "flow",
+     "kind": "matter",
+     "from": {
+      "text": "আত্মরক্ষায় গুলি",
+      "icon": "🔫"
+     },
+     "to": {
+      "text": "দ্বীপের গভর্নর",
+      "icon": "🏛️"
+     },
+     "label": "তদন্ত রিপোর্ট",
+     "on": [
+      "গুলি",
+      "গভর্নরকে",
+      "জানাতে"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "স্থানীয় বিশ্ববিদ্যালয়ে পড়তে আসা প্রতিটি শিক্ষার্থীকে তাদের প্রথম দিনেই মেরু ভালুক ঠেকানোর জন্য রাইফেল চালানো শেখানো হয়।",
+     "query": "arctic rifle shooting",
+     "other": "shooting range winter",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "প্রশিক্ষকরা তাদের শেখান, গুলি করতে হলে ভালুকের মাথার বদলে সরাসরি বুকের দিকে নিশানা করতে হবে,",
+     "query": "rifle target shooting",
+     "other": "aiming rifle snow",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "কারণ মাথায় গুলি লক্ষ্যভ্রষ্ট হওয়ার ঝুঁকি থাকে।",
+     "show": "ladder",
+     "items": [
+      {
+       "text": "মাথার খুলি",
+       "display": "ছোট লক্ষ্য",
+       "icon": "🎯",
+       "value": 1.0
+      },
+      {
+       "text": "প্রশস্ত বুক",
+       "display": "নিশ্চিত লক্ষ্য",
+       "icon": "🎯",
+       "value": 3.0
+      }
+     ],
+     "on": [
+      "মাথায়"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "এমনকি এখানকার কিন্ডারগার্টেনের শিক্ষকরা যখন ছোট শিশুদের নিয়ে বাইরে বের হন,",
+     "query": "arctic kindergarten children",
+     "other": "children playing snow",
+     "view": "wide",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তাদের কাঁধেও নিরাপত্তার জন্য বন্দুক ঝোলানো থাকে।",
+     "query": "kindergarten teacher rifle",
+     "other": "woman carrying rifle",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "শহরের গাড়িচালকদের সতর্ক করতে রাস্তায় বিশেষ ত্রিকোণ ট্রাফিক সাইন লাগানো হয়েছে,",
+     "query": "polar bear sign",
+     "other": "arctic road sign",
+     "view": "reveal",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "যার কালো পটভূমিতে সাদা মেরু ভালুকের ছবি আঁকা।",
+     "query": "polar bear warning",
+     "other": "svalbard traffic sign",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এই চরম বন্য পরিবেশের সাথে যুক্ত হয় দীর্ঘ নিঃসীম অন্ধকার।",
+     "query": "polar night town",
+     "other": "arctic night street",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "প্রতি বছর সাতাশে অক্টোবর থেকে পনেরো ফেব্রুয়ারি পর্যন্ত টানা একশো এগারো দিন এখানে সূর্য ওঠে না,",
+     "show": "clock",
+     "display": "১১১ দিন",
+     "label": "টানা সূর্যহীন রাত",
+     "on": [
+      "সাতাশে",
+      "একশো"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "যাকে পোলার নাইট বলা হয়।",
+     "show": "cycle",
+     "items": [
+      {
+       "text": "সূর্যালোকিত দিন",
+       "icon": "☀️"
+      },
+      {
+       "text": "মেরু গোধূলি",
+       "icon": "🌆"
+      },
+      {
+       "text": "পোলার নাইট",
+       "icon": "🌑"
+      },
+      {
+       "text": "সূর্যের প্রত্যাবর্তন",
+       "icon": "🌅"
+      }
+     ],
+     "on": [
+      "বলা"
+     ]
+    },
+    {
+     "type": "explain",
+     "say": "পাহাড়ের ছায়ার কারণে আটই মার্চের আগে বাসিন্দারা সূর্যের আলোর দেখা পান না।",
+     "show": "flow",
+     "kind": "light",
+     "from": {
+      "text": "দিগন্তের সূর্য",
+      "body": "sun"
+     },
+     "to": {
+      "text": "উঁচু পাহাড়",
+      "icon": "🏔️"
+     },
+     "label": "আলোর আড়াল",
+     "on": [
+      "ছায়ার",
+      "মার্চের",
+      "আলোর"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "মাসের পর মাস সূর্যের দেখা না পেয়ে",
+     "query": "dark arctic winter",
+     "other": "frozen town twilight",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিন্ডারগার্টেনের শিশুরা হলুদ রঙ ও টিস্যু পেপার দিয়ে কৃত্রিম সূর্য বানিয়ে জানালার কাঁচে সেঁটে রাখে।",
+     "query": "children paper sun",
+     "other": "kindergarten window crafts",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "তীব্র ঠান্ডায় ভারি পোশাক পরে থাকার কারণে অনেক শিশুর চলাফেরায় সমস্যা দেখা দেয়",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এবং ফিজিওথেরাপিস্টের সাহায্য নিতে হয়।",
+     "query": "child winter clothing",
+     "other": "child walking snowsuit",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু এই বরফে জমে থাকা জনপদটি আধুনিক সভ্যতার সাথে কীভাবে যুক্ত হলো?",
+     "query": "arctic snowy settlement",
+     "other": "remote arctic outpost",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "কারা এই দুর্গম দ্বীপে কয়লাখনি আর রানওয়ে গড়ে তুলেছিল?",
+     "query": "spitsbergen coal tramway",
+     "other": "arctic runway aerial",
+     "view": "wide",
+     "body": "earth"
+    }
+   ],
+   "mood": "tense",
+   "setting": "ice"
   },
   {
    "title": "কয়লাখনি থেকে বরফে জমা বিমানবন্দর",
