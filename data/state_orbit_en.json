@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182683,
-  "next_job_id": 54,
+  "next_job_id": 55,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -54,7 +54,8 @@
     "The mystery of the fast radio burst from the edge of the universe",
     "Why Mercury is shrinking",
     "Why Pluto's moon Charon has a blood-red north pole",
-    "The mystery of the cosmic X-ray shadow"
+    "The mystery of the cosmic X-ray shadow",
+    "The Fermi Bubbles of the Milky Way"
   ],
   "slots_done": {
     "2026-12-26": [
@@ -89,7 +90,8 @@
     ],
     "2027-01-01": [
       "05:15",
-      "10:15"
+      "10:15",
+      "15:15"
     ]
   },
   "jobs": {
@@ -18221,6 +18223,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICcGs3U-tdqAw33l2T-oN458WDWWfmAAI4JAACOurBVeVbDFGsVOAgPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICcWs3U-2utCS19DVyRI5qm72pXnSHAAI5JAACOurBVdcol0c3xNtZPQQ"
+    },
+    "54": {
+      "id": "54",
+      "status": "cloning",
+      "created": "2027-01-01T09:23:28+00:00",
+      "script": {
+        "topic": "The Fermi Bubbles of the Milky Way",
+        "nearest": "The Boomerang Nebula",
+        "repeat": "no",
+        "titles": [
+          "What Blew These Giant Bubbles Above Our Galaxy?",
+          "Giant Radiation Bubbles Are Towering Over the Milky Way",
+          "The Hidden Explosion at the Center of Our Galaxy"
+        ],
+        "thumbnail_ideas": [
+          "Milky Way edge-on with two huge glowing magenta lobes ballooning above and below, text: HIDDEN GIANTS",
+          "Black hole accretion disk firing twin vertical plasma jets, text: COSMIC BURP"
+        ],
+        "script": "Two invisible, glowing balloons of lethal radiation are swelling out from the center of our galaxy right now. What cataclysm blew these twenty-five-thousand-light-year monsters into empty space? Astronomers discovered these twin shapes, called the Fermi Bubbles, when NASA’s space telescope mapped the sky in high-energy gamma rays. Our eyes cannot see gamma rays, but if you could see them in the night sky, these two cosmic plumes would stretch halfway across your view of the stars. If you shrank our Milky Way galaxy down to the length of a football field, these two gas towers would stand twenty-five meters tall, rising higher than a seven-story building above and below the center. They are expanding like steam out of a pressure cooker, pushing gas outward at three million kilometers per hour. At that speed, an airliner could circle the entire circumference of Earth in forty-eight seconds, faster than you can steep a cup of tea. Scientists knew something immense must have created them, because only a sudden burst of violent energy could inflate two bubbles of this size. The trail led directly to Sagittarius A*, the four-million-solar-mass supermassive black hole at the center of the Milky Way. Today, that black hole sits quiet, sipping tiny wisps of hydrogen. A few million years ago, an enormous buffet of cold gas and stars fell straight into its gravitational trap. As matter plunges toward a black hole, it cannot all squeeze down the throat at once. The incoming material packs together, rubbing against itself in a furious celestial traffic jam. Friction heats the swirling whirlpool of plasma to millions of degrees, making it boil and glow. Magnetic lines of force snap tight around the spinning core, acting like a cosmic slingshot. They whipped superheated particles out along the poles before the black hole could swallow them, firing two beam cannons into space. These twin jets plowed through interstellar dust, carving out two giant cavities. Inside these hollowed-out zones, shockwaves keep slamming energetic electrons into ordinary starlight. Each collision kicks that faint light up into blistering gamma rays, illuminating the edges of the bubbles like neon signs. This ancient feast proves our quiet black hole can suddenly awaken, reshaping the galactic weather above our heads. Would you look at the night sky differently if you could see these giant ghosts glowing purple?",
+        "description": "Giant bubbles of high-energy gamma rays tower tens of thousands of light-years above and below the Milky Way. Scientists discovered that our galaxy's quiet central black hole unleashed a colossal eruption millions of years ago to inflate them. Here is how that ancient feast carved out these invisible cosmic monsters.",
+        "tags": [
+          "Fermi Bubbles",
+          "Milky Way",
+          "Sagittarius A",
+          "black hole",
+          "gamma rays",
+          "astronomy",
+          "space mystery",
+          "astrophysics",
+          "space science",
+          "galaxy"
+        ],
+        "image_queries": [
+          "Fermi Bubbles",
+          "Milky Way galaxy",
+          "Fermi space telescope",
+          "night sky stars",
+          "football stadium",
+          "Earth from space",
+          "Sagittarius A",
+          "galactic center",
+          "accretion disk",
+          "magnetic field lines",
+          "relativistic jet",
+          "gamma ray sky"
+        ],
+        "title": "What Blew These Giant Bubbles Above Our Galaxy?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Galactic_Center",
+          "https://en.wikipedia.org/wiki/Fermi_Gamma-ray_Space_Telescope"
+        ]
+      },
+      "script_msg_id": 628,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-01T09:23:29+00:00"
+      }
     }
   },
   "reading": {
