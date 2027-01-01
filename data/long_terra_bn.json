@@ -19,7 +19,7 @@
  "jobs": {
   "L1": {
    "id": "L1",
-   "status": "approved",
+   "status": "uploaded",
    "day": "2027-01-03",
    "topic": "Coober Pedy",
    "article": "Coober Pedy",
@@ -43,7 +43,8 @@
    "message": 540,
    "thumb": "BQACAgUAAxkDAAICFGs2y0U01EdTL4kh6lfN9ezRzZ0AA34sAAI0_rhViZGpwudi8fQ9BA",
    "seconds": 634,
-   "at_once": true
+   "at_once": true,
+   "youtube_id": "GILbjhrgtWM"
   },
   "L2": {
    "id": "L2",
