@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182681,
-  "next_job_id": 53,
+  "next_job_id": 54,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -53,7 +53,8 @@
     "The mystery of the cosmic radio signal from Proxima Centauri",
     "The mystery of the fast radio burst from the edge of the universe",
     "Why Mercury is shrinking",
-    "Why Pluto's moon Charon has a blood-red north pole"
+    "Why Pluto's moon Charon has a blood-red north pole",
+    "The mystery of the cosmic X-ray shadow"
   ],
   "slots_done": {
     "2026-12-26": [
@@ -87,7 +88,8 @@
       "15:15"
     ],
     "2027-01-01": [
-      "05:15"
+      "05:15",
+      "10:15"
     ]
   },
   "jobs": {
@@ -17912,6 +17914,69 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICZGs3FKcnwshvK4t9DNKDhLoL4DV0AAKzIwACOuq5VZpYvh0Ygh1kPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICZWs3FKlX7Y0eBlecu8HbRMdfzDvRAAK0IwACOuq5VbsKm6btWAgqPQQ"
+    },
+    "53": {
+      "id": "53",
+      "status": "cloning",
+      "created": "2027-01-01T04:21:20+00:00",
+      "script": {
+        "topic": "The mystery of the cosmic X-ray shadow",
+        "nearest": "The Boötes Void: The Emptiest Place in Space",
+        "repeat": "no",
+        "titles": [
+          "Why is there a giant X-ray shadow in deep space?",
+          "A massive gas cloud is blocking the sky's light",
+          "Unlocking the mystery of the cosmic X-ray shadow"
+        ],
+        "thumbnail_ideas": [
+          "A dark silhouette against glowing space, 'COSMIC SHADOW'",
+          "The X-ray sky glowing behind a dark patch"
+        ],
+        "script": "A giant hole is tearing through the glow of the universe. Why does a massive patch of space appear completely empty in X-ray light? Imagine you are looking at the sky, but instead of stars, you see a uniform, soft glow coming from every direction. This is the Cosmic X-ray Background. It is like the faint hum of a busy city heard from miles away. Most of this light comes from gas falling into supermassive black holes across the deep cosmos. Now, think of a massive cloud of cold gas sitting between us and that distant glow. This cloud acts like a giant curtain. As X-rays hit the atoms in the cloud, the light gets absorbed. The atoms grab the X-ray energy, and the light disappears. If you stood inside this cloud, you would see nothing but dark, cold fog. We can see this effect because the X-rays are blocked, leaving a black void on our maps. It is not an empty hole in space; it is a giant shadow. This shadow reveals something hidden. It maps out cold, normal matter that would otherwise be invisible to our best telescopes. We calculate these clouds can be hundreds of thousands of light-years across. That is wide enough to fit a few Milky Way galaxies inside. Without these shadows, we would have no way to find these massive, cold structures. They are the scaffolding of the universe. By measuring the shape of the shadow, we learn the mass of the gas. This tells us how the universe built its skeleton over billions of years. You are seeing the invisible hand that pulls the universe together. The shadow does not just hide the light; it proves that the space we thought was empty is actually full of hidden structure. Could there be other types of light that have their own invisible shadows waiting to be found?",
+        "description": "Discover why giant patches of the universe appear empty in X-ray light. Learn how cold gas clouds act as cosmic curtains to reveal the hidden structure of space.",
+        "tags": [
+          "space",
+          "astronomy",
+          "X-ray",
+          "cosmic background",
+          "black hole",
+          "dark matter",
+          "physics",
+          "science",
+          "universe",
+          "telescopes",
+          "deep space"
+        ],
+        "image_queries": [
+          "deep space",
+          "X-ray telescope view",
+          "galaxy cluster",
+          "supermassive black hole",
+          "glowing gas cloud",
+          "interstellar dust",
+          "X-ray spectrum",
+          "dark matter simulation",
+          "space telescope",
+          "distant galaxy",
+          "cosmic web",
+          "star field"
+        ],
+        "title": "Why is there a giant X-ray shadow in deep space?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Cosmic_ray",
+          "https://en.wikipedia.org/wiki/Galactus"
+        ]
+      },
+      "script_msg_id": 616,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-01T04:21:22+00:00"
+      }
     }
   },
   "reading": {
