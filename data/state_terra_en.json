@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 749235242,
+  "telegram_offset": 749235243,
   "next_job_id": 50,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
@@ -17082,7 +17082,7 @@
     },
     "49": {
       "id": "49",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T19:26:47+00:00",
       "script": {
         "topic": "Diomede Islands Date Line Border",
@@ -17601,7 +17601,7 @@
       "script_msg_id": 542,
       "video_msg_id": 546,
       "video_file_id": "BAACAgUAAxkDAAICIms23-fmppTkZBsap_rXPtGM3alUAAK1JwACJh24VRwuYXBgq7hJPQQ",
-      "youtube_id": null,
+      "youtube_id": "81_45vhlvug",
       "parts": [],
       "part_voices": {},
       "clone": {
