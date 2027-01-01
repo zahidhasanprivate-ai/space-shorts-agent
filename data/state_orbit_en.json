@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182682,
+  "telegram_offset": 265182683,
   "next_job_id": 54,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -17505,7 +17505,7 @@
     },
     "52": {
       "id": "52",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2026-12-31T23:18:37+00:00",
       "script": {
         "topic": "Why Pluto's moon Charon has a blood-red north pole",
@@ -17900,7 +17900,7 @@
       "script_msg_id": 607,
       "video_msg_id": 611,
       "video_file_id": "BAACAgUAAxkDAAICY2s3FKUvSgABZxme_gABWeYW6M3DxhYAArIjAAI66rlVXyWWDycWheA9BA",
-      "youtube_id": null,
+      "youtube_id": "5gs_fE2J4n4",
       "parts": [],
       "part_voices": {},
       "clone": {
