@@ -16,7 +16,227 @@
     "Longyearbyen town colorful wooden buildi",
     "Spitsbergen fjord arctic valley",
     "Longyearbyen snowy valley road"
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "footage",
+     "say": "বরফে ঢাকা নিস্তব্ধ এক নির্জন উপত্যকা।",
+     "query": "Svalbard snowy valley",
+     "label": "লংইয়ারবিয়েন উপত্যকা",
+     "other": "arctic tundra winter",
+     "view": "wide",
+     "pace": "slow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এখানে কোনো মানুষ মারাত্মক অসুস্থ হয়ে পড়লে",
+     "query": "Longyearbyen hospital clinic",
+     "label": "লংইয়ারবিয়েন হাসপাতাল",
+     "other": "arctic medical clinic",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তাকে দ্রুত বিমানে বা জাহাজে তুলে",
+     "query": "Svalbard airport plane",
+     "other": "arctic airport runway",
+     "view": "follow",
+     "pace": "fast",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "নরওয়ের মূল ভূখণ্ডে পাঠিয়ে দেওয়া হয়।",
+     "shot": "globe",
+     "lat": 60.472,
+     "lon": 8.468,
+     "label": "নরওয়ে মূল ভূখণ্ড"
+    },
+    {
+     "type": "footage",
+     "say": "লোকমুখে বলা হয় এই শহরে মৃত্যু নিষিদ্ধ,",
+     "query": "Longyearbyen town winter",
+     "label": "লংইয়ারবিয়েন",
+     "other": "arctic settlement houses",
+     "view": "wide",
+     "mark": "cross",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "তবে আসল সত্য হলো মাটিতে কাউকে কফিনে ভরে সমাহিত করা বন্ধ রয়েছে।",
+     "query": "Longyearbyen graveyard crosses",
+     "label": "পরিত্যক্ত কবরস্থান",
+     "other": "arctic cemetery crosses",
+     "view": "reveal",
+     "mark": "lock",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "হিমশীতল এই প্রান্তরের ছোট কবরস্থানে",
+     "query": "arctic cemetery snow",
+     "other": "wooden grave markers arctic",
+     "view": "close",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "সত্তর বছরেরও বেশি সময় ধরে নতুন কোনো মরদেহ সমাহিত করা হয়নি।",
+     "show": "clock",
+     "display": "৭০+ বছর",
+     "label": "দাফন সম্পূর্ণ নিষিদ্ধ",
+     "on": [
+      "সত্তর",
+      "বছর"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "কিন্তু কেন একটি জীবন্ত জনপদে কফিনে দাফনের মতো স্বাভাবিক রীতি বন্ধ রাখা হলো?",
+     "query": "wooden crosses Longyearbyen",
+     "other": "lonely graveyard arctic",
+     "view": "reveal",
+     "mark": "question",
+     "body": "earth"
+    },
+    {
+     "type": "shot",
+     "say": "এই প্রশ্নের উত্তর লুকিয়ে রয়েছে পৃথিবীর সুদূর উত্তর গোলার্ধের এক বরফাবৃত দ্বীপাঞ্চলে।",
+     "shot": "globe",
+     "lat": 78.2232,
+     "lon": 15.6267,
+     "label": "স্‌ভালবার্দ"
+    },
+    {
+     "type": "explain",
+     "say": "নরওয়ের মূল ভূখণ্ড এবং উত্তর মেরুর ঠিক মাঝামাঝি জায়গায় অবস্থিত স্‌ভালবার্দ দ্বীপপুঞ্জ।",
+     "show": "versus",
+     "items": [
+      {
+       "text": "নরওয়ের মূল ভূখণ্ড",
+       "icon": "🇳🇴"
+      },
+      {
+       "text": "উত্তর মেরু",
+       "icon": "🧭"
+      }
+     ],
+     "on": [
+      "নরওয়ের",
+      "উত্তর"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "এই দ্বীপপুঞ্জের সবচেয়ে বড় দ্বীপ স্পিৎসবের্গেনের অ্যাডভেন্টফজর্ডেন উপসাগরের তীরে গড়ে উঠেছে লংইয়ারবিয়েন শহর।",
+     "query": "Adventfjorden Longyearbyen aerial",
+     "label": "অ্যাডভেন্টফজর্ডেন",
+     "other": "Svalbard fjord town",
+     "view": "top",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "প্রায় চব্বিশশো থেকে আঠাশশো মানুষের বাস এই পাহাড়ি উপত্যকায়।",
+     "query": "Longyearbyen colorful houses",
+     "label": "লংইয়ারবিয়েন বসতি",
+     "other": "arctic town buildings",
+     "view": "wide",
+     "value": "২,৪০০-২,৮০০",
+     "on": [
+      "চব্বিশশো"
+     ],
+     "body": "earth"
+    },
+    {
+     "type": "body",
+     "say": "উত্তর মেরুর কাছে অবস্থিত হওয়ায় তীব্র শীত আর দীর্ঘ জমাট ঠান্ডায় ঢাকা এখানকার উপত্যকা।",
+     "query": "",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "বছরের পর বছর ধরে এখানকার মাটি পাথরের মতো শক্ত হয়ে জমে থাকে।",
+     "show": "section",
+     "kind": "ground",
+     "items": [
+      {
+       "text": "পৃষ্ঠস্তর",
+       "display": "১ মিটার"
+      },
+      {
+       "text": "পারমাফ্রস্ট (জমাট বরফ)",
+       "display": "১০০+ মিটার"
+      }
+     ],
+     "on": [
+      "বছরের",
+      "মাটি"
+     ]
+    },
+    {
+     "type": "shot",
+     "say": "সমুদ্রের নোনা বাতাস আর বরফঢাকা পাহাড়ের কোলে অবস্থিত এই শহরটি আসলে এক ভিন্ন জগতের অংশ।",
+     "shot": "ice"
+    },
+    {
+     "type": "footage",
+     "say": "প্রকৃতির নির্মম নিয়মের কাছে এখানকার মানুষ কীভাবে নিজেদের মানিয়ে নিয়েছে, তা সত্যিই বিস্ময়কর।",
+     "query": "Longyearbyen snowmobiles street",
+     "other": "people walking arctic town",
+     "view": "follow",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "say": "এই শহরের মাটিতে কেন কফিন নামানো বন্ধ হলো,",
+     "query": "arctic permafrost soil",
+     "label": "জমাট পারমাফ্রস্ট মাটি",
+     "other": "frozen soil arctic ground",
+     "view": "close",
+     "mark": "warning",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "say": "আর এর পেছনে লুকিয়ে থাকা অদৃশ্য বিপদের ভয়টাই বা কী,",
+     "show": "chain",
+     "items": [
+      {
+       "text": "পারমাফ্রস্টের জমাট বরফ",
+       "icon": "❄️"
+      },
+      {
+       "text": "অপরিবর্তিত সুপ্ত জীবাণু",
+       "icon": "🦠"
+      },
+      {
+       "text": "মহামারির মারাত্মক ঝুঁকি",
+       "icon": "⚠️"
+      }
+     ],
+     "on": [
+      "লুকিয়ে",
+      "অদৃশ্য",
+      "কী"
+     ]
+    },
+    {
+     "type": "footage",
+     "say": "তা জানতে হলে আমাদের ফিরে তাকাতে হবে এক শতাব্দীর পুরনো ইতিহাসে।",
+     "query": "Svalbard old mining ruins",
+     "label": "ঐতিহাসিক খনি এলাকা",
+     "other": "abandoned arctic mine wooden",
+     "view": "reveal",
+     "pace": "slow",
+     "body": "earth"
+    }
+   ],
+   "mood": "mystery",
+   "setting": "ice"
   },
   {
    "title": "চিরহিমায়িত মাটির গোপন সত্য",
@@ -277,5 +497,19 @@
    "url": "http://news.bbc.co.uk/1/hi/programmes/from_our_own_correspondent/7501691.stm",
    "accessed": "2027-01-01"
   }
- ]
+ ],
+ "thumbnail": {
+  "text": "কবর দেওয়া নিষিদ্ধ!",
+  "badge": "৭০+ বছর ধরে",
+  "body": "earth",
+  "strong": "নিষিদ্ধ!",
+  "picture": "Longyearbyen graveyard crosses"
+ },
+ "thumbnail2": {
+  "text": "মৃত্যু যেখানে অপরাধ!",
+  "badge": "-১৫° সে ঠান্ডায়",
+  "body": "earth",
+  "strong": "মৃত্যু",
+  "picture": "Svalbard frozen cemetery"
+ }
 }
