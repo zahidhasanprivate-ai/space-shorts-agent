@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818203,
-  "next_job_id": 70,
+  "next_job_id": 71,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -70,7 +70,8 @@
     "The mystery of the Moon's seismic tremors",
     "The mystery of the Moon's 'lunar swirl' patterns",
     "Verona Rupes: The tallest cliff in the solar system on Miranda",
-    "Gravitational Lensing and Einstein Rings"
+    "Gravitational Lensing and Einstein Rings",
+    "The 2013 Chelyabinsk meteor explosion"
   ],
   "slots_done": {
     "2026-12-26": [
@@ -104,7 +105,8 @@
       "15:10"
     ],
     "2027-01-01": [
-      "05:10"
+      "05:10",
+      "10:10"
     ]
   },
   "jobs": {
@@ -19630,6 +19632,66 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEO2s3D-J6fagptE8xe8WUqD8ynNh2AAKKJwACx0zBVVpeiCyXcC_dPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEPGs3D-OXduWfm-Ot8Ec3CBxz_QdhAAKLJwACx0zBVS73X1Y5kfQVPQQ"
+    },
+    "70": {
+      "id": "70",
+      "status": "cloning",
+      "created": "2027-01-01T04:14:19+00:00",
+      "script": {
+        "topic": "The 2013 Chelyabinsk meteor explosion",
+        "nearest": "The Mystery of the Tunguska Event",
+        "repeat": "no",
+        "titles": [
+          "দিনের আলোতেই কেন ধেয়ে এসেছিল এই মহাবিপদ?",
+          "একটি অদৃশ্য গ্রহাণু যেভাবে পারমাণবিক বোমার চেয়ে ৩০ গুণ শক্তি নিয়ে ফেটে পড়েছিল!",
+          "রাশিয়াকে কাঁপিয়ে দেওয়া ২০১৩ সালের সেই মহাজাগতিক বিস্ফোরণ"
+        ],
+        "thumbnail_ideas": [
+          "A giant glowing meteor fireball streak over a city sky with text: 'অদৃশ্য মহাবিপদ!'",
+          "Shattered glass window facing a bright blinding flash of light with text: 'বিনাসতর্কতায় আক্রমণ!'"
+        ],
+        "script": "২০১৩ সালের ১৫ই ফেব্রুয়ারি সকালে রাশিয়ার চেলিয়াবিনস্ক শহরের আকাশে সূর্যের চেয়েও উজ্জ্বল একটি দানবীয় আলোর গোলক হঠাৎ ফেটে পড়ে। কোনো ধরনের সতর্কবার্তা ছাড়াই এই প্রচণ্ড বিস্ফোরণে দেড় হাজারেরও বেশি মানুষ আহত হন এবং ছয়টি শহরের হাজার হাজার ভবনের জানালার কাঁচ ভেঙে চুরমার হয়ে যায়। পৃথিবীর সব আধুনিক টেলিস্কোপ ২৪ ঘণ্টা মহাকাশের দিকে নজর রাখার পরও কেন এত বড় একটি মহাজাগতিক বিপদ আগে থেকে শনাক্ত করতে পারল না?\n\nআসলে আঘাত হানা গ্রহাণুটি ছিল একটি ছয় তলা ভবনের সমান উঁচু, যার ওজন ছিল প্রায় দশ হাজার টন—যা প্রায় দুই হাজার প্রাপ্তবয়স্ক হাতির মোট ওজনের সমান। এই বিশাল পাথরটি প্রতি সেকেন্ডে ১৯ কিলোমিটার গতিতে, অর্থাৎ শব্দের চেয়ে প্রায় ৫৫ গুণ বেশি দ্রুত বেগে আমাদের বায়ুমণ্ডলে এসে ধাক্কা মারে। এত বড় একটি বিপদ বিজ্ঞানীদের নজর এড়িয়ে যাওয়ার মূল কারণ ছিল গ্রহাণুটির গতিপথ। এটি ঠিক সূর্যের দিক থেকে সরাসরি পৃথিবীর দিকে ছুটে আসছিল। রাতে মহাকাশ পর্যবেক্ষণ করা আমাদের শক্তিশালী টেলিস্কোপগুলো সূর্যের প্রচণ্ড তীব্র আলোর আড়ালে থাকা এই মহাবিপদকে দেখতেই পায়নি।\n\nপৃথিবীর বায়ুমণ্ডলে ঢোকার পরই শুরু হয় এক অবিশ্বাস্য পদার্থবিদ্যার খেলা। গ্রহাণুটি যত দ্রুত নিচের দিকে নামছিল, তার সামনের বাতাসের অণুগুলো সরার সুযোগ না পেয়ে প্রচণ্ড চাপে সংকুচিত হচ্ছিল। আপনি যখন একটি সাইকেলের পাম্পার দিয়ে দ্রুত বাতাস পাম্প করেন, তখন বায়ুর চাপে পাম্পারটি গরম হয়ে ওঠে। বায়ুমণ্ডলের বাতাস ঠিক একইভাবে গ্রহাণুটির সামনে দুমড়ে-মুচড়ে গিয়ে প্রায় চার হাজার ডিগ্রি সেলসিয়াস উত্তাপ তৈরি করে, যা সূর্যের উপরিভাগের তাপমাত্রার কাছাকাছি।\n\nবাতাসের এই অতি উত্তপ্ত দেয়াল পাথরটির ওপর এক দানবীয় চাপ সৃষ্টি করে। সেই চাপ পাথরের গায়ে থাকা ছোট ছোট ফাটল ও গর্তের ভেতরে ঝড়ের বেগে ঢুকে পড়ে। বাইরের প্রবল চাপ আর ভেতরের প্রচণ্ড উত্তাপ সহ্য করতে না পেরে মাটি থেকে ৩০ কিলোমিটার উঁচুতে পাথরটি হঠাৎ ফেটে শূন্যে মিলিয়ে যায়। এই বিস্ফোরণ থেকে নির্গত শক্তির পরিমাণ ছিল হিরোশিমায় ফেলা পারমাণবিক বোমার চেয়ে অন্তত ৩০ গুণ বেশি।\n\nবায়ুমণ্ডলের বাতাসের এই স্বাভাবিক বাধার কারণেই বিশাল পাথরটি সরাসরি শহরের মাটিতে আছড়ে পড়তে পারেনি এবং লাখ লাখ মানুষ এক ভয়াবহ ধ্বংসস্তূপের হাত থেকে বেঁচে যান। তবে এই ঘটনা আমাদের চোখ খুলে দিয়েছে যে মহাকাশের সবচেয়ে বিপজ্জনক হুমকিগুলো দিনদুপুরে আমাদের চোখের সামনেই লুকিয়ে আসতে পারে।\n\nদিনের আলোয় আড়ালে থাকা এমন বিপজ্জনক গ্রহাণু আগেভাগে খুঁজে বের করতে বিজ্ঞানীদের কী করা উচিত বলে আপনি মনে করেন?",
+        "description": "২০১৩ সালে কোনো আগাম সতর্কবার্তা ছাড়াই রাশিয়ার চেলিয়াবিনস্কের আকাশে পারমাণবিক বোমার চেয়ে ৩০ গুণ শক্তিশালী বিস্ফোরণ ঘটে। কেন শক্তিশালী টেলিস্কোপগুলো এই গ্রহাণুটিকে দেখতে পায়নি এবং কীভাবে বায়ুমণ্ডল পৃথিবীকে রক্ষা করেছিল? জানুন এই রোমাঞ্চকর ভিডিওতে।",
+        "tags": [
+          "Chelyabinsk meteor",
+          "Space mysteries",
+          "Asteroid impact",
+          "চেলিয়াবিনস্ক উল্কাপাত",
+          "মহাকাশ বিজ্ঞান",
+          "গ্রহাণু বিস্ফোরণ",
+          "Astronomy Bangla",
+          "Earth science"
+        ],
+        "image_queries": [
+          "Chelyabinsk meteor fireball sky",
+          "shattered windows city damage",
+          "asteroid space orbit",
+          "six story building",
+          "sun bright light space",
+          "telescope observatory night sky",
+          "Earth atmosphere entry",
+          "air compression physics heat",
+          "bicycle pump air compression",
+          "rock pressure cracks fracture",
+          "mid air explosion shockwave",
+          "Hiroshima atomic bomb energy"
+        ],
+        "title": "দিনের আলোতেই কেন ধেয়ে এসেছিল এই মহাবিপদ?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Chelyabinsk_meteor",
+          "https://en.wikipedia.org/wiki/Russian_meteor"
+        ]
+      },
+      "script_msg_id": 1087,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2027-01-01T04:14:21+00:00"
+      }
     }
   },
   "settings": {
