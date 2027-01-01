@@ -19149,7 +19149,7 @@
     },
     "69": {
       "id": "69",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2026-12-31T23:19:19+00:00",
       "script": {
         "topic": "Gravitational Lensing and Einstein Rings",
@@ -19196,18 +19196,440 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Einstein_ring",
           "https://en.wikipedia.org/wiki/Gravitational_lens"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "মহাকাশের একটি নির্দিষ্ট বিন্দুতে টেলিস্কোপ তাক করলে",
+            "query": "Einstein Cross telescope",
+            "other": "gravitational lens quasar",
+            "view": "close",
+            "pace": "fast",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "মূল ছায়াপথ",
+                "icon": "🌌"
+              },
+              {
+                "text": "চার প্রতিচ্ছবি",
+                "display": "৪টি",
+                "icon": "✨"
+              }
+            ],
+            "say": "আপনি একই দূরবর্তী ছায়াপথের হুবহু চারটি প্রতিচ্ছবি ফুটে উঠতে দেখবেন,"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "যেন শূন্য মহাশূন্যে কেউ অতিকায় চারটি আয়না বসিয়ে রেখেছে!",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "আলো যেখানে সবসময় সোজা পথে চলে,",
+            "query": "laser beam straight",
+            "other": "optical bench laser",
+            "view": "close",
+            "pace": "fast",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে মহাশূন্যের শূন্য বুক কীভাবে পেছনের দৃশ্যকে কাঁচের লেন্সের মতো ভেঙে বাঁকিয়ে",
+            "query": "glass lens refraction",
+            "other": "optical prism bending",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এক অদ্ভুত গোল বলয়ে রূপ দেয়?",
+            "query": "Einstein Ring Hubble",
+            "label": "আইনস্টাইন রিং",
+            "other": "horseshoe gravitational lens",
+            "view": "reveal",
+            "mark": "question",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এই রহস্যের উত্তর লুকিয়ে আছে এমন এক নিয়মে,",
+            "query": "Albert Einstein archives",
+            "other": "Albert Einstein lecturing",
+            "view": "close",
+            "pace": "slow",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "যা আমাদের চোখের দেখাকে সম্পূর্ণ উল্টে দেয়।",
+            "query": "optical illusion experiment",
+            "other": "water glass refraction",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "আমরা জানি, ঘরের শান্ত বাতাসে এক কাপ গরম চা থেকে ধোঁয়া যেভাবে সোজা ওপরে ওঠে,",
+            "query": "tea steam rising",
+            "other": "hot coffee steam",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "travel",
+            "say": "মহাশূন্যে আলোর রশ্মিও ঠিক তেমনই সরলরেখায় ছুটে চলে।",
+            "vehicle": "light"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "say": "১৯১৫ সালে বিজ্ঞানী অ্যালবার্ট আইনস্টাইন প্রমাণ করেন,",
+            "on": [
+              "১৯১৫",
+              "আইনস্টাইন"
+            ],
+            "items": [
+              {
+                "text": "সাধারণ আপেক্ষিকতা",
+                "display": "১৯১৫",
+                "icon": "📜"
+              },
+              {
+                "text": "স্থান-কালের তত্ত্ব",
+                "display": "আইনস্টাইন",
+                "icon": "🧠"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশ আসলে নিছক ফাঁকা জায়গা নয়;",
+            "query": "deep space darkness stars",
+            "other": "starfield space dark",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এটি একটি বিশাল অদৃশ্য রাবারের চাদরের মতো পাতা রয়েছে।",
+            "query": "rubber sheet stretching",
+            "other": "elastic membrane grid",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "একটি নরম বিছানার ওপর ভারী লোহার গোলক রাখলে",
+            "query": "heavy ball mattress",
+            "other": "trampoline heavy sphere",
+            "view": "close",
+            "mark": "down",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "তোশকটি যেমন নিচের দিকে দেবে যায়,",
+            "query": "spacetime curvature demo",
+            "other": "gravity well model",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "sun",
+            "orbiter": "earth",
+            "say": "মহাকাশের ভারী বস্তুগুলোও স্থান-কালকে ঠিক সেভাবেই বাঁকিয়ে গর্ত তৈরি করে।"
+          },
+          {
+            "type": "body",
+            "say": "আমাদের সূর্য পৃথিবীর চেয়ে তিন লাখ গুণ ভারী হয়ে",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "সূর্যের ভর",
+                "icon": "☀️"
+              },
+              {
+                "text": "স্থান বিকৃতি",
+                "icon": "🌀"
+              }
+            ],
+            "say": "নিজের চারপাশে স্থানকে কিছুটা দোমড়ায়।"
+          },
+          {
+            "type": "footage",
+            "say": "কোনো গ্যালাক্সি ক্লাস্টারে যখন শত শত ছায়াপথ একসাথে জমা হয়,",
+            "query": "galaxy cluster Abell",
+            "label": "গ্যালাক্সি ক্লাস্টার",
+            "other": "Pandora cluster Hubble",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "say": "তাদের সম্মিলিত ওজন হয় সূর্যের চেয়ে শত ট্রিলিয়ন গুণ বেশি।",
+            "what": "weight",
+            "ref_value": 1.0,
+            "ref_display": "১ সৌরভর",
+            "ref_label": "সূর্য",
+            "value": 100.0,
+            "display": "১০০ ট্রিলিয়ন গুণ",
+            "label": "ক্লাস্টারের ভর",
+            "on": [
+              "সূর্যের",
+              "শত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "মাউন্ট এভারেস্টের মতো কোটি কোটি পর্বত চূর্ণ করলেও",
+            "query": "Mount Everest peak aerial",
+            "other": "Himalaya mountain ridge",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "এই দানবীয় ভরের সামান্য অংশের সমান হবে না।",
+            "query": "Abell 1689 cluster",
+            "label": "অ্যাবেল ১৬৮৯",
+            "other": "galaxy cluster core",
+            "view": "reveal",
+            "mark": "warning",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "galaxy",
+            "orbiter": "asteroid",
+            "say": "এই অকল্পনীয় ভরের চাপে চারপাশের মহাকাশের চাদরটি ভীষণভাবে দুমড়ে-মুচড়ে এক মহাজাগতিক খাদের সৃষ্টি করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "galaxy",
+            "place": false,
+            "say": "দূর কোনো ছায়াপথ থেকে ছুটে আসা আলো যখন সেই খাদের পাশ দিয়ে যায়,"
+          },
+          {
+            "type": "footage",
+            "say": "তখন সে সোজা পথে বেরিয়ে যেতে পারে না।",
+            "query": "gravitational lens warping",
+            "other": "bent starlight simulation",
+            "view": "follow",
+            "mark": "cross",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "say": "আলো আসলে নিজের নিয়ম ভেঙে বাঁকে না;",
+            "on": [
+              "আলো",
+              "নিয়ম"
+            ],
+            "items": [
+              {
+                "text": "আলোর সরল গতি",
+                "icon": "⚡"
+              },
+              {
+                "text": "স্থান-কালের বক্রতা",
+                "icon": "🌌"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যে মহাকাশের পথ ধরে সে ছুটছে, সেই পথটিই বাঁকা হয়ে আলোটিকে পেঁচিয়ে দেয়।",
+            "query": "geodesic light bending",
+            "other": "spacetime grid bending",
+            "view": "follow",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "খাবার টেবিলের একটি গোল কাঁচের গ্লাসের তলা দিয়ে মোমবাতির দিকে তাকালে",
+            "query": "wine glass stem candle",
+            "other": "glass base candle flame",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "যেমন শিখাটি গোল চাকার মতো বেঁকে যায়, এখানেও ঘটে অবিকল সেই ঘটনা।",
+            "query": "gravitational lens optical analog",
+            "other": "curved glass caustic light",
+            "view": "close",
+            "mark": "check",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "সামনের ভারী গ্যালাক্সিটি একটি মহাজাগতিক আতশ কাঁচের মতো কাজ করে",
+            "query": "Hubble galaxy cluster lensing",
+            "label": "মহাজাগতিক লেন্স",
+            "other": "gravitational arc galaxy",
+            "view": "wide",
+            "body": "galaxy"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "পেছনের আলোকে চতুর্দিক থেকে বাঁকিয়ে আমাদের দিকে কেন্দ্রীভূত করে।"
+          },
+          {
+            "type": "explain",
+            "show": "ladder",
+            "say": "পৃথিবী, সেই গ্যালাক্সি এবং পেছনের বস্তুটি এক সরলরেখায় এলে",
+            "on": [
+              "পৃথিবী",
+              "গ্যালাক্সি",
+              "বস্তুটি"
+            ],
+            "items": [
+              {
+                "text": "আমাদের পৃথিবী",
+                "display": "দর্শক",
+                "body": "earth",
+                "value": 1.0
+              },
+              {
+                "text": "ভারী গ্যালাক্সি",
+                "display": "লেন্স",
+                "body": "galaxy",
+                "value": 50.0
+              },
+              {
+                "text": "দূরবর্তী ছায়াপথ",
+                "display": "উৎস",
+                "icon": "✨",
+                "value": 100.0
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "রাতের আকাশে ফুটে ওঠে এক নিখুঁত আলোর বৃত্ত, যার নাম ‘আইনস্টাইন রিং’।",
+            "query": "MACS J0138 Einstein ring",
+            "label": "আইনস্টাইন রিং",
+            "other": "SDSS J1205 Einstein ring",
+            "view": "reveal",
+            "body": "galaxy"
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "say": "এভাবেই মহাবিশ্বের এই প্রাকৃতিক লেন্স পেছনের অস্পষ্ট আলোকে শত গুণ উজ্জ্বল ও বড় করে সরাসরি আপনার চোখে তুলে ধরে।",
+            "value": 100.0,
+            "display": "১০০ গুণ উজ্জ্বল",
+            "ref_label": "মূল আলো",
+            "label": "বর্ধিত আলো",
+            "on": [
+              "অস্পষ্ট",
+              "শত"
+            ],
+            "icon": "✨"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের এই দূরবীন না থাকলে জেমস ওয়েব টেলিস্কোপ দিয়েও",
+            "query": "James Webb space telescope orbit",
+            "label": "JWST",
+            "other": "JWST deep field",
+            "view": "follow",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "আমরা মহাবিশ্বের জন্মলগ্নের প্রথম গ্যালাক্সিগুলো কখনো খুঁজে পেতাম না।",
+            "query": "JWST earliest galaxy JADES",
+            "label": "আদিম গ্যালাক্সি",
+            "other": "JWST high redshift galaxy",
+            "view": "close",
+            "body": "galaxy"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের তৈরি এই প্রাকৃতিক কাঁচ দিয়ে আপনি কি মহাবিশ্বের প্রথম আলো দেখতে চাইবেন?",
+            "query": "cosmic microwave background WMAP",
+            "other": "deep space cosmic web",
+            "view": "wide",
+            "mark": "question",
+            "body": "galaxy"
+          }
+        ],
+        "thumbnail": {
+          "text": "আলো কেন বাঁকছে?",
+          "badge": "৪টি প্রতিচ্ছবি!",
+          "body": "galaxy",
+          "strong": "বাঁকছে?",
+          "picture": "Einstein Cross Hubble"
+        },
+        "thumbnail2": {
+          "text": "মহাকাশে আলোর বলয়!",
+          "badge": "আইনস্টাইন রিং",
+          "body": "sun",
+          "strong": "বলয়!",
+          "picture": "gravitational lens ring"
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Lost Frontier",
+        "credits": [
+          "ESO/A. Cikota et al. (CC BY 4.0), A flower with four petals (potw2337a)",
+          "SXS Collaboration (CC BY 3.0), Merging black holes - Top view.webm",
+          "Atoma (CC BY 2.5), Uniformity",
+          "Mariojan photo (CC BY 4.0), Optical caustic Cosmetic oil bottle in the su",
+          "Maksim Popov (CC BY 4.0), Alice is looking for a black cat in a warped ",
+          "ESA/Webb, NASA &amp; CSA, P. Zeidler, E. (CC BY 4.0), Bringing hidden stars to light (potm2612a)",
+          "see above (CC BY 4.0), Hubblecast 47.webm",
+          "Hubble ESA (CC BY 2.0), Location of the distant dusty galaxy A1689-zD",
+          "NASA Hubble (CC BY 2.0), Galaxy Cluster MACS J1149.6+2223 and Supernov",
+          "Daniela_deGol (CC BY 4.0), Caustic3",
+          "ESO (CC BY 4.0), A gravitational Einstein Ring (eso8716a)",
+          "Northrop Grumman (CC BY 2.0), Legacy Image- James Webb Space Telescope Suns",
+          "ALMA (NRAO/ESO/NAOJ)/Luis Calçada (ESO) (CC BY 4.0), Gravitational lensing of distant star-forming galaxies (schematic) -vi",
+          "SXS Collaboration (CC BY 3.0), Merging black holes- Side view.webm",
+          "NASA, ESA/Hubble, HST Frontier Fields (CC BY 4.0), The last of the Frontier Fields — Abell 370",
+          "ESA/Hubble &amp; NASA. Acknowledgement:  (CC BY 4.0), A spacetime magnifying glass",
+          "ALMA (ESO/NAOJ/NRAO), NASA/ESA Hubble Sp (CC BY 4.0), Hubble and ALMA image of MACS J1149.5+2223",
+          "ESA/Webb, NASA &amp; CSA, G. Rihtaršič ( (CC BY 4.0), MACS J1149 5+2223 (weic2522b)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 2,
+        "photo_sites": []
       },
       "script_msg_id": 1078,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1082,
+      "video_file_id": "BAACAgUAAxkDAAIEOms3D-GPhRgvYJAQqB-5Lmv9GzZFAAKJJwACx0zBVSjee1NWJ0qiPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2026-12-31T23:19:21+00:00"
-      }
+        "requested": "2026-12-31T23:19:21+00:00",
+        "file_id": "CQACAgUAAxkDAAIEOGs2-EH6Dw1TN4kOZdF_exCHkzXZAAJaLAACx0y5VVeH3kXFWwzOPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEOGs2-EH6Dw1TN4kOZdF_exCHkzXZAAJaLAACx0y5VVeH3kXFWwzOPQQ",
+      "video_run": "53065036855",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEO2s3D-J6fagptE8xe8WUqD8ynNh2AAKKJwACx0zBVVpeiCyXcC_dPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEPGs3D-OXduWfm-Ot8Ec3CBxz_QdhAAKLJwACx0zBVS73X1Y5kfQVPQQ"
     }
   },
   "settings": {
