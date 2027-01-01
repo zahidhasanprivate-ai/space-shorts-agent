@@ -1,6 +1,6 @@
 {
   "telegram_offset": 749235243,
-  "next_job_id": 50,
+  "next_job_id": 51,
   "topics_done": [
     "The Sealed Ecosystem of Movile Cave",
     "The Ocean Brinicle",
@@ -50,14 +50,10 @@
     "The Plasma-Blasting Pistol Shrimp",
     "The Giant Floating Pumice Rafts of the Pacific",
     "Mount Roraima's Isolated Ecosystem",
-    "Diomede Islands Date Line Border"
+    "Diomede Islands Date Line Border",
+    "Onyx River Reversed Flow"
   ],
   "slots_done": {
-    "2026-12-25": [
-      "06:20",
-      "11:20",
-      "16:20"
-    ],
     "2026-12-26": [
       "06:20",
       "11:20",
@@ -82,6 +78,9 @@
       "14:20"
     ],
     "2026-12-31": [
+      "14:20"
+    ],
+    "2027-01-01": [
       "14:20"
     ]
   },
@@ -17615,6 +17614,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICJGs23-q76B617WYKlKUq2eqwTx0IAAK3JwACJh24VTl8U3q9xNiZPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICI2s23-iuGMCNvSfmdrO2YO11BEeFAAK2JwACJh24Vd9Kjffdgfs1PQQ"
+    },
+    "50": {
+      "id": "50",
+      "status": "cloning",
+      "created": "2027-01-01T19:26:01+00:00",
+      "script": {
+        "topic": "Onyx River Reversed Flow",
+        "nearest": "The Mystery of Blood Falls",
+        "repeat": "no",
+        "titles": [
+          "Why Does Antarctica's Longest River Flow Backward?",
+          "The Antarctic River That Flows Away from the Ocean",
+          "Inside the Frozen Valley Where Water Runs Inland"
+        ],
+        "thumbnail_ideas": [
+          "A roaring meltwater river cutting through stark brown Antarctic gravel with huge arrows pointing inland, text: RUNS BACKWARD",
+          "A wide blue glacial river flowing into a frozen desert lake surrounded by bare Antarctic mountains, text: WRONG WAY"
+        ],
+        "script": "You are standing in Antarctica, watching a meltwater river rush thirty-two kilometers in the completely wrong direction. Instead of draining into the ocean just miles away, the Onyx River flows straight toward the frozen interior of the continent. Why would a river in the driest desert on Earth run backward away from the sea? Every normal river you have ever seen follows gravity toward the coast. Rain falls on hills, gathers into valleys, and runs downward until it empties into the open sea. Antarctica breaks this rule entirely. The Onyx River carries no fish and has no trees along its banks, running across bare gravel like a stream on Mars. For nine months of the year, absolute silence grips the Wright Valley, with temperatures plunging below minus fifty degrees Celsius. The riverbed stays bone-dry, frozen solid beneath winter storms. When midsummer arrives in December, twenty-four hours of continuous sunlight strike the eastern edge of the valley. Sunlight warms the dark rock walls until they radiate heat like a brick oven. This radiant heat melts the face of the coastal Wright Lower Glacier. Water trickles across cold stones, gathering speed until a rushing torrent cuts through the gravel. Now look at the ground beneath your boots. You would expect the water to spill eastward into the Ross Sea, which sits just a short twenty-minute bus ride away. Yet the land slopes the other way. Millions of years ago, massive glaciers gouged this valley deeper in the center than at the coast. The rocky threshold near the coast stands higher than the valley floor behind it. This shape forms a giant inland bowl, dropping down toward Lake Vanda, a deep basin lying lower than the coastal ice. Gravity pulls the fresh meltwater westward, downhill into the heart of the continent. The Onyx River dumps this water into Lake Vanda, a sealed lake capped by four meters of crystal-clear ice. Because no water ever escapes to the ocean, dissolved salts pile up over thousands of years. The deep bottom water turns three times saltier than the sea, trapping solar heat until the lake floor reaches a balmy twenty-five degrees Celsius. A backward river creates a hidden warm bath inside the coldest desert on our planet. Would you dare to dip your hand into this ice-covered lake?",
+        "description": "Antarctica's longest river does not flow into the ocean. Discover why the Onyx River runs inland across a frozen desert to feed a bizarre warm lake beneath the ice.",
+        "tags": [
+          "Onyx River",
+          "Antarctica",
+          "Wright Valley",
+          "Lake Vanda",
+          "geology",
+          "earth science",
+          "strange rivers",
+          "glaciers",
+          "polar science",
+          "McMurdo Dry Valleys"
+        ],
+        "image_queries": [
+          "Wright Valley Antarctica",
+          "Onyx River Antarctica",
+          "McMurdo Dry Valleys",
+          "polar desert gravel",
+          "Antarctica winter storm",
+          "midnight sun Antarctica",
+          "Wright Lower Glacier",
+          "Antarctic meltwater stream",
+          "Ross Sea coast",
+          "glacial valley threshold",
+          "Lake Vanda ice",
+          "Lake Vanda underwater"
+        ],
+        "title": "Why Does Antarctica's Longest River Flow Backward?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Endorheic_basin",
+          "https://en.wikipedia.org/wiki/Cape_Town_CBD"
+        ]
+      },
+      "script_msg_id": 554,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-01T19:26:03+00:00"
+      }
     }
   },
   "learned": 739981,
