@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 265182684,
-  "next_job_id": 55,
+  "telegram_offset": 265182686,
+  "next_job_id": 56,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -55,7 +55,8 @@
     "Why Mercury is shrinking",
     "Why Pluto's moon Charon has a blood-red north pole",
     "The mystery of the cosmic X-ray shadow",
-    "The Fermi Bubbles of the Milky Way"
+    "The Fermi Bubbles of the Milky Way",
+    "Why Asteroid Bennu Acted Like Liquid"
   ],
   "slots_done": {
     "2026-12-26": [
@@ -18226,7 +18227,7 @@
     },
     "54": {
       "id": "54",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-01T09:23:28+00:00",
       "script": {
         "topic": "The Fermi Bubbles of the Milky Way",
@@ -18744,7 +18745,7 @@
       "script_msg_id": 628,
       "video_msg_id": 634,
       "video_file_id": "BAACAgUAAxkDAAICems3qTsj0lSw84clODy5c9kEEhcMAAJ-JQACOurBVViVKni5PjsTPQQ",
-      "youtube_id": null,
+      "youtube_id": "r4GIURAQ8ws",
       "parts": [],
       "part_voices": {},
       "clone": {
@@ -18758,6 +18759,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICe2s3qT0XTAKx_M68G1UG8efS7y_xAAJ_JQACOurBVaoaWc8F6w4rPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICfGs3qT5F9fTPiDdfLDOhbJ_jwBI1AAKAJQACOurBVT-3-ExbtQjQPQQ"
+    },
+    "55": {
+      "id": "55",
+      "status": "cloning",
+      "created": "2027-01-01T13:33:40+00:00",
+      "script": {
+        "topic": "Why Asteroid Bennu Acted Like Liquid",
+        "nearest": "NASA DART mission deflecting asteroid Dimorphos",
+        "repeat": "no",
+        "titles": [
+          "Why Did Asteroid Bennu Swallow NASA's Probe?",
+          "NASA Sank Straight Inside an Asteroid",
+          "The Asteroid That Turned Into Quicksand"
+        ],
+        "thumbnail_ideas": [
+          "Asteroid Bennu's jagged boulder surface with a metal robotic arm sinking into the rocks. Text: IT'S NOT SOLID",
+          "A diamond-shaped dark asteroid with a giant plume of dust blasting out from the center. Text: QUICKSAND IN SPACE"
+        ],
+        "script": "When NASA sent a robotic arm to touch asteroid Bennu, the mountain of rock swallowed the spacecraft like a pit of plastic balls. Why did a five-hundred-meter mountain in space behave like a pool of liquid instead of solid rock? Bennu is wider than five football fields and taller than the Empire State Building, yet it drifts alone two hundred million miles from Earth. In twenty-twenty, the Osiris-Rex probe flew out to scoop up a small handful of gravel from its face. Mission scientists expected a tough, crunchy crust, like stepping onto a frozen gravel driveway. You would expect metal landing pads to hit firm rock and bounce. Instead, when the collector head touched down at the gentle speed of a crawling turtle, the ground vanished beneath it. The metal arm sank twenty inches deep into the asteroid without meeting any resistance, sliding in past your knees. Bennu was swallowing the probe like quicksand. Thrusters fired instantly at emergency blast to rip the spacecraft backward, blowing open a crater wider than a city bus. Data beamed back to Earth revealed the terrifying truth behind this ghost surface. Bennu is not a solid stone boulder. It is an enormous rubble pile, a floating heap of thousands of boulders held together by almost nothing. Gravity on Bennu is ten thousand times weaker than what keeps your shoes pinned to Earth. On Earth, strong gravity squeezes stones together until friction locks them into rigid rock. Out on Bennu, the boulders weigh less than a drop of water, so they never press against each other. They drift together as lightly as popcorn floating in a paper box. Between every rock lie vast empty pockets of open space, leaving more than half the asteroid completely hollow. When the probe pressed down, the loose pebbles slipped sideways with zero friction, exactly like plastic balls parting in a children's play pit. This sudden discovery completely changes how we must protect our own world. Bennu could cross Earth's orbit in the late twenty-second century. If an asteroid like this ever heads our way, firing a heavy battering ram into it will not shatter it. The impact would simply sink into the fluff like a pebble dropped in flour, soaking up the energy and leaving the path unchanged. Would you dare to set foot on a world where the ground is an illusion?",
+        "description": "When NASA's OSIRIS-REx touched asteroid Bennu, the spacecraft unexpectedly plunged straight into the rock. Discover why this giant near-Earth asteroid behaved like a fluid ball pit instead of solid stone, and what it means for planetary defense.",
+        "tags": [
+          "asteroid bennu",
+          "osiris rex",
+          "nasa",
+          "space exploration",
+          "rubble pile asteroid",
+          "astronomy",
+          "planetary defense",
+          "space science",
+          "solar system",
+          "asteroid impact"
+        ],
+        "image_queries": [
+          "OSIRIS-REx Bennu",
+          "Asteroid Bennu",
+          "Empire State Building",
+          "OSIRIS-REx spacecraft",
+          "Bennu surface rocks",
+          "OSIRIS-REx TAGSAM",
+          "Bennu sample collection",
+          "Bennu crater blast",
+          "Asteroid Bennu boulders",
+          "Rubble pile asteroid",
+          "Earth from space",
+          "Asteroid Bennu close-up"
+        ],
+        "title": "Why Did Asteroid Bennu Swallow NASA's Probe?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Venus",
+          "https://en.wikipedia.org/wiki/NASA"
+        ]
+      },
+      "script_msg_id": 642,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-01T13:33:42+00:00"
+      }
     }
   },
   "reading": {
