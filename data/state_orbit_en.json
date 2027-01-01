@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182689,
-  "next_job_id": 56,
+  "next_job_id": 57,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -56,14 +56,10 @@
     "Why Pluto's moon Charon has a blood-red north pole",
     "The mystery of the cosmic X-ray shadow",
     "The Fermi Bubbles of the Milky Way",
-    "Why Asteroid Bennu Acted Like Liquid"
+    "Why Asteroid Bennu Acted Like Liquid",
+    "The mystery of the fast stellar wind of Tau Scorpii"
   ],
   "slots_done": {
-    "2026-12-26": [
-      "06:15",
-      "11:15",
-      "16:15"
-    ],
     "2026-12-27": [
       "06:15",
       "11:15",
@@ -93,6 +89,9 @@
       "05:15",
       "10:15",
       "15:15"
+    ],
+    "2027-01-02": [
+      "05:15"
     ]
   },
   "jobs": {
@@ -19156,6 +19155,62 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICiGs35y_gThJDSTfOs7pGai2kAlJjAALWJQACOurBVa9b_jTdGvqxPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICh2s35y3wd-nHZ7DpC9yPC9-ZDds4AALVJQACOurBVdvYW55r--gpPQQ"
+    },
+    "56": {
+      "id": "56",
+      "status": "cloning",
+      "created": "2027-01-01T23:21:26+00:00",
+      "script": {
+        "topic": "The mystery of the fast stellar wind of Tau Scorpii",
+        "nearest": "The mystery of the cosmic radio signal from Proxima Centauri",
+        "repeat": "no",
+        "titles": [
+          "Why Is This Star Bleaching Space?",
+          "A Star Is Stripping Its Own Sky Bare",
+          "The Mystery of Tau Scorpii's Violent Wind"
+        ],
+        "thumbnail_ideas": [
+          "A glowing blue star blasting a void in gas clouds with text FAST WIND",
+          "A bright giant star shedding a shell of red plasma"
+        ],
+        "script": "You sit on a beach and feel a warm breeze push your hair. Now imagine a wind so fierce it would strip the atmosphere off Earth in a single day. This is the brutal reality surrounding Tau Scorpii, a massive star burning in our night sky. How does this star drive a wind twenty times faster than our Sun without tearing itself apart? To find out, you must look deep inside its core. The star packs fifteen times the mass of our Sun into a sphere just six times wider. This huge mass squeezes the core until hydrogen atoms slam together with extreme force. The core heats up to thirty million degrees, so it pours out floods of ultraviolet light. This blinding light pushes outward against the surrounding gas. At the same time, magnetic fields twist inside the star like steel cables turning in a winch. These magnetic fields grab the hot gas and fling it outward into the cold void of space. The gas accelerates until it tears away from the star at two thousand kilometers every single second. If you stood where Earth is while facing this star, a wall of plasma would hit you before you could blink. The star loses weight equal to thousands of Moons every single year just to feed this endless storm. This means the star is slowly starving its own furnace, cutting its total lifespan in half. You now know how a massive star cleans its own neighborhood with pure light and magnetism. What other hidden monsters lurk inside the brightest constellations?",
+        "description": "Discover how the massive star Tau Scorpii drives an extreme stellar wind that reshapes its space environment.",
+        "tags": [
+          "astronomy",
+          "stars",
+          "stellar wind",
+          "Tau Scorpii",
+          "space mysteries",
+          "universe",
+          "astrophysics",
+          "space science"
+        ],
+        "image_queries": [
+          "night sky constellation Scorpius",
+          "blue giant star",
+          "star core fusion",
+          "ultraviolet light spectrum",
+          "stellar magnetic field lines",
+          "plasma storm",
+          "solar wind aurora",
+          "star gas ejection",
+          "stellar nursery nebula",
+          "deep space void",
+          "dying star",
+          "milky way star field"
+        ],
+        "title": "Why Is This Star Bleaching Space?"
+      },
+      "script_msg_id": 654,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-01T23:21:27+00:00"
+      }
     }
   },
   "reading": {
