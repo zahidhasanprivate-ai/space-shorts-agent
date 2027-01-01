@@ -732,7 +732,244 @@
     "Svalbard Airport Hotellneset runway apro",
     "Aircraft landing Svalbard Airport snow",
     "Svalbard Airport permafrost engineering "
-   ]
+   ],
+   "scenes": [
+    {
+     "type": "shot",
+     "shot": "globe",
+     "lat": 78.223,
+     "lon": 15.646,
+     "label": "লংইয়ারবিয়েন",
+     "say": "লংইয়ারবিয়েন শহরের ইতিহাস কোনো রূপকথার মতো নয়,"
+    },
+    {
+     "type": "explain",
+     "show": "versus",
+     "items": [
+      {
+       "text": "কয়লাখনির সংগ্রাম",
+       "icon": "⛏️"
+      },
+      {
+       "text": "চিরহিমায়িত বরফ",
+       "icon": "❄️"
+      }
+     ],
+     "on": [
+      "কয়লা",
+      "বরফের"
+     ],
+     "say": "বরং কয়লা ও বরফের এক কঠিন সংগ্রামের গল্প।"
+    },
+    {
+     "type": "footage",
+     "query": "John Munro Longyear",
+     "other": "historic arctic explorer",
+     "view": "close",
+     "value": "১৯০৬",
+     "on": [
+      "উনিশশো"
+     ],
+     "say": "উনিশশো ছয় সালে আমেরিকান শিল্পপতি জন মুনরো লংইয়ার",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "historic coal mine",
+     "other": "vintage mining equipment",
+     "view": "wide",
+     "say": "এখানে আর্টিক কোল কোম্পানি প্রতিষ্ঠা করে কয়লা খনন শুরু করেন।",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "flow",
+     "kind": "matter",
+     "from": {
+      "text": "পাহাড়ের কয়লাখনি",
+      "icon": "⛏️"
+     },
+     "to": {
+      "text": "কয়লা বন্দর",
+      "icon": "⚓"
+     },
+     "label": "ক্যাবলওয়ে পরিবহন",
+     "on": [
+      "খনি",
+      "বন্দরে",
+      "ক্যাবলওয়ে"
+     ],
+     "say": "খনি থেকে বন্দরে এক দশমিক দুই কিলোমিটার দূরত্বে কয়লা পরিবহনের জন্য ক্যাবলওয়ে তৈরি করা হয়েছিল।"
+    },
+    {
+     "type": "footage",
+     "query": "vintage wooden settlement",
+     "other": "historic arctic village",
+     "view": "wide",
+     "say": "তাঁর নামানুসারেই এই শহরের নাম রাখা হয় লংইয়ার সিটি,",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "historic map Spitsbergen",
+     "other": "vintage arctic settlement",
+     "view": "top",
+     "value": "১৯২৬",
+     "on": [
+      "উনিশশো"
+     ],
+     "say": "যা উনিশশো ছাব্বিশ সালে পরিবর্তিত হয়ে লংইয়ারবিয়েন হয়।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "coal mining carts",
+     "other": "arctic mine entrance",
+     "view": "close",
+     "value": "১৯১৬",
+     "on": [
+      "উনিশশো"
+     ],
+     "say": "উনিশশো ষোলো সালে নরওয়ের কোম্পানি স্টোর নর্সকে এই খনির দায়িত্ব নেয়।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "world war battleship",
+     "other": "naval warship ocean",
+     "view": "wide",
+     "pace": "slow",
+     "mark": "warning",
+     "say": "দ্বিতীয় বিশ্বযুদ্ধের সময় শহরটি এক ভয়াবহ ধ্বংসযজ্ঞের শিকার হয়।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "naval artillery firing",
+     "other": "battleship firing guns",
+     "view": "close",
+     "pace": "fast",
+     "value": "৯টি ডেস্ট্রয়ার",
+     "on": [
+      "নয়টি"
+     ],
+     "say": "উনিশশো তেতাল্লিশ সালের আটই সেপ্টেম্বর জার্মান নৌবাহিনীর তিরপিতজ এবং শার্নহর্স্ট নামের দুটি যুদ্ধজাহাজ ও নয়টি ডেস্ট্রয়ার এই শহরে তীব্র গোলাবর্ষণ করে।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "smoking town ruins",
+     "other": "burned town ruins",
+     "view": "wide",
+     "say": "পুরো শহর ধ্বংসস্তূপে পরিণত হয়,",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "times",
+     "value": 4.0,
+     "display": "৪টি ভবন",
+     "ref_label": "একটি ভবন",
+     "label": "টিকে থাকা স্থাপনা",
+     "on": [
+      "একটি",
+      "চারটি"
+     ],
+     "say": "কেবল হাসপাতাল, বিদ্যুৎকেন্দ্র, একটি অফিস ও একটি আবাসিক ভবন সহ মাত্র চারটি দালান টিকে ছিল।",
+     "icon": "🏢"
+    },
+    {
+     "type": "footage",
+     "query": "rebuilding arctic settlement",
+     "other": "wooden cabin construction",
+     "view": "wide",
+     "say": "যুদ্ধের পর শহরটি আবার নতুন করে গড়ে তোলা হয়।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "arctic surveyor tripod",
+     "other": "cold weather engineer",
+     "view": "follow",
+     "say": "এরপর শুরু হয় যোগাযোগের এক অভাবনীয় প্রকৌশল।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "Hotellneset Svalbard",
+     "other": "Svalbard coastal plateau",
+     "label": "হোটেলনেসেত",
+     "view": "wide",
+     "value": "৫ কিমি",
+     "on": [
+      "পাঁচ"
+     ],
+     "say": "শহর থেকে পাঁচ কিলোমিটার উত্তর-পশ্চিমে হোটেলনেসেতে তৈরি করা হয় স্‌ভালবার্দ বিমানবন্দর,",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "arctic airport runway",
+     "other": "remote airstrip snow",
+     "view": "wide",
+     "value": "১৯৭৫",
+     "on": [
+      "উনিশশো"
+     ],
+     "say": "যা উনিশশো পঁচাত্তর সালের দুই সেপ্টেম্বর চালু হয়।",
+     "body": "earth"
+    },
+    {
+     "type": "footage",
+     "query": "frozen permafrost ground",
+     "other": "tundra cracked soil",
+     "view": "close",
+     "mark": "lock",
+     "say": "চিরহিমায়িত মাটির ওপর এই বিমানবন্দর নির্মাণ ছিল এক বিরাট বৈজ্ঞানিক চ্যালেঞ্জ।",
+     "body": "earth"
+    },
+    {
+     "type": "explain",
+     "show": "forces",
+     "in_label": "গ্রীষ্মের উত্তাপ",
+     "out_label": "তাপ নিরোধক স্তর",
+     "wins": "out",
+     "on": [
+      "গ্রীষ্মের",
+      "নিরোধক"
+     ],
+     "say": "রানওয়ের নিচের বরফ যাতে গ্রীষ্মের তাপে গলে না যায়, সেজন্য মাটির সাথে রানওয়েকে তাপ নিরোধক করে তৈরি করা হয়েছে।",
+     "icon": "🪨"
+    },
+    {
+     "type": "explain",
+     "show": "particles",
+     "from": "liquid",
+     "to": "solid",
+     "kind": "water",
+     "squeeze": false,
+     "hot": false,
+     "from_label": "গলিত পানি",
+     "to_label": "জমাট পারমাফ্রস্ট",
+     "on": [
+      "গলিয়ে",
+      "জমিয়ে"
+     ],
+     "say": "এমনকি বিমানের হ্যাঙ্গারের খুঁটিগুলো বরফ গলিয়ে মাটির ভেতরে বসিয়ে আবার জমিয়ে আটকে দেওয়া হয়েছিল।"
+    },
+    {
+     "type": "footage",
+     "query": "passenger boarding snow",
+     "other": "arctic winter traveler",
+     "view": "follow",
+     "pace": "slow",
+     "mark": "question",
+     "say": "কিন্তু আধুনিক এই বিমানবন্দরে নেমেও একজন মানুষ কেন জীবনের শেষ বা শুরুর সময় এই শহরে থাকতে পারেন না?",
+     "body": "earth"
+    }
+   ],
+   "mood": "epic",
+   "setting": "ice"
   },
   {
    "title": "যেখানে শেষ বিদায় নিষিদ্ধ",
