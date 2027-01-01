@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818204,
-  "next_job_id": 71,
+  "next_job_id": 72,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -71,7 +71,8 @@
     "The mystery of the Moon's 'lunar swirl' patterns",
     "Verona Rupes: The tallest cliff in the solar system on Miranda",
     "Gravitational Lensing and Einstein Rings",
-    "The 2013 Chelyabinsk meteor explosion"
+    "The 2013 Chelyabinsk meteor explosion",
+    "Why Uranus rotates on its side"
   ],
   "slots_done": {
     "2026-12-26": [
@@ -106,7 +107,8 @@
     ],
     "2027-01-01": [
       "05:10",
-      "10:10"
+      "10:10",
+      "15:10"
     ]
   },
   "jobs": {
@@ -20071,6 +20073,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIERms3WCdaqZS0RoHb1vbfxQQ0gBBTAAIUKQACx0zBVWxdPhfE9kv_PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIER2s3WCn1VxiPIEXWJQja_Awut31oAAIVKQACx0zBVfSU6oYbdLJ_PQQ"
+    },
+    "71": {
+      "id": "71",
+      "status": "cloning",
+      "created": "2027-01-01T09:22:43+00:00",
+      "script": {
+        "topic": "Why Uranus rotates on its side",
+        "nearest": "Theia Giant Impact Hypothesis and Formation of the Moon",
+        "repeat": "no",
+        "titles": [
+          "ইউরেনাস গ্রহ মহাকাশে শুয়ে শুয়ে ঘোরে কেন?",
+          "ইউরেনাসের মেরুতে একবার রাত নামলে কাটে না টানা ৪২ বছর!",
+          "যে ভয়ংকর ধাক্কায় উল্টে গিয়েছিল আস্ত একটি গ্রহ!"
+        ],
+        "thumbnail_ideas": [
+          "Tilted ice-giant planet Uranus with glowing vertical rings against deep space, and bold text: 'উল্টে গেল কেন?'",
+          "A massive glowing protoplanet glancing off the side of cyan Uranus with shattered fragments exploding into space, and bold text: 'ভয়ংকর মহাধাক্কা!'"
+        ],
+        "script": "কল্পনা করুন এমন এক জগৎ, যেখানে মেরুতে সূর্য উঠলে টানা ৪২ বছর আর ডোবে না, তারপর নামে টানা ৪২ বছরের হাড়কাঁপানো রাত। আমাদের সৌরজগতের সপ্তম গ্রহ ইউরেনাস ঠিক এভাবেই মহাকাশে নিজের কক্ষপথে একেবারে কাত হয়ে শুয়ে গড়াচ্ছে। অন্য সব গ্রহ যেখানে সোজা হয়ে ঘোরে, সেখানে চার গুণ বড় এই দানব গ্রহটি কীভাবে ৯০ ডিগ্রির বেশি কাত হয়ে গেল? আমাদের পৃথিবী নিজের অক্ষে সাড়ে ২৩ ডিগ্রি ঝুঁকে থাকায় আমরা মিষ্টি শীত আর গরমের চমৎকার ঋতু বদল দেখতে পাই। কিন্তু ইউরেনাস কোনো লাটিমের মতো নয়, বরং ফুটবল মাঠের ওপর গড়ানো বলের মতো নিজের কক্ষপথে পেট ঘষে ঘুরছে। এটি আকারে এত বিশাল যে, এর পেটের ভেতর অনায়াসে ৬৩টি আস্ত পৃথিবী এঁটে যেতে পারে। দূরবীক্ষণ দিয়ে দেখলে স্পষ্ট বোঝা যায়, এর গাঢ় অন্ধকার বলয় এবং ২৯টি চাঁদও অদ্ভুতভাবে খাড়া হয়ে গ্রহটিকে ঘিরে নাচছে। বহু বছর ধরে বিজ্ঞানীদের রাতের ঘুম হারাম করে রেখেছিল মহাশূন্যে এই কাত হয়ে শুয়ে থাকার রহস্য। সুপারকম্পিউটারের সাহায্যে ডারহাম বিশ্ববিদ্যালয়ের গবেষকরা সম্প্রতি এই রোমহর্ষক প্রশ্নের সম্ভাব্য এক ব্যাখ্যা দিয়েছেন। আজ থেকে প্রায় ৪০০ কোটি বছর আগে, সৌরজগতের শৈশবে ঘটেছিল এক প্রলয়ংকর মহাজাগতিক তাণ্ডব। মহাকাশের গভীর থেকে পৃথিবীর চেয়ে দ্বিগুণ ভারী বরফ আর পাথরের এক অচেনা আদিম গ্রহ প্রচণ্ড বেগে ধেয়ে এসেছিল। সেই আগন্তুক গ্রহটি সরাসরি আঘাত না করে, ঘণ্টায় ৫০ হাজার কিলোমিটার গতিতে ইউরেনাসের এক পাশে মারাত্মক এক ঘষা মারে। ক্যারাম বোর্ডে স্ট্রাইকার দিয়ে গুটিকে কোণাকুণি জোরে মারলে গুটিটি যেভাবে ছিটকে কাত হয়ে যায়, ঠিক তেমনই ঘটেছিল ইউরেনাসের সাথে। সেই অবিশ্বাস্য ধাক্কায় বিশাল গ্রহটি চিরদিনের জন্য প্রায় ৯৮ ডিগ্রি কাত হয়ে যায়। সংঘর্ষের ঘর্ষণে অচেনা গ্রহটি ভেঙে ধুলো আর বরফের মেঘ হয়ে মহাকাশে ছড়িয়ে পড়ে। সেই ভাঙা বরফের টুকরোগুলোই কোটি বছর ধরে জমাট বেঁধে আজকের খাড়া বলয় আর চাঁদে রূপ নিয়েছে। বিজ্ঞানীদের মতে, আঘাতেই গ্রহটির ভেতরকার ফুটন্ত উত্তাপ বাইরে বের হওয়ার পথ হারিয়ে ফেলে। গরম চায়ের কাপে ঢাকনা দিলে যেমন বাষ্প আটকে যায়, তেমনই আছড়ে পড়া গ্রহের ভারী পদার্থ ইউরেনাসের কোরকে চাদরের মতো চেপে ঢেকে দেয়। ওপরের স্তরে তাপ পৌঁছাতে না পারায় এর বায়ুমণ্ডলের তাপমাত্রা নেমে গেছে হিমাঙ্কের নিচে প্রায় ২২৪ ডিগ্রি সেলসিয়াসে। সেদিন এই মহাজাগতিক সংঘর্ষ না ঘটলে ইউরেনাস কখনই এমন চির অন্ধকারের হিমশীতল জগতে পরিণত হতো না। টানা ৪২ বছরের রাত আর জমে যাওয়া এমন অচেনা গ্রহে আপনি কি কখনো যেতে চাইবেন?",
+        "description": "ইউরেনাস আমাদের সৌরজগতের একমাত্র গ্রহ যা মহাকাশে লাটিমের মতো না ঘুরে কাত হয়ে শুয়ে ঘোরে। বিজ্ঞানীদের মতে, ৪০০ কোটি বছর আগে পৃথিবীর চেয়ে দ্বিগুণ বড় এক আদিম গ্রহের ভয়ংকর সংঘর্ষেই গ্রহটি উল্টে গিয়েছিল। জানুন এই মহাজাগতিক রহস্যের বৈজ্ঞানিক ব্যাখ্যা।",
+        "tags": [
+          "ইউরেনাস গ্রহ",
+          "Uranus mystery",
+          "সৌরজগৎ",
+          "Space Bangla",
+          "Astronomy Bangla",
+          "Uranus tilt",
+          "মহাকাশ বিজ্ঞান",
+          "Solar System Bangla",
+          "বিজ্ঞান",
+          "মহাজাগতিক সংঘর্ষ"
+        ],
+        "image_queries": [
+          "Uranus",
+          "Earth rotation",
+          "Jupiter rotation",
+          "Uranus rings",
+          "Uranus moons",
+          "Durham University",
+          "Protoplanet",
+          "Asteroid impact",
+          "Carrom board",
+          "Hot tea cup",
+          "Ice storm",
+          "Night sky"
+        ],
+        "title": "ইউরেনাস গ্রহ মহাকাশে শুয়ে শুয়ে ঘোরে কেন?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Uranus",
+          "https://en.wikipedia.org/wiki/Neptune"
+        ]
+      },
+      "script_msg_id": 1098,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2027-01-01T09:22:45+00:00"
+      }
     }
   },
   "settings": {
