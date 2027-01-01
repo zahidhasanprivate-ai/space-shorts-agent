@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818208,
-  "next_job_id": 72,
+  "next_job_id": 73,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -72,14 +72,10 @@
     "Verona Rupes: The tallest cliff in the solar system on Miranda",
     "Gravitational Lensing and Einstein Rings",
     "The 2013 Chelyabinsk meteor explosion",
-    "Why Uranus rotates on its side"
+    "Why Uranus rotates on its side",
+    "Earth's Magnetic Pole Reversal"
   ],
   "slots_done": {
-    "2026-12-26": [
-      "06:10",
-      "11:10",
-      "16:10"
-    ],
     "2026-12-27": [
       "06:10",
       "11:10",
@@ -109,6 +105,9 @@
       "05:10",
       "10:10",
       "15:10"
+    ],
+    "2027-01-02": [
+      "05:10"
     ]
   },
   "jobs": {
@@ -20409,6 +20408,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEUms3pbP7gbfsFtzR5OIK1dXmp18WAAKLKgACx0zBVSFWiVyPeNOaPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEUWs3pbJhbXasvqK_Ez4bYZ9xYkQoAAKKKgACx0zBVTAkAVmq1tx5PQQ"
+    },
+    "72": {
+      "id": "72",
+      "status": "cloning",
+      "created": "2027-01-01T23:12:21+00:00",
+      "script": {
+        "topic": "Earth's Magnetic Pole Reversal",
+        "nearest": "Solar Flare and Aurora",
+        "repeat": "no",
+        "titles": [
+          "পৃথিবীর উত্তর ও দক্ষিণ মেরু উল্টে গেলে কী ঘটবে?",
+          "৮ লক্ষ বছর পর উল্টে যাচ্ছে পৃথিবীর চৌম্বক মেরু!",
+          "পৃথিবীর অদৃশ্য সুরক্ষা ঢাল কি সত্যিই ভেঙে পড়ছে?"
+        ],
+        "thumbnail_ideas": [
+          "A glowing globe of Earth with its invisible magnetic shield lines violently twisting in space, with the bold Bangla text 'মেরু বদল!'.",
+          "Earth shielded by a blue magnetic bubble deflecting an intense solar blast, with the bold Bangla text 'ঢাল ভাঙছে?'."
+        ],
+        "script": "আপনার পায়ের নিচে প্রায় তিন হাজার কিলোমিটার গভীরে তরল লোহার এক উত্তাল সমুদ্র পাগলের মতো ঘুরছে। এই ঘূর্ণন কমে যাওয়ায় পৃথিবীর চৌম্বকীয় উত্তর মেরু প্রতি বছর প্রায় চল্লিশ কিলোমিটার গতিতে রাশিয়ার সাইবেরিয়ার দিকে ছুটে চলেছে। পৃথিবীর এই চৌম্বক ক্ষেত্র যদি পুরোপুরি উল্টে গিয়ে উত্তর ও দক্ষিণ মেরুর জায়গা বদল করে, তবে কি আমাদের বায়ুমণ্ডল ধ্বংস হয়ে আধুনিক মানবজাতি বিলুপ্ত হয়ে যাবে? আমাদের পৃথিবীর বহিঃকেন্দ্রে থাকা গলিত লোহা ও নিকেলের তীব্র স্রোত এক বিশাল প্রাকৃতিক ডায়নামোর মতো অনবরত কাজ করে। একটি সাধারণ সাইকেলের চাকা ঘুরলে যেমন বাতি জ্বলে ওঠে, ঠিক তেমনি পৃথিবীর নিজের অক্ষের ঘূর্ণনে এই তরল ধাতুর স্রোত এক শক্তিশালী চৌম্বক ঢাল তৈরি করে। এই অদৃশ্য বলয়টি মহাকাশে প্রায় ৬৫ হাজার কিলোমিটার দূর পর্যন্ত ছড়িয়ে থাকে, যা মাউন্ট এভারেস্টের উচ্চতার চেয়েও সাত হাজার গুণ বেশি চওড়া এক মহাজাগতিক সুরক্ষাকবচ। সূর্য থেকে প্রতি সেকেন্ডে প্রায় ৪০০ কিলোমিটার বেগে ধেয়ে আসা কোটি কোটি বিষাক্ত তেজস্ক্রিয় কণিকাকে এই ঢালটি নিরাপদে মহাকাশে দূরে ছিটকে ফেলে দেয়। গবেষকরা প্রাচীন লাভার জমে যাওয়া পাথরের কণা পরীক্ষা করে নিশ্চিত হয়েছেন, পৃথিবীর ইতিহাসে এই চৌম্বক মেরু বদল শত শত বার ঘটেছে। শেষবার প্রায় সাত লাখ আশি হাজার বছর আগে এমন মেরু বদল হয়েছিল, যখন আদিম মানুষের পূর্বপুরুষরা পাথরের সাধারণ হাতিয়ার বানাতে শিখেছিল। এখন ইউরোপীয় মহাকাশ সংস্থার উপগ্রহের তথ্যে দেখা গেছে, গত দুই শতাব্দীতে পৃথিবীর এই প্রতিরক্ষামূলক ঢাল প্রায় দশ শতাংশ দুর্বল হয়ে পড়েছে। একটি গরম চায়ের কাপে চামচ দিয়ে নাড়ানোর সময় দিক উল্টে দিলে যেমন ঘূর্ণন থমকে যায়, ভূগর্ভের গলিত স্রোতের দিক বদলের সময়েও চৌম্বক ক্ষেত্র সাময়িকভাবে নব্বই শতাংশ দুর্বল হতে পারে। এমন তীব্র দুর্বলতার মুহূর্তে বড় কোনো সৌরঝড় পৃথিবীতে আঘাত করলে মুহূর্তের মধ্যে বিকল হয়ে যেতে পারে আমাদের সমস্ত স্যাটেলাইট, জিপিএস এবং বিদ্যুৎ গ্রিড। তবে আশার কথা হলো, এই চৌম্বক মেরু বদল কোনো সিনেমার মতো একদিনের ঝড়ে ঘটে না। পুরো এই প্রক্রিয়াটি সম্পন্ন হতে সাধারণত দুই হাজার থেকে বারো হাজার বছর সময় লাগে, যা মানুষের কয়েকশো প্রজন্মের সমান দীর্ঘ সময়। অতীতে বহুবার মেরু উল্টে গেলেও পৃথিবীর ঘন বায়ুমণ্ডল কখনো মহাকাশে উড়ে যায়নি, কোনো প্রাণীপ্রজাতিও এর কারণে কখনো ধ্বংস হয়ে যায়নি। ভবিষ্যতের মানুষের জন্য সবচেয়ে বড় বিস্ময় হবে রাতের আকাশ, কারণ মেরুর রঙিন অরোরা আলো তখন বিষুবরেখার ঢাকা কিংবা দিল্লির মাথার ওপরেও অপার্থিব সৌন্দর্যে নাচবে। প্রযুক্তি পুরোপুরি অচল হয়ে পড়া এমন এক অদ্ভুত পৃথিবীতে আপনি কি জীবন কাটাতে চাইবেন?",
+        "description": "পৃথিবীর চৌম্বকীয় উত্তর মেরু দ্রুত গতিতে সাইবেরিয়ার দিকে সরে যাচ্ছে। বিজ্ঞানীরা নিশ্চিত করেছেন পৃথিবীর চৌম্বক ক্ষেত্র যেকোনো সময় উল্টে যেতে পারে। জানুন এই মেরু বদল ঘটলে মানবজাতি এবং আমাদের পৃথিবীর প্রযুক্তির ঠিক কী পরিণতি হবে।",
+        "tags": [
+          "Earth Magnetic Field",
+          "Pole Shift",
+          "Geomagnetic Reversal",
+          "Science Shorts",
+          "পৃথিবীর মেরু বদল",
+          "মহাকাশ বিজ্ঞান",
+          "Solar Storm",
+          "Earth Core",
+          "Bangla Space Documentary",
+          "Geophysics"
+        ],
+        "image_queries": [
+          "Earth core",
+          "Earth magnetic field",
+          "compass needle",
+          "Earth rotation",
+          "dynamo generator",
+          "magnetosphere space",
+          "solar wind",
+          "basalt rock lava",
+          "Swarm satellite",
+          "solar storm Earth",
+          "power grid blackout",
+          "aurora borealis"
+        ],
+        "title": "পৃথিবীর উত্তর ও দক্ষিণ মেরু উল্টে গেলে কী ঘটবে?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Geomagnetic_reversal",
+          "https://en.wikipedia.org/wiki/Earth's_magnetic_field"
+        ]
+      },
+      "script_msg_id": 1113,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2027-01-01T23:12:22+00:00"
+      }
     }
   },
   "settings": {
