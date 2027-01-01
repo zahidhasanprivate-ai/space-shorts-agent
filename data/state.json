@@ -19977,7 +19977,7 @@
     },
     "71": {
       "id": "71",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T09:22:43+00:00",
       "script": {
         "topic": "Why Uranus rotates on its side",
@@ -20024,18 +20024,498 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Uranus",
           "https://en.wikipedia.org/wiki/Neptune"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "কল্পনা করুন এমন এক জগৎ,",
+            "query": "aurora borealis northern lights",
+            "other": "polar night sky",
+            "view": "wide",
+            "pace": "slow",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "যেখানে মেরুতে সূর্য উঠলে টানা ৪২ বছর আর ডোবে না,",
+            "show": "clock",
+            "display": "৪২ বছর",
+            "label": "টানা দিন",
+            "on": [
+              "৪২",
+              "বছর"
+            ]
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "ref_value": 0.5,
+            "ref_display": "১২ ঘণ্টা",
+            "ref_label": "পৃথিবীর রাত",
+            "value": 42.0,
+            "display": "৪২ বছর",
+            "label": "ইউরেনাসের রাত",
+            "say": "তারপর নামে টানা ৪২ বছরের হাড়কাঁপানো রাত।"
+          },
+          {
+            "type": "shot",
+            "say": "আমাদের সৌরজগতের সপ্তম গ্রহ ইউরেনাস",
+            "shot": "system",
+            "body": "uranus",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "say": "ঠিক এভাবেই মহাকাশে নিজের কক্ষপথে একেবারে কাত হয়ে শুয়ে গড়াচ্ছে।",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "অন্য সব গ্রহ যেখানে সোজা হয়ে ঘোরে,",
+            "query": "spinning globe earth rotation",
+            "other": "planet spinning space",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "সেখানে চার গুণ বড় এই দানব গ্রহটি",
+            "shot": "compare",
+            "small": "earth",
+            "big": "uranus",
+            "ratio": 4.0,
+            "small_label": "পৃথিবী",
+            "big_label": "ইউরেনাস"
+          },
+          {
+            "type": "footage",
+            "say": "কীভাবে ৯০ ডিগ্রির বেশি কাত হয়ে গেল?",
+            "query": "Uranus southern hemisphere Hubble",
+            "other": "planet Uranus Voyager 2",
+            "view": "reveal",
+            "mark": "question",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "আমাদের পৃথিবী নিজের অক্ষে সাড়ে ২৩ ডিগ্রি ঝুঁকে থাকায়",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পৃথিবীর অক্ষ",
+                "display": "২৩.৫°",
+                "body": "earth"
+              },
+              {
+                "text": "ইউরেনাসের অক্ষ",
+                "display": "৯৮°",
+                "body": "uranus"
+              }
+            ],
+            "on": [
+              "২৩",
+              "ঝুঁকে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আমরা মিষ্টি শীত আর গরমের চমৎকার ঋতু বদল দেখতে পাই।",
+            "query": "autumn leaves falling forest",
+            "other": "snowy winter landscape sunshine",
+            "view": "wide",
+            "pace": "slow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু ইউরেনাস কোনো লাটিমের মতো নয়,",
+            "query": "spinning top toy rotating",
+            "other": "gyroscopic top spinning",
+            "view": "close",
+            "mark": "cross",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "বরং ফুটবল মাঠের ওপর গড়ানো বলের মতো নিজের কক্ষপথে পেট ঘষে ঘুরছে।",
+            "shot": "planet",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "এটি আকারে এত বিশাল যে,",
+            "query": "full globe Earth Apollo 17",
+            "other": "Earth rotating space view",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "এর পেটের ভেতর অনায়াসে ৬৩টি আস্ত পৃথিবী এঁটে যেতে পারে।",
+            "show": "times",
+            "value": 63.0,
+            "display": "৬৩টি পৃথিবী",
+            "ref_label": "একটি পৃথিবী",
+            "label": "ইউরেনাসের আয়তন",
+            "on": [
+              "৬৩টি",
+              "আস্ত"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "দূরবীক্ষণ দিয়ে দেখলে স্পষ্ট বোঝা যায়,",
+            "query": "Very Large Telescope Paranal night",
+            "other": "astronomy observatory telescope dome",
+            "view": "reveal",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "এর গাঢ় অন্ধকার বলয়",
+            "query": "Uranus rings Keck Observatory infrared",
+            "other": "Uranus ring system",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "এবং ২৯টি চাঁদও অদ্ভুতভাবে খাড়া হয়ে গ্রহটিকে ঘিরে নাচছে।",
+            "shot": "orbit",
+            "center": "uranus",
+            "orbiter": "asteroid"
+          },
+          {
+            "type": "footage",
+            "say": "বহু বছর ধরে বিজ্ঞানীদের রাতের ঘুম হারাম করে রেখেছিল",
+            "query": "scientists control room monitor data",
+            "other": "astrophysicist working computer screen",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "মহাশূন্যে এই কাত হয়ে শুয়ে থাকার রহস্য।",
+            "query": "Uranus in true color Voyager 2",
+            "other": "planet Uranus blue disk",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "সুপারকম্পিউটারের সাহায্যে ডারহাম বিশ্ববিদ্যালয়ের গবেষকরা",
+            "query": "supercomputer server racks glowing",
+            "other": "data center server corridor",
+            "view": "follow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "সম্প্রতি এই রোমহর্ষক প্রশ্নের সম্ভাব্য এক ব্যাখ্যা দিয়েছেন।",
+            "query": "astrophysics computer simulation render",
+            "other": "particle simulation astrophysics",
+            "view": "close",
+            "mark": "check",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "আজ থেকে প্রায় ৪০০ কোটি বছর আগে,",
+            "query": "protoplanetary disk young star Hubble",
+            "other": "solar nebula accretion disk",
+            "view": "reveal",
+            "value": "৪০০ কোটি বছর",
+            "on": [
+              "৪০০",
+              "কোটি"
+            ],
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "শৈশবের সৌরজগৎ",
+                "body": "sun"
+              },
+              {
+                "text": "আদিম প্রটোপ্ল্যানেট",
+                "icon": "☄️"
+              },
+              {
+                "text": "মহাজাগতিক তাণ্ডব",
+                "icon": "💥"
+              }
+            ],
+            "say": "সৌরজগতের শৈশবে ঘটেছিল এক প্রলয়ংকর মহাজাগতিক তাণ্ডব।"
+          },
+          {
+            "type": "shot",
+            "say": "মহাকাশের গভীর থেকে পৃথিবীর চেয়ে দ্বিগুণ ভারী বরফ আর পাথরের এক অচেনা আদিম গ্রহ",
+            "shot": "planet",
+            "body": "exoplanet"
+          },
+          {
+            "type": "shot",
+            "say": "প্রচণ্ড বেগে ধেয়ে এসেছিল।",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "footage",
+            "say": "সেই আগন্তুক গ্রহটি সরাসরি আঘাত না করে,",
+            "query": "protoplanet grazing impact simulation",
+            "other": "giant impact hypothesis 3d render",
+            "view": "follow",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "ঘণ্টায় ৫০ হাজার কিলোমিটার গতিতে ইউরেনাসের এক পাশে মারাত্মক এক ঘষা মারে।",
+            "shot": "impact",
+            "body": "uranus",
+            "value": "৫০,০০০ কিমি/ঘণ্টা",
+            "on": [
+              "৫০",
+              "হাজার"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "ক্যারাম বোর্ডে স্ট্রাইকার দিয়ে গুটিকে কোণাকুণি জোরে মারলে",
+            "query": "carrom board striker shot",
+            "other": "billiards glancing collision break",
+            "view": "top",
+            "pace": "fast",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "গুটিটি যেভাবে ছিটকে কাত হয়ে যায়,",
+            "query": "spinning carrom coin deflect",
+            "other": "billiard ball spin glancing angle",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "ঠিক তেমনই ঘটেছিল ইউরেনাসের সাথে।",
+            "shot": "impact",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "সেই অবিশ্বাস্য ধাক্কায় বিশাল গ্রহটি চিরদিনের জন্য প্রায় ৯৮ ডিগ্রি কাত হয়ে যায়।",
+            "show": "meter",
+            "what": "force",
+            "ref_value": 0.0,
+            "ref_display": "০°",
+            "ref_label": "সোজা অক্ষ",
+            "value": 98.0,
+            "display": "৯৮°",
+            "label": "কাত হওয়া অক্ষ",
+            "on": [
+              "চিরদিনের",
+              "৯৮"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "সংঘর্ষের ঘর্ষণে অচেনা গ্রহটি ভেঙে ধুলো আর বরফের মেঘ হয়ে মহাকাশে ছড়িয়ে পড়ে।",
+            "query": "hypervelocity impact debris cloud space",
+            "other": "debris field space explosion",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "সেই ভাঙা বরফের টুকরোগুলোই কোটি বছর ধরে জমাট বেঁধে",
+            "show": "evolve",
+            "items": [
+              {
+                "text": "সংঘর্ষের ধ্বংসাবশেষ",
+                "display": "ধাক্কার পর",
+                "icon": "💥"
+              },
+              {
+                "text": "বরফের মেঘ",
+                "display": "লক্ষ বছর",
+                "icon": "❄️"
+              },
+              {
+                "text": "খাড়া বলয় ও চাঁদ",
+                "display": "আজকে",
+                "icon": "🪐"
+              }
+            ],
+            "on": [
+              "ভাঙা",
+              "কোটি",
+              "জমাট"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আজকের খাড়া বলয় আর চাঁদে রূপ নিয়েছে।",
+            "query": "Uranus rings backlit Voyager 2",
+            "other": "Uranus moon Miranda flyby Voyager",
+            "view": "wide",
+            "body": "uranus"
+          },
+          {
+            "type": "shot",
+            "say": "বিজ্ঞানীদের মতে, আঘাতেই গ্রহটির ভেতরকার ফুটন্ত উত্তাপ",
+            "shot": "layers",
+            "body": "uranus",
+            "labels": [
+              "বায়ুমণ্ডল",
+              "বরফ স্তর",
+              "পাথুরে কোর"
+            ],
+            "on": [
+              "গ্রহটির",
+              "ফুটন্ত",
+              "উত্তাপ"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বাইরে বের হওয়ার পথ হারিয়ে ফেলে।",
+            "query": "boiling water kettle steam trapped",
+            "other": "thermal imaging heat blocked",
+            "view": "close",
+            "mark": "lock",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "গরম চায়ের কাপে ঢাকনা দিলে যেমন বাষ্প আটকে যায়,",
+            "query": "hot tea cup covered lid steam",
+            "other": "coffee mug steam covered",
+            "view": "close",
+            "body": "uranus"
+          },
+          {
+            "type": "explain",
+            "say": "তেমনই আছড়ে পড়া গ্রহের ভারী পদার্থ ইউরেনাসের কোরকে চাদরের মতো চেপে ঢেকে দেয়।",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "মিথেন ও হাইড্রোজেন বায়ু",
+                "display": "বাইরের স্তর"
+              },
+              {
+                "text": "আদিম গ্রহের ভারী আস্তরণ",
+                "display": "রুদ্ধ তাপ"
+              },
+              {
+                "text": "উত্তপ্ত অভ্যন্তরীণ কোর",
+                "display": "ভেতর"
+              }
+            ],
+            "on": [
+              "তেমনই",
+              "ভারী",
+              "ঢেকে"
+            ]
+          },
+          {
+            "type": "body",
+            "say": "ওপরের স্তরে তাপ পৌঁছাতে না পারায় এর বায়ুমণ্ডলের তাপমাত্রা নেমে গেছে",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "হিমাঙ্কের নিচে প্রায় ২২৪ ডিগ্রি সেলসিয়াসে।",
+            "query": "liquid nitrogen freeze instant frost",
+            "other": "frost crystals forming macro",
+            "view": "close",
+            "value": "-২২৪° সে",
+            "on": [
+              "২২৪",
+              "ডিগ্রি"
+            ],
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "সেদিন এই মহাজাগতিক সংঘর্ষ না ঘটলে ইউরেনাস কখনই এমন চির অন্ধকারের হিমশীতল জগতে পরিণত হতো না।",
+            "query": "Uranus crescent dark side Voyager 2",
+            "other": "planet Uranus night side shadow",
+            "view": "wide",
+            "pace": "slow",
+            "body": "uranus"
+          },
+          {
+            "type": "footage",
+            "say": "টানা ৪২ বছরের রাত আর জমে যাওয়া এমন অচেনা গ্রহে আপনি কি কখনো যেতে চাইবেন?",
+            "query": "astronaut looking into deep starfield",
+            "other": "space traveler gazing window",
+            "view": "wide",
+            "mark": "question",
+            "body": "uranus"
+          }
+        ],
+        "thumbnail": {
+          "text": "উল্টে গেল কেন?",
+          "badge": "৯৮° কাত!",
+          "body": "uranus",
+          "strong": "উল্টে",
+          "picture": "Uranus planet rings",
+          "scene": {
+            "shot": "impact",
+            "body": "uranus"
+          }
+        },
+        "thumbnail2": {
+          "text": "ভয়ংকর মহাধাক্কা!",
+          "badge": "৬৩টি পৃথিবী!",
+          "body": "uranus",
+          "strong": "মহাধাক্কা!",
+          "picture": "planet collision simulation",
+          "scene": {
+            "shot": "compare",
+            "small": "earth",
+            "big": "uranus",
+            "ratio": 4.0
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "River of Io",
+        "credits": [
+          "Ken Teegardin  from Boulder, Boulder (CC BY 2.0), Blue Globe (5863645855)",
+          "Travel Smart Seniors (CC BY 3.0), 4K Drone Flight over Ephraim Harbor to see the Fall Colors - Door Coun",
+          "Thomas Bresson (CC BY 4.0), 2019-05-18 toupie.webm",
+          "NASA, ESA, CSA, STScI, J. DePasquale (ST (CC BY 4.0), Zoomed-in image of Uranus (weic2310a)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 1098,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1104,
+      "video_file_id": "BAACAgUAAxkDAAIEUGs3pbEgf75LLTcD3U7cbhV4D9plAAKJKgACx0zBVddH18kF5OEcPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-01T09:22:45+00:00"
-      }
+        "requested": "2027-01-01T09:22:45+00:00",
+        "file_id": "CQACAgUAAxkDAAIETms3iFZ9lTNWPfZ6He_sm76fcXOZAAIxKgACx0zBVc1305U5rHFvPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIETms3iFZ9lTNWPfZ6He_sm76fcXOZAAIxKgACx0zBVc1305U5rHFvPQQ",
+      "video_run": "53129576199",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEUWs3pbJhbXasvqK_Ez4bYZ9xYkQoAAKKKgACx0zBVTAkAVmq1tx5PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEUms3pbP7gbfsFtzR5OIK1dXmp18WAAKLKgACx0zBVSFWiVyPeNOaPQQ"
     }
   },
   "settings": {
