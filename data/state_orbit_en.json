@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182689,
+  "telegram_offset": 265182690,
   "next_job_id": 57,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -19158,7 +19158,7 @@
     },
     "56": {
       "id": "56",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-01T23:21:26+00:00",
       "script": {
         "topic": "The mystery of the fast stellar wind of Tau Scorpii",
@@ -19408,7 +19408,7 @@
       "script_msg_id": 654,
       "video_msg_id": 658,
       "video_file_id": "BAACAgUAAxkDAAICkms4VN_bZyOc45ua2RPpqd_zw62GAAKCJAACfBDAVf-Crle9h_a6PQQ",
-      "youtube_id": null,
+      "youtube_id": "8iZtIqRgmKE",
       "parts": [],
       "part_voices": {},
       "clone": {
