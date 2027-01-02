@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182690,
+  "telegram_offset": 265182691,
   "next_job_id": 58,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -19427,7 +19427,7 @@
     },
     "57": {
       "id": "57",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-02T04:20:29+00:00",
       "script": {
         "topic": "The mystery of Enceladus's tiger stripes",
@@ -19980,7 +19980,7 @@
       "script_msg_id": 665,
       "video_msg_id": 669,
       "video_file_id": "BAACAgUAAxkDAAICnWs4s02HsmCG5SjZWPey0iePFLBaAAJWJQACfBDAVSyBtTpl2q1xPQQ",
-      "youtube_id": null,
+      "youtube_id": "uG2q7Ky48b4",
       "parts": [],
       "part_voices": {},
       "clone": {
