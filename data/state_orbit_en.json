@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182690,
-  "next_job_id": 57,
+  "next_job_id": 58,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -57,7 +57,8 @@
     "The mystery of the cosmic X-ray shadow",
     "The Fermi Bubbles of the Milky Way",
     "Why Asteroid Bennu Acted Like Liquid",
-    "The mystery of the fast stellar wind of Tau Scorpii"
+    "The mystery of the fast stellar wind of Tau Scorpii",
+    "The mystery of Enceladus's tiger stripes"
   ],
   "slots_done": {
     "2026-12-27": [
@@ -91,7 +92,8 @@
       "15:15"
     ],
     "2027-01-02": [
-      "05:15"
+      "05:15",
+      "10:15"
     ]
   },
   "jobs": {
@@ -19422,6 +19424,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICk2s4VOG1PsQhwzS7fzZFsyiq04RDAAKDJAACfBDAVbiOIWI_MpX3PQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIClGs4VOIw9n7o3mrgEnmyFitjRZWbAAKEJAACfBDAVdRelgOSFUgFPQQ"
+    },
+    "57": {
+      "id": "57",
+      "status": "cloning",
+      "created": "2027-01-02T04:20:29+00:00",
+      "script": {
+        "topic": "The mystery of Enceladus's tiger stripes",
+        "nearest": "The Hidden Ocean of Europa",
+        "repeat": "no",
+        "titles": [
+          "Why Are Giant Geysers Erupting on Saturn's Moon?",
+          "Saturn's Moon Enceladus Is Spraying an Ocean into Space",
+          "The Secret Behind Enceladus's Tiger Stripes"
+        ],
+        "thumbnail_ideas": [
+          "A brilliant crescent view of Enceladus blasting bright blue geysers into black space, with bold text: OCEAN ERUPTION.",
+          "A dramatic close-up of a deep blue ice canyon on Enceladus, with bold text: TIGER STRIPES."
+        ],
+        "script": "Right now, four glowing blue gashes across the south pole of Saturn’s moon Enceladus are blasting two hundred pounds of ocean water into space every second. How can a tiny ball of ice keep these giant rifts from freezing solid in deep space, and why do they exist only at the south pole? Enceladus is astonishingly small. With a diameter of just five hundred kilometers, this entire moon could sit comfortably inside the borders of Texas. Earth is so massive by comparison that our planet could swallow more than sixteen thousand bodies of its size. Normally, a world that small loses its internal heat within a few million years, turning into dead, frozen rock. Cassini changed everything when the probe flew straight through these erupting geysers and proved that a warm, liquid ocean hides beneath the frozen shell. That hidden warmth comes from an endless cosmic tug-of-war. Enceladus travels along an egg-shaped path around Saturn. During each close pass, Saturn’s titanic gravity squeezes the moon like a rubber stress ball, and as it pulls away, the moon springs back. This rhythmic flexing rubs rock and ice together deep inside the core, generating tremendous heat through tidal friction. Beneath the crust, warm water rises toward the surface, melting the icy ceiling from below. Ocean currents carry most of this heat straight toward the poles, making the polar ice caps dangerously thin. Eventually, the ice at the south pole grew so thin and fragile that the pressure underneath ripped it open. The tear split the surface for one hundred and thirty kilometers, plunging five hundred meters deep—enough to swallow the Empire State Building whole. Because this first fissure vented the pent-up steam, pressure dropped across the rest of the world, sparing the north pole from ever breaking. The icy snow blasted out by the new geyser piled up along the rims of the rift, its heavy weight bending the surrounding ice sheet. This bending force snapped the crust again and again, creating three parallel cracks spaced an exact thirty-five kilometers apart. Every thirty-three hours, Saturn’s gravity pulls these four fractures open and pinches them shut, pumping ocean spray miles high into the frozen dark. Life on Earth began around similar warm ocean vents. Would you dive a submarine into this alien ocean to search for life?",
+        "description": "Saturn's tiny ice moon Enceladus is blasting hundreds of pounds of ocean water into space every second through four giant fractures called the tiger stripes. Scientists finally discovered why these massive rifts cracked open only at the south pole and how Saturn's gravity keeps them spraying. Here is the true story of the warm, alien sea hiding beneath the ice.",
+        "tags": [
+          "Enceladus",
+          "Saturn",
+          "Cassini",
+          "space mystery",
+          "astronomy",
+          "ocean world",
+          "tiger stripes",
+          "alien life",
+          "solar system",
+          "space exploration"
+        ],
+        "image_queries": [
+          "Enceladus geysers",
+          "Enceladus south pole",
+          "Enceladus moon",
+          "Earth from space",
+          "Cassini spacecraft",
+          "Saturn planet",
+          "Enceladus surface",
+          "Empire State Building",
+          "Enceladus tiger stripes",
+          "Enceladus plume",
+          "hydrothermal vent",
+          "submarine underwater"
+        ],
+        "title": "Why Are Giant Geysers Erupting on Saturn's Moon?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Enceladus",
+          "https://en.wikipedia.org/wiki/Cassini–Huygens"
+        ]
+      },
+      "script_msg_id": 665,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-02T04:20:31+00:00"
+      }
     }
   },
   "reading": {
