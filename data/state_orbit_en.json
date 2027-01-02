@@ -19158,7 +19158,7 @@
     },
     "56": {
       "id": "56",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T23:21:26+00:00",
       "script": {
         "topic": "The mystery of the fast stellar wind of Tau Scorpii",
@@ -19199,18 +19199,229 @@
           "dying star",
           "milky way star field"
         ],
-        "title": "Why Is This Star Bleaching Space?"
+        "title": "Why Is This Star Bleaching Space?",
+        "scenes": [
+          {
+            "type": "footage",
+            "query": "ocean beach sand close",
+            "view": "close",
+            "say": "You sit on a beach and feel a warm breeze push your hair.",
+            "other": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare space",
+            "view": "wide",
+            "say": "Now imagine a wind so fierce it would strip the atmosphere off Earth in a single day.",
+            "other": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "footage",
+            "query": "blue supergiant star",
+            "view": "reveal",
+            "say": "This is the brutal reality surrounding Tau Scorpii, a massive star burning in our night sky.",
+            "other": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "blue_star",
+            "say": "How does this star drive a wind twenty times faster than our Sun without tearing itself apart?"
+          },
+          {
+            "type": "shot",
+            "shot": "layers",
+            "body": "blue_star",
+            "labels": [
+              "surface",
+              "core"
+            ],
+            "say": "To find out, you must look deep inside its core."
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "sun",
+            "big": "blue_star",
+            "ratio": 6.0,
+            "small_label": "Sun",
+            "big_label": "Tau Scorpii",
+            "say": "The star packs fifteen times the mass of our Sun into a sphere just six times wider."
+          },
+          {
+            "type": "explain",
+            "show": "forces",
+            "in_label": "Gravity",
+            "out_label": "Pressure",
+            "wins": "out",
+            "say": "This huge mass squeezes the core until hydrogen atoms slam together with extreme force.",
+            "body": "blue_star"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "temperature",
+            "value": 30000000.0,
+            "ref_value": 15000000.0,
+            "display": "30M degrees",
+            "ref_display": "15M degrees",
+            "label": "Tau Scorpii core",
+            "ref_label": "Sun core",
+            "say": "The core heats up to thirty million degrees, so it pours out floods of ultraviolet light."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "light",
+            "from": {
+              "text": "Core",
+              "body": "blue_star"
+            },
+            "to": {
+              "text": "Space",
+              "icon": "🌌"
+            },
+            "label": "Ultraviolet light",
+            "say": "This blinding light pushes outward against the surrounding gas."
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "blue_star",
+            "say": "At the same time, magnetic fields twist inside the star like steel cables turning in a winch."
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Star",
+              "body": "blue_star"
+            },
+            "to": {
+              "text": "Void",
+              "icon": "🌌"
+            },
+            "label": "Plasma jet",
+            "say": "These magnetic fields grab the hot gas and fling it outward into the cold void of space."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "blue_star",
+            "orbiter": "comet",
+            "value": "2,000 km/s",
+            "say": "The gas accelerates until it tears away from the star at two thousand kilometers every single second."
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "blue_star",
+            "from_label": "Earth",
+            "to_label": "Tau Scorpii",
+            "say": "If you stood where Earth is while facing this star, a wall of plasma would hit you before you could blink."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Endless storm",
+                "icon": "⭐"
+              },
+              {
+                "text": "Thousands of Moons",
+                "icon": "🌙"
+              },
+              {
+                "text": "Mass loss yearly",
+                "icon": "⚖️"
+              }
+            ],
+            "say": "The star loses weight equal to thousands of Moons every single year just to feed this endless storm."
+          },
+          {
+            "type": "explain",
+            "show": "times",
+            "value": 2.0,
+            "display": "half",
+            "ref_label": "Normal lifespan",
+            "label": "Cut lifespan",
+            "say": "This means the star is slowly starving its own furnace, cutting its total lifespan in half.",
+            "icon": "⏳"
+          },
+          {
+            "type": "footage",
+            "query": "Pillars of Creation",
+            "view": "wide",
+            "say": "You now know how a massive star cleans its own neighborhood with pure light and magnetism.",
+            "other": "",
+            "body": "blue_star"
+          },
+          {
+            "type": "shot",
+            "shot": "universe",
+            "say": "What other hidden monsters lurk inside the brightest constellations?"
+          }
+        ],
+        "thumbnail": {
+          "text": "THIS STAR BLEACHES SPACE",
+          "badge": "2,000 km/s",
+          "body": "blue_star",
+          "strong": "BLEACHES",
+          "picture": "blue supergiant star",
+          "scene": {
+            "shot": "magnetic",
+            "body": "blue_star"
+          }
+        },
+        "thumbnail2": {
+          "text": "WINDS SHRED A WORLD",
+          "badge": "1 day loss",
+          "body": "earth",
+          "strong": "SHRED",
+          "picture": "solar flare",
+          "scene": {
+            "shot": "compare",
+            "small": "earth",
+            "big": "blue_star",
+            "ratio": 100.0
+          }
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Hero Down",
+        "credits": [
+          "Demi Lucas (CC BY 3.0), Beach Morning Glory (137652799)",
+          "NASA, ESA and Patrick Kelly/University o (CC BY 4.0), A Star Seen Halfway Across the Universe (noao",
+          "Kevin Gill  from Los Angeles, CA, United (CC BY 2.0), Pillars of Creation (38674279750)",
+          "ESO (CC BY 4.0), Scorpius in the sky (scorpius-wf-cc-1986)",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 654,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 658,
+      "video_file_id": "BAACAgUAAxkDAAICkms4VN_bZyOc45ua2RPpqd_zw62GAAKCJAACfBDAVf-Crle9h_a6PQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-01T23:21:27+00:00"
-      }
+        "requested": "2027-01-01T23:21:27+00:00",
+        "file_id": "CQACAgUAAxkDAAICkGs4TEYUFLl5gFFLkJ3QyF4srNh8AAJJJAACfBDAVZEeSbLGgGmaPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICkGs4TEYUFLl5gFFLkJ3QyF4srNh8AAJJJAACfBDAVZEeSbLGgGmaPQQ",
+      "video_run": "53226746654",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICk2s4VOG1PsQhwzS7fzZFsyiq04RDAAKDJAACfBDAVbiOIWI_MpX3PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIClGs4VOIw9n7o3mrgEnmyFitjRZWbAAKEJAACfBDAVdRelgOSFUgFPQQ"
     }
   },
   "reading": {
