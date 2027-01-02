@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 284818208,
+  "telegram_offset": 284818209,
   "next_job_id": 73,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
@@ -111,140 +111,6 @@
     ]
   },
   "jobs": {
-    "5": {
-      "id": "5",
-      "status": "rejected",
-      "created": "2026-12-10T09:02:26+00:00",
-      "script": {
-        "topic": "The Moon is slowly leaving Earth",
-        "title": "চাঁদ যদি চিরতরে হারিয়ে যায়? মহাকাশের এক অদ্ভুত সত্য!",
-        "script": "ভাবুন তো, আমাদের কাছের চাঁদটি যদি আস্তে আস্তে চিরতরে দূরে হারিয়ে যায়? সত্যি বলতে, প্রতি বছর চাঁদ আমাদের পৃথিবী থেকে প্রায় ৩.৮ সেন্টিমিটার দূরে সরে যাচ্ছে! শুনতে কম মনে হলেও, কোটি কোটি বছরে এই দূরত্ব অনেক বড় প্রভাব ফেলছে। চাঁদ যখন পৃথিবীর খুব কাছাকাছি ছিল, তখন সমুদ্রের জোয়ার-ভাটা হতো প্রকাণ্ড আর দিন হতো মাত্র পাঁচ ঘণ্টার! চাঁদ দূরে সরে যাওয়ার কারণে পৃথিবীর ঘূর্ণন ধীর হয়ে আমাদের দিন এখন ২৪ ঘণ্টার হয়েছে। কিন্তু চাঁদ যদি শেষ পর্যন্ত অনেক দূরে চলে যায়, তবে পৃথিবীর অক্ষ টলে যাবে এবং আবহাওয়া মারাত্মক ভারসাম্যহীন হয়ে পড়বে। রাতের আকাশও হয়ে যাবে একেবারেই অন্ধকার। আপনি কি চান চাঁদ সবসময় আমাদের সাথেই থাকুক?",
-        "description": "চাঁদ প্রতি বছর পৃথিবী থেকে ধীরে ধীরে দূরে সরে যাচ্ছে। এর ফলে আমাদের দিন, সমুদ্রের জোয়ার-ভাটা এবং আবহাওয়ায় কী বড় প্রভাব পড়ছে? জানুন মহাকাশের এই রোমাঞ্চকর তথ্যটি।",
-        "tags": [
-          "Moon",
-          "Earth",
-          "Space Bangla",
-          "Astronomy",
-          "চাঁদ",
-          "মহাকাশ",
-          "পৃথিবী",
-          "Space Facts Bangla",
-          "Moon Leaving Earth",
-          "বিজ্ঞান"
-        ],
-        "image_queries": [
-          "Moon Earth",
-          "full moon",
-          "ocean tides",
-          "Earth rotation",
-          "night sky stars",
-          "Moon surface"
-        ],
-        "scenes": [
-          {
-            "type": "hook",
-            "say": "ভাবুন তো, আমাদের কাছের চাঁদটি যদি আস্তে আস্তে চিরতরে দূরে হারিয়ে যায়?",
-            "text": "চাঁদ যদি হারিয়ে যায়?",
-            "body": "moon"
-          },
-          {
-            "type": "number",
-            "say": "সত্যি বলতে, প্রতি বছর চাঁদ আমাদের পৃথিবী থেকে প্রায় ৩.৮ সেন্টিমিটার দূরে সরে যাচ্ছে!",
-            "heading": "প্রতি বছর চাঁদের দূরত্ব বৃদ্ধি",
-            "value": 3.8,
-            "unit": "সেমি/বছর",
-            "body": "moon"
-          },
-          {
-            "type": "footage",
-            "say": "শুনতে কম মনে হলেও, কোটি কোটি বছরে এই দূরত্ব অনেক বড় প্রভাব ফেলছে।",
-            "query": "Moon surface",
-            "heading": "ধীরে ধীরে দূরে সরছে চাঁদ",
-            "label": "চাঁদের মহাজাগতিক গতি",
-            "body": "moon"
-          },
-          {
-            "type": "orbit",
-            "say": "চাঁদ যখন পৃথিবীর খুব কাছাকাছি ছিল,",
-            "heading": "অতীতে চাঁদের অবস্থান",
-            "center": "earth",
-            "orbiter": "moon",
-            "label": "নিকটবর্তী কক্ষপথ"
-          },
-          {
-            "type": "number",
-            "say": "তখন সমুদ্রের জোয়ার-ভাটা হতো প্রকাণ্ড আর দিন হতো মাত্র পাঁচ ঘণ্টার!",
-            "heading": "অতীতের দিনের দৈর্ঘ্য",
-            "value": 5.0,
-            "unit": "ঘণ্টা",
-            "body": "earth"
-          },
-          {
-            "type": "steps",
-            "say": "চাঁদ দূরে সরে যাওয়ার কারণে পৃথিবীর ঘূর্ণন ধীর হয়ে আমাদের দিন এখন ২৪ ঘণ্টার হয়েছে।",
-            "heading": "দিনের দৈর্ঘ্য বৃদ্ধির কারণ",
-            "steps": [
-              {
-                "text": "চাঁদের দূরে সরে যাওয়া",
-                "body": "moon"
-              },
-              {
-                "text": "পৃথিবীর ঘূর্ণন ধীর হওয়া",
-                "body": "earth"
-              },
-              {
-                "text": "২৪ ঘণ্টার দীর্ঘ দিন",
-                "body": "earth"
-              }
-            ]
-          },
-          {
-            "type": "footage",
-            "say": "কিন্তু চাঁদ যদি শেষ পর্যন্ত অনেক দূরে চলে যায়,",
-            "query": "Earth from space",
-            "heading": "চাঁদহীন ভবিষ্যৎ পৃথিবী",
-            "label": "পৃথিবীর ভবিষ্যৎ সংকট",
-            "body": "earth"
-          },
-          {
-            "type": "diagram",
-            "say": "তবে পৃথিবীর অক্ষ টলে যাবে এবং আবহাওয়া মারাত্মক ভারসাম্যহীন হয়ে পড়বে।",
-            "heading": "ভারসাম্যহীন পৃথিবী",
-            "body": "earth",
-            "labels": [
-              "অক্ষ টলে যাওয়া",
-              "চরম আবহাওয়া"
-            ]
-          },
-          {
-            "type": "footage",
-            "say": "রাতের আকাশও হয়ে যাবে একেবারেই অন্ধকার।",
-            "query": "Earth night",
-            "heading": "চিরতরে অন্ধকার রাত",
-            "label": "চাঁদহীন রাতের আকাশ",
-            "body": "moon"
-          },
-          {
-            "type": "outro",
-            "say": "আপনি কি চান চাঁদ সবসময় আমাদের সাথেই থাকুক?",
-            "text": "চাঁদকে কি মিস করবেন?",
-            "sub": "কমেন্টে জানান",
-            "body": "moon"
-          }
-        ],
-        "thumbnail": {
-          "text": "চাঁদ হারিয়ে গেলে কী হবে?",
-          "badge": "৩.৮ সেমি!",
-          "body": "moon"
-        }
-      },
-      "script_msg_id": 31,
-      "video_msg_id": 109,
-      "video_file_id": "BAACAgUAAxkDAANtaxuZ2-vRJ-ax-a8Z9DnEvdy23LgAArshAAKK0-FU_qYfhke26aE9BA",
-      "youtube_id": null,
-      "voice_file_id": "AwACAgUAAxkBAAMgaxp2dSvv7g_B1_gqbvEYoYVqjjkAAnEjAAKK09lUmELxgZ_Aqb89BA",
-      "thumb_file_id": "BQACAgUAAxkDAANuaxuZ3Gseg8Dd_OeTEBCozd0K8CQAArwhAAKK0-FUJT5-7zvSO0Y9BA"
-    },
     "6": {
       "id": "6",
       "status": "rejected",
@@ -20411,7 +20277,7 @@
     },
     "72": {
       "id": "72",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-01T23:12:21+00:00",
       "script": {
         "topic": "Earth's Magnetic Pole Reversal",
@@ -20811,7 +20677,7 @@
       "script_msg_id": 1113,
       "video_msg_id": 1117,
       "video_file_id": "BAACAgUAAxkDAAIEXWs4ZQVGI6PPenK_-ZfLLyrQ4K2oAALpIgACgKfBVWR-SlGcgXCPPQQ",
-      "youtube_id": null,
+      "youtube_id": "g5u-TonZ13E",
       "parts": [],
       "part_voices": {},
       "clone": {
