@@ -1,6 +1,6 @@
 {
   "telegram_offset": 265182691,
-  "next_job_id": 58,
+  "next_job_id": 59,
   "topics_done": [
     "Rogue planets wandering deep space",
     "Magnetars: The Universe's Deadliest Magnets",
@@ -58,7 +58,8 @@
     "The Fermi Bubbles of the Milky Way",
     "Why Asteroid Bennu Acted Like Liquid",
     "The mystery of the fast stellar wind of Tau Scorpii",
-    "The mystery of Enceladus's tiger stripes"
+    "The mystery of Enceladus's tiger stripes",
+    "Titan's magic islands"
   ],
   "slots_done": {
     "2026-12-27": [
@@ -93,7 +94,8 @@
     ],
     "2027-01-02": [
       "05:15",
-      "10:15"
+      "10:15",
+      "15:15"
     ]
   },
   "jobs": {
@@ -19994,6 +19996,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAICnms4s04PA5jxMXEsvf45QBnmgJAXAAJXJQACfBDAVSQ7WBLS_TxbPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAICn2s4s1De5sCuQ9FvCVH1jcjesTZPAAJYJQACfBDAVW-9-j4U5lk8PQQ"
+    },
+    "58": {
+      "id": "58",
+      "status": "cloning",
+      "created": "2027-01-02T09:30:36+00:00",
+      "script": {
+        "topic": "Titan's magic islands",
+        "nearest": "Human flight on Saturn's moon Titan",
+        "repeat": "no",
+        "titles": [
+          "Why Are Islands Vanishing on Saturn's Moon Titan?",
+          "Titan Has Ghost Islands That Sink to the Bottom of Methane Seas",
+          "The Mystery of Saturn's Disappearing Magic Islands"
+        ],
+        "thumbnail_ideas": [
+          "A massive dark island floating in an orange methane sea under Saturn's giant rings, text: GHOST ISLANDS FOUND",
+          "A glowing orange shoreline on Titan with land sinking under dark ripples, text: DISAPPEARING LAND"
+        ],
+        "script": "You stand on the shoreline of a dark alien ocean, and a giant island suddenly rises out of the freezing liquid right in front of you. Hours later, that same piece of land vanishes under the ripples without leaving a single trace. How can solid islands appear and disappear inside the quiet seas of Saturn's monster moon Titan? Titan is huge, stretching three thousand two hundred miles wide, which makes it wider than the planet Mercury and nearly half the size of Earth. Sunlight takes over an hour to reach its surface, dropping temperatures to minus two hundred and ninety degrees Fahrenheit. Air on Titan feels four times thicker than Earth’s air, pressing against your skin like heavy water. Water on Titan freezes into rock-hard mountains, while liquid methane flows into rivers and carves out giant seas. The second-largest sea, Ligeia Mare, spans two hundred and fifty miles, covering more area than Lake Superior. The probe orbiting Saturn snapped pictures of bright spots popping up inside this lake, only to find them completely gone weeks later. Scientists solved the mystery by looking at how organic snow falls from Titan's sky. Methane gas high up in the atmosphere breaks apart under weak sunlight, forming sticky organic dust. This dust clumps together, grows heavy, and falls like thick snowflakes onto the methane lakes. On Earth, a rock drops straight to the sea floor because stone is denser than liquid water. On Titan, liquid methane is very light, so solid rocks usually sink instantly. These falling organic snowflakes freeze into hollow, porous chunks full of tiny air pockets, just like a piece of pumice stone in your bathtub. When these floating pumice-like rocks drop into the methane lake, thousands of them stick together. They form large, honeycomb structures that float on the surface, looking exactly like newly born islands. Liquid methane slowly seeps into the hollow spaces inside the floating rock. The liquid replaces the empty air pockets, making the rock heavier every minute. Once the liquid fills every tiny hole, the entire island loses its buoyancy and drops to the bottom of the lake. This process proves that Titan’s seas are active environments with floating organic icebergs and underwater landscapes. Scientists now know these floating islands will not smash robotic boats sent to explore Titan's lakes in future missions. Would you step onto a boat to sail across a sea of liquid methane?",
+        "description": "Discover the groundbreaking science behind the 'magic islands' of Saturn's largest moon, Titan. Learn how porous organic snow creates giant floating icebergs that appear and disappear inside seas of liquid methane. Explore how future space probes will navigate these active alien oceans.",
+        "tags": [
+          "Titan",
+          "Saturn",
+          "space mysteries",
+          "Cassini",
+          "astronomy",
+          "solar system",
+          "Titan moon",
+          "space exploration",
+          "planetary science",
+          "science facts"
+        ],
+        "image_queries": [
+          "Titan moon",
+          "Saturn rings",
+          "alien landscape",
+          "Mercury planet",
+          "Lake Superior",
+          "Cassini spacecraft",
+          "atmosphere haze",
+          "snowflakes macro",
+          "pumice stone water",
+          "iceberg ocean",
+          "underwater cave",
+          "space probe boat"
+        ],
+        "title": "Why Are Islands Vanishing on Saturn's Moon Titan?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Lakes_and_rivers_of_Titan",
+          "https://en.wikipedia.org/wiki/Geoffrey_A._Landis"
+        ]
+      },
+      "script_msg_id": 676,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Charon",
+        "requested": "2027-01-02T09:30:38+00:00"
+      }
     }
   },
   "reading": {
