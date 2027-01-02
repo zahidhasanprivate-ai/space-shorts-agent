@@ -20411,7 +20411,7 @@
     },
     "72": {
       "id": "72",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-01T23:12:21+00:00",
       "script": {
         "topic": "Earth's Magnetic Pole Reversal",
@@ -20458,18 +20458,373 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Geomagnetic_reversal",
           "https://en.wikipedia.org/wiki/Earth's_magnetic_field"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "আপনার পায়ের নিচে প্রায় তিন হাজার কিলোমিটার গভীরে",
+            "value": "৩০০০ কিমি",
+            "mark": "target"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "তরল লোহার এক উত্তাল সমুদ্র পাগলের মতো ঘুরছে।",
+            "mark": "arrow"
+          },
+          {
+            "type": "footage",
+            "query": "molten metal flow",
+            "label": "গলিত লোহা",
+            "other": "lava flow",
+            "view": "close",
+            "pace": "fast",
+            "say": "এই ঘূর্ণন কমে যাওয়ায় পৃথিবীর চৌম্বকীয় উত্তর মেরু",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "siberia winter landscape",
+            "label": "সাইবেরিয়া",
+            "other": "snow landscape",
+            "view": "wide",
+            "pace": "fast",
+            "say": "প্রতি বছর প্রায় চল্লিশ কিলোমিটার গতিতে রাশিয়ার সাইবেরিয়ার দিকে ছুটে চলেছে।",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "পৃথিবীর এই চৌম্বক ক্ষেত্র যদি পুরোপুরি উল্টে গিয়ে উত্তর ও দক্ষিণ মেরুর জায়গা বদল করে,",
+            "mark": "question"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "তবে কি আমাদের বায়ুমণ্ডল ধ্বংস হয়ে আধুনিক মানবজাতি বিলুপ্ত হয়ে যাবে?"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "আমাদের পৃথিবীর বহিঃকেন্দ্রে থাকা গলিত লোহা ও নিকেলের তীব্র স্রোত এক বিশাল প্রাকৃতিক ডায়নামোর মতো অনবরত কাজ করে।"
+          },
+          {
+            "type": "footage",
+            "query": "bicycle dynamo wheel",
+            "label": "ডায়নামো",
+            "other": "electric generator",
+            "view": "close",
+            "say": "একটি সাধারণ সাইকেলের চাকা ঘুরলে যেমন বাতি জ্বলে ওঠে,",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "magnetic",
+            "body": "earth",
+            "say": "ঠিক তেমনি পৃথিবীর নিজের অক্ষের ঘূর্ণনে এই তরল ধাতুর স্রোত এক শক্তিশালী চৌম্বক ঢাল তৈরি করে।"
+          },
+          {
+            "type": "shot",
+            "shot": "distance",
+            "from": "earth",
+            "to": "sun",
+            "from_label": "পৃথিবী",
+            "to_label": "মহাকাশ",
+            "say": "এই অদৃশ্য বলয়টি মহাকাশে প্রায় ৬৫ হাজার কিলোমিটার দূর পর্যন্ত ছড়িয়ে থাকে,",
+            "value": "৬৫ হাজার কিমি"
+          },
+          {
+            "type": "body",
+            "say": "যা মাউন্ট এভারেস্টের উচ্চতার চেয়েও সাত হাজার গুণ বেশি চওড়া এক মহাজাগতিক সুরক্ষাকবচ।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "solar flare space weather",
+            "label": "সৌরঝড়",
+            "other": "solar storm",
+            "view": "wide",
+            "pace": "fast",
+            "say": "সূর্য থেকে প্রতি সেকেন্ডে প্রায় ৪০০ কিলোমিটার বেগে ধেয়ে আসা কোটি কোটি বিষাক্ত তেজস্ক্রিয় কণিকাকে",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "তেজস্ক্রিয় কণা",
+                "icon": "⚡"
+              },
+              {
+                "text": "চৌম্বক ঢাল",
+                "icon": "🛡️"
+              },
+              {
+                "text": "মহাকাশে বিক্ষিপ্ত",
+                "icon": "✨"
+              }
+            ],
+            "say": "এই ঢালটি নিরাপদে মহাকাশে দূরে ছিটকে ফেলে দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic rock texture",
+            "label": "প্রাচীন লাভা",
+            "other": "basalt rock",
+            "view": "close",
+            "say": "গবেষকরা প্রাচীন লাভার জমে যাওয়া পাথরের কণা পরীক্ষা করে নিশ্চিত হয়েছেন,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "লাভা জমেছে",
+                "icon": "🌋"
+              },
+              {
+                "text": "পরীক্ষা",
+                "icon": "🔬"
+              },
+              {
+                "text": "শতবার বদল",
+                "icon": "🔄"
+              }
+            ],
+            "say": "পৃথিবীর ইতিহাসে এই চৌম্বক মেরু বদল শত শত বার ঘটেছে।"
+          },
+          {
+            "type": "explain",
+            "show": "history",
+            "items": [
+              {
+                "text": "শেষ মেরু বদল",
+                "display": "৭,৮০,০০০ বছর",
+                "icon": "🌋"
+              },
+              {
+                "text": "স্থির চৌম্বক ক্ষেত্র",
+                "display": "বর্তমান",
+                "icon": "🌍"
+              }
+            ],
+            "say": "শেষবার প্রায় সাত লাখ আশি হাজার বছর আগে এমন মেরু বদল হয়েছিল,"
+          },
+          {
+            "type": "footage",
+            "query": "primitive stone tools archaeology",
+            "label": "পাথরের হাতিয়ার",
+            "other": "stone artifacts",
+            "view": "close",
+            "say": "যখন আদিম মানুষের পূর্বপুরুষরা পাথরের সাধারণ হাতিয়ার বানাতে শিখেছিল।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "earth atmosphere limb orbit ISS",
+            "label": "উপগ্রহ চিত্র",
+            "other": "satellite earth view",
+            "view": "wide",
+            "say": "এখন ইউরোপীয় মহাকাশ সংস্থার উপগ্রহের তথ্যে দেখা গেছে,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বর্তমান শক্তি",
+                "display": "৯০%",
+                "icon": "📉"
+              },
+              {
+                "text": "আগের শক্তি",
+                "display": "১০০%",
+                "icon": "🛡️"
+              }
+            ],
+            "say": "গত দুই শতাব্দীতে পৃথিবীর এই প্রতিরক্ষামূলক ঢাল প্রায় দশ শতাংশ দুর্বল হয়ে পড়েছে।"
+          },
+          {
+            "type": "footage",
+            "query": "stirring hot tea cup",
+            "label": "চা নাড়ানোর কাপ",
+            "other": "boiling water vortex",
+            "view": "close",
+            "say": "একটি গরম চায়ের কাপে চামচ দিয়ে নাড়ানোর সময় দিক উল্টে দিলে যেমন ঘূর্ণন থমকে যায়,",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "force",
+            "value": 10.0,
+            "ref_value": 100.0,
+            "display": "১০%",
+            "ref_display": "১০০%",
+            "label": "দুর্বল ক্ষেত্র",
+            "ref_label": "পূর্ণ শক্তি",
+            "say": "ভূগর্ভের গলিত স্রোতের দিক বদলের সময়েও চৌম্বক ক্ষেত্র সাময়িকভাবে নব্বই শতাংশ দুর্বল হতে পারে।"
+          },
+          {
+            "type": "footage",
+            "query": "aurora borealis green storm night",
+            "label": "সৌরঝড়",
+            "other": "aurora storm",
+            "view": "wide",
+            "say": "এমন তীব্র দুর্বলতার মুহূর্তে বড় কোনো সৌরঝড় পৃথিবীতে আঘাত করলে",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "power blackout city night",
+            "label": "ব্ল্যাকআউট",
+            "other": "dark city",
+            "view": "wide",
+            "pace": "fast",
+            "say": "মুহূর্তের মধ্যে বিকল হয়ে যেতে পারে আমাদের সমস্ত স্যাটেলাইট, জিপিএস এবং বিদ্যুৎ গ্রিড।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "hourglass sand flowing",
+            "label": "সময়",
+            "other": "hourglass",
+            "view": "close",
+            "pace": "slow",
+            "say": "তবে আশার কথা হলো, এই চৌম্বক মেরু বদল কোনো সিনেমার মতো একদিনের ঝড়ে ঘটে না।",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "show": "meter",
+            "what": "time",
+            "value": 12000.0,
+            "ref_value": 2000.0,
+            "display": "১২ হাজার বছর",
+            "ref_display": "২ হাজার বছর",
+            "label": "সর্বোচ্চ সময়",
+            "ref_label": "ন্যূনতম সময়",
+            "say": "পুরো এই প্রক্রিয়াটি সম্পন্ন হতে সাধারণত দুই হাজার থেকে বারো হাজার বছর সময় লাগে,"
+          },
+          {
+            "type": "footage",
+            "query": "ancient human footprints",
+            "label": "মানব প্রজন্ম",
+            "other": "stone age human",
+            "view": "wide",
+            "say": "যা মানুষের কয়েকশো প্রজন্মের সমান দীর্ঘ সময়।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "blue planet earth clouds",
+            "label": "বায়ুমণ্ডল",
+            "other": "earth clouds space",
+            "view": "wide",
+            "say": "অতীতে বহুবার মেরু উল্টে গেলেও পৃথিবীর ঘন বায়ুমণ্ডল কখনো মহাকাশে উড়ে যায়নি,",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "diverse wildlife nature",
+            "label": "প্রাণীজগৎ",
+            "other": "forest animals",
+            "view": "wide",
+            "say": "কোনো প্রাণীপ্রজাতিও এর কারণে কখনো ধ্বংস হয়ে যায়নি।",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "aurora borealis northern lights",
+            "label": "মেরুপ্রভা",
+            "other": "night sky aurora",
+            "view": "wide",
+            "pace": "slow",
+            "say": "ভবিষ্যতের মানুষের জন্য সবচেয়ে বড় বিস্ময় হবে রাতের আকাশ,",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "কারণ মেরুর রঙিন অরোরা আলো তখন বিষুবরেখার ঢাকা কিংবা দিল্লির মাথার ওপরেও অপার্থিব সৌন্দর্যে নাচবে।"
+          },
+          {
+            "type": "footage",
+            "query": "dark abandoned city street night",
+            "label": "অন্ধকার শহর",
+            "other": "power blackout city",
+            "view": "wide",
+            "say": "প্রযুক্তি পুরোপুরি অচল হয়ে পড়া এমন এক অদ্ভুত পৃথিবীতে আপনি কি জীবন কাটাতে চাইবেন?",
+            "body": "earth"
+          }
+        ],
+        "thumbnail": {
+          "text": "ঢাল ভাঙছে?",
+          "badge": "১০% দুর্বল",
+          "body": "earth",
+          "strong": "ঢাল",
+          "picture": "earth from space",
+          "scene": {
+            "shot": "magnetic",
+            "body": "earth"
+          }
+        },
+        "thumbnail2": {
+          "text": "মেরু বদল!",
+          "badge": "৩০০০ কিমি",
+          "body": "earth",
+          "strong": "বদল",
+          "picture": "molten metal flow",
+          "scene": {
+            "shot": "planet",
+            "body": "earth"
+          }
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "Magistar",
+        "credits": [
+          "HeloSpark (CC BY 3.0), Electricity generating exercise bike build log.webm",
+          "Bérangère444 (CC BY 4.0), Chert scrapper from Ireibaru Site",
+          "Thesupermat (CC BY 4.0), Palais de la Découverte - Champ magnétique - 002.ogv",
+          "Tim Walton Photo 1 Productions (CC BY 3.0), Aurora 2.webm",
+          "UniServeScienceVIDEO (CC BY 3.0), PH EM MF DEMO 70014A V0216 3D Magnetic Field Demonstrator Horseshoe Ma",
+          "Alessandro Antonelli (CC BY 3.0), Hourglass measuring 3 minutes.ogv",
+          "Miguelrangeljr (CC BY 4.0), Male Puma concolor capricornensis Atlantic Forest Brazil.webm",
+          "Skies of Slovenia (CC BY 3.0), Aurora borealis from Slovenia on 2024 October 10-11 - Polarni sij iz S",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 1113,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1117,
+      "video_file_id": "BAACAgUAAxkDAAIEXWs4ZQVGI6PPenK_-ZfLLyrQ4K2oAALpIgACgKfBVWR-SlGcgXCPPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-01T23:12:22+00:00"
-      }
+        "requested": "2027-01-01T23:12:22+00:00",
+        "file_id": "CQACAgUAAxkDAAIEW2s4S4stz1UYeCORIedJ41XqRLdRAALHIgACgKfBVfRowmlcN8OVPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEW2s4S4stz1UYeCORIedJ41XqRLdRAALHIgACgKfBVfRowmlcN8OVPQQ",
+      "video_run": "53226356541",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEXms4ZQbkx5FZcpjJfbNQIQl8v3t3AALqIgACgKfBVSNpdKyew6nyPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEX2s4ZQi9xWeJ6_RarjT6AAHtnFwHngAC6yIAAoCnwVUO013gbjPIuD0E"
     }
   },
   "settings": {
