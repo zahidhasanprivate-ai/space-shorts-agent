@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 824383679,
+  "telegram_offset": 824383680,
   "next_job_id": 50,
   "topics_done": [
     "Blood Falls of Antarctica",
@@ -15562,7 +15562,7 @@
     },
     "49": {
       "id": "49",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-02T08:28:23+00:00",
       "script": {
         "topic": "Point Nemo",
@@ -16131,7 +16131,7 @@
       "script_msg_id": 557,
       "video_msg_id": 561,
       "video_file_id": "BAACAgUAAxkDAAICMWs46JJwTjyjaPVfL0EY3zdnbnM2AAKlJQACNsbJVRnkr_q0mojlPQQ",
-      "youtube_id": null,
+      "youtube_id": "6db5vRX9h1E",
       "parts": [],
       "part_voices": {},
       "clone": {
