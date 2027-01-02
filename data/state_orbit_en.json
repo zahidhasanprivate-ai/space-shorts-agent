@@ -19999,7 +19999,7 @@
     },
     "58": {
       "id": "58",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-02T09:30:36+00:00",
       "script": {
         "topic": "Titan's magic islands",
@@ -20046,18 +20046,327 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Lakes_and_rivers_of_Titan",
           "https://en.wikipedia.org/wiki/Geoffrey_A._Landis"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "You stand on the shoreline of a dark alien ocean,",
+            "query": "hydrothermal vent ocean",
+            "view": "wide",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "titan",
+            "say": "and a giant island suddenly rises out of the freezing liquid right in front of you."
+          },
+          {
+            "type": "footage",
+            "say": "Hours later, that same piece of land vanishes under the ripples without leaving a single trace.",
+            "query": "thin sea ice Antarctica",
+            "view": "top",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "titan",
+            "say": "How can solid islands appear and disappear inside the quiet seas of Saturn's monster moon Titan?"
+          },
+          {
+            "type": "body",
+            "say": "Titan is huge, stretching three thousand two hundred miles wide, which makes it wider than the planet Mercury and nearly half the size of Earth.",
+            "body": "titan"
+          },
+          {
+            "type": "footage",
+            "say": "Sunlight takes over an hour to reach its surface,",
+            "query": "telescope",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "body",
+            "say": "dropping temperatures to minus two hundred and ninety degrees Fahrenheit.",
+            "body": "titan"
+          },
+          {
+            "type": "footage",
+            "say": "Air on Titan feels four times thicker than Earth’s air, pressing against your skin like heavy water.",
+            "query": "pressure cooker steam",
+            "view": "close",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "Water on Titan freezes into rock-hard mountains,",
+            "query": "frozen glacier ice",
+            "view": "wide",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "while liquid methane flows into rivers and carves out giant seas.",
+            "query": "red sand desert",
+            "view": "follow",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Ligeia Mare",
+                "display": "250 miles",
+                "body": "titan"
+              },
+              {
+                "text": "Lake Superior",
+                "display": "160 miles",
+                "body": "earth"
+              }
+            ],
+            "say": "The second-largest sea, Ligeia Mare, spans two hundred and fifty miles, covering more area than Lake Superior."
+          },
+          {
+            "type": "footage",
+            "say": "The probe orbiting Saturn snapped pictures of bright spots popping up inside this lake,",
+            "query": "Cassini spacecraft space",
+            "view": "wide",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "only to find them completely gone weeks later.",
+            "query": "sunrise over ice landscape",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Sunlight",
+                "icon": "☀️"
+              },
+              {
+                "text": "Methane gas",
+                "icon": "💨"
+              },
+              {
+                "text": "Organic dust",
+                "icon": "✨"
+              }
+            ],
+            "say": "Scientists solved the mystery by looking at how organic snow falls from Titan's sky. Methane gas high up in the atmosphere breaks apart under weak sunlight, forming sticky organic dust."
+          },
+          {
+            "type": "explain",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Dust clumps",
+                "icon": "☁️"
+              },
+              {
+                "text": "Grows heavy",
+                "icon": "⚖️"
+              },
+              {
+                "text": "Snowflakes fall",
+                "icon": "❄️"
+              }
+            ],
+            "say": "This dust clumps together, grows heavy, and falls like thick snowflakes onto the methane lakes."
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "Stone sinks",
+                "display": "Dense rock",
+                "body": "earth"
+              },
+              {
+                "text": "Methane light",
+                "display": "Light liquid",
+                "body": "titan"
+              }
+            ],
+            "say": "On Earth, a rock drops straight to the sea floor because stone is denser than liquid water. On Titan, liquid methane is very light, so solid rocks usually sink instantly."
+          },
+          {
+            "type": "footage",
+            "say": "These falling organic snowflakes freeze into hollow, porous chunks full of tiny air pockets,",
+            "query": "frost window glass",
+            "view": "close",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "footage",
+            "say": "just like a piece of pumice stone in your bathtub.",
+            "query": "iron meteorite polished",
+            "view": "close",
+            "body": "titan",
+            "other": ""
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Floating rocks",
+                "icon": "❄️"
+              },
+              {
+                "text": "Sticking together",
+                "icon": "🔗"
+              }
+            ],
+            "say": "When these floating pumice-like rocks drop into the methane lake, thousands of them stick together."
+          },
+          {
+            "type": "footage",
+            "query": "honeycomb structure pattern",
+            "view": "close",
+            "other": "foam texture",
+            "say": "They form large, honeycomb structures that float on the surface, looking exactly like newly born islands.",
+            "body": "titan"
+          },
+          {
+            "type": "explain",
+            "show": "flow",
+            "kind": "matter",
+            "from": {
+              "text": "Liquid methane",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "Hollow spaces",
+              "icon": "🪨"
+            },
+            "label": "Seeps inside",
+            "say": "Liquid methane slowly seeps into the hollow spaces inside the floating rock."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Liquid replaces air",
+                "icon": "💧"
+              },
+              {
+                "text": "Rock grows heavier",
+                "icon": "⚖️"
+              }
+            ],
+            "say": "The liquid replaces the empty air pockets, making the rock heavier every minute."
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "Holes filled",
+                "icon": "🕳️"
+              },
+              {
+                "text": "Sinks to bottom",
+                "icon": "⬇️"
+              }
+            ],
+            "say": "Once the liquid fills every tiny hole, the entire island loses its buoyancy and drops to the bottom of the lake."
+          },
+          {
+            "type": "footage",
+            "query": "kraken mare titan",
+            "other": "titan lakes radar",
+            "view": "wide",
+            "say": "This process proves that Titan’s seas are active environments with floating organic icebergs and underwater landscapes.",
+            "body": "titan"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "titan",
+            "say": "Scientists now know these floating islands will not smash robotic boats sent to explore Titan's lakes in future missions."
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "titan",
+            "say": "Would you step onto a boat to sail across a sea of liquid methane?"
+          }
+        ],
+        "thumbnail": {
+          "text": "GHOST ISLANDS",
+          "badge": "250 miles wide",
+          "body": "titan",
+          "strong": "ISLANDS",
+          "picture": "titan surface",
+          "scene": {
+            "shot": "planet",
+            "body": "titan"
+          }
+        },
+        "thumbnail2": {
+          "text": "DISAPPEARING LAND",
+          "badge": "minus 290 F",
+          "body": "saturn",
+          "strong": "DISAPPEARING",
+          "picture": "methane lake",
+          "scene": {
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "titan"
+          }
+        },
+        "mood": "mystery",
+        "setting": "space",
+        "music": "Ossuary 3 - Words",
+        "credits": [
+          "Sergey A. (CC BY 4.0), 20210328 Ice Moscow spring 03",
+          "Fermion (CC BY 2.0), Huygens probe (10934150733)",
+          "Paul Hudson  from United Kingdom (CC BY 2.0), Huygens Titan Lander (5951413737)",
+          "James St. John (CC BY 2.0), Octahedrite (Gibeon Meteorite) 3",
+          "Giovanna Canu, Eva Santini (CC BY 4.0), Schiuma-solida-packaging (1)",
+          "Tony Webster (CC BY 2.0), Bay Furnace Beach - Lake Superior - Hiawatha ",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 0,
+        "photo_sites": []
       },
       "script_msg_id": 676,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 680,
+      "video_file_id": "BAACAgUAAxkDAAICqGs4953NBga3vFEZ6yLMtSrZlR5bAAICKAACfBDIVZehWbiWciPJPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-02T09:30:38+00:00"
-      }
+        "requested": "2027-01-02T09:30:38+00:00",
+        "file_id": "CQACAgUAAxkDAAICpms44jF6W_BbvdpQ8NnZN62n8WOGAAKuJQACfBDAVfTJY9bieNU8PQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICpms44jF6W_BbvdpQ8NnZN62n8WOGAAKuJQACfBDAVfTJY9bieNU8PQQ",
+      "video_run": "53292310009",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICqWs4955acRVPz-W3uIIrbwTNXF3_AAIDKAACfBDIVYnE_aFMti1fPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICqms4959zBvLoFlb34Rbvs1z2Sx1oAAIEKAACfBDIVVaBuR34P_XcPQQ"
     }
   },
   "reading": {
