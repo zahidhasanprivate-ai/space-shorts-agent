@@ -20696,7 +20696,7 @@
     },
     "73": {
       "id": "73",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-02T04:13:05+00:00",
       "script": {
         "topic": "Jupiter: Cosmic Shield or Threat to Earth",
@@ -20743,19 +20743,274 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Lagrange_point",
           "https://en.wikipedia.org/wiki/Monolith_(Space_Odyssey)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "সৌরজগতের সবচেয়ে বড় গ্রহ বৃহস্পতিকে মনে করে আমরা সবাই পৃথিবীর জীবন রক্ষাকারী বডিগার্ড বা মহাজাগতিক ঢাল বলে জানি।"
+          },
+          {
+            "type": "footage",
+            "query": "supercomputer server racks glowing",
+            "other": "astrophysics computer simulation render",
+            "view": "wide",
+            "say": "জ্যোতির্বিজ্ঞানীদের সাম্প্রতিক সুপারকম্পিউটার সিমুলেশন ১ ভয়ংকর এল্টো সত্য সামনে এনেছে—",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "asteroid",
+            "say": "এই দানবীয় গ্রহটি আসলেই পৃথিবীর দিকে মারাস্ত্র ছুঁ঱ে মারছে!"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "jupiter",
+            "say": "তহলে আমাদের এই দানবীয় প্রতিবেশী কি সৎযিই ১টি নিঃস্বার্থ রক্ষক, নাকি ১টি গুপ্ত শিকারি?"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "পৃথিবী",
+                "body": "earth"
+              },
+              {
+                "text": "বৃহস্পতি",
+                "display": "৩১৮ গুণ",
+                "body": "jupiter"
+              }
+            ],
+            "say": "আকার দিয়ে শুরু করা যাক। বৃহস্পতির ভর পৃথিবীর চেয়ে ৩১৮ গুণ বেশি।"
+          },
+          {
+            "type": "body",
+            "say": "টি সাধারণ ক্রিকেট বলের পাশে যদি ১টি ফুটবলের তুলনা করেন, তহলেও কম হবে; পূরো পৃথিবী লীর পেটে তেরোশত বারের বেশী ০ড়ে যাবে।",
+            "body": "jupiter"
+          },
+          {
+            "type": "footage",
+            "query": "Mount Everest peak aerial",
+            "other": "Mount Everest aerial",
+            "view": "top",
+            "say": "মাউন্ট ১ভারেস্টের মত কোটি কোটি পাথুরে পাহাড় লিনায়েসেই বৃহস্পতির তীব্র মহাকর্ষের জালে বন্দি হয়ে ঘূর্নিপাক খায়।",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "gravity",
+            "body": "jupiter",
+            "orbiter": "asteroid",
+            "say": "এই বিপুল টানের কারণেই শতাব্দীর পর শতাব্দী ধরে ধারণা ছিল, মহাকাশ থেকে ধেয়ে আসা যেকোনো বিপদ বৃহস্পতি নিজের শরীরে টেনে নেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "Very Large Telescope Paranal night",
+            "other": "Keck Observatory twilight",
+            "view": "wide",
+            "say": "বিষয়টি ঠিক কীভাবে কাজ করে, ব্যাজ্ঞানীনা তা বিশদ বাভে পরীক্ষা করেছেন।",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "comet",
+            "say": "মহাকাশের গভীর থেকে যখন কোনো বরফঢাকা ধূমকেতু তীব্র গতিতে সৌরজগতে ঢোকে,"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "jupiter",
+            "say": "বৃহস্পতির মহাকর্য তাকে ১টি দানবীয় গুলতির মতো শূন্যে ছুঁ঱ে বের করে দেয়।"
+          },
+          {
+            "type": "shot",
+            "shot": "system",
+            "body": "earth",
+            "say": "এভাবে এটি স্যিটি বাইরের বিপদ ঠেকে ভেতরের গ্রহগুলোকে আড়াল করে রাখে।"
+          },
+          {
+            "type": "shot",
+            "shot": "belt",
+            "body": "asteroid",
+            "say": "তবে আসল বিপদ তেয়ার হয় তুলনামূলক কাছের জয়গায়, মঙ্গল আর বৃহস্পতির মাঝখানের গ্রহাণু বলয়ে।"
+          },
+          {
+            "type": "shot",
+            "shot": "orbit",
+            "center": "sun",
+            "orbiter": "asteroid",
+            "say": "সেখানে লাখ লাখ পাথুরে টুকরো শান্তভাবে সূর্যকে প্রদ্যিক করছিল।"
+          },
+          {
+            "type": "explain",
+            "show": "chain",
+            "items": [
+              {
+                "text": "গ্রহাণু বলয়",
+                "icon": "🪨"
+              },
+              {
+                "text": "বৃহস্পতির টান",
+                "icon": "⚡"
+              },
+              {
+                "text": "ঝাঙ্কুনি",
+                "icon": "🌀"
+              }
+            ],
+            "say": "প্রতিবার প্রদ্যিকের সময় বৃহস্পতির মহাকর্য মই পাঠরগুলোকে নির্দিষ্ট ছন্দে জৌরে ঝাঙ্কুনি দেয়।"
+          },
+          {
+            "type": "footage",
+            "query": "optical illusion experiment",
+            "other": "pendulum motion physics",
+            "view": "close",
+            "say": "বাচ্চাদের দোলনায় কেউ বারবার পেছন ঠেকে ঢাক্কা দিলে দোলনাটি যেমন নিয়ন্ত্রণ হারিয়ে বিপজ্জনক উচ্চতায় ওঠে, ঠিক সেভাবেই গ্রহাণুগুলোর শান্ত কক্ষপথ বেঁকে যায়।",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "impact",
+            "body": "earth",
+            "say": "১টি ধীরগতির বাসের মতো স্বাভাবিক গতিতে চলা পাথরগুলো মুহ়ূর্তেই দিক বদলে বুলেটের চেয়ে পঞ্চাশ গুণ দ্রুত গতিতে পৃথিবীর কক্ষপথের দিকে ধেয়ে লেশে।"
+          },
+          {
+            "type": "footage",
+            "query": "astrophysics trajectory simulation orbit",
+            "other": "space surveillance telescope radar",
+            "view": "wide",
+            "say": "যুক্তরাজ্যের গবেষক জন্টি হর্নর ১ লাক্ষ গ্রহাণুর গতিবিধি কম্পিউটারে হিসাব করে চমকে ওঠেন।",
+            "body": "jupiter"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "বৃহস্পতি ঠাকলে",
+                "body": "jupiter"
+              },
+              {
+                "text": "না ঠাকলে",
+                "body": "asteroid"
+              }
+            ],
+            "say": "দেখা যায়, বৃহস্পতি যদি সৌরজগতে না ঠাকত, তবে গ্রহাণু বলয়ের পাথরগুলো অনন্তকাল নিজদের জায়গায় শান্তভাবে ঘূরে বেড়াত, পৃথিবীতে কোনোকালই আছড়ে পড়ত না।"
+          },
+          {
+            "type": "explain",
+            "show": "versus",
+            "items": [
+              {
+                "text": "রক্ষা করা",
+                "body": "comet"
+              },
+              {
+                "text": "বোমাবর্ষণ",
+                "body": "asteroid"
+              }
+            ],
+            "on": [
+              {
+                "word": "রক্ষা",
+                "at": 5
+              },
+              {
+                "word": "বোমাবর্ষণ",
+                "at": 14
+              }
+            ],
+            "say": "বৃহস্পতি বাইরের তীব্র গতির ধূমকেতু আটকে আমাদের কিছুটা রক্ষা করে ঠিকই, কিন্তু কাছের শান্ত গ্রহাণুগুলোকে খেপিয়ে তুলে পৃথিবীতে নিয়মিত বোমাবর্ষণ ঘটায়।"
+          },
+          {
+            "type": "footage",
+            "query": "volcanic rock texture",
+            "other": "dark lunar maria",
+            "view": "close",
+            "say": "মহা মহাকাশীয় বিশ্মৃঙ্খলার ফলেই অতীতে পৃথিবীতে মহাপ্রলয় ঘটেছে, ডাইনোসর হারিয়ে গেছে এবং নতুন জীবনের বিশাশ ঘটেছে।",
+            "body": "jupiter"
+          },
+          {
+            "type": "shot",
+            "shot": "planet",
+            "body": "earth",
+            "say": "বৃহস্পতীর ১ই বিপজ্জনক খেলা না ঠাকলে হয়তো আজ যাপনার আমার কোনো অস্তিত্বই ঠাকত না।"
+          },
+          {
+            "type": "shot",
+            "shot": "compare",
+            "small": "asteroid",
+            "big": "jupiter",
+            "ratio": 20.0,
+            "small_label": "শত্রু",
+            "big_label": "বন্ধু",
+            "say": "বৃহস্পতীকে কি যাপনি আমাদের পরম বন্ধু বলেন, নাকি ১টি ভয়ংকর শত্রু?"
+          }
+        ],
+        "thumbnail": {
+          "text": "রক্ষক না ঘাতক?",
+          "badge": "৩১৮ গুণ বড়",
+          "body": "jupiter",
+          "strong": "ঘাতক?",
+          "picture": "Jupiter Great Red Spot",
+          "scene": {
+            "shot": "compare",
+            "small": "earth",
+            "big": "jupiter",
+            "ratio": 11.2
+          }
+        },
+        "thumbnail2": {
+          "text": "পৃথিবীর দিকে মারণাস্ত্র!",
+          "badge": "১০০ হাজার গ্রহাণু",
+          "body": "earth",
+          "picture": "asteroid impact crater",
+          "scene": {
+            "shot": "impact",
+            "body": "earth"
+          }
+        },
+        "mood": "tense",
+        "setting": "space",
+        "music": "Industrial Cinematic",
+        "credits": [
+          "Sergey Pashko (CC BY 3.0), Everest and Lhotse in the last rays of the se",
+          "r hyland (CC BY 2.0), Everest",
+          "Vestman  from Helsinki, Finland (CC BY 2.0), Vestmannaeyjar - Rock Texture (4075340901)",
+          "James St. John (CC BY 2.0), Volcanic breccia",
+          "Lunar and Planetary Institute  from Hous (CC BY 2.0), Earth and the Great Red Spot (4078049755)",
+          "ESA/Hubble (M. Kornmesser &amp; L. L. Christensen) (CC BY 4.0), Comet Shoemaker Levy colliding with Jupiter.webm",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 2,
+        "photo_sites": []
       },
       "script_msg_id": 1124,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1128,
+      "video_file_id": "BAACAgUAAxkDAAIEaGs4qR9i07YGCqcYBp8MD1OD8zvwAAJFJQACgKfJVV9oq3Y2g0KcPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
         "requested": "2027-01-02T04:35:31+00:00",
-        "tries": 1
-      }
+        "tries": 1,
+        "file_id": "CQACAgUAAxkDAAIEZms4lMqHPvtjPAbfBfRL8hM6QJhcAAIsJQACgKfBVYBeVKQaxqAVPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEZms4lMqHPvtjPAbfBfRL8hM6QJhcAAIsJQACgKfBVYBeVKQaxqAVPQQ",
+      "video_run": "53258432656",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEaWs4qSAOjJEp_bfxtNOWhwxjcQO_AAJGJQACgKfJVXsXc6YXT1baPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEams4qSJIJ4OVG_KLcxuYH1GU236YAAJHJQACgKfJVWm-wSLoF8SoPQQ"
     }
   },
   "settings": {
