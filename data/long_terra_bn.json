@@ -48,15 +48,26 @@
   },
   "L2": {
    "id": "L2",
-   "status": "voicing",
+   "status": "building",
    "day": "2027-01-06",
    "topic": "Longyearbyen, Svalbard",
    "article": "Longyearbyen",
    "title": "লংইয়ারবিয়েন: পৃথিবীর উত্তরের যে শহরে কফিনে কবর দেওয়া নিষিদ্ধ",
    "why": "চিরহিমায়িত মাটির এই শহরে কেন কফিনে কবর দেওয়া বন্ধ, আর সন্তান জন্মের আগে মায়েদের কেন মূল ভূখণ্ডে যেতে হয়?",
    "score": 8.1,
-   "stage": "2027-01-02T08:53:51+00:00",
-   "tries": 0
+   "stage": "2027-01-02T14:46:11+00:00",
+   "tries": 0,
+   "voice": {
+    "file_id": "CQACAgUAAxkDAAICOGs497M4PCDAQaWwn6o9BSKv-WJEAAK9JQACNsbJVYu_3ywkJDtgPQQ",
+    "starts": [
+     0,
+     101.761,
+     211.151,
+     328.957,
+     443.977
+    ],
+    "seconds": 536.996292
+   }
   },
   "L3": {
    "id": "L3",
