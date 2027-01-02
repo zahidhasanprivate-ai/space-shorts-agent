@@ -19427,7 +19427,7 @@
     },
     "57": {
       "id": "57",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-02T04:20:29+00:00",
       "script": {
         "topic": "The mystery of Enceladus's tiger stripes",
@@ -19474,18 +19474,526 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Enceladus",
           "https://en.wikipedia.org/wiki/Cassini–Huygens"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "footage",
+            "say": "Right now, four glowing blue gashes across the south pole",
+            "query": "Enceladus tiger stripes",
+            "label": "Tiger stripes",
+            "other": "Enceladus rifts",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "Surface ice shell",
+                "display": "20 km"
+              },
+              {
+                "text": "South pole rifts",
+                "display": "0 km"
+              }
+            ],
+            "on": [
+              {
+                "word": "Saturn’s",
+                "at": 0
+              }
+            ],
+            "say": "of Saturn’s moon Enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "are blasting two hundred pounds of ocean water",
+            "query": "Enceladus plume Cassini",
+            "other": "cryovolcano Enceladus",
+            "view": "wide",
+            "value": "200 lbs/sec",
+            "on": [
+              "two"
+            ],
+            "body": "enceladus"
+          },
+          {
+            "type": "shot",
+            "say": "into space every second.",
+            "shot": "orbit",
+            "center": "saturn",
+            "orbiter": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "How can a tiny ball of ice keep these giant rifts from freezing solid in deep space,",
+            "query": "Enceladus space view",
+            "other": "Enceladus crescent view",
+            "view": "wide",
+            "mark": "question",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "and why do they exist only at the south pole?",
+            "query": "Enceladus south pole",
+            "other": "Enceladus polar fractures",
+            "view": "top",
+            "mark": "question",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Enceladus is astonishingly small.",
+            "query": "Enceladus full disk",
+            "other": "Enceladus globe",
+            "view": "wide",
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "With a diameter of just five hundred kilometers,",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "Houston to Dallas",
+                "display": "385 km",
+                "icon": "🏙️",
+                "value": 385.0
+              },
+              {
+                "text": "Enceladus",
+                "display": "504 km",
+                "body": "enceladus",
+                "value": 504.0
+              }
+            ],
+            "on": [
+              "diameter",
+              "just"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "this entire moon could sit comfortably inside the borders of Texas.",
+            "query": "Texas satellite view",
+            "other": "Texas state borders",
+            "view": "top",
+            "body": "enceladus"
+          },
+          {
+            "type": "shot",
+            "say": "Earth is so massive by comparison",
+            "shot": "compare",
+            "small": "enceladus",
+            "big": "earth",
+            "ratio": 25.0,
+            "small_label": "Enceladus",
+            "big_label": "Earth"
+          },
+          {
+            "type": "body",
+            "say": "that our planet could swallow more than sixteen thousand bodies of its size.",
+            "body": "enceladus"
+          },
+          {
+            "type": "body",
+            "say": "Normally, a world that small loses its internal heat within a few million years,",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "turning into dead, frozen rock.",
+            "query": "Enceladus cratered terrain",
+            "other": "frozen cratered surface",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Cassini changed everything",
+            "query": "Cassini spacecraft space",
+            "other": "Cassini probe Saturn",
+            "view": "reveal",
+            "pace": "fast",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "when the probe flew straight through these erupting geysers",
+            "query": "Cassini plume flyby",
+            "other": "Cassini Enceladus passage",
+            "view": "follow",
+            "body": "enceladus"
+          },
+          {
+            "type": "shot",
+            "say": "and proved that a warm, liquid ocean hides beneath the frozen shell.",
+            "shot": "layers",
+            "body": "enceladus",
+            "labels": [
+              "ice crust",
+              "liquid ocean",
+              "rocky core"
+            ],
+            "on": [
+              "frozen",
+              "ocean",
+              "shell"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "That hidden warmth comes from an endless cosmic tug-of-war.",
+            "query": "Saturn and Enceladus",
+            "other": "Saturn rings moon",
+            "view": "wide",
+            "body": "enceladus"
+          },
+          {
+            "type": "shot",
+            "say": "Enceladus travels along an egg-shaped path around Saturn.",
+            "shot": "gravity",
+            "body": "saturn",
+            "orbiter": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "During each close pass, Saturn’s titanic gravity squeezes the moon like a rubber stress ball,",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "Saturn gravity pull",
+                "body": "saturn"
+              },
+              {
+                "text": "Core squeezed",
+                "body": "enceladus"
+              },
+              {
+                "text": "Tidal heat friction",
+                "icon": "🔥"
+              }
+            ],
+            "on": [
+              "During",
+              "squeezes",
+              "ball"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "and as it pulls away, the moon springs back.",
+            "query": "Enceladus crescent Saturn",
+            "other": "Enceladus shadow Saturn",
+            "view": "wide",
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "This rhythmic flexing rubs rock and ice together deep inside the core,",
+            "show": "particles",
+            "from": "solid",
+            "to": "liquid",
+            "kind": "water",
+            "squeeze": true,
+            "hot": true,
+            "from_label": "Cold core",
+            "to_label": "Melted core",
+            "on": [
+              "flexing",
+              "core"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "generating tremendous heat through tidal friction.",
+            "query": "hydrothermal vent ocean",
+            "label": "Thermal venting",
+            "other": "deep sea vent",
+            "view": "close",
+            "mark": "up",
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "Beneath the crust, warm water rises toward the surface,",
+            "show": "section",
+            "kind": "ice",
+            "items": [
+              {
+                "text": "Outer ice crust",
+                "display": "5 km"
+              },
+              {
+                "text": "Warm rising plumes",
+                "display": "20 km"
+              },
+              {
+                "text": "Liquid ocean",
+                "display": "40 km"
+              }
+            ],
+            "on": [
+              "Beneath",
+              "rises",
+              "surface"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "melting the icy ceiling from below.",
+            "query": "ice shelf melting underside",
+            "other": "underwater glacier melt",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "body",
+            "say": "Ocean currents carry most of this heat straight toward the poles,",
+            "query": "",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "making the polar ice caps dangerously thin.",
+            "query": "thin sea ice Antarctica",
+            "other": "Antarctic shelf fractures",
+            "view": "close",
+            "mark": "warning",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Eventually, the ice at the south pole grew so thin and fragile",
+            "query": "polar ice fissure aerial",
+            "other": "ice crack aerial",
+            "view": "top",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "that the pressure underneath ripped it open.",
+            "query": "ice shelf calving rift",
+            "other": "glacier rupture",
+            "view": "follow",
+            "pace": "fast",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "The tear split the surface for one hundred and thirty kilometers,",
+            "query": "Damascus Sulcus Enceladus",
+            "label": "Damascus Sulcus",
+            "other": "Enceladus surface crack",
+            "view": "close",
+            "value": "130 km",
+            "on": [
+              "one"
+            ],
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "plunging five hundred meters deep—",
+            "show": "meter",
+            "what": "depth",
+            "value": 500.0,
+            "ref_value": 381.0,
+            "display": "500 m",
+            "ref_display": "381 m",
+            "label": "Tiger stripe rift",
+            "ref_label": "Empire State",
+            "on": [
+              "plunging",
+              "five"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "enough to swallow the Empire State Building whole.",
+            "query": "Empire State Building aerial",
+            "other": "Empire State Manhattan",
+            "view": "reveal",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Because this first fissure vented the pent-up steam,",
+            "query": "geothermal steam vent",
+            "other": "volcanic steam crack",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "pressure dropped across the rest of the world,",
+            "show": "history",
+            "items": [
+              {
+                "text": "Steam vents freely",
+                "display": "South rift opens",
+                "icon": "💥"
+              },
+              {
+                "text": "Pressure stabilizes",
+                "display": "Global crust",
+                "icon": "🧊"
+              }
+            ],
+            "on": [
+              "pressure",
+              "rest"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "sparing the north pole from ever breaking.",
+            "query": "Enceladus north pole craters",
+            "label": "North pole",
+            "other": "Enceladus northern terrain",
+            "view": "top",
+            "mark": "check",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "The icy snow blasted out by the new geyser piled up along the rims of the rift,",
+            "query": "ice volcano cryovolcanism",
+            "other": "cryovolcano eruption",
+            "view": "follow",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "its heavy weight bending the surrounding ice sheet.",
+            "query": "bending ice sheet glacier",
+            "other": "bent ice shelf",
+            "view": "close",
+            "mark": "down",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "This bending force snapped the crust again and again,",
+            "query": "glacier crevasse fracture",
+            "other": "fracturing polar ice",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "creating three parallel cracks spaced an exact thirty-five kilometers apart.",
+            "query": "Enceladus south fractures",
+            "label": "Parallel rifts",
+            "other": "tiger stripe trenches",
+            "view": "top",
+            "value": "35 km",
+            "on": [
+              "thirty-five"
+            ],
+            "body": "enceladus"
+          },
+          {
+            "type": "explain",
+            "say": "Every thirty-three hours,",
+            "show": "clock",
+            "display": "33 hours",
+            "label": "Tidal orbit cycle",
+            "on": [
+              "Every",
+              "hours"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "Saturn’s gravity pulls these four fractures open and pinches them shut,",
+            "query": "Saturn rings Enceladus",
+            "other": "Enceladus ring crossing",
+            "view": "wide",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "pumping ocean spray miles high into the frozen dark.",
+            "query": "Enceladus geyser spray",
+            "label": "South pole geysers",
+            "other": "Enceladus water plume",
+            "view": "reveal",
+            "mark": "up",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Life on Earth began around similar warm ocean vents.",
+            "query": "deep sea hydrothermal vent",
+            "label": "Hydrothermal chimney",
+            "other": "submarine smoker vent",
+            "view": "close",
+            "body": "enceladus"
+          },
+          {
+            "type": "footage",
+            "say": "Would you dive a submarine into this alien ocean to search for life?",
+            "query": "deep ocean submersible",
+            "other": "deep sea submarine exploration",
+            "view": "follow",
+            "mark": "question",
+            "body": "enceladus"
+          }
+        ],
+        "thumbnail": {
+          "text": "OCEAN ERUPTION",
+          "badge": "200 lbs/sec",
+          "body": "enceladus",
+          "strong": "ERUPTION",
+          "picture": "Enceladus geyser Cassini",
+          "scene": {
+            "shot": "planet",
+            "body": "enceladus"
+          }
+        },
+        "thumbnail2": {
+          "text": "TIGER STRIPES",
+          "badge": "500 m deep",
+          "body": "enceladus",
+          "strong": "STRIPES",
+          "picture": "Enceladus south pole"
+        },
+        "mood": "wonder",
+        "setting": "ice",
+        "music": "Infinite Perspective",
+        "credits": [
+          "Kevin Gill  from Los Angeles, CA, United (CC BY 2.0), Daphnis & Large Disturbance in the F-Ring - A",
+          "Kevin M. Gill (CC BY 2.0), Saturn - July 16 2017 (35861508591)",
+          "null, null, null, null (CC BY 4.0), Site hydrothermal profond dans la ZEE de Wallis et Futuna (Ifremer 007",
+          "Jakub Hałun (CC BY 4.0), Crevasse at Breiðamerkurjökull, Iceland, 2024",
+          "Kevin Gill  from Los Angeles, CA, United (CC BY 2.0), Enceladus - Color Gradiant (16240474474)",
+          "Kevin M. Gill (CC BY 2.0), Voyage of the Moons (44583965185).webm",
+          "Planet maps: Solar System Scope, CC BY 4.0"
+        ],
+        "ai": 2,
+        "photo_sites": []
       },
       "script_msg_id": 665,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 669,
+      "video_file_id": "BAACAgUAAxkDAAICnWs4s02HsmCG5SjZWPey0iePFLBaAAJWJQACfBDAVSyBtTpl2q1xPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Charon",
-        "requested": "2027-01-02T04:20:31+00:00"
-      }
+        "requested": "2027-01-02T04:20:31+00:00",
+        "file_id": "CQACAgUAAxkDAAICm2s4mEhh5iANA2y5jV6h3wMeXUneAAL_JAACfBDAVd_PNJ-JkkogPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICm2s4mEhh5iANA2y5jV6h3wMeXUneAAL_JAACfBDAVd_PNJ-JkkogPQQ",
+      "video_run": "53259922442",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICnms4s04PA5jxMXEsvf45QBnmgJAXAAJXJQACfBDAVSQ7WBLS_TxbPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICn2s4s1De5sCuQ9FvCVH1jcjesTZPAAJYJQACfBDAVW-9-j4U5lk8PQQ"
     }
   },
   "reading": {
