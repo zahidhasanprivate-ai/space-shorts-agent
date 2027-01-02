@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 265182691,
+  "telegram_offset": 265182692,
   "next_job_id": 59,
   "topics_done": [
     "Rogue planets wandering deep space",
@@ -19999,7 +19999,7 @@
     },
     "58": {
       "id": "58",
-      "status": "waiting_approval",
+      "status": "uploaded",
       "created": "2027-01-02T09:30:36+00:00",
       "script": {
         "topic": "Titan's magic islands",
@@ -20353,7 +20353,7 @@
       "script_msg_id": 676,
       "video_msg_id": 680,
       "video_file_id": "BAACAgUAAxkDAAICqGs4953NBga3vFEZ6yLMtSrZlR5bAAICKAACfBDIVZehWbiWciPJPQQ",
-      "youtube_id": null,
+      "youtube_id": "BAadVxL1IrU",
       "parts": [],
       "part_voices": {},
       "clone": {
