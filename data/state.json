@@ -20918,7 +20918,7 @@
     },
     "74": {
       "id": "74",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-02T09:24:48+00:00",
       "script": {
         "topic": "The first detection of Gravitational Waves from colliding black holes",
@@ -20965,18 +20965,478 @@
         "sources": [
           "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
           "https://en.wikipedia.org/wiki/Gravitational_wave"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "১৩০ কোটি বছর আগে মহাকাশের গভীরে দুটি দানবীয় ব্ল্যাক হোল",
+            "shot": "black_hole",
+            "victim": "black_hole",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "আলোর অর্ধেক গতিতে একে অপরের গায়ে আছড়ে পড়েছিল।",
+            "query": "black hole collision simulation",
+            "other": "binary merger animation",
+            "view": "close",
+            "pace": "fast",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "সেই প্রলয়ঙ্করী ধাক্কায় শূন্য মহাকাশের বুক চিরে এমন এক অদৃশ্য ঢেউ তৈরি হয়েছিল,",
+            "shot": "gravity",
+            "body": "black_hole",
+            "orbiter": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "যা আমাদের পুরো পৃথিবীকে কাঁপিয়ে দেয়।",
+            "query": "Earth rotating ISS view",
+            "other": "planet Earth blue marble",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "কিন্তু নিরেট শূন্যস্থান কীভাবে সমুদ্রের পানির মতো কাঁপতে পারে,",
+            "query": "ocean water ripple surface",
+            "other": "water drop ripples slow motion",
+            "view": "top",
+            "mark": "question",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "আর সেই কাঁপুনি কীভাবে আজকের পৃথিবীতে এসে পৌঁছাল?",
+            "query": "deep space starfield zoom",
+            "other": "distant galaxies cosmos",
+            "view": "wide",
+            "pace": "slow",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "আইনস্টাইন একশো বছর আগে জানিয়েছিলেন, মহাকাশ কোনো ফাঁকা জায়গা নয়।",
+            "query": "historic chalkboard mathematics relativi",
+            "other": "vintage physics manuscript",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "এটি আসলে স্থান এবং কালের বোনা এক অদৃশ্য চাদর, যার নাম স্পেসটাইম।",
+            "show": "chain",
+            "items": [
+              {
+                "text": "স্থান",
+                "icon": "📐"
+              },
+              {
+                "text": "কাল",
+                "icon": "⏱️"
+              },
+              {
+                "text": "স্পেসটাইম চাদর",
+                "icon": "🕸️"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আপনি যদি একটি টানটান বিছানার চাদরের ওপর ভারী লোহার বল রাখেন,",
+            "query": "trampoline iron cannonball weight",
+            "other": "bowling ball mattress depression",
+            "view": "follow",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "তবে চাদরটি দেবে যাবে।",
+            "query": "elastic fabric depression ball",
+            "other": "stretched fabric sagging heavy weight",
+            "view": "close",
+            "mark": "down",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "মহাকাশের ভারী তারা এবং ব্ল্যাক হোল ঠিক এভাবেই চারপাশের স্থানকে বাঁকিয়ে দেয়।",
+            "show": "forces",
+            "in_label": "স্থান সংকোচন",
+            "out_label": "স্থান টান",
+            "wins": "in",
+            "body": "black_hole"
+          },
+          {
+            "type": "bars",
+            "say": "সূর্যের চেয়ে ঊনত্রিশ ও ছত্রিশ গুণ ভারী দুটি ব্ল্যাক হোল কাছে এসে",
+            "items": [
+              {
+                "label": "১ম ব্ল্যাক হোল",
+                "value": 29.0,
+                "display": "২৯ গুণ"
+              },
+              {
+                "label": "২য় ব্ল্যাক হোল",
+                "value": 36.0,
+                "display": "৩৬ গুণ"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "প্রতি সেকেন্ডে শত শত বার ঘুরতে লাগল।",
+            "query": "binary black hole orbit simulation",
+            "other": "spiral gravitational wave simulation",
+            "view": "top",
+            "pace": "fast",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "ঘূর্ণনের গতি যত বাড়ল,",
+            "shot": "orbit",
+            "center": "black_hole",
+            "orbiter": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "স্থান-কালের চাদর তত বেশি দুমড়েমুচড়ে গেল।",
+            "query": "spacetime grid ripples simulation",
+            "other": "gravitational wave distortion render",
+            "view": "wide",
+            "mark": "warning",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "শেষ মুহূর্তে চোখের পলকে দুটি ব্ল্যাক হোল মিশে একাকার হয়ে গেল।",
+            "query": "black hole coalescence flash",
+            "other": "black hole collision event horizon merge",
+            "view": "close",
+            "pace": "fast",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "ওই এক মুহূর্তেই আমাদের সূর্যের চেয়ে তিন গুণ বেশি ভর",
+            "show": "times",
+            "on": [
+              "ওই",
+              "তিন"
+            ],
+            "value": 3.0,
+            "display": "৩টি সূর্য",
+            "ref_label": "১টি সৌরভর",
+            "label": "উধাও ভর",
+            "icon": "☀️"
+          },
+          {
+            "type": "explain",
+            "say": "সরাসরি বিশুদ্ধ শক্তিতে রূপ নিল।",
+            "show": "flow",
+            "on": [
+              "সরাসরি",
+              "বিশুদ্ধ",
+              "রূপ"
+            ],
+            "kind": "energy",
+            "from": {
+              "text": "ব্ল্যাক হোল ভর",
+              "icon": "⚫"
+            },
+            "to": {
+              "text": "বিশুদ্ধ শক্তি",
+              "icon": "⚡"
+            },
+            "label": "ভর থেকে শক্তি"
+          },
+          {
+            "type": "shot",
+            "say": "এই বিস্ফোরণটি দৃশ্যমান মহাবিশ্বের সব তারার সম্মিলিত আলোর চেয়েও বেশি শক্তিশালী ছিল।",
+            "shot": "universe",
+            "mark": "up"
+          },
+          {
+            "type": "footage",
+            "say": "পুকুরে পাথর ফেললে যেমন ঢেউ ছড়ায়,",
+            "query": "pebble water splash ripple pond",
+            "other": "stone dropping calm water circular rippl",
+            "view": "follow",
+            "pace": "slow",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "ঠিক সেভাবেই মহাকাশের চাদরে ছড়িয়ে পড়ল গ্র্যাভিটেশনাল ওয়েভ বা মহাকর্ষীয় তরঙ্গ।",
+            "query": "gravitational wave ripples cosmos",
+            "other": "spacetime wave propagation render",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "shot",
+            "say": "এই অদৃশ্য তরঙ্গ আলোর গতিতে",
+            "shot": "travel",
+            "vehicle": "light"
+          },
+          {
+            "type": "explain",
+            "say": "দীর্ঘ একশো ত্রিশ কোটি বছর ধরে শূন্যের বুক চিরে ছুটে চলল।",
+            "show": "clock",
+            "on": [
+              "দীর্ঘ",
+              "একশো"
+            ],
+            "display": "১৩০ কোটি বছর",
+            "label": "মহাজাগতিক যাত্রা"
+          },
+          {
+            "type": "footage",
+            "say": "২০১৫ সালের চৌদ্দই সেপ্টেম্বর,",
+            "query": "calendar September 2015 page flip",
+            "other": "digital clock calendar display",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "সেই মহাজাগতিক ঢেউ অবশেষে আমাদের পৃথিবীকে ছুঁয়ে গেল।",
+            "query": "gravitational wave passing earth simulat",
+            "other": "Earth orbit ripple effect",
+            "view": "wide",
+            "mark": "check",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "তরঙ্গটি যখন আপনার পায়ের নিচ দিয়ে চলে গেল,",
+            "query": "feet walking ground pavement close up",
+            "other": "pedestrian footsteps sidewalk",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "অতি সূক্ষ্ম হওয়ায় আপনি কিছুই টের পাননি।",
+            "query": "calm city square pedestrians aerial",
+            "other": "people walking oblivious street",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "আমেরিকার লুইজিয়ানা এবং ওয়াশিংটনে বসানো",
+            "query": "LIGO Livingston Louisiana aerial view",
+            "other": "LIGO Hanford Washington aerial",
+            "view": "top",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "লাইগো গবেষণাগারে সেই কম্পন নিখুঁতভাবে ধরা পড়ল।",
+            "query": "LIGO interferometer detector facility",
+            "other": "gravitational wave detector vacuum tube",
+            "view": "reveal",
+            "mark": "check",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "সেখানে চল্লিশটি ফুটবল মাঠের সমান,",
+            "query": "green football stadium aerial",
+            "other": "soccer pitch aerial top down",
+            "view": "top",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "চার কিলোমিটার লম্বা দুটি নলের ভেতর লেজার রশ্মি পাঠিয়ে বিজ্ঞানীরা নজর রাখছিলেন।",
+            "query": "laser beam optics laboratory table",
+            "other": "interferometer laser split beam",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকর্ষীয় ঢেউটি যখন পৃথিবীর ওপর দিয়ে গেল,",
+            "query": "LIGO laser beam arms simulation",
+            "other": "gravitational wave stretching interferom",
+            "view": "follow",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "সেটি পুরো পৃথিবীকে এবং ওই চার কিলোমিটার নলকে ক্ষণিকের জন্য একটু চেপে আবার প্রসারিত করল।",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "এক বাহু প্রসারণ",
+                "icon": "↔️"
+              },
+              {
+                "text": "অন্য বাহু সংকোচন",
+                "icon": "↕️"
+              },
+              {
+                "text": "পরবর্তী স্পন্দন",
+                "icon": "🔄"
+              }
+            ]
+          },
+          {
+            "type": "body",
+            "say": "এই পরিবর্তনের পরিমাণ ছিল একটি পরমাণুর ভেতরে থাকা প্রোটনের আকারের চেয়েও",
+            "query": "",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "এক হাজার গুণ ছোট!",
+            "show": "times",
+            "on": [
+              "এক",
+              "হাজার"
+            ],
+            "value": 1000.0,
+            "display": "১,০০০ গুণ ছোট",
+            "ref_label": "প্রোটন ব্যাস",
+            "label": "পরিমাপের নির্ভুলতা",
+            "icon": "⚛️"
+          },
+          {
+            "type": "footage",
+            "say": "সহজ কথায়, পৃথিবী থেকে সবচেয়ে কাছের তারা পর্যন্ত দূরত্বের মাঝে",
+            "query": "Alpha Centauri star system space",
+            "other": "Proxima Centauri deep space",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "একটি মানুষের চুলের সমান পরিবর্তন মেপে ফেলার মতো",
+            "query": "human hair strand microscope view",
+            "other": "single hair fiber macro",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "অবিশ্বাস্য সূক্ষ্ম ছিল এই টান।",
+            "query": "LIGO photodetector sensor readout graph",
+            "other": "GW150914 chirp signal spectrogram",
+            "view": "close",
+            "mark": "check",
+            "body": "black_hole"
+          },
+          {
+            "type": "explain",
+            "say": "এই যুগান্তকারী আবিষ্কারের মাধ্যমে নিশ্চিত হলো, স্থান-কাল সত্যিই বাস্তব এবং এটি কাঁপতে পারে।",
+            "show": "history",
+            "items": [
+              {
+                "text": "আইনস্টাইনের পূর্বাভাস",
+                "display": "১৯১৫",
+                "icon": "📜"
+              },
+              {
+                "text": "লাইগোতে প্রত্যক্ষ প্রমাণ",
+                "display": "২০১৫",
+                "icon": "📡"
+              }
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "এতদিন মানুষ কেবল আলো দিয়ে মহাবিশ্বকে দেখত,",
+            "query": "optical observatory night sky lasers",
+            "other": "astronomy telescope starry night",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "এই প্রথম আমরা মহাবিশ্বের গভীরতম গর্জন কান পেতে শুনলাম।",
+            "query": "audio frequency soundwave display monito",
+            "other": "oscilloscope acoustic wave",
+            "view": "close",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশের এমন অদৃশ্য ঢেউ যে এই মুহূর্তেও আমাদের শরীরকে অতি সূক্ষ্মভাবে ছুঁয়ে যাচ্ছে,",
+            "query": "human silhouette looking starlit night s",
+            "other": "silhouette person milky way cosmos",
+            "view": "wide",
+            "body": "black_hole"
+          },
+          {
+            "type": "footage",
+            "say": "বিষয়টি আপনাকে কতটা রোমাঞ্চিত করে?",
+            "query": "Earth night lights horizon ISS view",
+            "other": "glowing planet Earth darkness",
+            "view": "reveal",
+            "mark": "question",
+            "body": "black_hole"
+          }
+        ],
+        "thumbnail": {
+          "text": "স্থান-কাল কাঁপল!",
+          "badge": "১৩০ কোটি বছর আগে",
+          "body": "black_hole",
+          "strong": "কাঁপল!",
+          "picture": "binary black hole",
+          "scene": {
+            "shot": "black_hole",
+            "victim": "black_hole"
+          }
+        },
+        "thumbnail2": {
+          "text": "মহাকর্ষের গর্জন!",
+          "badge": "৩টি সূর্যের ভর উধাও",
+          "body": "black_hole",
+          "strong": "গর্জন!",
+          "picture": "LIGO Hanford detector"
+        },
+        "mood": "epic",
+        "setting": "space",
+        "music": "The Descent",
+        "credits": [
+          "Zeta Puppis (Naos) (CC BY 4.0), Lo! This Weltering ocean! And there's a Moby ",
+          "Daniil Ryzhkov (CC BY 3.0), Balls in bowling",
+          "Bruno Giacomazzo (CC BY 3.0), Binary Neutron Star Merger (with magnetic fields).webm",
+          "Steve Jurvetson  from Menlo Park, USA (CC BY 2.0), Setup to generate an extremely precise Wavele",
+          "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weis (CC BY 4.0), Black Hole Outflows From Centaurus A",
+          "International Gemini Observatory/NOIRLab (CC BY 4.0), Cerro Pachón at Night (20220407 Pachon P35mm ",
+          "European Space Agency (CC BY 4.0), Black hole pair embedded in middle of active ",
+          "LIGO Lab Caltech : MIT (CC BY 3.0), Exaggerated Effects of Gravitational Waves on Earth.webm",
+          "SXS Collaboration (CC BY 3.0), Event horizons of merging black holes with 6 to 1 mass ratio.webm",
+          "Sergiu Bacioiu  from Romania (CC BY 2.0), Ripple effect on water",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 3,
+        "photo_sites": []
       },
       "script_msg_id": 1136,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 1140,
+      "video_file_id": "BAACAgUAAxkDAAIEdGs49SL8ep14NiQpHc2fCybMxGO3AAKuJgACgKfJVf79sNEX0LRKPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-02T09:24:50+00:00"
-      }
+        "requested": "2027-01-02T09:24:50+00:00",
+        "file_id": "CQACAgUAAxkDAAIEcms42umXGvSkq_Gve0ioa_a2kiOHAAJiJgACgKfJVXzPvtNR-LeQPQQ"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAIEcms42umXGvSkq_Gve0ioa_a2kiOHAAJiJgACgKfJVXzPvtNR-LeQPQQ",
+      "video_run": "53289099171",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAIEdWs49SNJmALSnrE3WfMoplYsN9smAAKvJgACgKfJVXiaH1joX28-PQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAIEdms49SQ0HdxIqJOF8sXi79XKY4-OAAKwJgACgKfJVUYvqonZM8XfPQQ"
     }
   },
   "settings": {
