@@ -15562,7 +15562,7 @@
     },
     "49": {
       "id": "49",
-      "status": "cloning",
+      "status": "waiting_approval",
       "created": "2027-01-02T08:28:23+00:00",
       "script": {
         "topic": "Point Nemo",
@@ -15609,18 +15609,542 @@
         "sources": [
           "https://en.wikipedia.org/wiki/Pole_of_inaccessibility",
           "https://en.wikipedia.org/wiki/Chris_Brown_(explorer)"
-        ]
+        ],
+        "scenes": [
+          {
+            "type": "shot",
+            "say": "প্রশান্ত মহাসাগরের বুকে এমন এক বিচ্ছিন্ন বিন্দু রয়েছে,",
+            "shot": "ocean",
+            "look": "calm"
+          },
+          {
+            "type": "footage",
+            "say": "যেখানে ভেসে থাকলে মাঝেমধ্যে আপনার সবচেয়ে কাছের মানুষটি পৃথিবীতে নয়,",
+            "query": "open ocean lonely",
+            "other": "vast blue ocean",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশে থাকেন।",
+            "query": "international space station",
+            "other": "ISS orbiting earth",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "কেন সুবিশাল এই জলসীমায় হাজার হাজার কিলোমিটার জুড়ে কোনো মাটি",
+            "shot": "ocean",
+            "look": "calm",
+            "mark": "question"
+          },
+          {
+            "type": "footage",
+            "say": "বা স্বাভাবিক জীবনের স্পন্দন দেখা যায় না?",
+            "query": "endless blue water",
+            "other": "deep blue sea",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "বিজ্ঞানীরা এই রহস্যময় বিন্দুর নাম দিয়েছেন পয়েন্ট নিমো।",
+            "shot": "globe",
+            "lat": -48.8767,
+            "lon": -123.3933,
+            "label": "পয়েন্ট নিমো",
+            "mark": "target"
+          },
+          {
+            "type": "footage",
+            "say": "লাতিন ভাষায় ‘নিমো’ শব্দের অর্থ দাঁড়ায় ‘কেউ নেই’।",
+            "query": "calm ocean horizon",
+            "other": "empty sea aerial",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এখানে দাঁড়ালে যেকোনো দিকের সবচেয়ে কাছের শুকনো মাটির দূরত্ব",
+            "query": "remote ocean surface",
+            "other": "pacific ocean expanse",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রায় দুই হাজার সাতশত কিলোমিটার।",
+            "query": "Ducie Island aerial",
+            "label": "নিকটতম দ্বীপ",
+            "other": "remote atoll aerial",
+            "view": "wide",
+            "value": "২,৭০০ কিমি",
+            "on": [
+              "দুই"
+            ],
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সাধারণ এক্সপ্রেস ট্রেনে টানা চব্বিশ ঘণ্টা ছুটলেও",
+            "query": "high speed train",
+            "other": "express train moving",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "আপনি এই দূরত্ব পার হতে পারবেন না।",
+            "show": "clock",
+            "display": "২৪ ঘণ্টা",
+            "label": "ট্রেনের সর্বোচ্চ দূরত্ব",
+            "on": [
+              "আপনি",
+              "পার"
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "অথচ মাত্র চারশত কিলোমিটার ওপর দিয়ে যাওয়ার সময়",
+            "show": "versus",
+            "items": [
+              {
+                "text": "নিকটতম স্থলভূমি",
+                "display": "২,৭০০ কিমি",
+                "icon": "🏝️"
+              },
+              {
+                "text": "মহাকাশ স্টেশন",
+                "display": "৪০০ কিমি",
+                "icon": "🛰️"
+              }
+            ],
+            "on": [
+              "মাত্র",
+              "চারশত"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আন্তর্জাতিক মহাকাশ স্টেশনের নভোচারীরাই হন তখন আপনার সবচেয়ে নিকটবর্তী মানুষ।",
+            "query": "astronaut inside cupola",
+            "other": "astronaut looking earth",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "আশ্চর্যের বিষয় হলো, এই বিশাল জলরাশি শুধু মানুষের কাছ থেকেই দূরে নয়,",
+            "query": "deep dark ocean",
+            "other": "open pacific ocean",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "সামুদ্রিক প্রাণীদের কাছেও এক নিষিদ্ধ রাজ্য।",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "cross"
+          },
+          {
+            "type": "explain",
+            "say": "সাধারণত সাগরে বাতাসের ধাক্কায় উপকূলের পুষ্টিসমৃদ্ধ ঠান্ডা পানি ওপরে উঠে আসে,",
+            "show": "flow",
+            "kind": "water",
+            "from": {
+              "text": "শীতল তলদেশ",
+              "icon": "🌊"
+            },
+            "to": {
+              "text": "সাগরের উপরিভাগ",
+              "icon": "☀️"
+            },
+            "label": "আপওয়েলিং পুষ্টি",
+            "on": [
+              "উপকূলের",
+              "পানি",
+              "ওপরে"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "যা খেয়ে বেঁচে থাকে কোটি কোটি অণুজীব।",
+            "query": "marine plankton microscopic",
+            "other": "phytoplankton micro",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "shot",
+            "say": "পয়েন্ট নিমো ঘিরে প্রশান্ত মহাসাগরের শক্তিশালী চারটি জলস্রোত",
+            "shot": "globe",
+            "lat": -37.5,
+            "lon": -117.5,
+            "label": "দক্ষিণ প্রশান্ত মহাসাগর",
+            "span": 1.23,
+            "path": [
+              [
+                -40.0,
+                -150.0
+              ],
+              [
+                -55.0,
+                -130.0
+              ],
+              [
+                -50.0,
+                -90.0
+              ],
+              [
+                -30.0,
+                -80.0
+              ],
+              [
+                -20.0,
+                -110.0
+              ],
+              [
+                -30.0,
+                -145.0
+              ]
+            ]
+          },
+          {
+            "type": "explain",
+            "say": "এক দানবীয় ঘূর্ণি তৈরি করে চারপাশ দিয়ে অবিরাম ঘুরছে।",
+            "show": "cycle",
+            "items": [
+              {
+                "text": "পূর্ব অস্ট্রেলিয়া স্রোত",
+                "icon": "🔄"
+              },
+              {
+                "text": "অ্যান্টার্কটিক স্রোত",
+                "icon": "🔄"
+              },
+              {
+                "text": "হামবোল্ট স্রোত",
+                "icon": "🔄"
+              },
+              {
+                "text": "নিরক্ষীয় স্রোত",
+                "icon": "🔄"
+              }
+            ],
+            "on": [
+              "এক",
+              "তৈরি",
+              "চারপাশ",
+              "অবিরাম"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানীরা একে বলেন সাউথ প্যাসিফিক জায়ার।",
+            "query": "ocean current simulation",
+            "label": "সাউথ প্যাসিফিক জায়ার",
+            "other": "ocean gyre satellite",
+            "view": "top",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "চায়ের কাপে চামচ নাড়লে যেমন তলানি কিনারায় ছিটকে যায়,",
+            "query": "stirring liquid spoon",
+            "other": "swirling water centrifugal",
+            "view": "close",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "এই ঘূর্ণিও তেমনি বাইরের পুষ্টিকর পানিকে কেন্দ্রের ভেতরে ঢুকতে বাধা দেয়।",
+            "show": "forces",
+            "in_label": "পুষ্টিকর জলস্রোত",
+            "out_label": "ঘূর্ণির অপকেন্দ্র বল",
+            "wins": "out",
+            "on": [
+              "বাইরের",
+              "ভেতরে"
+            ],
+            "icon": "🪨"
+          },
+          {
+            "type": "footage",
+            "say": "পুষ্টির অভাবে এখানে জন্ম নেয় না আণুবীক্ষণিক ফাইটোপ্লাংকটন,",
+            "query": "phytoplankton bloom microscope",
+            "other": "microscopic plankton algae",
+            "view": "close",
+            "mark": "cross",
+            "body": "earth"
+          },
+          {
+            "type": "explain",
+            "say": "যা সাগরের সমস্ত খাদ্যশৃঙ্খলের মূল ভিত্তি।",
+            "show": "ladder",
+            "items": [
+              {
+                "text": "ফাইটোপ্লাংকটন",
+                "display": "ভিত্তি",
+                "icon": "🦠",
+                "value": 1.0
+              },
+              {
+                "text": "ছোট মাছ",
+                "display": "প্রথম খাদক",
+                "icon": "🐟",
+                "value": 10.0
+              },
+              {
+                "text": "শীর্ষ শিকারী",
+                "display": "সর্বোচ্চ খাদক",
+                "icon": "🦈",
+                "value": 100.0
+              }
+            ],
+            "on": [
+              "যা",
+              "খাদ্যশৃঙ্খলের",
+              "ভিত্তি"
+            ]
+          },
+          {
+            "type": "shot",
+            "say": "খাদ্য না পেয়ে সেখানে বাঁচে না কোনো ছোট মাছ,",
+            "shot": "underwater",
+            "look": "clear",
+            "mark": "cross"
+          },
+          {
+            "type": "footage",
+            "say": "আর শিকারের অভাবে পা বাড়ায় না কোনো তিমি বা হাঙর।",
+            "query": "great white shark swimming",
+            "other": "blue whale underwater",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "ফলে হাজার হাজার মাইল জুড়ে পানির রং দাঁড়িয়েছে অবিশ্বাস্য গাঢ় নীল",
+            "query": "deep blue sea water",
+            "other": "ultra clear ocean water",
+            "view": "wide",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "crystal clear sea",
+            "other": "transparent ocean water",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth",
+            "say": "আর স্ফটিকের মতো স্বচ্ছ, যেখানে প্রাণের কোনো চিহ্নই নেই।"
+          },
+          {
+            "type": "footage",
+            "say": "এমন চরম জনমানবহীন আর গভীর পরিবেশ দেখেই মহাকাশবিজ্ঞানীরা",
+            "query": "ocean horizon drone",
+            "other": "calm vast ocean",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "জায়গাটিকে এক অদ্ভুত কাজে ব্যবহারের সিদ্ধান্ত নেন।",
+            "query": "mission control room scientists",
+            "other": "satellite engineers working",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "মহাকাশে পাঠানো পুরনো স্যাটেলাইট বা স্পেস স্টেশনগুলোর মেয়াদ ফুরিয়ে গেলে",
+            "query": "decommissioned satellite orbit",
+            "other": "old satellite in orbit",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "সেগুলো অনিয়ন্ত্রিতভাবে পৃথিবীতে ভেঙে পড়ার তীব্র ঝুঁকি তৈরি হয়।",
+            "query": "spacecraft re-entry fireball",
+            "other": "meteor burning atmosphere",
+            "view": "wide",
+            "mark": "warning",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "বিজ্ঞানী দল তখন নিখুঁত গণনার মাধ্যমে এসব বিশালাকার ধাতব দানবকে",
+            "query": "spacecraft entering atmosphere",
+            "other": "spacecraft fiery reentry",
+            "view": "follow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "massive ocean splash",
+            "other": "water impact splash",
+            "view": "wide",
+            "body": "earth",
+            "say": "পথ ঘুরিয়ে এনে ঠিক পয়েন্ট নিমোর বুকে আছড়ে ফেলেন।"
+          },
+          {
+            "type": "footage",
+            "say": "রাশিয়ার সুবিখ্যাত মির মহাকাশ স্টেশন থেকে শুরু করে",
+            "query": "Mir space station orbit",
+            "label": "মির মহাকাশ স্টেশন",
+            "other": "mir station space",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "bars",
+            "say": "প্রায় পৌনে তিনশত মহাকাশযান এখন",
+            "items": [
+              {
+                "label": "আমেরিকান মহাকাশযান",
+                "value": 60.0,
+                "display": "৬০+"
+              },
+              {
+                "label": "রুশ মহাকাশযান",
+                "value": 190.0,
+                "display": "১৯০+"
+              },
+              {
+                "label": "মোট জলকবর",
+                "value": 263.0,
+                "display": "২৬৩টি"
+              }
+            ],
+            "mark": "up"
+          },
+          {
+            "type": "explain",
+            "say": "সাগরের চার কিলোমিটার গভীরে চিরতরে ডুবে রয়েছে।",
+            "show": "depth",
+            "items": [
+              {
+                "text": "সাগরের উপরিভাগ",
+                "display": "০ মিটার",
+                "icon": "🌊",
+                "depth": 0.0
+              },
+              {
+                "text": "স্যাটেলাইট ধ্বংসাবশেষ",
+                "display": "৪,০০০ মিটার",
+                "icon": "🛰️",
+                "depth": 4000.0
+              }
+            ],
+            "on": [
+              "সাগরের",
+              "চার"
+            ]
+          },
+          {
+            "type": "footage",
+            "say": "আগামী কয়েক বছরের মধ্যে আন্তর্জাতিক মহাকাশ স্টেশনকেও অবসর দিয়ে",
+            "query": "ISS exterior solar panels",
+            "label": "আইএসএস",
+            "other": "international space station Earth",
+            "view": "reveal",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "এই জলকবরেই নিরাপদে ডুবিয়ে দেওয়া হবে।",
+            "query": "sunken metal ocean floor",
+            "other": "underwater wreckage seabed",
+            "view": "close",
+            "pace": "slow",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "প্রকৃতির সৃষ্টি করা এক নিস্তব্ধ ফাঁকা অঞ্চল এভাবেই",
+            "query": "vast empty ocean horizon",
+            "other": "pacific ocean endless",
+            "view": "wide",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "say": "কোটি কোটি মানুষের শহরকে মহাকাশের জ্বলন্ত ধ্বংসাবশেষ থেকে নীরবে রক্ষা করে চলেছে।",
+            "query": "city skyline aerial night",
+            "other": "metropolis aerial night",
+            "view": "top",
+            "mark": "check",
+            "body": "earth"
+          },
+          {
+            "type": "footage",
+            "query": "calm pacific sunset",
+            "other": "ocean horizon dusk",
+            "view": "wide",
+            "pace": "slow",
+            "mark": "question",
+            "body": "earth",
+            "say": "মহাকাশ বর্জ্য ফেলার জন্য এই অতল সমুদ্র বেছে নেওয়াকে আপনি কি বিজ্ঞানীদের সঠিক সিদ্ধান্ত মনে করেন?"
+          }
+        ],
+        "thumbnail": {
+          "text": "মানুষহীন অতল সাগর!",
+          "badge": "২,৭০০ কিমি ফাঁকা",
+          "body": "earth",
+          "strong": "মানুষহীন",
+          "picture": "Point Nemo oceanic"
+        },
+        "thumbnail2": {
+          "text": "মহাকাশযানের গোপন কবর!",
+          "badge": "৪ কিমি গভীরে",
+          "body": "earth",
+          "strong": "কবর",
+          "picture": "spacecraft ocean splashdown"
+        },
+        "mood": "mystery",
+        "setting": "ocean",
+        "music": "Mirage",
+        "credits": [
+          "---=XEON=--- (CC BY 3.0), Lonely - panoramio (1)",
+          "Zach Dischner (CC BY 2.0), Its Big Country (10956367245)",
+          "Aerial Northwest (CC BY 3.0), Drone Flight- Cape Kiwanda, Pacific City, Oregon.webm",
+          "Fillei S Photos For A Moment Of Nostalgi (CC BY 3.0), Over The Deep Blue (165904851)",
+          "Andrew Parlette  from Elkridge,MD, US (CC BY 4.0), Lightning over the Atlantic - Flickr - aparle",
+          "Max Evans (CC BY 4.0), SpaceX Starship ship 42 getting caught by mec",
+          "Zeta Puppis (Naos) (CC BY 4.0), Lo! This Weltering ocean! And there's a Moby ",
+          "Australian Transport Safety Bureau , video by ABIS Chris Beerens,  RAN (CC BY 4.0), MH370 Underwater Search Weather conditions in the southern Indian Ocea",
+          "Robin Férand (CC BY 3.0), Open Sea (203685209)",
+          "micah420 (CC BY 2.0), Costa Rica May 2016 IMG 20160505 172821785",
+          "Planet maps: Solar System Scope, CC BY 4.0",
+          "Satellite map: NASA Blue Marble. Borders: Natural Earth"
+        ],
+        "ai": 1,
+        "photo_sites": []
       },
       "script_msg_id": 557,
-      "video_msg_id": null,
-      "video_file_id": null,
+      "video_msg_id": 561,
+      "video_file_id": "BAACAgUAAxkDAAICMWs46JJwTjyjaPVfL0EY3zdnbnM2AAKlJQACNsbJVRnkr_q0mojlPQQ",
       "youtube_id": null,
       "parts": [],
       "part_voices": {},
       "clone": {
         "voice": "Fenrir",
-        "requested": "2027-01-02T08:28:25+00:00"
-      }
+        "requested": "2027-01-02T08:28:25+00:00",
+        "file_id": "CQACAgUAAxkDAAICL2s4zZw4TMShhw4AAetd1RhCnNbHcQACTiUAAjbGyVW5tQqVq-RwDD0E"
+      },
+      "voice_cloned": true,
+      "voice_file_id": "CQACAgUAAxkDAAICL2s4zZw4TMShhw4AAetd1RhCnNbHcQACTiUAAjbGyVW5tQqVq-RwDD0E",
+      "video_run": "53283110312",
+      "auto_upload": true,
+      "thumb_file_id": "BQACAgUAAxkDAAICMms46JOvbo-90KE_Mh2BCG8PxxMrAAKmJQACNsbJVc09znLo6fcuPQQ",
+      "thumb2_file_id": "BQACAgUAAxkDAAICM2s46JRASm_ft_1aOilrBjB44tX9AAKnJQACNsbJVS6oWJkXLv3wPQQ"
     }
   },
   "learned": 739981,
