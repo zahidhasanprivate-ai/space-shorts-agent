@@ -1,6 +1,6 @@
 {
   "telegram_offset": 284818211,
-  "next_job_id": 74,
+  "next_job_id": 75,
   "topics_done": [
     "Rogue planets wandering alone in deep space",
     "Diamond Rain on Neptune",
@@ -74,7 +74,8 @@
     "The 2013 Chelyabinsk meteor explosion",
     "Why Uranus rotates on its side",
     "Earth's Magnetic Pole Reversal",
-    "Jupiter: Cosmic Shield or Threat to Earth"
+    "Jupiter: Cosmic Shield or Threat to Earth",
+    "The first detection of Gravitational Waves from colliding black holes"
   ],
   "slots_done": {
     "2026-12-27": [
@@ -109,7 +110,8 @@
     ],
     "2027-01-02": [
       "05:10",
-      "10:10"
+      "10:10",
+      "15:10"
     ]
   },
   "jobs": {
@@ -20913,6 +20915,68 @@
       "auto_upload": true,
       "thumb_file_id": "BQACAgUAAxkDAAIEams4qSJIJ4OVG_KLcxuYH1GU236YAAJHJQACgKfJVWm-wSLoF8SoPQQ",
       "thumb2_file_id": "BQACAgUAAxkDAAIEaWs4qSAOjJEp_bfxtNOWhwxjcQO_AAJGJQACgKfJVXsXc6YXT1baPQQ"
+    },
+    "74": {
+      "id": "74",
+      "status": "cloning",
+      "created": "2027-01-02T09:24:48+00:00",
+      "script": {
+        "topic": "The first detection of Gravitational Waves from colliding black holes",
+        "nearest": "Gravitational Lensing and Einstein Rings",
+        "repeat": "no",
+        "titles": [
+          "দুটি ব্ল্যাক হোলের সংঘর্ষে কি মহাবিশ্ব কেঁপে উঠেছিল?",
+          "দুটি ব্ল্যাক হোল ধাক্কা খেয়ে মহাকাশকে কাঁপিয়ে দিল!",
+          "স্থান-কালের অদৃশ্য ঢেউ: যেভাবে কেঁপে উঠল আমাদের পৃথিবী"
+        ],
+        "thumbnail_ideas": [
+          "Two massive black holes colliding with visible warped concentric ripples in space, high contrast neon blue and deep black, with bold text: স্থান-কাল কাঁপল!",
+          "A glowing black hole merger sending spacetime ripples towards a small planet Earth, with bold text: মহাকর্ষের গর্জন"
+        ],
+        "script": "১৩০ কোটি বছর আগে মহাকাশের গভীরে দুটি দানবীয় ব্ল্যাক হোল আলোর অর্ধেক গতিতে একে অপরের গায়ে আছড়ে পড়েছিল। সেই প্রলয়ঙ্করী ধাক্কায় শূন্য মহাকাশের বুক চিরে এমন এক অদৃশ্য ঢেউ তৈরি হয়েছিল, যা আমাদের পুরো পৃথিবীকে কাঁপিয়ে দেয়। কিন্তু নিরেট শূন্যস্থান কীভাবে সমুদ্রের পানির মতো কাঁপতে পারে, আর সেই কাঁপুনি কীভাবে আজকের পৃথিবীতে এসে পৌঁছাল? আইনস্টাইন একশো বছর আগে জানিয়েছিলেন, মহাকাশ কোনো ফাঁকা জায়গা নয়। এটি আসলে স্থান এবং কালের বোনা এক অদৃশ্য চাদর, যার নাম স্পেসটাইম। আপনি যদি একটি টানটান বিছানার চাদরের ওপর ভারী লোহার বল রাখেন, তবে চাদরটি দেবে যাবে। মহাকাশের ভারী তারা এবং ব্ল্যাক হোল ঠিক এভাবেই চারপাশের স্থানকে বাঁকিয়ে দেয়। সূর্যের চেয়ে ঊনত্রিশ ও ছত্রিশ গুণ ভারী দুটি ব্ল্যাক হোল কাছে এসে প্রতি সেকেন্ডে শত শত বার ঘুরতে লাগল। ঘূর্ণনের গতি যত বাড়ল, স্থান-কালের চাদর তত বেশি দুমড়েমুচড়ে গেল। শেষ মুহূর্তে চোখের পলকে দুটি ব্ল্যাক হোল মিশে একাকার হয়ে গেল। ওই এক মুহূর্তেই আমাদের সূর্যের চেয়ে তিন গুণ বেশি ভর সরাসরি বিশুদ্ধ শক্তিতে রূপ নিল। এই বিস্ফোরণটি দৃশ্যমান মহাবিশ্বের সব তারার সম্মিলিত আলোর চেয়েও বেশি শক্তিশালী ছিল। পুকুরে পাথর ফেললে যেমন ঢেউ ছড়ায়, ঠিক সেভাবেই মহাকাশের চাদরে ছড়িয়ে পড়ল গ্র্যাভিটেশনাল ওয়েভ বা মহাকর্ষীয় তরঙ্গ। এই অদৃশ্য তরঙ্গ আলোর গতিতে দীর্ঘ একশো ত্রিশ কোটি বছর ধরে শূন্যের বুক চিরে ছুটে চলল। ২০১৫ সালের চৌদ্দই সেপ্টেম্বর, সেই মহাজাগতিক ঢেউ অবশেষে আমাদের পৃথিবীকে ছুঁয়ে গেল। তরঙ্গটি যখন আপনার পায়ের নিচ দিয়ে চলে গেল, অতি সূক্ষ্ম হওয়ায় আপনি কিছুই টের পাননি। আমেরিকার লুইজিয়ানা এবং ওয়াশিংটনে বসানো লাইগো গবেষণাগারে সেই কম্পন নিখুঁতভাবে ধরা পড়ল। সেখানে চল্লিশটি ফুটবল মাঠের সমান, চার কিলোমিটার লম্বা দুটি নলের ভেতর লেজার রশ্মি পাঠিয়ে বিজ্ঞানীরা নজর রাখছিলেন। মহাকর্ষীয় ঢেউটি যখন পৃথিবীর ওপর দিয়ে গেল, সেটি পুরো পৃথিবীকে এবং ওই চার কিলোমিটার নলকে ক্ষণিকের জন্য একটু চেপে আবার প্রসারিত করল। এই পরিবর্তনের পরিমাণ ছিল একটি পরমাণুর ভেতরে থাকা প্রোটনের আকারের চেয়েও এক হাজার গুণ ছোট! সহজ কথায়, পৃথিবী থেকে সবচেয়ে কাছের তারা পর্যন্ত দূরত্বের মাঝে একটি মানুষের চুলের সমান পরিবর্তন মেপে ফেলার মতো অবিশ্বাস্য সূক্ষ্ম ছিল এই টান। এই যুগান্তকারী আবিষ্কারের মাধ্যমে নিশ্চিত হলো, স্থান-কাল সত্যিই বাস্তব এবং এটি কাঁপতে পারে। এতদিন মানুষ কেবল আলো দিয়ে মহাবিশ্বকে দেখত, এই প্রথম আমরা মহাবিশ্বের গভীরতম গর্জন কান পেতে শুনলাম। মহাকাশের এমন অদৃশ্য ঢেউ যে এই মুহূর্তেও আমাদের শরীরকে অতি সূক্ষ্মভাবে ছুঁয়ে যাচ্ছে, বিষয়টি আপনাকে কতটা রোমাঞ্চিত করে?",
+        "description": "১৩০ কোটি বছর আগে দুটি দানবীয় ব্ল্যাক হোলের সংঘর্ষে স্থান-কালের চাদরে যে বিশাল ঢেউ উঠেছিল, তা কীভাবে পৃথিবীতে এসে পৌঁছাল? কীভাবে বিজ্ঞানীরা লেজার রশ্মি দিয়ে প্রোটনের চেয়েও ক্ষুদ্র সেই কাঁপুনি শনাক্ত করলেন? মহাকর্ষীয় তরঙ্গ আবিষ্কারের অবিশ্বাস্য বৈজ্ঞানিক রহস্য জানুন এই ভিডিওতে।",
+        "tags": [
+          "Gravitational Waves",
+          "মহাকর্ষীয় তরঙ্গ",
+          "Black Hole Collision",
+          "LIGO",
+          "ব্ল্যাক হোল",
+          "Spacetime",
+          "স্পেসটাইম",
+          "Albert Einstein",
+          "Space Science Bangla",
+          "মহাকাশ বিজ্ঞান"
+        ],
+        "image_queries": [
+          "black hole",
+          "colliding black holes",
+          "spacetime",
+          "gravitational waves",
+          "merging black holes",
+          "supernova explosion",
+          "water ripple",
+          "deep space",
+          "LIGO observatory",
+          "laser beam",
+          "proton",
+          "Proxima Centauri"
+        ],
+        "title": "দুটি ব্ল্যাক হোলের সংঘর্ষে কি মহাবিশ্ব কেঁপে উঠেছিল?",
+        "sources": [
+          "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+          "https://en.wikipedia.org/wiki/Gravitational_wave"
+        ]
+      },
+      "script_msg_id": 1136,
+      "video_msg_id": null,
+      "video_file_id": null,
+      "youtube_id": null,
+      "parts": [],
+      "part_voices": {},
+      "clone": {
+        "voice": "Fenrir",
+        "requested": "2027-01-02T09:24:50+00:00"
+      }
     }
   },
   "settings": {
